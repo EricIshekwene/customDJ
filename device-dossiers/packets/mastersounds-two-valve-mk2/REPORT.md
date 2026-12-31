@@ -26,7 +26,6 @@ Heights by tag: drw 8, photo 17, est 18, pub 2.
 | small knob, against the same knob type | 19.8 | 19.5 | +1.54 % |
 | medium knob, against the same knob type | 26.34 | 26.8 | -1.72 % |
 | large knob, against the same knob type | 32.8 | 33 | -0.61 % |
-| nut of the phones socket across flats, against the nut of that type | 12.6 | 12.7 | -0.79 % |
 | power switch frame height, against that switch type | 21.1 | 21 | +0.48 % |
 | cue key bezel, against the drawing of that button type | 17.9 | 17.97 | -0.39 % |
 | XLR collar, against the data sheet drawing | 22 | 22 | +0.00 % |

@@ -1,6 +1,6 @@
 # Packets
 
-115 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
+142 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
 Camera check: the largest error of the packet drawn over the maker's own angled pictures.
 First factory build: what `bash factory/build.sh <id>` does with the untouched packet (step 5 in `README.md`).
 
@@ -16,19 +16,31 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [allen-heath-xone-k1](allen-heath-xone-k1/MODEL-BRIEF.md) | Allen & Heath Xone:K1 | 17 / 105 | 59 | 120 / 25 | 54 (36) | 5 pictures, 0.15 mm | 8 | GLB, all checks pass |
 | [allen-heath-xone-k2](allen-heath-xone-k2/MODEL-BRIEF.md) | Allen & Heath Xone:K2 | 21 / 110 | 62 | 147 / 7 | 160 (100) | 3 pictures, 0.12 mm | 4 | GLB, all checks pass |
 | [alphatheta-rmx-ignite](alphatheta-rmx-ignite/MODEL-BRIEF.md) | AlphaTheta RMX-IGNITE | 43 / 91 | 65 | 334 / 37 | 169 (105) | none | 10 | GLB, then the print check stops: pads whose lettering is not on the cap |
-| [audio-innovate-mini-innofader-innobender](audio-innovate-mini-innofader-innobender/MODEL-BRIEF.md) | Audio Innovate Innobender and Mini Innofader family | 44 / 80 | 1 | 183 / 32 | 285 (244) | none | 7 | GLB, all checks pass |
+| [american-audio-vms4-1](american-audio-vms4-1/MODEL-BRIEF.md) | American Audio VMS4.1 | 47 / 206 | 138 | 267 / 56 | 87 (57) | 3 pictures, 0.27 mm | 11 | GLB, then the label check stops at Machined record |
+| [audio-innovate-innofader-pro-2](audio-innovate-innofader-pro-2/MODEL-BRIEF.md) | Audio Innovate Innofader Pro 2 | 59 / 83 | 1 | 211 / 155 | 43 (34) | 6 pictures, 0.12 mm | 11 | GLB, all checks pass |
+| [audio-innovate-mini-innofader-innobender](audio-innovate-mini-innofader-innobender/MODEL-BRIEF.md) | Audio Innovate Innobender and Mini Innofader family | 44 / 80 | 1 | 170 / 45 | 285 (244) | none | 7 | GLB, all checks pass |
 | [behringer-djx900usb](behringer-djx900usb/MODEL-BRIEF.md) | Behringer PRO MIXER DJX900USB | 47 / 221 | 152 | 301 / 15 | 93 (56) | 7 pictures, 0.09 mm | 5 | GLB, all checks pass |
+| [bozak-ar-6](bozak-ar-6/MODEL-BRIEF.md) | Bozak AR-6 | 31 / 181 | 90 | 132 / 32 | 39 (13) | 3 pictures, 0.24 mm | 14 | GLB, all checks pass |
 | [denon-dj-dn-x1700](denon-dj-dn-x1700/MODEL-BRIEF.md) | Denon DJ DN-X1700 | 69 / 308 | 184 | 383 / 57 | 159 (71) | none | 9 | GLB, all checks pass |
 | [denon-dj-ds1](denon-dj-ds1/MODEL-BRIEF.md) | Denon DJ DS1 | 28 / 50 | 12 | 191 / 27 | 46 (19) | 9 pictures, 0.41 mm | 9 | GLB, all checks pass |
 | [denon-dj-prime-4-g2](denon-dj-prime-4-g2/MODEL-BRIEF.md) | Denon DJ Prime 4 G2 | 110 / 361 | 208 | 727 / 99 | 188 (94) | 10 pictures, 0.41 mm | 1 | GLB, all checks pass |
 | [denon-dj-prime-go](denon-dj-prime-go/MODEL-BRIEF.md) | Denon DJ PRIME GO | 78 / 256 | 189 | 590 / 60 | 230 (98) | 6 pictures, 0.23 mm | 15 | GLB, then the label check stops at Machined record |
+| [dj-tech-thud-rumble-trx](dj-tech-thud-rumble-trx/MODEL-BRIEF.md) | DJ-Tech Thud Rumble TRX | 31 / 111 | 68 | 177 / 25 | 22 (18) | 7 pictures, 0.21 mm | 11 | GLB, all checks pass |
 | [djtechtools-midi-fighter-3d](djtechtools-midi-fighter-3d/MODEL-BRIEF.md) | DJ TechTools Midi Fighter 3D | 24 / 130 | 27 | 139 / 18 | 100 (0) | none | 9 | GLB, all checks pass |
 | [djtechtools-midi-fighter-64](djtechtools-midi-fighter-64/MODEL-BRIEF.md) | DJ TechTools Midi Fighter 64 | 16 / 499 | 65 | 120 / 15 | 112 (83) | 8 pictures, 0.15 mm | 7 | GLB, all checks pass |
 | [djtechtools-midi-fighter-spectra](djtechtools-midi-fighter-spectra/MODEL-BRIEF.md) | DJ TechTools Midi Fighter Spectra | 31 / 178 | 23 | 151 / 32 | 117 (97) | 10 pictures, 0.10 mm | 8 | GLB, all checks pass |
 | [djtechtools-midi-fighter-twister](djtechtools-midi-fighter-twister/MODEL-BRIEF.md) | DJ TechTools Midi Fighter Twister | 10 / 48 | 23 | 71 / 10 | 153 (113) | none | 6 | GLB, all checks pass |
+| [ecler-nuo-4-0](ecler-nuo-4-0/MODEL-BRIEF.md) | Ecler NUO 4.0 | 38 / 226 | 98 | 256 / 45 | 63 (24) | 3 pictures, 0.15 mm | 15 | GLB, all checks pass |
 | [ecler-warm2](ecler-warm2/MODEL-BRIEF.md) | Ecler WARM2 | 39 / 188 | 62 | 247 / 52 | 110 (94) | 5 pictures, 0.28 mm | 13 | GLB, all checks pass |
 | [faderfox-ec4](faderfox-ec4/MODEL-BRIEF.md) | Faderfox EC4 | 21 / 50 | 32 | 103 / 16 | 88 (74) | none | 2 | GLB, all checks pass |
 | [faderfox-pc4](faderfox-pc4/MODEL-BRIEF.md) | Faderfox PC4 | 17 / 72 | 31 | 90 / 16 | 112 (97) | 5 pictures, 0.17 mm | 3 | GLB, all checks pass |
+| [gemini-g4v](gemini-g4v/MODEL-BRIEF.md) | Gemini G4V | 34 / 203 | 126 | 169 / 10 | 62 (40) | 7 pictures, 0.66 mm | 13 | GLB, then the label check stops at Machined record |
+| [gemini-gmx](gemini-gmx/MODEL-BRIEF.md) | Gemini GMX | 34 / 125 | 111 | 177 / 27 | 51 (14) | 5 pictures, 0.48 mm | 13 | GLB, then the label check stops at Machined record |
+| [gemini-mdj-900](gemini-mdj-900/MODEL-BRIEF.md) | Gemini MDJ-900 | 36 / 69 | 47 | 241 / 31 | 54 (34) | 7 pictures, 0.30 mm | 11 | GLB, then the label check stops at Machined record |
+| [gemini-sdj-4000](gemini-sdj-4000/MODEL-BRIEF.md) | Gemini SDJ-4000 | 62 / 242 | 175 | 382 / 64 | 76 (29) | 4 pictures, 0.75 mm | 9 | GLB, then the label check stops at Key lens and Machined record |
+| [gemini-slate](gemini-slate/MODEL-BRIEF.md) | Gemini Slate | 17 / 76 | 68 | 98 / 16 | 66 (30) | 3 pictures, 0.52 mm | 13 | GLB, then the label check stops at Machined record |
+| [headliner-r2-mark2](headliner-r2-mark2/MODEL-BRIEF.md) | Headliner R2 Mark2 | 33 / 137 | 88 | 164 / 23 | 93 (21) | 3 pictures, 0.37 mm | 11 | GLB, all checks pass |
+| [headliner-r4-mark2](headliner-r4-mark2/MODEL-BRIEF.md) | Headliner R4 Mark2 | 33 / 176 | 121 | 173 / 23 | 72 (23) | 7 pictures, 0.43 mm | 10 | GLB, all checks pass |
 | [hercules-djcontrol-inpulse-200-mk3](hercules-djcontrol-inpulse-200-mk3/MODEL-BRIEF.md) | Hercules DJControl Inpulse 200 MK3 | 51 / 119 | 66 | 329 / 40 | 206 (77) | 12 pictures, 0.67 mm | 9 | GLB, then the label check stops at Machined record |
 | [hercules-djcontrol-inpulse-300](hercules-djcontrol-inpulse-300/MODEL-BRIEF.md) | Hercules DJControl Inpulse 300 (first version) | 42 / 105 | 93 | 338 / 66 | 188 (155) | 4 pictures, 0.34 mm | 9 | GLB, then a check stops: the generic master meter has no lamp for the third column |
 | [hercules-djcontrol-mix](hercules-djcontrol-mix/MODEL-BRIEF.md) | Hercules DJControl Mix | 37 / 76 | 35 | 251 / 22 | 209 (71) | 13 pictures, 0.25 mm | 13 | GLB, then the label check stops at Machined record |
@@ -38,8 +50,15 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [korg-kaoss-dj](korg-kaoss-dj/MODEL-BRIEF.md) | KORG KAOSS DJ | 40 / 115 | 68 | 281 / 24 | 137 (132) | 10 pictures, 0.44 mm | 11 | GLB, then the label check stops at Round actuator |
 | [korg-kaoss-pad-kp3-plus](korg-kaoss-pad-kp3-plus/MODEL-BRIEF.md) | KORG KAOSS PAD KP3+ | 56 / 88 | 45 | 357 / 37 | 364 (333) | 6 pictures, 0.26 mm | 10 | GLB, all checks pass |
 | [korg-nanokontrol2](korg-nanokontrol2/MODEL-BRIEF.md) | KORG nanoKONTROL2 | 21 / 120 | 53 | 115 / 16 | 164 (118) | 9 pictures, 0.25 mm | 2 | GLB, all checks pass |
-| [mastersounds-two-valve-mk2](mastersounds-two-valve-mk2/MODEL-BRIEF.md) | MasterSounds (2023), Union Audio (since 2024) Two Valve MK2 / two.valve | 45 / 177 | 93 | 333 / 43 | 161 (143) | 3 pictures, 0.26 mm | 11 | GLB, all checks pass |
+| [mastersounds-linear-4v](mastersounds-linear-4v/MODEL-BRIEF.md) | MasterSounds Linear 4V | 47 / 284 | 158 | 300 / 72 | 39 (26) | 4 pictures, 0.38 mm | 14 | GLB, all checks pass |
+| [mastersounds-radius-2](mastersounds-radius-2/MODEL-BRIEF.md) | MasterSounds Radius 2 (first edition) | 33 / 102 | 46 | 212 / 49 | 46 (16) | 3 pictures, 0.16 mm | 11 | GLB, all checks pass |
+| [mastersounds-radius-4v](mastersounds-radius-4v/MODEL-BRIEF.md) | MasterSounds Radius 4V | 43 / 271 | 158 | 324 / 50 | 48 (32) | 4 pictures, 0.41 mm | 13 | GLB, all checks pass |
+| [mastersounds-two-valve-mk2](mastersounds-two-valve-mk2/MODEL-BRIEF.md) | MasterSounds (2023), Union Audio (since 2024) Two Valve MK2 / two.valve | 45 / 177 | 93 | 332 / 43 | 161 (143) | 3 pictures, 0.26 mm | 11 | GLB, all checks pass |
+| [mixars-duo-mkii](mixars-duo-mkii/MODEL-BRIEF.md) | Mixars Duo MKII | 44 / 156 | 94 | 308 / 55 | 58 (50) | 3 pictures, 0.33 mm | 13 | GLB, all checks pass |
+| [mixars-primo](mixars-primo/MODEL-BRIEF.md) | Mixars Primo | 49 / 229 | 144 | 334 / 19 | 48 (16) | 5 pictures, 0.57 mm | 10 | GLB, then the label check stops at Machined record |
+| [mixars-quattro](mixars-quattro/MODEL-BRIEF.md) | MIXARS QUATTRO | 52 / 226 | 143 | 300 / 55 | 58 (21) | 4 pictures, 0.11 mm | 13 | GLB, all checks pass |
 | [monome-grid](monome-grid/MODEL-BRIEF.md) | monome grid "one" (128 keys, edition of 2023) | 7 / 142 | 129 | 73 / 8 | 135 (110) | 7 pictures, 0.16 mm | 12 | GLB, all checks pass |
+| [monster-go-dj](monster-go-dj/MODEL-BRIEF.md) | Monster GO-DJ (GODJ MIXER PTBL) | 26 / 76 | 50 | 97 / 36 | 132 (90) | 6 pictures, 0.14 mm | 11 | GLB, all checks pass |
 | [mwm-phase](mwm-phase/MODEL-BRIEF.md) | MWM Phase (Phase Essential, Phase Ultimate) | 25 / 83 | 31 | 98 / 11 | 117 (70) | none | 2 | GLB, all checks pass |
 | [native-instruments-maschine-mikro-mk3](native-instruments-maschine-mikro-mk3/MODEL-BRIEF.md) | Native Instruments Maschine Mikro MK3 | 21 / 111 | 85 | 146 / 20 | 255 (207) | 8 pictures, 0.26 mm | 8 | GLB, then the print check stops: pads whose lettering is not on the cap |
 | [native-instruments-maschine-mk3](native-instruments-maschine-mk3/MODEL-BRIEF.md) | Native Instruments Maschine MK3 | 31 / 156 | 131 | 202 / 24 | 268 (197) | 9 pictures, 0.41 mm | 7 | GLB, then the print check stops: pads whose lettering is not on the cap |
@@ -56,10 +75,12 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [native-instruments-traktor-kontrol-z2](native-instruments-traktor-kontrol-z2/MODEL-BRIEF.md) | Native Instruments Traktor Kontrol Z2 | 37 / 122 | 101 | 221 / 11 | 121 (82) | 9 pictures, 0.37 mm | 5 | GLB, then a check stops: the generic master meter has no lamp for the third column |
 | [native-instruments-traktor-x1-mk3](native-instruments-traktor-x1-mk3/MODEL-BRIEF.md) | Native Instruments Traktor X1 MK3 | 31 / 104 | 56 | 242 / 24 | 221 (130) | 11 pictures, 0.67 mm | 8 | GLB, all checks pass |
 | [native-instruments-traktor-z1-mk2](native-instruments-traktor-z1-mk2/MODEL-BRIEF.md) | Native Instruments Traktor Z1 MK2 | 32 / 107 | 38 | 307 / 26 | 226 (72) | 11 pictures, 0.21 mm | 7 | GLB, all checks pass |
+| [novation-dicer](novation-dicer/MODEL-BRIEF.md) | Novation Dicer | 23 / 42 | 11 | 137 / 35 | 79 (59) | 14 pictures, 0.78 mm | 12 | GLB, all checks pass |
 | [novation-launch-control-xl-3](novation-launch-control-xl-3/MODEL-BRIEF.md) | Novation Launch Control XL 3 | 25 / 132 | 89 | 232 / 25 | 271 (150) | 17 pictures, 0.30 mm | 10 | GLB, all checks pass |
 | [novation-launchpad-mini-mk3](novation-launchpad-mini-mk3/MODEL-BRIEF.md) | Novation Launchpad Mini [MK3] | 14 / 90 | 83 | 153 / 21 | 194 (93) | 7 pictures, 0.04 mm | 14 | GLB, all checks pass |
 | [novation-launchpad-pro-mk3](novation-launchpad-pro-mk3/MODEL-BRIEF.md) | Novation Launchpad Pro [MK3] | 14 / 116 | 112 | 148 / 21 | 202 (131) | 14 pictures, 0.21 mm | 12 | GLB, all checks pass |
 | [novation-launchpad-x](novation-launchpad-x/MODEL-BRIEF.md) | Novation Launchpad X | 12 / 88 | 83 | 130 / 22 | 167 (118) | 6 pictures, 0.02 mm | 12 | GLB, all checks pass |
+| [novation-twitch](novation-twitch/MODEL-BRIEF.md) | Novation Twitch | 32 / 156 | 103 | 172 / 39 | 84 (62) | 7 pictures, 0.25 mm | 14 | GLB, all checks pass |
 | [numark-mixdeck-express](numark-mixdeck-express/MODEL-BRIEF.md) | Numark Mixdeck Express | 51 / 172 | 124 | 356 / 31 | 87 (38) | 4 pictures, 0.08 mm | 5 | GLB, then the label check stops at Machined record |
 | [numark-mixstream-pro](numark-mixstream-pro/MODEL-BRIEF.md) | Numark Mixstream Pro | 54 / 177 | 83 | 522 / 25 | 285 (162) | 13 pictures, 0.30 mm | 1 | GLB, then the label check stops at Machined record |
 | [numark-ns6](numark-ns6/MODEL-BRIEF.md) | Numark NS6 | 61 / 302 | 203 | 395 / 33 | 127 (100) | 18 pictures, 0.53 mm | 6 | GLB, then the label check stops at Machined record |
@@ -97,6 +118,10 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [pioneer-dj-xdj-rx2](pioneer-dj-xdj-rx2/MODEL-BRIEF.md) | Pioneer DJ XDJ-RX2 | 89 / 193 | 143 | 780 / 84 | 77 (32) | 6 pictures, 0.41 mm | 7 | GLB, then a check stops: the generic master meter has no lamp for the third column |
 | [pioneer-rmx-1000](pioneer-rmx-1000/MODEL-BRIEF.md) | Pioneer (now Pioneer DJ / AlphaTheta) RMX-1000 | 57 / 122 | 61 | 316 / 29 | 405 (296) | none | 9 | GLB, all checks pass |
 | [pioneer-rmx-500](pioneer-rmx-500/MODEL-BRIEF.md) | Pioneer DJ RMX-500 | 42 / 94 | 65 | 333 / 41 | 223 (140) | 3 pictures, 0.13 mm | 12 | GLB, then the label check stops at Round actuator |
+| [rane-mp2014](rane-mp2014/MODEL-BRIEF.md) | RANE MP2014 | 36 / 224 | 87 | 282 / 28 | 81 (65) | 5 pictures, 0.33 mm | 12 | GLB, all checks pass |
+| [rane-mp2015](rane-mp2015/MODEL-BRIEF.md) | RANE MP2015 | 35 / 328 | 128 | 267 / 34 | 162 (84) | 4 pictures, 0.22 mm | 10 | GLB, all checks pass |
+| [rane-seventy-a-trak](rane-seventy-a-trak/MODEL-BRIEF.md) | RANE SEVENTY A-TRAK Signature Edition | 50 / 251 | 134 | 337 / 47 | 83 (55) | 5 pictures, 0.45 mm | 13 | GLB, all checks pass |
+| [rane-seventy-two](rane-seventy-two/MODEL-BRIEF.md) | RANE SEVENTY-TWO | 42 / 231 | 176 | 281 / 22 | 122 (75) | 5 pictures, 0.52 mm | 9 | GLB, all checks pass |
 | [rane-sixty-eight](rane-sixty-eight/MODEL-BRIEF.md) | RANE Sixty-Eight | 44 / 358 | 166 | 357 / 28 | 168 (129) | none | 9 | GLB, all checks pass |
 | [rane-sixty-four](rane-sixty-four/MODEL-BRIEF.md) | RANE SIXTY-FOUR | 54 / 334 | 162 | 347 / 50 | 198 (133) | 8 pictures, 0.30 mm | 7 | GLB, all checks pass |
 | [rane-sixty-one](rane-sixty-one/MODEL-BRIEF.md) | RANE SIXTY-ONE | 34 / 153 | 83 | 249 / 24 | 50 (40) | 3 pictures, 0.36 mm | 7 | GLB, all checks pass |
@@ -116,11 +141,13 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [rodec-mx-modular](rodec-mx-modular/MODEL-BRIEF.md) | Rodec MX Modular (Hybrid Performance) | 73 / 720 | 309 | 399 / 65 | 150 (97) | 3 pictures, 0.28 mm | 18 | GLB, all checks pass |
 | [soundswitch-control-one](soundswitch-control-one/MODEL-BRIEF.md) | SoundSwitch Control One | 27 / 110 | 83 | 230 / 19 | 127 (75) | 15 pictures, 0.25 mm | 7 | GLB, all checks pass |
 | [teenage-engineering-tx-6](teenage-engineering-tx-6/MODEL-BRIEF.md) | Teenage Engineering TX-6 | 32 / 116 | 85 | 180 / 31 | 122 (61) | none | 3 | GLB, all checks pass |
+| [urei-1620](urei-1620/MODEL-BRIEF.md) | UREI 1620 | 34 / 129 | 65 | 202 / 37 | 125 (116) | 6 pictures, 0.40 mm | 14 | GLB, all checks pass |
 | [varia-instruments-rdm20](varia-instruments-rdm20/MODEL-BRIEF.md) | Varia Instruments RDM20 (Revision B) | 26 / 84 | 42 | 117 / 34 | 108 (96) | 9 pictures, 0.62 mm | 5 | GLB, all checks pass |
 | [varia-instruments-rdm40](varia-instruments-rdm40/MODEL-BRIEF.md) | Varia Instruments RDM40 | 47 / 316 | 78 | 135 / 44 | 84 (76) | 11 pictures, 0.11 mm | 3 | GLB, all checks pass |
 | [vestax-typhoon](vestax-typhoon/MODEL-BRIEF.md) | Vestax Typhoon | 34 / 101 | 83 | 269 / 26 | 45 (45) | 1 pictures, 0.34 mm | 7 | GLB, then the label check stops at Machined record |
 | [vestax-vci-380](vestax-vci-380/MODEL-BRIEF.md) | Vestax VCI-380 | 51 / 177 | 108 | 282 / 62 | 20 (10) | none | 8 | GLB, then the label check stops at Machined record |
 | [yaeltex-custom](yaeltex-custom/MODEL-BRIEF.md) | Yaeltex Turn (custom MIDI controllers) | 19 / 302 | 147 | 118 / 14 | 338 (0) | none | 2 | GLB, all checks pass |
+| [zomo-mc-1000](zomo-mc-1000/MODEL-BRIEF.md) | Zomo MC-1000 | 39 / 119 | 57 | 158 / 17 | 44 (14) | 4 pictures, 0.28 mm | 9 | GLB, all checks pass |
 
 ## Pieces that several units share
 
@@ -162,20 +189,24 @@ The maker's part number is the same, so model the piece once.
 | 100-SXMK2-3155 | Master level window | pioneer-dj-ddj-rx (`meter_lens_master`), pioneer-dj-ddj-sx3 (`meter_lens_master`) |
 | 100-SXMK2-3157 | Channel, sampler and crossfader cap | pioneer-dj-ddj-rx (`fader_cap`), pioneer-dj-ddj-sx3 (`fader_cap`) |
 | 100-SXMK2-3160A | CAPTURE key | pioneer-dj-ddj-rx (`key_capture`), pioneer-dj-ddj-sx3 (`key_slot`) |
-| 12058 | RCA socket, gold, white insert (left) | rane-sixty-eight (`rca_white`), rane-sixty-eight (`rca_red`), rane-sixty-four (`rca_white`), rane-sixty-four (`rca_red`), rane-sixty-one (`rca_white`), rane-sixty-one (`rca_red`), rane-sixty-two (`rca_block`), rane-ttm57mkii (`rca_white`), rane-ttm57mkii (`rca_red`) |
+| 12058 | RCA socket, gold, white insert (left) | rane-mp2014 (`rca_white`), rane-mp2014 (`rca_red`), rane-mp2014 (`rca_orange`), rane-mp2015 (`rca_white`), rane-mp2015 (`rca_red`), rane-sixty-eight (`rca_white`), rane-sixty-eight (`rca_red`), rane-sixty-four (`rca_white`), rane-sixty-four (`rca_red`), rane-sixty-one (`rca_white`), rane-sixty-one (`rca_red`), rane-sixty-two (`rca_block`), rane-ttm57mkii (`rca_white`), rane-ttm57mkii (`rca_red`) |
 | 12773 | Small fader cap (CUE) | rane-ttm57mkii (`cue_cap`), rane-ttm57sl (`cue_cap`) |
 | 13448 | Push encoder cap, small, black, no mark | rane-sixty-eight (`knob_encoder`), rane-ttm57sl (`encoder_knob`) |
+| 14778 | Small knob, 13.5 mm, knurled, aluminium cap | rane-mp2014 (`knob_small`), rane-mp2014 (`knob_source`), rane-mp2015 (`knob_small`) |
+| 14779 | Medium knob, 18.5 mm, knurled, aluminium cap | rane-mp2014 (`knob_medium`), rane-mp2015 (`knob_medium`) |
+| 14780 | Big knob, 23 mm, knurled, aluminium cap | rane-mp2014 (`knob_big`), rane-mp2015 (`knob_large`) |
 | 15527 | Joystick cap (BEAT) | rane-sixty-four (`joystick`), rane-sixty-one (`joystick`), rane-ttm57mkii (`joystick`), rane-ttm57sl (`joystick`) |
-| 16924 | Headphones socket 3.5 mm, metal nose | rane-sixty-eight (`phones_mini`), rane-sixty-four (`phones_mini`), rane-sixty-two (`phones_small`), rane-ttm57mkii (`phones_mini`) |
+| 16924 | Headphones socket 3.5 mm | rane-mp2014 (`phones_mini`), rane-sixty-eight (`phones_mini`), rane-sixty-four (`phones_mini`), rane-sixty-two (`phones_small`), rane-ttm57mkii (`phones_mini`) |
 | 17375 | Fader cap (four channel faders and the crossfader) | rane-sixty-four (`fader_cap`), rane-sixty-one (`fader_cap`), rane-ttm57sl (`fader_cap`) |
 | 17376 | Fader cap (four channel faders and the crossfader) | rane-sixty-four (`fader_cap`), rane-ttm57mkii (`fader_cap`), rane-ttm57sl (`fader_cap`) |
 | 17380 | Fader cap (four channel faders and the crossfader) | rane-sixty-four (`fader_cap`), rane-sixty-one (`fader_cap`), rane-ttm57mkii (`fader_cap`), rane-ttm57sl (`fader_cap`) |
-| 17448-R | USB type B socket, orange insert | rane-sixty-eight (`usb_b`), rane-sixty-four (`usb_b`), rane-sixty-two (`usb_b`), rane-ttm57mkii (`usb_b`) |
-| 17540 | Rubber foot | rane-sixty-eight (`foot`), rane-sixty-four (`foot`), rane-sixty-one (`foot`), rane-sixty-two (`foot`), rane-ttm57mkii (`foot`) |
+| 17448-R | USB type B socket | rane-mp2014 (`usb_b`), rane-seventy-two (`usb_b`), rane-sixty-eight (`usb_b`), rane-sixty-four (`usb_b`), rane-sixty-two (`usb_b`), rane-ttm57mkii (`usb_b`) |
+| 17540 | Rubber foot | rane-mp2014 (`foot`), rane-mp2015 (`foot`), rane-sixty-eight (`foot`), rane-sixty-four (`foot`), rane-sixty-one (`foot`), rane-sixty-two (`foot`), rane-ttm57mkii (`foot`) |
+| 17997 | Black plastic nut of the booth sockets | rane-mp2014 (`jack_nut`), rane-ttm57mkii (`jack_nut`) |
 | 18569 | Encoder knob, 11 mm, no pointer | rane-sixty-four (`encoder_knob`), rane-ttm57mkii (`encoder`) |
-| 19071 | Power inlet with rocker switch, lying on its side | rane-sixty-eight (`power_inlet`), rane-sixty-four (`power_inlet`), rane-sixty-one (`power_inlet`), rane-sixty-two (`inlet`), rane-ttm57mkii (`power_inlet`) |
+| 19071 | Power inlet with rocker switch | rane-mp2014 (`power_inlet`), rane-sixty-eight (`power_inlet`), rane-sixty-four (`power_inlet`), rane-sixty-one (`power_inlet`), rane-sixty-two (`inlet`), rane-ttm57mkii (`power_inlet`) |
 | 19176 | OLED module 1.54 in under the lens | rane-sixty-four (`oled`), rane-sixty-two (`display_bezel`) |
-| 19208 | Phono ground post: hub, neck and knurled nut | rane-sixty-eight (`ground_post`), rane-sixty-four (`ground_post`), rane-sixty-one (`ground_post`), rane-sixty-two (`ground_post`), rane-ttm57mkii (`ground_post`), rane-ttm57sl (`ground_post`) |
+| 19208 | Phono ground post | rane-mp2014 (`ground_post`), rane-mp2015 (`ground_post`), rane-sixty-eight (`ground_post`), rane-sixty-four (`ground_post`), rane-sixty-one (`ground_post`), rane-sixty-two (`ground_post`), rane-ttm57mkii (`ground_post`), rane-ttm57sl (`ground_post`) |
 | 19563 | SOURCE knob, black, oval grip | rane-sixty-four (`knob_source`), rane-sixty-one (`knob_source`), rane-sixty-two (`knob_source`), rane-ttm57mkii (`knob_source`) |
 | 19595 | Contour lever: bare lever of a 20 mm slide pot, no cap | rane-sixty-four (`contour_lever`), rane-sixty-one (`slider_lever`), rane-sixty-one (`slider_lever_marked`), rane-ttm57mkii (`slider_lever`) |
 | 19637 | Joystick cap (BEAT) | rane-sixty-four (`joystick`), rane-sixty-one (`joystick`), rane-sixty-two (`joystick`), rane-ttm57mkii (`joystick`) |
@@ -191,15 +222,19 @@ The maker's part number is the same, so model the piece once.
 | 20161 | Knob, medium grip, light grey core | rane-sixty-four (`knob_medium`), rane-sixty-one (`knob_medium`), rane-sixty-two (`knob_level`) |
 | 20162 | Knob, large grip, blue core (FILTER, DEPTH) | rane-sixty-four (`knob_large`), rane-sixty-one (`knob_large`), rane-sixty-two (`knob_filter`) |
 | 20163 | Encoder knob, 11 mm, no pointer | rane-sixty-four (`encoder_knob`), rane-sixty-two (`encoder`), rane-ttm57mkii (`encoder`) |
-| 20259 | Panel screw, M3 x 5 flat head | rane-sixty-four (`panel_screw`), rane-sixty-four (`fader_panel_screw`), rane-sixty-one (`panel_screw`), rane-sixty-two (`screw_top`), rane-ttm57mkii (`panel_screw`) |
+| 20259 | Panel screw, M3 flat head | rane-mp2014 (`panel_screw`), rane-mp2015 (`panel_screw`), rane-sixty-four (`panel_screw`), rane-sixty-four (`fader_panel_screw`), rane-sixty-one (`panel_screw`), rane-sixty-two (`screw_top`), rane-ttm57mkii (`panel_screw`) |
 | 20641-A | Magnetic crossfader unit: two end blocks, two rods, carrier, circuit board | rane-sixty-eight (`mag_fader`), rane-sixty-one (`fader_cap`), rane-sixty-two (`fader_lever`), rane-ttm57mkii (`fader_cap`), rane-ttm57sl (`fader_cap`) |
 | 20930 | Fader cap (four channel faders and the crossfader) | rane-sixty-four (`fader_cap`), rane-sixty-one (`fader_cap`), rane-sixty-two (`fader_cap`), rane-ttm57mkii (`fader_cap`) |
 | 21006 | Milky key 0.45 x 0.25 in, lit from below | rane-sixty-four (`key`), rane-sixty-one (`key`), rane-sixty-two (`key_small`) |
 | 21007 | Milky key 0.45 x 0.45 in, lit from below | rane-sixty-four (`key_square`), rane-sixty-two (`key_square`) |
+| 2122 | Push switch in the rear wall | rane-mp2014 (`push_button`), rane-ttm57mkii (`push_button`) |
 | 21278 | Slide pot of a channel fader, 45 mm, under the slot | rane-sixty-eight (`slide_pot`), rane-sixty-four (`fader_cap`) |
 | 21699 | Milky key 0.45 x 0.25 in, lit from below | rane-sixty-four (`key`), rane-sixty-one (`key`), rane-sixty-two (`key_small`) |
+| 21996 | Big knob, 23 mm, knurled, aluminium cap | rane-mp2014 (`knob_big`), rane-mp2014 (`knob_medium`), rane-mp2014 (`knob_small`), rane-mp2015 (`pot_nut`) |
+| 22112 | Lit square key, milky white | rane-mp2014 (`key_white`), rane-mp2015 (`key`) |
+| 22113 | Lit square key, milky white | rane-mp2014 (`key_white`), rane-mp2015 (`key`) |
 | 3088 | Nickel hex nut of the 1/4 in sockets | rane-sixty-eight (`jack_nut`), rane-sixty-four (`jack_nut`), rane-sixty-two (`jack_nut`), rane-ttm57sl (`jack_nut`) |
-| 4734 | Countersunk screw, black, cross recess | rane-sixty-eight (`flat_screw`), rane-ttm57mkii (`panel_screw`), rane-ttm57sl (`small_screw`), rane-ttm57sl (`front_screw`) |
+| 4734 | Panel screw, M3 flat head | rane-mp2014 (`panel_screw`), rane-sixty-eight (`flat_screw`), rane-ttm57mkii (`panel_screw`), rane-ttm57sl (`small_screw`), rane-ttm57sl (`front_screw`) |
 | 602-BTB3012-446B | Black screw of the cord hook | pioneer-dj-ddj-sx (`screw_hook`), pioneer-dj-ddj-sx3 (`screw_hook`) |
 | 602-HP1010K-181 | Screw of the USB socket | pioneer-dj-ddj-rx (`screw_usb`), pioneer-dj-ddj-sx3 (`screw_usb`) |
 | 602-HP1010K-182 | Cross-head screw of the top panel, in a dished hole | pioneer-dj-ddj-sr (`screw_plate`), pioneer-dj-ddj-sx (`screw_m3`), pioneer-dj-ddj-sx3 (`screw_top`) |
@@ -207,7 +242,7 @@ The maker's part number is the same, so model the piece once.
 | 602-MP3-324 | Screw of the front and rear panel | pioneer-dj-ddj-sx (`screw_wall`), pioneer-dj-ddj-sx3 (`screw_wall`) |
 | 602-PTP3012-571 | Long cross-head screw of the bottom | pioneer-dj-ddj-sr (`screw_bottom`), pioneer-dj-ddj-sx (`screw_bottom`), pioneer-dj-ddj-sx3 (`screw_bottom`) |
 | 612-S1-445 | Rubber foot mat | pioneer-dj-ddj-sr (`foot`), pioneer-dj-ddj-sx (`foot`), pioneer-dj-ddj-sx3 (`foot`) |
-| 681 | Hex nut of the 1/4 in headphones socket | rane-sixty-eight (`phones_nut`), rane-sixty-four (`nut_38`), rane-sixty-two (`jack_nut`), rane-ttm57mkii (`hex_nut`) |
+| 681 | Bright hexagon nut and washer of the 1/4 in headphone sockets | rane-mp2014 (`hex_nut`), rane-sixty-eight (`phones_nut`), rane-sixty-four (`nut_38`), rane-sixty-two (`jack_nut`), rane-ttm57mkii (`hex_nut`) |
 | 704-S1MK2-A962 | Performance pad | pioneer-dj-ddj-rx (`pad`), pioneer-dj-ddj-sx3 (`pad`) |
 | 7473 | 1/4 in socket, black plastic with a threaded nose | rane-sixty-eight (`jack_quarter`), rane-sixty-four (`jack_quarter`), rane-sixty-two (`phones_big`), rane-ttm57sl (`jack_quarter`) |
 | 8957 | Foam washer under the joystick | rane-sixty-four (`foam_washer`), rane-sixty-one (`foam_washer`), rane-ttm57mkii (`foam_washer`) |
@@ -345,6 +380,7 @@ The maker's part number is the same, so model the piece once.
 | PT11106163 | Channel fader and crossfader cap | numark-ns6 (`cap_mixer`), numark-ns6ii (`fader_cap`), numark-ns7 (`fader_cap`), numark-ns7ii (`cap_fader`) |
 | PT11106178 | Slide switch PC / LINE | numark-ns6 (`switch_top`), numark-ns6 (`switch_start`), numark-ns6 (`switch_slide`), numark-ns7 (`mix_cap`) |
 | PT11106782 | PARAMETER encoder knob | denon-dj-prime-4-g2 (`knob_param`), denon-dj-prime-go (`knob_browse`) |
+| PT1210614 | Square lit key (TOUCH FX, SHIFT) | rane-seventy-two (`key_square`), rane-twelve (`key_cap`) |
 | RU111061502 | Big key, legend lit cool white | numark-ns7 (`key_big_white`), numark-ns7 (`key_big_red`), numark-ns7ii (`key_play`) |
 | RU111061701 | Small key, legend lit red | numark-ns7 (`key_small_red`), numark-ns7ii (`key_bend`) |
 | RU111063001 | Small key, legend lit red | numark-ns7 (`key_small_red`), numark-ns7ii (`key_browse`) |

@@ -1,0 +1,3533 @@
+{
+ "schema": "parts/2.0",
+ "id": "mixars-duo-mkii",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_tray",
+   "name": "Case: bottom, both ends and rear wall",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 263.6, "c": "drw", "src": "MFR", "tol": 0.5},
+    "d": {"v": 326.6, "c": "photo", "src": "MK2", "tol": 1.0, "how": "rear wall to the sunk strip behind the front panel"},
+    "h": {"v": 80.4, "c": "drw", "src": "MFR", "tol": 0.5, "how": "case bottom to the underside of the plate"}
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet for such a case; no cut edge can be measured"},
+    "fold_r": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.6, "how": "lower corners on the rear photo"},
+    "rear_notch_w": {"v": 18.6, "c": "drw", "src": "MFR", "tol": 0.5, "how": "two shallow notches in the top edge of the rear wall"},
+    "rear_notch_h": {"v": 1.4, "c": "drw", "src": "MFR", "tol": 0.5, "how": "below the plate"},
+    "rear_notch_x": [{"v": 51.6, "c": "drw", "src": "MFR", "tol": 0.5}, {"v": 212.2, "c": "drw", "src": "MFR", "tol": 0.5}],
+    "dish_dia": {"v": 10.35, "c": "drw", "src": "MFR", "tol": 0.3, "how": "pressed dish round the large screws"},
+    "dish_deep": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "read from its shade"},
+    "side_screw_y": [
+     {"v": 318.6, "c": "photo", "src": "MK2", "tol": 1.0, "how": "dished screw in the end"},
+     {"v": 173.5, "c": "photo", "src": "MK2", "tol": 1.0, "how": "dished screw in the end"},
+     {"v": 27.2, "c": "photo", "src": "MK2", "tol": 1.0, "how": "dished screw in the end"}
+    ],
+    "side_screw_z": {"v": 73.4, "c": "photo", "src": "MK2", "tol": 0.8, "how": "dished screws above the desk"},
+    "strip_w": {"v": 5.0, "c": "photo", "src": "MK2", "tol": 0.8, "how": "sunk strip between side wall and front panel"},
+    "strip_deep": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "read from its shade: one sheet"},
+    "hole_dia": {"v": 4.05, "c": "drw", "src": "MFR", "tol": 0.5, "how": "two open holes over the XLR sockets"},
+    "hole_x": [{"v": 174.35, "c": "drw", "src": "MFR", "tol": 0.5}, {"v": 209.49, "c": "drw", "src": "MFR", "tol": 0.5}],
+    "hole_z": {"v": 58.09, "c": "drw", "src": "MFR", "tol": 0.5, "how": "above the desk"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.5,
+    "base": "case bottom, 3.2 above the desk; x and y from the middle of the top plate",
+    "solids": [
+     {
+      "pts": [
+       [-131.8, 80.4], [-131.8, 1.8], [-131.739, 1.334], [-131.559, 0.9], [-131.273, 0.527], [-130.9, 0.241], [-130.466, 0.061], [-130.0, 0.0], [130.0, 0.0],
+       [130.466, 0.061], [130.9, 0.241], [131.273, 0.527], [131.559, 0.9], [131.739, 1.334], [131.8, 1.8], [131.8, 80.4], [130.6, 80.4], [130.6, 1.8], [130.554, 1.57],
+       [130.424, 1.376], [130.23, 1.246], [130.0, 1.2], [-130.0, 1.2], [-130.23, 1.246], [-130.424, 1.376], [-130.554, 1.57], [-130.6, 1.8], [-130.6, 80.4]
+      ],
+      "d": 326.6,
+      "at": [0, -9.55, 0]
+     },
+     {"box": [261.0, 1.2, 79.8], "at": [0, -172.25, 0.6]},
+     {"box": [1.2, 10.0, 79.0], "at": [130.0, 156.75, 1.2]},
+     {"box": [1.2, 10.0, 79.0], "at": [-130.0, 156.75, 1.2]},
+     {"cyl": [4.4, 4], "at": [130.0, 156.25, 1.2], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.4, 4], "at": [-130.0, 156.25, 1.2], "axis": [-1, 0, 0], "cut": true},
+     {"box": [18.6, 4, 1.45], "at": [-80.9, -172.85, 79.0], "cut": true},
+     {"box": [18.6, 4, 1.45], "at": [79.7, -172.85, 79.0], "cut": true},
+     {"cyl": [4.05, 6], "at": [41.85, -169.85, 54.89], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [4.05, 6], "at": [76.99, -169.85, 54.89], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [106.84, -172.05, 70.1], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [-0.56, -172.05, 70.1], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [-107.97, -172.05, 70.1], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [131.0, 144.85, 70.2], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [131.0, -0.25, 70.2], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [131.0, -146.55, 70.2], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [-131.0, 144.85, 70.2], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [-131.0, -0.25, 70.2], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0, 0], [3.4, 0], [5.17, 0.8], [5.17, 1.4], [0, 1.4], [0, 0]], "at": [-131.0, -146.55, 70.2], "axis": [-1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet, painted",
+   "colour": "#1b1b1d",
+   "finish": "satin black, very fine grain",
+   "detail": [
+    "One tray: bottom, two ends and rear wall, the long lower edges rounded.",
+    "The front panel is its own piece and turns the corner: 14.7 mm behind the front it ends at a sunk strip 5 mm wide that runs down both ends, with a small half-round notch at its foot; behind the strip the side wall begins.",
+    "Three large screws sit in pressed dishes along the top of the rear wall and three along the top of each end.",
+    "Two shallow notches in the top edge of the rear wall, bright metal shows in them.",
+    "Two open 4 mm holes over the XLR sockets."
+   ],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "rear wall: outline, screws, holes",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "rear wall straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "right end with seam and dished screws",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {"source": "MK2M", "url": "https://mixars.com/wp-content/uploads/2017/07/duomkii.png", "shows": "right end", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "MK2R",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png",
+     "shows": "rear wall of the MKII",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn.shopify.com/s/files/1/0054/9466/9382/products/03_1.jpg?v=1583949907",
+     "shows": "left end: plain, seen small",
+     "found_on": "https://musicredone.com/products/decksaver-ds-pc-duo"
+    }
+   ],
+   "build": [
+    "Pull the U outline along the depth, close it with the rear wall.",
+    "Press the dishes, cut notches and holes.",
+    "Set the 5 mm strip behind the front panel one sheet deeper and cut the notch at its foot."
+   ],
+   "unknown": ["openings, screws and labels in the bottom", "left end was seen on one small picture only: built as the mirror image of the right one", "real sheet thickness"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front panel, turned round both corners",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 263.6, "c": "drw", "src": "MFR", "tol": 0.5},
+    "d": {"v": 14.7, "c": "photo", "src": "MK2", "tol": 0.7, "how": "the front panel turns the corner and runs this far along each end"},
+    "h": {"v": 80.4, "c": "drw", "src": "MFR", "tol": 0.5}
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet for such a case; no cut edge can be measured"},
+    "slot_w": {"v": 17.1, "c": "drw", "src": "MFR", "tol": 0.3, "how": "slit under the plate, left and right"},
+    "slot_h": {"v": 1.0, "c": "drw", "src": "MFR", "tol": 0.4, "how": "height of the slit"},
+    "slot_leg": {"v": 2.6, "c": "drw", "src": "MFR", "tol": 0.5, "how": "its two ends turn down"},
+    "slot_x": [{"v": 25.3, "c": "drw", "src": "MFR", "tol": 0.5}, {"v": 240.35, "c": "drw", "src": "MFR", "tol": 0.5}],
+    "lower_corner": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "both lower corners are cut off at 45 degrees"},
+    "seam_y": {"v": 332.5, "c": "photo", "src": "MK2", "tol": 0.7, "how": "rear edge of the turned part"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.5,
+    "base": "case bottom, 3.2 above the desk; y from the middle of the flanges",
+    "solids": [
+     {"pts": [[-130.6, 0], [130.6, 0], [131.8, 1.2], [131.8, 80.4], [-131.8, 80.4], [-131.8, 1.2]], "d": 1.2, "at": [0, 6.75, 0]},
+     {"box": [1.2, 13.52, 79.2], "at": [131.2, -0.59, 1.2]},
+     {"box": [1.2, 13.52, 79.2], "at": [-131.2, -0.59, 1.2]},
+     {"box": [17.1, 4, 1.0], "at": [-107.2, 7, 79.0], "cut": true},
+     {"box": [17.1, 4, 1.0], "at": [107.85, 7, 79.0], "cut": true},
+     {"box": [1.1, 4, 2.2], "at": [-99.2, 7, 77.4], "cut": true},
+     {"box": [1.1, 4, 2.2], "at": [-115.2, 7, 77.4], "cut": true},
+     {"box": [1.1, 4, 2.2], "at": [115.85, 7, 77.4], "cut": true},
+     {"box": [1.1, 4, 2.2], "at": [99.85, 7, 77.4], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet, painted",
+   "colour": "#1b1b1d",
+   "finish": "satin black, very fine grain, white printing",
+   "detail": [
+    "Two long slits right under the top plate, left and right, their ends turn down: the hooks of the plate sit in them.",
+    "It turns the corner with a sharp edge and ends 14.7 mm behind the front.",
+    "One pan head screw on each turned-in end holds it to the case."
+   ],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "outline, slits, holes",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "right corner, seam and slit",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg",
+     "shows": "slit and front edge close up",
+     "found_on": "https://mixars.com/product/cut/"
+    }
+   ],
+   "build": ["Sheet with two flanges of 14.7 mm.", "Cut the slits.", "Openings behind the controls are hidden by them."],
+   "unknown": ["how the slits and the plate hook together"],
+   "used_for": ["front_panel"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate with all printing",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 265.0, "c": "pub", "src": "SPEC", "how": "width of the top plate"},
+    "d": {"v": 347.5, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "the plate alone: drawn 347.4 to 347.55; the published 369 counts the ground posts and the front knobs"},
+    "h": {"v": 1.8, "c": "photo", "src": "MK2", "tol": 0.3, "how": "edge: 1.5 to 1.75 on two pictures, 2.0 as drawn"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.8, "how": "upright corners"},
+    "edge_r": {"v": 0.4, "c": "photo", "src": "LMQ", "tol": 0.2, "how": "upper edge, a thin bright line"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet, painted and printed",
+   "colour": "#232325",
+   "finish": "satin black, very fine grain; the middle field smoother and glossier; white and blue printing",
+   "detail": [
+    "Lies on the case like a lid and stands 0.3 to 0.7 mm over it on all four sides.",
+    "The middle field, x 104.4 to 160.6 from the rear edge to y 292, is print: no step, but it mirrors the light differently."
+   ],
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "grain, gloss field and printing on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "straight from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "MK2TOP",
+     "url": "https://r2.gear4music.com/media/28/288572/1200/preview.jpg",
+     "shows": "the same on the MKII",
+     "found_on": "https://www.gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-MK2-2-Channel-Scratch-Mixer/23ON"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg",
+     "shows": "surface and edge close up",
+     "found_on": "https://mixars.com/product/cut/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "edge from the right",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Rounded plate.", "Cut one opening for every control.", "Print the middle field first, then lines and words."],
+   "unknown": ["depth of its fold, if there is one"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 20.2, "c": "drw", "src": "MFR", "tol": 0.5, "how": "both front feet"}, "h": {"v": 3.2, "c": "drw", "src": "MFR", "tol": 0.5, "how": "foot"}},
+   "dims": {"edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for a flat foot"}},
+   "profile": {"kind": "revolve", "c": "drw", "src": "MFR", "tol": 0.3, "base": "the desk", "rz": [[0, 0], [9.6, 0], [10.1, 0.5], [10.1, 3.2], [0, 3.2]]},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#0e0e0f",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "two feet in the front view",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "both front feet from the front",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2M",
+     "url": "https://mixars.com/wp-content/uploads/2017/07/duomkii.png",
+     "shows": "dark under the case",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    }
+   ],
+   "build": ["Flat disc."],
+   "unknown": ["round or square: only seen from the front", "its screw"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Screw of the top plate",
+   "kind": "screw",
+   "count": 13,
+   "size": {"dia": {"v": 5.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "head"}, "h": {"v": 6.3, "c": "est", "src": null, "tol": 2, "how": "head and thread"}},
+   "dims": {
+    "head_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.5, "how": "usual for this head; read from its shade"},
+    "cross_w": {"v": 3.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "cross"},
+    "thread_len": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "not visible"},
+    "opening_dia": {"v": 6.7, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "dark ring round the head"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "tip of the thread",
+    "solids": [
+     {"rz": [[0, 0], [1.1, 0.4], [1.45, 0.9], [1.45, 4.5], [2.9, 6.0], [2.9, 6.15], [0, 6.3]]},
+     {"rz": [[2.8, 4.8], [3.33, 4.8], [3.33, 5.75], [2.8, 5.75]], "colour": "#070708"},
+     {"box": [3.3, 0.8, 1.3], "at": [0, 0, 5.0], "cut": true},
+     {"box": [0.8, 3.3, 1.3], "at": [0, 0, 5.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black zinc",
+   "colour": "#1a1a1c",
+   "finish": "satin black, cross recess",
+   "detail": ["Flat head in a countersunk hole: a dark ring shows round it, the head ends about level with the plate."],
+   "references": [
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "all thirteen",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "crosses and dark rings",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "four of them close up", "found_on": "https://mixars.com/product/cut/"}
+   ],
+   "build": ["Turn the head, cut the cross."],
+   "unknown": ["screw type and length"],
+   "used_for": [
+    "panel_screw_1",
+    "panel_screw_2",
+    "panel_screw_3",
+    "panel_screw_4",
+    "panel_screw_5",
+    "panel_screw_6",
+    "panel_screw_7",
+    "panel_screw_8",
+    "panel_screw_9",
+    "panel_screw_10",
+    "panel_screw_11",
+    "panel_screw_12",
+    "panel_screw_13"
+   ]
+  },
+  {
+   "id": "wall_screw",
+   "name": "Pan head screw, front and rear",
+   "kind": "screw",
+   "count": 31,
+   "size": {"dia": {"v": 6.35, "c": "drw", "src": "MFR", "tol": 0.3, "how": "head"}, "h": {"v": 7.9, "c": "est", "src": null, "tol": 2, "how": "head and thread"}},
+   "dims": {
+    "head_h": {"v": 1.9, "c": "est", "src": null, "tol": 0.5, "how": "usual for this head; read from its shade"},
+    "cross_w": {"v": 3.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "cross"},
+    "thread_len": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "tip of the thread",
+    "solids": [
+     {"rz": [[0, 0], [1.1, 0.4], [1.45, 0.9], [1.45, 6.0], [3.075, 6.0], [3.175, 6.285], [3.08, 6.855], [2.54, 7.52], [1.587, 7.843], [0, 7.9]]},
+     {"box": [3.6, 0.8, 1.3], "at": [0, 0, 6.6], "cut": true},
+     {"box": [0.8, 3.6, 1.3], "at": [0, 0, 6.6], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black zinc",
+   "colour": "#1a1a1c",
+   "finish": "satin black, cross recess",
+   "detail": ["A round pan head with a cross recess, it shines a little."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "twelve in the front",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "the ones in the rear",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross."],
+   "unknown": ["screw type and length"],
+   "used_for": [
+    "front_screw_1",
+    "front_screw_2",
+    "front_screw_3",
+    "front_screw_4",
+    "front_screw_5",
+    "front_screw_6",
+    "front_screw_7",
+    "front_screw_8",
+    "front_screw_9",
+    "front_screw_10",
+    "front_screw_11",
+    "front_screw_12",
+    "rear_screw_1",
+    "rear_screw_2",
+    "rear_screw_3",
+    "rear_screw_4",
+    "rear_screw_5",
+    "rear_screw_6",
+    "rear_screw_7",
+    "rear_screw_8",
+    "rear_screw_9",
+    "rear_screw_10",
+    "rear_screw_11",
+    "rear_screw_12",
+    "rear_screw_13",
+    "rear_screw_14",
+    "rear_screw_15",
+    "rear_screw_16",
+    "rear_screw_17",
+    "corner_screw_right",
+    "corner_screw_left"
+   ]
+  },
+  {
+   "id": "dish_screw",
+   "name": "Large screw in a pressed dish",
+   "kind": "screw",
+   "count": 9,
+   "size": {"dia": {"v": 6.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "head"}, "h": {"v": 7.9, "c": "est", "src": null, "tol": 2, "how": "head and thread"}},
+   "dims": {
+    "head_h": {"v": 1.9, "c": "est", "src": null, "tol": 0.5, "how": "usual for this head; read from its shade"},
+    "cross_w": {"v": 3.8, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "cross"},
+    "thread_len": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "tip of the thread",
+    "solids": [
+     {"rz": [[0, 0], [1.1, 0.4], [1.45, 0.9], [1.45, 6.0], [3.2, 6.0], [3.3, 6.285], [3.201, 6.855], [2.64, 7.52], [1.65, 7.843], [0, 7.9]]},
+     {"box": [3.8, 0.8, 1.3], "at": [0, 0, 6.6], "cut": true},
+     {"box": [0.8, 3.8, 1.3], "at": [0, 0, 6.6], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black zinc",
+   "colour": "#1a1a1c",
+   "finish": "satin black, cross recess",
+   "detail": ["The head sinks into a round dish of 10.35 mm that is pressed into the sheet."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "three in the rear wall",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "dish and screw straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "three in the right end",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "the same, second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Turn the head, cut the cross."],
+   "unknown": ["screw type and length"],
+   "used_for": [
+    "dish_screw_rear_1",
+    "dish_screw_rear_2",
+    "dish_screw_rear_3",
+    "dish_screw_right_1",
+    "dish_screw_right_2",
+    "dish_screw_right_3",
+    "dish_screw_left_1",
+    "dish_screw_left_2",
+    "dish_screw_left_3"
+   ]
+  },
+  {
+   "id": "screw_small",
+   "name": "Small screw beside the USB B socket",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 3.72, "c": "drw", "src": "MFR", "tol": 0.5, "how": "head"}, "h": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "length not visible"}},
+   "dims": {"head_h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual for this size"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.3,
+    "base": "tip of the thread",
+    "solids": [
+     {"rz": [[0, 0], [0.9, 0.5], [0.9, 5.0], [1.86, 5.0], [1.8, 5.5], [1.2, 5.9], [0, 6.0]]},
+     {"box": [2.2, 0.5, 0.8], "at": [0, 0, 5.2], "cut": true},
+     {"box": [0.5, 2.2, 0.8], "at": [0, 0, 5.2], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black zinc",
+   "colour": "#1a1a1c",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Turn the head, cut the cross."],
+   "unknown": ["type and length"],
+   "used_for": ["rear_screw_usb"]
+  },
+  {
+   "id": "knob_grey",
+   "name": "Knob, small, grey foot",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 16.4, "c": "photo", "src": "REAR", "tol": 0.7, "how": "coloured foot; 17.4 as drawn from above"},
+    "h": {"v": 18.35, "c": "photo", "src": "MK2", "tol": 0.6, "how": "pointer; the flat top ends at 18.0: 18.1 and 17.2 in two solved pictures, 18.35 as drawn"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.0, "c": "est", "src": null, "tol": 3, "how": "hidden under the foot"},
+    "foot_h": {"v": 2.3, "c": "drw", "src": "MFR", "tol": 0.3, "how": "coloured cone"},
+    "body_dia_bottom": {"v": 13.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "at 2.6; 13.5 on the drawing"},
+    "body_dia_top": {"v": 11.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "at 16.6"},
+    "top_dia": {"v": 11.0, "c": "photo", "src": "MK2", "tol": 0.5, "how": "the flat top is nearly as wide as the body"},
+    "top_edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "small round edge"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "LMQ", "tol": 1, "how": "counted from their spacing of 28 to 30 degrees; the pointer takes the place of one"},
+    "flute_from": {"v": 3.4, "c": "drw", "src": "MFR", "tol": 0.3, "how": "round lower ends"},
+    "flute_w": {"v": 1.9, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "one groove"},
+    "flute_deep": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "read from the scalloped top edge"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "line on the flank; 1.1 on the top"},
+    "pointer_up": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "line above the flat top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "base": "printed face; the pointer points to the rear at rotation 0",
+    "solids": [
+     {"rz": [[0, 1.6], [6.65, 1.6], [6.7, 2.6], [6.55, 5.0], [6.25, 9.0], [5.95, 13.0], [5.7, 16.6], [5.6, 17.6], [5.3, 18.0], [0, 18.0]]},
+     {"cyl": [2.0, 20], "at": [3.55, -6.149, 3.6], "axis": [-0.038, 0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [6.149, -3.55, 3.6], "axis": [-0.066, 0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [7.1, 0.0, 3.6], "axis": [-0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [6.149, 3.55, 3.6], "axis": [-0.066, -0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [3.55, 6.149, 3.6], "axis": [-0.038, -0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [0.0, 7.1, 3.6], "axis": [0.0, -0.077, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-3.55, 6.149, 3.6], "axis": [0.038, -0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-6.149, 3.55, 3.6], "axis": [0.066, -0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-7.1, 0.0, 3.6], "axis": [0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-6.149, -3.55, 3.6], "axis": [0.066, 0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-3.55, -6.149, 3.6], "axis": [0.038, 0.066, 0.997], "cut": true},
+     {"rz": [[0, 0.1], [8.2, 0.1], [8.1, 0.5], [7.7, 1.0], [6.9, 2.3], [0, 2.3]], "colour": "#8c8c95"},
+     {"box": [1.1, 5.5, 0.4], "at": [0, -2.75, 17.95], "round": 0.15, "colour": "#e8e8e4"},
+     {
+      "pts": [[-6.95, 2.2], [-6.2, 2.2], [-5.4, 16.6], [-5.0, 17.9], [-5.0, 18.35], [-5.5, 18.35], [-5.8, 18.0], [-5.95, 16.6]],
+      "d": 1.3,
+      "turn": 90,
+      "colour": "#e8e8e4"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "slim fluted taper with a coloured foot", "cap_color": "#1a1a1c", "body_color": "#1a1a1c", "skirt_color": "#8c8c95", "line_color": "#e8e8e4"},
+   "material": "plastic, soft satin",
+   "colour": "#1a1a1c",
+   "finish": "satin black, foot in grey",
+   "detail": [
+    "Slim tapering body with 12 places round it: 11 round grooves and the pointer; the grooves end in round tips 3.4 mm over the panel.",
+    "The top is flat and nearly as wide as the body, with a small round edge; the grooves make its outline wavy.",
+    "A raised line runs from the middle of the top over the edge and down the flank to the coloured foot.",
+    "The foot is a cone of another colour."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 301.0, "c": "drw", "src": "MTOP", "tol": 4, "how": "between the two printed end marks at 209.5 and 150.5 degrees"}},
+   "mount": "push fit on the shaft of the pot",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "side outline",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "colours from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII, 11 px per mm",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "MK2R",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png",
+     "shows": "TRIM, MASTER and BOOTH from behind",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    }
+   ],
+   "build": ["Turn body and foot.", "Cut 11 grooves parallel to the flank, 30 degrees apart.", "Lay the raised line over the top and down the flank."],
+   "unknown": ["inside of the knob"],
+   "used_for": ["mic.level", "mic.tone", "ch1.hi", "ch1.mid", "ch1.low", "ch2.hi", "ch2.mid", "ch2.low", "phones.mix", "phones.level", "sampler.level", "out.booth"]
+  },
+  {
+   "id": "knob_white",
+   "name": "Knob, small, white foot (TRIM)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 16.4, "c": "photo", "src": "REAR", "tol": 0.7, "how": "coloured foot; 17.4 as drawn from above"},
+    "h": {"v": 18.35, "c": "photo", "src": "MK2", "tol": 0.6, "how": "pointer; the flat top ends at 18.0: 18.1 and 17.2 in two solved pictures, 18.35 as drawn"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.0, "c": "est", "src": null, "tol": 3, "how": "hidden under the foot"},
+    "foot_h": {"v": 2.3, "c": "drw", "src": "MFR", "tol": 0.3, "how": "coloured cone"},
+    "body_dia_bottom": {"v": 13.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "at 2.6; 13.5 on the drawing"},
+    "body_dia_top": {"v": 11.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "at 16.6"},
+    "top_dia": {"v": 11.0, "c": "photo", "src": "MK2", "tol": 0.5, "how": "the flat top is nearly as wide as the body"},
+    "top_edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "small round edge"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "LMQ", "tol": 1, "how": "counted from their spacing of 28 to 30 degrees; the pointer takes the place of one"},
+    "flute_from": {"v": 3.4, "c": "drw", "src": "MFR", "tol": 0.3, "how": "round lower ends"},
+    "flute_w": {"v": 1.9, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "one groove"},
+    "flute_deep": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "read from the scalloped top edge"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "line on the flank; 1.1 on the top"},
+    "pointer_up": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "line above the flat top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "base": "printed face; the pointer points to the rear at rotation 0",
+    "solids": [
+     {"rz": [[0, 1.6], [6.65, 1.6], [6.7, 2.6], [6.55, 5.0], [6.25, 9.0], [5.95, 13.0], [5.7, 16.6], [5.6, 17.6], [5.3, 18.0], [0, 18.0]]},
+     {"cyl": [2.0, 20], "at": [3.55, -6.149, 3.6], "axis": [-0.038, 0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [6.149, -3.55, 3.6], "axis": [-0.066, 0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [7.1, 0.0, 3.6], "axis": [-0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [6.149, 3.55, 3.6], "axis": [-0.066, -0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [3.55, 6.149, 3.6], "axis": [-0.038, -0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [0.0, 7.1, 3.6], "axis": [0.0, -0.077, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-3.55, 6.149, 3.6], "axis": [0.038, -0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-6.149, 3.55, 3.6], "axis": [0.066, -0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-7.1, 0.0, 3.6], "axis": [0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-6.149, -3.55, 3.6], "axis": [0.066, 0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-3.55, -6.149, 3.6], "axis": [0.038, 0.066, 0.997], "cut": true},
+     {"rz": [[0, 0.1], [8.2, 0.1], [8.1, 0.5], [7.7, 1.0], [6.9, 2.3], [0, 2.3]], "colour": "#e8e8e4"},
+     {"box": [1.1, 5.5, 0.4], "at": [0, -2.75, 17.95], "round": 0.15, "colour": "#e8e8e4"},
+     {
+      "pts": [[-6.95, 2.2], [-6.2, 2.2], [-5.4, 16.6], [-5.0, 17.9], [-5.0, 18.35], [-5.5, 18.35], [-5.8, 18.0], [-5.95, 16.6]],
+      "d": 1.3,
+      "turn": 90,
+      "colour": "#e8e8e4"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "slim fluted taper with a coloured foot", "cap_color": "#1a1a1c", "body_color": "#1a1a1c", "skirt_color": "#e8e8e4", "line_color": "#e8e8e4"},
+   "material": "plastic, soft satin",
+   "colour": "#1a1a1c",
+   "finish": "satin black, foot in white",
+   "detail": [
+    "Slim tapering body with 12 places round it: 11 round grooves and the pointer; the grooves end in round tips 3.4 mm over the panel.",
+    "The top is flat and nearly as wide as the body, with a small round edge; the grooves make its outline wavy.",
+    "A raised line runs from the middle of the top over the edge and down the flank to the coloured foot.",
+    "The foot is a cone of another colour."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 301.0, "c": "drw", "src": "MTOP", "tol": 4, "how": "between the two printed end marks at 209.5 and 150.5 degrees"}},
+   "mount": "push fit on the shaft of the pot",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "side outline",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "colours from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII, 11 px per mm",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "MK2R",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png",
+     "shows": "TRIM, MASTER and BOOTH from behind",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    }
+   ],
+   "build": ["Turn body and foot.", "Cut 11 grooves parallel to the flank, 30 degrees apart.", "Lay the raised line over the top and down the flank."],
+   "unknown": ["inside of the knob"],
+   "used_for": ["ch1.trim", "ch2.trim"]
+  },
+  {
+   "id": "knob_blue",
+   "name": "Knob, small, blue foot and blue line (MASTER)",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.4, "c": "photo", "src": "REAR", "tol": 0.7, "how": "coloured foot; 17.4 as drawn from above"},
+    "h": {"v": 18.35, "c": "photo", "src": "MK2", "tol": 0.6, "how": "pointer; the flat top ends at 18.0: 18.1 and 17.2 in two solved pictures, 18.35 as drawn"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.0, "c": "est", "src": null, "tol": 3, "how": "hidden under the foot"},
+    "foot_h": {"v": 2.3, "c": "drw", "src": "MFR", "tol": 0.3, "how": "coloured cone"},
+    "body_dia_bottom": {"v": 13.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "at 2.6; 13.5 on the drawing"},
+    "body_dia_top": {"v": 11.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "at 16.6"},
+    "top_dia": {"v": 11.0, "c": "photo", "src": "MK2", "tol": 0.5, "how": "the flat top is nearly as wide as the body"},
+    "top_edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "small round edge"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "LMQ", "tol": 1, "how": "counted from their spacing of 28 to 30 degrees; the pointer takes the place of one"},
+    "flute_from": {"v": 3.4, "c": "drw", "src": "MFR", "tol": 0.3, "how": "round lower ends"},
+    "flute_w": {"v": 1.9, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "one groove"},
+    "flute_deep": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "read from the scalloped top edge"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "line on the flank; 1.1 on the top"},
+    "pointer_up": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "line above the flat top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "base": "printed face; the pointer points to the rear at rotation 0",
+    "solids": [
+     {"rz": [[0, 1.6], [6.65, 1.6], [6.7, 2.6], [6.55, 5.0], [6.25, 9.0], [5.95, 13.0], [5.7, 16.6], [5.6, 17.6], [5.3, 18.0], [0, 18.0]]},
+     {"cyl": [2.0, 20], "at": [3.55, -6.149, 3.6], "axis": [-0.038, 0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [6.149, -3.55, 3.6], "axis": [-0.066, 0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [7.1, 0.0, 3.6], "axis": [-0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [6.149, 3.55, 3.6], "axis": [-0.066, -0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [3.55, 6.149, 3.6], "axis": [-0.038, -0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [0.0, 7.1, 3.6], "axis": [0.0, -0.077, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-3.55, 6.149, 3.6], "axis": [0.038, -0.066, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-6.149, 3.55, 3.6], "axis": [0.066, -0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-7.1, 0.0, 3.6], "axis": [0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-6.149, -3.55, 3.6], "axis": [0.066, 0.038, 0.997], "cut": true},
+     {"cyl": [2.0, 20], "at": [-3.55, -6.149, 3.6], "axis": [0.038, 0.066, 0.997], "cut": true},
+     {"rz": [[0, 0.1], [8.2, 0.1], [8.1, 0.5], [7.7, 1.0], [6.9, 2.3], [0, 2.3]], "colour": "#1c72d2"},
+     {"box": [1.1, 5.5, 0.4], "at": [0, -2.75, 17.95], "round": 0.15, "colour": "#1c72d2"},
+     {
+      "pts": [[-6.95, 2.2], [-6.2, 2.2], [-5.4, 16.6], [-5.0, 17.9], [-5.0, 18.35], [-5.5, 18.35], [-5.8, 18.0], [-5.95, 16.6]],
+      "d": 1.3,
+      "turn": 90,
+      "colour": "#1c72d2"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "slim fluted taper with a coloured foot", "cap_color": "#1a1a1c", "body_color": "#1a1a1c", "skirt_color": "#1c72d2", "line_color": "#1c72d2"},
+   "material": "plastic, soft satin",
+   "colour": "#1a1a1c",
+   "finish": "satin black, foot in blue",
+   "detail": [
+    "Slim tapering body with 12 places round it: 11 round grooves and the pointer; the grooves end in round tips 3.4 mm over the panel.",
+    "The top is flat and nearly as wide as the body, with a small round edge; the grooves make its outline wavy.",
+    "A raised line runs from the middle of the top over the edge and down the flank to the coloured foot.",
+    "The foot is a cone of another colour."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 301.0, "c": "drw", "src": "MTOP", "tol": 4, "how": "between the two printed end marks at 209.5 and 150.5 degrees"}},
+   "mount": "push fit on the shaft of the pot",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "side outline",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "colours from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII, 11 px per mm",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "MK2R",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png",
+     "shows": "TRIM, MASTER and BOOTH from behind",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    }
+   ],
+   "build": ["Turn body and foot.", "Cut 11 grooves parallel to the flank, 30 degrees apart.", "Lay the raised line over the top and down the flank."],
+   "unknown": ["inside of the knob"],
+   "used_for": ["out.master"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "Knob on a thin ring, white line (FILTER)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.5, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "thin glossy ring on the panel; 20.3 in the second picture"},
+    "h": {"v": 16.95, "c": "photo", "src": "MK2", "tol": 0.5, "how": "pointer; the flat top ends at 16.6, the same in two solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "hidden under the ring"},
+    "ring_h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "read from its bright edge"},
+    "foot_dia": {"v": 16.8, "c": "photo", "src": "MK2", "tol": 0.6, "how": "black cone; 16.1 in the second picture"},
+    "foot_h": {"v": 2.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "as the small knobs"},
+    "body_dia_bottom": {"v": 14.0, "c": "photo", "src": "MK2", "tol": 0.3, "how": "at 2.6, the same in two solved pictures"},
+    "body_dia_top": {"v": 13.0, "c": "photo", "src": "MK2", "tol": 0.3, "how": "at 15.6, the same in two solved pictures"},
+    "top_dia": {"v": 12.2, "c": "photo", "src": "MK2", "tol": 0.4, "how": "flat top"},
+    "top_edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "small round edge"},
+    "flutes": {"v": 15.0, "c": "photo", "src": "LMQ", "tol": 1, "how": "counted from their spacing of 23 to 24 degrees; the pointer takes the place of one"},
+    "flute_from": {"v": 3.0, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "round lower ends"},
+    "flute_deep": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "read from the scalloped top edge"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "LMQ", "tol": 0.3, "how": "line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "MK2",
+    "tol": 0.4,
+    "base": "printed face; the pointer points to the rear at rotation 0",
+    "solids": [
+     {"rz": [[0, 1.6], [6.95, 1.6], [7.0, 2.6], [6.9, 5.0], [6.75, 9.0], [6.6, 13.0], [6.5, 15.6], [6.4, 16.3], [6.1, 16.6], [0, 16.6]]},
+     {"cyl": [1.7, 20], "at": [2.99, -6.715, 3.6], "axis": [-0.017, 0.038, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [5.462, -4.918, 3.6], "axis": [-0.031, 0.028, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [6.99, -2.271, 3.6], "axis": [-0.04, 0.013, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [7.31, 0.768, 3.6], "axis": [-0.041, -0.004, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [6.365, 3.675, 3.6], "axis": [-0.036, -0.021, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [4.32, 5.946, 3.6], "axis": [-0.024, -0.034, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [1.528, 7.189, 3.6], "axis": [-0.009, -0.041, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-1.528, 7.189, 3.6], "axis": [0.009, -0.041, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-4.32, 5.946, 3.6], "axis": [0.024, -0.034, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-6.365, 3.675, 3.6], "axis": [0.036, -0.021, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-7.31, 0.768, 3.6], "axis": [0.041, -0.004, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-6.99, -2.271, 3.6], "axis": [0.04, 0.013, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-5.462, -4.918, 3.6], "axis": [0.031, 0.028, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-2.99, -6.715, 3.6], "axis": [0.017, 0.038, 0.999], "cut": true},
+     {"rz": [[0, 0.3], [8.4, 0.3], [8.3, 0.8], [7.9, 1.2], [7.1, 2.3], [0, 2.3]], "colour": "#141416"},
+     {"rz": [[0, 0], [10.25, 0], [10.25, 0.25], [10.0, 0.45], [9.6, 0.45], [9.4, 0.3], [0, 0.3]], "colour": "#0d0d0f"},
+     {"box": [1.1, 6.2, 0.4], "at": [0, -3.1, 16.55], "round": 0.15, "colour": "#e8e8e4"},
+     {
+      "pts": [[-7.25, 2.4], [-6.5, 2.4], [-6.1, 15.6], [-5.8, 16.5], [-5.8, 16.95], [-6.3, 16.95], [-6.6, 16.5], [-6.75, 15.6]],
+      "d": 1.2,
+      "turn": 90,
+      "colour": "#e8e8e4"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted taper with a black foot on a thin ring", "cap_color": "#1a1a1c", "body_color": "#1a1a1c", "line_color": "#e8e8e4"},
+   "material": "plastic, soft satin",
+   "colour": "#1a1a1c",
+   "finish": "satin black, glossy ring",
+   "detail": [
+    "Thicker than the small knobs and 1.4 mm lower, with 14 finer grooves and the pointer.",
+    "Flat top nearly as wide as the body.",
+    "The raised line runs from the middle of the top over the edge and down the flank.",
+    "Its black foot stands on a thin glossy ring on the panel."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 301.0, "c": "drw", "src": "MTOP", "tol": 6, "how": "between the printed end marks"}},
+   "mount": "push fit on the shaft",
+   "references": [
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "top and line of a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    }
+   ],
+   "build": ["Turn body, foot and ring.", "Cut 14 grooves parallel to the flank, 24 degrees apart.", "Lay the raised line over the top and down the flank."],
+   "unknown": ["inside of the knob", "whether the thin ring belongs to the knob or lies on the panel"],
+   "used_for": ["ch1.filter", "ch2.filter"]
+  },
+  {
+   "id": "knob_fx",
+   "name": "Knob on a thin ring, blue line (FX1, FX2)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.5, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "thin glossy ring on the panel; 20.3 in the second picture"},
+    "h": {"v": 16.95, "c": "photo", "src": "MK2", "tol": 0.5, "how": "pointer; the flat top ends at 16.6, the same in two solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "hidden under the ring"},
+    "ring_h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "read from its bright edge"},
+    "foot_dia": {"v": 16.8, "c": "photo", "src": "MK2", "tol": 0.6, "how": "black cone; 16.1 in the second picture"},
+    "foot_h": {"v": 2.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "as the small knobs"},
+    "body_dia_bottom": {"v": 14.0, "c": "photo", "src": "MK2", "tol": 0.3, "how": "at 2.6, the same in two solved pictures"},
+    "body_dia_top": {"v": 13.0, "c": "photo", "src": "MK2", "tol": 0.3, "how": "at 15.6, the same in two solved pictures"},
+    "top_dia": {"v": 12.2, "c": "photo", "src": "MK2", "tol": 0.4, "how": "flat top"},
+    "top_edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "small round edge"},
+    "flutes": {"v": 15.0, "c": "photo", "src": "LMQ", "tol": 1, "how": "counted from their spacing of 23 to 24 degrees; the pointer takes the place of one"},
+    "flute_from": {"v": 3.0, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "round lower ends"},
+    "flute_deep": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "read from the scalloped top edge"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "LMQ", "tol": 0.3, "how": "line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "MK2",
+    "tol": 0.4,
+    "base": "printed face; the pointer points to the rear at rotation 0",
+    "solids": [
+     {"rz": [[0, 1.6], [6.95, 1.6], [7.0, 2.6], [6.9, 5.0], [6.75, 9.0], [6.6, 13.0], [6.5, 15.6], [6.4, 16.3], [6.1, 16.6], [0, 16.6]]},
+     {"cyl": [1.7, 20], "at": [2.99, -6.715, 3.6], "axis": [-0.017, 0.038, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [5.462, -4.918, 3.6], "axis": [-0.031, 0.028, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [6.99, -2.271, 3.6], "axis": [-0.04, 0.013, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [7.31, 0.768, 3.6], "axis": [-0.041, -0.004, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [6.365, 3.675, 3.6], "axis": [-0.036, -0.021, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [4.32, 5.946, 3.6], "axis": [-0.024, -0.034, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [1.528, 7.189, 3.6], "axis": [-0.009, -0.041, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-1.528, 7.189, 3.6], "axis": [0.009, -0.041, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-4.32, 5.946, 3.6], "axis": [0.024, -0.034, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-6.365, 3.675, 3.6], "axis": [0.036, -0.021, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-7.31, 0.768, 3.6], "axis": [0.041, -0.004, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-6.99, -2.271, 3.6], "axis": [0.04, 0.013, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-5.462, -4.918, 3.6], "axis": [0.031, 0.028, 0.999], "cut": true},
+     {"cyl": [1.7, 20], "at": [-2.99, -6.715, 3.6], "axis": [0.017, 0.038, 0.999], "cut": true},
+     {"rz": [[0, 0.3], [8.4, 0.3], [8.3, 0.8], [7.9, 1.2], [7.1, 2.3], [0, 2.3]], "colour": "#141416"},
+     {"rz": [[0, 0], [10.25, 0], [10.25, 0.25], [10.0, 0.45], [9.6, 0.45], [9.4, 0.3], [0, 0.3]], "colour": "#0d0d0f"},
+     {"box": [1.1, 6.2, 0.4], "at": [0, -3.1, 16.55], "round": 0.15, "colour": "#1c72d2"},
+     {
+      "pts": [[-7.25, 2.4], [-6.5, 2.4], [-6.1, 15.6], [-5.8, 16.5], [-5.8, 16.95], [-6.3, 16.95], [-6.6, 16.5], [-6.75, 15.6]],
+      "d": 1.2,
+      "turn": 90,
+      "colour": "#1c72d2"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted taper with a black foot on a thin ring", "cap_color": "#1a1a1c", "body_color": "#1a1a1c", "line_color": "#1c72d2"},
+   "material": "plastic, soft satin",
+   "colour": "#1a1a1c",
+   "finish": "satin black, glossy ring",
+   "detail": [
+    "Thicker than the small knobs and 1.4 mm lower, with 14 finer grooves and the pointer.",
+    "Flat top nearly as wide as the body.",
+    "The raised line runs from the middle of the top over the edge and down the flank.",
+    "Its black foot stands on a thin glossy ring on the panel."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 301.0, "c": "drw", "src": "MTOP", "tol": 6, "how": "between the printed end marks"}},
+   "mount": "push fit on the shaft",
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "line of a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Turn body, foot and ring.", "Cut 14 grooves parallel to the flank, 24 degrees apart.", "Lay the raised line over the top and down the flank."],
+   "unknown": ["inside of the knob", "whether the thin ring belongs to the knob or lies on the panel"],
+   "used_for": ["fx1.depth", "fx2.depth"]
+  },
+  {
+   "id": "encoder",
+   "name": "Encoder knob with a hollow top",
+   "kind": "encoder",
+   "count": 3,
+   "size": {
+    "dia": {"v": 20.2, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flange; 20.4 and 20.6 in two solved pictures"},
+    "h": {"v": 18.2, "c": "drw", "src": "MFR", "tol": 0.4, "how": "rim of the hollow top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "hidden under the flange"},
+    "flange_h": {"v": 2.0, "c": "drw", "src": "MFR", "tol": 0.5},
+    "body_dia_bottom": {"v": 16.7, "c": "drw", "src": "MFR", "tol": 0.5, "how": "at 2.6"},
+    "body_dia_top": {"v": 14.95, "c": "drw", "src": "MFR", "tol": 0.5, "how": "at 16.4"},
+    "rim_w": {"v": 1.1, "c": "photo", "src": "MK2", "tol": 0.3, "how": "flat rim round the hollow"},
+    "dish_deep": {"v": 1.1, "c": "photo", "src": "LMQ", "tol": 0.5, "how": "hollow top"},
+    "flutes": {"v": 14.0, "c": "drw", "src": "MFR", "tol": 1, "how": "counted from their spacing of 25.5 degrees"},
+    "flute_from": {"v": 3.4, "c": "drw", "src": "MFR", "tol": 0.3, "how": "round lower ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.35,
+    "base": "printed face",
+    "solids": [
+     {
+      "rz": [
+       [0, 1.6], [8.3, 1.6], [8.35, 2.6], [8.2, 5.0], [7.9, 9.0], [7.65, 13.0], [7.48, 16.4], [7.35, 17.8], [7.05, 18.2], [6.3, 18.2], [5.7, 17.75], [4.4, 17.35],
+       [2.5, 17.1], [0, 17.0]
+      ]
+     },
+     {"cyl": [2.3, 20], "at": [1.947, -8.531, 3.6], "axis": [-0.015, 0.066, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [5.456, -6.841, 3.6], "axis": [-0.042, 0.053, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [7.883, -3.796, 3.6], "axis": [-0.061, 0.029, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [8.75, 0.0, 3.6], "axis": [-0.068, 0.0, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [7.883, 3.796, 3.6], "axis": [-0.061, -0.029, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [5.456, 6.841, 3.6], "axis": [-0.042, -0.053, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [1.947, 8.531, 3.6], "axis": [-0.015, -0.066, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-1.947, 8.531, 3.6], "axis": [0.015, -0.066, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-5.456, 6.841, 3.6], "axis": [0.042, -0.053, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-7.883, 3.796, 3.6], "axis": [0.061, -0.029, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-8.75, 0.0, 3.6], "axis": [0.068, 0.0, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-7.883, -3.796, 3.6], "axis": [0.061, 0.029, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-5.456, -6.841, 3.6], "axis": [0.042, 0.053, 0.998], "cut": true},
+     {"cyl": [2.3, 20], "at": [-1.947, -8.531, 3.6], "axis": [0.015, 0.066, 0.998], "cut": true},
+     {"rz": [[0, 0], [10.1, 0], [10.1, 0.4], [9.8, 0.9], [9.2, 1.5], [8.4, 2.3], [0, 2.3]], "colour": "#0f0f11"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "fluted taper on a glossy black flange, hollow top", "cap_color": "#1a1a1c", "body_color": "#1a1a1c"},
+   "material": "plastic, soft satin",
+   "colour": "#1a1a1c",
+   "finish": "satin black, glossy flange",
+   "detail": [
+    "The top is hollow like a shallow dish inside a flat rim and has no pointer.",
+    "It turns without end and can be pressed.",
+    "Tapering body with 14 round grooves with round lower tips.",
+    "Round glossy flange at its foot."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true, "press_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for such an encoder"}},
+   "mount": "push fit on the shaft",
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "hollow top of a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "side outline of LOOP and LIBRARY",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "close up", "found_on": "https://mixars.com/product/cut/"},
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "three of them",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Turn body and flange.", "Cut 14 grooves parallel to the flank.", "Hollow the top."],
+   "unknown": ["inside of the knob"],
+   "used_for": ["deck1.loop", "deck2.loop", "library"]
+  },
+  {
+   "id": "key_square",
+   "name": "Small square key, plain (LOAD, SYNC)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.6, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "d": {"v": 8.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_d": {"v": 9.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_corner_r": {"v": 2.3, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "top_w": {"v": 7.7, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"},
+    "top_d": {"v": 7.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; the key goes on below it",
+    "solids": [{"inset": [[0, -2.0], [0, 0.2], [0.25, 0.65], [0.75, 0.9], [0.95, 1.15], [1.05, 1.22], [1.2, 1.3]], "w": 9.6, "d": 8.9, "r": 2.0}]
+   },
+   "look": {"type": "button", "style": "translucent key", "cap_color": "#a4a8a5", "light": "#1f63ff"},
+   "material": "translucent plastic (est)",
+   "colour": "#a4a8a5",
+   "finish": "clear and glossy, grey when it is off",
+   "detail": ["Plain translucent cap with a raised field, lit blue.", "Dim light = ready, full light = on."],
+   "light": {"colour": "#1f63ff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side, off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "lit on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "lit from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    }
+   ],
+   "build": ["Box with a round step near its upper edge.", "Opening a little wider, dark gap round it."],
+   "unknown": ["how far it goes on below the panel"],
+   "used_for": ["deck1.load", "deck2.load", "deck1.sync", "deck2.sync"]
+  },
+  {
+   "id": "key_left",
+   "name": "Small square key with an arrow to the left (BEATS)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.6, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "d": {"v": 8.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_d": {"v": 9.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_corner_r": {"v": 2.3, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "top_w": {"v": 7.7, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"},
+    "top_d": {"v": 7.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; the key goes on below it",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 0.2], [0.25, 0.65], [0.75, 0.9], [0.95, 1.15], [1.05, 1.22], [1.2, 1.3]], "w": 9.6, "d": 8.9, "r": 2.0},
+     {"xy": [[-1.35, 0], [1.35, -1.25], [1.35, 1.25]], "h": 0.03, "at": [0, 0, 1.3], "colour": "#2b3b52"}
+    ]
+   },
+   "look": {"type": "button", "style": "translucent key", "cap_color": "#a4a8a5", "light": "#1f63ff"},
+   "material": "translucent plastic (est)",
+   "colour": "#a4a8a5",
+   "finish": "clear and glossy, grey when it is off",
+   "detail": ["Dark triangle that points left, on a translucent cap."],
+   "light": {"colour": "#1f63ff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side, off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "lit on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "lit from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    }
+   ],
+   "build": ["Box with a round step near its upper edge.", "Opening a little wider, dark gap round it."],
+   "unknown": ["how far it goes on below the panel"],
+   "used_for": ["fx1.beats_down", "fx2.beats_down"]
+  },
+  {
+   "id": "key_right",
+   "name": "Small square key with an arrow to the right (BEATS)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.6, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "d": {"v": 8.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_d": {"v": 9.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_corner_r": {"v": 2.3, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "top_w": {"v": 7.7, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"},
+    "top_d": {"v": 7.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; the key goes on below it",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 0.2], [0.25, 0.65], [0.75, 0.9], [0.95, 1.15], [1.05, 1.22], [1.2, 1.3]], "w": 9.6, "d": 8.9, "r": 2.0},
+     {"xy": [[1.35, 0], [-1.35, -1.25], [-1.35, 1.25]], "h": 0.03, "at": [0, 0, 1.3], "colour": "#2b3b52"}
+    ]
+   },
+   "look": {"type": "button", "style": "translucent key", "cap_color": "#a4a8a5", "light": "#1f63ff"},
+   "material": "translucent plastic (est)",
+   "colour": "#a4a8a5",
+   "finish": "clear and glossy, grey when it is off",
+   "detail": ["Dark triangle that points right, on a translucent cap."],
+   "light": {"colour": "#1f63ff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side, off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "lit on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "lit from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    }
+   ],
+   "build": ["Box with a round step near its upper edge.", "Opening a little wider, dark gap round it."],
+   "unknown": ["how far it goes on below the panel"],
+   "used_for": ["fx1.beats_up", "fx2.beats_up"]
+  },
+  {
+   "id": "key_cue",
+   "name": "Wide key with a headphone sign (CUE)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.6, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "d": {"v": 8.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_d": {"v": 9.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_corner_r": {"v": 2.3, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "top_w": {"v": 12.7, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"},
+    "top_d": {"v": 7.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; the key goes on below it",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 0.2], [0.25, 0.65], [0.75, 0.9], [0.95, 1.15], [1.05, 1.22], [1.2, 1.3]], "w": 14.6, "d": 8.9, "r": 2.0},
+     {
+      "xy": [
+       [-1.926, 0.701], [-2.044, 0.153], [-2.009, -0.406], [-1.824, -0.935], [-1.503, -1.394], [-1.069, -1.749], [-0.555, -1.973], [0.0, -2.05], [0.555, -1.973],
+       [1.069, -1.749], [1.503, -1.394], [1.824, -0.935], [2.009, -0.406], [2.044, 0.153], [1.926, 0.701], [1.41, 0.513], [1.496, 0.112], [1.47, -0.297], [1.335, -0.684],
+       [1.1, -1.02], [0.782, -1.28], [0.406, -1.444], [0.0, -1.5], [-0.406, -1.444], [-0.782, -1.28], [-1.1, -1.02], [-1.335, -0.684], [-1.47, -0.297], [-1.496, 0.112],
+       [-1.41, 0.513]
+      ],
+      "h": 0.03,
+      "at": [0, 0.1, 1.3],
+      "colour": "#2b3b52"
+     },
+     {"box": [0.95, 1.75, 0.03], "r": 0.4, "at": [1.75, 1.15, 1.3], "colour": "#2b3b52"},
+     {"box": [0.95, 1.75, 0.03], "r": 0.4, "at": [-1.75, 1.15, 1.3], "colour": "#2b3b52"}
+    ]
+   },
+   "look": {"type": "button", "style": "translucent key", "cap_color": "#a4a8a5", "light": "#1f63ff"},
+   "material": "translucent plastic (est)",
+   "colour": "#a4a8a5",
+   "finish": "clear and glossy, grey when it is off",
+   "detail": ["Dark headphone sign on a translucent cap."],
+   "light": {"colour": "#1f63ff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side, off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "lit on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "lit from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    }
+   ],
+   "build": ["Box with a round step near its upper edge.", "Opening a little wider, dark gap round it."],
+   "unknown": ["how far it goes on below the panel"],
+   "used_for": ["ch1.cue", "ch2.cue"]
+  },
+  {
+   "id": "key_on",
+   "name": "Wide key, ON",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.6, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "d": {"v": 8.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_d": {"v": 9.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_corner_r": {"v": 2.3, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "top_w": {"v": 12.7, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"},
+    "top_d": {"v": 7.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; the key goes on below it",
+    "solids": [{"inset": [[0, -2.0], [0, 0.2], [0.25, 0.65], [0.75, 0.9], [0.95, 1.15], [1.05, 1.22], [1.2, 1.3]], "w": 14.6, "d": 8.9, "r": 2.0}]
+   },
+   "look": {"type": "button", "style": "translucent key", "cap_color": "#a4a8a5", "light": "#1f63ff"},
+   "material": "translucent plastic (est)",
+   "colour": "#a4a8a5",
+   "finish": "clear and glossy, grey when it is off",
+   "detail": ["Dark word ON on a translucent cap."],
+   "light": {"colour": "#1f63ff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side, off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "lit on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "lit from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    }
+   ],
+   "build": ["Box with a round step near its upper edge.", "Opening a little wider, dark gap round it."],
+   "unknown": ["how far it goes on below the panel"],
+   "used_for": ["fx1.on", "fx2.on"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key, white with a black field",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.6, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "d": {"v": 8.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "drw", "src": "MFR", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_d": {"v": 9.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer line"},
+    "opening_corner_r": {"v": 2.3, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "top_w": {"v": 12.7, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"},
+    "top_d": {"v": 7.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "raised field inside the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; the key goes on below it",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 0.2], [0.25, 0.65], [0.75, 0.9], [0.95, 1.15], [1.05, 1.22], [1.2, 1.3]], "w": 14.6, "d": 8.9, "r": 2.0},
+     {"box": [12.3, 6.6, 0.03], "r": 0.8, "at": [0, 0, 1.3], "colour": "#3c3b38"}
+    ]
+   },
+   "look": {"type": "button", "style": "white key with a black field", "cap_color": "#e4e4e2", "light": "#ffffff"},
+   "material": "translucent plastic (est)",
+   "colour": "#e4e4e2",
+   "finish": "clear and glossy, grey when it is off",
+   "detail": ["White rim, dark grey printed field on the top with the word SHIFT left white."],
+   "light": {"colour": "#ffffff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "close from the side, off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "close up", "found_on": "https://mixars.com/product/cut/"}
+   ],
+   "build": ["Box with a round step near its upper edge.", "Opening a little wider, dark gap round it."],
+   "unknown": ["how far it goes on below the panel"],
+   "used_for": ["shift"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cap"},
+    "d": {"v": 20.1, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cap"},
+    "h": {"v": 2.1, "c": "photo", "src": "LMQ", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.2, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "drawn outline"},
+    "opening_d": {"v": 20.95, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "drawn outline"},
+    "opening_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corners of the opening"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "upright corners"},
+    "edge_r": {"v": 0.6, "c": "photo", "src": "LMQ", "tol": 0.3, "how": "round upper edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LMQ",
+    "tol": 0.4,
+    "base": "printed face; the pad goes on below it",
+    "solids": [{"inset": [[0, -2.0], [0, 1.5], [0.08, 1.75], [0.25, 1.98], [0.6, 2.1]], "w": 20.4, "d": 20.1, "r": 0.9}]
+   },
+   "look": {"type": "performance_pad", "style": "white translucent", "cap_color": "#dfe2e2"},
+   "material": "translucent silicone (est)",
+   "colour": "#dfe2e2",
+   "finish": "matt white, even",
+   "detail": ["Eight equal pads, milky white when off, lit in any colour."],
+   "light": {"colour": "RGB, see the pad", "where": "the whole pad, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "soft pad"}},
+   "references": [
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "four of them close up", "found_on": "https://mixars.com/product/cut/"},
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "lit on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Box with a soft upper edge in a slightly wider opening."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck1.pad_1", "deck1.pad_2", "deck1.pad_3", "deck1.pad_4", "deck2.pad_1", "deck2.pad_2", "deck2.pad_3", "deck2.pad_4"]
+  },
+  {
+   "id": "key_bank",
+   "name": "BANK key",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cap"},
+    "d": {"v": 9.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cap"},
+    "h": {"v": 2.1, "c": "photo", "src": "LMQ", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.2, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "drawn outline"},
+    "opening_d": {"v": 9.9, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "drawn outline"},
+    "opening_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corners of the opening"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "upright corners"},
+    "edge_r": {"v": 0.6, "c": "photo", "src": "LMQ", "tol": 0.3, "how": "round upper edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LMQ",
+    "tol": 0.4,
+    "base": "printed face; the pad goes on below it",
+    "solids": [{"inset": [[0, -2.0], [0, 1.5], [0.08, 1.75], [0.25, 1.98], [0.6, 2.1]], "w": 20.4, "d": 9.2, "r": 0.9}]
+   },
+   "look": {"type": "performance_pad", "style": "white translucent", "cap_color": "#dfe2e2"},
+   "material": "translucent silicone (est)",
+   "colour": "#dfe2e2",
+   "finish": "matt white, even",
+   "detail": ["The same material as the pads, black word BANK."],
+   "light": {"colour": "RGB, see the pad", "where": "the whole pad, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "soft pad"}},
+   "references": [
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "close up", "found_on": "https://mixars.com/product/cut/"},
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Box with a soft upper edge in a slightly wider opening."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck1.bank", "deck2.bank"]
+  },
+  {
+   "id": "source_switch",
+   "name": "Source switch: three-way slider in a frame",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 10.4, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "frame, outside"},
+    "d": {"v": 14.8, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "frame, outside"},
+    "h": {"v": 1.6, "c": "drw", "src": "MFR", "tol": 0.8, "how": "slider; the drawing shows it as a low block"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.4, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "under the frame"},
+    "opening_d": {"v": 13.8, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "under the frame"},
+    "window_w": {"v": 6.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "dark window"},
+    "window_d": {"v": 11.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "dark window"},
+    "slider_w": {"v": 5.6, "c": "photo", "src": "TOP", "tol": 0.4, "how": "slider"},
+    "slider_d": {"v": 4.4, "c": "photo", "src": "TOP", "tol": 0.5, "how": "slider"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "white line on the slider"},
+    "frame_h": {"v": 0.6, "c": "photo", "src": "LMQ", "tol": 0.3, "how": "frame above the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.5,
+    "base": "printed face",
+    "solids": [
+     {
+      "xy": [
+       [3.9, -7.4], [4.302, -7.336], [4.664, -7.152], [4.952, -6.864], [5.136, -6.502], [5.2, -6.1], [5.2, 6.1], [5.136, 6.502], [4.952, 6.864], [4.664, 7.152],
+       [4.302, 7.336], [3.9, 7.4], [-3.9, 7.4], [-4.302, 7.336], [-4.664, 7.152], [-4.952, 6.864], [-5.136, 6.502], [-5.2, 6.1], [-5.2, -6.1], [-5.136, -6.502],
+       [-4.952, -6.864], [-4.664, -7.152], [-4.302, -7.336], [-3.9, -7.4]
+      ],
+      "holes": [
+       [
+        [2.95, -5.9], [3.043, -5.885], [3.126, -5.843], [3.193, -5.776], [3.235, -5.693], [3.25, -5.6], [3.25, 5.6], [3.235, 5.693], [3.193, 5.776], [3.126, 5.843],
+        [3.043, 5.885], [2.95, 5.9], [-2.95, 5.9], [-3.043, 5.885], [-3.126, 5.843], [-3.193, 5.776], [-3.235, 5.693], [-3.25, 5.6], [-3.25, -5.6], [-3.235, -5.693],
+        [-3.193, -5.776], [-3.126, -5.843], [-3.043, -5.885], [-2.95, -5.9]
+       ]
+      ],
+      "h": 0.6,
+      "round": 0.2
+     },
+     {"box": [8.4, 13.0, 0.4], "at": [0, 0, -3.2], "colour": "#050505"},
+     {
+      "xy": [
+       [3.7, -6.7], [3.855, -6.676], [3.994, -6.605], [4.105, -6.494], [4.176, -6.355], [4.2, -6.2], [4.2, 6.2], [4.176, 6.355], [4.105, 6.494], [3.994, 6.605],
+       [3.855, 6.676], [3.7, 6.7], [-3.7, 6.7], [-3.855, 6.676], [-3.994, 6.605], [-4.105, 6.494], [-4.176, 6.355], [-4.2, 6.2], [-4.2, -6.2], [-4.176, -6.355],
+       [-4.105, -6.494], [-3.994, -6.605], [-3.855, -6.676], [-3.7, -6.7]
+      ],
+      "holes": [
+       [
+        [2.95, -5.9], [3.043, -5.885], [3.126, -5.843], [3.193, -5.776], [3.235, -5.693], [3.25, -5.6], [3.25, 5.6], [3.235, 5.693], [3.193, 5.776], [3.126, 5.843],
+        [3.043, 5.885], [2.95, 5.9], [-2.95, 5.9], [-3.043, 5.885], [-3.126, 5.843], [-3.193, 5.776], [-3.235, 5.693], [-3.25, 5.6], [-3.25, -5.6], [-3.235, -5.693],
+        [-3.193, -5.776], [-3.126, -5.843], [-3.043, -5.885], [-2.95, -5.9]
+       ]
+      ],
+      "h": 2.8,
+      "at": [0, 0, -2.8],
+      "colour": "#101011"
+     },
+     {"pts": [[-2.2, -2.8], [2.2, -2.8], [2.0, 0.9], [0.9, 1.5], [-0.9, 1.5], [-2.0, 0.9]], "d": 5.6, "turn": 90, "colour": "#2a2a2c"},
+     {"box": [5.4, 1.2, 0.1], "at": [0, 0, 1.5], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "switch", "positions": 3, "cap_color": "#2a2a2c"},
+   "material": "black plastic",
+   "colour": "#1c1c1e",
+   "finish": "satin black, white line on the slider",
+   "detail": ["A low frame round a dark window; the slider inside has a white line across its middle.", "Three places: PHONO / LINE, LINE, SERATO (USB)."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 6.6, "c": "photo", "src": "TOP", "tol": 0.6, "how": "from word to word: 3.3 each"}},
+   "references": [
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "straight from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "height",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Frame, dark well, ridge-shaped slider with a white line."],
+   "unknown": ["depth of the well"],
+   "used_for": ["ch1.source", "ch2.source"]
+  },
+  {
+   "id": "toggle",
+   "name": "Round lever in a slot (CUES or SAMPLER)",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.4, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "slot"},
+    "d": {"v": 6.7, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "slot"},
+    "h": {"v": 11.9, "c": "photo", "src": "MK2", "tol": 0.5, "how": "tip of the lever: its middle is at 11.5, the same point in two solved pictures (0.07 mm apart)"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.4, "c": "drw", "src": "MTOP", "tol": 0.3},
+    "opening_d": {"v": 6.7, "c": "drw", "src": "MTOP", "tol": 0.3},
+    "opening_corner_r": {"v": 3.3, "c": "drw", "src": "MTOP", "tol": 0.2, "how": "round ends"},
+    "lever_dia": {"v": 4.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "flat round tip"},
+    "foot_from_middle": {"v": -1.0, "c": "photo", "src": "LMQ", "tol": 0.4, "how": "where it comes out of the slot"},
+    "tip_from_middle": {"v": -3.7, "c": "photo", "src": "MK2", "tol": 0.4, "how": "middle of the tip on CUES"},
+    "lean_deg": {"v": 13.0, "c": "photo", "src": "MK2", "tol": 3, "how": "to CUES; the same to SAMPLER taken"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "MK2",
+    "tol": 0.5,
+    "base": "printed face; drawn on CUES",
+    "solids": [
+     {"box": [17.5, 8.4, 0.5], "at": [0, 0, -5.5], "colour": "#050505"},
+     {"rz": [[0, -5.0], [2.15, -5.0], [2.15, 11.5], [2.0, 11.75], [1.75, 11.8], [0, 11.8]], "at": [-1.0, 0, 0], "axis": [-0.225, 0, 0.974]}
+    ]
+   },
+   "look": {"type": "switch", "style": "round lever", "positions": 2, "cap_color": "#1b1b1d"},
+   "material": "metal, black nickel, or glossy black plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "mirror gloss, almost black",
+   "detail": ["A straight smooth round pin, 4.3 mm thick, with a flat tip.", "It leans to CUES or to SAMPLER.", "Dark slot with round ends."],
+   "motion": {"kind": "tilt", "max_deg": {"v": 13.0, "c": "photo", "src": "MK2", "tol": 3}, "steps": 2},
+   "references": [
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "from the front, close up",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "on the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "from above, on CUES",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "slot",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Turn the pin, lean it 13 degrees.", "Slot with round ends, black inside."],
+   "unknown": ["what is inside the slot", "metal or plastic"],
+   "used_for": ["pads.mode"]
+  },
+  {
+   "id": "cap_channel",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 20.2, "c": "drw", "src": "MFR", "tol": 0.5, "how": "long side"},
+     "d": {"v": 9.8, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "foot across"},
+     "h": {"v": 16.7, "c": "drw", "src": "MFR", "tol": 0.5, "how": "top of the cap"},
+     "color": "#131314",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f1f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.4, "c": "drw", "src": "MFR", "tol": 0.3, "how": "lower edge"},
+    "long_top": {"v": 19.3, "c": "drw", "src": "MFR", "tol": 0.5, "how": "long side near the top"},
+    "across_top": {"v": 5.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "top across"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "LMQ", "tol": 0.2, "how": "white line"},
+    "blade_w": {"v": 4.0, "c": "photo", "src": "LMQ", "tol": 1.5, "how": "bright metal blade under the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; long side along x",
+    "solids": [
+     {
+      "pts": [[-10.1, 1.4], [10.1, 1.4], [10.0, 6.0], [9.65, 15.2], [9.4, 16.2], [8.7, 16.7], [-8.7, 16.7], [-9.4, 16.2], [-9.65, 15.2], [-10.0, 6.0]],
+      "d": 14,
+      "within": {"pts": [[-4.9, 1.4], [4.9, 1.4], [2.7, 15.6], [2.2, 16.4], [1.5, 16.7], [-1.5, 16.7], [-2.2, 16.4], [-2.7, 15.6]], "d": 26, "turn": 90},
+      "round": 0.3
+     },
+     {"box": [18.2, 1.0, 0.12], "at": [0, 0, 16.64], "colour": "#f1f2f2"},
+     {"pts": [[9.95, 1.5], [10.2, 1.5], [10.1, 6.0], [9.75, 15.2], [9.5, 16.25], [8.8, 16.8], [8.6, 16.7]], "d": 1.0, "colour": "#f1f2f2"},
+     {"pts": [[-9.95, 1.5], [-10.2, 1.5], [-10.1, 6.0], [-9.75, 15.2], [-9.5, 16.25], [-8.8, 16.8], [-8.6, 16.7]], "d": 1.0, "colour": "#f1f2f2"},
+     {"box": [4.0, 1.2, 9.0], "at": [0, 0, -6.5], "colour": "#a9a9a6", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "ABS (est)",
+   "colour": "#131314",
+   "finish": "satin black, white line",
+   "detail": [
+    "A roof with two steep long sides and nearly upright ends.",
+    "A white line runs along the ridge and down both ends.",
+    "It rides 1.4 mm over the panel on a bright metal blade."
+   ],
+   "motion": {"kind": "slide", "axis": "along the slot", "travel_mm": {"v": 45.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "first to last scale line"}},
+   "mount": "pushed on the blade of the fader",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "from the front",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "both close from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "close up", "found_on": "https://mixars.com/product/cut/"}
+   ],
+   "build": ["Take the body that the wide and the narrow outline share.", "Lay the white line along the ridge and down both ends."],
+   "unknown": ["inside of the cap"],
+   "used_for": ["ch1.fader", "ch2.fader"]
+  },
+  {
+   "id": "cap_cross",
+   "name": "Crossfader cap (Galileo)",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 20.2, "c": "drw", "src": "MFR", "tol": 0.5, "how": "long side"},
+     "d": {"v": 9.8, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "foot across"},
+     "h": {"v": 16.7, "c": "drw", "src": "MFR", "tol": 0.5, "how": "top of the cap"},
+     "color": "#131314",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f1f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.4, "c": "drw", "src": "MFR", "tol": 0.3, "how": "lower edge"},
+    "long_top": {"v": 19.3, "c": "drw", "src": "MFR", "tol": 0.5, "how": "long side near the top"},
+    "across_top": {"v": 5.0, "c": "photo", "src": "LMQ", "tol": 0.6, "how": "top across"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "LMQ", "tol": 0.2, "how": "white line"},
+    "blade_w": {"v": 8.0, "c": "photo", "src": "GALP", "tol": 0.3, "how": "stem of the crossfader: 8 mm type"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "printed face; long side along x",
+    "solids": [
+     {
+      "pts": [[-10.1, 1.4], [10.1, 1.4], [10.0, 6.0], [9.65, 15.2], [9.4, 16.2], [8.7, 16.7], [-8.7, 16.7], [-9.4, 16.2], [-9.65, 15.2], [-10.0, 6.0]],
+      "d": 14,
+      "within": {"pts": [[-4.9, 1.4], [4.9, 1.4], [2.7, 15.6], [2.2, 16.4], [1.5, 16.7], [-1.5, 16.7], [-2.2, 16.4], [-2.7, 15.6]], "d": 26, "turn": 90},
+      "round": 0.3
+     },
+     {"box": [18.2, 1.0, 0.12], "at": [0, 0, 16.64], "colour": "#f1f2f2"},
+     {"pts": [[9.95, 1.5], [10.2, 1.5], [10.1, 6.0], [9.75, 15.2], [9.5, 16.25], [8.8, 16.8], [8.6, 16.7]], "d": 1.0, "colour": "#f1f2f2"},
+     {"pts": [[-9.95, 1.5], [-10.2, 1.5], [-10.1, 6.0], [-9.75, 15.2], [-9.5, 16.25], [-8.8, 16.8], [-8.6, 16.7]], "d": 1.0, "colour": "#f1f2f2"},
+     {"box": [1.2, 8.0, 9.0], "at": [0, 0, -6.5], "colour": "#a9a9a6", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "ABS (est)",
+   "colour": "#131314",
+   "finish": "satin black, white line",
+   "detail": [
+    "Same roof shape as the channel caps, turned by 90 degrees: its long side points to the player.",
+    "White line along the ridge and down both ends.",
+    "It sits on a metal stem 8 mm wide."
+   ],
+   "motion": {
+    "kind": "slide",
+    "axis": "along the slot",
+    "travel_mm": {"v": 41.5, "c": "photo", "src": "USED", "tol": 3, "how": "between the two printed end lines; the slot allows about 3 more"}
+   },
+   "mount": "pushed on the blade of the fader",
+   "references": [
+    {
+     "source": "XF",
+     "url": "https://mixars.com/wp-content/uploads/2017/07/duo-mkii-fader-galileo.jpg",
+     "shows": "close up on the MKII",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "from the side",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "GAL",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/galileo-essential-1.jpg",
+     "shows": "on the module",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "GAL2",
+     "url": "https://mixars.com/wp-content/uploads/2017/07/galileo-no-cap-2.jpg",
+     "shows": "stem without the cap",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    }
+   ],
+   "build": ["As the channel cap; the long side runs from the rear to the front."],
+   "unknown": ["inside of the cap"],
+   "used_for": ["crossfader"]
+  },
+  {
+   "id": "meter",
+   "name": "Level strip: clear smoked bar with ten windows",
+   "kind": "lens",
+   "count": 4,
+   "size": {
+    "w": {"v": 4.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outside of the drawn outline"},
+    "d": {"v": 71.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outside of the drawn outline"},
+    "h": {"v": 0.3, "c": "photo", "src": "CLOSE", "tol": 0.3, "how": "about level with the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 5.2, "c": "drw", "src": "MTOP", "tol": 0.5},
+    "opening_d": {"v": 72.0, "c": "drw", "src": "MTOP", "tol": 0.6},
+    "opening_corner_r": {"v": 2.5, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "round ends"},
+    "segments": {"v": 10.0, "c": "drw", "src": "MTOP", "tol": 0, "how": "counted"},
+    "pitch": {"v": 7.0, "c": "drw", "src": "MTOP", "tol": 0.05, "how": "light to light"},
+    "light_l": {"v": 4.2, "c": "photo", "src": "CLOSE", "tol": 0.8, "how": "oval as it shines"},
+    "light_w": {"v": 1.8, "c": "photo", "src": "CLOSE", "tol": 0.5, "how": "oval as it shines"},
+    "drawn_l": {"v": 5.3, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "light as drawn"},
+    "drawn_w": {"v": 2.0, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "light as drawn"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "1.5 below the printed face",
+    "solids": [
+     {
+      "xy": [
+       [0.05, -35.7], [0.499, -35.656], [0.93, -35.525], [1.328, -35.312], [1.676, -35.026], [1.962, -34.678], [2.175, -34.28], [2.306, -33.849], [2.35, -33.4], [2.35, 33.4],
+       [2.306, 33.849], [2.175, 34.28], [1.962, 34.678], [1.676, 35.026], [1.328, 35.312], [0.93, 35.525], [0.499, 35.656], [0.05, 35.7], [-0.05, 35.7], [-0.499, 35.656],
+       [-0.93, 35.525], [-1.328, 35.312], [-1.676, 35.026], [-1.962, 34.678], [-2.175, 34.28], [-2.306, 33.849], [-2.35, 33.4], [-2.35, -33.4], [-2.306, -33.849],
+       [-2.175, -34.28], [-1.962, -34.678], [-1.676, -35.026], [-1.328, -35.312], [-0.93, -35.525], [-0.499, -35.656], [-0.05, -35.7]
+      ],
+      "h": 1.8,
+      "colour": "#3a3a38"
+     },
+     {
+      "xy": [
+       [-1.0, -33.05], [-0.924, -33.433], [-0.707, -33.757], [-0.383, -33.974], [0.0, -34.05], [0.383, -33.974], [0.707, -33.757], [0.924, -33.433], [1.0, -33.05],
+       [1.0, -28.9], [-1.0, -28.9]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#2b2524"
+     },
+     {
+      "xy": [
+       [-1.0, -26.05], [-0.924, -26.433], [-0.707, -26.757], [-0.383, -26.974], [0.0, -27.05], [0.383, -26.974], [0.707, -26.757], [0.924, -26.433], [1.0, -26.05],
+       [1.0, -21.9], [-1.0, -21.9]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#2b2524"
+     },
+     {
+      "xy": [
+       [-1.0, -19.05], [-0.924, -19.433], [-0.707, -19.757], [-0.383, -19.974], [0.0, -20.05], [0.383, -19.974], [0.707, -19.757], [0.924, -19.433], [1.0, -19.05],
+       [1.0, -14.9], [-1.0, -14.9]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#2b2822"
+     },
+     {
+      "xy": [
+       [-1.0, -12.05], [-0.924, -12.433], [-0.707, -12.757], [-0.383, -12.974], [0.0, -13.05], [0.383, -12.974], [0.707, -12.757], [0.924, -12.433], [1.0, -12.05],
+       [1.0, -7.9], [-1.0, -7.9]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#2b2822"
+     },
+     {
+      "xy": [
+       [-1.0, -5.05], [-0.924, -5.433], [-0.707, -5.757], [-0.383, -5.974], [0.0, -6.05], [0.383, -5.974], [0.707, -5.757], [0.924, -5.433], [1.0, -5.05], [1.0, -0.9],
+       [-1.0, -0.9]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#242924"
+     },
+     {
+      "xy": [[-1.0, 1.95], [-0.924, 1.567], [-0.707, 1.243], [-0.383, 1.026], [0.0, 0.95], [0.383, 1.026], [0.707, 1.243], [0.924, 1.567], [1.0, 1.95], [1.0, 6.1], [-1.0, 6.1]],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#242924"
+     },
+     {
+      "xy": [
+       [-1.0, 8.95], [-0.924, 8.567], [-0.707, 8.243], [-0.383, 8.026], [0.0, 7.95], [0.383, 8.026], [0.707, 8.243], [0.924, 8.567], [1.0, 8.95], [1.0, 13.1], [-1.0, 13.1]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#242924"
+     },
+     {
+      "xy": [
+       [-1.0, 15.95], [-0.924, 15.567], [-0.707, 15.243], [-0.383, 15.026], [0.0, 14.95], [0.383, 15.026], [0.707, 15.243], [0.924, 15.567], [1.0, 15.95], [1.0, 20.1],
+       [-1.0, 20.1]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#242924"
+     },
+     {
+      "xy": [
+       [-1.0, 22.95], [-0.924, 22.567], [-0.707, 22.243], [-0.383, 22.026], [0.0, 21.95], [0.383, 22.026], [0.707, 22.243], [0.924, 22.567], [1.0, 22.95], [1.0, 27.1],
+       [-1.0, 27.1]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#242924"
+     },
+     {
+      "xy": [
+       [-1.0, 29.95], [-0.924, 29.567], [-0.707, 29.243], [-0.383, 29.026], [0.0, 28.95], [0.383, 29.026], [0.707, 29.243], [0.924, 29.567], [1.0, 29.95], [1.0, 34.1],
+       [-1.0, 34.1]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 1.8],
+      "colour": "#242924"
+     }
+    ]
+   },
+   "look": {"type": "led_meter", "style": "slim black strip with round ends"},
+   "material": "smoked clear plastic (est)",
+   "colour": "#3a3a38",
+   "finish": "clear and glossy over a dark ground: grey when off",
+   "detail": [
+    "One clear smoked strip with round ends; ten small windows are moulded into it, round at their rear end and square at the front end.",
+    "From the rear: 2 red, 2 amber, 6 green; in the light only a small oval shines in each window."
+   ],
+   "light": {"colour": "two red, two amber, six green from the rear"},
+   "references": [
+    {
+     "source": "USED",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_69_70dd801aa74a82b57e07e19e9be421cd_IMG_5162.webp?alt=Mixars",
+     "shows": "off, close up on a used MKII",
+     "found_on": "https://www.long-mcquade.com/GearHunter/523811/Mixars-DUO-MKII.htm"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "four strips",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {"source": "CLOSE", "url": "https://mixars.com/wp-content/uploads/2017/01/DUO.jpg", "shows": "lit, close up", "found_on": "https://mixars.com/product/cut/"},
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/21/217463/1200/preview.jpg",
+     "shows": "lit from above",
+     "found_on": "https://gear4music.com/PA-DJ-and-Lighting/Mixars-DUO-2-Channel-Scratch-Mixer/1QC3"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "off",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Smoked strip with round ends in its slot.", "Ten windows in it."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["ch1.meter.strip", "ch2.meter.strip", "out.meter_l.strip", "out.meter_r.strip"]
+  },
+  {
+   "id": "crossfader_module",
+   "name": "Galileo Essential crossfader module (under the plate)",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 110.0, "c": "est", "src": null, "tol": 25, "how": "only seen at an angle; a 45 mm fader for this opening"},
+    "d": {"v": 32.0, "c": "est", "src": null, "tol": 10, "how": "only seen at an angle"},
+    "h": {"v": 24.0, "c": "est", "src": null, "tol": 8, "how": "only seen at an angle"}
+   },
+   "dims": {
+    "stem_w": {"v": 8.0, "c": "photo", "src": "GALP", "tol": 0.3, "how": "maker text: 8 mm stem"},
+    "stem_t": {"v": 1.2, "c": "photo", "src": "GAL2", "tol": 0.3, "how": "against the 8 mm width"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": "GAL",
+    "tol": 10,
+    "base": "underside of the module",
+    "solids": [
+     {"box": [110, 32, 22.8], "r": 0.8},
+     {
+      "xy": [
+       [54.2, -16.0], [54.447, -15.961], [54.67, -15.847], [54.847, -15.67], [54.961, -15.447], [55.0, -15.2], [55.0, 15.2], [54.961, 15.447], [54.847, 15.67],
+       [54.67, 15.847], [54.447, 15.961], [54.2, 16.0], [-54.2, 16.0], [-54.447, 15.961], [-54.67, 15.847], [-54.847, 15.67], [-54.961, 15.447], [-55.0, 15.2],
+       [-55.0, -15.2], [-54.961, -15.447], [-54.847, -15.67], [-54.67, -15.847], [-54.447, -15.961], [-54.2, -16.0]
+      ],
+      "holes": [
+       [
+        [25.5, -4.8], [25.655, -4.776], [25.794, -4.705], [25.905, -4.594], [25.976, -4.455], [26.0, -4.3], [26.0, 4.3], [25.976, 4.455], [25.905, 4.594], [25.794, 4.705],
+        [25.655, 4.776], [25.5, 4.8], [-25.5, 4.8], [-25.655, 4.776], [-25.794, 4.705], [-25.905, 4.594], [-25.976, 4.455], [-26.0, 4.3], [-26.0, -4.3], [-25.976, -4.455],
+        [-25.905, -4.594], [-25.794, -4.705], [-25.655, -4.776], [-25.5, -4.8]
+       ]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 22.8],
+      "colour": "#222224"
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "folded steel box with two round rods inside",
+   "colour": "#222224",
+   "finish": "satin black",
+   "detail": ["Contact-free crossfader: a carriage on two rods inside a black metal box.", "Hidden under the plate; only the slot and the stem show."],
+   "references": [
+    {
+     "source": "GAL",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/galileo-essential-1.jpg",
+     "shows": "the module of the MKII",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "GAL2",
+     "url": "https://mixars.com/wp-content/uploads/2017/07/galileo-no-cap-2.jpg",
+     "shows": "without cap",
+     "found_on": "https://mixars.com/product/duo-mkii/"
+    },
+    {"source": "GALP", "url": "https://mixars.com/product/galileo/", "shows": "maker page"}
+   ],
+   "build": ["Only needed for an open view: a dark box under the slot."],
+   "unknown": ["its size: the pictures have no straight view and no scale"],
+   "used_for": ["crossfader.module"]
+  },
+  {
+   "id": "mic_combo",
+   "name": "Mic input: XLR and 1/4 in combination socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 24.2, "c": "drw", "src": "MFR", "tol": 0.5, "how": "black ring"},
+    "protrude": {
+     "v": 4.6,
+     "c": "photo",
+     "src": "MK2",
+     "tol": 0.5,
+     "how": "front edge of the ring, fitted on 15 points in two solved pictures; the drawing from above shows a longer one, 8"
+    }
+   },
+   "dims": {
+    "ring_front_dia": {"v": 23.6, "c": "photo", "src": "MK2", "tol": 0.4, "how": "front edge, same fit"},
+    "ring_inner": {"v": 19.6, "c": "photo", "src": "MK2", "tol": 0.6, "how": "inside of the ring"},
+    "plug_dia": {"v": 15.6, "c": "photo", "src": "FRONT", "tol": 0.7, "how": "inner face"},
+    "jack_hole": {"v": 6.6, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "middle hole"},
+    "pin_hole_dia": {"v": 3.2, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "three holes that run into the middle one"},
+    "pin_from_middle": {"v": 4.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "left, right and below"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.5,
+    "base": "face of the front panel",
+    "solids": [
+     {"rz": [[9.8, 0], [12.1, 0], [12.05, 2.0], [11.8, 4.2], [11.5, 4.6], [11.0, 4.6], [9.8, 3.6], [9.8, 0]]},
+     {"cyl": [20.0, 0.4], "colour": "#050505"},
+     {"cyl": [16.6, 3.6], "at": [0, 0, 0.3], "bevel": 0.3, "colour": "#1d1d1f"},
+     {"cyl": [6.6, 0.06], "at": [0, 0, 3.88], "colour": "#020202"},
+     {"cyl": [3.2, 0.06], "at": [-4.6, 0, 3.88], "colour": "#020202"},
+     {"cyl": [3.2, 0.06], "at": [4.6, 0, 3.88], "colour": "#020202"},
+     {"cyl": [3.2, 0.06], "at": [0, 4.6, 3.88], "colour": "#020202"},
+     {"box": [1.6, 1.2, 1.2], "at": [-2.6, -10.7, 3.6], "cut": true},
+     {"box": [1.6, 1.2, 1.2], "at": [2.6, -10.7, 3.6], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_combo"},
+   "material": "black plastic",
+   "colour": "#151517",
+   "finish": "satin black",
+   "detail": [
+    "Ring that stands 4.6 mm out of the panel, its front slopes inwards; inside it a face just below the rim with a clover hole: 1/4 in in the middle, three XLR holes run into it.",
+    "Small release tab at the top of the ring."
+   ],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "second angle",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Ring, sunk black face with the clover hole."],
+   "standard_part": "XLR / 1/4 in combination socket",
+   "used_for": ["mic.input"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, gold, white insert (left)",
+   "kind": "socket",
+   "count": 7,
+   "size": {
+    "dia": {"v": 8.35, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "barrel"},
+    "protrude": {"v": 6.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "front edge of the barrel"}
+   },
+   "dims": {
+    "wall_hole": {"v": 11.75, "c": "drw", "src": "MFR", "tol": 0.5, "how": "ring as drawn"},
+    "hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "pin hole"},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "coloured insert"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "face of the wall",
+    "solids": [
+     {"rz": [[0, 0], [5.87, 0], [5.87, 0.04], [0, 0.04]], "colour": "#0a0a0b"},
+     {"rz": [[3.9, 0.02], [5.2, 0.02], [5.2, 0.7], [4.9, 1.0], [3.9, 1.0], [3.9, 0.02]], "colour": "#b7b2a6", "metal": true},
+     {"rz": [[3.1, 0.02], [4.175, 0.02], [4.175, 5.9], [3.95, 6.3], [3.6, 6.4], [3.2, 6.25], [3.1, 5.9], [3.1, 0.02]], "colour": "#cba75f", "metal": true},
+     {"rz": [[1.65, 0.02], [3.1, 0.02], [3.1, 5.5], [2.8, 5.8], [1.9, 5.8], [1.65, 5.5], [1.65, 0.02]], "colour": "#eef0f0"},
+     {"cyl": [3.3, 0.4], "at": [0, 0, 1.4], "colour": "#030303"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca", "insert_color": "#eef0f0"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#cba75f",
+   "finish": "polished gold, glossy insert",
+   "detail": ["White for left, red for right.", "Dark round hole in the wall behind it."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "twelve sockets straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "the two in the front",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Turn collar and barrel, put the insert in, leave the pin hole black."],
+   "standard_part": "RCA",
+   "used_for": ["aux.in_l", "out.master_l", "out.record_l", "ch2.line_l", "ch2.phono_l", "ch1.line_l", "ch1.phono_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, gold, red insert (right)",
+   "kind": "socket",
+   "count": 7,
+   "size": {
+    "dia": {"v": 8.35, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "barrel"},
+    "protrude": {"v": 6.4, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "front edge of the barrel"}
+   },
+   "dims": {
+    "wall_hole": {"v": 11.75, "c": "drw", "src": "MFR", "tol": 0.5, "how": "ring as drawn"},
+    "hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "pin hole"},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "coloured insert"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "face of the wall",
+    "solids": [
+     {"rz": [[0, 0], [5.87, 0], [5.87, 0.04], [0, 0.04]], "colour": "#0a0a0b"},
+     {"rz": [[3.9, 0.02], [5.2, 0.02], [5.2, 0.7], [4.9, 1.0], [3.9, 1.0], [3.9, 0.02]], "colour": "#b7b2a6", "metal": true},
+     {"rz": [[3.1, 0.02], [4.175, 0.02], [4.175, 5.9], [3.95, 6.3], [3.6, 6.4], [3.2, 6.25], [3.1, 5.9], [3.1, 0.02]], "colour": "#cba75f", "metal": true},
+     {"rz": [[1.65, 0.02], [3.1, 0.02], [3.1, 5.5], [2.8, 5.8], [1.9, 5.8], [1.65, 5.5], [1.65, 0.02]], "colour": "#c8322f"},
+     {"cyl": [3.3, 0.4], "at": [0, 0, 1.4], "colour": "#030303"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca", "insert_color": "#c8322f"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#cba75f",
+   "finish": "polished gold, glossy insert",
+   "detail": ["White for left, red for right.", "Dark round hole in the wall behind it."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "twelve sockets straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "the two in the front",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Turn collar and barrel, put the insert in, leave the pin hole black."],
+   "standard_part": "RCA",
+   "used_for": ["aux.in_r", "out.master_r", "out.record_r", "ch2.line_r", "ch2.phono_r", "ch1.line_r", "ch1.phono_r"]
+  },
+  {
+   "id": "lever_3",
+   "name": "Slide switch with a round lever, three places",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.45, "c": "drw", "src": "MFR", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 6.5, "c": "drw", "src": "MFR", "tol": 0.4, "how": "slot"},
+    "protrude": {"v": 3.5, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "round lever, from above"}
+   },
+   "dims": {
+    "lever_dia": {"v": 5.2, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "round lever"},
+    "slot_r": {"v": 3.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "round ends"},
+    "travel": {"v": 5.6, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "from end to end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "face of the front panel",
+    "solids": [
+     {
+      "xy": [
+       [2.1, -3.2], [2.705, -3.14], [3.286, -2.964], [3.822, -2.678], [4.292, -2.292], [4.678, -1.822], [4.964, -1.286], [5.14, -0.705], [5.2, -0.1], [5.2, 0.1],
+       [5.14, 0.705], [4.964, 1.286], [4.678, 1.822], [4.292, 2.292], [3.822, 2.678], [3.286, 2.964], [2.705, 3.14], [2.1, 3.2], [-2.1, 3.2], [-2.705, 3.14], [-3.286, 2.964],
+       [-3.822, 2.678], [-4.292, 2.292], [-4.678, 1.822], [-4.964, 1.286], [-5.14, 0.705], [-5.2, 0.1], [-5.2, -0.1], [-5.14, -0.705], [-4.964, -1.286], [-4.678, -1.822],
+       [-4.292, -2.292], [-3.822, -2.678], [-3.286, -2.964], [-2.705, -3.14], [-2.1, -3.2]
+      ],
+      "h": 0.04,
+      "colour": "#050506"
+     },
+     {"rz": [[0, 0], [2.5, 0], [2.6, 0.3], [2.6, 3.1], [2.3, 3.45], [0, 3.5]], "at": [0, 0, 0.02], "colour": "#c9cacb", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "round metal lever in a slot", "positions": 3, "cap_color": "#c9cacb"},
+   "material": "metal lever (aluminium, est) in a black slot",
+   "colour": "#c9cacb",
+   "finish": "turned metal, bright rays on its face",
+   "detail": ["A round bright lever in a black slot with round ends.", "3 places: MIC, OFF, AUX."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 5.6, "c": "photo", "src": "FRONT", "tol": 0.8}},
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "slot and lever",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Black slot, turned lever in it."],
+   "unknown": ["depth of the slot"],
+   "used_for": ["mic.source"]
+  },
+  {
+   "id": "lever_2",
+   "name": "Slide switch with a round lever, two places",
+   "kind": "lever",
+   "count": 4,
+   "size": {
+    "w": {"v": 10.45, "c": "drw", "src": "MFR", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 6.5, "c": "drw", "src": "MFR", "tol": 0.4, "how": "slot"},
+    "protrude": {"v": 3.5, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "round lever, from above"}
+   },
+   "dims": {
+    "lever_dia": {"v": 5.2, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "round lever"},
+    "slot_r": {"v": 3.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "round ends"},
+    "travel": {"v": 3.6, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "from end to end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "face of the front panel",
+    "solids": [
+     {
+      "xy": [
+       [2.1, -3.2], [2.705, -3.14], [3.286, -2.964], [3.822, -2.678], [4.292, -2.292], [4.678, -1.822], [4.964, -1.286], [5.14, -0.705], [5.2, -0.1], [5.2, 0.1],
+       [5.14, 0.705], [4.964, 1.286], [4.678, 1.822], [4.292, 2.292], [3.822, 2.678], [3.286, 2.964], [2.705, 3.14], [2.1, 3.2], [-2.1, 3.2], [-2.705, 3.14], [-3.286, 2.964],
+       [-3.822, 2.678], [-4.292, 2.292], [-4.678, 1.822], [-4.964, 1.286], [-5.14, 0.705], [-5.2, 0.1], [-5.2, -0.1], [-5.14, -0.705], [-4.964, -1.286], [-4.678, -1.822],
+       [-4.292, -2.292], [-3.822, -2.678], [-3.286, -2.964], [-2.705, -3.14], [-2.1, -3.2]
+      ],
+      "h": 0.04,
+      "colour": "#050506"
+     },
+     {"rz": [[0, 0], [2.5, 0], [2.6, 0.3], [2.6, 3.1], [2.3, 3.45], [0, 3.5]], "at": [-1.8, 0, 0.02], "colour": "#c9cacb", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "round metal lever in a slot", "positions": 2, "cap_color": "#c9cacb"},
+   "material": "metal lever (aluminium, est) in a black slot",
+   "colour": "#c9cacb",
+   "finish": "turned metal, bright rays on its face",
+   "detail": ["A round bright lever in a black slot with round ends.", "2 places: OFF and ON."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 3.6, "c": "photo", "src": "FRONT", "tol": 0.8}},
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "slot and lever",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Black slot, turned lever in it."],
+   "unknown": ["depth of the slot"],
+   "used_for": ["ch1.reverse", "crossfader.reverse", "ch2.reverse", "phones.split"]
+  },
+  {
+   "id": "knob_curve",
+   "name": "Small knob in the front (fader curves)",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.3, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "from above"},
+    "protrude": {"v": 9.3, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "front of the cap"}
+   },
+   "dims": {
+    "shaft_part": {"v": 8.3, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "straight part"},
+    "cap_dia": {"v": 8.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "front face"},
+    "line_l": {"v": 3.4, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "white line"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "white line"},
+    "wall_gap": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "dark line between knob and panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "face of the front panel; the line points up at rotation 0",
+    "solids": [
+     {"rz": [[0, 0.3], [5.05, 0.3], [5.15, 1.0], [5.15, 7.9], [4.9, 8.4], [4.35, 9.2], [4.1, 9.3], [0, 9.3]]},
+     {"box": [1.2, 3.4, 0.08], "at": [0, -2.4, 9.26], "colour": "#f1f2f2"},
+     {"cyl": [1.0, 12], "at": [0.0, 5.45, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [1.864, 5.121, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [3.503, 4.175, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [4.72, 2.725, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [5.367, 0.946, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [5.367, -0.946, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [4.72, -2.725, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [3.503, -4.175, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [1.864, -5.121, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [0.0, -5.45, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-1.864, -5.121, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-3.503, -4.175, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-4.72, -2.725, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-5.367, -0.946, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-5.367, 0.946, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-4.72, 2.725, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-3.503, 4.175, 1.2], "cut": true},
+     {"cyl": [1.0, 12], "at": [-1.864, 5.121, 1.2], "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "small black knob with a white line", "cap_color": "#141416", "body_color": "#141416", "line_color": "#f1f2f2"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black, fine ribs, white line",
+   "detail": ["Finely ribbed side, smooth bevelled front with a short white line at its edge.", "It has a printed scale round it."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "photo", "src": "FRONT", "tol": 6, "how": "ends of the printed scale"}},
+   "mount": "push fit",
+   "references": [
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "from above: outline",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MK2",
+     "url": "https://djworx.com/wp-content/uploads/2017/07/mixars-duo-mk2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/mixars-duo-mkii-updated-galileo-essential-fader/"
+    }
+   ],
+   "build": ["Turn the body, bevel its front.", "Fine ribs on the side, white line on the face."],
+   "unknown": ["number of ribs"],
+   "used_for": ["ch1.curve", "crossfader.cut_in", "crossfader.curve", "ch2.curve"]
+  },
+  {
+   "id": "jack_phones",
+   "name": "Headphones socket 1/4 in with nut and washer",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 18.3, "c": "drw", "src": "MFR", "tol": 0.3, "how": "washer"}, "protrude": {"v": 7.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "nose, from above"}},
+   "dims": {
+    "washer_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "usual washer"},
+    "nut_flats": {"v": 14.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "hexagon across the flats"},
+    "nut_h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "usual for this nut"},
+    "nose_dia": {"v": 10.6, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "thread"},
+    "hole_dia": {"v": 6.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "face of the wall",
+    "solids": [
+     {
+      "xy": [
+       [9.15, 0.0], [9.072, 1.194], [8.838, 2.368], [8.453, 3.502], [7.924, 4.575], [7.259, 5.57], [6.47, 6.47], [5.57, 7.259], [4.575, 7.924], [3.502, 8.453],
+       [2.368, 8.838], [1.194, 9.072], [0.0, 9.15], [-1.194, 9.072], [-2.368, 8.838], [-3.502, 8.453], [-4.575, 7.924], [-5.57, 7.259], [-6.47, 6.47], [-7.259, 5.57],
+       [-7.924, 4.575], [-8.453, 3.502], [-8.838, 2.368], [-9.072, 1.194], [-9.15, 0.0], [-9.072, -1.194], [-8.838, -2.368], [-8.453, -3.502], [-7.924, -4.575],
+       [-7.259, -5.57], [-6.47, -6.47], [-5.57, -7.259], [-4.575, -7.924], [-3.502, -8.453], [-2.368, -8.838], [-1.194, -9.072], [0.0, -9.15], [1.194, -9.072],
+       [2.368, -8.838], [3.502, -8.453], [4.575, -7.924], [5.57, -7.259], [6.47, -6.47], [7.259, -5.57], [7.924, -4.575], [8.453, -3.502], [8.838, -2.368], [9.072, -1.194]
+      ],
+      "holes": [
+       [
+        [5.0, 0.0], [4.891, 1.04], [4.568, 2.034], [4.045, 2.939], [3.346, 3.716], [2.5, 4.33], [1.545, 4.755], [0.523, 4.973], [-0.523, 4.973], [-1.545, 4.755],
+        [-2.5, 4.33], [-3.346, 3.716], [-4.045, 2.939], [-4.568, 2.034], [-4.891, 1.04], [-5.0, 0.0], [-4.891, -1.04], [-4.568, -2.034], [-4.045, -2.939], [-3.346, -3.716],
+        [-2.5, -4.33], [-1.545, -4.755], [-0.523, -4.973], [0.523, -4.973], [1.545, -4.755], [2.5, -4.33], [3.346, -3.716], [4.045, -2.939], [4.568, -2.034], [4.891, -1.04]
+       ]
+      ],
+      "h": 0.9,
+      "round": 0.2,
+      "metal": true
+     },
+     {
+      "xy": [[1.753, 8.245], [8.017, 2.605], [6.264, -5.64], [-1.753, -8.245], [-8.017, -2.605], [-6.264, 5.64]],
+      "holes": [
+       [
+        [5.0, 0.0], [4.891, 1.04], [4.568, 2.034], [4.045, 2.939], [3.346, 3.716], [2.5, 4.33], [1.545, 4.755], [0.523, 4.973], [-0.523, 4.973], [-1.545, 4.755],
+        [-2.5, 4.33], [-3.346, 3.716], [-4.045, 2.939], [-4.568, 2.034], [-4.891, 1.04], [-5.0, 0.0], [-4.891, -1.04], [-4.568, -2.034], [-4.045, -2.939], [-3.346, -3.716],
+        [-2.5, -4.33], [-1.545, -4.755], [-0.523, -4.973], [0.523, -4.973], [1.545, -4.755], [2.5, -4.33], [3.346, -3.716], [4.045, -2.939], [4.568, -2.034], [4.891, -1.04]
+       ]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 0.9],
+      "round": 0.3,
+      "metal": true
+     },
+     {"rz": [[3.25, 0], [5.3, 0], [5.3, 7.2], [4.8, 7.7], [3.7, 7.7], [3.25, 7.3], [3.25, 0]], "colour": "#b9b3a6", "metal": true},
+     {"cyl": [6.5, 0.4], "at": [0, 0, 0.6], "colour": "#030303"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6.35 hex"},
+   "material": "nickel-plated metal",
+   "colour": "#c6c3bd",
+   "finish": "polished nickel",
+   "detail": ["Round washer, hexagon nut and threaded nose, all bright metal.", "Every nut stands at its own angle."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "LMQ",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_1592d5af82dee4e5eaa0aa33fc4595f6.webp?alt=DUO",
+     "shows": "at an angle",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Washer, nut, threaded nose; black inside."],
+   "standard_part": "1/4 in TRS socket",
+   "used_for": ["phones.jack_quarter"]
+  },
+  {
+   "id": "jack_booth",
+   "name": "Booth socket 1/4 in with nut and washer",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 18.3, "c": "drw", "src": "MFR", "tol": 0.3, "how": "washer"}, "protrude": {"v": 6.0, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "nose, from above"}},
+   "dims": {
+    "washer_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "usual washer"},
+    "nut_flats": {"v": 15.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "hexagon across the flats"},
+    "nut_h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "usual for this nut"},
+    "nose_dia": {"v": 10.6, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "thread"},
+    "hole_dia": {"v": 6.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "face of the wall",
+    "solids": [
+     {
+      "xy": [
+       [9.15, 0.0], [9.072, 1.194], [8.838, 2.368], [8.453, 3.502], [7.924, 4.575], [7.259, 5.57], [6.47, 6.47], [5.57, 7.259], [4.575, 7.924], [3.502, 8.453],
+       [2.368, 8.838], [1.194, 9.072], [0.0, 9.15], [-1.194, 9.072], [-2.368, 8.838], [-3.502, 8.453], [-4.575, 7.924], [-5.57, 7.259], [-6.47, 6.47], [-7.259, 5.57],
+       [-7.924, 4.575], [-8.453, 3.502], [-8.838, 2.368], [-9.072, 1.194], [-9.15, 0.0], [-9.072, -1.194], [-8.838, -2.368], [-8.453, -3.502], [-7.924, -4.575],
+       [-7.259, -5.57], [-6.47, -6.47], [-5.57, -7.259], [-4.575, -7.924], [-3.502, -8.453], [-2.368, -8.838], [-1.194, -9.072], [0.0, -9.15], [1.194, -9.072],
+       [2.368, -8.838], [3.502, -8.453], [4.575, -7.924], [5.57, -7.259], [6.47, -6.47], [7.259, -5.57], [7.924, -4.575], [8.453, -3.502], [8.838, -2.368], [9.072, -1.194]
+      ],
+      "holes": [
+       [
+        [5.0, 0.0], [4.891, 1.04], [4.568, 2.034], [4.045, 2.939], [3.346, 3.716], [2.5, 4.33], [1.545, 4.755], [0.523, 4.973], [-0.523, 4.973], [-1.545, 4.755],
+        [-2.5, 4.33], [-3.346, 3.716], [-4.045, 2.939], [-4.568, 2.034], [-4.891, 1.04], [-5.0, 0.0], [-4.891, -1.04], [-4.568, -2.034], [-4.045, -2.939], [-3.346, -3.716],
+        [-2.5, -4.33], [-1.545, -4.755], [-0.523, -4.973], [0.523, -4.973], [1.545, -4.755], [2.5, -4.33], [3.346, -3.716], [4.045, -2.939], [4.568, -2.034], [4.891, -1.04]
+       ]
+      ],
+      "h": 0.9,
+      "round": 0.2,
+      "metal": true
+     },
+     {
+      "xy": [[1.801, 8.471], [8.236, 2.676], [6.436, -5.795], [-1.801, -8.471], [-8.236, -2.676], [-6.436, 5.795]],
+      "holes": [
+       [
+        [5.0, 0.0], [4.891, 1.04], [4.568, 2.034], [4.045, 2.939], [3.346, 3.716], [2.5, 4.33], [1.545, 4.755], [0.523, 4.973], [-0.523, 4.973], [-1.545, 4.755],
+        [-2.5, 4.33], [-3.346, 3.716], [-4.045, 2.939], [-4.568, 2.034], [-4.891, 1.04], [-5.0, 0.0], [-4.891, -1.04], [-4.568, -2.034], [-4.045, -2.939], [-3.346, -3.716],
+        [-2.5, -4.33], [-1.545, -4.755], [-0.523, -4.973], [0.523, -4.973], [1.545, -4.755], [2.5, -4.33], [3.346, -3.716], [4.045, -2.939], [4.568, -2.034], [4.891, -1.04]
+       ]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 0.9],
+      "round": 0.3,
+      "metal": true
+     },
+     {"rz": [[3.25, 0], [5.3, 0], [5.3, 5.5], [4.8, 6.0], [3.7, 6.0], [3.25, 5.6], [3.25, 0]], "colour": "#b9b3a6", "metal": true},
+     {"cyl": [6.5, 0.4], "at": [0, 0, 0.6], "colour": "#030303"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6.35 hex"},
+   "material": "nickel-plated metal",
+   "colour": "#c6c3bd",
+   "finish": "polished nickel",
+   "detail": ["Round washer, hexagon nut and threaded nose, all bright metal.", "Every nut stands at its own angle."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "stand-out",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"}
+   ],
+   "build": ["Washer, nut, threaded nose; black inside."],
+   "standard_part": "1/4 in TRS socket",
+   "used_for": ["booth.out_r", "booth.out_l"]
+  },
+  {
+   "id": "jack_mini",
+   "name": "Headphones socket 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.82, "c": "drw", "src": "MFR", "tol": 0.5, "how": "black ring"},
+    "protrude": {"v": 0.5, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "about level with the panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "hole"},
+    "ring_inner": {"v": 5.4, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "dished ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.3,
+    "base": "face of the front panel",
+    "solids": [{"rz": [[1.8, -1.0], [3.91, -1.0], [3.91, 0.3], [3.6, 0.5], [2.8, 0.5], [1.8, 0.1], [1.8, -1.0]]}, {"cyl": [3.6, 0.3], "at": [0, 0, -0.9], "colour": "#020202"}]
+   },
+   "look": {"type": "socket", "style": "jack_3.5"},
+   "material": "black plastic",
+   "colour": "#141416",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133822/Mixars-Front.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2M", "url": "https://mixars.com/wp-content/uploads/2017/07/duomkii.png", "shows": "at an angle", "found_on": "https://mixars.com/product/duo-mkii/"}
+   ],
+   "build": ["Ring with a dished middle, black hole."],
+   "standard_part": "3.5 mm TRS socket",
+   "used_for": ["phones.jack_mini"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR output, male, three gold pins",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.7, "c": "drw", "src": "MFR", "tol": 0.5, "how": "black ring"},
+    "protrude": {"v": 3.7, "c": "drw", "src": "MTOP", "tol": 0.5, "how": "flange, from above"}
+   },
+   "dims": {
+    "cup_dia": {"v": 17.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "inside"},
+    "cup_deep": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "usual for this socket"},
+    "pin_dia": {"v": 2.4, "c": "est", "src": null, "tol": 0.3, "how": "usual XLR pin; the photo gives 1.3 for the tip"},
+    "pin_from_middle": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "above, below and left"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.5,
+    "base": "face of the rear wall",
+    "solids": [
+     {"rz": [[8.5, -7], [9.5, -7], [9.5, 0], [11.35, 0], [11.35, 2.9], [10.8, 3.7], [9.0, 3.7], [8.5, 3.2], [8.5, -7]]},
+     {"cyl": [17.4, 0.4], "at": [0, 0, -7], "colour": "#070708"},
+     {"rz": [[0, -6.8], [1.2, -6.8], [1.2, 1.2], [0.7, 1.9], [0, 2.0]], "at": [0, -4.0, 0], "colour": "#cda85c", "metal": true},
+     {"rz": [[0, -6.8], [1.2, -6.8], [1.2, 1.2], [0.7, 1.9], [0, 2.0]], "at": [0, 4.0, 0], "colour": "#cda85c", "metal": true},
+     {"rz": [[0, -6.8], [1.2, -6.8], [1.2, 1.2], [0.7, 1.9], [0, 2.0]], "at": [-4.0, 0, 0], "colour": "#cda85c", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#161618",
+   "finish": "satin black, gold pins",
+   "detail": ["Stands on its side: pins above, below and at the left, the key at the right.", "Held by two wall screws."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Ring with a deep cup, three pins."],
+   "unknown": ["depth of the cup"],
+   "standard_part": "XLR-3 male",
+   "used_for": ["out.xlr_r", "out.xlr_l"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.34, "c": "drw", "src": "MFR", "tol": 0.5, "how": "knurled nut"},
+    "protrude": {"v": 10.8, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "top of the screw, from above"}
+   },
+   "dims": {
+    "nut_h": {"v": 9.5, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "knurled part"},
+    "slot_w": {"v": 2.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "slot across the screw"},
+    "drawn_dia_above": {"v": 7.2, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "base": "face of the rear wall",
+    "solids": [
+     {"rz": [[0, 0], [2.6, 0], [2.6, 1.2], [3.9, 1.2], [4.17, 1.5], [4.17, 9.2], [3.9, 9.5], [3.5, 9.6], [2.4, 10.4], [0, 10.8]], "metal": true},
+     {"box": [2.6, 9, 3], "at": [0, 0, 9.4], "turn": 40, "cut": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "knurled nut with a slotted screw"},
+   "material": "nickel-plated metal",
+   "colour": "#bdbab6",
+   "finish": "bright nickel, knurled side",
+   "detail": ["Fine knurl on the side, domed front with a wide slot."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MTOP",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "outline from above",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 6
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "slot straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "knurl at an angle",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Turn the outline, knurl the side, cut the slot."],
+   "unknown": ["number of ridges"],
+   "used_for": ["ch2.ground", "ch1.ground"]
+  },
+  {
+   "id": "phono_switch",
+   "name": "PHONO / LINE slide switch",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 7.3, "c": "photo", "src": "REAR", "tol": 0.5, "how": "dark window"},
+    "hgt": {"v": 4.4, "c": "drw", "src": "MFR", "tol": 0.5, "how": "dark window"},
+    "protrude": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.8, "how": "slider"}
+   },
+   "dims": {"slider_w": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "slider"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.5,
+    "base": "face of the rear wall",
+    "solids": [
+     {"box": [7.3, 4.4, 0.04], "colour": "#040404"},
+     {"box": [3.4, 4.0, 1.0], "at": [1.5, 0, 0.02], "colour": "#1f1f21"},
+     {"box": [0.4, 3.6, 0.3], "at": [0.4, 0, 1.0], "colour": "#2b2b2e"},
+     {"box": [0.4, 3.6, 0.3], "at": [1.5, 0, 1.0], "colour": "#2b2b2e"},
+     {"box": [0.4, 3.6, 0.3], "at": [2.6, 0, 1.0], "colour": "#2b2b2e"}
+    ]
+   },
+   "look": {"type": "switch", "positions": 2, "cap_color": "#1a1a1c"},
+   "material": "black plastic",
+   "colour": "#1a1a1c",
+   "finish": "satin black",
+   "detail": ["Small ribbed slider in a window, left PHONO, right LINE as you look at the rear."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.8, "how": "window less slider"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "both straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Dark window, small ribbed slider."],
+   "unknown": ["how far the slider stands out"],
+   "used_for": ["ch2.phono_line", "ch1.phono_line"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "metal shell"},
+    "hgt": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "metal shell"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "about level with the wall"}
+   },
+   "dims": {
+    "mouth_w": {"v": 8.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "opening"},
+    "mouth_h": {"v": 7.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "opening"},
+    "tongue_w": {"v": 5.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white tongue"},
+    "tongue_h": {"v": 3.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "base": "face of the rear wall",
+    "solids": [
+     {
+      "xy": [
+       [5.5, -5.3], [5.783, -5.183], [5.9, -4.9], [5.9, 4.9], [5.783, 5.183], [5.5, 5.3], [-5.5, 5.3], [-5.783, 5.183], [-5.9, 4.9], [-5.9, -4.9], [-5.783, -5.183],
+       [-5.5, -5.3]
+      ],
+      "holes": [[[-4.3, 3.9], [4.3, 3.9], [4.3, -2.2], [2.7, -3.8], [-2.7, -3.8], [-4.3, -2.2]]],
+      "h": 0.6,
+      "metal": true
+     },
+     {"box": [8.6, 7.7, 0.05], "colour": "#b9ab93"},
+     {"box": [5.8, 3.5, 0.5], "colour": "#f2f0ea"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated steel shell, white plastic inside",
+   "colour": "#b8b3ad",
+   "finish": "bright nickel, white inside",
+   "detail": ["The two upper corners of the mouth are cut."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Shell with the usual type B opening, white tongue."],
+   "standard_part": "USB type B",
+   "used_for": ["usb.pc"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.6, "c": "drw", "src": "MFR", "tol": 0.4, "how": "metal shell"},
+    "hgt": {"v": 7.2, "c": "drw", "src": "MFR", "tol": 0.4, "how": "metal shell"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "about level with the wall"}
+   },
+   "dims": {
+    "wall_opening_w": {"v": 15.9, "c": "drw", "src": "MFR", "tol": 0.5, "how": "dark cut-out in the wall"},
+    "wall_opening_h": {"v": 8.4, "c": "drw", "src": "MFR", "tol": 0.5, "how": "dark cut-out in the wall"},
+    "tongue_h": {"v": 2.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.4,
+    "base": "face of the rear wall",
+    "solids": [
+     {
+      "xy": [
+       [6.95, -4.2], [7.259, -4.151], [7.538, -4.009], [7.759, -3.788], [7.901, -3.509], [7.95, -3.2], [7.95, 3.2], [7.901, 3.509], [7.759, 3.788], [7.538, 4.009],
+       [7.259, 4.151], [6.95, 4.2], [-6.95, 4.2], [-7.259, 4.151], [-7.538, 4.009], [-7.759, 3.788], [-7.901, 3.509], [-7.95, 3.2], [-7.95, -3.2], [-7.901, -3.509],
+       [-7.759, -3.788], [-7.538, -4.009], [-7.259, -4.151], [-6.95, -4.2]
+      ],
+      "h": 0.03,
+      "colour": "#050506"
+     },
+     {
+      "xy": [
+       [6.8, -3.6], [6.955, -3.576], [7.094, -3.505], [7.205, -3.394], [7.276, -3.255], [7.3, -3.1], [7.3, 3.1], [7.276, 3.255], [7.205, 3.394], [7.094, 3.505],
+       [6.955, 3.576], [6.8, 3.6], [-6.8, 3.6], [-6.955, 3.576], [-7.094, 3.505], [-7.205, 3.394], [-7.276, 3.255], [-7.3, 3.1], [-7.3, -3.1], [-7.276, -3.255],
+       [-7.205, -3.394], [-7.094, -3.505], [-6.955, -3.576], [-6.8, -3.6]
+      ],
+      "holes": [
+       [
+        [6.2, -2.8], [6.293, -2.785], [6.376, -2.743], [6.443, -2.676], [6.485, -2.593], [6.5, -2.5], [6.5, 2.5], [6.485, 2.593], [6.443, 2.676], [6.376, 2.743],
+        [6.293, 2.785], [6.2, 2.8], [-6.2, 2.8], [-6.293, 2.785], [-6.376, 2.743], [-6.443, 2.676], [-6.485, 2.593], [-6.5, 2.5], [-6.5, -2.5], [-6.485, -2.593],
+        [-6.443, -2.676], [-6.376, -2.743], [-6.293, -2.785], [-6.2, -2.8]
+       ]
+      ],
+      "h": 0.5,
+      "metal": true
+     },
+     {"box": [13.0, 5.6, 0.06], "colour": "#070708"},
+     {"box": [11.4, 2.0, 0.3], "at": [0, -1.2, 0.04], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "nickel-plated steel shell, black plastic inside",
+   "colour": "#b5b0a8",
+   "finish": "bright nickel, black inside",
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "places and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Flat shell in a dark cut-out, black tongue in its upper half."],
+   "standard_part": "USB type A",
+   "used_for": ["usb.a2", "usb.a1"]
+  },
+  {
+   "id": "power_switch",
+   "name": "Mains rocker switch",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.1, "c": "drw", "src": "MFR", "tol": 0.4, "how": "frame"},
+    "hgt": {"v": 15.1, "c": "drw", "src": "MFR", "tol": 0.4, "how": "frame"},
+    "protrude": {"v": 4.5, "c": "est", "src": null, "tol": 1.5, "how": "high side of the rocker; seen in the pictures only as shade"}
+   },
+   "dims": {
+    "frame_h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "low frame"},
+    "rocker_w": {"v": 15.8, "c": "photo", "src": "REAR", "tol": 0.5, "how": "rocker"},
+    "rocker_h": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "rocker"},
+    "dot_dia": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white dot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.5,
+    "base": "face of the rear wall",
+    "solids": [
+     {
+      "xy": [
+       [10.05, -7.55], [10.205, -7.526], [10.344, -7.455], [10.455, -7.344], [10.526, -7.205], [10.55, -7.05], [10.55, 7.05], [10.526, 7.205], [10.455, 7.344],
+       [10.344, 7.455], [10.205, 7.526], [10.05, 7.55], [-10.05, 7.55], [-10.205, 7.526], [-10.344, 7.455], [-10.455, 7.344], [-10.526, 7.205], [-10.55, 7.05],
+       [-10.55, -7.05], [-10.526, -7.205], [-10.455, -7.344], [-10.344, -7.455], [-10.205, -7.526], [-10.05, -7.55]
+      ],
+      "holes": [
+       [
+        [7.8, -5.5], [7.893, -5.485], [7.976, -5.443], [8.043, -5.376], [8.085, -5.293], [8.1, -5.2], [8.1, 5.2], [8.085, 5.293], [8.043, 5.376], [7.976, 5.443],
+        [7.893, 5.485], [7.8, 5.5], [-7.8, 5.5], [-7.893, 5.485], [-7.976, 5.443], [-8.043, 5.376], [-8.085, 5.293], [-8.1, 5.2], [-8.1, -5.2], [-8.085, -5.293],
+        [-8.043, -5.376], [-7.976, -5.443], [-7.893, -5.485], [-7.8, -5.5]
+       ]
+      ],
+      "h": 1.6
+     },
+     {"box": [16.2, 11, 0.3], "colour": "#050505"},
+     {"pts": [[-7.9, 0.3], [7.9, 0.3], [7.9, 1.5], [3.9, 2.2], [-7.9, 4.5]], "d": 10.6},
+     {"cyl": [1.9, 0.3], "at": [1.6, 0, 2.55], "axis": [0.19, 0, 0.98], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "switch", "style": "rocker", "positions": 2, "cap_color": "#141416"},
+   "material": "black plastic",
+   "colour": "#141416",
+   "finish": "satin black, white dot",
+   "detail": ["Rocker in a low frame; a white dot near its middle, no signs on it.", "OFF at the left, ON at the right as you look at the rear."],
+   "motion": {"kind": "rocker", "max_deg": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "usual for this switch"}},
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Frame, tilted rocker, white dot."],
+   "unknown": ["real height of the rocker"],
+   "used_for": ["power.switch"]
+  },
+  {
+   "id": "mains_inlet",
+   "name": "Mains inlet",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.0, "c": "drw", "src": "MFR", "tol": 0.4, "how": "black frame"},
+    "hgt": {"v": 22.1, "c": "drw", "src": "MFR", "tol": 0.4, "how": "black frame"},
+    "protrude": {"v": 2.5, "c": "est", "src": null, "tol": 1.2, "how": "low frame"}
+   },
+   "dims": {
+    "frame_r": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "corners"},
+    "opening_w": {"v": 24.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "opening for the plug"},
+    "opening_h": {"v": 16.8, "c": "photo", "src": "REAR", "tol": 0.5, "how": "opening for the plug"},
+    "corner_cut": {"v": 5.4, "c": "photo", "src": "REAR", "tol": 0.6, "how": "both upper corners"},
+    "pin_w": {"v": 2.0, "c": "est", "src": null, "tol": 0.2, "how": "IEC 60320 C14"},
+    "pin_h": {"v": 4.0, "c": "est", "src": null, "tol": 0.4, "how": "IEC 60320 C14"},
+    "pin_pitch": {"v": 14.0, "c": "est", "src": null, "tol": 0.3, "how": "IEC 60320 C14"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "MFR",
+    "tol": 0.5,
+    "base": "face of the rear wall",
+    "solids": [
+     {
+      "xy": [
+       [11.9, -11.05], [13.012, -10.874], [14.016, -10.362], [14.812, -9.566], [15.324, -8.562], [15.5, -7.45], [15.5, 7.45], [15.324, 8.562], [14.812, 9.566],
+       [14.016, 10.362], [13.012, 10.874], [11.9, 11.05], [-11.9, 11.05], [-13.012, 10.874], [-14.016, 10.362], [-14.812, 9.566], [-15.324, 8.562], [-15.5, 7.45],
+       [-15.5, -7.45], [-15.324, -8.562], [-14.812, -9.566], [-14.016, -10.362], [-13.012, -10.874], [-11.9, -11.05]
+      ],
+      "holes": [[[-12.3, 8.2], [12.3, 8.2], [12.3, -3.2], [6.9, -8.6], [-6.9, -8.6], [-12.3, -3.2]]],
+      "h": 2.5,
+      "round": 0.4
+     },
+     {"box": [25, 17.2, 0.3], "colour": "#050505"},
+     {"box": [2.0, 4.0, 2.0], "at": [0, -2.4, 0.3], "colour": "#b9b6ae", "metal": true},
+     {"box": [2.0, 4.0, 2.0], "at": [-7.0, 1.8, 0.3], "colour": "#b9b6ae", "metal": true},
+     {"box": [2.0, 4.0, 2.0], "at": [7.0, 1.8, 0.3], "colour": "#b9b6ae", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "iec"},
+   "material": "black plastic, metal pins",
+   "colour": "#151517",
+   "finish": "satin black",
+   "detail": ["Three-pin inlet with two cut upper corners, earth pin on top in the middle.", "Held by two wall screws left and right."],
+   "references": [
+    {
+     "source": "MFR",
+     "url": "https://www.mixars.com/wp-content/uploads/2017/03/duo-hardware-guide-en-fr-d-it-es.pdf",
+     "shows": "place and size",
+     "found_on": "https://mixars.com/product/duo-mkii/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2016/09/09133821/Mixars-Rear.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/mixars-duo/"
+    },
+    {"source": "MK2R", "url": "https://mixars.com/wp-content/uploads/2017/01/duo_back.png", "shows": "on the MKII", "found_on": "https://mixars.com/product/duo-mkii/"},
+    {
+     "source": "LMQR",
+     "url": "https://cdn.long-mcquade.com/files/100399/xl_0643083cab3ddaaa0fd0ef0a10567700.webp?alt=DUO",
+     "shows": "second picture",
+     "found_on": "https://www.long-mcquade.com/100399/Pro-Audio-Recording/DJ/Mixars/DUO-MkII-Professional-2-Channel-Battle-Mixer-for-Serato-DJ-w-Galileo-Crossfader.htm"
+    }
+   ],
+   "build": ["Frame with the opening, three flat pins on a dark floor."],
+   "standard_part": "IEC 60320 C14 inlet",
+   "used_for": ["power.inlet"]
+  }
+ ]
+}

@@ -2415,6 +2415,25 @@ P.extra["box_contents"] = dict(
     pnp_p_and_plus="cables: 4-pin large, 3-pin large, 4-pin small, 3-pin small, Empath/Denon, S4, DJM-350 (the Plus has eight); Pioneer plate; S4/VCI plate bent at both ends; Vestax/Stanton plate; two hex spacers 4 mm; two M3 x 5 black; two M3 x 8 insulated black slotted; two M3 x 8 silver; 16 washers 0.5 mm; d.2 plug; two knobs; lubricant; sticker, two record labels, 25 cue markers, sheet",
     source="maker's box contents sheets (ACC, KIT_P, KIT_PLUS)",
 )
+# one tag was given to all three sides of these pieces, but their pictures do not show this one: an estimate
+for _part, _side in dict(
+    bender_label="h",
+    bender_cover="h",
+    board_pnp_s="h",
+    board_first="h",
+    board_pnp_p="h",
+    label_back_pnp_p="h",
+    slide_switch="h",
+    adjust_button="h",
+    label_front_pnp="d",
+    label_front_plus="d",
+    label_front_pro="d",
+    ribbon_cable_pnp_p="d",
+    mini_stem_20="d",
+).items():
+    _n = P.parts[_part]["size"][_side]
+    P.parts[_part]["size"][_side] = est(float(_n), "this side is not to be seen in the picture (" + (_n.how or "") + ")", _n.tol)
+
 if __name__ == "__main__":
     sys.exit(
         0 if P.write(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) else 1

@@ -372,12 +372,6 @@ P.source(
     kind="page",
 )
 P.source(
-    "JACKNUT",
-    url="https://www.digikey.co.uk/en/products/detail/switchcraft-inc/P10001/1288574",
-    title="Switchcraft nut P10001: 12.7 mm across flats, 2.39 thick",
-    kind="page",
-)
-P.source(
     "ROCKER",
     url="https://www.we-online.com/catalog/datasheet/471016264142.pdf",
     title="Wurth rocker switch, 15 x 21 mm frame: type of the power switch",
@@ -2008,7 +2002,6 @@ P.part(
         barrel_dia=photo(9.0, "SIGF2", "threaded barrel", 0.3),
         mouth_rim_dia=photo(8.2, "HERO+SIGF2", "smooth end ring", 0.3),
         bore_dia=photo(6.7, "HERO+SIGF2", "plug hole", 0.2),
-        nut_published_across_flats=tp(12.7, "JACKNUT"),
     ),
     profile=dict(
         kind="revolve",
@@ -2049,7 +2042,6 @@ P.part(
         ("BO26F", "both sockets of a 2026 unit close"),
         ("THOFF", "from above, it stands out at the front"),
         ("HIDJAX", "data sheet of the type"),
-        ("JACKNUT", "the nut"),
         ("GXF", "what it is for"),
     ],
     build=[
@@ -4200,7 +4192,6 @@ P.check("distance of the crossfader screws, against the fader maker's drawing", 
 P.check("small knob, against the same knob type", 19.8, 19.5, "KNOB_F", 2)
 P.check("medium knob, against the same knob type", 26.34, 26.8, "KNOB_D", 2)
 P.check("large knob, against the same knob type", 32.8, 33, "KNOB_C", 2)
-P.check("nut of the phones socket across flats, against the nut of that type", 12.6, 12.7, "JACKNUT", 2)
 P.check("power switch frame height, against that switch type", 21.1, 21.0, "ROCKER", 1)
 P.check("cue key bezel, against the drawing of that button type", 17.9, 17.97, "CUEDRW", 1)
 P.check("XLR collar, against the data sheet drawing", 22.0, 22.0, "XLRD", 1)

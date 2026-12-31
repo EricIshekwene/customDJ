@@ -572,11 +572,12 @@ class Artwork:
             self.line([(x0, low), (x1, low)], 0.25, color)
         elif kind == "printed_frame":
             wide = f.get("line_mm") or 0.4
+            low, high = (r[1], r[3]) if self.flip else (r[3], r[1])  # on a wall the numbers grow upward
             for a, b in f.get("lower_pieces") or [[r[0], r[2]]]:
-                self.line([(a, r[3]), (b, r[3])], wide, color)
+                self.line([(a, low), (b, low)], wide, color)
             x = r[0]
             for a, b in list(f.get("gaps_top") or []) + [[r[2], r[2]]]:
-                self.line([(x, r[1]), (a, r[1])], wide, color)
+                self.line([(x, high), (a, high)], wide, color)
                 x = b
             for x in (r[0], r[2]):
                 self.line([(x, r[1]), (x, r[3])], wide, color)
@@ -1060,7 +1061,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.scale_length = 0.001
     ground = hexes(((dossier["body"].get("engine") or {}).get("top_color")) or "#1b1b1d")[0]
-    art, raised, planes = {}, {}, {}
+    art, raised, planes, sunk = {}, {}, {}, {}
     for key, plane in (items.get("faces") or {}).items():
         if isinstance(plane, dict) and plane.get("size_uv_mm") and plane.get("origin_mm"):
             planes[key] = dict(plane, sheet=Artwork(*plane["size_uv_mm"], None, False))
@@ -1084,6 +1085,9 @@ def main():
             elif face == "top" and f.get("level"):  # printed on a piece that stands above the top face
                 level = round(number(f["level"]), 2)
                 raised.setdefault(level, Artwork(W, D, None, False)).add(f)
+            elif face != "top" and abs(number(f.get("level")) or 0) >= 0.05:  # on a plate in front of the wall or sunk in it
+                level = round(number(f["level"]), 2)
+                sunk.setdefault((face, level), Artwork(*across, None, True, face in ("rear", "right"))).add(f)
             else:
                 sheet.add(f)
         for c in panel.get("controls") or []:
@@ -1195,18 +1199,24 @@ def main():
         ("left", ((-W / 2 - 0.06, D / 2), (-W / 2 - 0.06, -D / 2))),
         ("right", ((W / 2 + 0.06, D / 2), (W / 2 + 0.06, -D / 2))),
     ):
-        if (dossier.get(face + "_panel") or {}).get("prints"):
+        pictures = [(0.0, art[face])] if (dossier.get(face + "_panel") or {}).get("prints") else []
+        for (wall, level), sheet in sunk.items():
+            if wall == face:
+                pictures.append((level, out / f"{name}-print-{face}-level-{level:g}.png"))
+                sheet.image.save(pictures[-1][1])
+        for level, picture in pictures:
             sheet = bpy.data.meshes.new("print " + face)
             z0 = H if SURFACE.level else SURFACE.z(0 if face != "front" else SURFACE.line[-1][0])
             z1 = z0 if SURFACE.level or face in ("rear", "front") else SURFACE.z(SURFACE.line[-1][0])
-            (xa, ya), (xb, yb) = line
+            dx, dy = {"left": (-level, 0), "right": (level, 0), "rear": (0, level), "front": (0, -level)}[face]
+            (xa, ya), (xb, yb) = [(x + dx, y + dy) for x, y in line]
             around = [(xa, ya, 0), (xb, yb, 0), (xb, yb, z1), (xa, ya, z0)]
             sheet.from_pydata(around, [], [(3, 2, 1, 0) if face in ("rear", "right") else (0, 1, 2, 3)])
             uv = sheet.uv_layers.new(name="print")
             for loop in sheet.loops:
                 uv.data[loop.index].uv = ((0, 0), (1, 0), (1, z1 / H), (0, z0 / H))[loop.vertex_index]
-            sheet.materials.append(material("#121213", image=art[face], rough=0.5))
-            add("print " + face, sheet, None, root)
+            sheet.materials.append(material("#121213", image=picture, rough=0.5))
+            add("print " + face + (f" {level:g}" if level else ""), sheet, None, root)
     for level, sheet in raised.items():
         path = out / f"{name}-print-level-{level:g}.png"
         sheet.image.save(path)

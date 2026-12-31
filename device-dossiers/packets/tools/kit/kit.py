@@ -550,7 +550,7 @@ class Packet:
 
     def put(s, part, id, at, section, name, face="top", **kw):
         """place a control. at: a drawing Shape, or (x, y) on the top, (x, z) on the front and rear, (y, z) on the ends.
-        on="<name of a plane>": it stands on that leaning face (P.plane), h_seat mm above it; at stays the place in plan, or
+        on="<name of a plane>": it stands on that leaning face (P.plane), h_seat mm above it; without on, h_seat counts from the top face (minus = sunk). at stays the place in plan, or
         give at=None and uv=(u, v) on the face itself"""
         if part not in s.parts:
             raise SystemExit(f"{id}: unknown part {part}")
@@ -745,6 +745,8 @@ class Packet:
         c.update(plain(kw))
         if c.get("on") in s.planes:
             c["base_z"] = round(c["z_base"] - float(s.H), 2)  # the studio counts from the top face
+        elif face == "top" and c.get("h_seat") and c.get("z_base") is None:  # no leaning face: h_seat counts from the top face
+            c["z_base"], c["base_z"] = round(float(s.H) + c["h_seat"], 2), c["h_seat"]
         if p["profile"] and p["profile"].get("kind") == "revolve":
             c["profile_rz"] = plain(p["profile"]["rz"])
         if p["motion"]:

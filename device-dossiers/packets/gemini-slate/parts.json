@@ -1,0 +1,860 @@
+{
+ "schema": "parts/2.0",
+ "id": "gemini-slate",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Case: lower shell with walls and rounded rim",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 372.7, "c": "photo", "src": "TOP", "tol": 1.5, "how": "outline of the straight picture at the depth 225; the real Slate 4 less its two extra columns gives 371"},
+    "d": {"v": 225.0, "c": "3p", "src": "BONEDO", "tol": 1.0, "how": "stated for the Slate 4; both share one end view in the manual"},
+    "h": {"v": 25.0, "c": "drw", "src": "M3", "tol": 0.25, "how": "left end view, top face above the desk - left end view, feet"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "vertical corners"},
+    "top_edge_r": {"v": 2.05, "c": "drw", "src": "M3", "tol": 0.2, "how": "end view"},
+    "bottom_edge_r": {"v": 2.0, "c": "drw", "src": "M3", "tol": 0.2, "how": "end view"},
+    "wall_lean_mm": {"v": 0.36, "c": "drw", "src": "M3", "tol": 0.15, "how": "end view: each wall leans in toward the bottom"},
+    "joint_w": {"v": 0.53, "c": "drw", "src": "M3", "tol": 0.1, "how": "end view"},
+    "joint_z_high": {"v": 23.3, "c": "drw", "src": "M3", "tol": 0.2, "how": "end view, middle of the line"},
+    "joint_z_low": {"v": 13.8, "c": "drw", "src": "M3", "tol": 0.2, "how": "end view, middle of the line"},
+    "pocket_w": {
+     "v": 368.6,
+     "c": "photo",
+     "src": "TOP",
+     "tol": 1.5,
+     "how": "outline of the straight picture at the depth 225; the real Slate 4 less its two extra columns gives 371 - 4.1"
+    },
+    "pocket_d": {"v": 220.9, "c": "3p", "src": "BONEDO", "tol": 1.0, "how": "stated for the Slate 4; both share one end view in the manual - 4.1"},
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "as deep as the face is thick; not a visible edge, only how this file splits the shell"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "what": "round upright corners, rounded upper and lower edge, walls that lean in 0.36 mm toward the bottom; heights from the desk; the pocket takes top_cover",
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.25,
+    "solids": [
+     {
+      "inset": [
+       [2.36, 1.53], [1.842, 1.598], [1.36, 1.798], [0.946, 2.116], [0.628, 2.53], [0.428, 3.012], [0.36, 3.53], [0.0, 24.48], [0.07, 25.011], [0.275, 25.505], [0.6, 25.93],
+       [1.025, 26.255], [1.519, 26.46], [2.05, 26.53]
+      ],
+      "w": 372.7,
+      "d": 225.0,
+      "r": 5.0
+     },
+     {"box": [368.6, 220.9, 6.0], "r": 3.0, "at": [0, 0, 24.53], "cut": true}
+    ],
+    "end_outline": [
+     [222.64, 1.53], [223.26, 1.63], [223.82, 1.91], [224.26, 2.35], [224.54, 2.91], [224.64, 3.53], [225.0, 24.48], [224.9, 25.11], [224.61, 25.68], [224.15, 26.14],
+     [223.58, 26.43], [222.95, 26.53], [2.05, 26.53], [1.42, 26.43], [0.85, 26.14], [0.39, 25.68], [0.1, 25.11], [0.0, 24.48], [0.36, 3.53], [0.46, 2.91], [0.74, 2.35],
+     [1.18, 1.91], [1.74, 1.63], [2.36, 1.53]
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic",
+   "colour": "#46484c",
+   "finish": "fine metallic dark grey paint, satin",
+   "detail": [
+    "Two shells meet in a dark joint 0.5 mm wide. On the left end it runs level 3.2 mm under the top face, drops at 45 degrees near the front corner and goes on low; on the front wall it stays low up to the middle, climbs at 45 degrees and runs high to the right end.",
+    "Everything above the joint is the upper shell; it is one moulding with the top face: show no seam between rim and face."
+   ],
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "left end outline and joint", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "left end of a real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "front wall with the step of the joint",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/3f621e6f-e8c0-4992-99b4-db623973239f.jpg",
+     "shows": "front wall of the Slate",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    }
+   ],
+   "build": ["Intersect both outlines, round the four upright corners.", "Cut the joint 0.5 mm wide along body.joint_line.", "Merge it with top_cover: one skin above the joint."],
+   "unknown": ["wall thickness", "screws and vents on the underside", "whether the joint stays high on the right end and the rear"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top face of the upper shell",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 368.6,
+     "c": "photo",
+     "src": "TOP",
+     "tol": 1.5,
+     "how": "outline of the straight picture at the depth 225; the real Slate 4 less its two extra columns gives 371 - 4.1"
+    },
+    "d": {"v": 220.9, "c": "3p", "src": "BONEDO", "tol": 1.0, "how": "stated for the Slate 4; both share one end view in the manual - 4.1"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded shell"}
+   },
+   "dims": {"corner_r": {"v": 3.0, "c": "est", "src": null, "tol": 0.7, "how": "corner of the case less the rim"}},
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#4a4c50",
+   "finish": "fine metallic dark grey paint, satin; white and blue print",
+   "detail": ["It is the flat part of the upper shell, split off only so that openings and print have a piece of their own."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/eedfde2e-683c-4c1e-9d67-12e2cc9c3f37.jpg",
+     "shows": "openings and print",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    },
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "openings", "pdf_page": 3},
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "colour and paint on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Cut one opening for every control from assembly.json.", "Fuse it with the rim, no gap."],
+   "unknown": ["true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, large and round",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 20.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "end view"}, "h": {"v": 1.53, "c": "drw", "src": "M3", "tol": 0.2, "how": "left end view, feet"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [9.6, 0], [10.0, 0.4], [10.0, 1.53], [0, 1.53]], "c": "drw", "src": "M3", "tol": 0.25},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "two feet in the end view", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "feet under a real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {"source": "BONEDO", "url": "https://www.bonedo.de/artikel/gemini-slate-4-test/", "shows": "four large rubber feet"}
+   ],
+   "build": ["Flat disc with a small edge."],
+   "unknown": ["x places", "how it is fixed"],
+   "used_for": ["foot_lr", "foot_lf", "foot_rr", "foot_rf"]
+  },
+  {
+   "id": "key_lit",
+   "name": "Key with a lit window",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 14.1, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn key"},
+    "d": {"v": 10.1, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn key"},
+    "h": {"v": 1.65, "c": "photo", "src": "R6+R7+R8", "tol": 0.4, "how": "corner of the window 1.85, rear edge 1.4 in three solved photos"},
+    "corner_r": {"v": 0.4, "c": "drw", "src": "M3", "tol": 0.2, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn opening"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn opening"},
+    "window_w": {"v": 12.8, "c": "drw", "src": "M3", "tol": 0.3, "how": "window"},
+    "window_d": {"v": 8.8, "c": "drw", "src": "M3", "tol": 0.3, "how": "window"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "edge highlight in the close-up"}
+   },
+   "profile": {
+    "what": "black frame with a milky window let in flush",
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3,
+    "solids": [{"box": [14.1, 10.1, 1.6], "r": 0.4, "bevel": 0.4}, {"box": [12.8, 8.8, 0.3], "r": 0.25, "at": [0, 0, 1.35], "colour": "#ff6a50", "glow": 0.7}]
+   },
+   "look": {"type": "button", "style": "window", "light": "#ff5a3c", "hole": {"w": 15.0, "d": 11.0}},
+   "material": "black plastic, milky window",
+   "colour": "#0e0f10",
+   "finish": "satin frame, smooth window",
+   "detail": ["Off, the window is pale blue, almost white, and milky; the light makes it red orange.", "Used for LOAD, FX, KEY LOCK, PAD MODE, headphone CUE and VINYL."],
+   "light": {"colour": "#ff5a3c", "where": "the whole window"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "plan with three outlines", "pdf_page": 3},
+    {
+     "source": "R12",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_12-2048x1234.jpg",
+     "shows": "LOAD keys close up, unlit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/eedfde2e-683c-4c1e-9d67-12e2cc9c3f37.jpg",
+     "shows": "lit",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    },
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "unlit from above",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Black box with a soft edge.", "Milky window 12.8 x 8.8 in its top."],
+   "unknown": ["depth of the opening"],
+   "used_for": [
+    "deck_left.key_lock",
+    "deck_left.fx1",
+    "deck_left.fx2",
+    "deck_left.fx3",
+    "deck_left.pad_mode",
+    "deck_left.vinyl",
+    "deck_right.key_lock",
+    "deck_right.fx1",
+    "deck_right.fx2",
+    "deck_right.fx3",
+    "deck_right.pad_mode",
+    "deck_right.vinyl",
+    "mixer.load_1",
+    "mixer.cue_1",
+    "mixer.load_2",
+    "mixer.cue_2"
+   ]
+  },
+  {
+   "id": "key_black",
+   "name": "Black key (BACK, SHIFT)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.1, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn key"},
+    "d": {"v": 10.1, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn key"},
+    "h": {"v": 1.65, "c": "photo", "src": "R6+R7+R8", "tol": 0.4, "how": "word BACK 1.78, rear edge 1.4 in three solved photos"},
+    "corner_r": {"v": 0.4, "c": "drw", "src": "M3", "tol": 0.2, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn opening"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn opening"},
+    "top_bevel": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "edge highlight in the close-up"}
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#17181a", "hole": {"w": 15.0, "d": 11.0}},
+   "material": "black plastic",
+   "colour": "#17181a",
+   "finish": "satin black, not lit",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "R12",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_12-2048x1234.jpg",
+     "shows": "BACK key close up",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Black box with a 0.5 mm bevel."],
+   "unknown": ["depth of the opening"],
+   "used_for": ["mixer.back", "mixer.shift"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 18.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn pad"},
+    "d": {"v": 18.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn pad"},
+    "h": {"v": 1.9, "c": "photo", "src": "R6+R7+R8", "tol": 0.4, "how": "rear edge of a pad in three solved photos"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "R6", "tol": 0.3, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "dark line round the pads"},
+    "opening_d": {"v": 18.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "dark line round the pads"},
+    "top_bevel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "soft edge in the photos"}
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#e8eef8", "light": "#ff6a4a"},
+   "material": "milky translucent rubber",
+   "colour": "#e8eef8",
+   "finish": "matt",
+   "detail": [
+    "Off, the pad is milky white with a slight blue tint.",
+    "The maker picture shows: red, green, blue, yellow in the rear row; light blue, pink, white and off in front."
+   ],
+   "light": {"colour": "#ff6a4a", "where": "the whole pad, brightest in the middle; every colour is possible (RGB)"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber pad"}},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "white, unlit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/eedfde2e-683c-4c1e-9d67-12e2cc9c3f37.jpg",
+     "shows": "lit in eight colours",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    }
+   ],
+   "build": ["Rounded box with a soft edge."],
+   "unknown": ["depth of the opening"],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "CUE, PLAY and SYNC key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 21.4, "c": "photo", "src": "TOP+R6", "tol": 0.4, "how": "coloured body"},
+    "d": {"v": 11.6, "c": "photo", "src": "TOP+R6", "tol": 0.4, "how": "coloured body"},
+    "h": {"v": 2.65, "c": "photo", "src": "R6+R7+R8", "tol": 0.4, "how": "corner of the black field in three solved photos"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "R6", "tol": 0.3, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.8, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn opening"},
+    "opening_d": {"v": 11.8, "c": "drw", "src": "M3", "tol": 0.3, "how": "drawn opening"},
+    "top_print_w": {"v": 19.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "black field"},
+    "top_print_d": {"v": 9.6, "c": "drw", "src": "M3", "tol": 0.3, "how": "black field"},
+    "top_print_corner_r": {"v": 0.7, "c": "photo", "src": "R6", "tol": 0.3, "how": "corners of the black field"},
+    "top_bevel": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "what": "milky block with a black printed field; the lettering is left clear",
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3,
+    "solids": [{"box": [21.4, 11.6, 2.6], "r": 0.8, "bevel": 0.3, "glow": 0.6, "colour": "#ff6a50"}, {"box": [19.0, 9.6, 0.1], "r": 0.7, "at": [0, 0, 2.55], "colour": "#111214"}]
+   },
+   "look": {"type": "button", "style": "framed transport", "hole": {"w": 21.8, "d": 11.8}},
+   "material": "milky translucent plastic, black print",
+   "colour": "#dfe8f2",
+   "finish": "smooth; black field satin",
+   "detail": ["Off, the body is pale blue white and the lettering light grey."],
+   "light": {"colour": "#ff5a3c", "where": "edge band, sides and lettering; CUE red, PLAY green, SYNC yellow"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "unlit keys",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/eedfde2e-683c-4c1e-9d67-12e2cc9c3f37.jpg",
+     "shows": "lit, three colours",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    }
+   ],
+   "build": ["Milky block.", "Black field with clear lettering."],
+   "unknown": ["depth of the opening"],
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_left.sync", "deck_right.cue", "deck_right.play", "deck_right.sync"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob, fluted",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 12.65, "c": "drw", "src": "M3", "tol": 0.3, "how": "body at its foot"},
+    "h": {"v": 17.3, "c": "photo", "src": "R6+R7+R8", "tol": 0.5, "how": "white pointer of two knobs in three solved photos: 17.2 and 17.5"},
+    "top_dia": {"v": 11.3, "c": "photo", "src": "R6", "tol": 0.4, "how": "outside of the flutes at the top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 13.62, "c": "drw", "src": "M3", "tol": 0.3, "how": "outer circle, the hole in the top face"},
+    "foot_dia": {"v": 13.1, "c": "photo", "src": "R6+R12", "tol": 0.4, "how": "smooth foot under the flutes"},
+    "flute_count": {"v": 12.0, "c": "photo", "src": "TOP+R12", "tol": 1, "how": "lobes at the top edge"},
+    "flute_depth": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.2, "how": "wave of the top edge"},
+    "pointer_w": {"v": 1.25, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white line"},
+    "pointer_len": {"v": 5.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "white line from the edge toward the middle"},
+    "pointer_rises_above_cap": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "nearly flush"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0.3], [6.0, 0.3], [6.55, 0.8], [6.55, 1.6], [6.3, 2.0], [5.95, 9.0], [5.65, 16.6], [5.35, 17.1], [5.1, 17.3], [0, 17.3]],
+    "base": "top face",
+    "c": "photo",
+    "src": "R6",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#2a2c2e", "body_color": "#101112", "ribs": 12},
+   "material": "plastic",
+   "colour": "#131415",
+   "finish": "satin black, flat top a little lighter",
+   "detail": [
+    "Tall and nearly straight: about 12.6 mm wide at the foot of the flutes, 11.3 mm at the top.",
+    "12 round flutes run the whole height; the top edge is wavy.",
+    "The white pointer lies on the top only: from the edge to just before the middle, round ends.",
+    "It stands in an open round hole, there is no collar; a dark gap shows all round."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 5, "how": "scale ends at 150 degrees each way"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "four circles in plan", "pdf_page": 3},
+    {
+     "source": "R12",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_12-2048x1234.jpg",
+     "shows": "eight knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/eedfde2e-683c-4c1e-9d67-12e2cc9c3f37.jpg",
+     "shows": "flutes and pointer from above",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    },
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 12 round flutes 0.5 mm deep.", "Add the pointer.", "Hole 13.6 mm in the top face, dark inside."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "deck_left.fx_level",
+    "deck_right.fx_level",
+    "mixer.high_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.filter_1",
+    "mixer.high_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.filter_2",
+    "mixer.master_volume",
+    "mixer.cue_volume"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "Browse encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 13.97, "c": "drw", "src": "M3", "tol": 0.3, "how": "knob"},
+    "h": {"v": 14.3, "c": "photo", "src": "R6+R7+R8", "tol": 0.5, "how": "middle of the top in three solved photos"},
+    "top_dia": {"v": 12.7, "c": "photo", "src": "R6", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.14, "c": "drw", "src": "M3", "tol": 0.3, "how": "hole"},
+    "rib_count": {"v": 60.0, "c": "photo", "src": "R12", "tol": 10, "how": "fine ribs, counted over a quarter"},
+    "rib_depth": {"v": 0.25, "c": "est", "src": null, "tol": 0.1, "how": "fine"},
+    "print_ring_dia": {"v": 17.65, "c": "drw", "src": "M3", "tol": 0.3, "how": "white ring"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0.3], [6.5, 0.3], [6.95, 0.8], [6.95, 1.6], [6.75, 2.4], [6.4, 13.9], [6.1, 14.3], [0, 14.3]],
+    "base": "top face",
+    "c": "photo",
+    "src": "R6",
+    "tol": 0.5
+   },
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#2a2c2e", "ribs": 60},
+   "material": "plastic",
+   "colour": "#131415",
+   "finish": "satin black, flat top, no pointer",
+   "detail": ["Finely ribbed all round, flat plain top.", "Stands in an open hole inside a printed white ring."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "R12",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_12-2048x1234.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut about 60 fine ribs."],
+   "unknown": ["detents per turn"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, silver rim with nine finger scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 114.9, "c": "drw", "src": "M3", "tol": 0.2, "how": "outer circle"},
+    "h": {"v": 6.1, "c": "photo", "src": "R6+R7+R8+DW1", "tol": 0.4, "how": "white ring of the plate in four solved photos: 5.9 to 6.3"},
+    "top_dia": {"v": 109.0, "c": "photo", "src": "R6", "tol": 0.8, "how": "outer edge of the flat ring between two scoops"}
+   },
+   "dims": {
+    "opening_dia": {"v": 117.03, "c": "drw", "src": "M3", "tol": 0.3, "how": "hole in the top face"},
+    "scoop_count": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0, "how": "counted"},
+    "scoop_pitch_deg": {"v": 40.0, "c": "drw", "src": "M3", "tol": 0.2, "how": "360 / 9"},
+    "scoop_len": {"v": 20.0, "c": "photo", "src": "R6", "tol": 2, "how": "along the rim"},
+    "scoop_depth": {"v": 1.8, "c": "est", "src": null, "tol": 0.7, "how": "soft hollows"},
+    "flat_ring_w": {"v": 2.9, "c": "photo", "src": "R6", "tol": 0.5, "how": "bright flat ring between two scoops; 2.0 where a scoop bites into it"},
+    "plate_recess_dia": {"v": 103.2, "c": "drw", "src": "M3", "tol": 0.2, "how": "plate circle"}
+   },
+   "profile": {
+    "kind": "revolve plus cuts",
+    "what": "slanted rim, heights from the top face",
+    "c": "photo",
+    "src": "R6",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[50.9, 0.4], [57.0, 0.4], [57.45, 0.9], [57.2, 1.8], [54.5, 6.1], [51.6, 6.1], [51.4, 5.6], [50.9, 5.6], [50.9, 0.4]]},
+     {"ball": 55.4, "at": [13.41, 76.03, -7.8], "cut": true},
+     {"ball": 55.4, "at": [59.14, 49.62, -7.8], "cut": true},
+     {"ball": 55.4, "at": [77.2, 0.0, -7.8], "cut": true},
+     {"ball": 55.4, "at": [59.14, -49.62, -7.8], "cut": true},
+     {"ball": 55.4, "at": [13.41, -76.03, -7.8], "cut": true},
+     {"ball": 55.4, "at": [-38.6, -66.86, -7.8], "cut": true},
+     {"ball": 55.4, "at": [-72.54, -26.4, -7.8], "cut": true},
+     {"ball": 55.4, "at": [-72.54, 26.4, -7.8], "cut": true},
+     {"ball": 55.4, "at": [-38.6, 66.86, -7.8], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact scalloped",
+    "top_finish": "metal",
+    "top_color": "#262a2b",
+    "rim_color": "#c3c6cd",
+    "hub_color": "#262a2b",
+    "scallops": 9,
+    "scallop_len_mm": 20.0
+   },
+   "material": "plastic",
+   "colour": "#c3c6cd",
+   "finish": "silver paint, satin",
+   "detail": ["The flank slants from the flat ring down to the outer edge; nine long scoops are cut in it.", "A dark gap of 1 mm shows round it."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "plan with nine scoops", "pdf_page": 3},
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "rim from above",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "R7",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_07-2048x1234.jpg",
+     "shows": "rim from the left",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/3f621e6f-e8c0-4992-99b4-db623973239f.jpg",
+     "shows": "rim on the Slate",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    }
+   ],
+   "build": ["Revolve the rim.", "Cut nine soft scoops, 40 degrees apart.", "Drop the plate in."],
+   "unknown": ["true depth of the scoops", "depth of the hole under the rim"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, touch plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {"dia": {"v": 102.7, "c": "drw", "src": "M3", "tol": 0.2, "how": "plate"}, "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin sheet"}},
+   "dims": {
+    "ring_outer_dia": {"v": 40.18, "c": "drw", "src": "M3", "tol": 0.1, "how": "white ring"},
+    "ring_inner_dia": {"v": 38.27, "c": "drw", "src": "M3", "tol": 0.1, "how": "white ring"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [51.35, 0], [51.35, 0.65], [51.2, 0.8], [0, 0.8]], "c": "drw", "src": "M3", "tol": 0.2},
+   "look": {"type": "jog_plate"},
+   "material": "aluminium",
+   "colour": "#262a2b",
+   "finish": "matt black, fine grain",
+   "detail": ["White ring in the middle; the maker sign inside it stays blank."],
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "circles", "pdf_page": 3},
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "plate from above",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {"source": "BONEDO", "url": "https://www.bonedo.de/artikel/gemini-slate-4-test/", "shows": "aluminium, touch sensitive"}
+   ],
+   "build": ["Flat black disc with a printed white ring."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap (pitch, channel and crossfader)",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 20.1, "c": "photo", "src": "R6+R7+R8", "tol": 0.4, "how": "foot of the cap"},
+     "d": {"v": 10.0, "c": "photo", "src": "TOP+R6", "tol": 0.4, "how": "foot of the cap"},
+     "h": {"v": 16.8, "c": "photo", "src": "R6+R7+R8", "tol": 0.6, "how": "top edges: 16.9 on the crossfader, 16.2 and 17.2 on the pitch fader"},
+     "color": "#2b2d2f",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.0, "c": "photo", "src": "R6", "tol": 0.4, "how": "dark gap under the cap"},
+    "top_w": {"v": 18.9, "c": "photo", "src": "R6", "tol": 0.4, "how": "length of the top"},
+    "top_d": {"v": 5.8, "c": "photo", "src": "R6", "tol": 0.3, "how": "depth of the top"},
+    "line_w": {"v": 1.6, "c": "photo", "src": "R6", "tol": 0.2, "how": "white line"},
+    "line_h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "nearly flush"},
+    "top_sag": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "the top dips a little in the middle"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-10.05, 1.0], [10.05, 1.0], [9.95, 2.0], [9.45, 15.9], [9.1, 16.8], [-9.1, 16.8], [-9.45, 15.9], [-9.95, 2.0]],
+    "narrow": [
+     [-5.0, 1.0], [5.0, 1.0], [4.85, 2.2], [4.1, 5.0], [3.55, 9.0], [3.2, 13.0], [3.05, 16.2], [2.8, 16.8], [-2.8, 16.8], [-3.05, 16.2], [-3.2, 13.0], [-3.55, 9.0],
+     [-4.1, 5.0], [-4.85, 2.2]
+    ],
+    "c": "photo",
+    "src": "R6",
+    "tol": 0.5
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#2b2d2f",
+   "finish": "satin black",
+   "detail": [
+    "Tall wedge: both long faces are hollow and flare out to the foot.",
+    "A white line runs over the top and down both ends to 3 mm above the foot.",
+    "The crossfader has the same cap, turned a quarter."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "3p", "src": "BONEDO", "tol": 1, "how": "channel and crossfader; the pitch fader has 30.4 mm between its end ticks"}},
+   "references": [
+    {
+     "source": "R9",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_09-2048x1234.jpg",
+     "shows": "faders close up",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "R6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_06.jpg",
+     "shows": "three caps from above",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/eedfde2e-683c-4c1e-9d67-12e2cc9c3f37.jpg",
+     "shows": "caps from above",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    },
+    {
+     "source": "HERO",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/3f621e6f-e8c0-4992-99b4-db623973239f.jpg",
+     "shows": "caps on the Slate",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    }
+   ],
+   "build": ["Share of both outlines.", "White line over the top and both ends."],
+   "unknown": ["lever under the cap"],
+   "used_for": ["deck_left.pitch", "deck_right.pitch", "mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.58, "c": "drw", "src": "M3", "tol": 0.15, "how": "slot"},
+    "hgt": {"v": 7.52, "c": "drw", "src": "M3", "tol": 0.15, "how": "slot"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "end view", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Upright rounded slot."],
+   "standard_part": "kensington-slot",
+   "used_for": ["left.lock"]
+  },
+  {
+   "id": "usb_mini",
+   "name": "USB mini-B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.2, "c": "drw", "src": "M3", "tol": 0.2, "how": "outer outline"},
+    "hgt": {"v": 4.5, "c": "drw", "src": "M3", "tol": 0.2, "how": "outer outline"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "sits just inside the wall"}
+   },
+   "dims": {
+    "shell_w": {"v": 6.6, "c": "drw", "src": "M3", "tol": 0.2, "how": "inner outline"},
+    "shell_h": {"v": 3.5, "c": "drw", "src": "M3", "tol": 0.2, "how": "inner outline"}
+   },
+   "look": {"type": "socket", "style": "usb_mini_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#b9bbbe",
+   "finish": "plated",
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "end view", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {"source": "BONEDO", "url": "https://www.bonedo.de/artikel/gemini-slate-4-test/", "shows": "USB mini-B"}
+   ],
+   "build": ["Opening with the shell in it."],
+   "standard_part": "usb-mini-b",
+   "used_for": ["left.usb"]
+  },
+  {
+   "id": "rca",
+   "name": "Phono socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "drw", "src": "M3", "tol": 0.2, "how": "barrel"},
+    "protrude": {"v": 6.5, "c": "photo", "src": "R6+R7+R8", "tol": 0.7, "how": "end of the barrel in two solved photos"}
+   },
+   "dims": {
+    "flange_dia": {"v": 9.1, "c": "drw", "src": "M3", "tol": 0.2, "how": "outer circle"},
+    "insert_dia": {"v": 6.3, "c": "drw", "src": "M3", "tol": 0.2, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.5, "c": "drw", "src": "M3", "tol": 0.2, "how": "hole"},
+    "pitch": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.1, "how": "one to the other"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#d9b45c",
+   "finish": "gold",
+   "detail": ["White insert nearer the rear, red insert next to it."],
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "end view, five circles", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "both sockets",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "R7",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_07-2048x1234.jpg",
+     "shows": "how far they stand out",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    }
+   ],
+   "build": ["Gold barrel, coloured insert, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["left.master_l", "left.master_r"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack (headphones, microphone)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "M3", "tol": 0.2, "how": "outer circle"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "nearly flush in the photos"}
+   },
+   "dims": {"bush_dia": {"v": 8.4, "c": "drw", "src": "M3", "tol": 0.2, "how": "third circle"}, "hole_dia": {"v": 6.34, "c": "drw", "src": "M3", "tol": 0.1, "how": "hole"}},
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "plastic ring, metal contact",
+   "colour": "#0d0d0e",
+   "finish": "satin black",
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "end view, four circles", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "both jacks",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {"source": "BONEDO", "url": "https://www.bonedo.de/artikel/gemini-slate-4-test/", "shows": "6.3 mm sockets"}
+   ],
+   "build": ["Black ring with a dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["left.phones", "left.mic"]
+  },
+  {
+   "id": "side_knob",
+   "name": "Small knob on the left end (CUE MIX, MIC VOL)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "M3", "tol": 0.2, "how": "body"},
+    "protrude": {"v": 4.4, "c": "photo", "src": "R6+R7+R8", "tol": 0.6, "how": "end of the knob in two solved photos"}
+   },
+   "dims": {
+    "ring_dia": {"v": 7.28, "c": "drw", "src": "M3", "tol": 0.2, "how": "outer circle"},
+    "cap_dia": {"v": 5.99, "c": "drw", "src": "M3", "tol": 0.2, "how": "inner circle"}
+   },
+   "look": {"type": "knob", "style": "knob_side ribbed", "body_color": "#17181a"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, fine ribs along its axis",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "as the knobs on top"}},
+   "references": [
+    {"source": "M3", "url": "https://cdn.korn.eu/documents/product/243947_m.pdf", "shows": "end view", "pdf_page": 3},
+    {
+     "source": "R15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/02/Gemini_Slate-4_15-2048x1234.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-slate-4-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://d3gqasl9vmjfd8.cloudfront.net/3f621e6f-e8c0-4992-99b4-db623973239f.jpg",
+     "shows": "ribbed knob on the Slate",
+     "found_on": "https://electronics.woot.com/offers/2-channel-serato-dj-intro-controller"
+    }
+   ],
+   "build": ["Cylinder with fine ribs and a slight end bevel."],
+   "unknown": ["pointer mark"],
+   "used_for": ["left.cue_mix", "left.mic_volume"]
+  }
+ ]
+}

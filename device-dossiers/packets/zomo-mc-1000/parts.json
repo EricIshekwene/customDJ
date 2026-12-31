@@ -1,0 +1,2057 @@
+{
+ "schema": "parts/2.0",
+ "id": "zomo-mc-1000",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_case",
+   "name": "Lower case: front wall, rear wall and bottom, folded from one sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 130.0, "c": "pub", "src": "SPEC"},
+    "h": {
+     "v": 50.2,
+     "c": "photo",
+     "src": "ZOMO+SV3+ANGL",
+     "tol": 0.5,
+     "how": "height without the knobs - gap under the case: lower corners on the solved photo lie 2.7 to 3.1 mm above the desk (maker picture 3.1 to 3.8); 66.5 published less 63.4 drawn gives 3.1 - from the top face down to the joint of lid and lower case, front wall on the solved picture; 13.3 on the Sonovente photo"
+    }
+   },
+   "dims": {
+    "wall_t": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "recess_y0": {"v": 12.0, "c": "drw", "src": "M9", "tol": 0.3, "how": "opening at the right end, rear edge"},
+    "recess_y1": {"v": 118.2, "c": "drw", "src": "M9", "tol": 0.3, "how": "opening, front edge"},
+    "recess_deep": {
+     "v": 33.4,
+     "c": "photo",
+     "src": "ANGL+DDT2",
+     "tol": 1.2,
+     "how": "how deep the socket plate lies behind the right end: 33.5 to 34.5 from the OUTPUT line and the lower corner in the maker picture, 29.4 +- 1.7 from the connector photo alone"
+    },
+    "recess_roof_below_top_face": {"v": 25.63, "c": "drw", "src": "M9", "tol": 0.3, "how": "panel line to the roof of the recess"},
+    "joint_below_top_face": {
+     "v": 13.2,
+     "c": "photo",
+     "src": "ANGL",
+     "tol": 0.4,
+     "how": "from the top face down to the joint of lid and lower case, front wall on the solved picture; 13.3 on the Sonovente photo"
+    }
+   },
+   "profile": {
+    "what": "open box, cut away below at the right end; heights from its own underside",
+    "c": "photo",
+    "src": "SVE",
+    "tol": 0.5,
+    "solids": [
+     {"box": [319.9, 130.0, 50.2], "r": 0.2},
+     {"box": [317.0, 127.0, 90], "at": [0, 0, 1.5], "cut": true},
+     {"box": [38.4, 106.2, 42.77], "at": [145.8, 0.1, -5], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet, folded",
+   "colour": "#17171a",
+   "finish": "black powder coat, fine matt grain",
+   "detail": [
+    "Front and rear walls are plain sheets; the front one carries a large white maker mark (blank zone).",
+    "The right end is open below: the sockets lie at the back of a recess without a floor, so cables drop out to the right and the unit still stands flat.",
+    "Small square notches at both ends of the joint, where the sheets are folded."
+   ],
+   "references": [
+    {
+     "source": "SV1",
+     "url": "https://static.sonovente.com/img/library/3d/orig/29/29771/29771-1.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "SV2",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-2.jpg",
+     "shows": "rear wall: plain, no sockets, no words",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "SVE",
+     "url": "https://static.sonovente.com/img/library/zoom/29/optim/29771_4.jpg",
+     "shows": "right end straight on",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "sheet edges and the open recess",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    }
+   ],
+   "build": ["Fold one sheet: rear wall, bottom, front wall.", "Cut the recess through the bottom at the right end.", "Leave a fine dark gap at the joint to the lid."],
+   "unknown": ["screws of the bottom plate", "how the bottom is folded: no picture of the underside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Lid, top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 130.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet, folded",
+   "colour": "#19191b",
+   "finish": "black powder coat, fine matt grain, light grey screen print",
+   "detail": [
+    "Folded down at the front and rear only (piece lid_lip); at both ends it ends in a plain sheet edge.",
+    "Six black countersunk screws: four corners, two at the ends of the middle panel."
+   ],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "outline, openings, printing",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "drawing with every opening",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "grain and bend at the front edge",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    }
+   ],
+   "build": ["Flat sheet with one opening for every control.", "Bend radius about 0.8 mm along the front and rear edge.", "Print the grey woven band and all words on it."],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "lid_lip",
+   "name": "Lid, folded-down edge",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 320.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "h": {
+     "v": 11.7,
+     "c": "photo",
+     "src": "ANGL+DDT2",
+     "tol": 0.4,
+     "how": "from the top face down to the joint of lid and lower case, front wall on the solved picture; 13.3 on the Sonovente photo - edge of the steel sheet at the right end"
+    }
+   },
+   "profile": {"what": "flat strip", "c": "photo", "src": "SVE", "tol": 0.4, "solids": [{"box": [320.0, 1.5, 11.45], "at": [0, 0, 0.25]}]},
+   "look": {"type": "plate"},
+   "material": "steel sheet, one piece with the lid",
+   "colour": "#19191b",
+   "finish": "black powder coat, fine matt grain",
+   "detail": ["A 0.2 to 0.3 mm dark joint runs below it along the whole front and rear."],
+   "references": [
+    {
+     "source": "SV1",
+     "url": "https://static.sonovente.com/img/library/3d/orig/29/29771/29771-1.jpg",
+     "shows": "front edge with four screws",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "SV2",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-2.jpg",
+     "shows": "rear edge with four screws",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "SVE",
+     "url": "https://static.sonovente.com/img/library/zoom/29/optim/29771_4.jpg",
+     "shows": "its height at the end",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    }
+   ],
+   "build": ["Strip under the front and rear edge of the lid, flush with the wall below."],
+   "used_for": ["lid_front", "lid_rear"]
+  },
+  {
+   "id": "end_right",
+   "name": "Right end plate with the cut-out for the cables",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "d": {"v": 126.4, "c": "photo", "src": "SPEC+DDT2", "tol": 0.4},
+    "h": {
+     "v": 61.7,
+     "c": "photo",
+     "src": "ZOMO+SV3+DDT2",
+     "tol": 0.5,
+     "how": "height without the knobs - gap under the case: lower corners on the solved photo lie 2.7 to 3.1 mm above the desk (maker picture 3.1 to 3.8); 66.5 published less 63.4 drawn gives 3.1 - edge of the steel sheet at the right end - 0.2"
+    }
+   },
+   "dims": {
+    "thickness": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "cut_y0": {"v": 9.2, "c": "photo", "src": "ANGL", "tol": 0.5, "how": "opening, rear edge"},
+    "cut_y1": {"v": 120.2, "c": "photo", "src": "ANGL", "tol": 0.4, "how": "opening, front edge; 120.2 on the connector photo too"},
+    "cut_top_z": {"v": 42.0, "c": "photo", "src": "ANGL", "tol": 0.4, "how": "upper edge of the opening above the desk"}
+   },
+   "profile": {
+    "what": "flat sheet seen from the end, y from its middle toward the player",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.4,
+    "solids": [{"pts": [[-63.2, 0], [-55.8, 0], [-55.8, 38.9], [55.2, 38.9], [55.2, 0], [63.2, 0], [63.2, 61.7], [-63.2, 61.7]], "d": 1.5, "turn": 90}]
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#17171a",
+   "finish": "black powder coat, fine matt grain",
+   "detail": [
+    "Stands between the front and rear wall and under the lid; its edge is flush with theirs.",
+    "Two countersunk screws near the top, a threaded hole beside each, one more threaded hole low in each leg: they hold the mounting plates PMK-1 and PMK-2."
+   ],
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "outline of plate and cut-out",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "close photo",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "SVE",
+     "url": "https://static.sonovente.com/img/library/zoom/29/optim/29771_4.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "sheet let in between the lips",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Sheet with a rectangular cut-out, open below.", "Folded back at the cut-out: these flanges are the side walls of the recess (piece recess_side)."],
+   "used_for": ["end_right"]
+  },
+  {
+   "id": "end_left",
+   "name": "Left end plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "d": {"v": 126.4, "c": "photo", "src": "SPEC+DDT2", "tol": 0.4},
+    "h": {
+     "v": 61.7,
+     "c": "photo",
+     "src": "ZOMO+SV3+DDT2",
+     "tol": 0.5,
+     "how": "height without the knobs - gap under the case: lower corners on the solved photo lie 2.7 to 3.1 mm above the desk (maker picture 3.1 to 3.8); 66.5 published less 63.4 drawn gives 3.1 - edge of the steel sheet at the right end - 0.2"
+    }
+   },
+   "dims": {"thickness": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"}},
+   "profile": {"what": "flat sheet", "c": "photo", "src": "SV3", "tol": 0.5, "solids": [{"box": [1.5, 126.4, 61.7]}]},
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#17171a",
+   "finish": "black powder coat, fine matt grain",
+   "detail": ["Closed plate with the same two screws and threaded holes as the right end, and a security slot with a white padlock sign."],
+   "references": [
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-3.jpg",
+     "shows": "whole left end, production unit",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "ANGR",
+     "url": "https://www.zomo.de/media/31/90/b2/1790928831/zomo_mc_1000_side_angle_right.webp?ts=1795080421",
+     "shows": "left end with the extra mounting plate on it",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    }
+   ],
+   "build": ["Flat sheet, slot cut through."],
+   "used_for": ["end_left"]
+  },
+  {
+   "id": "socket_plate",
+   "name": "Socket plate at the back of the recess",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "d": {"v": 106.2, "c": "drw", "src": "M9", "tol": 0.3, "how": "width of the recess"},
+    "h": {
+     "v": 37.77,
+     "c": "photo",
+     "src": "ZOMO+M9+SV3",
+     "tol": 0.5,
+     "how": "height without the knobs - panel line to the roof of the recess - gap under the case: lower corners on the solved photo lie 2.7 to 3.1 mm above the desk (maker picture 3.1 to 3.8); 66.5 published less 63.4 drawn gives 3.1"
+    }
+   },
+   "dims": {
+    "behind_right_end": {
+     "v": 33.4,
+     "c": "photo",
+     "src": "ANGL+DDT2",
+     "tol": 1.2,
+     "how": "how deep the socket plate lies behind the right end: 33.5 to 34.5 from the OUTPUT line and the lower corner in the maker picture, 29.4 +- 1.7 from the connector photo alone"
+    }
+   },
+   "profile": {"what": "flat sheet", "c": "drw", "src": "M9", "tol": 0.5, "solids": [{"box": [1.5, 106.2, 37.77]}]},
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#141416",
+   "finish": "black powder coat, fine matt grain, light grey print",
+   "detail": ["Carries the sockets, the switch, two pan screws between the RCA sockets and one black screw over the USB socket."],
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "whole plate with sockets and words",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "places of the sockets",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "sockets close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Upright sheet across the recess."],
+   "used_for": ["socket_plate"]
+  },
+  {
+   "id": "recess_roof",
+   "name": "Roof of the recess",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 33.4,
+     "c": "photo",
+     "src": "ANGL+DDT2",
+     "tol": 1.2,
+     "how": "how deep the socket plate lies behind the right end: 33.5 to 34.5 from the OUTPUT line and the lower corner in the maker picture, 29.4 +- 1.7 from the connector photo alone"
+    },
+    "d": {"v": 106.2, "c": "drw", "src": "M9", "tol": 0.3, "how": "width of the recess"},
+    "h": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"}
+   },
+   "profile": {"what": "flat sheet", "c": "photo", "src": "DDT2", "tol": 1.0, "solids": [{"box": [33.4, 106.2, 1.5]}]},
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#141416",
+   "finish": "black powder coat",
+   "detail": ["Two round-head screws stick out below, beside the clip and near the rear."],
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "roof with the cable clip and two round screw heads",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "its height",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Sheet over the recess."],
+   "used_for": ["recess_roof"]
+  },
+  {
+   "id": "recess_side",
+   "name": "Side wall of the recess",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {
+     "v": 33.4,
+     "c": "photo",
+     "src": "ANGL+DDT2",
+     "tol": 1.2,
+     "how": "how deep the socket plate lies behind the right end: 33.5 to 34.5 from the OUTPUT line and the lower corner in the maker picture, 29.4 +- 1.7 from the connector photo alone"
+    },
+    "d": {"v": 1.5, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "edge of the steel sheet at the right end"},
+    "h": {
+     "v": 37.77,
+     "c": "photo",
+     "src": "ZOMO+M9+SV3",
+     "tol": 0.5,
+     "how": "height without the knobs - panel line to the roof of the recess - gap under the case: lower corners on the solved photo lie 2.7 to 3.1 mm above the desk (maker picture 3.1 to 3.8); 66.5 published less 63.4 drawn gives 3.1"
+    }
+   },
+   "profile": {"what": "flat sheet", "c": "photo", "src": "DDT2", "tol": 1.0, "solids": [{"box": [31.9, 1.5, 37.77]}]},
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#141416",
+   "finish": "black powder coat",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "both side walls",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "front one",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["One at the front and one at the rear of the recess."],
+   "used_for": ["recess_side_rear", "recess_side_front"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "est", "src": null, "tol": 6, "how": "called wide and slim in the Digital DJ Tips test; not seen in any picture"},
+    "h": {
+     "v": 3.1,
+     "c": "photo",
+     "src": "SV3",
+     "tol": 0.5,
+     "how": "gap under the case: lower corners on the solved photo lie 2.7 to 3.1 mm above the desk (maker picture 3.1 to 3.8); 66.5 published less 63.4 drawn gives 3.1"
+    }
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {"source": "DDTP", "url": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/", "shows": "words: wide rubber feet"},
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "dark pieces under the socket plate, and the gap over the shiny desk",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    }
+   ],
+   "build": ["Low cylinder."],
+   "unknown": ["size, shape and places: no picture of the underside"],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "screw_lid",
+   "name": "Lid screw, countersunk, cross recess",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.83, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "s1.w"},
+    "h": {"v": 0.15, "c": "est", "src": null, "tol": 0.15, "how": "flush with the lid; only its rim shows"}
+   },
+   "dims": {"cross_w": {"v": 2.7, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "what": "flat head",
+    "c": "photo",
+    "src": "DJW1",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.2], [1.6, -1.2], [2.75, 0], [2.6, 0.12], [0, 0.15]]},
+     {"box": [2.6, 0.55, 2], "at": [0, 0, -0.9], "cut": true},
+     {"box": [0.55, 2.6, 2], "at": [0, 0, -0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0e0e0f",
+   "finish": "black oxide, slight shine",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "size and place",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "corner screw close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "front edge screws",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    }
+   ],
+   "build": ["Lathe, then cut the cross."],
+   "used_for": ["lid_screw_1", "lid_screw_2", "lid_screw_3", "lid_screw_4", "lid_screw_5", "lid_screw_6"]
+  },
+  {
+   "id": "screw_side",
+   "name": "Case screw, countersunk, cross recess, front, rear and ends",
+   "kind": "screw",
+   "count": 13,
+   "size": {
+    "dia": {"v": 5.7, "c": "photo", "src": "DDT2", "tol": 0.3, "how": "head on the solved photo, 5.6 and 5.9"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "flush"}
+   },
+   "dims": {"cross_w": {"v": 2.7, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "what": "flat head",
+    "c": "photo",
+    "src": "DDT2",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, -1.2], [1.6, -1.2], [2.95, 0], [2.8, 0.15], [0, 0.2]]},
+     {"box": [2.6, 0.55, 2], "at": [0, 0, -0.8], "cut": true},
+     {"box": [0.55, 2.6, 2], "at": [0, 0, -0.8], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0e0e0f",
+   "finish": "black oxide, slight shine",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "two at the right end",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "SV1",
+     "url": "https://static.sonovente.com/img/library/3d/orig/29/29771/29771-1.jpg",
+     "shows": "four in the front edge",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "SV2",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-2.jpg",
+     "shows": "four in the rear edge",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    }
+   ],
+   "build": ["Lathe, then cut the cross."],
+   "used_for": [
+    "front_screw_1",
+    "front_screw_2",
+    "front_screw_3",
+    "front_screw_4",
+    "rear_screw_1",
+    "rear_screw_2",
+    "rear_screw_3",
+    "rear_screw_4",
+    "right_screw_1",
+    "right_screw_2",
+    "left_screw_1",
+    "left_screw_2",
+    "usb_screw"
+   ]
+  },
+  {
+   "id": "screw_rca",
+   "name": "Screw between the RCA sockets, pan head",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 6.6, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "head on the solved photo"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "DDT2", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "what": "pan head",
+    "c": "photo",
+    "src": "DDT2",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [3.3, 0], [3.3, 1.1], [2.6, 1.8], [1.4, 2.0], [0, 2.0]]},
+     {"box": [3.0, 0.55, 2], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.55, 3.0, 2], "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0b0b0c",
+   "finish": "shiny black",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "both",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "one of them close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Lathe, then cut the cross."],
+   "used_for": ["rca_screw_1", "rca_screw_2"]
+  },
+  {
+   "id": "threaded_hole",
+   "name": "Threaded hole for the mounting plates",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 3.35, "c": "photo", "src": "DDT2", "tol": 0.3, "how": "hole on the solved photo"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "flush ring so that the hole shows"}
+   },
+   "profile": {"what": "dark hole", "c": "photo", "src": "DDT2", "tol": 0.5, "solids": [{"cyl": [3.35, 0.05]}]},
+   "look": {"type": "screw"},
+   "material": "pressed-in steel thread, black",
+   "colour": "#020203",
+   "finish": "dark hole with a soft dent round it",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "four at the right end",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-3.jpg",
+     "shows": "four at the left end",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "three of them close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Hole 4 mm deep; a soft round dent 5.5 mm wide leads into it."],
+   "unknown": ["thread size (M4 est)"],
+   "used_for": [
+    "right_thread_top_1",
+    "right_thread_top_2",
+    "right_thread_low_1",
+    "right_thread_low_2",
+    "left_thread_top_1",
+    "left_thread_top_2",
+    "left_thread_low_1",
+    "left_thread_low_2"
+   ]
+  },
+  {
+   "id": "cable_clip",
+   "name": "Strain relief clip for the USB cable",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.5, "c": "photo", "src": "DJW2", "tol": 1.5, "how": "width of the strip"},
+    "d": {"v": 14.0, "c": "photo", "src": "DDT2", "tol": 1.5, "how": "strip and loop"},
+    "h": {"v": 6.5, "c": "photo", "src": "DDT2", "tol": 1.0, "how": "loop under the roof"}
+   },
+   "dims": {"strip_t": {"v": 1.2, "c": "photo", "src": "DDT2", "tol": 0.3, "how": "strip"}},
+   "profile": {
+    "what": "nylon P-clip hanging from the roof: loop toward the rear, open strip screwed on",
+    "c": "photo",
+    "src": "DDT2",
+    "tol": 1.0,
+    "solids": [
+     {
+      "pts": [
+       [0.587, 4.26], [0.412, 3.47], [0.447, 2.662], [0.69, 1.89], [1.125, 1.207], [1.722, 0.661], [2.44, 0.287], [3.23, 0.112], [4.038, 0.147], [4.81, 0.39], [5.493, 0.825],
+       [6.039, 1.422], [6.413, 2.14], [6.588, 2.93], [6.553, 3.738], [6.31, 4.51], [5.875, 5.193], [5.278, 5.739], [4.56, 6.113], [3.77, 6.288], [-7, 6.3], [-7, 5.1],
+       [3.3, 5.1], [4.018, 5.132], [4.5, 4.932], [4.914, 4.614], [5.232, 4.2], [5.432, 3.718], [5.5, 3.2], [5.432, 2.682], [5.232, 2.2], [4.914, 1.786], [4.5, 1.468],
+       [4.018, 1.268], [3.5, 1.2], [2.982, 1.268], [2.5, 1.468], [2.086, 1.786], [1.768, 2.2], [1.568, 2.682], [1.5, 3.2], [1.568, 3.718]
+      ],
+      "d": 9.5,
+      "turn": 90
+     }
+    ]
+   },
+   "look": {"type": "cable"},
+   "material": "milky clear nylon",
+   "colour": "#c9cbc8",
+   "finish": "satin, see-through at the edge",
+   "mount": "one round-head screw into the roof",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "side view",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "from below",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "number 43 in the drawing",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Bend a 1.2 mm strip to a P."],
+   "used_for": ["cable_clip"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.0, "c": "photo", "src": "SV3", "tol": 0.5, "how": "slot in the left end"},
+    "hgt": {"v": 2.9, "c": "photo", "src": "SV3", "tol": 0.5, "how": "slot in the left end"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual slot"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the end plate",
+   "colour": "#030303",
+   "finish": "dark",
+   "detail": ["White padlock sign with a K above it, two small round holes above left and right."],
+   "references": [
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-3.jpg",
+     "shows": "slot, two small holes and padlock sign",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "DET1",
+     "url": "https://www.zomo.de/media/72/dc/0a/1790928833/zomo_mc_1000_detail_view_1.webp?ts=1795080426",
+     "shows": "the same close, with the mounting plate round it",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    }
+   ],
+   "build": ["Cut through the sheet."],
+   "used_for": ["left.lock"]
+  },
+  {
+   "id": "lock_hole",
+   "name": "Small round hole beside the security slot",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 2.4, "c": "photo", "src": "SV3", "tol": 0.5, "how": "left end laid flat"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "flush disc so that the hole shows"}
+   },
+   "profile": {"what": "dark hole", "c": "photo", "src": "SV3", "tol": 0.5, "solids": [{"cyl": [2.4, 0.05]}]},
+   "look": {"type": "screw"},
+   "material": "hole in the end plate",
+   "colour": "#020203",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/zoom/29/450/29771-3.jpg",
+     "shows": "two, left and right above the slot",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    },
+    {
+     "source": "DET1",
+     "url": "https://www.zomo.de/media/72/dc/0a/1790928833/zomo_mc_1000_detail_view_1.webp?ts=1795080426",
+     "shows": "the same close",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "ANGR",
+     "url": "https://www.zomo.de/media/31/90/b2/1790928831/zomo_mc_1000_side_angle_right.webp?ts=1795080421",
+     "shows": "both",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    }
+   ],
+   "build": ["Hole through the sheet."],
+   "used_for": ["lock_hole_rear", "lock_hole_front"]
+  },
+  {
+   "id": "screw_roof",
+   "name": "Round-head screw in the roof of the recess",
+   "kind": "screw",
+   "count": 3,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "DDT2", "tol": 0.8, "how": "heads under the roof"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual round head"}
+   },
+   "profile": {"what": "round head", "c": "photo", "src": "DDT2", "tol": 0.8, "rz": [[0, 0], [2.8, 0], [2.6, 0.8], [1.8, 1.5], [0, 1.8]]},
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0b0b0c",
+   "finish": "shiny black",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "three: one holds the cable clip",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "one beside the clip",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Lathe."],
+   "used_for": ["roof_screw_a", "roof_screw_b", "clip_screw"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Effect and filter knob",
+   "kind": "knob",
+   "count": 10,
+   "size": {
+    "dia": {"v": 12.8, "c": "drw", "src": "M9", "tol": 0.3, "how": "rubber body at its foot"},
+    "skirt_dia": {"v": 16.27, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "fxkl1.w"},
+    "h": {"v": 19.3, "c": "drw", "src": "M9", "tol": 0.3, "how": "small knob: panel line to the pointer"},
+    "top_dia": {"v": 10.2, "c": "drw", "src": "M9", "tol": 0.3, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 17.4, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "dark hole round the skirt"},
+    "pointer_w": {"v": 1.35, "c": "photo", "src": "DDT1", "tol": 0.2, "how": "white bar"},
+    "pointer_len": {"v": 5.2, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "from the rim to the middle"},
+    "pointer_rises_above_cap": {"v": 0.4, "c": "drw", "src": "M9", "tol": 0.3, "how": "pointer over the top"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "FLAT+DJW1", "tol": 0, "how": "one every 30 degrees, one of them under the pointer"},
+    "groove_w": {"v": 1.3, "c": "photo", "src": "DJW2", "tol": 0.25, "how": "groove"},
+    "groove_deep": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "seen at the rim"}
+   },
+   "profile": {
+    "what": "white skirt, black rubber body with grooves, white pointer; heights from the top face",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, 2.8], [6.4, 2.8], [5.6, 18.1], [5.35, 18.7], [5.1, 18.9], [0, 18.9]], "colour": "#101012"},
+     {"cyl": [1.4, 16.5], "at": [0.0, -6.6, 4.6], "axis": [-0.0, 0.059, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [3.3, -5.716, 4.6], "axis": [-0.03, 0.051, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [5.716, -3.3, 4.6], "axis": [-0.051, 0.03, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [6.6, -0.0, 4.6], "axis": [-0.059, 0.0, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [5.716, 3.3, 4.6], "axis": [-0.051, -0.03, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [3.3, 5.716, 4.6], "axis": [-0.03, -0.051, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [0.0, 6.6, 4.6], "axis": [-0.0, -0.059, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [-3.3, 5.716, 4.6], "axis": [0.03, -0.051, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [-5.716, 3.3, 4.6], "axis": [0.051, -0.03, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [-6.6, 0.0, 4.6], "axis": [0.059, -0.0, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [-5.716, -3.3, 4.6], "axis": [0.051, 0.03, 0.998], "cut": true},
+     {"cyl": [1.4, 16.5], "at": [-3.3, -5.716, 4.6], "axis": [0.03, 0.051, 0.998], "cut": true},
+     {"rz": [[0, 0.3], [8.0, 0.3], [8.15, 0.6], [8.15, 1.5], [7.9, 1.8], [6.6, 3.0], [0, 3.0]], "colour": "#ecebe6"},
+     {"box": [1.35, 5.4, 0.7], "at": [0, -2.9, 18.6], "colour": "#f4f4f2"},
+     {"box": [1.35, 0.7, 2.4], "at": [0, -5.25, 16.6], "colour": "#f4f4f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted white ring", "cap_color": "#101012", "body_color": "#0f0f10", "ring_color": "#ecebe6"},
+   "material": "black rubber on a white plastic skirt",
+   "colour": "#101012",
+   "finish": "rubber matt, skirt satin",
+   "detail": [
+    "The rubber leans in slightly to the top; the grooves are round, stop 1.5 mm above the skirt and run out at the rim.",
+    "The white pointer lies on the top and turns down over the rim."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M9", "tol": 5, "how": "eleven marks from -150 to 150 degrees"}},
+   "mount": "push fit on a pot shaft",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "side view and plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "close, lit",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "pointer and skirt",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "grooves from the side",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Turn skirt and body as two pieces.", "Cut the grooves.", "Lay the pointer on the top."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "deck_left.fx1",
+    "deck_left.fx2",
+    "deck_left.fx3",
+    "deck_left.fx4",
+    "deck_left.filter",
+    "deck_right.fx1",
+    "deck_right.fx2",
+    "deck_right.fx3",
+    "deck_right.fx4",
+    "deck_right.filter"
+   ]
+  },
+  {
+   "id": "knob_large",
+   "name": "LOOP and FX SELECT knob",
+   "kind": "encoder",
+   "count": 4,
+   "size": {
+    "dia": {"v": 16.0, "c": "drw", "src": "M9", "tol": 0.3, "how": "rubber body at its foot"},
+    "skirt_dia": {"v": 19.36, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "loopl.w"},
+    "h": {"v": 19.4, "c": "drw", "src": "M9", "tol": 0.3, "how": "large knob: panel line to its top"},
+    "top_dia": {"v": 13.2, "c": "drw", "src": "M9", "tol": 0.3, "how": "rim of the top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.4, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "dark hole round the skirt"},
+    "dish_deep": {"v": 1.1, "c": "photo", "src": "DJW1", "tol": 0.4, "how": "dished top"},
+    "groove_count": {"v": 14.0, "c": "photo", "src": "DJW1", "tol": 1, "how": "side of the knob laid flat: one every 25 to 26 degrees"},
+    "groove_w": {"v": 1.3, "c": "photo", "src": "DJW1", "tol": 0.25, "how": "groove"},
+    "groove_deep": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "seen at the rim"}
+   },
+   "profile": {
+    "what": "white skirt, black rubber body with grooves, dished top; heights from the top face",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, 3.4], [8.0, 3.4], [7.15, 18.7], [6.9, 19.2], [6.6, 19.4], [5.8, 19.35], [4.0, 18.7], [2.0, 18.4], [0, 18.3]], "colour": "#101012"},
+     {"cyl": [1.5, 16.5], "at": [0.0, -8.25, 5.2], "axis": [-0.0, 0.063, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [3.58, -7.433, 5.2], "axis": [-0.027, 0.057, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [6.45, -5.144, 5.2], "axis": [-0.049, 0.039, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [8.043, -1.836, 5.2], "axis": [-0.061, 0.014, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [8.043, 1.836, 5.2], "axis": [-0.061, -0.014, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [6.45, 5.144, 5.2], "axis": [-0.049, -0.039, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [3.58, 7.433, 5.2], "axis": [-0.027, -0.057, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [0.0, 8.25, 5.2], "axis": [-0.0, -0.063, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [-3.58, 7.433, 5.2], "axis": [0.027, -0.057, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [-6.45, 5.144, 5.2], "axis": [0.049, -0.039, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [-8.043, 1.836, 5.2], "axis": [0.061, -0.014, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [-8.043, -1.836, 5.2], "axis": [0.061, 0.014, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [-6.45, -5.144, 5.2], "axis": [0.049, 0.039, 0.998], "cut": true},
+     {"cyl": [1.5, 16.5], "at": [-3.58, -7.433, 5.2], "axis": [0.027, 0.057, 0.998], "cut": true},
+     {"rz": [[0, 0.5], [9.5, 0.5], [9.68, 0.8], [9.68, 1.9], [9.4, 2.2], [8.2, 3.6], [0, 3.6]], "colour": "#ecebe6"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large fluted no_pointer white ring", "cap_color": "#101012", "body_color": "#0f0f10", "ring_color": "#ecebe6"},
+   "material": "black rubber on a white plastic skirt",
+   "colour": "#101012",
+   "finish": "rubber matt, skirt satin",
+   "detail": ["No pointer. The top is dished like a shallow bowl with a soft rim."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": 360, "press": true, "note": "endless encoder with a push switch"},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "side view and plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "dished top and skirt",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M10",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "endless, with push",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Turn skirt and body as two pieces.", "Cut the grooves."],
+   "used_for": ["deck_left.loop", "deck_left.fx_select", "deck_right.loop", "deck_right.fx_select"]
+  },
+  {
+   "id": "nav_knob",
+   "name": "NAV knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 18.4, "c": "drw", "src": "M9", "tol": 0.3, "how": "black body at its foot"},
+    "h": {"v": 17.85, "c": "drw", "src": "M9", "tol": 0.3, "how": "NAV knob: panel line to its top"},
+    "top_dia": {"v": 14.3, "c": "drw", "src": "M9", "tol": 0.3, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.5, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "inner edge of the light ring"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "SV1+DDT1", "tol": 2, "how": "from the places of the bright spots at the foot: one every 30 degrees"},
+    "chamfer_h": {"v": 1.65, "c": "drw", "src": "M9", "tol": 0.3, "how": "slope at the top"}
+   },
+   "profile": {
+    "what": "black plastic with grooves and a shiny turned top; heights from the lid",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [9.2, 0], [8.6, 16.2], [0, 16.2]], "colour": "#0d0d0f"},
+     {"rz": [[0, 16.0], [8.55, 16.0], [8.5, 16.3], [7.15, 17.85], [0, 17.85]], "colour": "#232326"},
+     {"cyl": [1.9, 17.6], "at": [0.0, -9.65, 1.6], "axis": [-0.0, 0.041, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [4.825, -8.357, 1.6], "axis": [-0.021, 0.036, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [8.357, -4.825, 1.6], "axis": [-0.036, 0.021, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [9.65, -0.0, 1.6], "axis": [-0.041, 0.0, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [8.357, 4.825, 1.6], "axis": [-0.036, -0.021, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [4.825, 8.357, 1.6], "axis": [-0.021, -0.036, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [0.0, 9.65, 1.6], "axis": [-0.0, -0.041, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [-4.825, 8.357, 1.6], "axis": [0.021, -0.036, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [-8.357, 4.825, 1.6], "axis": [0.036, -0.021, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [-9.65, 0.0, 1.6], "axis": [0.041, -0.0, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [-8.357, -4.825, 1.6], "axis": [0.036, 0.021, 0.999], "cut": true},
+     {"cyl": [1.9, 17.6], "at": [-4.825, -8.357, 1.6], "axis": [0.021, 0.036, 0.999], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large fluted", "cap_color": "#1b1b1e", "body_color": "#0d0d0f"},
+   "material": "plastic",
+   "colour": "#0d0d0f",
+   "finish": "gloss black, top face turned with fine rings that shine like a fan",
+   "detail": ["The grooves cut into the sloped edge of the top, so its rim is scalloped."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": 360, "press": true, "note": "endless encoder with a push switch"},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "side view and plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "shiny top",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {"source": "GJ", "url": "https://www.gearjunkies.com/2012/09/zomo-mc-1000-dj-controller-gearjunkies-review", "shows": "plastic, not rubber"}
+   ],
+   "build": ["Turn the body, cut the grooves, turn the top with a radial shine."],
+   "used_for": ["mixer.nav"]
+  },
+  {
+   "id": "nav_ring",
+   "name": "NAV light ring",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 25.16, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "navring.w"},
+    "h": {"v": 0.3, "c": "photo", "src": "SV3+ANGL", "tol": 0.3, "how": "its top lies 0.5 to 0.6 mm above the lid on two solved pictures"}
+   },
+   "dims": {"inner_dia": {"v": 20.5, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "inner edge"}},
+   "profile": {"what": "flat ring", "c": "photo", "src": "FLAT", "tol": 0.4, "rz": [[10.1, 0], [12.58, 0], [12.58, 0.2], [12.4, 0.3], [10.2, 0.3], [10.1, 0.2], [10.1, 0]]},
+   "look": {"type": "ring"},
+   "material": "milky clear plastic",
+   "colour": "#cfdcda",
+   "finish": "satin",
+   "light": {"colour": "#e6f1ff", "where": "the whole ring glows white with a blue rim", "off": "pale grey-green"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "size",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "off",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    }
+   ],
+   "build": ["Flat ring round the knob."],
+   "used_for": ["nav_ring"]
+  },
+  {
+   "id": "nav_plate",
+   "name": "Raised plate under the NAV knob",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 34.8, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "d": {"v": 45.7, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "h": {"v": 0.8, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "edge seen from the side"}
+   },
+   "dims": {
+    "corner_r": {"v": 17.4, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "opening_dia": {"v": 25.3, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "seat of the light ring"}
+   },
+   "profile": {
+    "what": "stadium with a sloped edge and a hole for the light ring",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.5,
+    "solids": [{"inset": [[0, 0], [0, 0.3], [0.9, 0.8]], "w": 34.8, "d": 45.7, "r": 17.39}, {"cyl": [25.2, 5], "at": [0, -5.45, 0.3], "cut": true}]
+   },
+   "look": {"type": "plate", "style": "raised"},
+   "material": "ABS (est)",
+   "colour": "#141416",
+   "finish": "satin black",
+   "detail": ["Long oval, round at both ends, with a sloped edge all round."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "outline",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "raised edge",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "whole plate with NAV",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Stadium, 0.8 mm high, sloped edge."],
+   "used_for": ["nav_plate"]
+  },
+  {
+   "id": "mid_panel",
+   "name": "Gloss middle panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 84.6, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "d": {"v": 71.8, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.12, "how": "printed or thin foil: no step is seen in the close photo"}
+   },
+   "dims": {"corner_r": {"v": 5.5, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "maker's straight-on picture, body box = 320 x 130 mm"}},
+   "profile": {"what": "thin rounded sheet", "c": "photo", "src": "FLAT", "tol": 0.5, "solids": [{"box": [84.6, 71.8, 0.12], "r": 5.5}]},
+   "look": {"type": "plate"},
+   "material": "gloss print or foil",
+   "colour": "#0a0a0b",
+   "finish": "high gloss black with a fine grey outline",
+   "detail": ["Its fine outline is grey, about 0.3 mm."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "outline",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "mirrors the levers",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "outline and words",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Rounded rectangle on the lid, mirror-like."],
+   "used_for": ["mid_panel"]
+  },
+  {
+   "id": "bezel_lever",
+   "name": "Lever frame",
+   "kind": "bezel",
+   "count": 4,
+   "size": {
+    "w": {"v": 21.35, "c": "photo", "src": "DJW1", "tol": 0.5, "how": "outer edge of the frame, camera solved"},
+    "d": {"v": 22.4, "c": "photo", "src": "DJW1", "tol": 0.8, "how": "outer edge of the frame, camera solved: 23.2 and 21.5"},
+    "h": {"v": 0.8, "c": "photo", "src": "DDT1", "tol": 0.3, "how": "frame over the lid"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.4, "c": "photo", "src": "DJW1", "tol": 0.5, "how": "inner edge"},
+    "opening_d": {"v": 18.0, "c": "photo", "src": "DJW1", "tol": 0.6, "how": "inner edge"},
+    "corner_r": {"v": 2.6, "c": "photo", "src": "DJW1", "tol": 0.5, "how": "outer corner"}
+   },
+   "profile": {
+    "what": "frame with a sunk black well",
+    "c": "photo",
+    "src": "DJW1",
+    "tol": 0.6,
+    "solids": [{"inset": [[0, 0], [0, 0.4], [0.5, 0.8]], "w": 21.35, "d": 22.4, "r": 2.6}, {"box": [16.4, 18.0, 4], "r": 1.8, "at": [0, 0, -2.5], "cut": true}]
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS (est)",
+   "colour": "#0c0c0d",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "all four",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "pitch frame close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Rounded frame, open in the middle."],
+   "used_for": ["deck_left.pitch_frame", "deck_left.deck_frame", "deck_right.pitch_frame", "deck_right.deck_frame"]
+  },
+  {
+   "id": "well_lever",
+   "name": "Black well under a lever",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 16.9, "c": "photo", "src": "DJW1", "tol": 0.5, "how": "production unit, photo laid flat at 8 px per mm"},
+    "d": {"v": 18.4, "c": "photo", "src": "DJW1", "tol": 0.8, "how": "production unit, photo laid flat at 8 px per mm"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 1.0, "how": "closed by the switch body, only black is seen"}
+   },
+   "profile": {"what": "flat black floor", "c": "est", "src": "DDT1", "tol": 1.0, "solids": [{"box": [16.9, 18.4, 1.0], "r": 1.8}]},
+   "look": {"type": "other"},
+   "material": "switch body, plastic",
+   "colour": "#050506",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "dark floor round the lever",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "sloped floor under the deck lever",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Dark floor 6 mm below the lid."],
+   "unknown": ["real depth"],
+   "used_for": ["deck_left.pitch_well", "deck_left.deck_well", "deck_right.pitch_well", "deck_right.deck_well"]
+  },
+  {
+   "id": "lever",
+   "name": "Lever cap: pitch and deck switch",
+   "kind": "lever",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.0, "c": "photo", "src": "DJW1+ANGL", "tol": 0.6, "how": "width of the paddle at the lid: edges of both deck levers fitted in two solved pictures"},
+    "d": {"v": 6.8, "c": "drw", "src": "M9", "tol": 0.3, "how": "thickness at the lid"},
+    "h": {"v": 14.1, "c": "drw", "src": "M9", "tol": 0.3, "how": "paddle: panel line to its top"}
+   },
+   "dims": {
+    "top_w": {"v": 10.4, "c": "photo", "src": "DJW1+ANGL", "tol": 0.6, "how": "width at the top"},
+    "top_d": {"v": 5.4, "c": "drw", "src": "M9", "tol": 0.3, "how": "thickness at the top"},
+    "drum_dia": {
+     "v": 15.6,
+     "c": "est",
+     "src": null,
+     "tol": 2.5,
+     "how": "smooth round drum that the paddle stands on; only its top is seen in the well, 2.3 mm below the lid, and the paddle turns about a line 10 mm below the lid"
+    },
+    "drum_w": {"v": 15.4, "c": "photo", "src": "DJW1", "tol": 1.0, "how": "drum in the well"},
+    "drum_top_below_lid": {"v": 2.3, "c": "photo", "src": "DJW1", "tol": 1.0, "how": "top of the drum"}
+   },
+   "profile": {
+    "what": "flat paddle, a little narrower at the top; heights from the lid",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-5.6, -5.5], [5.6, -5.5], [5.2, 13.4], [4.6, 14.1], [-4.6, 14.1], [-5.2, 13.4]],
+      "d": 9,
+      "round": 0.5,
+      "within": {"side": [[-3.5, -5.5], [3.5, -5.5], [2.75, 13.4], [2.1, 14.1], [-2.1, 14.1], [-2.75, 13.4]], "w": 20}
+     },
+     {"cyl": [15.6, 15.4], "axis": [1, 0, 0], "at": [-7.7, 0, -10.1], "colour": "#1c1c1e"}
+    ]
+   },
+   "look": {"type": "paddle_lever", "cap": {"color": "#111113"}},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "satin black, soft edges",
+   "detail": ["Pitch: springs back to the middle from both sides. Deck switch: stays in one of two places, leaning to the rear (A, B) or to the player (C, D)."],
+   "motion": {
+    "kind": "tilt",
+    "axis": "x",
+    "range_deg": {
+     "v": 32.0,
+     "c": "photo",
+     "src": "DJW1+ANGL",
+     "tol": 6,
+     "how": "the deck levers lean 15.3 and 16.2 degrees to the rear, edges fitted in two solved pictures; the other side taken as equal"
+    }
+   },
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "side view, both positions",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "all four",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "pitch lever close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "end view of the pitch lever",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Tapered paddle with soft edges on a smooth round drum that turns in the well."],
+   "used_for": ["deck_left.pitch", "deck_left.deck", "deck_right.pitch", "deck_right.deck"]
+  },
+  {
+   "id": "key_on",
+   "name": "ON key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 21.38, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "onl1.w"},
+    "d": {"v": 9.93, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "onl1.h"},
+    "h": {"v": 1.4, "c": "drw", "src": "M9", "tol": 0.4, "how": "key above the panel line; the lettering on the solved DJWORX photo comes out at 0.6 to 1.4 mm"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "DDT1", "tol": 0.3, "how": "upright corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.5, "c": "drw", "src": "M9", "tol": 0.4, "how": "opening"},
+    "opening_d": {"v": 11.1, "c": "drw", "src": "M9", "tol": 0.4, "how": "opening"},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "hole in the lid"},
+    "chamfer": {"v": 1.4, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "wide slope round the top"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded box with a wide sloped edge; heights from the lid",
+    "c": "photo",
+    "src": "DDT1",
+    "tol": 0.4,
+    "inset": [[0, -1.0], [0, 0.65], [0.15, 0.8], [1.35, 1.4]]
+   },
+   "look": {"type": "button", "style": "lit_full rect", "light": "#7d80ff", "cap_color": "#b9babd"},
+   "material": "milky clear plastic",
+   "colour": "#b9babd",
+   "finish": "satin",
+   "detail": [
+    "Off: neutral light grey, a little see-through, dark lettering inside. Lit: the whole key glows.",
+    "A wide slope runs round the flat top; the end faces look a little darker."
+   ],
+   "light": {"colour": "#7d80ff", "where": "the whole key", "off": "#b9babd"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "off and lit, close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "opening",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Rounded box with a 1.4 mm sloped edge.", "Lettering dark, printed on the top."],
+   "used_for": ["deck_left.on1", "deck_left.on2", "deck_left.on3", "deck_left.on4", "deck_right.on1", "deck_right.on2", "deck_right.on3", "deck_right.on4"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.25, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "cuel1.w"},
+    "d": {"v": 10.04, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "cuel1.h"},
+    "h": {"v": 1.4, "c": "drw", "src": "M9", "tol": 0.4, "how": "key above the panel line; the lettering on the solved DJWORX photo comes out at 0.6 to 1.4 mm"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "DDT1", "tol": 0.3, "how": "upright corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "drw", "src": "M9", "tol": 0.4, "how": "opening"},
+    "opening_d": {"v": 11.2, "c": "drw", "src": "M9", "tol": 0.4, "how": "opening"},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "hole in the lid"},
+    "chamfer": {"v": 1.4, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "wide slope round the top"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded box with a wide sloped edge; heights from the lid",
+    "c": "photo",
+    "src": "DDT1",
+    "tol": 0.4,
+    "inset": [[0, -1.0], [0, 0.65], [0.15, 0.8], [1.35, 1.4]]
+   },
+   "look": {"type": "button", "style": "lit_full rect", "light": "#a6e010", "cap_color": "#b9babd"},
+   "material": "milky clear plastic",
+   "colour": "#b9babd",
+   "finish": "satin",
+   "detail": [
+    "Off: neutral light grey, a little see-through, dark lettering inside. Lit: the whole key glows.",
+    "A wide slope runs round the flat top; the end faces look a little darker."
+   ],
+   "light": {"colour": "#a6e010", "where": "the whole key", "off": "#b9babd"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "off, close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "opening",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Rounded box with a 1.4 mm sloped edge.", "Lettering dark, printed on the top."],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 21.25, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "cuel1.w"},
+    "d": {"v": 10.04, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "cuel1.h"},
+    "h": {"v": 1.4, "c": "drw", "src": "M9", "tol": 0.4, "how": "key above the panel line; the lettering on the solved DJWORX photo comes out at 0.6 to 1.4 mm"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "DDT1", "tol": 0.3, "how": "upright corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "drw", "src": "M9", "tol": 0.4, "how": "opening"},
+    "opening_d": {"v": 11.2, "c": "drw", "src": "M9", "tol": 0.4, "how": "opening"},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "hole in the lid"},
+    "chamfer": {"v": 1.4, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "wide slope round the top"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded box with a wide sloped edge; heights from the lid",
+    "c": "photo",
+    "src": "DDT1",
+    "tol": 0.4,
+    "inset": [[0, -1.0], [0, 0.65], [0.15, 0.8], [1.35, 1.4]]
+   },
+   "look": {"type": "button", "style": "lit_full rect", "light": "#f8b010", "cap_color": "#b9babd"},
+   "material": "milky clear plastic",
+   "colour": "#b9babd",
+   "finish": "satin",
+   "detail": [
+    "Off: neutral light grey, a little see-through, dark lettering inside. Lit: the whole key glows.",
+    "A wide slope runs round the flat top; the end faces look a little darker."
+   ],
+   "light": {"colour": "#f8b010", "where": "the whole key", "off": "#b9babd"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "off, close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "opening",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Rounded box with a 1.4 mm sloped edge.", "Lettering dark, printed on the top."],
+   "used_for": ["deck_left.cue1", "deck_left.cue2", "deck_left.cue3", "deck_right.cue1", "deck_right.cue2", "deck_right.cue3"]
+  },
+  {
+   "id": "play_cap",
+   "name": "PLAY / PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 25.86, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "playcapl.w"},
+    "h": {"v": 1.6, "c": "photo", "src": "DJW1", "tol": 0.4, "how": "height at which the sign and the top disc stand over the middle of the ring, both decks: 1.4 to 1.8"}
+   },
+   "dims": {
+    "opening_dia": {"v": 31.9, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "hole in the lid"},
+    "chamfer": {"v": 1.1, "c": "photo", "src": "DDT1", "tol": 0.3, "how": "polished slope"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "flat disc with a polished slope; heights from the lid",
+    "c": "photo",
+    "src": "DDT1",
+    "tol": 0.5,
+    "rz": [[0, -1], [12.93, -1], [12.93, 0.6], [12.85, 0.7], [11.8, 1.6], [0, 1.6]]
+   },
+   "look": {"type": "button", "style": "transport metal_bezel", "light": "#ff3b3b", "cap_color": "#151517"},
+   "material": "plastic with a turned metal-look top",
+   "colour": "#151517",
+   "finish": "black, fine turned rings that shine like a fan, polished edge",
+   "detail": ["The key itself does not light; only the ring round it does.", "Silver-grey play and pause sign in the middle."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "very close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "both, lit",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Low cylinder with a 45 degree polished edge.", "Radial anisotropic shine on the top."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "play_ring",
+   "name": "PLAY light ring",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 31.52, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "playl.w"},
+    "h": {"v": 0.4, "c": "photo", "src": "DDT1", "tol": 0.3, "how": "nearly flush with the lid"}
+   },
+   "dims": {"inner_dia": {"v": 26.6, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "inner edge, a dark gap to the key"}},
+   "profile": {"what": "flat ring", "c": "photo", "src": "FLAT", "tol": 0.4, "rz": [[13.3, -1], [15.76, -1], [15.76, 0.2], [15.5, 0.4], [13.4, 0.4], [13.3, 0.3], [13.3, -1]]},
+   "look": {"type": "ring"},
+   "material": "milky clear plastic",
+   "colour": "#c3cad2",
+   "finish": "satin",
+   "light": {"colour": "#ff4a4a", "where": "the whole ring glows red", "off": "pale blue-grey"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "size; the early unit glows green",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "lit red, close",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "both lit red",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "SV1",
+     "url": "https://static.sonovente.com/img/library/3d/orig/29/29771/29771-1.jpg",
+     "shows": "off",
+     "found_on": "https://www.sonovente.com/en-gb/zomo-mc-1000-p29771.html"
+    }
+   ],
+   "build": ["Flat ring round the key."],
+   "used_for": ["deck_left.play_ring", "deck_right.play_ring"]
+  },
+  {
+   "id": "button_load",
+   "name": "LOAD button, round, with a light in the middle",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.5, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "loadl.w"},
+    "h": {"v": 1.6, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "domed ring over the panel; the lens stands 1.1 mm up on the solved DJWORX photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.97, "c": "drw", "src": "M9", "tol": 0.3, "how": "hole in the panel"},
+    "lens_dia": {"v": 3.9, "c": "drw", "src": "M9", "tol": 0.4, "how": "inner circle"}
+   },
+   "profile": {
+    "what": "domed black ring, dished to a round lens; heights from the lid",
+    "c": "photo",
+    "src": "DDT1",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, -1], [4.75, -1], [4.75, 0.6], [4.4, 1.2], [3.6, 1.6], [2.7, 1.5], [1.95, 1.05], [0, 1.05]]},
+     {"cyl": [3.9, 0.12], "at": [0, 0, 1.0], "colour": "#b9691c"}
+    ]
+   },
+   "look": {"type": "button", "style": "round rubber", "light": "#f08a1a", "cap_color": "#111113"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "satin black",
+   "detail": ["Only the lens in the middle glows.", "LOAD glows orange; off the lens is dull amber-brown."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "LOAD, VIEW and SHIFT close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    }
+   ],
+   "build": ["Domed ring with a small lens sunk in the middle."],
+   "used_for": ["deck_left.load", "deck_right.load"]
+  },
+  {
+   "id": "button_round",
+   "name": "VIEW, IN/OUT and SHIFT button, round, with a light in the middle",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "dia": {"v": 9.5, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "loadl.w"},
+    "h": {"v": 1.6, "c": "photo", "src": "DDT1", "tol": 0.4, "how": "domed ring over the panel; the lens stands 1.1 mm up on the solved DJWORX photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.97, "c": "drw", "src": "M9", "tol": 0.3, "how": "hole in the panel"},
+    "lens_dia": {"v": 3.9, "c": "drw", "src": "M9", "tol": 0.4, "how": "inner circle"}
+   },
+   "profile": {
+    "what": "domed black ring, dished to a round lens; heights from the lid",
+    "c": "photo",
+    "src": "DDT1",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, -1], [4.75, -1], [4.75, 0.6], [4.4, 1.2], [3.6, 1.6], [2.7, 1.5], [1.95, 1.05], [0, 1.05]]},
+     {"cyl": [3.9, 0.12], "at": [0, 0, 1.0], "colour": "#8f9290"}
+    ]
+   },
+   "look": {"type": "button", "style": "round rubber", "light": "#dff0d8", "cap_color": "#111113"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "satin black",
+   "detail": ["Only the lens in the middle glows.", "VIEW, IN/OUT and SHIFT glow greenish white; off the lens is grey."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "plan",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "LOAD, VIEW and SHIFT close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "DDT1",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/zomo-mc1000-review-profile.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    }
+   ],
+   "build": ["Domed ring with a small lens sunk in the middle."],
+   "used_for": ["mixer.view", "mixer.in_out", "mixer.shift"]
+  },
+  {
+   "id": "window_lit",
+   "name": "Deck window, lit (A, B)",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.1, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "d": {"v": 3.1, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "flush"}
+   },
+   "profile": {"what": "flush window", "c": "photo", "src": "FLAT", "tol": 0.4, "solids": [{"box": [5.1, 3.1, 0.2], "at": [0, 0, 0], "r": 0.3}]},
+   "look": {"type": "led_meter", "style": "gloss window", "leds": {"count": 1}},
+   "material": "clear window in the gloss panel",
+   "colour": "#2f8fe8",
+   "finish": "gloss",
+   "detail": [
+    "The deck that is chosen glows blue behind a dark letter, the other one is a grey window: the same piece in two states.",
+    "A over C at the left lever, B over D at the right lever."
+   ],
+   "references": [
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "A and B lit blue",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Flush coloured window with a dark letter."],
+   "used_for": ["mixer.deck_a", "mixer.deck_b"]
+  },
+  {
+   "id": "window_off",
+   "name": "Deck window, off (C, D)",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.1, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "d": {"v": 3.1, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "maker's straight-on picture, body box = 320 x 130 mm"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "flush"}
+   },
+   "profile": {"what": "flush window", "c": "photo", "src": "FLAT", "tol": 0.4, "solids": [{"box": [5.1, 3.1, 0.2], "at": [0, 0, 0], "r": 0.3}]},
+   "look": {"type": "led_meter", "style": "gloss window", "leds": {"count": 1}},
+   "material": "clear window in the gloss panel",
+   "colour": "#8d9196",
+   "finish": "gloss",
+   "detail": [
+    "The deck that is chosen glows blue behind a dark letter, the other one is a grey window: the same piece in two states.",
+    "A over C at the left lever, B over D at the right lever."
+   ],
+   "references": [
+    {
+     "source": "DJW1",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_6947300190_o.jpg",
+     "shows": "A and B lit blue",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://www.zomo.de/media/87/8f/2a/1790928829/zomo_mc_1000_top_view.webp?ts=1795080413",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/zomo-midi-mc-1000"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Flush coloured window with a dark letter."],
+   "used_for": ["mixer.deck_c", "mixer.deck_d"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.05, "c": "drw", "src": "M9", "tol": 0.3, "how": "outer circle"},
+    "protrude": {"v": 4.7, "c": "photo", "src": "DDT2", "tol": 1.0, "how": "how far the rims stand off their places on the plate, six sockets: 4.0 to 5.3"}
+   },
+   "dims": {"barrel_dia": {"v": 8.0, "c": "drw", "src": "M9", "tol": 0.3, "how": "ring"}, "hole_dia": {"v": 4.0, "c": "drw", "src": "M9", "tol": 0.3, "how": "inner circle"}},
+   "profile": {
+    "what": "black bush, nickel barrel, coloured core; heights from the plate",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [5.0, 0], [5.0, 1.0], [0, 1.0]], "colour": "#0c0c0d"},
+     {"rz": [[3.4, 1], [4.0, 1], [4.0, 4.4], [3.8, 4.7], [3.4, 4.7], [3.4, 1]], "colour": "#c7c2b3", "metal": true},
+     {"rz": [[1.8, 1], [3.4, 1], [3.4, 4.5], [1.8, 4.5], [1.8, 1]], "colour": "#eceaf0"},
+     {"cyl": [3.6, 2], "at": [0, 0, 0.6], "colour": "#1a0608"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated steel, plastic core",
+   "colour": "#c7c2b3",
+   "finish": "polished nickel",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "all eight",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "places and circles",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "four of them close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Bush, barrel, core and hole."],
+   "standard_part": "rca-phono-socket",
+   "used_for": ["right.out_d_l", "right.out_c_l", "right.out_b_l", "right.out_a_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.05, "c": "drw", "src": "M9", "tol": 0.3, "how": "outer circle"},
+    "protrude": {"v": 4.7, "c": "photo", "src": "DDT2", "tol": 1.0, "how": "how far the rims stand off their places on the plate, six sockets: 4.0 to 5.3"}
+   },
+   "dims": {"barrel_dia": {"v": 8.0, "c": "drw", "src": "M9", "tol": 0.3, "how": "ring"}, "hole_dia": {"v": 4.0, "c": "drw", "src": "M9", "tol": 0.3, "how": "inner circle"}},
+   "profile": {
+    "what": "black bush, nickel barrel, coloured core; heights from the plate",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [5.0, 0], [5.0, 1.0], [0, 1.0]], "colour": "#0c0c0d"},
+     {"rz": [[3.4, 1], [4.0, 1], [4.0, 4.4], [3.8, 4.7], [3.4, 4.7], [3.4, 1]], "colour": "#c7c2b3", "metal": true},
+     {"rz": [[1.8, 1], [3.4, 1], [3.4, 4.5], [1.8, 4.5], [1.8, 1]], "colour": "#c21a2c"},
+     {"cyl": [3.6, 2], "at": [0, 0, 0.6], "colour": "#1a0608"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel-plated steel, plastic core",
+   "colour": "#c7c2b3",
+   "finish": "polished nickel",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "all eight",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "places and circles",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "DJW2",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/zomo-mc-1000-midi-controller_7093367221_o.jpg",
+     "shows": "four of them close",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-zomo-mc-1000/"
+    }
+   ],
+   "build": ["Bush, barrel, core and hole."],
+   "standard_part": "rca-phono-socket",
+   "used_for": ["right.out_d_r", "right.out_c_r", "right.out_b_r", "right.out_a_r"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.1, "c": "drw", "src": "M9", "tol": 0.3, "how": "metal shell"},
+    "hgt": {"v": 11.2, "c": "drw", "src": "M9", "tol": 0.3, "how": "metal shell"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "shell edge just stands out of the plate"}
+   },
+   "profile": {
+    "what": "metal frame with a white core",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.4,
+    "solids": [
+     {"box": [12.1, 11.2, 0.4], "r": 0.2, "colour": "#b9bab8", "metal": true},
+     {"pts": [[-4.2, 0], [4.2, 0], [4.2, 0.1], [-4.2, 0.1]], "d": 7.6, "at": [0, 0, 0.36], "colour": "#060607"},
+     {"box": [5.6, 3.1, 0.3], "at": [0, 0, 0.4], "colour": "#efefec"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated steel, white core",
+   "colour": "#b9bab8",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Shell, dark opening, white tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["right.usb"]
+  },
+  {
+   "id": "midi_switch",
+   "name": "MIDI channel slide switch C / C1 / C2",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.26, "c": "drw", "src": "M9", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 3.5, "c": "drw", "src": "M9", "tol": 0.3, "how": "slot"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.5, "how": "the slider ends inside the plate"}
+   },
+   "dims": {"slider_w": {"v": 3.0, "c": "photo", "src": "DDT2", "tol": 0.5, "how": "ribbed slider"}},
+   "profile": {
+    "what": "slot with a ribbed slider",
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.4,
+    "solids": [
+     {"box": [7.26, 3.5, 0.05], "colour": "#020202"},
+     {"box": [3.0, 3.1, 0.3], "colour": "#17171a"},
+     {"box": [0.35, 3.1, 0.55], "at": [-0.9, 0, 0], "colour": "#17171a"},
+     {"box": [0.35, 3.1, 0.55], "colour": "#17171a"},
+     {"box": [0.35, 3.1, 0.55], "at": [0.9, 0, 0], "colour": "#17171a"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "position": 0.5},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "matt black",
+   "detail": ["Three places: C left, C1 middle, C2 right."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 4.0, "c": "est", "src": null, "tol": 0.7, "how": "slot less slider"}},
+   "references": [
+    {
+     "source": "DDT2",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09152001/1000-review-connectors.jpg",
+     "shows": "slot with words",
+     "found_on": "https://www.digitaldjtips.com/review-video-zomo-mc-1000-dj-midi-controller/"
+    },
+    {
+     "source": "M9",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "place",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M10",
+     "url": "https://www.zomo.de/bilder/manuals_drivers/Manual-Zomo-Midi-Controller-MC-1000-English.pdf",
+     "shows": "three channels",
+     "found_on": "https://www.zomo.de/en/support/",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Slot 7.3 x 3.5 mm with a ribbed slider."],
+   "used_for": ["right.midi_channel"]
+  }
+ ]
+}

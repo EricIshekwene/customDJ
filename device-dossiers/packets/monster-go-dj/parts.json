@@ -1,0 +1,1778 @@
+{
+ "schema": "parts/2.0",
+ "id": "monster-go-dj",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_shell",
+   "name": "Top shell: silver walls, rim and control field",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 250.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 66.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 13.0, "c": "photo", "src": "REARMAKER", "tol": 0.3, "how": "cusp of the wall to the top face; the straight wall is 10.85"}
+   },
+   "dims": {
+    "corner_r": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0.5},
+    "rim_w": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "silver rim round the glass, 1.45 at the ends, 1.6 to 1.75 front and rear"},
+    "top_edge_round": {"v": 0.7, "c": "photo", "src": "HERO", "tol": 0.2, "how": "bright rounded and chamfered edge"},
+    "wall": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual wall of a moulded shell"},
+    "wall_h": {"v": 10.85, "c": "photo", "src": "REARMAKER", "tol": 0.25},
+    "scallop_r": {"v": 3.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "round notch at each jack"},
+    "slot_notch_w": {"v": 24.6, "c": "photo", "src": "ENDMAKER", "tol": 0.6, "how": "SD card notch in the right wall"},
+    "slot_notch_h": {"v": 3.05, "c": "photo", "src": "END", "tol": 0.4, "how": "from the lower edge up to 9.0 above the desk"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "cusps of the lower edge, 3.8 above the desk",
+    "c": "photo",
+    "src": "REAR+REARMAKER+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, 0], [0, 12.3], [0.12, 12.65], [0.38, 12.9], [0.75, 13.0]], "w": 250, "d": 66, "r": 9.0},
+     {
+      "xy": [
+       [116.0, -31.5], [117.463, -31.356], [118.87, -30.929], [120.167, -30.236], [121.303, -29.303], [122.236, -28.167], [122.929, -26.87], [123.356, -25.463],
+       [123.5, -24.0], [123.5, 24.0], [123.356, 25.463], [122.929, 26.87], [122.236, 28.167], [121.303, 29.303], [120.167, 30.236], [118.87, 30.929], [117.463, 31.356],
+       [116.0, 31.5], [-116.0, 31.5], [-117.463, 31.356], [-118.87, 30.929], [-120.167, 30.236], [-121.303, 29.303], [-122.236, 28.167], [-122.929, 26.87],
+       [-123.356, 25.463], [-123.5, 24.0], [-123.5, -24.0], [-123.356, -25.463], [-122.929, -26.87], [-122.236, -28.167], [-121.303, -29.303], [-120.167, -30.236],
+       [-118.87, -30.929], [-117.463, -31.356], [-116.0, -31.5]
+      ],
+      "h": 9.6,
+      "at": [0, 0, -1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [115.75, -29.25], [116.823, -29.144], [117.855, -28.831], [118.806, -28.323], [119.639, -27.639], [120.323, -26.806], [120.831, -25.855], [121.144, -24.823],
+       [121.25, -23.75], [121.25, 23.75], [121.144, 24.823], [120.831, 25.855], [120.323, 26.806], [119.639, 27.639], [118.806, 28.323], [117.855, 28.831], [116.823, 29.144],
+       [115.75, 29.25], [-115.75, 29.25], [-116.823, 29.144], [-117.855, 28.831], [-118.806, 28.323], [-119.639, 27.639], [-120.323, 26.806], [-120.831, 25.855],
+       [-121.144, 24.823], [-121.25, 23.75], [-121.25, -23.75], [-121.144, -24.823], [-120.831, -25.855], [-120.323, -26.806], [-119.639, -27.639], [-118.806, -28.323],
+       [-117.855, -28.831], [-116.823, -29.144], [-115.75, -29.25]
+      ],
+      "h": 9,
+      "at": [0, 0, 6],
+      "cut": true
+     },
+     {
+      "xy": [
+       [116.05, -31.25], [117.513, -31.106], [118.92, -30.679], [120.217, -29.986], [121.353, -29.053], [122.286, -27.917], [122.979, -26.62], [123.406, -25.213],
+       [123.55, -23.75], [123.55, 23.9], [123.406, 25.363], [122.979, 26.77], [122.286, 28.067], [121.353, 29.203], [120.217, 30.136], [118.92, 30.829], [117.513, 31.256],
+       [116.05, 31.4], [-116.05, 31.4], [-117.513, 31.256], [-118.92, 30.829], [-120.217, 30.136], [-121.353, 29.203], [-122.286, 28.067], [-122.979, 26.77],
+       [-123.406, 25.363], [-123.55, 23.9], [-123.55, -23.75], [-123.406, -25.213], [-122.979, -26.62], [-122.286, -27.917], [-121.353, -29.053], [-120.217, -29.986],
+       [-118.92, -30.679], [-117.513, -31.106], [-116.05, -31.25]
+      ],
+      "h": 3,
+      "at": [0, 0, 11.7],
+      "cut": true
+     },
+     {"box": [65.05, 64.5, 3], "at": [-0.125, 0, 11.7], "cut": true},
+     {
+      "pts": [
+       [-126, 2.15], [-48.6, 2.15], [-47.0, 2.08], [-45.6, 1.85], [-44.5, 1.55], [-43.4, 1.05], [-42.0, 0.55], [-41.2, 0.08], [-40.0, 0.75], [-38.5, 1.4], [-37.0, 1.8],
+       [-35.0, 2.07], [-33.0, 2.15], [33.0, 2.15], [35.0, 2.07], [37.0, 1.8], [38.5, 1.4], [40.0, 0.75], [41.2, 0.08], [42.0, 0.55], [43.4, 1.05], [44.5, 1.55], [45.6, 1.85],
+       [47.0, 2.08], [48.6, 2.15], [46.0, 2.15], [47.0, 2.35], [47.6, 3.0], [47.85, 3.8], [47.9, 6.1], [48.2, 6.4], [55.8, 6.4], [56.1, 6.1], [56.15, 3.8], [56.4, 3.0],
+       [57.0, 2.35], [58.0, 2.15], [61.85, 2.15], [62.85, 2.3], [63.65, 2.8], [64.25, 3.5], [64.6, 4.5], [64.681, 5.245], [64.904, 6.05], [65.328, 6.77], [65.924, 7.356],
+       [66.651, 7.767], [67.46, 7.976], [68.295, 7.969], [69.1, 7.746], [69.82, 7.322], [70.406, 6.726], [70.817, 5.999], [71.1, 4.5], [71.45, 3.5], [72.05, 2.8],
+       [72.85, 2.3], [73.85, 2.15], [75.9, 2.15], [76.9, 2.3], [77.7, 2.8], [78.3, 3.5], [78.65, 4.5], [78.731, 5.245], [78.954, 6.05], [79.378, 6.77], [79.974, 7.356],
+       [80.701, 7.767], [81.51, 7.976], [82.345, 7.969], [83.15, 7.746], [83.87, 7.322], [84.456, 6.726], [84.867, 5.999], [85.15, 4.5], [85.5, 3.5], [86.1, 2.8],
+       [86.9, 2.3], [87.9, 2.15], [126, 2.15], [126, -3.8], [-126, -3.8]
+      ],
+      "d": 8,
+      "at": [0, -33, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-126, 2.15], [-48.6, 2.15], [-47.0, 2.08], [-45.6, 1.85], [-44.5, 1.55], [-43.4, 1.05], [-42.0, 0.55], [-41.2, 0.08], [-40.0, 0.75], [-38.5, 1.4], [-37.0, 1.8],
+       [-35.0, 2.07], [-33.0, 2.15], [33.0, 2.15], [35.0, 2.07], [37.0, 1.8], [38.5, 1.4], [40.0, 0.75], [41.2, 0.08], [42.0, 0.55], [43.4, 1.05], [44.5, 1.55], [45.6, 1.85],
+       [47.0, 2.08], [48.6, 2.15], [79.5, 2.15], [80.5, 2.3], [81.3, 2.8], [81.9, 3.5], [82.25, 4.5], [82.331, 5.245], [82.554, 6.05], [82.978, 6.77], [83.574, 7.356],
+       [84.301, 7.767], [85.11, 7.976], [85.945, 7.969], [86.75, 7.746], [87.47, 7.322], [88.056, 6.726], [88.467, 5.999], [88.75, 4.5], [89.1, 3.5], [89.7, 2.8],
+       [90.5, 2.3], [91.5, 2.15], [93.4, 2.15], [94.4, 2.3], [95.2, 2.8], [95.8, 3.5], [96.15, 4.5], [96.231, 5.245], [96.454, 6.05], [96.878, 6.77], [97.474, 7.356],
+       [98.201, 7.767], [99.01, 7.976], [99.845, 7.969], [100.65, 7.746], [101.37, 7.322], [101.956, 6.726], [102.367, 5.999], [102.65, 4.5], [103.0, 3.5], [103.6, 2.8],
+       [104.4, 2.3], [105.4, 2.15], [126, 2.15], [126, -3.8], [-126, -3.8]
+      ],
+      "d": 8,
+      "at": [0, 33, 0],
+      "cut": true
+     },
+     {"xy": [[-126, -30], [126, -30], [126, 30], [-126, 30]], "h": 3.15, "at": [0, 0, -1], "cut": true},
+     {
+      "side": [[-21.4, 2.1], [-20.5, 2.35], [-20.0, 2.9], [-19.9, 3.6], [-19.9, 5.2], [4.7, 5.2], [4.7, 3.6], [4.8, 2.9], [5.3, 2.35], [6.2, 2.1], [6.2, -2], [-21.4, -2]],
+      "w": 8,
+      "at": [125, 0, 0],
+      "cut": true
+     },
+     {"box": [10.1, 3.1, 6], "r": 1.54, "at": [122.5, 16.2, 4.5], "axis": [1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS or PC/ABS plastic (est; the review says everything but glass and sockets is plastic)",
+   "colour": "#b9b9b6",
+   "finish": "silver metallic paint, coarse bright sparkle, satin; the upper edge catches a thin bright line",
+   "detail": [
+    "One moulding: rim, both bars round the glass, the whole control field and all four walls. The control field is a plate of its own ('control_field') only for the test build.",
+    "The lower edge is straight 5.95 above the desk and runs down in a soft S to a pointed cusp at x 83.8 and 166.2, front and rear; between the cusps the centre plate closes it.",
+    "Round notches stand over each jack and a square one with round corners over the USB socket; black case shows there.",
+    "A notch in the right wall, square above and with rounded corners at the lower edge, is the mouth of the SD card slot; the power key sits in a stadium hole in front of it.",
+    "Left end: plain, no controls."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730593018018qxlv934.jpg",
+     "shows": "outline, rim, corner radius",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_5.jpg",
+     "shows": "whole rear wall",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "REARMAKER",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150701/pdj_07b.jpg",
+     "shows": "wall height, S curves and notches",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {
+     "source": "END",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059173978yudzkx68050.jpg",
+     "shows": "right end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "grain of the paint",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.musignal.co.jp/products/godj/GODJ_users_manual_EN.pdf",
+     "shows": "every side",
+     "found_on": "https://www.musignal.co.jp/products/godj/",
+     "pdf_page": 6
+    }
+   ],
+   "build": [
+    "Rounded box 250 x 66, r 9, height 5.95 to 16.8, wall about 1.5.",
+    "Round the upper edge 0.7.",
+    "Cut the lower edge along the S curves, cusps and notches.",
+    "Cut the two glass windows, the openings of the control field, the SD notch and the hole of the power key."
+   ],
+   "unknown": ["wall thickness", "inside ribs and bosses"],
+   "used_for": ["case.shell"]
+  },
+  {
+   "id": "control_field",
+   "name": "Control field (part of the top shell)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 65.05, "c": "photo", "src": "TOP", "tol": 0.4, "how": "between the glass panels"},
+    "d": {"v": 64.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "test build only: from bevel to bevel"},
+    "h": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "usual wall of a moulded shell"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS or PC/ABS plastic (est; the review says everything but glass and sockets is plastic)",
+   "colour": "#b9b9b6",
+   "finish": "silver metallic paint, coarse sparkle; dark grey print",
+   "detail": ["One piece with 'top_shell' on the real unit, no seam at the front and rear edge."],
+   "references": [
+    {
+     "source": "FIELD",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150700/pdj_07c.jpg",
+     "shows": "every opening and word",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "surface",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MSCLOSE",
+     "url": "https://www.musicstorelive.com/media/catalog/product/m/o/monster-godj_3.jpg",
+     "shows": "surface",
+     "found_on": "https://www.musicstorelive.com/monster-go-dj-portable-dj-controller.html"
+    }
+   ],
+   "build": ["Cut one opening for every control as listed in the places."],
+   "used_for": ["case.control_field"]
+  },
+  {
+   "id": "bottom_case",
+   "name": "Black bottom case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 247.6, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "1.2 inside the silver wall all round"},
+    "d": {"v": 63.6, "c": "photo", "src": "UNDER", "tol": 0.5},
+    "h": {"v": 5.25, "c": "photo", "src": "REARMAKER", "tol": 0.3, "how": "underside to its straight upper edge; round the jacks it runs up to 11.8 above the desk"}
+   },
+   "dims": {
+    "corner_r": {"v": 7.8, "c": "photo", "src": "UNDER", "tol": 0.6},
+    "edge_curve_w": {"v": 5.6, "c": "photo", "src": "END", "tol": 0.4, "how": "the lower edge is one big soft curve, 5.6 wide and 3.6 high"},
+    "edge_curve_h": {"v": 3.6, "c": "photo", "src": "END", "tol": 0.4},
+    "wall": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "usual wall"},
+    "recess_w": {"v": 75.6, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "middle part, set back for the centre plate"},
+    "recess_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "as thick as the plate that covers it"},
+    "window_dia": {"v": 40.0, "c": "photo", "src": "OPEN", "tol": 2, "how": "round opening in the middle, just inside the badge"},
+    "screw_hole_dia": {"v": 3.2, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "deep holes in the four corners"},
+    "reset_hole_dia": {"v": 2.0, "c": "photo", "src": "UNDER", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside, 0.7 above the desk",
+    "c": "photo",
+    "src": "UNDER+END+REARMAKER",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[6.3, 0.0], [4.4, 0.6], [3.0, 1.5], [2.0, 2.5], [1.4, 3.5], [1.2, 5.25]], "w": 250, "d": 66, "r": 9.0, "colour": "#23262e"},
+     {
+      "xy": [
+       [116.0, -28.0], [116.78, -27.923], [117.531, -27.696], [118.222, -27.326], [118.828, -26.828], [119.326, -26.222], [119.696, -25.531], [119.923, -24.78],
+       [120.0, -24.0], [120.0, 24.0], [119.923, 24.78], [119.696, 25.531], [119.326, 26.222], [118.828, 26.828], [118.222, 27.326], [117.531, 27.696], [116.78, 27.923],
+       [116.0, 28.0], [-116.0, 28.0], [-116.78, 27.923], [-117.531, 27.696], [-118.222, 27.326], [-118.828, 26.828], [-119.326, 26.222], [-119.696, 25.531],
+       [-119.923, 24.78], [-120.0, 24.0], [-120.0, -24.0], [-119.923, -24.78], [-119.696, -25.531], [-119.326, -26.222], [-118.828, -26.828], [-118.222, -27.326],
+       [-117.531, -27.696], [-116.78, -27.923], [-116.0, -28.0]
+      ],
+      "h": 6,
+      "at": [0, 0, 2.0],
+      "cut": true
+     },
+     {
+      "pts": [[-37.95, -1], [-37.95, 1.5], [-38.4, 2.15], [-41.35, 3.2], [-41.35, 7], [41.35, 7], [41.35, 3.2], [38.4, 2.15], [37.95, 1.5], [37.95, -1]],
+      "d": 80,
+      "cut": true
+     },
+     {
+      "side": [[-31.3, 5.2], [-31.2, 4.4], [-30.6, 3.4], [-29.6, 2.4], [-28.0, 1.5], [-25.8, 1.0], [25.8, 1.0], [28.0, 1.5], [29.6, 2.4], [30.6, 3.4], [31.2, 4.4], [31.3, 5.2]],
+      "w": 80,
+      "colour": "#0e0e10"
+     },
+     {
+      "xy": [
+       [36.0, -27.0], [36.39, -26.962], [36.765, -26.848], [37.111, -26.663], [37.414, -26.414], [37.663, -26.111], [37.848, -25.765], [37.962, -25.39], [38.0, -25.0],
+       [38.0, 25.0], [37.962, 25.39], [37.848, 25.765], [37.663, 26.111], [37.414, 26.414], [37.111, 26.663], [36.765, 26.848], [36.39, 26.962], [36.0, 27.0], [-36.0, 27.0],
+       [-36.39, 26.962], [-36.765, 26.848], [-37.111, 26.663], [-37.414, 26.414], [-37.663, 26.111], [-37.848, 25.765], [-37.962, 25.39], [-38.0, 25.0], [-38.0, -25.0],
+       [-37.962, -25.39], [-37.848, -25.765], [-37.663, -26.111], [-37.414, -26.414], [-37.111, -26.663], [-36.765, -26.848], [-36.39, -26.962], [-36.0, -27.0]
+      ],
+      "h": 6,
+      "at": [0, 0, 2.6],
+      "cut": true
+     },
+     {"cyl": [40, 6], "at": [0, 0, -1], "cut": true},
+     {
+      "pts": [
+       [75.9, 5.25], [76.9, 5.4], [77.7, 5.9], [78.3, 6.6], [78.65, 7.6], [78.731, 8.345], [78.954, 9.15], [79.378, 9.87], [79.974, 10.456], [80.701, 10.867],
+       [81.51, 11.076], [82.345, 11.069], [83.15, 10.846], [83.87, 10.422], [84.456, 9.826], [84.867, 9.099], [85.15, 7.6], [85.5, 6.6], [86.1, 5.9], [86.9, 5.4],
+       [87.9, 5.25], [87.9, 4.8], [75.9, 4.8]
+      ],
+      "d": 1.0,
+      "at": [0, -31.9, 0],
+      "colour": "#23262e"
+     },
+     {
+      "pts": [
+       [61.85, 5.25], [62.85, 5.4], [63.65, 5.9], [64.25, 6.6], [64.6, 7.6], [64.681, 8.345], [64.904, 9.15], [65.328, 9.87], [65.924, 10.456], [66.651, 10.867],
+       [67.46, 11.076], [68.295, 11.069], [69.1, 10.846], [69.82, 10.422], [70.406, 9.826], [70.817, 9.099], [71.1, 7.6], [71.45, 6.6], [72.05, 5.9], [72.85, 5.4],
+       [73.85, 5.25], [73.85, 4.8], [61.85, 4.8]
+      ],
+      "d": 1.0,
+      "at": [0, -31.9, 0],
+      "colour": "#23262e"
+     },
+     {
+      "pts": [
+       [46.0, 5.25], [47.0, 5.45], [47.6, 6.1], [47.85, 6.9], [47.9, 9.2], [48.2, 9.5], [55.8, 9.5], [56.1, 9.2], [56.15, 6.9], [56.4, 6.1], [57.0, 5.45], [58.0, 5.25],
+       [58.0, 4.8], [46.0, 4.8]
+      ],
+      "d": 1.0,
+      "at": [0, -31.9, 0],
+      "colour": "#23262e"
+     },
+     {
+      "pts": [
+       [79.5, 5.25], [80.5, 5.4], [81.3, 5.9], [81.9, 6.6], [82.25, 7.6], [82.331, 8.345], [82.554, 9.15], [82.978, 9.87], [83.574, 10.456], [84.301, 10.867],
+       [85.11, 11.076], [85.945, 11.069], [86.75, 10.846], [87.47, 10.422], [88.056, 9.826], [88.467, 9.099], [88.75, 7.6], [89.1, 6.6], [89.7, 5.9], [90.5, 5.4],
+       [91.5, 5.25], [91.5, 4.8], [79.5, 4.8]
+      ],
+      "d": 1.0,
+      "at": [0, 31.9, 0],
+      "colour": "#23262e"
+     },
+     {
+      "pts": [
+       [93.4, 5.25], [94.4, 5.4], [95.2, 5.9], [95.8, 6.6], [96.15, 7.6], [96.231, 8.345], [96.454, 9.15], [96.878, 9.87], [97.474, 10.456], [98.201, 10.867],
+       [99.01, 11.076], [99.845, 11.069], [100.65, 10.846], [101.37, 10.422], [101.956, 9.826], [102.367, 9.099], [102.65, 7.6], [103.0, 6.6], [103.6, 5.9], [104.4, 5.4],
+       [105.4, 5.25], [105.4, 4.8], [93.4, 4.8]
+      ],
+      "d": 1.0,
+      "at": [0, 31.9, 0],
+      "colour": "#23262e"
+     },
+     {"cyl": [6.02, 14], "at": [81.9, -34.0, 7.9], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [6.02, 14], "at": [67.85, -34.0, 7.9], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [6.02, 14], "at": [85.5, 34.0, 7.9], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.02, 14], "at": [99.4, 34.0, 7.9], "axis": [0, -1, 0], "cut": true},
+     {"box": [7.75, 3.95, 8], "at": [52.0, -34.0, 7.35], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [3.2, 2.6], "at": [-119.2, -27.7, -0.2], "cut": true},
+     {"cyl": [3.2, 2.6], "at": [-119.2, 27.7, -0.2], "cut": true},
+     {"cyl": [3.2, 2.6], "at": [119.2, -27.7, -0.2], "cut": true},
+     {"cyl": [3.2, 2.6], "at": [119.2, 27.7, -0.2], "cut": true},
+     {"cyl": [2.0, 5], "at": [104.4, -18.1, -1], "cut": true},
+     {"box": [8, 24.6, 1.2], "at": [122, -7.6, 5.25], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS or PC/ABS plastic (est; the review says everything but glass and sockets is plastic)",
+   "colour": "#23262e",
+   "finish": "matt soft-touch paint, blue-black with very fine silver sparkle; middle part under the plate glossy black",
+   "detail": [
+    "One moulding: both dark end fields and the middle part under the centre plate (seen on the opened unit).",
+    "The dark end fields run x 1.2 to 87.1 and 162.7 to 248.8.",
+    "It stands about 1.2 back from the silver wall; a thin dark step shows round it.",
+    "Round the jacks and the USB socket it fills the notches of the silver wall, a little behind the wall face.",
+    "Four corner holes with a screw deep inside; the holes break through the soft edge curve.",
+    "Reset hole on the right half near the rear."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "whole underside",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UCORNER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730599999252nyqf31060.jpg",
+     "shows": "edge curve, holes, surface",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://assets.st-note.com/production/uploads/images/36869656/picture_pc_f8dc1e189472a3fde73ba3f019eb955e.jpg",
+     "shows": "middle part without the plate",
+     "found_on": "https://note.com/rkimura640/n/nc746f5987dd2"
+    },
+    {
+     "source": "END",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059173978yudzkx68050.jpg",
+     "shows": "side outline of the edge curve",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "REARMAKER",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150701/pdj_07b.jpg",
+     "shows": "edge from the side",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {
+     "source": "UNDER3",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_7.jpg",
+     "shows": "second unit",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": [
+    "Rounded box 247.6 x 63.6, r 7.8, lower edge curved 5.6 x 3.6.",
+    "Set the middle 75.6 mm back by the thickness of the plate and cut the 40 mm round window.",
+    "Add the fillings of the notches at the sockets.",
+    "Drill the screw holes and the reset hole."
+   ],
+   "unknown": ["wall thickness", "inside ribs"],
+   "used_for": ["case.bottom"]
+  },
+  {
+   "id": "centre_plate",
+   "name": "Centre plate of the underside",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 82.4, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "between the cusps; 75.6 on the flat underside"},
+    "d": {"v": 65.9, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "from wall to wall"},
+    "h": {"v": 5.25, "c": "est", "src": null, "tol": 0.4, "how": "it bends up at the front and rear to the seam in the silver wall"}
+   },
+   "dims": {
+    "flat_w": {"v": 75.6, "c": "photo", "src": "UNDER", "tol": 0.3},
+    "sheet": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "thin sheet on the photo of the loose plate"},
+    "hole_dia": {"v": 2.9, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "countersink round each screw"},
+    "ring_dia": {"v": 40.8, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "formed ring for the badge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its flat underside, 0.7 above the desk",
+    "c": "photo",
+    "src": "UNDER+REAR+OPEN",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [-32.95, 5.25], [-32.75, 3.8], [-32.0, 2.4], [-30.6, 1.2], [-28.8, 0.35], [-26.7, 0.0], [26.7, 0.0], [28.8, 0.35], [30.6, 1.2], [32.0, 2.4], [32.75, 3.8],
+       [32.95, 5.25], [31.95, 5.25], [31.75, 3.8], [31.0, 2.4], [29.6, 2.2], [27.8, 1.35], [25.7, 1.0], [-25.7, 1.0], [-27.8, 1.35], [-29.6, 2.2], [-31.0, 2.4],
+       [-31.75, 3.8], [-31.95, 5.25]
+      ],
+      "w": 84,
+      "within": {
+       "pts": [
+        [-37.9, -0.7], [-37.9, 1.5], [-38.3, 2.1], [-41.2, 3.18], [-40.0, 3.85], [-38.5, 4.5], [-37.0, 4.9], [-35.0, 5.17], [-33.0, 5.25], [33.0, 5.25], [35.0, 5.17],
+        [37.0, 4.9], [38.5, 4.5], [40.0, 3.85], [41.2, 3.18], [38.1, 2.1], [37.7, 1.5], [37.7, -0.7]
+       ],
+       "d": 80
+      },
+      "metal": true,
+      "colour": "#c3c5c8"
+     },
+     {"cyl": [2.9, 0.75], "at": [-33.8, -21.8, -0.05], "cut": true},
+     {"cyl": [2.9, 0.75], "at": [-33.8, 21.8, -0.05], "cut": true},
+     {"cyl": [2.9, 0.75], "at": [33.8, -21.8, -0.05], "cut": true},
+     {"cyl": [2.9, 0.75], "at": [33.8, 21.8, -0.05], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "aluminium sheet (est), formed",
+   "colour": "#c3c5c8",
+   "finish": "satin silver, very fine grain, matches the paint of the walls",
+   "detail": [
+    "Its two long edges are straight on the flat underside and flare out in a soft curve to the cusps of the wall.",
+    "Front and rear edge end in a fine, slightly curved seam in the silver wall, 5.95 above the desk in the middle.",
+    "Held by four small screws; a round badge sits in a formed ring in its middle."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "whole plate",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m32448636341_6.jpg",
+     "shows": "close up",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://assets.st-note.com/production/uploads/images/36869656/picture_pc_f8dc1e189472a3fde73ba3f019eb955e.jpg",
+     "shows": "the plate on its own",
+     "found_on": "https://note.com/rkimura640/n/nc746f5987dd2"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_5.jpg",
+     "shows": "seam in the rear wall",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": ["Bend a 1 mm sheet to the side outline.", "Trim it to the front outline.", "Sink four screw holes and form the ring."],
+   "unknown": ["how its front and rear edges hook into the shell"],
+   "used_for": ["under.plate"]
+  },
+  {
+   "id": "badge",
+   "name": "Round badge",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "dia": {"v": 40.8, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "outer edge of its bright ring"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "it stands a hair out of the plate; no side view"}
+   },
+   "dims": {"ring_w": {"v": 0.8, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "bright bevelled ring"}, "field_dia": {"v": 39.2, "c": "photo", "src": "UNDER", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "base": "the face of the centre plate",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.3,
+    "solids": [{"rz": [[19.6, 0], [20.4, 0], [20.4, 0.1], [19.9, 0.5], [19.6, 0.5], [19.6, 0]], "colour": "#d9dbde", "metal": true}, {"cyl": [39.25, 0.38], "colour": "#15181d"}]
+   },
+   "look": {"type": "label"},
+   "material": "black plate with a bright metal ring (est)",
+   "colour": "#15181d",
+   "finish": "fine matt black field, bright bevelled ring",
+   "detail": ["The silver emblem and word of the partner on it are a blank zone.", "On the PDJ edition a turned metal disc sits here."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "size and place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m32448636341_6.jpg",
+     "shows": "close up",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "UNDER3",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_7.jpg",
+     "shows": "second unit",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": ["Disc 40.8 with a bevelled ring, blank black field."],
+   "used_for": ["under.badge"]
+  },
+  {
+   "id": "type_label",
+   "name": "Type label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 39.0, "c": "photo", "src": "UNDER", "tol": 0.3},
+    "d": {"v": 21.6, "c": "photo", "src": "UNDER", "tol": 0.3},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.05, "how": "printed film"}
+   },
+   "dims": {"cut_corner": {"v": 2.8, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "the rear corner toward the left end of the unit is cut"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the underside of the black case",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.4,
+    "solids": [{"xy": [[-19.5, -10.8], [16.7, -10.8], [19.5, -8.7], [19.5, 10.8], [-19.5, 10.8]], "h": 0.12}]
+   },
+   "look": {"type": "label"},
+   "material": "black film",
+   "colour": "#1b1e25",
+   "finish": "matt black, white print",
+   "detail": [
+    "Print, white: model line, input line, designer line, white field for the serial number, approval signs, country line. The partner's logo in its first line stays blank.",
+    "Lines from the rear to the front (y on the unit, capitals about 1.0 high, each starts at x 63.5 and reads toward the left end of the unit): model 29.3, input 31.3, designer 33.4, S/N 36.2 with a white field x 59.0 to 43.5, y 34.7 to 37.8, approval signs x 42 to 28.5 beside it, country 39.5 (0.4)."
+   ],
+   "printed": "Model : GODJ MIXER PTBL / Input : 5V 1A(MAX), USB(MINI-B) Type / Designed by JD SOUND Inc. / S/N / Made in Korea",
+   "references": [
+    {
+     "source": "LABEL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059584634hmunsq27.jpg",
+     "shows": "close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m32448636341_6.jpg",
+     "shows": "second print of the label",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": ["Film 39.0 x 21.6 with one cut corner."],
+   "used_for": ["under.label"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 3.8, "c": "photo", "src": "UNDER", "tol": 0.4}, "h": {"v": 1.0, "c": "photo", "src": "END", "tol": 0.4, "how": "0.7 stands out"}},
+   "profile": {"kind": "rz", "rz": [[0, 0], [1.1, 0.04], [1.6, 0.22], [1.9, 0.6], [1.9, 1.0], [0, 1.0]], "base": "desk", "c": "photo", "src": "UCORNER", "tol": 0.3},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#1a1c22",
+   "finish": "matt, slightly domed",
+   "detail": ["Sits in a shallow round hollow."],
+   "references": [
+    {
+     "source": "UCORNER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730599999252nyqf31060.jpg",
+     "shows": "close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "all four",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "END",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059173978yudzkx68050.jpg",
+     "shows": "from the side",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    }
+   ],
+   "build": ["Turn the domed button."],
+   "used_for": ["under.foot_00", "under.foot_01", "under.foot_10", "under.foot_11"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Small cross-head screw",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 2.4, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "head"}, "h": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "head height not visible"}},
+   "profile": {
+    "kind": "solids",
+    "base": "bottom of its countersink",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [1.2, 0], [1.2, 0.3], [0.8, 0.55], [0, 0.6]], "metal": true},
+     {"box": [1.3, 0.28, 0.5], "at": [0, 0, 0.3], "cut": true},
+     {"box": [0.28, 1.3, 0.5], "at": [0, 0, 0.3], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "nickel plated steel (est)",
+   "colour": "#b8b9ba",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "UNDER2",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m32448636341_6.jpg",
+     "shows": "close up",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "all four",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    }
+   ],
+   "build": ["Pan head 2.4 with a Phillips cross, sunk flush."],
+   "unknown": ["thread (about M1.6, est)"],
+   "used_for": ["under.plate_screw_00", "under.plate_screw_01", "under.plate_screw_10", "under.plate_screw_11"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, deep in the corner hole",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 2.8, "c": "est", "src": null, "tol": 0.3, "how": "fills the 3.2 hole"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "head height not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "bottom of the hole",
+    "c": "photo",
+    "src": "UCORNER",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [1.4, 0], [1.4, 0.4], [1.0, 0.75], [0, 0.8]], "metal": true},
+     {"box": [1.6, 0.32, 0.6], "at": [0, 0, 0.4], "cut": true},
+     {"box": [0.32, 1.6, 0.6], "at": [0, 0, 0.4], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "nickel plated steel (est)",
+   "colour": "#b9b29e",
+   "finish": "bright, slightly yellow",
+   "references": [
+    {
+     "source": "UCORNER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730599999252nyqf31060.jpg",
+     "shows": "in its hole",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059719372bqhvl9163581.jpg",
+     "shows": "all four",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://assets.st-note.com/production/uploads/images/36869656/picture_pc_f8dc1e189472a3fde73ba3f019eb955e.jpg",
+     "shows": "a second set under the plate",
+     "found_on": "https://note.com/rkimura640/n/nc746f5987dd2"
+    }
+   ],
+   "build": ["Pan head 2.8 with a Phillips cross."],
+   "unknown": ["thread and length"],
+   "used_for": ["under.case_screw_00", "under.case_screw_01", "under.case_screw_10", "under.case_screw_11"]
+  },
+  {
+   "id": "main_board",
+   "name": "Main circuit board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 242.0, "c": "photo", "src": "BOARD", "tol": 3, "how": "scaled with the unit beside it"},
+    "d": {"v": 60.0, "c": "photo", "src": "BOARD", "tol": 3},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.3, "how": "usual board"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside",
+    "c": "photo",
+    "src": "BOARD",
+    "tol": 3,
+    "solids": [{"xy": [[-121, -30], [-100, -30], [-100, 11], [-39, 11], [-39, -30], [121, -30], [121, 30], [-121, 30]], "h": 1.6}]
+   },
+   "look": {"type": "other"},
+   "material": "glass fibre board, green lacquer",
+   "colour": "#2f8a3c",
+   "finish": "satin green",
+   "detail": [
+    "U-shaped: a wide field under the control field and the right screen, and a narrow arm round the left screen (battery side, est).",
+    "Carries six encoders, the crossfader, four jacks, mini USB, the SD card holder and the tact switches."
+   ],
+   "references": [
+    {
+     "source": "BOARD",
+     "url": "https://ascii.jp/img/2020/02/27/2409775/l/173c0c62b6772ee7.jpg",
+     "shows": "from above, beside the unit",
+     "found_on": "https://weekly.ascii.jp/elem/000/002/632/2632213/"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://assets.st-note.com/production/uploads/images/36869656/picture_pc_f8dc1e189472a3fde73ba3f019eb955e.jpg",
+     "shows": "seen through the round window",
+     "found_on": "https://note.com/rkimura640/n/nc746f5987dd2"
+    }
+   ],
+   "build": ["Hidden piece: only needed for an open view."],
+   "unknown": ["exact outline and height inside the case", "battery and display modules: no picture"],
+   "used_for": ["inside.board"]
+  },
+  {
+   "id": "glass_left",
+   "name": "Glass of the left touch screen",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 90.9, "c": "photo", "src": "TOP", "tol": 0.3},
+    "d": {"v": 62.65, "c": "photo", "src": "TOP", "tol": 0.3},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.4, "how": "usual cover glass of a touch screen"}
+   },
+   "dims": {
+    "outer_corner_r": {"v": 7.4, "c": "photo", "src": "TOP", "tol": 0.5, "how": "the two corners at the end of the unit; the inner corners are sharp"},
+    "window_w": {"v": 65.0, "c": "photo", "src": "TOP", "tol": 0.2},
+    "window_d": {"v": 48.5, "c": "photo", "src": "TOP", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [45.45, -31.325], [45.45, 31.325], [-38.05, 31.325], [-39.494, 31.183], [-40.882, 30.762], [-42.161, 30.078], [-43.283, 29.158], [-44.203, 28.036], [-44.887, 26.757],
+       [-45.308, 25.369], [-45.45, 23.925], [-45.45, -23.925], [-45.308, -25.369], [-44.887, -26.757], [-44.203, -28.036], [-43.283, -29.158], [-42.161, -30.078],
+       [-40.882, -30.762], [-39.494, -31.183], [-38.05, -31.325]
+      ],
+      "holes": [[[-32.35, -24.125], [32.65, -24.125], [32.65, 24.375], [-32.35, 24.375]]],
+      "h": 1.1
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "glass (review), black printed on its back",
+   "colour": "#060709",
+   "finish": "deep glossy black, clear over the display",
+   "detail": [
+    "One unbroken sheet on the real unit: the window is only left out in the test build so that the display can be seen.",
+    "Lies flush in the silver rim, thin dark gap round it.",
+    "Grey 'Track' and a grey box with the deck letter near the control field, at the rear."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730593018018qxlv934.jpg",
+     "shows": "outline and window",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "ENDPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_38.jpg",
+     "shows": "gloss and edge",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "HANDS",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_10.jpg",
+     "shows": "with the screen on",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "inner edge and print",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    }
+   ],
+   "build": ["Sheet with two round corners r 7.4 at the outer end.", "Print the black border behind it."],
+   "unknown": ["true thickness"],
+   "used_for": ["deck_a.glass"]
+  },
+  {
+   "id": "glass_right",
+   "name": "Glass of the right touch screen",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 91.15, "c": "photo", "src": "TOP", "tol": 0.3},
+    "d": {"v": 62.65, "c": "photo", "src": "TOP", "tol": 0.3},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.4, "how": "usual cover glass of a touch screen"}
+   },
+   "dims": {
+    "outer_corner_r": {"v": 7.4, "c": "photo", "src": "TOP", "tol": 0.5, "how": "the two corners at the end of the unit; the inner corners are sharp"},
+    "window_w": {"v": 65.0, "c": "photo", "src": "TOP", "tol": 0.2},
+    "window_d": {"v": 48.5, "c": "photo", "src": "TOP", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-45.575, 31.325], [-45.575, -31.325], [38.175, -31.325], [39.619, -31.183], [41.007, -30.762], [42.286, -30.078], [43.408, -29.158], [44.328, -28.036],
+       [45.012, -26.757], [45.433, -25.369], [45.575, -23.925], [45.575, 23.925], [45.433, 25.369], [45.012, 26.757], [44.328, 28.036], [43.408, 29.158], [42.286, 30.078],
+       [41.007, 30.762], [39.619, 31.183], [38.175, 31.325]
+      ],
+      "holes": [[[-32.975, -24.125], [32.025, -24.125], [32.025, 24.375], [-32.975, 24.375]]],
+      "h": 1.1
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "glass (review), black printed on its back",
+   "colour": "#060709",
+   "finish": "deep glossy black, clear over the display",
+   "detail": [
+    "One unbroken sheet on the real unit: the window is only left out in the test build so that the display can be seen.",
+    "Lies flush in the silver rim, thin dark gap round it.",
+    "Grey 'Track' and a grey box with the deck letter near the control field, at the rear."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730593018018qxlv934.jpg",
+     "shows": "outline and window",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "ENDPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_38.jpg",
+     "shows": "gloss and edge",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "HANDS",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_10.jpg",
+     "shows": "with the screen on",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "inner edge and print",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    }
+   ],
+   "build": ["Sheet with two round corners r 7.4 at the outer end.", "Print the black border behind it."],
+   "unknown": ["true thickness"],
+   "same_as": "glass_left",
+   "used_for": ["deck_b.glass"]
+  },
+  {
+   "id": "lcd",
+   "name": "Colour display",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 65.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "lit area; the review says 65"},
+    "d": {"v": 48.5, "c": "photo", "src": "TOP", "tol": 0.2, "how": "lit area; the review says 50"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "only its face shows"}
+   },
+   "dims": {
+    "pixels_w": {"v": 320.0, "c": "pub", "src": "SPEC"},
+    "pixels_h": {"v": 240.0, "c": "pub", "src": "SPEC"},
+    "behind_glass": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "behind the cover glass"}
+   },
+   "profile": {"kind": "solids", "base": "its underside", "c": "photo", "src": "TOP", "tol": 0.3, "solids": [{"box": [64.95, 48.45, 1.0], "colour": "#0b0f14"}]},
+   "look": {"type": "display", "style": "lcd", "screen": "tft_colour"},
+   "material": "TFT display behind the touch glass",
+   "colour": "#0b0f14",
+   "finish": "black when off, blue-grey glow when on",
+   "detail": ["320 x 240 pixel, landscape. The pixel grid can be seen close up.", "It shows our own generic deck picture, never the maker's screens."],
+   "light": {"colour": "#7fb8d8", "where": "whole face, adjustable backlight"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730593018018qxlv934.jpg",
+     "shows": "place and size",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "HANDS",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_10.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/01084243/godj_cut-862x353.jpg",
+     "shows": "lit",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {"source": "REVIEW", "url": "https://www.digitaldjtips.com/pdj-review-video/", "shows": "65 x 50 mm"}
+   ],
+   "build": ["Flat panel behind the clear part of the glass, with our own picture."],
+   "used_for": ["deck_a.screen", "deck_b.screen"]
+  },
+  {
+   "id": "knob",
+   "name": "Endless knob with push",
+   "kind": "encoder",
+   "count": 6,
+   "size": {
+    "dia": {"v": 9.94, "c": "photo", "src": "KNOB", "tol": 0.15, "how": "flange"},
+    "h": {"v": 7.5, "c": "photo", "src": "CLOSE", "tol": 0.3, "how": "top face to the flat top; four cameras agree"},
+    "top_dia": {"v": 7.7, "c": "photo", "src": "KNOB", "tol": 0.1, "how": "turned face"}
+   },
+   "dims": {
+    "flange_dia": {"v": 9.94, "c": "photo", "src": "KNOB", "tol": 0.15},
+    "flange_h": {"v": 1.1, "c": "photo", "src": "CLOSE", "tol": 0.2, "how": "with its sloping shoulder"},
+    "ribs": 16,
+    "rib_circle_dia": {"v": 9.2, "c": "photo", "src": "KNOB", "tol": 0.1},
+    "cap_dia": {"v": 8.75, "c": "photo", "src": "KNOB", "tol": 0.1},
+    "cap_h": {"v": 1.2, "c": "photo", "src": "CLOSE", "tol": 0.2, "how": "chrome cap with its wide bevel"},
+    "ring_pitch": {"v": 0.2, "c": "photo", "src": "KNOB", "tol": 0.02, "how": "19 turned rings"},
+    "opening_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1.0, "how": "hidden under the flange"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face of the unit",
+    "c": "photo",
+    "src": "KNOB+CLOSE+MSCLOSE",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0.05], [4.97, 0.05], [4.97, 0.55], [4.75, 1.0], [4.5, 1.2], [0, 1.2]], "colour": "#a4a5a9", "metal": true},
+     {
+      "xy": [
+       [-0.823, -4.139], [-0.522, -4.248], [-0.361, -4.486], [0.0, -4.6], [0.361, -4.486], [0.522, -4.248], [0.823, -4.139], [1.144, -4.124], [1.383, -4.282], [1.76, -4.25],
+       [2.05, -4.006], [2.108, -3.725], [2.345, -3.509], [2.635, -3.373], [2.917, -3.427], [3.253, -3.253], [3.427, -2.917], [3.373, -2.635], [3.509, -2.345],
+       [3.725, -2.108], [4.006, -2.05], [4.25, -1.76], [4.282, -1.383], [4.124, -1.144], [4.139, -0.823], [4.248, -0.522], [4.486, -0.361], [4.6, -0.0], [4.486, 0.361],
+       [4.248, 0.522], [4.139, 0.823], [4.124, 1.144], [4.282, 1.383], [4.25, 1.76], [4.006, 2.05], [3.725, 2.108], [3.509, 2.345], [3.373, 2.635], [3.427, 2.917],
+       [3.253, 3.253], [2.917, 3.427], [2.635, 3.373], [2.345, 3.509], [2.108, 3.725], [2.05, 4.006], [1.76, 4.25], [1.383, 4.282], [1.144, 4.124], [0.823, 4.139],
+       [0.522, 4.248], [0.361, 4.486], [0.0, 4.6], [-0.361, 4.486], [-0.522, 4.248], [-0.823, 4.139], [-1.144, 4.124], [-1.383, 4.282], [-1.76, 4.25], [-2.05, 4.006],
+       [-2.108, 3.725], [-2.345, 3.509], [-2.635, 3.373], [-2.917, 3.427], [-3.253, 3.253], [-3.427, 2.917], [-3.373, 2.635], [-3.509, 2.345], [-3.725, 2.108],
+       [-4.006, 2.05], [-4.25, 1.76], [-4.282, 1.383], [-4.124, 1.144], [-4.139, 0.823], [-4.248, 0.522], [-4.486, 0.361], [-4.6, 0.0], [-4.486, -0.361], [-4.248, -0.522],
+       [-4.139, -0.823], [-4.124, -1.144], [-4.282, -1.383], [-4.25, -1.76], [-4.006, -2.05], [-3.725, -2.108], [-3.509, -2.345], [-3.373, -2.635], [-3.427, -2.917],
+       [-3.253, -3.253], [-2.917, -3.427], [-2.635, -3.373], [-2.345, -3.509], [-2.108, -3.725], [-2.05, -4.006], [-1.76, -4.25], [-1.383, -4.282], [-1.144, -4.124]
+      ],
+      "h": 4.95,
+      "at": [0, 0, 1.1],
+      "colour": "#0d0d0e"
+     },
+     {"rz": [[0, 5.9], [4.2, 5.9], [4.2, 6.35], [0, 6.35]], "colour": "#0a0a0b"},
+     {
+      "rz": [
+       [0, 6.2], [4.3, 6.2], [4.38, 6.3], [4.38, 6.85], [3.95, 7.42], [3.84, 7.46], [3.8, 7.44], [3.7, 7.5], [3.6, 7.44], [3.5, 7.5], [3.4, 7.44], [3.3, 7.5], [3.2, 7.44],
+       [3.1, 7.5], [3.0, 7.44], [2.9, 7.5], [2.8, 7.44], [2.7, 7.5], [2.6, 7.44], [2.5, 7.5], [2.4, 7.44], [2.3, 7.5], [2.2, 7.44], [2.1, 7.5], [2.0, 7.44], [1.9, 7.5],
+       [1.8, 7.44], [1.7, 7.5], [1.6, 7.44], [1.5, 7.5], [1.4, 7.44], [1.3, 7.5], [1.2, 7.44], [1.1, 7.5], [1.0, 7.44], [0.9, 7.5], [0.8, 7.44], [0.7, 7.5], [0.6, 7.44],
+       [0.5, 7.5], [0.4, 7.44], [0.3, 7.5], [0.2, 7.44], [0.1, 7.5], [0, 7.44]
+      ],
+      "colour": "#a4a5a9",
+      "metal": true
+     }
+    ]
+   },
+   "look": {"type": "encoder", "style": "alu", "cap_color": "#a4a5a9", "body_color": "#0d0d0e"},
+   "material": "black plastic sleeve, chrome plated cap and flange",
+   "colour": "#0d0d0e",
+   "finish": "satin black ribs; dark polished chrome flange, bevel and turned top",
+   "detail": [
+    "16 rounded ribs, 22.5 degrees apart, run from the flange almost to the cap.",
+    "A narrow dark groove divides ribs and cap.",
+    "The top is turned in 19 fine rings 0.2 mm apart: light makes a bow-tie shine.",
+    "No pointer line. All six knobs are the same piece."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true, "press_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push of a small encoder"}},
+   "mount": "on the shaft of an encoder on the main board",
+   "references": [
+    {
+     "source": "KNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_6.jpg",
+     "shows": "from straight above",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MSCLOSE",
+     "url": "https://www.musicstorelive.com/media/catalog/product/m/o/monster-godj_3.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.musicstorelive.com/monster-go-dj-portable-dj-controller.html"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://ascii.jp/img/2020/02/27/2409775/l/173c0c62b6772ee7.jpg",
+     "shows": "the encoders without knobs",
+     "found_on": "https://weekly.ascii.jp/elem/000/002/632/2632213/"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.musignal.co.jp/products/godj/GODJ_users_manual_EN.pdf",
+     "shows": "turn and push functions",
+     "found_on": "https://www.musignal.co.jp/products/godj/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Turn flange and cap.", "Make the ribbed sleeve with 16 ribs.", "Cut the rings into the top."],
+   "unknown": ["shaft and bore", "steps per turn"],
+   "used_for": ["deck_a.volume", "fx.level", "deck_b.volume", "deck_a.function", "fx.select", "deck_b.function"]
+  },
+  {
+   "id": "light_guide",
+   "name": "Light hole of a ring or beat light",
+   "kind": "led",
+   "count": 30,
+   "size": {"dia": {"v": 1.53, "c": "photo", "src": "FIELD", "tol": 0.08, "how": "30 holes"}, "h": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "as deep as the wall"}},
+   "dims": {"opening_dia": {"v": 1.53, "c": "photo", "src": "FIELD", "tol": 0.08}},
+   "profile": {"kind": "solids", "base": "its underside, its face flush with the top", "c": "photo", "src": "FIELD", "tol": 0.08, "solids": [{"cyl": [1.52, 1.27]}]},
+   "look": {"type": "led"},
+   "material": "grey clear plastic",
+   "colour": "#4a4a4c",
+   "finish": "dull dark grey when off",
+   "detail": ["Off = dark grey dot, flush."],
+   "light": {"colour": "#4d5cff", "where": "whole face; blue round the volume and FX LEVEL knobs; red, yellow or green round FX SELECT; blue, red or purple for BEAT"},
+   "references": [
+    {
+     "source": "KNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_6.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "FIELD",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150700/pdj_07c.jpg",
+     "shows": "all 30",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "lit and unlit",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.musignal.co.jp/products/godj/GODJ_users_manual_EN.pdf",
+     "shows": "colours, p.11 and 20",
+     "found_on": "https://www.musignal.co.jp/products/godj/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Plug 1.53, flush."],
+   "used_for": [
+    "deck_a.volume_light_1",
+    "deck_a.volume_light_2",
+    "deck_a.volume_light_3",
+    "deck_a.volume_light_4",
+    "deck_a.volume_light_5",
+    "deck_a.volume_light_6",
+    "deck_a.volume_light_7",
+    "fx.level_light_1",
+    "fx.level_light_2",
+    "fx.level_light_3",
+    "fx.level_light_4",
+    "fx.level_light_5",
+    "fx.level_light_6",
+    "fx.level_light_7",
+    "deck_b.volume_light_1",
+    "deck_b.volume_light_2",
+    "deck_b.volume_light_3",
+    "deck_b.volume_light_4",
+    "deck_b.volume_light_5",
+    "deck_b.volume_light_6",
+    "deck_b.volume_light_7",
+    "fx.select_light_1",
+    "fx.select_light_2",
+    "fx.select_light_3",
+    "fx.select_light_4",
+    "fx.select_light_5",
+    "fx.select_light_6",
+    "fx.select_light_7",
+    "deck_a.beat",
+    "deck_b.beat"
+   ]
+  },
+  {
+   "id": "key_bar",
+   "name": "Key bar with two keys",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 26.2, "c": "photo", "src": "TOP", "tol": 0.3},
+    "d": {"v": 12.25, "c": "photo", "src": "TOP", "tol": 0.2},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "only its face shows"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.55, "c": "photo", "src": "TOP", "tol": 0.3, "how": "with the dark groove"},
+    "opening_d": {"v": 12.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "with the dark groove"},
+    "corner_r": {"v": 1.7, "c": "photo", "src": "KEYS", "tol": 0.3, "how": "the two corners toward the middle; the others end square at the glass"},
+    "groove_w": {"v": 0.35, "c": "photo", "src": "KEYS", "tol": 0.1},
+    "dish_dia": {"v": 8.1, "c": "photo", "src": "KEYS", "tol": 0.2, "how": "7.95 to 8.2 in three photos"},
+    "stands_out": {"v": 0.3, "c": "photo", "src": "CLOSE", "tol": 0.12, "how": "its front side shows in the tilted photo, the groove behind it is half hidden"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside",
+    "c": "photo",
+    "src": "KEYS+FIELD",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [11.4, -6.125], [11.732, -6.092], [12.051, -5.996], [12.344, -5.838], [12.602, -5.627], [12.813, -5.369], [12.971, -5.076], [13.067, -4.757], [13.1, -4.425],
+       [13.1, 4.425], [13.067, 4.757], [12.971, 5.076], [12.813, 5.369], [12.602, 5.627], [12.344, 5.838], [12.051, 5.996], [11.732, 6.092], [11.4, 6.125], [-13.1, 6.125],
+       [-13.1, -6.125]
+      ],
+      "holes": [
+       [
+        [-2.075, 0.025], [-2.125, 0.662], [-2.274, 1.284], [-2.519, 1.875], [-2.853, 2.42], [-3.269, 2.906], [-3.755, 3.322], [-4.3, 3.656], [-4.891, 3.901], [-5.513, 4.05],
+        [-6.15, 4.1], [-6.787, 4.05], [-7.409, 3.901], [-8.0, 3.656], [-8.545, 3.322], [-9.031, 2.906], [-9.447, 2.42], [-9.781, 1.875], [-10.026, 1.284], [-10.175, 0.662],
+        [-10.225, 0.025], [-10.175, -0.612], [-10.026, -1.234], [-9.781, -1.825], [-9.447, -2.37], [-9.031, -2.856], [-8.545, -3.272], [-8.0, -3.606], [-7.409, -3.851],
+        [-6.787, -4.0], [-6.15, -4.05], [-5.513, -4.0], [-4.891, -3.851], [-4.3, -3.606], [-3.755, -3.272], [-3.269, -2.856], [-2.853, -2.37], [-2.519, -1.825],
+        [-2.274, -1.234], [-2.125, -0.612]
+       ],
+       [
+        [9.875, 0.025], [9.825, 0.662], [9.676, 1.284], [9.431, 1.875], [9.097, 2.42], [8.681, 2.906], [8.195, 3.322], [7.65, 3.656], [7.059, 3.901], [6.437, 4.05],
+        [5.8, 4.1], [5.163, 4.05], [4.541, 3.901], [3.95, 3.656], [3.405, 3.322], [2.919, 2.906], [2.503, 2.42], [2.169, 1.875], [1.924, 1.284], [1.775, 0.662],
+        [1.725, 0.025], [1.775, -0.612], [1.924, -1.234], [2.169, -1.825], [2.503, -2.37], [2.919, -2.856], [3.405, -3.272], [3.95, -3.606], [4.541, -3.851], [5.163, -4.0],
+        [5.8, -4.05], [6.437, -4.0], [7.059, -3.851], [7.65, -3.606], [8.195, -3.272], [8.681, -2.856], [9.097, -2.37], [9.431, -1.825], [9.676, -1.234], [9.825, -0.612]
+       ]
+      ],
+      "h": 1.5
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ABS or PC/ABS plastic (est; the review says everything but glass and sockets is plastic)",
+   "colour": "#bdbdba",
+   "finish": "silver like the shell but with a coarser, leather-like grain",
+   "detail": [
+    "One flexing piece per deck: its outer half is play, its inner half CUE. The two round dishes are part of it; they are separate pieces only in the test build.",
+    "The right bar is the mirror image."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "tact switches on the board"}},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_8.jpg",
+     "shows": "right bar from straight above",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "both at an angle",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "FIELD",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150700/pdj_07c.jpg",
+     "shows": "both from above",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://ascii.jp/img/2020/02/27/2409775/l/173c0c62b6772ee7.jpg",
+     "shows": "the switches below",
+     "found_on": "https://weekly.ascii.jp/elem/000/002/632/2632213/"
+    }
+   ],
+   "build": ["Bar 26.2 x 12.25 with two round corners, 0.35 groove round it.", "Press two dishes 8.1 mm wide into it."],
+   "unknown": ["how it is held"],
+   "used_for": ["deck_a.key_bar", "deck_b.key_bar"]
+  },
+  {
+   "id": "key_play",
+   "name": "Play / pause dish of the key bar",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.1, "c": "photo", "src": "KEYS", "tol": 0.2, "how": "7.95 to 8.2 in three photos"},
+    "h": {"v": 0.3, "c": "photo", "src": "CLOSE", "tol": 0.15, "how": "its rim is level with the bar, 0.3 above the field"}
+   },
+   "dims": {"dish_depth": {"v": 0.45, "c": "est", "src": null, "tol": 0.25, "how": "shaded like a shallow bowl; no side view into it"}},
+   "profile": {
+    "kind": "solids",
+    "base": "1.1 below the top face of the unit",
+    "c": "photo",
+    "src": "KEYS",
+    "tol": 0.25,
+    "solids": [{"rz": [[0, 0], [4.06, 0], [4.06, 1.4], [3.85, 1.34], [3.2, 1.2], [2.4, 1.08], [1.4, 1.0], [0, 0.98]]}]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#35c26a"},
+   "material": "ABS or PC/ABS plastic (est; the review says everything but glass and sockets is plastic), clear sign",
+   "colour": "#b5b5b2",
+   "finish": "silver like the bar, grained, shallow round bowl",
+   "detail": ["The sign is a clear window in the paint: dark grey when off, green when playing (blinks when pausing)."],
+   "light": {"colour": "#35c26a", "where": "sign only"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "tact switch on the board"}},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_8.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "bowl at an angle",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.musignal.co.jp/products/godj/GODJ_users_manual_EN.pdf",
+     "shows": "light states, p.18",
+     "found_on": "https://www.musignal.co.jp/products/godj/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shallow bowl 8.1 wide in the bar, sign in clear plastic."],
+   "used_for": ["deck_a.play", "deck_b.play"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE dish of the key bar",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.1, "c": "photo", "src": "KEYS", "tol": 0.2, "how": "7.95 to 8.2 in three photos"},
+    "h": {"v": 0.3, "c": "photo", "src": "CLOSE", "tol": 0.15, "how": "its rim is level with the bar, 0.3 above the field"}
+   },
+   "dims": {"dish_depth": {"v": 0.45, "c": "est", "src": null, "tol": 0.25, "how": "shaded like a shallow bowl; no side view into it"}},
+   "profile": {
+    "kind": "solids",
+    "base": "1.1 below the top face of the unit",
+    "c": "photo",
+    "src": "KEYS",
+    "tol": 0.25,
+    "solids": [{"rz": [[0, 0], [4.06, 0], [4.06, 1.4], [3.85, 1.34], [3.2, 1.2], [2.4, 1.08], [1.4, 1.0], [0, 0.98]]}]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#d22a3c"},
+   "material": "ABS or PC/ABS plastic (est; the review says everything but glass and sockets is plastic), clear sign",
+   "colour": "#b5b5b2",
+   "finish": "silver like the bar, grained, shallow round bowl",
+   "detail": ["The sign is a clear window in the paint: dark grey when off, red when a cue is set."],
+   "light": {"colour": "#d22a3c", "where": "sign only"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "tact switch on the board"}},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_8.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "bowl at an angle",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.musignal.co.jp/products/godj/GODJ_users_manual_EN.pdf",
+     "shows": "light states, p.18",
+     "found_on": "https://www.musignal.co.jp/products/godj/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shallow bowl 8.1 wide in the bar, sign in clear plastic."],
+   "same_as": "key_play",
+   "used_for": ["deck_a.cue", "deck_b.cue"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 11.8, "c": "photo", "src": "CLOSE", "tol": 0.3, "how": "along the slot, at its base"},
+     "d": {"v": 5.1, "c": "photo", "src": "CLOSE", "tol": 0.3},
+     "h": {"v": 7.3, "c": "photo", "src": "CLOSE", "tol": 0.4, "how": "above the top face; fit of 45 corner marks in five pictures"},
+     "color": "#0f0f10",
+     "line": true,
+     "line_color": "#ececea"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 8.5, "c": "photo", "src": "CLOSE", "tol": 0.3},
+    "top_d": {"v": 4.4, "c": "photo", "src": "CLOSE", "tol": 0.3},
+    "line_w": {"v": 0.8, "c": "photo", "src": "CLOSE", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face of the unit",
+    "c": "photo",
+    "src": "CLOSE+MSCLOSE+HERO2",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [[-5.9, 0.25], [5.9, 0.25], [5.9, 0.9], [4.55, 6.75], [4.35, 7.12], [3.95, 7.3], [-3.95, 7.3], [-4.35, 7.12], [-4.55, 6.75], [-5.9, 0.9]],
+      "d": 6,
+      "colour": "#0f0f10",
+      "within": {"side": [[-2.55, 0], [2.55, 0], [2.5, 1.0], [2.2, 7.0], [2.05, 7.3], [-2.05, 7.3], [-2.2, 7.0], [-2.5, 1.0]], "w": 20}
+     },
+     {"box": [0.8, 4.2, 0.05], "at": [0, 0, 7.28], "colour": "#ececea"},
+     {"pts": [[-0.4, 6.0], [0.4, 6.0], [0.4, 7.3], [-0.4, 7.3]], "d": 0.04, "at": [0, 2.24, 0], "colour": "#ececea"}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "fine matt black, white line across the top",
+   "detail": [
+    "Its long side lies along the slot, unlike most crossfader caps.",
+    "Seen from the front it is a trapezoid 11.8 below and 8.5 above; the upper edges are softly rounded.",
+    "White line 0.8 wide over the top from rear to front and a short way down the front."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 45.0, "c": "photo", "src": "TOP", "tol": 0.8, "how": "from the left stop at x 102.1 to the right stop"}},
+   "mount": "pushed on the lever of the fader below",
+   "references": [
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "LOW",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_15.jpg",
+     "shows": "from the front",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "MSCLOSE",
+     "url": "https://www.musicstorelive.com/media/catalog/product/m/o/monster-godj_3.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.musicstorelive.com/monster-go-dj-portable-dj-controller.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730593018018qxlv934.jpg",
+     "shows": "at its left stop",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "FIELD",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150700/pdj_07c.jpg",
+     "shows": "from above",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    }
+   ],
+   "build": ["Trapezoid from the front, slight taper from the side.", "Round the upper edges 0.4.", "White line."],
+   "unknown": ["bore for the lever"],
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "fader_slot",
+   "name": "Crossfader slot",
+   "kind": "fader_slot",
+   "count": 1,
+   "size": {
+    "w": {"v": 53.8, "c": "photo", "src": "TOP", "tol": 0.4},
+    "d": {"v": 1.5, "c": "photo", "src": "TOP", "tol": 0.15},
+    "h": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "wall thickness"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its floor, 2.6 below the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [{"box": [56, 5, 0.3], "colour": "#0a0a0b"}, {"box": [52, 0.5, 0.25], "at": [0, 0, 0.3], "colour": "#3c3c3e", "metal": true}]
+   },
+   "look": {"type": "fader_slot"},
+   "material": "dark opening; black fader body below",
+   "colour": "#0a0a0b",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730593018018qxlv934.jpg",
+     "shows": "place and size",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_14.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://ascii.jp/img/2020/02/27/2409775/l/173c0c62b6772ee7.jpg",
+     "shows": "fader body on the board",
+     "found_on": "https://weekly.ascii.jp/elem/000/002/632/2632213/"
+    }
+   ],
+   "build": ["Straight slot 53.8 x 1.5 with square ends in the control field, black below."],
+   "unknown": ["fader type"],
+   "used_for": ["mixer.slot"]
+  },
+  {
+   "id": "jack",
+   "name": "3.5 mm jack with metal ring",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "REARMAKER", "tol": 0.2, "how": "outer edge of the ring"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.2, "how": "ring about level with the silver wall"}
+   },
+   "dims": {
+    "ring_dia": {"v": 6.0, "c": "photo", "src": "REARMAKER", "tol": 0.2},
+    "mouth_dia": {"v": 4.2, "c": "photo", "src": "REARMAKER", "tol": 0.25, "how": "outer edge of its wide bevel"},
+    "bore_dia": {"v": 3.6, "c": "3p", "src": "std:jack_3_5_plain_samesky_sj1_353", "how": "usual bore"},
+    "depth_seen": {"v": 12.0, "c": "est", "src": null, "tol": 2, "how": "a 3.5 mm plug is 14 mm long"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "REARMAKER+REARPHOTO",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[1.8, -2.5], [3.0, -2.5], [3.0, -0.1], [2.9, 0], [2.25, 0], [1.8, -0.75], [1.8, -2.5]], "colour": "#a59f8c", "metal": true},
+     {"rz": [[1.8, -12], [2.9, -12], [2.9, -2.5], [1.8, -2.5], [1.8, -12]], "colour": "#0b0b0c"},
+     {"cyl": [5.8, 0.4], "at": [0, 0, -12.4], "colour": "#050506"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel or pale gold plated ring, black socket behind it",
+   "colour": "#a59f8c",
+   "finish": "satin metal face with fine turning marks, bright wide bevel into the bore",
+   "detail": ["The ring sits in the round notch of the silver wall; its lower half lies in the black case.", "Same piece four times."],
+   "references": [
+    {
+     "source": "REARPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_40.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "FRONTPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_39.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "REARMAKER",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/03/09150701/pdj_07b.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/pdj-review-video/"
+    },
+    {
+     "source": "REARCLOSE",
+     "url": "https://www.musicstorelive.com/media/catalog/product/m/o/monster-godj_2.jpg",
+     "shows": "close up",
+     "found_on": "https://www.musicstorelive.com/monster-go-dj-portable-dj-controller.html"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://ascii.jp/img/2020/02/27/2409775/l/173c0c62b6772ee7.jpg",
+     "shows": "the four jacks on the board",
+     "found_on": "https://weekly.ascii.jp/elem/000/002/632/2632213/"
+    }
+   ],
+   "build": ["Turn the ring with its bevel, black tube behind it."],
+   "unknown": ["maker and type"],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["rear.line_in", "rear.line_out", "front.mic", "front.phones"]
+  },
+  {
+   "id": "usb_mini",
+   "name": "USB mini-B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "outer edge of the steel shell"},
+    "hgt": {"v": 3.9, "c": "photo", "src": "REAR", "tol": 0.3},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.2, "how": "level with the wall"}
+   },
+   "dims": {
+    "shell_t": {"v": 0.35, "c": "est", "src": null, "tol": 0.1, "how": "usual sheet"},
+    "tongue_w": {"v": 4.0, "c": "est", "src": null, "tol": 0.5, "how": "usual plug face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "REAR+REARCLOSE",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-3.85, -1.95], [3.85, -1.95], [3.85, 0.1], [3.25, 1.0], [3.25, 1.95], [-3.25, 1.95], [-3.25, 1.0], [-3.85, 0.1]],
+      "holes": [[[-3.5, -1.6], [3.5, -1.6], [3.5, 0.0], [2.9, 0.85], [2.9, 1.6], [-2.9, 1.6], [-2.9, 0.85], [-3.5, 0.0]]],
+      "h": 6,
+      "at": [0, 0, -6],
+      "colour": "#b5b3ad",
+      "metal": true
+     },
+     {"box": [7.4, 3.6, 0.3], "at": [0, 0, -6.2], "colour": "#0a0a0b"},
+     {"box": [4.4, 1.0, 4.6], "at": [0, -0.25, -6], "colour": "#c9c9c6"},
+     {"box": [0.3, 0.1, 4.2], "at": [-1.6, 0.3, -5.9], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.1, 4.2], "at": [-0.8, 0.3, -5.9], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.1, 4.2], "at": [0.0, 0.3, -5.9], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.1, 4.2], "at": [0.8, 0.3, -5.9], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.1, 4.2], "at": [1.6, 0.3, -5.9], "colour": "#c8a24a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_mini_b"},
+   "material": "steel shell, light grey tongue, five gold contacts",
+   "colour": "#b5b3ad",
+   "finish": "bright",
+   "detail": ["The narrower side of the shell points down to the desk."],
+   "references": [
+    {
+     "source": "REARCLOSE",
+     "url": "https://www.musicstorelive.com/media/catalog/product/m/o/monster-godj_2.jpg",
+     "shows": "close up",
+     "found_on": "https://www.musicstorelive.com/monster-go-dj-portable-dj-controller.html"
+    },
+    {
+     "source": "REARPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_40.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_5.jpg",
+     "shows": "place and size",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": ["Shell outline, tongue and contacts."],
+   "unknown": ["maker and type"],
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "sd_slot",
+   "name": "SD card slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 24.6, "c": "photo", "src": "ENDMAKER", "tol": 0.6},
+    "hgt": {"v": 3.05, "c": "photo", "src": "END", "tol": 0.4, "how": "opening between the black case and the silver wall"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "open notch"}
+   },
+   "dims": {
+    "card_w": {"v": 24.0, "c": "est", "src": null, "tol": 0.1, "how": "standard width of an SD card"},
+    "depth_seen": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "ribs show inside"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "END+UCORNER",
+    "tol": 0.4,
+    "solids": [
+     {"box": [24.5, 3.0, 0.4], "at": [0, 0, -4.5], "colour": "#060607"},
+     {"box": [24.5, 0.3, 4], "at": [0, -1.35, -4.4], "colour": "#101012"},
+     {"box": [0.8, 2.6, 0.6], "at": [-6.5, 0.1, -4.1], "colour": "#2d3a44"},
+     {"box": [0.8, 2.6, 0.6], "at": [5.0, 0.1, -4.1], "colour": "#2d3a44"}
+    ]
+   },
+   "look": {"type": "socket", "style": "sd_card"},
+   "material": "black opening, holder on the board behind it",
+   "colour": "#0b0b0c",
+   "finish": "dark",
+   "detail": ["The card goes in with its label up and stands out about 11 mm in the review photo when not pushed in."],
+   "references": [
+    {
+     "source": "END",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059173978yudzkx68050.jpg",
+     "shows": "straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "ENDPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_38.jpg",
+     "shows": "with a card",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "UCORNER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-178730599999252nyqf31060.jpg",
+     "shows": "from below, with ribs inside",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "ENDUSED",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_6.jpg",
+     "shows": "second unit",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": ["Notch 24.6 x 3.05 at the lower edge of the right wall, dark inside."],
+   "unknown": ["how deep a pushed-in card sits"],
+   "used_for": ["right.sd"]
+  },
+  {
+   "id": "power_key",
+   "name": "Power key",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.7, "c": "photo", "src": "ENDMAKER", "tol": 0.4, "how": "10.0 with its gap"},
+    "hgt": {"v": 2.8, "c": "photo", "src": "END", "tol": 0.4, "how": "3.1 with its gap"},
+    "protrude": {"v": 0.8, "c": "photo", "src": "ENDPHOTO", "tol": 0.3, "how": "stands out of the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.1, "c": "photo", "src": "ENDMAKER", "tol": 0.4},
+    "opening_h": {"v": 3.1, "c": "photo", "src": "END", "tol": 0.4},
+    "end_r": {"v": 1.4, "c": "photo", "src": "END", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "END+ENDPHOTO",
+    "tol": 0.3,
+    "solids": [{"box": [9.7, 2.8, 2.6], "r": 1.395, "bevel": 0.35, "at": [0, 0, -1.8]}]
+   },
+   "look": {"type": "switch", "style": "push", "cap_color": "#b8b2a6"},
+   "material": "metal or metallised plastic",
+   "colour": "#b8b2a6",
+   "finish": "smooth satin metal, softly rounded edge",
+   "detail": ["Stadium shape. Also wakes and locks the unit."],
+   "motion": {"kind": "press", "axis": "x", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "END",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059173978yudzkx68050.jpg",
+     "shows": "straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    },
+    {
+     "source": "ENDPHOTO",
+     "url": "https://djworx.com/wp-content/uploads/2013/07/pdj_38.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-jd-sound-pdj-personal-dj-player"
+    },
+    {
+     "source": "ENDUSED",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_6.jpg",
+     "shows": "second unit",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.musignal.co.jp/products/godj/GODJ_users_manual_EN.pdf",
+     "shows": "right side, p.6",
+     "found_on": "https://www.musignal.co.jp/products/godj/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Stadium 9.7 x 2.8 with a 0.35 rounded edge."],
+   "used_for": ["right.power"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable, A to mini-B",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 1000.0, "c": "est", "src": null, "tol": 400, "how": "coiled in every picture; a usual length"},
+    "d": {"v": 16.0, "c": "est", "src": null, "tol": 2, "how": "usual A plug"},
+    "h": {"v": 8.0, "c": "est", "src": null, "tol": 1, "how": "usual A plug"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "desk",
+    "c": "est",
+    "src": "CABLE",
+    "tol": 5,
+    "solids": [
+     {"path": [[-60, 0, 4], [-20, 18, 4], [20, -18, 4], [60, 0, 4]], "dia": 3.5, "colour": "#141415"},
+     {"box": [34, 16, 8], "r": 1, "at": [-76, 0, 0], "colour": "#141415"},
+     {"box": [19, 12, 4.5], "at": [-102, 0, 1.7], "colour": "#b9b9ba", "metal": true},
+     {"box": [24, 11, 8], "r": 1, "at": [71, 0, 0], "colour": "#141415"},
+     {"box": [7, 6.8, 3], "at": [86, 0, 2.5], "colour": "#b9b9ba", "metal": true}
+    ]
+   },
+   "look": {"type": "cable"},
+   "material": "black PVC cable, steel plugs",
+   "colour": "#141415",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "CABLE",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_11.jpg",
+     "shows": "whole cable",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "CABLE2",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m40189700283_12.jpg",
+     "shows": "plugs",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "BOX",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m32448636341_8.jpg",
+     "shows": "in the box",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    }
+   ],
+   "build": ["Loose piece in the box; sizes are estimates."],
+   "unknown": ["length and plug housings: no picture with a scale"],
+   "used_for": ["box.usb_cable"]
+  },
+  {
+   "id": "charger",
+   "name": "USB charger with exchangeable mains plug",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 60.0, "c": "est", "src": null, "tol": 15, "how": "beside other pieces in the box photo"},
+    "d": {"v": 40.0, "c": "est", "src": null, "tol": 12, "how": "same"},
+    "h": {"v": 28.0, "c": "est", "src": null, "tol": 10, "how": "same"}
+   },
+   "profile": {"kind": "solids", "base": "desk", "c": "est", "src": "BOX", "tol": 15, "solids": [{"box": [60, 40, 28], "r": 5, "bevel": 1.5, "colour": "#161617"}]},
+   "look": {"type": "other"},
+   "material": "black plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": ["Lies in the box with slide-on plugs for several countries."],
+   "references": [
+    {
+     "source": "BOX",
+     "url": "https://static.mercdn.net/item/detail/orig/photos/m32448636341_8.jpg",
+     "shows": "in the box",
+     "found_on": "https://ehyehmhx.pages.dev/posts/rulruzuk-monster-godj"
+    },
+    {
+     "source": "PLUGS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/1e92a75493876f9ed6b2dd2d3a6e2bbbf2e2d75ffb9399d8f804b010c80d3ef6/i-img1200x1200-17873059174261gjonik68050.jpg",
+     "shows": "plugs",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/o1241585183"
+    }
+   ],
+   "build": ["Loose piece in the box; shape only roughly known."],
+   "unknown": ["true shape and size, output socket"],
+   "used_for": ["box.charger"]
+  }
+ ]
+}

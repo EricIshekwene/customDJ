@@ -1,0 +1,2869 @@
+{
+ "schema": "parts/2.0",
+ "id": "ecler-nuo-4-0",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "outer_shell",
+   "name": "Outer shell: bottom and both side walls bent from one sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 318.8,
+     "c": "photo",
+     "src": "T226",
+     "tol": 0.6,
+     "how": "outer faces of the side walls, sister model with the same case; the strips stand 0.3 to 0.6 mm inside the plate"
+    },
+    "d": {"v": 369.4, "c": "est", "src": null, "tol": 0.8, "how": "a little shorter than the plate, whose edge hides it from above"},
+    "h": {"v": 77.2, "c": "drw", "src": "FDIM", "tol": 0.6, "how": "z 5.0 to 82.2, up to the thin gap under the plate"}
+   },
+   "dims": {
+    "sheet_t": {"v": 1.1, "c": "photo", "src": "T226+RIN", "tol": 0.3, "how": "dark strip beside the rear panel, 1.0 to 1.5"},
+    "lower_corner_outer_r": {"v": 2.6, "c": "photo", "src": "T226", "tol": 0.5, "how": "lower corners seen from behind"},
+    "gap_to_plate": {"v": 0.6, "c": "photo", "src": "T226", "tol": 0.3, "how": "dark line under the plate"},
+    "top_flange_w": {"v": 12.4, "c": "est", "src": null, "tol": 4, "how": "the plate screws stand 6 mm inside the wall, so the flange must be wider there; not seen"},
+    "side_hole_dia": {"v": 4.0, "c": "drw", "src": "FDIM", "tol": 0.6, "how": "four plain holes in each side wall for the optional rack side panels"},
+    "side_hole_y_rear": {"v": 58.0, "c": "photo", "src": "SV2+SV3", "tol": 2.0, "how": "57.2 to 58.6, two shop photos solved together; sister drawing 64.7"},
+    "side_hole_y_front": {"v": 309.4, "c": "photo", "src": "SV2+SV3", "tol": 2.0, "how": "same; sister drawing 305.2"},
+    "side_hole_z_high": {"v": 50.0, "c": "photo", "src": "SV2+SV3", "tol": 2.0, "how": "48.9 and 51.1 above the desk; sister drawing 60"},
+    "side_hole_z_low": {"v": 12.6, "c": "photo", "src": "SV2+SV3", "tol": 2.0, "how": "12.0 and 13.2 above the desk; sister drawing 19"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-159.4, 82.2], [-159.4, 7.6], [-159.2, 6.6], [-158.64, 5.76], [-157.8, 5.2], [-156.8, 5.0], [156.8, 5.0], [157.8, 5.2], [158.64, 5.76], [159.2, 6.6], [159.4, 7.6],
+       [159.4, 82.2], [147.0, 82.2], [147.0, 81.1], [158.3, 81.1], [158.3, 7.6], [157.86, 6.54], [156.8, 6.1], [-156.8, 6.1], [-157.86, 6.54], [-158.3, 7.6], [-158.3, 81.1],
+       [-147.0, 81.1], [-147.0, 82.2]
+      ],
+      "d": 369.4
+     },
+     {"rz": [[0.01, 0], [3.07, 0], [1.6, 1.47], [1.6, 4.0], [0.01, 4.0]], "at": [-100.0, -178.5, 4.98], "axis": [0, 0, 1], "cut": true},
+     {"rz": [[0.01, 0], [3.07, 0], [1.6, 1.47], [1.6, 4.0], [0.01, 4.0]], "at": [100.0, -178.5, 4.98], "axis": [0, 0, 1], "cut": true},
+     {"rz": [[0.01, 0], [3.07, 0], [1.6, 1.47], [1.6, 4.0], [0.01, 4.0]], "at": [-100.0, 178.6, 4.98], "axis": [0, 0, 1], "cut": true},
+     {"rz": [[0.01, 0], [3.07, 0], [1.6, 1.47], [1.6, 4.0], [0.01, 4.0]], "at": [100.0, 178.6, 4.98], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [-163.0, -127.0, 50.0], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [-163.0, -127.0, 12.6], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [-163.0, 124.4, 50.0], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [-163.0, 124.4, 12.6], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [163.0, -127.0, 50.0], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [163.0, -127.0, 12.6], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [163.0, 124.4, 50.0], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [4.0, 8.0], "at": [163.0, 124.4, 12.6], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [-159.43, -180.2, 74.6], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [-159.43, -60.9, 74.6], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [-159.43, 59.4, 74.6], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [-159.43, 178.5, 74.6], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [159.43, -180.2, 74.6], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [159.43, -60.9, 74.6], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [159.43, 59.4, 74.6], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0.01, 0], [3.1, 0], [1.6, 1.5], [1.6, 6.0], [0.01, 6.0]], "at": [159.43, 178.5, 74.6], "axis": [-1, 0, 0], "cut": true}
+    ],
+    "base": "desk; x from the middle of the unit",
+    "c": "photo",
+    "src": "T226+FDIM",
+    "tol": 0.6
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet 1.1 mm",
+   "colour": "#1c1c1e",
+   "finish": "black powder paint, fine grain, satin; under studio light it reads dark grey (#55585b)",
+   "detail": [
+    "C-shaped tray, open at the front and the rear, where the two end panels stand inside it.",
+    "Each side wall has four countersunk screws in one line 9.8 mm under the plate and four open holes, two at the rear and two at the front, for the optional rack side panels.",
+    "The holes stand elsewhere than on the drawing of the later NUO4.0F; the packet follows the photos of this unit."
+   ],
+   "references": [
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-3.jpg",
+     "shows": "right wall with screws and holes",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {
+     "source": "SV2",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-2.jpg",
+     "shows": "right wall",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "edge beside the rear panel",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "outline from behind, sister model",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {
+     "source": "FDIM",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/622613_ecler_nuo4.0f_data_sheet.pdf",
+     "shows": "side and bottom view, sister model",
+     "pdf_page": 4
+    },
+    {"source": "INSTALL", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "rack side panels", "pdf_page": 5}
+   ],
+   "build": ["Extrude the outline along y over 369.4 mm.", "Cut four countersinks in the bottom, four countersinks and four holes in each side wall."],
+   "unknown": [
+    "shape of the flange under the plate",
+    "left wall: no picture; taken as the mirror image of the right one",
+    "bottom: no picture of this unit; screws and feet from the sister drawing"
+   ],
+   "used_for": ["case.shell"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 315.6, "c": "photo", "src": "T226", "tol": 0.8, "how": "inside the two walls, x 2.2 to 317.8, sister model"},
+    "hgt": {"v": 75.1, "c": "photo", "src": "T226", "tol": 0.6, "how": "z 6.5 to 81.6; same as measured on the WARM2"},
+    "h": {"v": 1.3, "c": "est", "src": null, "tol": 0.3, "how": "same sheet as the shell; its edge is folded inward and not seen"}
+   },
+   "dims": {
+    "edge_r": {"v": 1.4, "c": "photo", "src": "T226", "tol": 0.5, "how": "soft bend all round, a lighter band 1 mm wide"},
+    "corner_notch_w": {"v": 1.8, "c": "photo", "src": "T226", "tol": 0.5, "how": "relief cut in the lower corners"},
+    "corner_notch_h": {"v": 1.7, "c": "photo", "src": "T226", "tol": 0.5, "how": "same"},
+    "gap_to_shell": {"v": 0.5, "c": "photo", "src": "T226", "tol": 0.3, "how": "dark line at both sides and below"},
+    "gap_to_plate": {"v": 1.2, "c": "photo", "src": "T226", "tol": 0.4, "how": "dark line under the plate"},
+    "flange_depth": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "the plate and bottom screws, 6.5 mm from the ends, go into the folded edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "inset": [[0, 0], [0.0, 10.6], [0.069, 11.033], [0.267, 11.423], [0.577, 11.733], [0.967, 11.931], [1.4, 12.0]],
+      "w": 315.6,
+      "d": 75.1,
+      "r": 0.4,
+      "at": [0, 0, -10.7]
+     },
+     {"box": [313.0, 72.5, 10.9], "at": [0, 0, -10.9], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [-157.8, 37.55, -15], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [-157.8, -37.55, -15], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [157.8, 37.55, -15], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [157.8, -37.55, -15], "cut": true},
+     {
+      "xy": [[-157.2, 38.0], [-157.2, -37.0], [-145.3, -37.0], [-145.3, -38.8], [145.3, -38.8], [145.3, -37.0], [157.2, -37.0], [157.2, 38.0]],
+      "holes": [[[-156.0, -36.2], [156.0, -36.2], [156.0, 36.2], [-156.0, 36.2]]],
+      "h": 6.0,
+      "at": [0, 0, -10.7],
+      "colour": "#0c0c0d"
+     }
+    ],
+    "base": "inner face of the sheet; the folded edges reach 10.7 mm further into the case",
+    "c": "photo",
+    "src": "T226",
+    "tol": 0.6
+   },
+   "look": {"type": "panel"},
+   "material": "steel sheet",
+   "colour": "#19191b",
+   "finish": "black powder paint, fine grain, satin",
+   "detail": ["Flat pan with four edges folded inward; it stands inside the shell with a thin dark line round it.", "A plain wall: no socket, no word, no screw."],
+   "printed": "nothing",
+   "references": [
+    {
+     "source": "SV1",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-1.jpg",
+     "shows": "the whole front wall",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {
+     "source": "SV2",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-2.jpg",
+     "shows": "from the right",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-03.jpg",
+     "shows": "from below",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T236",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326236.jpg",
+     "shows": "sister model, same wall",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    }
+   ],
+   "build": ["Pan with edge_r on its four edges.", "Cut the corner notches.", "Fine paint grain as a bump map."],
+   "unknown": ["thickness and depth of the folded edges"],
+   "used_for": ["case.front"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 315.6, "c": "photo", "src": "T226", "tol": 0.8, "how": "inside the two walls, x 2.2 to 317.8, sister model"},
+    "hgt": {"v": 75.1, "c": "photo", "src": "T226", "tol": 0.6, "how": "z 6.5 to 81.6; same as measured on the WARM2"},
+    "h": {"v": 1.3, "c": "est", "src": null, "tol": 0.3, "how": "same sheet as the shell; its edge is folded inward and not seen"}
+   },
+   "dims": {
+    "edge_r": {"v": 1.4, "c": "photo", "src": "T226", "tol": 0.5, "how": "soft bend all round, a lighter band 1 mm wide"},
+    "corner_notch_w": {"v": 1.8, "c": "photo", "src": "T226", "tol": 0.5, "how": "relief cut in the lower corners"},
+    "corner_notch_h": {"v": 1.7, "c": "photo", "src": "T226", "tol": 0.5, "how": "same"},
+    "gap_to_shell": {"v": 0.5, "c": "photo", "src": "T226", "tol": 0.3, "how": "dark line at both sides and below"},
+    "gap_to_plate": {"v": 1.2, "c": "photo", "src": "T226", "tol": 0.4, "how": "dark line under the plate"},
+    "flange_depth": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "the plate and bottom screws, 6.5 mm from the ends, go into the folded edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "inset": [[0, 0], [0.0, 10.6], [0.069, 11.033], [0.267, 11.423], [0.577, 11.733], [0.967, 11.931], [1.4, 12.0]],
+      "w": 315.6,
+      "d": 75.1,
+      "r": 0.4,
+      "at": [0, 0, -10.7]
+     },
+     {"box": [313.0, 72.5, 10.9], "at": [0, 0, -10.9], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [-157.8, 37.55, -15], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [-157.8, -37.55, -15], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [157.8, 37.55, -15], "cut": true},
+     {"box": [3.6, 3.4, 20], "at": [157.8, -37.55, -15], "cut": true},
+     {
+      "xy": [[-157.2, 38.0], [-157.2, -37.0], [-145.3, -37.0], [-145.3, -38.8], [145.3, -38.8], [145.3, -37.0], [157.2, -37.0], [157.2, 38.0]],
+      "holes": [[[-156.0, -36.2], [156.0, -36.2], [156.0, 36.2], [-156.0, 36.2]]],
+      "h": 6.0,
+      "at": [0, 0, -10.7],
+      "colour": "#0c0c0d"
+     },
+     {"cyl": [10.5, 6.0], "at": [145.58, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [145.58, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [131.59, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [131.59, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [117.6, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [117.6, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [103.6, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [103.6, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [89.59, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [89.59, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [75.6, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [75.6, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [28.61, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [28.61, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [14.61, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [14.61, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-59.44, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-59.44, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-73.45, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-73.45, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-87.45, 9.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-87.45, 23.31, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-59.44, -22.69, -2.0], "cut": true},
+     {"cyl": [10.5, 6.0], "at": [-59.44, -8.69, -2.0], "cut": true},
+     {"cyl": [24.0, 6.0], "at": [-9.45, -14.68, -2.0], "cut": true},
+     {"cyl": [24.0, 6.0], "at": [-35.45, -14.68, -2.0], "cut": true},
+     {"cyl": [24.0, 6.0], "at": [-9.43, 17.3, -2.0], "cut": true},
+     {"cyl": [24.0, 6.0], "at": [-35.41, 17.3, -2.0], "cut": true},
+     {"cyl": [23.0, 6.0], "at": [52.02, 17.32, -2.0], "cut": true},
+     {"cyl": [4.5, 6.0], "at": [117.53, -8.19, -2.0], "cut": true},
+     {"cyl": [4.5, 6.0], "at": [28.53, -8.19, -2.0], "cut": true},
+     {"box": [27.5, 46.5, 6.0], "r": 3.5, "at": [-138.5, 8.82, -2.0], "cut": true}
+    ],
+    "base": "inner face of the sheet; the folded edges reach 10.7 mm further into the case",
+    "c": "photo",
+    "src": "T226",
+    "tol": 0.6
+   },
+   "look": {"type": "panel"},
+   "material": "steel sheet",
+   "colour": "#19191b",
+   "finish": "black powder paint, fine grain, satin; white screen print",
+   "detail": [
+    "Flat pan with four edges folded inward; it stands inside the shell with a thin dark line round it.",
+    "Holes for 22 RCA collars, five XLR sockets, two ground posts and the mains module; see cut_outs in dossier.json."
+   ],
+   "printed": "white words and lines, see rear_panel.prints in dossier.json",
+   "references": [
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "holes and print", "pdf_page": 13},
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model, straight",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    }
+   ],
+   "build": ["Pan with edge_r on its four edges.", "Cut the corner notches and the holes.", "Fine paint grain as a bump map."],
+   "unknown": ["thickness and depth of the folded edges"],
+   "used_for": ["case.rear"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 319.4, "c": "photo", "src": "MKTOP+T226", "tol": 0.6, "how": "318.6 on the maker's picture, 319.4 on the sister's rear picture; published 320"},
+    "d": {"v": 369.6, "c": "photo", "src": "MKTOP", "tol": 0.6, "how": "369.0 to 369.7 on the maker's picture; published 370"},
+    "h": {"v": 1.6, "c": "photo", "src": "T226", "tol": 0.2, "how": "edge seen from behind, 1.5 to 1.6"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.0, "c": "photo", "src": "MKTOP+UFR", "tol": 0.5, "how": "corners"},
+    "countersink_dia": {"v": 6.7, "c": "photo", "src": "MKTOP", "tol": 0.3, "how": "ring round every screw"},
+    "edge_break": {"v": 0.3, "c": "photo", "src": "SV2", "tol": 0.2, "how": "bright line along the front edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium",
+   "colour": "#141416",
+   "finish": "black anodised, brushed from left to right; two fields are left bare (silver)",
+   "detail": [
+    "One flat plate on top of the case: its edge is seen all round as a thin line.",
+    "The two bare fields lie level with the black: no step can be felt or seen; they are printed_fill in top_panel.prints.",
+    "Every opening is listed in assembly.json."
+   ],
+   "printed": "white on black, black on the bare fields, red number 4.0 (left blank as a brand zone)",
+   "references": [
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "whole plate",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "whole plate, used unit",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "RFX",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-13.jpg",
+     "shows": "brushed black and bare field from close",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "openings and print", "pdf_page": 13}
+   ],
+   "build": ["Plate with rounded corners.", "Cut the openings and the nine 90 degree countersinks.", "Anisotropic metal, brushing along x; mask between black and bare aluminium."],
+   "unknown": ["shaft holes under the knobs: their size is an estimate"],
+   "used_for": ["case.top"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.6, "c": "drw", "src": "FDIM", "tol": 0.5, "how": "circle in the bottom view of the sister model"},
+    "h": {"v": 5.0, "c": "drw", "src": "FDIM", "tol": 0.5, "how": "sister model with the same case; the feet of this unit are not seen on any picture"}
+   },
+   "dims": {"edge_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "as on the WARM2 of the same maker"}},
+   "profile": {"kind": "revolve", "rz": [[9.5, 0], [10.05, 0.25], [10.3, 0.8], [10.3, 5.0]], "base": "desk", "c": "drw", "src": "FDIM", "tol": 0.5},
+   "look": {"type": "foot"},
+   "material": "black rubber",
+   "colour": "#2a2b2e",
+   "finish": "matt",
+   "detail": ["Plain disc.", "Not seen on any picture of this unit; the sister model with the same case has it."],
+   "references": [
+    {
+     "source": "FDIM",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/622613_ecler_nuo4.0f_data_sheet.pdf",
+     "shows": "bottom and side view, sister model",
+     "pdf_page": 4
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "the rear feet just seen, sister model",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["screw or hole in its middle"],
+   "used_for": ["foot_lr", "foot_lf", "foot_rr", "foot_rf"]
+  },
+  {
+   "id": "screw_plate",
+   "name": "Countersunk screw M3, cross recess, black",
+   "kind": "screw",
+   "count": 21,
+   "size": {
+    "dia": {"v": 5.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "head; the same as ISO 7046 M3"},
+    "h": {"v": 1.65, "c": "est", "src": null, "tol": 0.1, "how": "std:screw_countersunk_phillips_iso7046"}
+   },
+   "dims": {
+    "recess_w": {"v": 3.5, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "across the cross"},
+    "recess_arm_w": {"v": 0.6, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "width of an arm"},
+    "recess_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "usual depth of a PH1 recess"},
+    "below_surface": {"v": 0.6, "c": "photo", "src": "MKTOP", "tol": 0.3, "how": "head 5.5 in a 90 degree countersink that is 6.7 wide at the surface"},
+    "opening_dia": {"v": 6.7, "c": "photo", "src": "MKTOP", "tol": 0.3, "how": "hole in the top plate at its surface, 3.2 mm through"}
+   },
+   "profile": {
+    "kind": "solids",
+    "rz": [[1.5, 0], [2.6, 1.35], [2.75, 1.45], [2.75, 1.65]],
+    "solids": [
+     {"rz": [[1.5, 0], [2.6, 1.35], [2.75, 1.45], [2.75, 1.65]]},
+     {"pts": [[-1.75, 1.67], [1.75, 1.67], [0.787, 0.15], [-0.787, 0.15]], "d": 0.7, "turn": 0, "cut": true},
+     {"pts": [[-1.75, 1.67], [1.75, 1.67], [0.787, 0.15], [-0.787, 0.15]], "d": 0.7, "turn": 90, "cut": true}
+    ],
+    "base": "lower end of the cone",
+    "c": "drw",
+    "src": "DRAW+S_CSK",
+    "tol": 0.2
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121315",
+   "finish": "black zinc, satin",
+   "detail": [
+    "Nine hold the plate, four each side wall, four the bottom.",
+    "Sunk about half a millimetre: a ring shows round the head.",
+    "The cross points in a different direction on every screw."
+   ],
+   "references": [
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "all nine",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "rear left corner",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-3.jpg",
+     "shows": "in the side wall",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "size", "pdf_page": 13},
+    {"source": "S_CSK", "url": "https://raw.githubusercontent.com/shaise/FreeCAD_FastenersWB/master/Icons/ISO7046.svg", "shows": "standard sizes"}
+   ],
+   "build": ["Revolve the cone.", "Cut the cross recess.", "Give every screw another turn."],
+   "unknown": ["length of the thread"],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": [
+    "screw_top_1",
+    "screw_top_2",
+    "screw_top_3",
+    "screw_top_4",
+    "screw_top_5",
+    "screw_top_6",
+    "screw_top_7",
+    "screw_top_8",
+    "screw_top_9",
+    "screw_bottom_1",
+    "screw_bottom_2",
+    "screw_bottom_3",
+    "screw_bottom_4",
+    "screw_left_1",
+    "screw_left_2",
+    "screw_left_3",
+    "screw_left_4",
+    "screw_right_1",
+    "screw_right_2",
+    "screw_right_3",
+    "screw_right_4"
+   ]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Pan head screw of the rear sockets, cross recess, black",
+   "kind": "screw",
+   "count": 22,
+   "size": {
+    "dia": {"v": 4.6, "c": "photo", "src": "T226+W2END", "tol": 0.3, "how": "4.6 on both sister models; drawn 5.5"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.3, "how": "std:screw_pan_phillips_iso7045, M2.5"}
+   },
+   "dims": {
+    "recess_w": {"v": 2.7, "c": "photo", "src": "T226+W2END", "tol": 0.3, "how": "across the cross"},
+    "recess_arm_w": {"v": 0.8, "c": "photo", "src": "T226+W2END", "tol": 0.2, "how": "width of an arm"},
+    "recess_depth": {"v": 1.3, "c": "est", "src": null, "tol": 0.3, "how": "usual depth of a PH1 recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "rz": [[2.3, 0], [2.3, 1.05], [1.75, 1.5], [1.0, 1.8], [0.0, 1.9]],
+    "solids": [
+     {"rz": [[2.3, 0], [2.3, 1.05], [1.75, 1.5], [1.0, 1.8], [0.0, 1.9]]},
+     {"pts": [[-1.35, 1.92], [1.35, 1.92], [0.608, 0.6], [-0.608, 0.6]], "d": 0.8, "turn": 0, "cut": true},
+     {"pts": [[-1.35, 1.92], [1.35, 1.92], [0.608, 0.6], [-0.608, 0.6]], "d": 0.8, "turn": 90, "cut": true}
+    ],
+    "base": "face of the panel",
+    "c": "est",
+    "src": null,
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141517",
+   "finish": "black, glossy",
+   "detail": ["Twelve hold the RCA blocks, ten the five XLR sockets."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "beside the outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "beside the inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "straight and from close, sister model",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "places", "pdf_page": 13}
+   ],
+   "build": ["Revolve the domed head.", "Cut the cross recess."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "screw_rca_1",
+    "screw_rca_2",
+    "screw_rca_3",
+    "screw_rca_4",
+    "screw_rca_5",
+    "screw_rca_6",
+    "screw_rca_7",
+    "screw_rca_8",
+    "screw_rca_9",
+    "screw_rca_10",
+    "screw_rca_11",
+    "screw_rca_12",
+    "screw_booth_l_a",
+    "screw_booth_l_b",
+    "screw_booth_r_a",
+    "screw_booth_r_b",
+    "screw_master_l_a",
+    "screw_master_l_b",
+    "screw_master_r_a",
+    "screw_master_r_b",
+    "screw_micro_3_a",
+    "screw_micro_3_b"
+   ]
+  },
+  {
+   "id": "knob_l",
+   "name": "Large knob",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "outer circle; the same on three solved photos"},
+    "h": {"v": 18.9, "c": "drw", "src": "FDIM", "tol": 0.4, "how": "number on the sister's drawing; 18.5 to 19.2 on its rear photo and 18.9 +- 0.5 on the photos of this unit"},
+    "top_dia": {"v": 11.7, "c": "photo", "src": "UFL+UFR", "tol": 0.4, "how": "flat grey disc inside the ends of the grooves"}
+   },
+   "dims": {
+    "skirt_h": {"v": 3.0, "c": "photo", "src": "T226", "tol": 0.4, "how": "smooth straight foot below the shoulder"},
+    "body_dia_low": {"v": 18.5, "c": "photo", "src": "T226", "tol": 0.3, "how": "above the shoulder, outline from behind"},
+    "body_dia_high": {"v": 16.7, "c": "photo", "src": "T226", "tol": 0.3, "how": "below the rounded upper edge"},
+    "flutes": 29,
+    "flute_pitch_deg": {"v": 12.0, "c": "photo", "src": "UFL+UFR+UTOP", "tol": 0.5, "how": "rims unrolled on seven knobs: one groove every 12 degrees, the pointer takes one place"},
+    "flute_w": {"v": 0.82, "c": "photo", "src": "UFL+T226", "tol": 0.2, "how": "grooves with a round bottom; at the rim groove and tooth are about equally wide"},
+    "flute_depth": {"v": 0.73, "c": "photo", "src": "UFL+UFR", "tol": 0.3, "how": "seen at the rim"},
+    "flute_z0": {
+     "v": 8.4,
+     "c": "photo",
+     "src": "UFL+UFR",
+     "tol": 0.8,
+     "how": "lower ends of the grooves, 8.0 to 8.9 on three knobs; 8.7 to 10.2 on the sister's rear photo: they end in a soft wave"
+    },
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "UFL+UFR", "tol": 0.2, "how": "raised bar"},
+    "pointer_z0": {"v": 7.0, "c": "photo", "src": "UFL", "tol": 0.7, "how": "its lower end, a little below the grooves; two knobs with the pointer to the front"},
+    "pointer_proud": {"v": 0.55, "c": "photo", "src": "UFR", "tol": 0.3, "how": "stands out of the side"},
+    "ring_of_dots_r": 12.1,
+    "opening_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1.0, "how": "plain hole for a 6 mm shaft, hidden under the knob"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[9.6, 0.0], [9.6, 0.5], [10.0, 0.6], [10.0, 2.9], [9.8, 3.5], [9.25, 4.8], [8.95, 9.0], [8.35, 17.3], [8.0, 18.2], [7.3, 18.75], [6.6, 18.9]],
+    "solids": [
+     {"rz": [[9.6, 0.0], [9.6, 0.5], [10.0, 0.6], [10.0, 2.9], [9.8, 3.5], [9.25, 4.8], [8.95, 9.0], [8.35, 17.3], [8.0, 18.2], [7.3, 18.75], [6.6, 18.9]]},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -78.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -66.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -54.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -42.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -30.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -18.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": -6.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 6.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 18.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 30.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 42.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 54.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 66.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 78.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 90.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 102.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 114.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 126.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 138.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 150.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 162.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 174.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 186.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 198.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 210.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 222.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 234.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 246.0, "cut": true},
+     {"pts": [[9.043, 8.4], [8.564, 8.8], [8.177, 9.6], [7.571, 16.6], [6.05, 18.3], [6.05, 19.4], [12.0, 19.4], [12.0, 8.4]], "d": 0.82, "turn": 258.0, "cut": true},
+     {
+      "side": [[-8.095, 7.0], [-9.245, 7.0], [-9.608, 7.5], [-8.9, 17.3], [-8.7, 18.3], [-8.05, 18.8], [-6.15, 18.8], [-6.15, 17.0]],
+      "w": 1.4,
+      "round": 0.25,
+      "colour": "#d8262f"
+     }
+    ],
+    "base": "face of the top plate; the pointer looks to the rear",
+    "c": "photo",
+    "src": "T226+UFL",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "fluted cone with pointer", "cap_color": "#17171a", "body_color": "#17171a", "pointer_color": "#d8262f"},
+   "material": "plastic, soft matt touch",
+   "colour": "#17171a",
+   "finish": "matt black, soft; flat disc on top slightly greyer (#3a3b3d) with a fine grain",
+   "detail": [
+    "Used for HI, MID, LOW of all channels, MASTER, BOOTH.",
+    "Slim cone: smooth foot with a soft shoulder, fluted above it, flat disc on top inside a rounded edge.",
+    "29 grooves with a soft lower end, open over the rim up to the flat disc, so the rim looks like a small cogwheel from above; the raised red pointer runs over the upper edge."
+   ],
+   "printed": "nothing; the pointer is a coloured insert",
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "drw", "src": "DRAW", "tol": 10, "how": "printed scale -120 to +120 degrees and the two end words at about +-150"}
+   },
+   "mount": "pushed on the shaft of a potentiometer",
+   "references": [
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "LOW of channel 1",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [150.0, 1200.0, 520.0, 1640.0]
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "MASTER",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2560.0, 1280.0, 2800.0, 1510.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "straight from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "outline from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles", "pdf_page": 13}
+   ],
+   "build": [
+    "Revolve the outline.",
+    "Cut the grooves along the leaning side and over the rim to the disc, soft lower ends.",
+    "Set the pointer in the free place and let it stand out 0.55 mm.",
+    "Turn knob and pointer together."
+   ],
+   "unknown": ["bore and shaft"],
+   "used_for": ["ch1.hi", "ch1.mid", "ch1.low", "ch2.hi", "ch2.mid", "ch2.low", "ch3.hi", "ch3.mid", "ch3.low", "ch4.hi", "ch4.mid", "ch4.low", "master.master", "master.booth"]
+  },
+  {
+   "id": "knob_s",
+   "name": "Small knob",
+   "kind": "knob",
+   "count": 11,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "outer circle; the same on three solved photos"},
+    "h": {"v": 18.9, "c": "drw", "src": "FDIM", "tol": 0.4, "how": "number on the sister's drawing; 18.5 to 19.2 on its rear photo and 18.9 +- 0.5 on the photos of this unit"},
+    "top_dia": {"v": 8.0, "c": "photo", "src": "UFL+UFR", "tol": 0.4, "how": "flat grey disc inside the ends of the grooves"}
+   },
+   "dims": {
+    "skirt_h": {"v": 3.0, "c": "photo", "src": "T226", "tol": 0.4, "how": "smooth straight foot below the shoulder"},
+    "body_dia_low": {"v": 13.5, "c": "photo", "src": "T226", "tol": 0.3, "how": "above the shoulder, outline from behind"},
+    "body_dia_high": {"v": 11.9, "c": "photo", "src": "T226", "tol": 0.3, "how": "below the rounded upper edge"},
+    "flutes": 23,
+    "flute_pitch_deg": {"v": 15.0, "c": "photo", "src": "UFL+UFR+UTOP", "tol": 0.5, "how": "rims unrolled on seven knobs: one groove every 15 degrees, the pointer takes one place"},
+    "flute_w": {"v": 0.72, "c": "photo", "src": "UFL+T226", "tol": 0.2, "how": "grooves with a round bottom; at the rim groove and tooth are about equally wide"},
+    "flute_depth": {"v": 0.73, "c": "photo", "src": "UFL+UFR", "tol": 0.3, "how": "seen at the rim"},
+    "flute_z0": {
+     "v": 8.5,
+     "c": "photo",
+     "src": "UFL+UFR",
+     "tol": 0.8,
+     "how": "lower ends of the grooves, 8.0 to 8.9 on three knobs; 8.7 to 10.2 on the sister's rear photo: they end in a soft wave"
+    },
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "UFL+UFR", "tol": 0.2, "how": "raised bar"},
+    "pointer_z0": {"v": 6.9, "c": "photo", "src": "UFL", "tol": 0.7, "how": "its lower end, a little below the grooves; two knobs with the pointer to the front"},
+    "pointer_proud": {"v": 0.55, "c": "photo", "src": "UFR", "tol": 0.3, "how": "stands out of the side"},
+    "ring_of_dots_r": 9.05,
+    "opening_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1.0, "how": "plain hole for a 6 mm shaft, hidden under the knob"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.1, 0.0], [7.1, 0.5], [7.5, 0.6], [7.5, 2.9], [7.3, 3.6], [6.75, 4.8], [6.5, 9.0], [5.95, 17.3], [5.6, 18.2], [5.0, 18.75], [4.4, 18.9]],
+    "solids": [
+     {"rz": [[7.1, 0.0], [7.1, 0.5], [7.5, 0.6], [7.5, 2.9], [7.3, 3.6], [6.75, 4.8], [6.5, 9.0], [5.95, 17.3], [5.6, 18.2], [5.0, 18.75], [4.4, 18.9]]},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -75.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -60.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -45.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -30.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -15.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 0.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 15.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 30.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 45.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 60.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 75.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 90.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 105.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 120.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 135.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 150.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 165.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 180.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 195.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 210.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 225.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 240.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 255.0, "cut": true},
+     {
+      "side": [[-5.639, 6.9], [-6.789, 6.9], [-7.156, 7.4], [-6.5, 17.3], [-6.3, 18.3], [-5.65, 18.8], [-4.3, 18.8], [-4.3, 17.0]],
+      "w": 1.3,
+      "round": 0.25,
+      "colour": "#ece6da"
+     }
+    ],
+    "base": "face of the top plate; the pointer looks to the rear",
+    "c": "photo",
+    "src": "T226+UFL",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "fluted cone with pointer", "cap_color": "#17171a", "body_color": "#17171a", "pointer_color": "#ece6da"},
+   "material": "plastic, soft matt touch",
+   "colour": "#17171a",
+   "finish": "matt black, soft; flat disc on top slightly greyer (#3a3b3d) with a fine grain",
+   "detail": [
+    "Used for FX SEND, FX RETURN, BAL, FADER SHAPE, XFADER SHAPE, SELECT, LEVEL.",
+    "Slim cone: smooth foot with a soft shoulder, fluted above it, flat disc on top inside a rounded edge.",
+    "23 grooves with a soft lower end, open over the rim up to the flat disc, so the rim looks like a small cogwheel from above; the raised white pointer runs over the upper edge."
+   ],
+   "printed": "nothing; the pointer is a coloured insert",
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "drw", "src": "DRAW", "tol": 10, "how": "printed scale -120 to +120 degrees and the two end words at about +-150"}
+   },
+   "mount": "pushed on the shaft of a potentiometer",
+   "references": [
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "FX SEND of channels 1 and 2",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [300.0, 1660.0, 560.0, 2000.0]
+    },
+    {
+     "source": "RKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-09.jpg",
+     "shows": "from the front",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RKNOBTOP",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-10.jpg",
+     "shows": "top",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RFX",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-13.jpg",
+     "shows": "two of them from close",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "outline from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    }
+   ],
+   "build": [
+    "Revolve the outline.",
+    "Cut the grooves along the leaning side and over the rim to the disc, soft lower ends.",
+    "Set the pointer in the free place and let it stand out 0.55 mm.",
+    "Turn knob and pointer together."
+   ],
+   "unknown": ["bore and shaft"],
+   "used_for": ["ch1.send", "ch2.send", "ch3.send", "ch4.send", "fx.return", "fx.send", "faders.shape", "faders.xshape", "master.bal", "phones.select", "phones.level"]
+  },
+  {
+   "id": "knob_g",
+   "name": "Small knob, chrome coloured",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "outer circle; the same on three solved photos"},
+    "h": {"v": 18.9, "c": "drw", "src": "FDIM", "tol": 0.4, "how": "number on the sister's drawing; 18.5 to 19.2 on its rear photo and 18.9 +- 0.5 on the photos of this unit"},
+    "top_dia": {"v": 8.0, "c": "photo", "src": "UFL+UFR", "tol": 0.4, "how": "flat grey disc inside the ends of the grooves"}
+   },
+   "dims": {
+    "skirt_h": {"v": 3.0, "c": "photo", "src": "T226", "tol": 0.4, "how": "smooth straight foot below the shoulder"},
+    "body_dia_low": {"v": 13.5, "c": "photo", "src": "T226", "tol": 0.3, "how": "above the shoulder, outline from behind"},
+    "body_dia_high": {"v": 11.9, "c": "photo", "src": "T226", "tol": 0.3, "how": "below the rounded upper edge"},
+    "flutes": 23,
+    "flute_pitch_deg": {"v": 15.0, "c": "photo", "src": "UFL+UFR+UTOP", "tol": 0.5, "how": "rims unrolled on seven knobs: one groove every 15 degrees, the pointer takes one place"},
+    "flute_w": {"v": 0.72, "c": "photo", "src": "UFL+T226", "tol": 0.2, "how": "grooves with a round bottom; at the rim groove and tooth are about equally wide"},
+    "flute_depth": {"v": 0.73, "c": "photo", "src": "UFL+UFR", "tol": 0.3, "how": "seen at the rim"},
+    "flute_z0": {
+     "v": 8.5,
+     "c": "photo",
+     "src": "UFL+UFR",
+     "tol": 0.8,
+     "how": "lower ends of the grooves, 8.0 to 8.9 on three knobs; 8.7 to 10.2 on the sister's rear photo: they end in a soft wave"
+    },
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "UFL+UFR", "tol": 0.2, "how": "raised bar"},
+    "pointer_z0": {"v": 6.9, "c": "photo", "src": "UFL", "tol": 0.7, "how": "its lower end, a little below the grooves; two knobs with the pointer to the front"},
+    "pointer_proud": {"v": 0.55, "c": "photo", "src": "UFR", "tol": 0.3, "how": "stands out of the side"},
+    "ring_of_dots_r": 9.05,
+    "opening_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1.0, "how": "plain hole for a 6 mm shaft, hidden under the knob"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.1, 0.0], [7.1, 0.5], [7.5, 0.6], [7.5, 2.9], [7.3, 3.6], [6.75, 4.8], [6.5, 9.0], [5.95, 17.3], [5.6, 18.2], [5.0, 18.75], [4.4, 18.9]],
+    "solids": [
+     {"rz": [[7.1, 0.0], [7.1, 0.5], [7.5, 0.6], [7.5, 2.9], [7.3, 3.6], [6.75, 4.8], [6.5, 9.0], [5.95, 17.3], [5.6, 18.2], [5.0, 18.75], [4.4, 18.9]], "metal": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -75.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -60.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -45.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -30.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": -15.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 0.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 15.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 30.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 45.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 60.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 75.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 90.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 105.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 120.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 135.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 150.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 165.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 180.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 195.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 210.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 225.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 240.0, "cut": true},
+     {"pts": [[6.583, 8.5], [6.107, 8.9], [5.724, 9.7], [5.166, 16.6], [4.2, 18.3], [4.2, 19.4], [12.0, 19.4], [12.0, 8.5]], "d": 0.72, "turn": 255.0, "cut": true},
+     {
+      "side": [[-5.639, 6.9], [-6.789, 6.9], [-7.156, 7.4], [-6.5, 17.3], [-6.3, 18.3], [-5.65, 18.8], [-4.3, 18.8], [-4.3, 17.0]],
+      "w": 1.2,
+      "round": 0.25,
+      "colour": "#c8202c"
+     }
+    ],
+    "base": "face of the top plate; the pointer looks to the rear",
+    "c": "photo",
+    "src": "T226+UFL",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "fluted cone with pointer", "cap_color": "#c9ccd2", "body_color": "#c9ccd2", "pointer_color": "#c8202c"},
+   "material": "plastic, metallised",
+   "colour": "#c9ccd2",
+   "finish": "mirror-like silver (chrome look), flat disc satin",
+   "detail": [
+    "Used for the four GAIN controls.",
+    "Slim cone: smooth foot with a soft shoulder, fluted above it, flat disc on top inside a rounded edge.",
+    "23 grooves with a soft lower end, open over the rim up to the flat disc, so the rim looks like a small cogwheel from above; the raised red pointer runs over the upper edge.",
+    "The body is the same as that of the small black knob."
+   ],
+   "printed": "nothing; the pointer is a coloured insert",
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "drw", "src": "DRAW", "tol": 10, "how": "printed scale -120 to +120 degrees and the two end words at about +-150"}
+   },
+   "mount": "pushed on the shaft of a potentiometer",
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "channels 1 to 3",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1090.0, 570.0, 1520.0, 850.0]
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-3.jpg",
+     "shows": "all four",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    }
+   ],
+   "build": [
+    "Revolve the outline.",
+    "Cut the grooves along the leaning side and over the rim to the disc, soft lower ends.",
+    "Set the pointer in the free place and let it stand out 0.55 mm.",
+    "Turn knob and pointer together."
+   ],
+   "unknown": ["bore and shaft"],
+   "used_for": ["ch1.gain", "ch2.gain", "ch3.gain", "ch4.gain"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "outline seen from above"},
+     "d": {"v": 12.2, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "outline seen from above"},
+     "h": {
+      "v": 15.9,
+      "c": "photo",
+      "src": "UTOP+UFL+UFR",
+      "tol": 0.8,
+      "how": "model fitted to six caps on three solved photos; 14 to 15 on the sister's drawing, 16.4 on its rear photo"
+     },
+     "color": "#1b1b1d",
+     "finish": "matt",
+     "line": true,
+     "line_color": "#e9e6dd"
+    }
+   },
+   "dims": {
+    "starts_above_plate": {"v": 1.6, "c": "photo", "src": "RCAP+UFL", "tol": 0.6, "how": "thin gap under the cap"},
+    "top_w": {"v": 17.84, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "upper edge"},
+    "top_d": {"v": 7.5, "c": "drw", "src": "DRAW", "tol": 0.4, "how": "between the outer edges of the two bevels; 6.5 at the flat top on the photos"},
+    "groove_w": {"v": 0.91, "c": "drw", "src": "DRAW", "tol": 0.15, "how": "groove with the line"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "UTOP", "tol": 0.2, "how": "white line on the crossfader"},
+    "slot_w": {"v": 3.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "slot"},
+    "stem_w": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "metal or plastic lever inside, only a dark spot is seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-10.0, 1.6], [-10.0, 2.2], [-9.35, 14.6], [-9.0, 15.5], [-8.7, 15.9], [8.7, 15.9], [9.0, 15.5], [9.35, 14.6], [10.0, 2.2], [10.0, 1.6]],
+      "d": 12.2,
+      "within": {"pts": [[-6.1, 1.6], [-6.1, 2.2], [-3.75, 14.6], [-3.3, 15.5], [-2.3, 15.9], [2.3, 15.9], [3.3, 15.5], [3.75, 14.6], [6.1, 2.2], [6.1, 1.6]], "d": 24, "turn": 90}
+     },
+     {"box": [24, 0.95, 20], "at": [0, 0, 0], "cut": true},
+     {
+      "pts": [[-9.85, 1.6], [-9.85, 2.188], [-9.21, 14.34], [-8.865, 15.222], [-8.569, 15.614], [8.569, 15.614], [8.865, 15.222], [9.21, 14.34], [9.85, 2.188], [9.85, 1.6]],
+      "d": 0.97,
+      "colour": "#e9e6dd"
+     },
+     {"box": [3.6, 1.2, 14.0], "at": [0, 0, -8.0], "colour": "#2a2a2c"}
+    ],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "DRAW+UFL",
+    "tol": 0.5
+   },
+   "look": {"type": "channel_fader"},
+   "material": "black plastic with a white line laid into it",
+   "colour": "#1b1b1d",
+   "finish": "matt with bright, worn upper edges",
+   "detail": [
+    "Five equal caps: four channel faders and, turned by 90 degrees, the crossfader.",
+    "Both long sides lean inward to a flat top with two bevelled edges; the short ends are almost upright.",
+    "A white line in a narrow groove runs across the top and down both ends; on the used unit it is worn grey-brown on the channel faders.",
+    "The white line stands on the printed scale: at 0 it lies on y 320, at 10 on y 260. The manual draws the caps 2.6 mm further back."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.0, "c": "pub", "src": "SHEET", "how": "channel faders; the crossfader moves 45 mm along x"}},
+   "mount": "pushed on the lever of the fader; pulled off to change the crossfader (manual)",
+   "references": [
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "three caps and the crossfader",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [380.0, 2570.0, 1500.0, 3080.0]
+    },
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "channels 1 and 2",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [360.0, 2780.0, 1410.0, 3230.0]
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "channel 4 and crossfader",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "RCAP",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-07.jpg",
+     "shows": "low along the front edge",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "outline from above", "pdf_page": 13}
+   ],
+   "build": ["Pull up the front outline and keep what also lies in the end outline.", "Cut the narrow groove and lay the white line in it.", "Dark lever below it."],
+   "unknown": ["lever inside"],
+   "used_for": ["ch1.fader", "ch2.fader", "ch3.fader", "ch4.fader", "crossfader"]
+  },
+  {
+   "id": "toggle_2",
+   "name": "Input toggle, two positions",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.05, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "round end of the lever; 4.9 on the photos"},
+    "h": {"v": 5.7, "c": "photo", "src": "UFR+UFL+T226", "tol": 0.5, "how": "middle of the end above the plate in the position drawn; 6.4 on the sister's rear photo"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "slot with round ends, along x"},
+    "opening_d": {"v": 6.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "same, along y"},
+    "opening_corner_r": 3.24,
+    "length_from_pivot": {"v": 11.9, "c": "photo", "src": "UFL+UFR", "tol": 1.0, "how": "worked out from the ends of eight levers"},
+    "pivot_below_plate": {"v": 5.2, "c": "photo", "src": "UFL+UFR", "tol": 1.0, "how": "same"},
+    "pivot_x": {"v": 0.3, "c": "photo", "src": "UFR", "tol": 0.6, "how": "from the middle of the slot"},
+    "tilt_deg": {"v": 24.0, "c": "photo", "src": "UFL+UFR", "tol": 4, "how": "to the right"},
+    "lean_height": {"v": 6.6, "c": "photo", "src": "UFR", "tol": 0.5, "how": "middle of the end in the position PHONO"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[2.205, 0], [2.377, 6], [2.45, 11.75], [2.3, 11.9]], "at": [0.3, 0, -5.2], "axis": [0.407, 0, 0.914], "metal": true},
+     {"rz": [[3.0, -9.0], [3.0, -4.0], [2.7, -3.6], [2.3, -3.6]], "colour": "#0b0b0c"}
+    ],
+    "base": "upper face of the plate, middle of the slot; drawn in the position LINE, 24 degrees to the right; for the other positions turn it about the pivot 5.2 below the plate",
+    "c": "photo",
+    "src": "UFL+UFR",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#cfd2d6"},
+   "material": "metal, nickel plated",
+   "colour": "#cfd2d6",
+   "finish": "polished side, flat end with fine turning rings",
+   "detail": [
+    "Two positions: left = PHONO, nearly upright; right = LINE, leaning.",
+    "The lever comes out of a deep dark slot; no nut on the plate. A round black step is just seen at its foot."
+   ],
+   "motion": {
+    "kind": "toggle",
+    "axis": "y",
+    "positions": 2,
+    "tilt_deg": [-8, 24],
+    "sign": "positive = the end moves to the right",
+    "pivot": "pivot_x from the middle of the slot, pivot_below_plate under the upper face"
+   },
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "input toggles",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1150.0, 540.0, 1560.0, 710.0]
+    },
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "A / OFF / B of channels 1 and 2",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [350.0, 1940.0, 1060.0, 2160.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "all of them from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "slots", "pdf_page": 13}
+   ],
+   "build": ["Round lever with a flat end.", "Slot with full round ends in the plate, black inside.", "Turn it about the pivot."],
+   "unknown": ["switch body under the plate"],
+   "used_for": ["ch1.input", "ch2.input"]
+  },
+  {
+   "id": "toggle_3",
+   "name": "Toggle, three positions",
+   "kind": "switch",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.05, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "round end of the lever; 4.9 on the photos"},
+    "h": {"v": 6.7, "c": "photo", "src": "UFR+UFL+T226", "tol": 0.5, "how": "middle of the end above the plate in the position drawn; 6.4 on the sister's rear photo"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.0, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "slot with round ends, along x"},
+    "opening_d": {"v": 6.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "same, along y"},
+    "opening_corner_r": 3.24,
+    "length_from_pivot": {"v": 11.9, "c": "photo", "src": "UFL+UFR", "tol": 1.0, "how": "worked out from the ends of eight levers"},
+    "pivot_below_plate": {"v": 5.2, "c": "photo", "src": "UFL+UFR", "tol": 1.0, "how": "same"},
+    "pivot_x": {"v": 0.0, "c": "photo", "src": "UFR", "tol": 0.6, "how": "from the middle of the slot"},
+    "tilt_deg": {"v": 34.0, "c": "photo", "src": "UFL+UFR", "tol": 4, "how": "to the right"},
+    "lean_height": {"v": 4.7, "c": "photo", "src": "UFL", "tol": 0.4, "how": "middle of the end when it leans far over"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[2.205, 0], [2.377, 6], [2.45, 11.75], [2.3, 11.9]], "at": [0.0, 0, -5.2], "axis": [0.0, 0, 1.0], "metal": true},
+     {"rz": [[3.0, -9.0], [3.0, -4.0], [2.7, -3.6], [2.3, -3.6]], "colour": "#0b0b0c"}
+    ],
+    "base": "upper face of the plate, middle of the slot; drawn upright in the middle; for the other positions turn it about the pivot 5.2 below the plate",
+    "c": "photo",
+    "src": "UFL+UFR",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#cfd2d6"},
+   "material": "metal, nickel plated",
+   "colour": "#cfd2d6",
+   "finish": "polished side, flat end with fine turning rings",
+   "detail": [
+    "Three positions: left, upright in the middle, right.",
+    "Used for the inputs of channels 3 and 4 (PHONO, LINE, MICRO) and for A / OFF / B of all channels.",
+    "The lever comes out of a deep dark slot; no nut on the plate. A round black step is just seen at its foot."
+   ],
+   "motion": {
+    "kind": "toggle",
+    "axis": "y",
+    "positions": 3,
+    "tilt_deg": [-34, 0, 34],
+    "sign": "positive = the end moves to the right",
+    "pivot": "pivot_x from the middle of the slot, pivot_below_plate under the upper face"
+   },
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "input toggles",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1150.0, 540.0, 1560.0, 710.0]
+    },
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "A / OFF / B of channels 1 and 2",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [350.0, 1940.0, 1060.0, 2160.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "all of them from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "slots", "pdf_page": 13}
+   ],
+   "build": ["Round lever with a flat end.", "Slot with full round ends in the plate, black inside.", "Turn it about the pivot."],
+   "unknown": ["switch body under the plate"],
+   "used_for": ["ch1.assign", "ch2.assign", "ch3.input", "ch3.assign", "ch4.input", "ch4.assign"]
+  },
+  {
+   "id": "send_toggle",
+   "name": "PRE/POST toggle",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "dia": {"v": 2.25, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "round tip"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 1.5, "how": "on the used unit the tip lies about level with the plate; sight lines to it give 0 to 3"}
+   },
+   "dims": {
+    "opening_w": {"v": 3.25, "c": "drw", "src": "DRAW", "tol": 0.15, "how": "slot with round ends, along x"},
+    "opening_d": {"v": 8.0, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "same, along y"},
+    "opening_corner_r": 1.6,
+    "tip_offset_y": {"v": 2.55, "c": "drw", "src": "DRAW", "tol": 0.4, "how": "tip toward the rear = PRE, toward the player = POST"},
+    "tilt_deg": {"v": 20.0, "c": "est", "src": null, "tol": 6, "how": "from the offset of the tip and a pivot about 5.5 below the plate"},
+    "pivot_below_plate": {"v": 5.5, "c": "est", "src": null, "tol": 2, "how": "not seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[1.0, 0], [1.12, 6.4], [0.95, 7.1], [0.5, 7.4]], "at": [0, 0, -5.5], "axis": [0, -0.342, 0.94], "metal": true}],
+    "base": "upper face of the plate, middle of the slot; drawn in the position PRE; for POST turn it to the other side",
+    "c": "drw",
+    "src": "DRAW",
+    "tol": 0.8
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#c9ccd0"},
+   "material": "metal, nickel plated",
+   "colour": "#c9ccd0",
+   "finish": "polished, domed tip",
+   "detail": ["Moves along y: rear = PRE, front = POST.", "Tiny lever deep in its slot: from above one sees a bright dot in a dark slit."],
+   "motion": {
+    "kind": "toggle",
+    "axis": "x",
+    "positions": 2,
+    "tilt_deg": [20, -20],
+    "sign": "positive = the end moves to the rear",
+    "pivot": "middle of the slot, pivot_below_plate under the upper face"
+   },
+   "references": [
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "channels 1 and 2",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [195.0, 1880.0, 260.0, 1990.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "slot and lever", "pdf_page": 13}
+   ],
+   "build": ["Small lever with a domed tip, tilted.", "Slot with full round ends in the plate."],
+   "unknown": ["exact height of the tip"],
+   "used_for": ["ch1.send_mode", "ch2.send_mode", "ch3.send_mode", "ch4.send_mode"]
+  },
+  {
+   "id": "pfl_key",
+   "name": "Round key with a light window",
+   "kind": "button",
+   "count": 7,
+   "size": {
+    "dia": {"v": 9.85, "c": "photo", "src": "UFL+UFR", "tol": 0.2, "how": "silver disc; drawn 9.9"},
+    "h": {"v": 3.0, "c": "photo", "src": "UFL+UFR", "tol": 0.6, "how": "released; model laid over PFL 1 and REVERSE"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.0, "c": "drw", "src": "DRAW", "tol": 0.15, "how": "hole in the plate"},
+    "top_edge_r": {"v": 0.4, "c": "photo", "src": "UFL", "tol": 0.2, "how": "rounded edge"},
+    "h_latched": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "pressed in; measured on the same key of the WARM2"},
+    "window_mid_r": {"v": 3.58, "c": "photo", "src": "UFR+W2END", "tol": 0.3, "how": "middle of the curved window, toward the rear edge"},
+    "flat_dia": {"v": 8.83, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "inner circle: flat inside the rounded edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [9.85, 6.0], "at": [0, 0, -3.0], "round": 0.4},
+     {
+      "xy": [
+       [-2.532, -3.3], [-2.158, -3.556], [-1.758, -3.77], [-1.337, -3.939], [-0.9, -4.061], [-0.453, -4.135], [0.0, -4.16], [0.453, -4.135], [0.9, -4.061], [1.337, -3.939],
+       [1.758, -3.77], [2.158, -3.556], [2.532, -3.3], [1.826, -2.38], [1.556, -2.565], [1.268, -2.719], [0.964, -2.841], [0.649, -2.929], [0.327, -2.982], [0.0, -3.0],
+       [-0.327, -2.982], [-0.649, -2.929], [-0.964, -2.841], [-1.268, -2.719], [-1.556, -2.565], [-1.826, -2.38]
+      ],
+      "h": 1.0,
+      "at": [0, 0, 2.7],
+      "cut": true
+     }
+    ],
+    "base": "upper face of the plate, key released",
+    "c": "photo",
+    "src": "UFL+UFR",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "round metal", "cap_color": "#c8c9cb", "light": "#ff9a2a"},
+   "material": "plastic with a metal finish or aluminium",
+   "colour": "#c8c9cb",
+   "finish": "satin silver, flat top",
+   "detail": [
+    "Used for PFL (four), FX PFL, L+R and REVERSE.",
+    "Push in and it stays lower and lights; push again and it comes back.",
+    "The light is a curved window near the rear edge: piece pfl_window. Lit it looks orange in the dark and pale yellow in daylight."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "as on the WARM2"}, "latching": true},
+   "references": [
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "PFL 1",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [320.0, 1650.0, 480.0, 1760.0]
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "REVERSE",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1490.0, 2710.0, 1590.0, 2820.0]
+    },
+    {
+     "source": "RFX",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-13.jpg",
+     "shows": "FX PFL from close",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RDARK",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-19.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles", "pdf_page": 13}
+   ],
+   "build": ["Cylinder with top_edge_r.", "Cut the curved window (see pfl_window)."],
+   "unknown": ["metal or plated plastic"],
+   "used_for": ["ch1.pfl", "ch2.pfl", "ch3.pfl", "ch4.pfl", "fx.pfl", "faders.reverse", "master.mono"]
+  },
+  {
+   "id": "pfl_window",
+   "name": "Light window of the round key",
+   "kind": "lens",
+   "count": 7,
+   "size": {
+    "w": {"v": 4.8, "c": "drw", "src": "DRAW", "tol": 0.4, "how": "from tip to tip; 4.5 on the same key of the WARM2"},
+    "d": {"v": 1.16, "c": "photo", "src": "UFR", "tol": 0.25, "how": "width of the curved slot"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "only its face is seen"}
+   },
+   "dims": {
+    "r_inner": {"v": 3.0, "c": "photo", "src": "UFR+W2END", "tol": 0.3, "how": "from the axis of the key"},
+    "r_outer": {"v": 4.16, "c": "photo", "src": "UFR+W2END", "tol": 0.3, "how": "from the axis of the key"},
+    "half_angle_deg": {"v": 37.5, "c": "photo", "src": "UFR", "tol": 4, "how": "to each side of the rear direction"}
+   },
+   "profile": {
+    "kind": "outline",
+    "xy": [
+     [-2.503, 0.202], [-2.132, -0.049], [-1.737, -0.258], [-1.32, -0.424], [-0.889, -0.543], [-0.447, -0.616], [0.0, -0.64], [0.447, -0.616], [0.889, -0.543], [1.32, -0.424],
+     [1.737, -0.258], [2.132, -0.049], [2.503, 0.202], [1.826, 1.094], [1.555, 0.911], [1.267, 0.759], [0.963, 0.638], [0.649, 0.55], [0.326, 0.498], [0.0, 0.48],
+     [-0.326, 0.498], [-0.649, 0.55], [-0.963, 0.638], [-1.267, 0.759], [-1.555, 0.911], [-1.826, 1.094]
+    ],
+    "h": 0.3,
+    "base": "floor of its slot; the point is 3.5 mm behind the axis of the key",
+    "c": "photo",
+    "src": "UFR",
+    "tol": 0.3
+   },
+   "look": {"type": "lens"},
+   "material": "clear plastic, tinted",
+   "colour": "#1d1b1a",
+   "finish": "level with the face of the key",
+   "light": {"colour": "#ff9a2a", "where": "whole window", "off": "dark (#1d1b1a)"},
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "off",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1490.0, 2710.0, 1590.0, 2820.0]
+    },
+    {
+     "source": "RFX",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-13.jpg",
+     "shows": "off, from close",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RDARK",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-19.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-03.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    }
+   ],
+   "build": ["Curved slot about the axis of the key, half_angle_deg to each side.", "Emission when the key is latched."],
+   "used_for": ["ch1.pfl_window", "ch2.pfl_window", "ch3.pfl_window", "ch4.pfl_window", "fx.pfl_window", "faders.reverse_window", "master.mono_window"]
+  },
+  {
+   "id": "cut_in",
+   "name": "CUT IN adjuster, sunk",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.8, "c": "photo", "src": "UFL+UFR", "tol": 0.4, "how": "round top seen in its hole; drawn as circles of 6.5 and 5.25"},
+    "h": {"v": 1.2, "c": "photo", "src": "UFL+UFR", "tol": 0.6, "how": "sight lines from two sides meet here"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.5, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "hole in the plate; 7.8 on the photos"},
+    "notch_w": {"v": 0.8, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "pointer notch at the edge"},
+    "notch_len": {"v": 1.6, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "same"},
+    "below_plate": {"v": 6.0, "c": "est", "src": null, "tol": 3, "how": "not seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[2.9, -6.0], [2.9, 0.9], [2.65, 1.2]]}, {"box": [0.8, 1.6, 1.0], "at": [0, -2.1, 0.8], "cut": true}],
+    "base": "face of the top plate; its notch looks to the rear",
+    "c": "photo",
+    "src": "UFL+UFR",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "trimmer", "cap_color": "#1a1a1b"},
+   "material": "black plastic",
+   "colour": "#1a1a1b",
+   "finish": "matt",
+   "detail": ["A small black shaft that ends about level with the plate in a dark hole; turned with the fingertip or a screwdriver."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "DRAW", "tol": 15, "how": "ring of ten small dots and the words XF OFF at the right end"}},
+   "references": [
+    {
+     "source": "UFL",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980959.jpg",
+     "shows": "from the front left",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2780.0, 2530.0, 2920.0, 2650.0]
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "from the front right",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1400.0, 2870.0, 1510.0, 2970.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles and notch", "pdf_page": 13}
+   ],
+   "build": ["Shaft in a 7.5 mm hole, small pointer notch."],
+   "unknown": ["length below the plate"],
+   "used_for": ["faders.cut_in"]
+  },
+  {
+   "id": "power_led",
+   "name": "Power light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.2, "c": "drw", "src": "DRAW", "tol": 0.15, "how": "circle"},
+    "h": {"v": 0.6, "c": "photo", "src": "UFR+UTOP", "tol": 0.4, "how": "flat dome just above the plate"}
+   },
+   "dims": {"opening_dia": {"v": 3.3, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "hole, filled by the light"}},
+   "profile": {"kind": "revolve", "rz": [[1.6, -2.0], [1.6, 0.1], [1.35, 0.42], [0.8, 0.57], [0.0, 0.6]], "base": "face of the plate", "c": "photo", "src": "UFR", "tol": 0.4},
+   "look": {"type": "lamp", "light": "#7ee23a"},
+   "material": "clear LED or light guide",
+   "colour": "#7d7985",
+   "finish": "clear, smooth",
+   "light": {"colour": "#7ee23a", "where": "whole light", "off": "grey-violet, see-through (#7d7985)", "conf": "est: never seen lit; green on the WARM2 of the same maker"},
+   "references": [
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "off",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2500.0, 680.0, 2550.0, 720.0]
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "off",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2700.0, 1250.0, 2770.0, 1290.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "off",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    }
+   ],
+   "build": ["Flat dome in a 3.3 mm hole."],
+   "unknown": ["its colour when it is on"],
+   "used_for": ["master.on"]
+  },
+  {
+   "id": "meter_bar",
+   "name": "Light bar of a level meter",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "w": {"v": 1.6, "c": "photo", "src": "UTOP+MKTOP", "tol": 0.25, "how": "milky bar seen in the slot"},
+    "d": {"v": 66.2, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "length seen"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "only its upper face is seen"}
+   },
+   "dims": {
+    "opening_w": {"v": 1.8, "c": "drw", "src": "DRAW", "tol": 0.15, "how": "slot in the plate"},
+    "opening_d": {"v": 66.4, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "same, y 65.8 to 132.2"},
+    "opening_corner_r": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "small corner radius"},
+    "below_plate": {"v": 0.6, "c": "photo", "src": "UTOP+UFR", "tol": 0.4, "how": "upper face of the bar below the plate, by its shadow line"},
+    "segment_pitch": {"v": 5.5, "c": "drw", "src": "DRAW", "tol": 0.05, "how": "numbers beside the bar"}
+   },
+   "look": {"type": "led_meter", "style": "light bar"},
+   "material": "milky plastic",
+   "colour": "#4b484c",
+   "finish": "matt",
+   "detail": [
+    "Twelve segments, each 5.5 mm long, centred on its printed number (+10 to -38).",
+    "Read segment by segment on a photo in the dark: +10, 7, 4, 2 and 0 are red, -2 and below yellow-green. The -2 segment looks in between."
+   ],
+   "light": {"colour": "#dcec3c", "where": "12 segments, a faint line between them", "off": "milky grey (#4b484c)"},
+   "references": [
+    {
+     "source": "RDARK",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-19.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-03.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "off, from close",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2050.0, 660.0, 2260.0, 800.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "off",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    }
+   ],
+   "build": ["Slot in the plate, bar 0.6 mm below the surface.", "Twelve emission zones, colours in leds.colors (rear to front)."],
+   "used_for": ["ch1.meter", "ch2.meter", "ch3.meter", "ch4.meter", "mix.meter_l", "mix.meter_r"]
+  },
+  {
+   "id": "rca_shell_top",
+   "name": "RCA socket REC OUT, nickel sleeve",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.06, "c": "drw", "src": "DRAW", "tol": 0.25, "how": "drawn 8.25; the same socket measures 8.06 on the WARM2"},
+    "h": {
+     "v": 5.0,
+     "c": "photo",
+     "src": "UFL+UFR",
+     "tol": 0.5,
+     "how": "bright rim above the plate, model laid over the left one on two photos; 5.5 on the sister's rear photo"
+    }
+   },
+   "dims": {
+    "opening_dia": {"v": 10.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "hole in the plate"},
+    "sleeve_inner_dia": {"v": 6.2, "c": "photo", "src": "UFR", "tol": 0.3, "how": "where the insulator begins"},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "hole for the plug pin"},
+    "pair_pitch": {"v": 14.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "L to R"}
+   },
+   "profile": {"kind": "revolve", "rz": [[4.03, 0], [4.03, 4.7], [3.75, 5.0], [3.1, 5.0], [3.1, 0.8]], "base": "face of the top plate", "c": "photo", "src": "UFR", "tol": 0.4},
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "brass, nickel plated",
+   "colour": "#cfd2d6",
+   "finish": "bright nickel",
+   "detail": ["White insulator = L, red = R.", "The side of the sleeve mirrors the black plate, so mostly its bright rim is seen."],
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "both",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2740.0, 1010.0, 2960.0, 1160.0]
+    },
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "both",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2420.0, 430.0, 2620.0, 550.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles", "pdf_page": 13},
+    {"source": "S_RCA", "url": "https://www.sameskydevices.com/product/resource/rcj-22.pdf", "shows": "standard sizes"}
+   ],
+   "build": ["Revolve the sleeve.", "Put collar and insulator in."],
+   "unknown": ["exact make"],
+   "standard_part": "rca_jack_pcb_stacked_pair_rcj22",
+   "used_for": ["top.rec_l", "top.rec_r"]
+  },
+  {
+   "id": "combo",
+   "name": "XLR / 6.35 mm combo socket for the microphone",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.4, "c": "photo", "src": "MKTOP+UTOP", "tol": 0.4, "how": "outer collar, 23.0 to 23.5; drawn 24.0"},
+    "h": {"v": 3.5, "c": "photo", "src": "UFR+UFL", "tol": 0.5, "how": "collar above the plate, model laid over two photos; 3.8 on the sister's rear photo"}
+   },
+   "dims": {
+    "bore_dia": {"v": 19.93, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "dark ring gap, outside"},
+    "insert_dia": {"v": 15.0, "c": "drw", "src": "DRAW", "tol": 0.4, "how": "round insert; 15.5 on the photos"},
+    "jack_hole_dia": {"v": 6.6, "c": "photo", "src": "UFR", "tol": 0.4, "how": "middle hole"},
+    "side_hole_r": {"v": 1.15, "c": "drw", "src": "DRAW", "tol": 0.3, "how": "three lobes: left, front and rear"},
+    "latch_w": {
+     "v": 10.6,
+     "c": "photo",
+     "src": "UTOP+UFL+UFR",
+     "tol": 0.5,
+     "how": "PUSH plate along y; one shape fitted to three solved photos, 10.5 on the maker's picture, drawn 9.2"
+    },
+    "latch_len": {"v": 5.9, "c": "photo", "src": "UTOP+UFL+UFR", "tol": 0.5, "how": "along x, 246.3 to 252.2; drawn 245.6 to 250.4"},
+    "latch_top": {"v": 8.8, "c": "photo", "src": "UTOP+UFL+UFR", "tol": 0.9, "how": "middle of its face above the plate"},
+    "latch_tilt_deg": {"v": 14.0, "c": "photo", "src": "UTOP+UFL+UFR", "tol": 8, "how": "it rises to the right"},
+    "gap_depth": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "room for the plug; not seen"},
+    "opening_dia": {"v": 23.2, "c": "est", "src": null, "tol": 0.6, "how": "hidden under the collar"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.97, -12.0], [11.2, -12.0], [11.2, 0], [11.7, 0], [11.7, 3.0], [11.3, 3.5], [10.4, 3.5], [9.97, 3.1], [9.97, -12.0]]},
+     {"cyl": [21.0, 1.0], "at": [0, 0, -12.5], "colour": "#070708"},
+     {"cyl": [15.2, 14.9], "at": [0, 0, -12.0], "colour": "#2a2b2e"},
+     {"cyl": [6.6, 12.0], "at": [0, 0, -8.0], "cut": true, "colour": "#050506"},
+     {"cyl": [2.3, 12.0], "at": [-3.45, 0, -8.0], "cut": true, "colour": "#050506"},
+     {"cyl": [2.3, 12.0], "at": [0, -3.45, -8.0], "cut": true, "colour": "#050506"},
+     {"cyl": [2.3, 12.0], "at": [0, 3.45, -8.0], "cut": true, "colour": "#050506"},
+     {"pts": [[10.1, -3.0], [10.7, -3.0], [10.9, 3.6], [12.4, 8.0], [12.0, 8.6], [10.3, 3.9]], "d": 4.2, "colour": "#c9cacb", "metal": true},
+     {
+      "pts": [[11.35, 7.35], [17.25, 8.82], [17.25, 9.55], [11.35, 8.07]],
+      "d": 10.6,
+      "within": {"xy": [[11.35, -3.6], [11.9, -5.1], [14.3, -5.3], [16.4, -4.3], [17.25, 0], [16.4, 4.3], [14.3, 5.3], [11.9, 5.1], [11.35, 3.6]], "h": 14.0},
+      "colour": "#d8d8d4",
+      "metal": true
+     },
+     {"box": [0.7, 1.0, 6.0], "at": [9.3, -4.4, -2.0], "colour": "#c9cacb", "metal": true},
+     {"box": [0.7, 1.0, 6.0], "at": [9.3, 4.4, -2.0], "colour": "#c9cacb", "metal": true}
+    ],
+    "base": "face of the top plate; the PUSH plate points to the right",
+    "c": "photo",
+    "src": "DRAW+UFR",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "black plastic, nickel plated release plate",
+   "colour": "#1a1b1d",
+   "finish": "satin black; insert a little greyer; bright plate with PUSH pressed into it, read from the right",
+   "detail": [
+    "Microphone for channel 4; the printed line leads from the word MICRO to it.",
+    "Middle hole with three lobes; two short bright springs show beside the plate at the edge of the collar.",
+    "The PUSH plate stands free, about 5 mm above the collar, on a bent neck; press it to release a plug."
+   ],
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "from the front right",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2370.0, 870.0, 2620.0, 1060.0]
+    },
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [2050.0, 390.0, 2290.0, 580.0]
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles and plate", "pdf_page": 13}
+   ],
+   "build": ["Collar ring, dark gap, insert with its four holes.", "PUSH plate at the right."],
+   "unknown": ["depth of the gap", "make"],
+   "standard_part": "combo_neutrik_ncj6fi_ncj10fi",
+   "used_for": ["top.micro_4"]
+  },
+  {
+   "id": "jack_6_35",
+   "name": "6.35 mm headphone socket with nut",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "UTOP+UFR", "tol": 0.4, "how": "bright end of the threaded sleeve; drawn 9.5"},
+    "h": {"v": 8.0, "c": "photo", "src": "UTOP+UFR", "tol": 1.0, "how": "its rim: sight lines from two photos meet at 8.3; the shop photos show the long black neck too"}
+   },
+   "dims": {
+    "nut_af": {"v": 13.3, "c": "photo", "src": "UTOP+UFR", "tol": 0.5, "how": "13.0 on the photos, 13.65 drawn"},
+    "nut_h": {"v": 2.4, "c": "photo", "src": "SV2+UFR", "tol": 0.6, "how": "bright hexagon"},
+    "washer_dia": {"v": 16.5, "c": "drw", "src": "DRAW", "tol": 0.4, "how": "thin dark washer under the nut, hardly seen on the photos"},
+    "hole_dia": {"v": 6.4, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "bore"},
+    "opening_dia": {"v": 10.0, "c": "est", "src": null, "tol": 0.6, "how": "hidden under the washer"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[5.0, 0], [8.25, 0], [8.25, 0.4], [5.0, 0.4], [5.0, 0]], "colour": "#141416"},
+     {
+      "xy": [[7.679, 0.0], [3.839, 6.65], [-3.839, 6.65], [-7.679, 0.0], [-3.839, -6.65], [3.839, -6.65]],
+      "holes": [
+       [
+        [0.0, -4.6], [1.191, -4.443], [2.3, -3.984], [3.253, -3.253], [3.984, -2.3], [4.443, -1.191], [4.6, -0.0], [4.443, 1.191], [3.984, 2.3], [3.253, 3.253], [2.3, 3.984],
+        [1.191, 4.443], [0.0, 4.6], [-1.191, 4.443], [-2.3, 3.984], [-3.253, 3.253], [-3.984, 2.3], [-4.443, 1.191], [-4.6, 0.0], [-4.443, -1.191], [-3.984, -2.3],
+        [-3.253, -3.253], [-2.3, -3.984], [-1.191, -4.443]
+       ]
+      ],
+      "h": 2.4,
+      "at": [0, 0, 0.4],
+      "within": {"rz": [[7.9, 0], [7.9, 2.0], [6.6, 2.8]]},
+      "metal": true
+     },
+     {"rz": [[3.2, -10.0], [4.6, -10.0], [4.6, 6.8], [3.2, 6.8], [3.2, -10.0]], "colour": "#17181a"},
+     {"rz": [[3.2, 6.7], [4.5, 6.7], [4.5, 7.6], [4.1, 8.0], [3.4, 8.0], [3.2, 7.7], [3.2, 6.7]], "metal": true},
+     {"cyl": [6.6, 0.5], "at": [0, 0, -10.4], "colour": "#050506"}
+    ],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "UTOP+SV2",
+    "tol": 0.7
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic sleeve with a bright metal end, metal nut",
+   "colour": "#cfd1d4",
+   "finish": "polished nut and rim, black thread between them",
+   "detail": ["The sleeve stands about 8 mm out of the plate: a black thread with a bright ring at its end.", "On the used unit it sits 1.5 mm nearer to the player than drawn."],
+   "references": [
+    {
+     "source": "UTOP",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980958.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "from the front right",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1660.0, 3230.0, 1830.0, 3400.0]
+    },
+    {
+     "source": "SV2",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-2.jpg",
+     "shows": "from the front: sleeve and nut",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-3.jpg",
+     "shows": "from the right",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles and hexagon", "pdf_page": 13}
+   ],
+   "build": ["Washer, hexagon nut, sleeve, bright ring.", "Dark bore."],
+   "unknown": ["make"],
+   "used_for": ["phones.jack_6_35"]
+  },
+  {
+   "id": "jack_3_5",
+   "name": "3.5 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "black nose; the hole round it is 7.5"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.5, "how": "about level with the plate, a dark ring round it"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "UFR", "tol": 0.4, "how": "bore"},
+    "opening_dia": {"v": 7.5, "c": "drw", "src": "DRAW", "tol": 0.2, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.8, -10.0], [2.75, -10.0], [2.75, 0.0], [2.55, 0.2], [2.1, 0.2], [1.8, -0.1], [1.8, -10.0]]},
+     {"cyl": [3.8, 0.4], "at": [0, 0, -10.3], "colour": "#050506"}
+    ],
+    "base": "face of the top plate",
+    "c": "drw",
+    "src": "DRAW",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#17181a",
+   "finish": "satin; bright springs just seen in the bore",
+   "references": [
+    {
+     "source": "UFR",
+     "url": "https://medias.audiofanzine.com/images/normal/ecler-nuo-4-0-6980960.jpg",
+     "shows": "from the front right",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [1780.0, 3100.0, 1880.0, 3200.0]
+    },
+    {
+     "source": "SV3",
+     "url": "https://static.sonovente.com/img/library/3d/orig/13/13099/13099-3.jpg",
+     "shows": "from the right",
+     "found_on": "https://www.sonovente.com/en-gb/ecler-nuo-4-0-p13099.html"
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {"source": "DRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles", "pdf_page": 13}
+   ],
+   "build": ["Black nose in a 7.5 mm hole."],
+   "unknown": ["height against the plate"],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["phones.jack_3_5"]
+  },
+  {
+   "id": "rca_shell_nickel",
+   "name": "RCA socket, nickel sleeve",
+   "kind": "socket",
+   "count": 16,
+   "size": {
+    "dia": {"v": 8.06, "c": "photo", "src": "W2END", "tol": 0.2, "how": "sleeve; 7.98 in the drawing, 8.3 on the Same Sky sheet"},
+    "protrude": {"v": 6.2, "c": "photo", "src": "W2REAR+W2END", "tol": 0.4, "how": "end of the sleeve in front of the rear panel; WARM4 drawing 5.8 to the wood"}
+   },
+   "dims": {
+    "sleeve_inner_dia": {"v": 6.2, "c": "photo", "src": "W2END", "tol": 0.2, "how": "where the coloured insulator begins"},
+    "sleeve_end_bevel": {"v": 0.3, "c": "photo", "src": "W2END", "tol": 0.15, "how": "bright edge"},
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "W2END", "tol": 0.2, "how": "hole in the insulator for the plug pin"},
+    "pair_pitch": {"v": 14.0, "c": "drw", "src": "RDRAW", "tol": 0.1, "how": "white above red; the same on the Same Sky sheet"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.03, 0], [4.03, 5.9], [3.75, 6.2], [3.1, 6.2], [3.1, 0.8]],
+    "base": "face of the rear panel",
+    "c": "photo",
+    "src": "W2END+W2REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "brass, plated",
+   "colour": "#cfd2d6",
+   "finish": "bright nickel",
+   "detail": ["Used for LINE, FX, BOOTH and MASTER sockets.", "Stands in the black collar of the block (piece rca_collar) and holds the coloured insulator."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Revolve the outline: a sleeve, open to 0.8 mm above the panel.", "Put the insulator in."],
+   "unknown": ["exact make"],
+   "standard_part": "rca_jack_pcb_stacked_pair_rcj22",
+   "used_for": [
+    "rear.in1_line_l",
+    "rear.in1_line_r",
+    "rear.in2_line_l",
+    "rear.in2_line_r",
+    "rear.in3_line_l",
+    "rear.in3_line_r",
+    "rear.in4_line_l",
+    "rear.in4_line_r",
+    "rear.master_l",
+    "rear.master_r",
+    "rear.fx_send_l",
+    "rear.fx_send_r",
+    "rear.fx_return_l",
+    "rear.fx_return_r",
+    "rear.booth_l",
+    "rear.booth_r"
+   ]
+  },
+  {
+   "id": "rca_shell_gold",
+   "name": "RCA socket, gold sleeve",
+   "kind": "socket",
+   "count": 8,
+   "size": {
+    "dia": {"v": 8.06, "c": "photo", "src": "W2END", "tol": 0.2, "how": "sleeve; 7.98 in the drawing, 8.3 on the Same Sky sheet"},
+    "protrude": {"v": 6.2, "c": "photo", "src": "W2REAR+W2END", "tol": 0.4, "how": "end of the sleeve in front of the rear panel; WARM4 drawing 5.8 to the wood"}
+   },
+   "dims": {
+    "sleeve_inner_dia": {"v": 6.2, "c": "photo", "src": "W2END", "tol": 0.2, "how": "where the coloured insulator begins"},
+    "sleeve_end_bevel": {"v": 0.3, "c": "photo", "src": "W2END", "tol": 0.15, "how": "bright edge"},
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "W2END", "tol": 0.2, "how": "hole in the insulator for the plug pin"},
+    "pair_pitch": {"v": 14.0, "c": "drw", "src": "RDRAW", "tol": 0.1, "how": "white above red; the same on the Same Sky sheet"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.03, 0], [4.03, 5.9], [3.75, 6.2], [3.1, 6.2], [3.1, 0.8]],
+    "base": "face of the rear panel",
+    "c": "photo",
+    "src": "W2END+W2REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "brass, plated",
+   "colour": "#d3a24c",
+   "finish": "gold plated",
+   "detail": ["Used for the four PHONO sockets.", "Stands in the black collar of the block (piece rca_collar) and holds the coloured insulator."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Revolve the outline: a sleeve, open to 0.8 mm above the panel.", "Put the insulator in."],
+   "unknown": ["exact make"],
+   "standard_part": "rca_jack_pcb_stacked_pair_rcj22",
+   "used_for": ["rear.in1_phono_l", "rear.in1_phono_r", "rear.in2_phono_l", "rear.in2_phono_r", "rear.in3_phono_l", "rear.in3_phono_r", "rear.in4_phono_l", "rear.in4_phono_r"]
+  },
+  {
+   "id": "rca_collar",
+   "name": "Black collar round an RCA sleeve",
+   "kind": "other",
+   "count": 26,
+   "size": {
+    "dia": {"v": 10.1, "c": "photo", "src": "W2END", "tol": 0.2, "how": "in the 10.3 mm hole of the panel; 10.2 on the Same Sky sheet"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "collar of 1.4 on the sheet (std:rca_jack_pcb_stacked_pair_rcj22), its face 0.2 in front of the panel"}
+   },
+   "dims": {"above_panel": {"v": 0.2, "c": "photo", "src": "W2END+W2REAR", "tol": 0.3, "how": "almost level"}},
+   "profile": {"kind": "revolve", "rz": [[5.05, 0], [5.05, 1.4], [4.95, 1.5]], "base": "1.3 mm behind the face of the rear panel", "c": "photo", "src": "W2END", "tol": 0.4},
+   "look": {"type": "ring"},
+   "material": "ABS plastic",
+   "colour": "#17181a",
+   "finish": "matt black",
+   "detail": ["Two collars, one above the other, belong to one moulded block behind the panel (16 x 27.4 mm on the Same Sky sheet); one black screw at its right holds it."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Disc with a small bevel; the sleeve comes out of its middle."],
+   "standard_part": "rca_jack_pcb_stacked_pair_rcj22",
+   "used_for": [
+    "top.rec_l.collar",
+    "top.rec_r.collar",
+    "rear.in1_phono_l.collar",
+    "rear.in1_phono_r.collar",
+    "rear.in1_line_l.collar",
+    "rear.in1_line_r.collar",
+    "rear.in2_phono_l.collar",
+    "rear.in2_phono_r.collar",
+    "rear.in2_line_l.collar",
+    "rear.in2_line_r.collar",
+    "rear.in3_phono_l.collar",
+    "rear.in3_phono_r.collar",
+    "rear.in3_line_l.collar",
+    "rear.in3_line_r.collar",
+    "rear.in4_phono_l.collar",
+    "rear.in4_phono_r.collar",
+    "rear.in4_line_l.collar",
+    "rear.in4_line_r.collar",
+    "rear.master_l.collar",
+    "rear.master_r.collar",
+    "rear.fx_send_l.collar",
+    "rear.fx_send_r.collar",
+    "rear.fx_return_l.collar",
+    "rear.fx_return_r.collar",
+    "rear.booth_l.collar",
+    "rear.booth_r.collar"
+   ]
+  },
+  {
+   "id": "rca_insulator_white",
+   "name": "RCA insulator, white",
+   "kind": "other",
+   "count": 13,
+   "size": {
+    "dia": {"v": 6.1, "c": "photo", "src": "W2END", "tol": 0.2, "how": "coloured ring"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 1, "how": "fills the sleeve behind its end"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "W2END", "tol": 0.2, "how": "for the plug pin"},
+    "sunk": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "a little behind the end of the sleeve, by eye"},
+    "contact_dia": {"v": 3.2, "c": "est", "src": null, "tol": 0.3, "how": "spring contact inside, not seen well"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.05, 0], [3.05, 5.0], [1.7, 5.0], [1.7, 0.4]],
+    "base": "floor of the sleeve, 0.9 in front of the panel",
+    "c": "est",
+    "src": null,
+    "tol": 0.5
+   },
+   "look": {"type": "ring"},
+   "material": "PBT plastic",
+   "colour": "#f3f3f0",
+   "finish": "satin",
+   "detail": ["White is the upper socket (L), red the lower one (R)."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Ring inside the sleeve, dark hole with a metal spring in it."],
+   "used_for": [
+    "top.rec_l.insulator",
+    "rear.in1_phono_l.insulator",
+    "rear.in1_line_l.insulator",
+    "rear.in2_phono_l.insulator",
+    "rear.in2_line_l.insulator",
+    "rear.in3_phono_l.insulator",
+    "rear.in3_line_l.insulator",
+    "rear.in4_phono_l.insulator",
+    "rear.in4_line_l.insulator",
+    "rear.master_l.insulator",
+    "rear.fx_send_l.insulator",
+    "rear.fx_return_l.insulator",
+    "rear.booth_l.insulator"
+   ]
+  },
+  {
+   "id": "rca_insulator_red",
+   "name": "RCA insulator, red",
+   "kind": "other",
+   "count": 13,
+   "size": {
+    "dia": {"v": 6.1, "c": "photo", "src": "W2END", "tol": 0.2, "how": "coloured ring"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 1, "how": "fills the sleeve behind its end"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "W2END", "tol": 0.2, "how": "for the plug pin"},
+    "sunk": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "a little behind the end of the sleeve, by eye"},
+    "contact_dia": {"v": 3.2, "c": "est", "src": null, "tol": 0.3, "how": "spring contact inside, not seen well"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.05, 0], [3.05, 5.0], [1.7, 5.0], [1.7, 0.4]],
+    "base": "floor of the sleeve, 0.9 in front of the panel",
+    "c": "est",
+    "src": null,
+    "tol": 0.5
+   },
+   "look": {"type": "ring"},
+   "material": "PBT plastic",
+   "colour": "#e23a22",
+   "finish": "satin",
+   "detail": ["White is the upper socket (L), red the lower one (R)."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Ring inside the sleeve, dark hole with a metal spring in it."],
+   "used_for": [
+    "top.rec_r.insulator",
+    "rear.in1_phono_r.insulator",
+    "rear.in1_line_r.insulator",
+    "rear.in2_phono_r.insulator",
+    "rear.in2_line_r.insulator",
+    "rear.in3_phono_r.insulator",
+    "rear.in3_line_r.insulator",
+    "rear.in4_phono_r.insulator",
+    "rear.in4_line_r.insulator",
+    "rear.master_r.insulator",
+    "rear.fx_send_r.insulator",
+    "rear.fx_return_r.insulator",
+    "rear.booth_r.insulator"
+   ]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR male socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 21.5, "c": "photo", "src": "W2END", "tol": 0.2, "how": "black collar, 21.5 on two WARM2 units; 22.0 on the Neutrik drawing"},
+    "protrude": {"v": 1.4, "c": "photo", "src": "W2REAR+S_XLR", "tol": 0.4, "how": "collar 2.7 mm high behind a 1.3 mm panel"}
+   },
+   "dims": {
+    "recess_dia": {"v": 23.0, "c": "photo", "src": "W2END", "tol": 0.3, "how": "hole in the panel"},
+    "cavity_dia": {"v": 16.9, "c": "photo", "src": "W2END", "tol": 0.3, "how": "inside"},
+    "cavity_depth": {"v": 14.0, "c": "est", "src": null, "tol": 3, "how": "room for the 15 mm plug nose; not on the sheet"},
+    "latch_strip_w": {
+     "v": 5.4,
+     "c": "photo",
+     "src": "W2END",
+     "tol": 0.3,
+     "how": "spring strip in the upper edge of the cavity, 36 degrees of the circle; gold there, not seen lit on this mixer"
+    },
+    "latch_strip_t": {"v": 0.6, "c": "photo", "src": "W2END", "tol": 0.2, "how": "from 8.3 to 8.95 from the axis"},
+    "key_groove_w": {"v": 2.7, "c": "photo", "src": "W2END", "tol": 0.4, "how": "pointed groove in the inner edge at the upper right, 47 degrees from the top"},
+    "key_groove_depth": {"v": 1.0, "c": "photo", "src": "W2END", "tol": 0.3, "how": "same"},
+    "screw_offset": {"v": 9.9, "c": "photo", "src": "W2END+S_XLR", "tol": 0.2, "how": "screws at the upper left and lower right, 19.8 x 19.8 mm apart; drawn 22.5 x 20.5, which is wrong"},
+    "scallop_r": {"v": 4.0, "c": "photo", "src": "W2END", "tol": 0.2, "how": "two hollows in the collar, round the middle of each screw; they reach 0.75 into it"},
+    "pin_dia": {"v": 2.4, "c": "photo", "src": "S_XLR+W2END", "tol": 0.2, "how": "three pins"},
+    "pin_circle_r": {"v": 4.05, "c": "photo", "src": "S_XLR+W2END", "tol": 0.2, "how": "two pins above (left and right), one below"}
+   },
+   "profile": {
+    "kind": "solids",
+    "rz": [[10.76, -12.7], [10.76, 1.1], [10.46, 1.4], [8.45, 1.4], [8.45, -12.6]],
+    "solids": [
+     {"rz": [[10.76, -12.7], [10.76, 1.1], [10.46, 1.4], [8.45, 1.4], [8.45, -12.6]]},
+     {"cyl": [8.0, 6.0], "at": [-9.9, -9.9, -2.0], "cut": true},
+     {"cyl": [8.0, 6.0], "at": [9.9, 9.9, -2.0], "cut": true},
+     {"xy": [[5.053, -6.585], [6.984, -6.513], [6.881, -4.641]], "h": 14.0, "at": [0, 0, -12.0], "cut": true},
+     {
+      "xy": [
+       [-2.706, -8.583], [-2.241, -8.717], [-1.769, -8.825], [-1.291, -8.907], [-0.81, -8.963], [-0.327, -8.994], [0.157, -8.999], [0.641, -8.977], [1.123, -8.93],
+       [1.601, -8.856], [2.076, -8.757], [2.544, -8.633], [3.004, -8.484], [2.737, -7.73], [2.317, -7.866], [1.891, -7.979], [1.459, -8.069], [1.023, -8.136],
+       [0.584, -8.179], [0.143, -8.199], [-0.298, -8.195], [-0.738, -8.167], [-1.177, -8.115], [-1.611, -8.04], [-2.042, -7.942], [-2.466, -7.82]
+      ],
+      "h": 14.0,
+      "at": [0, 0, -12.0],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-2.617, -8.559], [-2.165, -8.684], [-1.708, -8.786], [-1.246, -8.863], [-0.78, -8.916], [-0.312, -8.945], [0.156, -8.949], [0.624, -8.928], [1.091, -8.883],
+       [1.554, -8.814], [2.013, -8.721], [2.467, -8.603], [2.914, -8.462], [2.718, -7.895], [2.302, -8.027], [1.878, -8.136], [1.45, -8.223], [1.018, -8.288], [0.582, -8.33],
+       [0.146, -8.349], [-0.291, -8.345], [-0.728, -8.318], [-1.162, -8.269], [-1.593, -8.197], [-2.02, -8.102], [-2.441, -7.985]
+      ],
+      "h": 12.9,
+      "at": [0, 0, -12.0],
+      "colour": "#2b2b2d",
+      "metal": true
+     }
+    ],
+    "base": "face of the rear panel; below zero = the cavity, which reaches into the case (its depth is an estimate); x to the right seen from behind, y down",
+    "c": "photo",
+    "src": "W2END+S_XLR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, bright pins",
+   "colour": "#17181a",
+   "finish": "satin black collar; the inside is black",
+   "detail": [
+    "Two hollows in the collar make room for the two screw heads.",
+    "A spring strip lies at the top of the cavity (gold on the WARM2, dark on the photos of this mixer), a key groove at its upper right.",
+    "R is on the left seen from behind."
+   ],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Revolve the collar.", "Cut the two scallops and the cavity.", "Add the pins and the latch strip."],
+   "unknown": ["depth of the cavity"],
+   "standard_part": "xlr_male_pcb_neutrik_a",
+   "used_for": ["rear.booth_l_xlr", "rear.booth_r_xlr", "rear.master_l_xlr", "rear.master_r_xlr"]
+  },
+  {
+   "id": "xlr_pin",
+   "name": "Pin of the XLR socket",
+   "kind": "other",
+   "count": 12,
+   "size": {
+    "dia": {"v": 2.4, "c": "photo", "src": "S_XLR+W2END", "tol": 0.2, "how": "pin"},
+    "h": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "from the floor of the cavity to just behind the collar"}
+   },
+   "dims": {"tip_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "rounded tip"}},
+   "profile": {"kind": "revolve", "rz": [[1.2, 0], [1.2, 11.2], [1.0, 11.65], [0.6, 11.93], [0.0, 12.0]], "base": "floor of the cavity", "c": "est", "src": null, "tol": 0.5},
+   "look": {"type": "pin"},
+   "material": "brass, nickel or silver plated (bright white tips on the photos of this mixer; gold on the WARM2)",
+   "colour": "#cfd0d0",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Cylinder with a round tip."],
+   "used_for": [
+    "rear.booth_l_xlr.pin1",
+    "rear.booth_l_xlr.pin2",
+    "rear.booth_l_xlr.pin3",
+    "rear.booth_r_xlr.pin1",
+    "rear.booth_r_xlr.pin2",
+    "rear.booth_r_xlr.pin3",
+    "rear.master_l_xlr.pin1",
+    "rear.master_l_xlr.pin2",
+    "rear.master_l_xlr.pin3",
+    "rear.master_r_xlr.pin1",
+    "rear.master_r_xlr.pin2",
+    "rear.master_r_xlr.pin3"
+   ]
+  },
+  {
+   "id": "ground_screw",
+   "name": "Ground screw (GND)",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 12.15, "c": "photo", "src": "MKTOP+W2END", "tol": 0.3, "how": "head; 11.9 on the maker's top picture, 12.0 drawn"},
+    "protrude": {
+     "v": 12.0,
+     "c": "photo",
+     "src": "MKTOP+W4DIM",
+     "tol": 0.5,
+     "how": "flat end in front of the rear panel: 12.2 worked out from the maker's top picture, 12.0 in the WARM4 drawing"
+    }
+   },
+   "dims": {
+    "head_thickness": {"v": 4.4, "c": "photo", "src": "MKTOP", "tol": 0.4, "how": "seen from above beyond the rear edge"},
+    "neck_dia": {"v": 7.9, "c": "photo", "src": "MKTOP", "tol": 0.3, "how": "7.8 there, 8.1 in the WARM4 drawing"},
+    "face_dia": {"v": 8.6, "c": "photo", "src": "RIN", "tol": 0.8, "how": "satin flat face inside the round bright edge"},
+    "edge_r": {"v": 1.8, "c": "photo", "src": "MKTOP+RIN", "tol": 0.5, "how": "strongly rounded front edge"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.0, 0], [4.0, 7.6], [5.8, 7.6], [6.07, 7.85], [6.07, 9.6], [5.85, 10.5], [5.4, 11.25], [4.85, 11.75], [4.3, 11.95], [0.0, 12.0]],
+    "base": "face of the rear panel",
+    "c": "photo",
+    "src": "MKTOP+RIN",
+    "tol": 0.4
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "brass, nickel plated",
+   "colour": "#c8cacd",
+   "finish": "polished round edge and neck, satin flat end",
+   "detail": [
+    "Mushroom-shaped thumb nut on a post; unscrew it to clamp the ground wires of the turntables.",
+    "Smooth on this mixer: no knurl is seen on any picture (the WARM2 and WARM4 have a knurled one of the same size)."
+   ],
+   "references": [
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "both, from close",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "both from above, beyond the rear edge",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/",
+     "crop_px": [185.0, 35.0, 235.0, 75.0]
+    },
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "circles", "pdf_page": 13},
+    {
+     "source": "W4DIM",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/571453_ecler_warm4_data_sheet.pdf",
+     "shows": "side view of the same size",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["thread inside"],
+   "used_for": ["rear.ground_1", "rear.ground_2"]
+  },
+  {
+   "id": "mains_module",
+   "name": "Mains module: frame with inlet",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 30.5, "c": "photo", "src": "W2END", "tol": 0.4, "how": "frame; the same on the Qualtek sheet"},
+    "hgt": {"v": 50.4, "c": "photo", "src": "W2END", "tol": 0.4, "how": "frame; 50.0 on the Qualtek sheet"},
+    "protrude": {"v": 3.0, "c": "photo", "src": "W2REAR+S_IEC", "tol": 0.4, "how": "frame in front of the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.8, "c": "photo", "src": "W2END", "tol": 0.4, "how": "corners of the frame"},
+    "inlet_w": {"v": 25.2, "c": "photo", "src": "W2END+S_IEC", "tol": 0.4, "how": "mouth"},
+    "inlet_h": {"v": 17.1, "c": "photo", "src": "W2END+S_IEC", "tol": 0.4, "how": "mouth"},
+    "inlet_below_middle": {"v": 14.4, "c": "photo", "src": "W2END", "tol": 0.3, "how": "middle of the mouth below the middle of the frame"},
+    "inlet_corner_cut": {"v": 5.1, "c": "photo", "src": "W2END+S_IEC", "tol": 0.4, "how": "45 degree cuts of the two lower corners"},
+    "inlet_upper_corner_r": {"v": 3.0, "c": "photo", "src": "W2END+S_IEC", "tol": 0.5, "how": "upper corners"},
+    "inlet_depth": {
+     "v": 17.0,
+     "c": "est",
+     "src": null,
+     "tol": 1,
+     "how": "std:iec_c14_switch_fuse_snap_in; the tips of the blades, 5 and 2 mm behind the face, are where this puts them on W2REAR"
+    },
+    "switch_bezel_w": {"v": 20.6, "c": "photo", "src": "W2END", "tol": 0.3, "how": "raised frame of the switch; the dark line round it is 21.1 wide"},
+    "switch_bezel_h": {"v": 14.6, "c": "photo", "src": "W2END", "tol": 0.3, "how": "same; the dark line round it is 15.1 high"},
+    "switch_above_middle": {"v": 14.8, "c": "photo", "src": "W2END", "tol": 0.3, "how": "middle of the switch above the middle of the frame"},
+    "switch_opening_w": {"v": 16.2, "c": "photo", "src": "W2END", "tol": 0.3, "how": "opening for the rocker"},
+    "switch_opening_h": {"v": 11.2, "c": "photo", "src": "W2END", "tol": 0.3, "how": "same"},
+    "body_w": {"v": 27.2, "c": "est", "src": null, "tol": 0.4, "how": "0.15 smaller on each side than the 27.5 mm cut-out for this class"},
+    "body_h": {"v": 46.2, "c": "est", "src": null, "tol": 0.4, "how": "0.15 smaller on each side than the 46.5 mm cut-out for this class"},
+    "body_depth": {"v": 28.0, "c": "est", "src": null, "tol": 8, "how": "room for the switch and the solder tags; behind the panel and not seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0.0, 2.4], [0.029, 2.585], [0.115, 2.753], [0.247, 2.885], [0.415, 2.971], [0.6, 3.0]], "w": 30.5, "d": 50.4, "r": 2.8},
+     {"box": [27.2, 46.2, 28.5], "r": 3.0, "at": [0, 0, -28.0]},
+     {
+      "xy": [
+       [-12.6, -5.55], [-12.453, -6.477], [-12.027, -7.314], [-11.364, -7.977], [-10.527, -8.403], [-9.6, -8.55], [9.6, -8.55], [10.527, -8.403], [11.364, -7.977],
+       [12.027, -7.314], [12.453, -6.477], [12.6, -5.55], [12.6, 3.45], [7.5, 8.55], [-7.5, 8.55], [-12.6, 3.45]
+      ],
+      "h": 20.0,
+      "at": [0, 14.4, -14.0],
+      "cut": true
+     },
+     {"box": [21.1, 15.1, 3.0], "r": 0.5, "at": [0, -14.8, 1.0], "cut": true},
+     {"inset": [[0, 0], [0.0, 1.75], [0.015, 1.843], [0.057, 1.926], [0.124, 1.993], [0.207, 2.035], [0.3, 2.05]], "w": 20.6, "d": 14.6, "r": 0.4, "at": [0, -14.8, 0.95]},
+     {"box": [16.2, 11.2, 9.0], "r": 0.3, "at": [0, -14.8, -5.0], "cut": true},
+     {"box": [25.1, 8.75, 4.2], "r": 0.6, "at": [0, -0.55, -0.2], "cut": true},
+     {"box": [4.4, 4.0, 4.3], "at": [0, 4.6, -0.3], "cut": true}
+    ],
+    "base": "face of the rear panel; below zero = the body behind it (estimate)",
+    "c": "photo",
+    "src": "W2END+S_IEC",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "iec"},
+   "material": "black thermoplastic",
+   "colour": "#1d1e20",
+   "finish": "fine satin texture",
+   "detail": ["One block from top to bottom: rocker switch in its own raised frame, fuse drawer, inlet.", "Snapped into the panel; no screws."],
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": [
+    "Frame with rounded corners and a body behind it.",
+    "Cut the inlet mouth, 17 mm deep.",
+    "Cut the line round the switch, add its frame, cut the opening for the rocker.",
+    "Cut the seat of the drawer and of its finger tab.",
+    "Place rocker, drawer and blades."
+   ],
+   "unknown": ["make"],
+   "standard_part": "iec_c14_switch_fuse_snap_in",
+   "used_for": ["rear.mains"]
+  },
+  {
+   "id": "mains_rocker",
+   "name": "Rocker of the mains switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.9, "c": "photo", "src": "W2END+W2REAR", "tol": 0.3, "how": "along x; its face is seen from x -7.9 to the ridge at 4.4, the end wall from there to 6.8"},
+    "hgt": {"v": 10.9, "c": "photo", "src": "W2END", "tol": 0.2, "how": "upright"},
+    "h": {"v": 3.5, "c": "photo", "src": "W2REAR", "tol": 0.4, "how": "ridge in front of the module, read on both edges of the lit unit from above"}
+   },
+   "dims": {
+    "face_r": {"v": 20.0, "c": "photo", "src": "W2REAR", "tol": 3, "how": "hollow face: twelve points on its upper edge lie on one circle within 0.1"},
+    "ridge_x": {"v": 4.4, "c": "photo", "src": "W2END+W2REAR", "tol": 0.4, "how": "right of the middle of the opening"},
+    "end_wall_foot_x": {"v": 6.8, "c": "photo", "src": "W2END+W2REAR", "tol": 0.3, "how": "where the end wall goes into the opening; it stands square to the face"},
+    "turn_deg": {"v": 32.0, "c": "photo", "src": "W2REAR+W2END", "tol": 3, "how": "between off and on, from both marks and the ridge in the two positions"},
+    "pivot_behind_face": {"v": 4.4, "c": "photo", "src": "W2REAR+W2END", "tol": 1.0, "how": "axis of the turn, upright, behind the face of the module, in the middle of the opening"},
+    "mark_o_dia": {"v": 3.45, "c": "photo", "src": "W2END", "tol": 0.15, "how": "white ring, outside"},
+    "mark_o_inner_dia": {"v": 2.1, "c": "photo", "src": "W2END", "tol": 0.15, "how": "white ring, inside"},
+    "mark_o_x": {"v": -4.97, "c": "photo", "src": "W2END", "tol": 0.15, "how": "middle of the ring, left of the middle of the opening"},
+    "mark_bar_len": {"v": 2.9, "c": "photo", "src": "W2END+W2REAR", "tol": 0.2, "how": "white bar, lies along x, measured along the slope"},
+    "mark_bar_w": {"v": 0.65, "c": "photo", "src": "W2END", "tol": 0.15, "how": "same"},
+    "mark_bar_x": {"v": 1.05, "c": "photo", "src": "W2END", "tol": 0.2, "how": "middle of the bar, right of the middle of the opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-7.95, -4.0], [-7.91, 0.02], [-7.0, 0.0], [-5.6, 0.05], [-4.22, 0.19], [-2.84, 0.44], [-1.49, 0.77], [-0.16, 1.21], [1.13, 1.73], [2.39, 2.34], [3.45, 2.95],
+       [4.36, 3.54], [6.8, 0.0], [7.95, -1.65], [7.95, -4.0]
+      ],
+      "d": 10.9
+     },
+     {"rz": [[1.05, -0.2], [1.725, -0.2], [1.725, 0.1], [1.05, 0.1], [1.05, -0.2]], "at": [-4.97, 0.1, 0.1], "axis": [-0.102, 0, 0.995], "colour": "#e4e5e7"},
+     {
+      "pts": [
+       [-0.3, 0.956], [0.15, 1.122], [0.6, 1.3], [1.05, 1.492], [1.5, 1.696], [1.95, 1.914], [2.4, 2.147], [2.4, 2.377], [1.95, 2.144], [1.5, 1.926], [1.05, 1.722],
+       [0.6, 1.53], [0.15, 1.352], [-0.3, 1.186]
+      ],
+      "d": 0.65,
+      "at": [0, 0.28, 0],
+      "colour": "#e4e5e7"
+     }
+    ],
+    "base": "face of the module; the point is the middle of the opening; drawn off, with the O side pressed in",
+    "c": "photo",
+    "src": "W2REAR+W2END",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#232427",
+   "finish": "satin; white O (left) and bar (right)",
+   "printed": "O on the left, bar on the right, white (#e4e5e7)",
+   "motion": {
+    "kind": "toggle",
+    "axis": "y",
+    "positions": 2,
+    "turn_deg": 32,
+    "note": "turns about pivot_behind_face; on = the mirror image, the bar side flush and the O side out, as on the lit unit in W2REAR"
+   },
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": [
+    "Outline with a hollow face, pulled 10.9 mm along the height of the unit.",
+    "White ring and bar on the face.",
+    "O side flush = off, as in the maker's picture of the WARM2; turn it 32 degrees for on."
+   ],
+   "used_for": ["rear.mains.rocker"]
+  },
+  {
+   "id": "fuse_drawer",
+   "name": "Fuse drawer",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 24.7, "c": "photo", "src": "W2END", "tol": 0.3, "how": "along x"},
+    "hgt": {"v": 8.4, "c": "photo", "src": "W2END", "tol": 0.3, "how": "without the finger tab"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "almost level with the frame, only its relief stands out"}
+   },
+   "dims": {
+    "gap": {"v": 0.2, "c": "photo", "src": "W2END", "tol": 0.1, "how": "dark line round it"},
+    "tab_w": {"v": 4.0, "c": "photo", "src": "W2END", "tol": 0.3, "how": "finger tab at the lower edge, down to the mouth of the inlet"},
+    "tab_len": {"v": 1.9, "c": "photo", "src": "W2END", "tol": 0.3, "how": "same"},
+    "relief_h": {"v": 0.2, "c": "est", "src": null, "tol": 0.15, "how": "raised lines catch the light on their upper side"},
+    "relief_box_w": {"v": 3.85, "c": "photo", "src": "W2END", "tol": 0.15, "how": "two rounded outlines, 13.0 mm apart, 1.0 below the middle"},
+    "relief_box_h": {"v": 4.75, "c": "photo", "src": "W2END", "tol": 0.15, "how": "same"},
+    "lettering_h": {"v": 1.7, "c": "photo", "src": "W2END", "tol": 0.2, "how": "raised line of words, upside down, 21.8 mm long, 1.8 to 3.5 above the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [3.85, 4.75, 0.4], "r": 0.6, "at": [-6.5, 1.0, -0.2]},
+     {"box": [3.45, 4.35, 2.0], "r": 0.42, "at": [-6.5, 1.0, -0.5], "cut": true},
+     {"box": [3.85, 4.75, 0.4], "r": 0.6, "at": [6.5, 1.0, -0.2]},
+     {"box": [3.45, 4.35, 2.0], "r": 0.42, "at": [6.5, 1.0, -0.5], "cut": true},
+     {"box": [24.7, 8.4, 2.9], "r": 0.5, "at": [0, 0, -2.9]},
+     {"box": [4.0, 3.0, 2.9], "at": [0, 4.6, -2.9]},
+     {"box": [9.2, 0.2, 0.4], "at": [0, -0.2, -0.2]},
+     {"box": [9.2, 0.2, 0.4], "at": [0, 2.45, -0.2]}
+    ],
+    "base": "face of the module; the lettering is left out",
+    "c": "photo",
+    "src": "W2END",
+    "tol": 0.3
+   },
+   "look": {"type": "panel"},
+   "material": "black plastic",
+   "colour": "#1f2023",
+   "finish": "satin, with raised lettering in the same black",
+   "detail": ["Holds the T 0.5 A 5 x 20 mm fuse."],
+   "printed": "raised, upside down: USE ONLY WITH 250V FUSE; below it the outline of a fuse: two rounded boxes joined by two lines",
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Drawer front with a finger tab, 0.2 mm gap round it.", "Raise the outline of the fuse and the line of words by 0.2 mm."],
+   "used_for": ["rear.mains.fuse"]
+  },
+  {
+   "id": "mains_blade",
+   "name": "Line and neutral blade of the mains inlet",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {
+     "v": 2.0,
+     "c": "3p",
+     "src": "std:iec_c14_switch_fuse_snap_in",
+     "tol": 0.3,
+     "how": "thickness of the blade; its narrowed tip reads 0.9 on the maker's rear picture of the WARM2"
+    },
+    "hgt": {"v": 4.0, "c": "3p", "src": "std:iec_c14_switch_fuse_snap_in", "tol": 0.3, "how": "width of the blade, it stands upright"},
+    "h": {"v": 12.0, "c": "pub", "src": "std:iec_c14_switch_fuse_snap_in", "tol": 0.5, "how": "above the floor of the mouth"}
+   },
+   "dims": {
+    "spacing": {"v": 14.0, "c": "pub", "src": "S_IEC", "how": "line to neutral"},
+    "earth_offset": {"v": 4.0, "c": "photo", "src": "W2END+S_IEC", "tol": 0.4, "how": "earth blade below the other two"},
+    "tip_taper": {"v": 0.5, "c": "3p", "src": "std:iec_c14_switch_fuse_snap_in", "tol": 0.2, "how": "narrower on every side over the last millimetre"}
+   },
+   "profile": {
+    "kind": "inset",
+    "inset": [[0, 0], [0, 11.0], [0.5, 12.0]],
+    "w": 2.0,
+    "d": 4.0,
+    "r": 0.15,
+    "base": "floor of the mouth",
+    "c": "3p",
+    "src": "std:iec_c14_switch_fuse_snap_in",
+    "tol": 0.3
+   },
+   "look": {"type": "pin"},
+   "material": "brass, nickel plated",
+   "colour": "#c8cacd",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Upright blade, tip narrowed by 0.5 mm over the last millimetre."],
+   "used_for": ["rear.mains.line", "rear.mains.neutral"]
+  },
+  {
+   "id": "mains_blade_earth",
+   "name": "Earth blade of the mains inlet",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 2.0,
+     "c": "3p",
+     "src": "std:iec_c14_switch_fuse_snap_in",
+     "tol": 0.3,
+     "how": "thickness of the blade; its narrowed tip reads 0.9 on the maker's rear picture of the WARM2"
+    },
+    "hgt": {"v": 4.0, "c": "3p", "src": "std:iec_c14_switch_fuse_snap_in", "tol": 0.3, "how": "width of the blade, it stands upright"},
+    "h": {"v": 15.0, "c": "pub", "src": "std:iec_c14_switch_fuse_snap_in", "tol": 0.5, "how": "above the floor of the mouth"}
+   },
+   "dims": {
+    "spacing": {"v": 14.0, "c": "pub", "src": "S_IEC", "how": "line to neutral"},
+    "earth_offset": {"v": 4.0, "c": "photo", "src": "W2END+S_IEC", "tol": 0.4, "how": "earth blade below the other two"},
+    "tip_taper": {"v": 0.5, "c": "3p", "src": "std:iec_c14_switch_fuse_snap_in", "tol": 0.2, "how": "narrower on every side over the last millimetre"}
+   },
+   "profile": {
+    "kind": "inset",
+    "inset": [[0, 0], [0, 14.0], [0.5, 15.0]],
+    "w": 2.0,
+    "d": 4.0,
+    "r": 0.15,
+    "base": "floor of the mouth",
+    "c": "3p",
+    "src": "std:iec_c14_switch_fuse_snap_in",
+    "tol": 0.3
+   },
+   "look": {"type": "pin"},
+   "material": "brass, nickel plated",
+   "colour": "#c8cacd",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "on this mixer, outputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "on this mixer, inputs",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/"
+    },
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model NUO4.0F, straight from behind",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    },
+    {"source": "W2END", "url": "https://cdn.shopify.com/s/files/1/0687/4667/4285/files/ecler-dj-warm2-product-5.png?v=1792526054", "shows": "WARM2, from close"},
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "place and outline", "pdf_page": 13}
+   ],
+   "build": ["Upright blade, tip narrowed by 0.5 mm over the last millimetre."],
+   "used_for": ["rear.mains.earth"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "XLR female socket, microphone",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 24.0, "c": "drw", "src": "RDRAW", "tol": 0.5, "how": "round front plate of the socket behind the panel; its raised collar is 22 wide on the photo"},
+    "protrude": {"v": 1.4, "c": "photo", "src": "RIN", "tol": 0.6, "how": "collar in front of the panel, by eye like the male sockets"}
+   },
+   "dims": {
+    "gap_outer_dia": {"v": 20.0, "c": "drw", "src": "RDRAW", "tol": 0.3, "how": "ring gap for the plug"},
+    "insert_dia": {"v": 15.0, "c": "drw", "src": "RDRAW", "tol": 0.3, "how": "round insert"},
+    "latch_w": {"v": 8.5, "c": "drw", "src": "RDRAW", "tol": 0.2, "how": "grey release tab"},
+    "latch_hgt": {"v": 3.8, "c": "drw", "src": "RDRAW", "tol": 0.3, "how": "same, seen from behind"},
+    "latch_protrude": {
+     "v": 7.0,
+     "c": "photo",
+     "src": "MKTOP+RIN",
+     "tol": 1.0,
+     "how": "seen beyond the rear edge on the maker's top picture; 7.4 with the RCA sleeves and the mains module as a ruler"
+    },
+    "pin_hole_r": {"v": 4.0, "c": "drw", "src": "RDRAW", "tol": 0.2, "how": "two holes above, one below"},
+    "keyway_w": {"v": 3.0, "c": "drw", "src": "RDRAW", "tol": 0.2, "how": "groove at the lower edge"},
+    "depth": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "not seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[10.0, -12.0], [11.0, -12.0], [11.0, 1.1], [10.7, 1.4], [10.0, 1.4], [10.0, -12.0]]},
+     {"box": [3.0, 2.4, 14.0], "at": [0, 10.8, -12.2], "cut": true},
+     {"cyl": [21.0, 0.6], "at": [0, 0, -12.5], "colour": "#070708"},
+     {"cyl": [15.0, 12.6], "at": [0, 0, -12.0], "colour": "#c9cacc", "metal": true},
+     {
+      "xy": [
+       [-4.0, -2.52], [4.0, -2.52], [5.8, -1.75], [6.5, 0], [6.337, 1.446], [5.856, 2.82], [5.082, 4.053], [4.053, 5.082], [2.82, 5.856], [1.446, 6.337], [0.0, 6.5],
+       [-1.446, 6.337], [-2.82, 5.856], [-4.053, 5.082], [-5.082, 4.053], [-5.856, 2.82], [-6.337, 1.446], [-6.5, 0], [-5.8, -1.75]
+      ],
+      "h": 1.0,
+      "at": [0, 0, -0.1],
+      "colour": "#111214"
+     },
+     {"cyl": [2.4, 3.0], "at": [-4.0, 0, -0.5], "cut": true, "colour": "#000000"},
+     {"cyl": [2.4, 3.0], "at": [4.0, 0, -0.5], "cut": true, "colour": "#000000"},
+     {"cyl": [2.4, 3.0], "at": [0, 4.0, -0.5], "cut": true, "colour": "#000000"},
+     {"box": [8.5, 3.8, 7.0], "r": 0.4, "at": [0, -12.6, 0], "round": 0.3, "colour": "#8d8f91"},
+     {"box": [4.6, 2.2, 5.5], "at": [0, -14.5, 0.2], "colour": "#9b9d9f"}
+    ],
+    "base": "face of the rear panel; x to the right seen from behind, y down",
+    "c": "drw",
+    "src": "RDRAW+RIN",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "black plastic, metal earth ring, grey release tab",
+   "colour": "#17181a",
+   "finish": "satin black; the insert shows a wide bright rim round a black field with three holes",
+   "detail": ["Bright metal rim, wider above, round a black field of the shape of a flattened circle.", "Grey tab above it: press it to release the plug."],
+   "references": [
+    {
+     "source": "RIN",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-16.jpg",
+     "shows": "from close",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/",
+     "crop_px": [110.0, 135.0, 180.0, 200.0]
+    },
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "MKTOP",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/ecler-nuo-4-0-83026.jpg",
+     "shows": "the tab seen beyond the rear edge",
+     "found_on": "https://en.audiofanzine.com/4-channel/ecler/nuo-4-0/"
+    },
+    {
+     "source": "S_XLR",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf",
+     "shows": "the same class of socket",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Collar ring, gap, bright insert with a black field and three holes.", "Release tab above."],
+   "unknown": ["depth", "exact height of the tab"],
+   "standard_part": "xlr_female_pcb_neutrik_a",
+   "used_for": ["rear.micro_3"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label on the rear",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.0, "c": "drw", "src": "RDRAW", "tol": 0.6, "how": "between the printed corner marks; stands upright"},
+    "hgt": {"v": 31.0, "c": "drw", "src": "RDRAW", "tol": 0.8, "how": "same"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper or foil sticker"}
+   },
+   "look": {"type": "label"},
+   "material": "white foil",
+   "colour": "#f2f3f4",
+   "finish": "matt, black print",
+   "detail": ["Stuck over the four printed corner marks, above the crossed-out bin.", "Only its right third is seen on a picture; the marks give its size."],
+   "printed": "turned by 90 degrees, reads upward: bar code, Serial No. and number (leave the digits out), month and year (Apr. 08 on the tested unit); its other half is not seen",
+   "references": [
+    {
+     "source": "ROUT",
+     "url": "https://djworx.com/wp-content/uploads/2009/02/review-ecler-nuo4-0-mixer-15.jpg",
+     "shows": "its right part",
+     "found_on": "https://djworx.com/review-ecler-nuo4-0-mixer/",
+     "crop_px": [0.0, 105.0, 30.0, 200.0]
+    },
+    {"source": "RDRAW", "url": "https://r2.gear4music.com/media/18/189407/download_189407.pdf", "shows": "corner marks", "pdf_page": 13},
+    {
+     "source": "T226",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20326226.jpg",
+     "shows": "sister model: other labels",
+     "found_on": "https://www.thomann.de/ie/ecler_nuo_4.0_f_black.htm"
+    }
+   ],
+   "build": ["Thin plate with its own texture."],
+   "unknown": ["print on its left part"],
+   "used_for": ["rear.rating_label"]
+  }
+ ]
+}

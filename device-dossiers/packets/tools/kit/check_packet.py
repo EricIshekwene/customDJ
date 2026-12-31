@@ -268,6 +268,11 @@ def run(d):
             far = math.dist(spot(planes[i["on"]], *i["uv"], i.get("h_seat") or 0.0), (i["x"], i["y"], i["z"]))
             if far > 0.3:
                 E.append(f"{i['id']} is {far:.1f} mm away from its own place on the leaning face {i['on']} (uv, h_seat)")
+    if any(v is None for q in (D["body"].get("feet") or {}).get("centres_mm") or [] for v in q):
+        E.append("body.feet.centres_mm has an empty place: the factory stops there. Give the estimate that assembly.json uses")
+    sunk = [c["id"] for c in top if c.get("h_seat") and c.get("on") not in planes and c.get("z_base") is None]
+    if sunk:
+        E.append(f"{', '.join(sunk[:5])}: h_seat was left out of the place (an older kit.py). Run setup.sh and the packet again")
     prints = tp.get("panels_and_prints") or tp.get("prints") or []
     keys = {c["id"] for c in top}
     lost = sorted({str(f["on"]) for f in prints if f.get("on") and f["on"] not in planes and f["on"] not in keys})

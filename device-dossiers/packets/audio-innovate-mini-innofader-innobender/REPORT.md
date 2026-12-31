@@ -9,10 +9,10 @@
 | pub | 19 |
 | drw | 35 |
 | 3p | 4 |
-| photo | 125 |
-| est | 32 |
+| photo | 112 |
+| est | 45 |
 
-Heights by tag: photo 30, est 6, pub 1, drw 7.
+Heights by tag: photo 22, est 14, pub 1, drw 7.
 
 ## Checks against published sizes
 

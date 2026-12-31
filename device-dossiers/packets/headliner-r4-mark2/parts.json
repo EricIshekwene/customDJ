@@ -1,0 +1,2167 @@
+{
+ "schema": "parts/2.0",
+ "id": "headliner-r4-mark2",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Metal case: rear, front, bottom",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 285.0, "c": "drw", "src": "TOP_D", "tol": 0.3},
+    "d": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "front wall to rear wall"},
+    "h": {"v": 81.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "case bottom to top face"}
+   },
+   "dims": {
+    "bend_r_top": {"v": 1.7, "c": "drw", "src": "FRONT_D+REAR_D", "tol": 0.3, "how": "round bend between the top and the front and rear wall: a line 1.7 below the top face"},
+    "corner_r_low": {"v": 2.0, "c": "drw", "src": "FRONT_D+REAR_D", "tol": 0.1, "how": "lower corners seen from the front"},
+    "pocket_w": 285.0,
+    "pocket_d": 296.6,
+    "pocket_depth": 1.7,
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet for a case of this size; no open edge is visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [-150.0, 6.0], [150.0, 6.0], [150.0, 85.3], [149.942, 85.74], [149.772, 86.15], [149.502, 86.502], [149.15, 86.772], [148.74, 86.942], [148.3, 87.0], [-148.3, 87.0],
+       [-148.74, 86.942], [-149.15, 86.772], [-149.502, 86.502], [-149.772, 86.15], [-149.942, 85.74], [-150.0, 85.3]
+      ],
+      "w": 285.0
+     },
+     {
+      "pts": [
+       [-143.5, 5.0], [-140.5, 5.0], [-140.5, 6.0], [-141.018, 6.068], [-141.5, 6.268], [-141.914, 6.586], [-142.232, 7.0], [-142.432, 7.482], [-142.5, 8.0], [-143.5, 8.0]
+      ],
+      "d": 152.0,
+      "cut": true
+     },
+     {
+      "pts": [[143.5, 5.0], [140.5, 5.0], [140.5, 6.0], [141.018, 6.068], [141.5, 6.268], [141.914, 6.586], [142.232, 7.0], [142.432, 7.482], [142.5, 8.0], [143.5, 8.0]],
+      "d": 152.0,
+      "cut": true
+     },
+     {"box": [286.0, 296.6, 5], "at": [0, 0, 85.3], "cut": true},
+     {"box": [4.2, 54.5, 6], "at": [-29.8, -81.3, 84.0], "cut": true},
+     {"box": [4.2, 54.5, 6], "at": [30.0, -81.3, 84.0], "cut": true},
+     {"cyl": [17.0, 13], "at": [-60.0, -151.0, 31.0], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [17.0, 13], "at": [-30.0, -151.0, 31.0], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [17.0, 13], "at": [0.0, -151.0, 31.0], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [17.0, 13], "at": [30.0, -151.0, 31.0], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [19.6, 11], "at": [60.0, -151.0, 31.0], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [19.6, 11], "at": [-122.11, 151.0, 33.76], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [8.6, 9], "at": [119.73, -151.0, 26.0], "axis": [0, 1, 0], "cut": true}
+    ],
+    "front_outline": [
+     [11.1, 8.0], [11.168, 7.482], [11.368, 7.0], [11.686, 6.586], [12.1, 6.268], [12.582, 6.068], [13.1, 6.0], [294.1, 6.0], [294.618, 6.068], [295.1, 6.268],
+     [295.514, 6.586], [295.832, 7.0], [296.032, 7.482], [296.1, 8.0], [296.1, 87.0], [11.1, 87.0]
+    ],
+    "end_outline": [
+     [0.0, 6.0], [300.0, 6.0], [300.0, 85.3], [299.942, 85.74], [299.772, 86.15], [299.502, 86.502], [299.15, 86.772], [298.74, 86.942], [298.3, 87.0], [1.7, 87.0],
+     [1.26, 86.942], [0.85, 86.772], [0.498, 86.502], [0.228, 86.15], [0.058, 85.74], [0.0, 85.3]
+    ],
+    "base": "desk",
+    "c": "drw",
+    "src": "FRONT_D+REAR_D+TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "folded steel sheet",
+   "colour": "#111113",
+   "finish": "black powder coat, very fine grain, half matt",
+   "detail": [
+    "Top, front and rear are one folded sheet: the bend is round (1.7 mm) and shows as a soft highlight. The packet splits off the flat top as top_cover so that its openings can be cut; there is no seam in the real unit.",
+    "Three screws near the lower edge of the front and of the rear hold the bottom part."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "rear wall, lower corners",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "front wall",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "front wall and bend",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "rear wall and upper bend",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "outline", "pdf_page": 5}
+   ],
+   "build": [
+    "Extrude the end outline over 285 mm and round the lower corners seen from the front.",
+    "Leave no seam between this piece and top_cover: join them and share one material.",
+    "Sink the openings of the XLR, combo and DC sockets.",
+    "Add a very fine grain as a bump map."
+   ],
+   "unknown": ["underside: no picture found", "inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top of the case (flat part of the folded sheet)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 285.0, "c": "drw", "src": "TOP_D", "tol": 0.3},
+    "d": {"v": 296.6, "c": "drw", "src": "TOP_D", "tol": 0.6, "how": "between the two bends"},
+    "h": {"v": 1.7, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "depth of the bend"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#0d0d0f",
+   "finish": "black, half matt with a very fine grain; white screen print",
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "every opening and screw", "pdf_page": 4},
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "printing and colour",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "grain and gloss close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "OLD_TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/headliner-la-r4-5961245.jpg",
+     "shows": "same panel, 2,169 px",
+     "found_on": "https://en.audiofanzine.com/4-channel/headliner-la/r4/"
+    }
+   ],
+   "build": ["Cut one opening for every shaft, cap, light and meter.", "Print the white artwork (about 0.02 mm high)."],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "cheek",
+   "name": "Wood cheek (left; the right one is its mirror image)",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 11.1, "c": "photo", "src": "TOP+REAR+FRONT", "tol": 0.2, "how": "thickness"},
+    "d": {"v": 301.8, "c": "photo", "src": "TOP+LOW", "tol": 0.4, "how": "0.9 to 1.3 mm longer than the case at the rear, 0.6 at the front"},
+    "h": {"v": 79.7, "c": "photo", "src": "REAR+FRONT+LOW", "tol": 0.3, "how": "z 6.6 to 86.3"}
+   },
+   "dims": {
+    "corner_r_outer": {"v": 2.5, "c": "photo", "src": "TOP+LOW", "tol": 0.6, "how": "vertical outer edges"},
+    "edge_r": {"v": 1.6, "c": "photo", "src": "TOP+REAR", "tol": 0.5, "how": "upper and lower outer edge"},
+    "name_depth": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "the maker's name is sunk into the wood; its edges throw a thin shadow"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [5.55, -150.9], [-3.05, -150.9], [-4.007, -150.71], [-4.818, -150.168], [-5.36, -149.357], [-5.55, -148.4], [-5.55, 148.4], [-5.36, 149.357], [-4.818, 150.168],
+       [-4.007, 150.71], [-3.05, 150.9], [5.55, 150.9]
+      ],
+      "h": 79.7,
+      "round": 1.1
+     }
+    ],
+    "base": "lower edge",
+    "c": "photo",
+    "src": "TOP+REAR+LOW",
+    "tol": 0.4
+   },
+   "look": {"type": "panel"},
+   "material": "solid wood, dark stain",
+   "colour": "#8a4a22",
+   "finish": "clear lacquer, half gloss; grain runs along the length, end grain at the front and rear",
+   "detail": [
+    "Rows of darker and lighter grain, colour from #5a2c14 to #b8662c.",
+    "The first R4 had light, unstained cheeks 12 mm thick with 3 mm edges.",
+    "The maker's name is burnt or engraved into the outer face: leave that zone blank (see print, brand_mark)."
+   ],
+   "references": [
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "right cheek, grain, screws and edges",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L09",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-09.jpg",
+     "shows": "left cheek",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-01.jpg",
+     "shows": "right cheek",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "end grain, thickness",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "outline from above",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Pull the outline up and round its edges.", "Give it a wood texture along the length and an end-grain texture at both ends."],
+   "unknown": ["how it is fixed inside besides the four visible screws"],
+   "used_for": ["cheek_left", "cheek_right"]
+  },
+  {
+   "id": "cheek_screw",
+   "name": "Screw of the wood cheek",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 7.4, "c": "photo", "src": "LOW+ANGLE+L09", "tol": 0.5, "how": "head"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "countersunk head about level with the wood"}
+   },
+   "dims": {
+    "countersink_dia": {"v": 8.2, "c": "photo", "src": "LOW", "tol": 0.5, "how": "dark rim of the hole"},
+    "recess": {"v": 3.8, "c": "photo", "src": "LOW", "tol": 0.5, "how": "cross recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [8.2, 0.05], "colour": "#050506"},
+     {"rz": [[0, 0], [3.7, 0], [3.7, 0.15], [3.2, 0.3], [0, 0.3]]},
+     {"box": [3.8, 0.912, 1.4], "at": [0, 0, 0.12], "cut": true},
+     {"box": [0.912, 3.8, 1.4], "at": [0, 0, 0.12], "cut": true}
+    ],
+    "base": "outer face of the cheek",
+    "c": "photo",
+    "src": "LOW",
+    "tol": 0.5
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black, half gloss, cross recess",
+   "references": [
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "four of them close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L09",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-09.jpg",
+     "shows": "left cheek",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-01.jpg",
+     "shows": "right cheek",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Flat head in a slightly larger dark hole."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": [
+    "cheek_screw_left_1",
+    "cheek_screw_left_2",
+    "cheek_screw_left_3",
+    "cheek_screw_left_4",
+    "cheek_screw_right_1",
+    "cheek_screw_right_2",
+    "cheek_screw_right_3",
+    "cheek_screw_right_4"
+   ]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "FRONT_D", "tol": 0.4, "how": "at the case"},
+    "h": {"v": 6.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "case bottom to desk"}
+   },
+   "dims": {
+    "ground_dia": {"v": 18.6, "c": "photo", "src": "REAR+FRONT", "tol": 0.6, "how": "at the desk"},
+    "edge_r": {"v": 0.5, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "lower edge"}
+   },
+   "profile": {"kind": "turned", "rz": [[0, 0], [8.8, 0], [9.3, 0.5], [9.8, 5.6], [10, 6.0], [0, 6.0]], "base": "desk", "c": "photo", "src": "REAR+FRONT", "tol": 0.4},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#1a1a1b",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "side outline",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "side outline",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "width and height", "pdf_page": 5},
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "front left and rear right foot",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Turn the outline."],
+   "unknown": ["underside and its screw"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "knob_large",
+   "name": "Large knob (CHANNEL volume, FILTER FREQUENCY)",
+   "kind": "knob",
+   "count": 5,
+   "size": {
+    "dia": {"v": 32.0, "c": "drw", "src": "TOP_D+FRONT_D", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 17.73, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "above the panel"},
+    "top_dia": {"v": 22.2, "c": "photo", "src": "TOP+L13+TOP_D", "tol": 0.3, "how": "aluminium disc"}
+   },
+   "dims": {
+    "ridge_r_low": {"v": 13.88, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_r_top": {"v": 13.6, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_half_deg": {"v": 12.1, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "pointer_ridge_r_low": {"v": 15.5, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_r_top": {"v": 15.04, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_half_deg": {"v": 6.3, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "flute_r_low": {"v": 12.52, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "axis to the bottom of a flute"},
+    "flute_r_top": {"v": 12.05, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "skirt_low": {"v": 2.0, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower edge of the skirt above the panel"},
+    "body_foot": {"v": 6.22, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "where the fluted body meets the skirt"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "TOP+L13", "tol": 0.15, "how": "white line"},
+    "opening_dia": {"v": 7.2, "c": "est", "src": null, "tol": 0.6, "how": "M7 bush of a usual pot, hidden by the nut"},
+    "disc_below_rim": {"v": 0.4, "c": "photo", "src": "L06+L12+L13", "tol": 0.25, "how": "heights of the disc from three solved close-ups: 17.4 large, 17.2 EQ, 16.45 medium, 16.9 GAIN"},
+    "nut_dia": {"v": 12.0, "c": "photo", "src": "FRONT", "tol": 1.5, "how": "steel washer and nut seen under the skirt"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [12, 1.0], "colour": "#8f9094", "metal": true},
+     {"cyl": [9, 2.3], "colour": "#0a0a0b"},
+     {"rz": [[0, 2.0], [16, 2.0], [15.93, 4.77], [15.68, 5.19], [11.88, 6.22], [0, 6.22]]},
+     {"ball": 14.4, "at": [6.733, -13.984, 12.17], "cut": true},
+     {"ball": 14.4, "at": [15.131, -3.454, 12.17], "cut": true},
+     {"ball": 14.4, "at": [12.134, 9.676, 12.17], "cut": true},
+     {"ball": 14.4, "at": [0.0, 15.52, 12.17], "cut": true},
+     {"ball": 14.4, "at": [-12.134, 9.676, 12.17], "cut": true},
+     {"ball": 14.4, "at": [-15.131, -3.454, 12.17], "cut": true},
+     {"ball": 14.4, "at": [-6.733, -13.984, 12.17], "cut": true},
+     {
+      "xy": [
+       [-1.676, -15.178], [-0.839, -15.247], [0.0, -15.27], [0.839, -15.247], [1.676, -15.178], [2.153, -14.139], [2.592, -13.311], [3.012, -12.665], [3.43, -12.174],
+       [3.858, -11.807], [4.303, -11.535], [4.763, -11.324], [5.236, -11.14], [5.731, -10.993], [6.257, -10.884], [6.818, -10.806], [7.416, -10.746], [8.048, -10.692],
+       [8.708, -10.628], [9.78, -9.651], [10.742, -8.567], [11.585, -7.387], [12.299, -6.125], [12.105, -5.523], [11.963, -4.975], [11.873, -4.471], [11.833, -4.003],
+       [11.842, -3.563], [11.893, -3.143], [11.977, -2.734], [12.079, -2.329], [12.215, -1.928], [12.399, -1.527], [12.637, -1.123], [12.937, -0.708], [13.303, -0.276],
+       [13.739, 0.182], [13.643, 1.629], [13.396, 3.057], [12.999, 4.452], [12.457, 5.797], [11.866, 6.02], [11.348, 6.251], [10.898, 6.495], [10.508, 6.756],
+       [10.169, 7.037], [9.873, 7.339], [9.605, 7.66], [9.352, 7.992], [9.123, 8.349], [8.924, 8.741], [8.757, 9.18], [8.619, 9.673], [8.51, 10.229], [8.424, 10.855],
+       [7.233, 11.682], [5.962, 12.379], [4.624, 12.939], [3.234, 13.354], [2.691, 13.031], [2.188, 12.77], [1.717, 12.57], [1.27, 12.428], [0.839, 12.338], [0.417, 12.294],
+       [0.0, 12.285], [-0.417, 12.294], [-0.839, 12.338], [-1.27, 12.428], [-1.717, 12.57], [-2.188, 12.77], [-2.691, 13.031], [-3.234, 13.354], [-4.624, 12.939],
+       [-5.962, 12.379], [-7.233, 11.682], [-8.424, 10.855], [-8.51, 10.229], [-8.619, 9.673], [-8.757, 9.18], [-8.924, 8.741], [-9.123, 8.349], [-9.352, 7.992],
+       [-9.605, 7.66], [-9.873, 7.339], [-10.169, 7.037], [-10.508, 6.756], [-10.898, 6.495], [-11.348, 6.251], [-11.866, 6.02], [-12.457, 5.797], [-12.999, 4.452],
+       [-13.396, 3.057], [-13.643, 1.629], [-13.739, 0.182], [-13.303, -0.276], [-12.937, -0.708], [-12.637, -1.123], [-12.399, -1.527], [-12.215, -1.928], [-12.079, -2.329],
+       [-11.977, -2.734], [-11.893, -3.143], [-11.842, -3.563], [-11.833, -4.003], [-11.873, -4.471], [-11.963, -4.975], [-12.105, -5.523], [-12.299, -6.125],
+       [-11.585, -7.387], [-10.742, -8.567], [-9.78, -9.651], [-8.708, -10.628], [-8.048, -10.692], [-7.416, -10.746], [-6.818, -10.806], [-6.257, -10.884],
+       [-5.731, -10.993], [-5.236, -11.14], [-4.763, -11.324], [-4.303, -11.535], [-3.858, -11.807], [-3.43, -12.174], [-3.012, -12.665], [-2.592, -13.311],
+       [-2.153, -14.139]
+      ],
+      "h": 15.13,
+      "at": [0, 0, 2.6],
+      "round": 0.35
+     },
+     {"cyl": [22.6, 1.4], "at": [0, 0, 17.13], "cut": true},
+     {"cyl": [22.2, 0.4], "at": [0, 0, 16.93], "colour": "#d3d2cf", "metal": true},
+     {"box": [1.1, 4.06, 0.35], "at": [0, -13.13, 17.43], "colour": "#eceef0"},
+     {"box": [1.1, 0.5, 11.51], "at": [0, -15.1, 6.22], "colour": "#eceef0"},
+     {"box": [1.1, 1.13, 4.22], "at": [0, -15.51, 2.05], "colour": "#eceef0"}
+    ],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d3d2cf", "body_color": "#0c0c0e", "ribs": 7},
+   "material": "hard plastic with a turned aluminium disc",
+   "colour": "#0c0c0e",
+   "finish": "body half gloss black; disc bright aluminium with fine turned rings that give an hourglass highlight",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.43 degrees apart; the ridge with the pointer is narrower and stands out further.",
+    "Each flute ends in a shallow round scoop in the upper side of the skirt, about 1 mm deep, that reaches from ridge to ridge and shines brighter than the body.",
+    "White line from the disc over the pointer ridge and down its side and over the skirt to its edge.",
+    "Rings on the disc about 0.3 mm apart, the disc lies about 0.4 mm below the black rim."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 3, "how": "first to last printed dot"}},
+   "mount": "pushed on the shaft of the pot; washer and nut on the panel show under the skirt",
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "plan with ridges and flutes", "pdf_page": 4},
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "side outline", "pdf_page": 5},
+    {
+     "source": "L12",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-12.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "from above",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "OLD_NEAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2023/12/headliner-r4-pdp04.jpg",
+     "shows": "close up from the front",
+     "found_on": "https://headliner-la.com/products/r4-4-channel-rotary-mixer/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up with a draft from the lower to the upper radii and round its upper edge.",
+    "Sink the disc and give it a circular brushed normal map.",
+    "Inlay the white line."
+   ],
+   "unknown": ["shaft bore", "underside"],
+   "used_for": ["channel_1.volume", "channel_2.volume", "channel_3.volume", "channel_4.volume", "filter.frequency"]
+  },
+  {
+   "id": "knob_eq",
+   "name": "EQ knob (HIGH, MID, LOW)",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 25.0, "c": "drw", "src": "TOP_D+FRONT_D", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 17.83, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "above the panel"},
+    "top_dia": {"v": 17.6, "c": "photo", "src": "TOP+L13+TOP_D", "tol": 0.3, "how": "aluminium disc"}
+   },
+   "dims": {
+    "ridge_r_low": {"v": 11.41, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_r_top": {"v": 11.1, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_half_deg": {"v": 9.1, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "pointer_ridge_r_low": {"v": 11.99, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_r_top": {"v": 11.52, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_half_deg": {"v": 9.1, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "flute_r_low": {"v": 10.01, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "axis to the bottom of a flute"},
+    "flute_r_top": {"v": 9.53, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "skirt_low": {"v": 2.0, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower edge of the skirt above the panel"},
+    "body_foot": {"v": 5.7, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "where the fluted body meets the skirt"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "TOP+L13", "tol": 0.15, "how": "white line"},
+    "opening_dia": {"v": 7.2, "c": "est", "src": null, "tol": 0.6, "how": "M7 bush of a usual pot, hidden by the nut"},
+    "disc_below_rim": {"v": 0.4, "c": "photo", "src": "L06+L12+L13", "tol": 0.25, "how": "heights of the disc from three solved close-ups: 17.4 large, 17.2 EQ, 16.45 medium, 16.9 GAIN"},
+    "nut_dia": {"v": 12.0, "c": "photo", "src": "FRONT", "tol": 1.5, "how": "steel washer and nut seen under the skirt"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [12, 1.0], "colour": "#8f9094", "metal": true},
+     {"cyl": [9, 2.3], "colour": "#0a0a0b"},
+     {"rz": [[0, 2.0], [12.5, 2.0], [12.43, 4.77], [12.18, 5.19], [9.37, 5.7], [0, 5.7]]},
+     {"ball": 11.25, "at": [5.26, -10.925, 10.07], "cut": true},
+     {"ball": 11.25, "at": [11.821, -2.699, 10.07], "cut": true},
+     {"ball": 11.25, "at": [9.48, 7.56, 10.07], "cut": true},
+     {"ball": 11.25, "at": [0.0, 12.125, 10.07], "cut": true},
+     {"ball": 11.25, "at": [-9.48, 7.56, 10.07], "cut": true},
+     {"ball": 11.25, "at": [-11.821, -2.699, 10.07], "cut": true},
+     {"ball": 11.25, "at": [-5.26, -10.925, 10.07], "cut": true},
+     {
+      "xy": [
+       [-1.859, -11.607], [-0.933, -11.718], [0.0, -11.755], [0.933, -11.718], [1.859, -11.607], [2.215, -10.915], [2.549, -10.343], [2.874, -9.879], [3.199, -9.509],
+       [3.532, -9.218], [3.879, -8.989], [4.239, -8.802], [4.609, -8.636], [5.0, -8.502], [5.423, -8.404], [5.886, -8.342], [6.396, -8.311], [6.959, -8.307], [7.579, -8.321],
+       [8.215, -7.693], [8.8, -7.017], [9.328, -6.297], [9.799, -5.537], [9.625, -4.925], [9.497, -4.373], [9.415, -3.871], [9.381, -3.41], [9.392, -2.98], [9.443, -2.571],
+       [9.525, -2.174], [9.624, -1.781], [9.755, -1.39], [9.932, -0.998], [10.162, -0.597], [10.453, -0.181], [10.809, 0.261], [11.231, 0.738], [11.137, 1.626],
+       [10.973, 2.504], [10.74, 3.367], [10.439, 4.208], [9.851, 4.454], [9.34, 4.698], [8.897, 4.947], [8.515, 5.208], [8.186, 5.485], [7.898, 5.78], [7.638, 6.091],
+       [7.392, 6.414], [7.169, 6.76], [6.972, 7.143], [6.803, 7.573], [6.659, 8.06], [6.535, 8.613], [6.426, 9.24], [5.672, 9.721], [4.883, 10.14], [4.064, 10.496],
+       [3.218, 10.785], [2.66, 10.479], [2.15, 10.231], [1.679, 10.041], [1.237, 9.905], [0.815, 9.819], [0.405, 9.779], [0.0, 9.77], [-0.405, 9.779], [-0.815, 9.819],
+       [-1.237, 9.905], [-1.679, 10.041], [-2.15, 10.231], [-2.66, 10.479], [-3.218, 10.785], [-4.064, 10.496], [-4.883, 10.14], [-5.672, 9.721], [-6.426, 9.24],
+       [-6.535, 8.613], [-6.659, 8.06], [-6.803, 7.573], [-6.972, 7.143], [-7.169, 6.76], [-7.392, 6.414], [-7.638, 6.091], [-7.898, 5.78], [-8.186, 5.485], [-8.515, 5.208],
+       [-8.897, 4.947], [-9.34, 4.698], [-9.851, 4.454], [-10.439, 4.208], [-10.74, 3.367], [-10.973, 2.504], [-11.137, 1.626], [-11.231, 0.738], [-10.809, 0.261],
+       [-10.453, -0.181], [-10.162, -0.597], [-9.932, -0.998], [-9.755, -1.39], [-9.624, -1.781], [-9.525, -2.174], [-9.443, -2.571], [-9.392, -2.98], [-9.381, -3.41],
+       [-9.415, -3.871], [-9.497, -4.373], [-9.625, -4.925], [-9.799, -5.537], [-9.328, -6.297], [-8.8, -7.017], [-8.215, -7.693], [-7.579, -8.321], [-6.959, -8.307],
+       [-6.396, -8.311], [-5.886, -8.342], [-5.423, -8.404], [-5.0, -8.502], [-4.609, -8.636], [-4.239, -8.802], [-3.879, -8.989], [-3.532, -9.218], [-3.199, -9.509],
+       [-2.874, -9.879], [-2.549, -10.343], [-2.215, -10.915]
+      ],
+      "h": 15.23,
+      "at": [0, 0, 2.6],
+      "round": 0.35
+     },
+     {"cyl": [18.0, 1.4], "at": [0, 0, 17.23], "cut": true},
+     {"cyl": [17.6, 0.4], "at": [0, 0, 17.03], "colour": "#d3d2cf", "metal": true},
+     {"box": [1.1, 2.84, 0.35], "at": [0, -10.22, 17.53], "colour": "#eceef0"},
+     {"box": [1.1, 0.5, 12.13], "at": [0, -11.59, 5.7], "colour": "#eceef0"}
+    ],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d3d2cf", "body_color": "#0c0c0e", "ribs": 7},
+   "material": "hard plastic with a turned aluminium disc",
+   "colour": "#0c0c0e",
+   "finish": "body half gloss black; disc bright aluminium with fine turned rings that give an hourglass highlight",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.43 degrees apart; the ridge with the pointer is narrower and stands out further.",
+    "Each flute ends in a shallow round scoop in the upper side of the skirt, about 1 mm deep, that reaches from ridge to ridge and shines brighter than the body.",
+    "White line from the disc over the pointer ridge and down its side.",
+    "Rings on the disc about 0.3 mm apart, the disc lies about 0.4 mm below the black rim."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 3, "how": "first to last printed dot"}},
+   "mount": "pushed on the shaft of the pot; washer and nut on the panel show under the skirt",
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "plan with ridges and flutes", "pdf_page": 4},
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "side outline", "pdf_page": 5},
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L12",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-12.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "from above",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up with a draft from the lower to the upper radii and round its upper edge.",
+    "Sink the disc and give it a circular brushed normal map.",
+    "Inlay the white line."
+   ],
+   "unknown": ["shaft bore", "underside"],
+   "used_for": [
+    "channel_1.high",
+    "channel_1.mid",
+    "channel_1.low",
+    "channel_2.high",
+    "channel_2.mid",
+    "channel_2.low",
+    "channel_3.high",
+    "channel_3.mid",
+    "channel_3.low",
+    "channel_4.high",
+    "channel_4.mid",
+    "channel_4.low"
+   ]
+  },
+  {
+   "id": "knob_medium",
+   "name": "Medium knob (MASTER, BOOTH, CUE MIX, CUE LEVEL, RESONANCE)",
+   "kind": "knob",
+   "count": 5,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "TOP_D+FRONT_D", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 16.85, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "above the panel"},
+    "top_dia": {"v": 12.9, "c": "photo", "src": "TOP+L13+TOP_D", "tol": 0.3, "how": "aluminium disc"}
+   },
+   "dims": {
+    "ridge_r_low": {"v": 8.9, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_r_top": {"v": 8.64, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_half_deg": {"v": 9.0, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "pointer_ridge_r_low": {"v": 9.35, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_r_top": {"v": 9.1, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_half_deg": {"v": 9.0, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "flute_r_low": {"v": 7.8, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "axis to the bottom of a flute"},
+    "flute_r_top": {"v": 7.55, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "skirt_low": {"v": 1.0, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower edge of the skirt above the panel"},
+    "body_foot": {"v": 4.8, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "where the fluted body meets the skirt"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "TOP+L13", "tol": 0.15, "how": "white line"},
+    "opening_dia": {"v": 7.2, "c": "est", "src": null, "tol": 0.6, "how": "M7 bush of a usual pot, hidden by the nut"},
+    "disc_below_rim": {"v": 0.4, "c": "photo", "src": "L06+L12+L13", "tol": 0.25, "how": "heights of the disc from three solved close-ups: 17.4 large, 17.2 EQ, 16.45 medium, 16.9 GAIN"},
+    "nut_dia": {"v": 12.0, "c": "photo", "src": "FRONT", "tol": 1.5, "how": "steel washer and nut seen under the skirt"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [12, 1.0], "colour": "#8f9094", "metal": true},
+     {"cyl": [9, 1.3], "colour": "#0a0a0b"},
+     {"rz": [[0, 1.0], [10, 1.0], [9.92, 3.77], [9.67, 4.19], [7.27, 4.8], [0, 4.8]]},
+     {"ball": 9.0, "at": [4.208, -8.74, 8.05], "cut": true},
+     {"ball": 9.0, "at": [9.457, -2.159, 8.05], "cut": true},
+     {"ball": 9.0, "at": [7.584, 6.048, 8.05], "cut": true},
+     {"ball": 9.0, "at": [0.0, 9.7, 8.05], "cut": true},
+     {"ball": 9.0, "at": [-7.584, 6.048, 8.05], "cut": true},
+     {"ball": 9.0, "at": [-9.457, -2.159, 8.05], "cut": true},
+     {"ball": 9.0, "at": [-4.208, -8.74, 8.05], "cut": true},
+     {
+      "xy": [
+       [-1.443, -9.111], [-0.724, -9.197], [0.0, -9.225], [0.724, -9.197], [1.443, -9.111], [1.726, -8.567], [1.991, -8.119], [2.248, -7.757], [2.506, -7.468],
+       [2.771, -7.241], [3.045, -7.062], [3.33, -6.915], [3.622, -6.783], [3.93, -6.674], [4.261, -6.592], [4.621, -6.535], [5.015, -6.5], [5.446, -6.481], [5.917, -6.473],
+       [6.407, -5.989], [6.857, -5.468], [7.265, -4.913], [7.628, -4.328], [7.511, -3.857], [7.426, -3.431], [7.375, -3.041], [7.358, -2.681], [7.373, -2.343],
+       [7.417, -2.021], [7.483, -1.708], [7.559, -1.397], [7.66, -1.088], [7.792, -0.777], [7.964, -0.46], [8.179, -0.131], [8.44, 0.217], [8.75, 0.59], [8.677, 1.275],
+       [8.55, 1.952], [8.371, 2.616], [8.14, 3.265], [7.698, 3.467], [7.312, 3.667], [6.976, 3.87], [6.684, 4.081], [6.429, 4.303], [6.205, 4.538], [6.001, 4.785],
+       [5.805, 5.039], [5.626, 5.31], [5.466, 5.608], [5.325, 5.94], [5.202, 6.313], [5.093, 6.734], [4.994, 7.209], [4.413, 7.579], [3.805, 7.901], [3.173, 8.176],
+       [2.522, 8.399], [2.089, 8.181], [1.692, 8.003], [1.324, 7.867], [0.977, 7.77], [0.644, 7.71], [0.32, 7.681], [0.0, 7.675], [-0.32, 7.681], [-0.644, 7.71],
+       [-0.977, 7.77], [-1.324, 7.867], [-1.692, 8.003], [-2.089, 8.181], [-2.522, 8.399], [-3.173, 8.176], [-3.805, 7.901], [-4.413, 7.579], [-4.994, 7.209],
+       [-5.093, 6.734], [-5.202, 6.313], [-5.325, 5.94], [-5.466, 5.608], [-5.626, 5.31], [-5.805, 5.039], [-6.001, 4.785], [-6.205, 4.538], [-6.429, 4.303], [-6.684, 4.081],
+       [-6.976, 3.87], [-7.312, 3.667], [-7.698, 3.467], [-8.14, 3.265], [-8.371, 2.616], [-8.55, 1.952], [-8.677, 1.275], [-8.75, 0.59], [-8.44, 0.217], [-8.179, -0.131],
+       [-7.964, -0.46], [-7.792, -0.777], [-7.66, -1.088], [-7.559, -1.397], [-7.483, -1.708], [-7.417, -2.021], [-7.373, -2.343], [-7.358, -2.681], [-7.375, -3.041],
+       [-7.426, -3.431], [-7.511, -3.857], [-7.628, -4.328], [-7.265, -4.913], [-6.857, -5.468], [-6.407, -5.989], [-5.917, -6.473], [-5.446, -6.481], [-5.015, -6.5],
+       [-4.621, -6.535], [-4.261, -6.592], [-3.93, -6.674], [-3.622, -6.783], [-3.33, -6.915], [-3.045, -7.062], [-2.771, -7.241], [-2.506, -7.468], [-2.248, -7.757],
+       [-1.991, -8.119], [-1.726, -8.567]
+      ],
+      "h": 15.25,
+      "at": [0, 0, 1.6],
+      "round": 0.35
+     },
+     {"cyl": [13.3, 1.4], "at": [0, 0, 16.25], "cut": true},
+     {"cyl": [12.9, 0.4], "at": [0, 0, 16.05], "colour": "#d3d2cf", "metal": true},
+     {"box": [1.1, 2.77, 0.35], "at": [0, -7.83, 16.55], "colour": "#eceef0"},
+     {"box": [1.1, 0.5, 12.05], "at": [0, -9.05, 4.8], "colour": "#eceef0"}
+    ],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d3d2cf", "body_color": "#0c0c0e", "ribs": 7},
+   "material": "hard plastic with a turned aluminium disc",
+   "colour": "#0c0c0e",
+   "finish": "body half gloss black; disc bright aluminium with fine turned rings that give an hourglass highlight",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.43 degrees apart; the ridge with the pointer is narrower and stands out further.",
+    "Each flute ends in a shallow round scoop in the upper side of the skirt, about 1 mm deep, that reaches from ridge to ridge and shines brighter than the body.",
+    "White line from the disc over the pointer ridge and down its side.",
+    "Rings on the disc about 0.3 mm apart, the disc lies about 0.4 mm below the black rim."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 3, "how": "first to last printed dot"}},
+   "mount": "pushed on the shaft of the pot; washer and nut on the panel show under the skirt",
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "plan with ridges and flutes", "pdf_page": 4},
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "side outline", "pdf_page": 5},
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L06",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-06.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "from above",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up with a draft from the lower to the upper radii and round its upper edge.",
+    "Sink the disc and give it a circular brushed normal map.",
+    "Inlay the white line."
+   ],
+   "unknown": ["shaft bore", "underside"],
+   "used_for": ["master.level", "master.booth", "cue.mix", "cue.level", "filter.resonance"]
+  },
+  {
+   "id": "knob_gain",
+   "name": "GAIN knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 15.84, "c": "drw", "src": "TOP_D+FRONT_D", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 17.4, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "above the panel"},
+    "top_dia": {"v": 8.1, "c": "photo", "src": "TOP+L13+TOP_D", "tol": 0.3, "how": "aluminium disc"}
+   },
+   "dims": {
+    "ridge_r_low": {"v": 6.83, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_r_top": {"v": 6.51, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "ridge_half_deg": {"v": 7.8, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "pointer_ridge_r_low": {"v": 7.19, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_r_top": {"v": 7.14, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "pointer_ridge_half_deg": {"v": 7.8, "c": "drw", "src": "TOP_D", "tol": 0.5},
+    "flute_r_low": {"v": 5.68, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "axis to the bottom of a flute"},
+    "flute_r_top": {"v": 5.5, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "skirt_low": {"v": 1.5, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower edge of the skirt above the panel"},
+    "body_foot": {"v": 4.9, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "where the fluted body meets the skirt"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "TOP+L13", "tol": 0.15, "how": "white line"},
+    "opening_dia": {"v": 7.2, "c": "est", "src": null, "tol": 0.6, "how": "M7 bush of a usual pot, hidden by the nut"},
+    "disc_below_rim": {"v": 0.4, "c": "photo", "src": "L06+L12+L13", "tol": 0.25, "how": "heights of the disc from three solved close-ups: 17.4 large, 17.2 EQ, 16.45 medium, 16.9 GAIN"},
+    "nut_dia": {"v": 12.0, "c": "photo", "src": "FRONT", "tol": 1.5, "how": "steel washer and nut seen under the skirt"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [12, 1.0], "colour": "#8f9094", "metal": true},
+     {"cyl": [9, 1.8], "colour": "#0a0a0b"},
+     {"rz": [[0, 1.5], [7.92, 1.5], [7.85, 4.02], [7.6, 4.44], [5.19, 4.9], [0, 4.9]]},
+     {"ball": 7.13, "at": [3.333, -6.922, 7.21], "cut": true},
+     {"ball": 7.13, "at": [7.49, -1.71, 7.21], "cut": true},
+     {"ball": 7.13, "at": [6.006, 4.79, 7.21], "cut": true},
+     {"ball": 7.13, "at": [0.0, 7.682, 7.21], "cut": true},
+     {"ball": 7.13, "at": [-6.006, 4.79, 7.21], "cut": true},
+     {"ball": 7.13, "at": [-7.49, -1.71, 7.21], "cut": true},
+     {"ball": 7.13, "at": [-3.333, -6.922, 7.21], "cut": true},
+     {
+      "xy": [
+       [-0.972, -7.099], [-0.487, -7.148], [0.0, -7.165], [0.487, -7.148], [0.972, -7.099], [1.199, -6.561], [1.405, -6.125], [1.6, -5.778], [1.794, -5.509], [1.994, -5.306],
+       [2.204, -5.154], [2.425, -5.036], [2.655, -4.936], [2.901, -4.86], [3.172, -4.813], [3.474, -4.79], [3.811, -4.789], [4.187, -4.804], [4.602, -4.828], [4.92, -4.504],
+       [5.215, -4.159], [5.486, -3.794], [5.731, -3.412], [5.594, -3.001], [5.488, -2.636], [5.416, -2.31], [5.379, -2.015], [5.375, -1.744], [5.401, -1.489], [5.45, -1.244],
+       [5.512, -1.002], [5.599, -0.761], [5.72, -0.519], [5.882, -0.269], [6.088, -0.007], [6.342, 0.277], [6.644, 0.588], [6.589, 1.038], [6.503, 1.484], [6.387, 1.923],
+       [6.241, 2.353], [5.834, 2.502], [5.482, 2.647], [5.183, 2.795], [4.929, 2.949], [4.714, 3.115], [4.532, 3.294], [4.37, 3.485], [4.22, 3.685], [4.086, 3.903],
+       [3.972, 4.149], [3.878, 4.431], [3.801, 4.756], [3.738, 5.131], [3.683, 5.561], [3.296, 5.799], [2.894, 6.009], [2.479, 6.192], [2.052, 6.347], [1.681, 6.121],
+       [1.348, 5.937], [1.046, 5.794], [0.767, 5.692], [0.504, 5.628], [0.25, 5.597], [0.0, 5.59], [-0.25, 5.597], [-0.504, 5.628], [-0.767, 5.692], [-1.046, 5.794],
+       [-1.348, 5.937], [-1.681, 6.121], [-2.052, 6.347], [-2.479, 6.192], [-2.894, 6.009], [-3.296, 5.799], [-3.683, 5.561], [-3.738, 5.131], [-3.801, 4.756],
+       [-3.878, 4.431], [-3.972, 4.149], [-4.086, 3.903], [-4.22, 3.685], [-4.37, 3.485], [-4.532, 3.294], [-4.714, 3.115], [-4.929, 2.949], [-5.183, 2.795], [-5.482, 2.647],
+       [-5.834, 2.502], [-6.241, 2.353], [-6.387, 1.923], [-6.503, 1.484], [-6.589, 1.038], [-6.644, 0.588], [-6.342, 0.277], [-6.088, -0.007], [-5.882, -0.269],
+       [-5.72, -0.519], [-5.599, -0.761], [-5.512, -1.002], [-5.45, -1.244], [-5.401, -1.489], [-5.375, -1.744], [-5.379, -2.015], [-5.416, -2.31], [-5.488, -2.636],
+       [-5.594, -3.001], [-5.731, -3.412], [-5.486, -3.794], [-5.215, -4.159], [-4.92, -4.504], [-4.602, -4.828], [-4.187, -4.804], [-3.811, -4.789], [-3.474, -4.79],
+       [-3.172, -4.813], [-2.901, -4.86], [-2.655, -4.936], [-2.425, -5.036], [-2.204, -5.154], [-1.994, -5.306], [-1.794, -5.509], [-1.6, -5.778], [-1.405, -6.125],
+       [-1.199, -6.561]
+      ],
+      "h": 15.3,
+      "at": [0, 0, 2.1],
+      "round": 0.35
+     },
+     {"cyl": [8.5, 1.4], "at": [0, 0, 16.8], "cut": true},
+     {"cyl": [8.1, 0.4], "at": [0, 0, 16.6], "colour": "#d3d2cf", "metal": true},
+     {"box": [1.1, 3.21, 0.35], "at": [0, -5.65, 17.1], "colour": "#eceef0"},
+     {"box": [1.1, 0.5, 12.5], "at": [0, -7.0, 4.9], "colour": "#eceef0"}
+    ],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d3d2cf", "body_color": "#0c0c0e", "ribs": 7},
+   "material": "hard plastic with a turned aluminium disc",
+   "colour": "#0c0c0e",
+   "finish": "body half gloss black; disc bright aluminium with fine turned rings that give an hourglass highlight",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.43 degrees apart; the ridge with the pointer is narrower and stands out further.",
+    "Each flute ends in a shallow round scoop in the upper side of the skirt, about 1 mm deep, that reaches from ridge to ridge and shines brighter than the body.",
+    "White line from the disc over the pointer ridge and down its side.",
+    "Rings on the disc about 0.3 mm apart, the disc lies about 0.4 mm below the black rim."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 3, "how": "first to last printed dot"}},
+   "mount": "pushed on the shaft of the pot; washer and nut on the panel show under the skirt",
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "plan with ridges and flutes", "pdf_page": 4},
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "side outline", "pdf_page": 5},
+    {
+     "source": "L06",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-06.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "from above",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_METER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/11_Headliner_R2_Rotary_DJ_Mixer_Test-104375.JPG",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up with a draft from the lower to the upper radii and round its upper edge.",
+    "Sink the disc and give it a circular brushed normal map.",
+    "Inlay the white line."
+   ],
+   "unknown": ["shaft bore", "underside"],
+   "used_for": ["channel_1.gain", "channel_2.gain", "channel_3.gain", "channel_4.gain"]
+  },
+  {
+   "id": "push_cap",
+   "name": "Push cap (input, CUE, SPLIT, FILTER)",
+   "kind": "button",
+   "count": 14,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "body"},
+    "h": {
+     "v": 4.5,
+     "c": "photo",
+     "src": "L12+L09",
+     "tol": 0.3,
+     "how": "above the panel, not pressed: height sweep on two solved photos; the R4 front drawing shows 3.8, the R2 drawing of the same spare cap 4.67"
+    }
+   },
+   "dims": {
+    "top_dia": {"v": 6.15, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "flat end"},
+    "opening_dia": {"v": 7.5, "c": "drw", "src": "TOP_D", "tol": 0.1},
+    "h_pressed": {"v": 2.1, "c": "photo", "src": "L12+L06", "tol": 0.4, "how": "caps whose light is on"}
+   },
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -1.5], [3.5, -1.5], [3.5, 3.8], [3.4, 4.2], [3.08, 4.5], [0, 4.5]],
+    "base": "top face of the case",
+    "c": "photo",
+    "src": "TOP_D+L12",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "round cap", "cap_color": "#111113"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "half gloss, flat end with a rounded edge",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 2.4, "c": "photo", "src": "L12+L06", "tol": 0.5, "how": "locks in the lower position"}},
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "body, flat end and hole", "pdf_page": 4},
+    {
+     "source": "L12",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-12.jpg",
+     "shows": "in place",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L06",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-06.jpg",
+     "shows": "in place",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "SPLIT cap close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {
+     "source": "R2_METER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/11_Headliner_R2_Rotary_DJ_Mixer_Test-104375.JPG",
+     "shows": "input cap close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Turn the outline."],
+   "used_for": [
+    "channel_1.input",
+    "channel_1.cue",
+    "channel_1.filter",
+    "channel_2.input",
+    "channel_2.cue",
+    "channel_2.filter",
+    "channel_3.input",
+    "channel_3.cue",
+    "channel_3.filter",
+    "channel_4.input",
+    "channel_4.cue",
+    "channel_4.filter",
+    "cue.split",
+    "filter.mode"
+   ]
+  },
+  {
+   "id": "led_blue",
+   "name": "Blue LED, 3 mm",
+   "kind": "led",
+   "count": 10,
+   "size": {"dia": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.1}, "h": {"v": 3.0, "c": "drw", "src": "FRONT_D", "tol": 0.4, "how": "top of the dome above the panel"}},
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "TOP_D", "tol": 0.1}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.0], [1.5, -2.0], [1.5, 1.5], [1.41, 2.0], [1.15, 2.47], [0.75, 2.8], [0.3, 2.97], [0, 3.0]],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#2a3cff"},
+   "material": "clear tinted epoxy",
+   "colour": "#2c86b8",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#2a3cff", "where": "whole dome, brightest at its foot, faint glow on the panel", "off": "tinted #2c86b8"},
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "place and size", "pdf_page": 4},
+    {
+     "source": "L12",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-12.jpg",
+     "shows": "lit, close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "side outline",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "unlit, side outline",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Cylinder with a half ball on top."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "channel_1.input_led",
+    "channel_1.filter_led",
+    "channel_2.input_led",
+    "channel_2.filter_led",
+    "channel_3.input_led",
+    "channel_3.filter_led",
+    "channel_4.input_led",
+    "channel_4.filter_led",
+    "filter.low_led",
+    "filter.high_led"
+   ]
+  },
+  {
+   "id": "led_yellow",
+   "name": "Amber LED, 3 mm",
+   "kind": "led",
+   "count": 5,
+   "size": {"dia": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.1}, "h": {"v": 3.0, "c": "drw", "src": "FRONT_D", "tol": 0.4, "how": "top of the dome above the panel"}},
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "TOP_D", "tol": 0.1}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.0], [1.5, -2.0], [1.5, 1.5], [1.41, 2.0], [1.15, 2.47], [0.75, 2.8], [0.3, 2.97], [0, 3.0]],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#ffb400"},
+   "material": "clear tinted epoxy",
+   "colour": "#a8b02a",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#ffb400", "where": "whole dome, brightest at its foot, faint glow on the panel", "off": "tinted #a8b02a"},
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "place and size", "pdf_page": 4},
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "SPLIT light, lit",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L12",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-12.jpg",
+     "shows": "CUE lights",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "unlit dome close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Cylinder with a half ball on top."],
+   "standard_part": "led_3mm",
+   "used_for": ["channel_1.cue_led", "channel_2.cue_led", "channel_3.cue_led", "channel_4.cue_led", "cue.split_led"]
+  },
+  {
+   "id": "led_red",
+   "name": "Red LED, 3 mm",
+   "kind": "led",
+   "count": 4,
+   "size": {"dia": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.1}, "h": {"v": 3.0, "c": "drw", "src": "FRONT_D", "tol": 0.4, "how": "top of the dome above the panel"}},
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "TOP_D", "tol": 0.1}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.0], [1.5, -2.0], [1.5, 1.5], [1.41, 2.0], [1.15, 2.47], [0.75, 2.8], [0.3, 2.97], [0, 3.0]],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#ff2418"},
+   "material": "clear tinted epoxy",
+   "colour": "#9c1418",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#ff2418", "where": "whole dome, brightest at its foot, faint glow on the panel", "off": "tinted #9c1418"},
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "place and size", "pdf_page": 4},
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "PEAK light",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "PEAK close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {
+     "source": "L06",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-06.jpg",
+     "shows": "PEAK in place",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Cylinder with a half ball on top."],
+   "standard_part": "led_3mm",
+   "used_for": ["channel_1.peak_led", "channel_2.peak_led", "channel_3.peak_led", "channel_4.peak_led"]
+  },
+  {
+   "id": "led_green",
+   "name": "Power LED, yellow-green, 3 mm",
+   "kind": "led",
+   "count": 1,
+   "size": {"dia": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.1}, "h": {"v": 3.0, "c": "drw", "src": "FRONT_D", "tol": 0.4, "how": "top of the dome above the panel"}},
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "TOP_D", "tol": 0.1}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.0], [1.5, -2.0], [1.5, 1.5], [1.41, 2.0], [1.15, 2.47], [0.75, 2.8], [0.3, 2.97], [0, 3.0]],
+    "base": "top face of the case",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#c8f000"},
+   "material": "clear tinted epoxy",
+   "colour": "#5f9a52",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#c8f000", "where": "whole dome, brightest at its foot, faint glow on the panel", "off": "tinted #5f9a52"},
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "place and size", "pdf_page": 4},
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "lit",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "lit",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "unlit dome close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Cylinder with a half ball on top."],
+   "standard_part": "led_3mm",
+   "used_for": ["power_led"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Meter slot with its dark walls",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 4.2, "c": "photo", "src": "L13+TOP", "tol": 0.3, "how": "4.2 in the close-up, 4.5 from above"},
+    "d": {"v": 54.5, "c": "photo", "src": "TOP+L13", "tol": 0.4},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.1, "how": "level with the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 4.2, "c": "photo", "src": "L13+TOP", "tol": 0.3},
+    "opening_d": {"v": 54.5, "c": "photo", "src": "TOP", "tol": 0.4},
+    "bars_below_face": {"v": 2.0, "c": "photo", "src": "L13+TOP", "tol": 0.5, "how": "the bars shift 1 mm sideways between the two pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [4.16, 54.46, 2.9], "at": [0, 0, -2.88]}, {"box": [3.7, 54.0, 4], "at": [0, 0, -2.12], "cut": true}],
+    "base": "top face of the case",
+    "c": "photo",
+    "src": "TOP+L13",
+    "tol": 0.4
+   },
+   "look": {"type": "display"},
+   "material": "dark plastic holder of the light bars",
+   "colour": "#17191a",
+   "finish": "dark, half gloss: its walls and the floor beside the bars pick up a dim glow in the colour of the lit bars, brightest as a thin line at the upper edges",
+   "references": [
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "lit, close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "outline",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "unlit bars close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {
+     "source": "R2_METER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/11_Headliner_R2_Rotary_DJ_Mixer_Test-104375.JPG",
+     "shows": "lit, close up",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Slot in the panel with dark walls; the 12 bars lie on its floor, 2 mm below the panel."],
+   "unknown": ["whether a clear cover lies over the bars"],
+   "used_for": ["meter_window_left", "meter_window_right"]
+  },
+  {
+   "id": "bar_red",
+   "name": "Meter bar, red",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 1.72, "c": "photo", "src": "L13", "tol": 0.12},
+    "d": {"v": 4.15, "c": "photo", "src": "L13", "tol": 0.1, "how": "pitch 4.3 with a dark gap of 0.15"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.1, "how": "flat light field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [1.72, 4.15, 0.12], "at": [0, 0, -2.12], "glow": 1.0, "colour": "#ff3a28"}],
+    "base": "top face of the case; the bar lies on the floor of the meter slot, its light face 2 mm below the top face",
+    "c": "photo",
+    "src": "TOP+L13",
+    "tol": 0.2
+   },
+   "look": {"type": "led", "light": "#ff3a28"},
+   "material": "light bar",
+   "colour": "#ff3a28",
+   "finish": "even glow, thin dark gap between two bars",
+   "light": {"colour": "#ff3a28", "where": "whole bar", "off": "#4b4b4e"},
+   "references": [
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "all twelve",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_METER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/11_Headliner_R2_Rotary_DJ_Mixer_Test-104375.JPG",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "unlit: mid grey",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Flat glowing bar."],
+   "used_for": ["meter_left.01", "meter_left.02", "meter_right.01", "meter_right.02"]
+  },
+  {
+   "id": "bar_amber",
+   "name": "Meter bar, amber",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "w": {"v": 1.72, "c": "photo", "src": "L13", "tol": 0.12},
+    "d": {"v": 4.15, "c": "photo", "src": "L13", "tol": 0.1, "how": "pitch 4.3 with a dark gap of 0.15"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.1, "how": "flat light field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [1.72, 4.15, 0.12], "at": [0, 0, -2.12], "glow": 1.0, "colour": "#ffb020"}],
+    "base": "top face of the case; the bar lies on the floor of the meter slot, its light face 2 mm below the top face",
+    "c": "photo",
+    "src": "TOP+L13",
+    "tol": 0.2
+   },
+   "look": {"type": "led", "light": "#ffb020"},
+   "material": "light bar",
+   "colour": "#ffb020",
+   "finish": "even glow, thin dark gap between two bars",
+   "light": {"colour": "#ffb020", "where": "whole bar", "off": "#4b4b4e"},
+   "references": [
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "all twelve",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_METER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/11_Headliner_R2_Rotary_DJ_Mixer_Test-104375.JPG",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "unlit: mid grey",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Flat glowing bar."],
+   "used_for": ["meter_left.03", "meter_left.04", "meter_left.05", "meter_right.03", "meter_right.04", "meter_right.05"]
+  },
+  {
+   "id": "bar_green",
+   "name": "Meter bar, yellow-green",
+   "kind": "led",
+   "count": 14,
+   "size": {
+    "w": {"v": 1.72, "c": "photo", "src": "L13", "tol": 0.12},
+    "d": {"v": 4.15, "c": "photo", "src": "L13", "tol": 0.1, "how": "pitch 4.3 with a dark gap of 0.15"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.1, "how": "flat light field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [1.72, 4.15, 0.12], "at": [0, 0, -2.12], "glow": 1.0, "colour": "#e2f53a"}],
+    "base": "top face of the case; the bar lies on the floor of the meter slot, its light face 2 mm below the top face",
+    "c": "photo",
+    "src": "TOP+L13",
+    "tol": 0.2
+   },
+   "look": {"type": "led", "light": "#e2f53a"},
+   "material": "light bar",
+   "colour": "#e2f53a",
+   "finish": "even glow, thin dark gap between two bars",
+   "light": {"colour": "#e2f53a", "where": "whole bar", "off": "#4b4b4e"},
+   "references": [
+    {
+     "source": "L13",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-13.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "all twelve",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_METER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/11_Headliner_R2_Rotary_DJ_Mixer_Test-104375.JPG",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {
+     "source": "R2_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/08_Headliner_R2_Rotary_DJ_Mixer_Test-104372.JPG",
+     "shows": "unlit: mid grey",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Flat glowing bar."],
+   "used_for": [
+    "meter_left.06",
+    "meter_left.07",
+    "meter_left.08",
+    "meter_left.09",
+    "meter_left.10",
+    "meter_left.11",
+    "meter_left.12",
+    "meter_right.06",
+    "meter_right.07",
+    "meter_right.08",
+    "meter_right.09",
+    "meter_right.10",
+    "meter_right.11",
+    "meter_right.12"
+   ]
+  },
+  {
+   "id": "gain_stop",
+   "name": "Small tab in front of each GAIN knob",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 2.6, "c": "photo", "src": "TOP+L06", "tol": 0.4},
+    "d": {"v": 1.0, "c": "photo", "src": "TOP+L06", "tol": 0.3},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "seen low between the scale and the word GAIN"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [2.6, 1.0, 1.0], "bevel": 0.2}], "base": "top face of the case", "c": "photo", "src": "TOP+L06", "tol": 0.4},
+   "look": {"type": "other"},
+   "material": "metal tab of the pot (est)",
+   "colour": "#5a5b5e",
+   "finish": "half gloss grey",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "from above",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L06",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-06.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Small block half under the skirt."],
+   "unknown": ["what it is"],
+   "used_for": ["gain_stop_1", "gain_stop_2", "gain_stop_3", "gain_stop_4"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Screw of the top",
+   "kind": "screw",
+   "count": 6,
+   "size": {"dia": {"v": 5.7, "c": "drw", "src": "TOP_D", "tol": 0.1}, "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.4, "how": "countersunk, about level"}},
+   "dims": {"recess": {"v": 2.9, "c": "photo", "src": "L10+REAR", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.85, 0], [2.85, 0.1], [2.55, 0.2], [0, 0.2]]},
+     {"box": [2.9, 0.696, 1.4], "at": [0, 0, 0.07], "cut": true},
+     {"box": [0.696, 2.9, 1.4], "at": [0, 0, 0.07], "cut": true}
+    ],
+    "base": "face it is screwed to",
+    "c": "drw",
+    "src": "TOP_D",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black zinc, half gloss, cross recess",
+   "references": [
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "all six", "pdf_page": 4},
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "all six",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L06",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-06.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-01.jpg",
+     "shows": "in place",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Turn the head and cut the cross recess."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": ["panel_screw_1", "panel_screw_2", "panel_screw_3", "panel_screw_4", "panel_screw_5", "panel_screw_6"]
+  },
+  {
+   "id": "wall_screw",
+   "name": "Screw near the lower edge of the front and rear wall",
+   "kind": "screw",
+   "count": 9,
+   "size": {"dia": {"v": 5.9, "c": "drw", "src": "FRONT_D+REAR_D", "tol": 0.1}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "countersunk, about level"}},
+   "dims": {"recess": {"v": 2.9, "c": "photo", "src": "L10+REAR", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.95, 0], [2.95, 0.15], [2.65, 0.3], [0, 0.3]]},
+     {"box": [2.9, 0.696, 1.4], "at": [0, 0, 0.105], "cut": true},
+     {"box": [0.696, 2.9, 1.4], "at": [0, 0, 0.105], "cut": true}
+    ],
+    "base": "face it is screwed to",
+    "c": "drw",
+    "src": "FRONT_D+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black zinc, half gloss, cross recess",
+   "references": [
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "middle of the rear, close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "three",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "three",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "front right",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Turn the head and cut the cross recess."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": [
+    "front_board_screw_1",
+    "front_board_screw_2",
+    "front_board_screw_3",
+    "front_low_screw_1",
+    "front_low_screw_2",
+    "front_low_screw_3",
+    "rear_low_screw_1",
+    "rear_low_screw_2",
+    "rear_low_screw_3"
+   ]
+  },
+  {
+   "id": "socket_screw",
+   "name": "Screw beside a socket",
+   "kind": "screw",
+   "count": 18,
+   "size": {"dia": {"v": 4.96, "c": "drw", "src": "REAR_D", "tol": 0.1}, "h": {"v": 1.7, "c": "est", "src": null, "tol": 0.4, "how": "pan head"}},
+   "dims": {"recess": {"v": 2.9, "c": "photo", "src": "L10+REAR", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.48, 0], [2.48, 0.765], [1.984, 1.394], [1.116, 1.7], [0, 1.7]]},
+     {"box": [2.9, 0.696, 1.4], "at": [0, 0, 0.595], "cut": true},
+     {"box": [0.696, 2.9, 1.4], "at": [0, 0, 0.595], "cut": true}
+    ],
+    "base": "face it is screwed to",
+    "c": "drw",
+    "src": "REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black zinc, half gloss, cross recess",
+   "references": [
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "all",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Turn the head and cut the cross recess."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "front_mic_screw_1",
+    "front_mic_screw_2",
+    "rear_booth_r_screw_1",
+    "rear_booth_r_screw_2",
+    "rear_booth_l_screw_1",
+    "rear_booth_l_screw_2",
+    "rear_master_r_screw_1",
+    "rear_master_r_screw_2",
+    "rear_master_l_screw_1",
+    "rear_master_l_screw_2",
+    "rear_mic_1_screw_1",
+    "rear_mic_1_screw_2",
+    "rear_rca_screw_1",
+    "rear_rca_screw_2",
+    "rear_rca_screw_3",
+    "rear_rca_screw_4",
+    "rear_rca_screw_5",
+    "rear_rca_screw_6"
+   ]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR output socket, male",
+   "kind": "socket",
+   "count": 4,
+   "size": {"dia": {"v": 22.5, "c": "drw", "src": "REAR_D", "tol": 0.1}, "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "ring a little in front of the wall"}},
+   "dims": {
+    "ring_dia": {"v": 21.8, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "mouth_dia": {"v": 17.0, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "pin_dia": {"v": 2.0, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "pins_from_centre": {"v": 3.85, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "two beside the middle, the third 3.8 below it"},
+    "depth": {"v": 12.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of a male XLR"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.5, -1], [11.25, -1], [11.25, 0.4], [10.9, 0.8], [8.9, 0.8], [8.5, 0.5], [8.5, -1]]},
+     {"cyl": [17.0, 0.3], "at": [0, 0, -12], "colour": "#050506"},
+     {"box": [5.2, 0.5, 0.3], "at": [0, -8.6, 0.55], "colour": "#b9b4a4", "metal": true},
+     {"cyl": [2.0, 9.5], "at": [-3.85, 0, -11.8], "colour": "#dcc890", "metal": true, "bevel": 0.6},
+     {"cyl": [2.0, 9.5], "at": [3.85, 0, -11.8], "colour": "#dcc890", "metal": true, "bevel": 0.6},
+     {"cyl": [2.0, 9.5], "at": [0, 3.8, -11.8], "colour": "#dcc890", "metal": true, "bevel": 0.6}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-coloured pins",
+   "colour": "#1a1a1d",
+   "finish": "fine grain, half matt",
+   "detail": [
+    "The ring bulges slightly toward its two screws, upper left and lower right.",
+    "A notch in the mouth at the upper right, a thin metal latch edge at the top, a small raised mark at the bottom."
+   ],
+   "references": [
+    {"source": "REAR_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "rings, pins and notch", "pdf_page": 6},
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "four sockets straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "close up from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Turn the ring.", "Sink the mouth and stand three pins in it.", "Cut the notch at the upper right."],
+   "standard_part": "xlr_male_pcb_neutrik_b",
+   "used_for": ["rear.booth_r_xlr", "rear.booth_l_xlr", "rear.master_r_xlr", "rear.master_l_xlr"]
+  },
+  {
+   "id": "combo",
+   "name": "Combo socket (XLR and 6.3 mm)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 21.6, "c": "photo", "src": "REAR+FRONT", "tol": 0.3, "how": "outer ring"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "ring a little in front of the wall"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "ring a little in front of the wall"}
+   },
+   "dims": {
+    "gap_dia": {"v": 19.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "inner edge of the outer ring"},
+    "insert_dia": {"v": 15.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.3},
+    "jack_dia": {"v": 6.4, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "middle opening"},
+    "depth": {"v": 10.0, "c": "est", "src": null, "tol": 2, "how": "usual depth of the ring gap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.8, -1], [10.8, -1], [10.8, 0.5], [10.5, 0.8], [10.1, 0.8], [9.8, 0.5], [9.8, -1]]},
+     {"cyl": [19.6, 0.3], "at": [0, 0, -10], "colour": "#040405"},
+     {"cyl": [15.6, 10.2], "at": [0, 0, -9.8], "bevel": 0.3, "colour": "#26272b"},
+     {
+      "xy": [
+       [-5.4, -0.9], [-5.0, -1.3], [-3.2, -1.3], [-2.4, -2.6], [-1.0, -3.2], [1.0, -3.2], [2.4, -2.6], [3.2, -1.3], [5.0, -1.3], [5.4, -0.9], [5.4, 0.7], [5.0, 1.2],
+       [3.6, 1.3], [1.6, 3.2], [1.3, 4.9], [0.7, 5.6], [-0.7, 5.6], [-1.3, 4.9], [-1.6, 3.2], [-3.6, 1.3], [-5.0, 1.2], [-5.4, 0.7]
+      ],
+      "h": 9,
+      "at": [0, 0, -7.5],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-5.4, -0.9], [-5.0, -1.3], [-3.2, -1.3], [-2.4, -2.6], [-1.0, -3.2], [1.0, -3.2], [2.4, -2.6], [3.2, -1.3], [5.0, -1.3], [5.4, -0.9], [5.4, 0.7], [5.0, 1.2],
+       [3.6, 1.3], [1.6, 3.2], [1.3, 4.9], [0.7, 5.6], [-0.7, 5.6], [-1.3, 4.9], [-1.6, 3.2], [-3.6, 1.3], [-5.0, 1.2], [-5.4, 0.7]
+      ],
+      "h": 0.3,
+      "at": [0, 0, -7.5],
+      "colour": "#030304"
+     },
+     {"box": [10, 2.6, 1.4], "at": [0, -9.0, -0.6], "colour": "#0a0a0b"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "black plastic",
+   "colour": "#1a1a1d",
+   "finish": "fine grain, half matt",
+   "detail": ["Black release tab across the ring at the top.", "The opening is a 6.3 mm hole with three slots for the XLR pins: left, right and below."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Ring, sunk gap, insert, then cut the opening with its three slots."],
+   "standard_part": "xlr_combo_neutrik_ncj",
+   "used_for": ["front.mic_2", "rear.mic_1"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right)",
+   "kind": "socket",
+   "count": 10,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "black foot on the wall"},
+    "protrude": {"v": 6.6, "c": "drw", "src": "TOP_D", "tol": 0.4, "how": "end behind the wall"}
+   },
+   "dims": {
+    "shoulder_dia": {"v": 9.8, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "insert_dia": {"v": 5.6, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "hole_dia": {"v": 3.6, "c": "drw", "src": "REAR_D", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [11.0, 0.8], "colour": "#0b0b0d", "bevel": 0.2},
+     {"cyl": [9.8, 3.2], "colour": "#0b0b0d", "bevel": 0.4},
+     {"cyl": [8.3, 6.6], "colour": "#cfcdc8", "metal": true, "bevel": 0.6},
+     {"cyl": [6.3, 1.0], "at": [0, 0, 6.0], "cut": true},
+     {"cyl": [6.3, 0.5], "at": [0, 0, 5.9], "colour": "#d8301c"},
+     {"cyl": [3.6, 3.0], "at": [0, 0, 3.6], "cut": true},
+     {"cyl": [3.6, 0.2], "at": [0, 0, 3.6], "colour": "#6b6a64", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "REAR_D+TOP_D",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel-plated barrel, plastic insert, black plastic foot",
+   "colour": "#0b0b0d",
+   "finish": "foot black, barrel bright nickel, insert half gloss #d8301c",
+   "references": [
+    {"source": "REAR_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "rings", "pdf_page": 6},
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Turn foot, shoulder and barrel.", "Set the coloured insert a little below the lip and bore the hole."],
+   "standard_part": "rca_jack_pcb_2x2_switchcraft_pjras2x2s01",
+   "used_for": [
+    "rear.ch1_phono_r",
+    "rear.ch1_line_r",
+    "rear.ch2_line_r",
+    "rear.ch2_phono_r",
+    "rear.booth_r",
+    "rear.rec_r",
+    "rear.master_r",
+    "rear.ch3_phono_r",
+    "rear.ch3_line_r",
+    "rear.ch4_phono_r"
+   ]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left)",
+   "kind": "socket",
+   "count": 10,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "black foot on the wall"},
+    "protrude": {"v": 6.6, "c": "drw", "src": "TOP_D", "tol": 0.4, "how": "end behind the wall"}
+   },
+   "dims": {
+    "shoulder_dia": {"v": 9.8, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "insert_dia": {"v": 5.6, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "hole_dia": {"v": 3.6, "c": "drw", "src": "REAR_D", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [11.0, 0.8], "colour": "#0b0b0d", "bevel": 0.2},
+     {"cyl": [9.8, 3.2], "colour": "#0b0b0d", "bevel": 0.4},
+     {"cyl": [8.3, 6.6], "colour": "#cfcdc8", "metal": true, "bevel": 0.6},
+     {"cyl": [6.3, 1.0], "at": [0, 0, 6.0], "cut": true},
+     {"cyl": [6.3, 0.5], "at": [0, 0, 5.9], "colour": "#f0efec"},
+     {"cyl": [3.6, 3.0], "at": [0, 0, 3.6], "cut": true},
+     {"cyl": [3.6, 0.2], "at": [0, 0, 3.6], "colour": "#6b6a64", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "REAR_D+TOP_D",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated barrel, plastic insert, black plastic foot",
+   "colour": "#0b0b0d",
+   "finish": "foot black, barrel bright nickel, insert half gloss #f0efec",
+   "references": [
+    {"source": "REAR_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "rings", "pdf_page": 6},
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Turn foot, shoulder and barrel.", "Set the coloured insert a little below the lip and bore the hole."],
+   "standard_part": "rca_jack_pcb_2x2_switchcraft_pjras2x2s01",
+   "used_for": [
+    "rear.ch1_phono_l",
+    "rear.ch1_line_l",
+    "rear.ch2_line_l",
+    "rear.ch2_phono_l",
+    "rear.booth_l",
+    "rear.rec_l",
+    "rear.master_l",
+    "rear.ch3_phono_l",
+    "rear.ch3_line_l",
+    "rear.ch4_phono_l"
+   ]
+  },
+  {
+   "id": "line_switch",
+   "name": "Phono / line switch",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 6.35, "c": "photo", "src": "REAR", "tol": 0.2},
+    "hgt": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.2},
+    "protrude": {"v": 3.2, "c": "photo", "src": "L10", "tol": 1.0, "how": "face in front of the wall"},
+    "h": {"v": 3.2, "c": "photo", "src": "L10", "tol": 1.0, "how": "face in front of the wall"}
+   },
+   "dims": {"gap": {"v": 0.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "dark gap round the cap"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [7.15, 7.2, 0.05], "colour": "#040405", "r": 0.3}, {"box": [6.35, 6.4, 3.2], "r": 0.4, "bevel": 0.3}],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+L10",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "push"},
+   "material": "plastic",
+   "colour": "#7c8683",
+   "finish": "half matt grey; looks light grey in the bright studio picture and dark grey-green in the dark one",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "usual locking push switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "from the side, close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    }
+   ],
+   "build": ["Square cap in a slightly larger hole."],
+   "unknown": ["true shade of grey", "travel"],
+   "used_for": ["rear.phono_line_1", "rear.phono_line_2", "rear.phono_line_3", "rear.phono_line_4"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "knurled head"},
+    "protrude": {"v": 6.8, "c": "drw", "src": "TOP_D", "tol": 0.6, "how": "end behind the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [4.0, 2.0], "colour": "#a8873f", "metal": true},
+     {
+      "xy": [
+       [0.0, -4.0], [0.368, -3.732], [0.78, -3.923], [1.089, -3.589], [1.531, -3.696], [1.768, -3.307], [2.222, -3.326], [2.379, -2.899], [2.828, -2.828], [2.899, -2.379],
+       [3.326, -2.222], [3.307, -1.768], [3.696, -1.531], [3.589, -1.089], [3.923, -0.78], [3.732, -0.368], [4.0, -0.0], [3.732, 0.368], [3.923, 0.78], [3.589, 1.089],
+       [3.696, 1.531], [3.307, 1.768], [3.326, 2.222], [2.899, 2.379], [2.828, 2.828], [2.379, 2.899], [2.222, 3.326], [1.768, 3.307], [1.531, 3.696], [1.089, 3.589],
+       [0.78, 3.923], [0.368, 3.732], [0.0, 4.0], [-0.368, 3.732], [-0.78, 3.923], [-1.089, 3.589], [-1.531, 3.696], [-1.768, 3.307], [-2.222, 3.326], [-2.379, 2.899],
+       [-2.828, 2.828], [-2.899, 2.379], [-3.326, 2.222], [-3.307, 1.768], [-3.696, 1.531], [-3.589, 1.089], [-3.923, 0.78], [-3.732, 0.368], [-4.0, 0.0], [-3.732, -0.368],
+       [-3.923, -0.78], [-3.589, -1.089], [-3.696, -1.531], [-3.307, -1.768], [-3.326, -2.222], [-2.899, -2.379], [-2.828, -2.828], [-2.379, -2.899], [-2.222, -3.326],
+       [-1.768, -3.307], [-1.531, -3.696], [-1.089, -3.589], [-0.78, -3.923], [-0.368, -3.732]
+      ],
+      "h": 5.3,
+      "at": [0, 0, 1.5],
+      "round": 0.2
+     }
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+L10",
+    "tol": 0.5
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "brass",
+   "colour": "#c39a4e",
+   "finish": "bright turned face, straight knurl on the side",
+   "detail": ["The first R4 had both posts 0.4 to 7 mm further out: this place is the Mark2's."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "L10",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-Lifestyle-10.jpg",
+     "shows": "knurl from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Turn the head and give it about 32 fine teeth."],
+   "unknown": ["number of teeth"],
+   "used_for": ["rear.ground_a", "rear.ground_b"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "frame"},
+    "protrude": {"v": 7.2, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "end behind the wall"},
+    "h": {"v": 7.2, "c": "drw", "src": "TOP_D", "tol": 0.3}
+   },
+   "dims": {"frame_inner_dia": {"v": 20.0, "c": "drw", "src": "REAR_D", "tol": 0.1}, "cap_dia": {"v": 17.2, "c": "drw", "src": "REAR_D", "tol": 0.1}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [11.5, 0], [11.5, 0.5], [10.0, 2.0], [0, 2.0]]},
+     {"cyl": [17.6, 3], "at": [0, 0, 0.8], "cut": true},
+     {"cyl": [17.2, 6.4], "at": [0, 0, 0.8], "bevel": 0.8}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "REAR_D+TOP_D",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "round cap", "cap_color": "#0c0c0e"},
+   "material": "black plastic",
+   "colour": "#0d0d0f",
+   "finish": "frame half matt, cap gloss",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "usual locking power switch"}},
+   "references": [
+    {"source": "REAR_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "rings", "pdf_page": 6},
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "side outline", "pdf_page": 4},
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    }
+   ],
+   "build": ["Frame with a sloping edge, the round cap stands in it."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC input: 3-pin locking socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 12.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "nut"}, "protrude": {"v": 2.5, "c": "photo", "src": "L10+R2_REAR", "tol": 1.0}},
+   "dims": {
+    "shell_dia": {"v": 10.0, "c": "drw", "src": "REAR_D", "tol": 0.1},
+    "mouth_dia": {"v": 8.6, "c": "photo", "src": "REAR", "tol": 0.3},
+    "pin_dia": {"v": 1.1, "c": "photo", "src": "REAR", "tol": 0.2},
+    "pins_from_centre": {"v": 2.2, "c": "photo", "src": "REAR", "tol": 0.3},
+    "depth": {"v": 8.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.3, 0], [6, 0], [6, 1.2], [5.7, 1.5], [5.0, 1.5], [5.0, 2.3], [4.8, 2.5], [4.3, 2.5], [4.3, 0]]},
+     {"cyl": [8.6, 0.3], "at": [0, 0, -6], "colour": "#1a1814"},
+     {"cyl": [1.1, 5], "at": [-2.0, -1.0, -5.8], "colour": "#d9b469", "metal": true},
+     {"cyl": [1.1, 5], "at": [2.0, -1.0, -5.8], "colour": "#d9b469", "metal": true},
+     {"cyl": [1.1, 5], "at": [0.3, 2.0, -5.8], "colour": "#d9b469", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "mini_xlr"},
+   "material": "nickel-plated metal, gold-coloured pins",
+   "colour": "#d6d3cc",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-04.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {"source": "REAR_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "rings", "pdf_page": 6},
+    {
+     "source": "R2_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/DJ_B/Test/Headliner_R2_Rotary_DJ_Mixer_Test/06_Headliner_R2_Rotary_DJ_Mixer_Test-104408.JPG",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/headliner-r2-rotary-dj-mixer-test"
+    },
+    {"source": "SPEC", "url": "https://headliner-la.com/products/r4-mark2/", "shows": "product page with the picture"}
+   ],
+   "build": ["Turn nut and shell.", "Sink the mouth and stand three pins in it."],
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "Microphone volume knob (front)",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.8, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "ribbed foot"},
+    "protrude": {"v": 7.8, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "in front of the wall"},
+    "h": {"v": 7.8, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "in front of the wall"}
+   },
+   "dims": {
+    "end_dia": {"v": 7.6, "c": "photo", "src": "FRONT+LOW", "tol": 0.5},
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "FRONT", "tol": 0.2},
+    "pointer_l": {"v": 5.0, "c": "photo", "src": "FRONT", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.0, -4.9], [0.807, -4.579], [1.676, -4.604], [2.325, -4.027], [3.15, -3.754], [3.562, -2.989], [4.244, -2.45], [4.37, -1.59], [4.826, -0.851], [4.65, -0.0],
+       [4.826, 0.851], [4.37, 1.59], [4.244, 2.45], [3.562, 2.989], [3.15, 3.754], [2.325, 4.027], [1.676, 4.604], [0.807, 4.579], [0.0, 4.9], [-0.807, 4.579],
+       [-1.676, 4.604], [-2.325, 4.027], [-3.15, 3.754], [-3.562, 2.989], [-4.244, 2.45], [-4.37, 1.59], [-4.826, 0.851], [-4.65, 0.0], [-4.826, -0.851], [-4.37, -1.59],
+       [-4.244, -2.45], [-3.562, -2.989], [-3.15, -3.754], [-2.325, -4.027], [-1.676, -4.604], [-0.807, -4.579]
+      ],
+      "h": 6.6
+     },
+     {"rz": [[0, 6.4], [4.6, 6.4], [4.2, 7.4], [3.8, 7.8], [0, 7.8]]},
+     {"box": [1.3, 4.6, 0.12], "at": [0, -2.4, 7.75], "colour": "#eceef0"}
+    ],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+LOW",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "pointer ribbed", "cap_color": "#1a1b1e", "body_color": "#0e0e10"},
+   "material": "plastic",
+   "colour": "#0e0e10",
+   "finish": "half matt black, white line on the end",
+   "detail": ["About 18 fine ribs round the side."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 15, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "from the side",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-02.jpg",
+     "shows": "stands out at the front",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {"source": "TOP_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "length", "pdf_page": 4}
+   ],
+   "build": ["Ribbed cylinder with a bevelled end, white line from the edge to the middle."],
+   "unknown": ["number of ribs"],
+   "used_for": ["front.mic_2_volume"]
+  },
+  {
+   "id": "jack_63",
+   "name": "Headphone socket 6.3 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.2, "c": "photo", "src": "FRONT+LOW", "tol": 0.3, "how": "metal ring"},
+    "protrude": {"v": 1.2, "c": "photo", "src": "LOW", "tol": 0.4, "how": "ring in front of the wall"},
+    "h": {"v": 1.2, "c": "photo", "src": "LOW", "tol": 0.4, "how": "ring in front of the wall"}
+   },
+   "dims": {"hole_dia": {"v": 6.4, "c": "photo", "src": "FRONT+LOW", "tol": 0.2}, "depth": {"v": 14.0, "c": "est", "src": null, "tol": 2, "how": "a plug goes in 14 mm or more"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[3.2, 0], [4.6, 0], [4.6, 0.8], [4.2, 1.2], [3.4, 1.2], [3.2, 1.0], [3.2, 0]]}, {"cyl": [6.4, 0.1], "colour": "#030304"}],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+LOW",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_63"},
+   "material": "nickel-plated metal",
+   "colour": "#d2cfc6",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "from the side, close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "in place", "pdf_page": 5}
+   ],
+   "build": ["Turn the ring and leave the hole dark."],
+   "standard_part": "jack_6_35_thread_neutrik_nmj6hfd2",
+   "used_for": ["front.phones_63"]
+  },
+  {
+   "id": "jack_35",
+   "name": "Headphone socket 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.5, "c": "photo", "src": "FRONT+LOW", "tol": 0.3, "how": "metal ring"},
+    "protrude": {"v": 1.2, "c": "photo", "src": "LOW", "tol": 0.4, "how": "ring in front of the wall"},
+    "h": {"v": 1.2, "c": "photo", "src": "LOW", "tol": 0.4, "how": "ring in front of the wall"}
+   },
+   "dims": {"hole_dia": {"v": 3.6, "c": "photo", "src": "FRONT+LOW", "tol": 0.2}, "depth": {"v": 14.0, "c": "est", "src": null, "tol": 2, "how": "a plug goes in 14 mm or more"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[1.8, 0], [3.25, 0], [3.25, 0.8], [2.85, 1.2], [2.0, 1.2], [1.8, 1.0], [1.8, 0]]}, {"cyl": [3.6, 0.1], "colour": "#030304"}],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+LOW",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_35"},
+   "material": "nickel-plated metal",
+   "colour": "#d2cfc6",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-05.jpg",
+     "shows": "straight on",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://headliner-la.com/wp-content/uploads/2026/10/Headliner-R4-Mark2-03.jpg",
+     "shows": "from the side, close up",
+     "found_on": "https://headliner-la.com/products/r4-mark2/"
+    },
+    {"source": "FRONT_D", "url": "https://cdn.korn.eu/documents/product/285697_m.pdf", "shows": "in place", "pdf_page": 5}
+   ],
+   "build": ["Turn the ring and leave the hole dark."],
+   "standard_part": "jack_3_5_thread_lumberg_1503_09",
+   "used_for": ["front.phones_35"]
+  }
+ ]
+}

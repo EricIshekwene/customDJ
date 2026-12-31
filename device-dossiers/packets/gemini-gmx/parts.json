@@ -1,0 +1,2047 @@
+{
+ "schema": "parts/2.0",
+ "id": "gemini-gmx",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: rim, four walls and floor",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 514.0, "c": "pub", "src": "SPEC"},
+    "d": {
+     "v": 272.6,
+     "c": "photo",
+     "src": "TOP+B3+B5",
+     "tol": 0.7,
+     "how": "front edge of the case at the level of the top face: 272.3, 271.9 and 272.9; the published 281 includes the cable clip and the power button at the rear"
+    },
+    "h": {
+     "v": 39.3,
+     "c": "photo",
+     "src": "REAR+B3+HERO+B2",
+     "tol": 0.7,
+     "how": "top face to the flat underside: 38.5 and 39.7 at the rear, 39.4 at the front, manual drawing 39.8"
+    }
+   },
+   "dims": {
+    "rim_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "light edge round the black plate"},
+    "joint": {"v": 0.3, "c": "photo", "src": "TOP", "tol": 0.15, "how": "dark line between rim and plate"},
+    "pocket_depth": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "as deep as the plate is thick"},
+    "wall": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "usual wall of a moulded case"},
+    "end_wall_h": {"v": 24.2, "c": "photo", "src": "REAR+B3", "tol": 0.6, "how": "23.7 to 24.5"},
+    "slope_run": {"v": 11.2, "c": "photo", "src": "REAR+B3", "tol": 0.8, "how": "from 8.3 to 19.5 mm in from the end"},
+    "slope_rise": {"v": 7.4, "c": "photo", "src": "REAR+B3", "tol": 0.7, "how": "from 31.6 to 24.2 below the top face"},
+    "end_lean": {"v": 1.0, "c": "photo", "src": "REAR+B3", "tol": 0.6, "how": "the end walls lean in below"},
+    "front_crease_below_top": {"v": 24.3, "c": "photo", "src": "HERO+B2", "tol": 0.8, "how": "line that divides the front wall"},
+    "front_upper_set_back": {"v": 1.6, "c": "photo", "src": "HERO+B1+B2", "tol": 0.8, "how": "at the crease"},
+    "front_lower_set_back": {"v": 6.7, "c": "photo", "src": "HERO+B1+B2", "tol": 1.2, "how": "at the lower edge; three points read 5.9 to 8.2"},
+    "bay_x0": {"v": 207.6, "c": "photo", "src": "B2+HERO+B1", "tol": 0.5, "how": "front bay, left side"},
+    "bay_x1": {"v": 307.4, "c": "photo", "src": "B2+HERO+B1", "tol": 0.5, "how": "front bay, right side"},
+    "bay_top_below_top_face": {"v": 8.0, "c": "photo", "src": "B2", "tol": 0.5, "how": "upper edge of the bay"},
+    "bay_corner_r": {"v": 6.5, "c": "photo", "src": "B2+BAY", "tol": 0.8, "how": "upper corners"},
+    "bay_depth": {"v": 14.1, "c": "photo", "src": "B1+B2", "tol": 1.0, "how": "front edge to the wall with the sockets, triangulated on the 3.5 mm jack"},
+    "rca_well_x0": {"v": 258.7, "c": "photo", "src": "REAR", "tol": 0.5},
+    "rca_well_x1": {"v": 289.4, "c": "photo", "src": "REAR", "tol": 0.5},
+    "rca_well_top": {"v": 3.1, "c": "photo", "src": "REAR", "tol": 0.4, "how": "below the top face"},
+    "rca_well_bottom": {"v": 34.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "below the top face"},
+    "rca_well_depth": {"v": 4.6, "c": "photo", "src": "REAR+B3", "tol": 1.2, "how": "the black collars shift 1.5 mm between the two pictures"},
+    "xlr_field_x0": {"v": 188.8, "c": "photo", "src": "REAR", "tol": 0.5},
+    "xlr_field_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "only a thin dark edge can be seen"}
+   },
+   "profile": {
+    "what": "heights from the flat underside of the case",
+    "c": "photo",
+    "src": "REAR+B3+HERO+B1+B2",
+    "tol": 0.8,
+    "solids": [
+     {"inset": [[1.0, 0], [0, 23.4], [0.25, 24.0], [0.8, 24.2]], "w": 514.0, "d": 272.6, "r": 10.7, "at": [0, 0, 15.1]},
+     {
+      "pts": [[-237.5, 0], [237.5, 0], [237.5, 7.7], [248.7, 15.4], [-248.7, 15.4], [-237.5, 7.7]],
+      "d": 272.6,
+      "within": {"side": [[-136.3, 0], [129.6, 0], [134.7, 15.4], [-136.3, 15.4]], "w": 514.0}
+     },
+     {"box": [511.6, 270.2, 5], "r": 9.6, "at": [0, 0, 37.7], "cut": true},
+     {"box": [468.0, 248.6, 34.7], "r": 3, "at": [0, -1.5, 3], "cut": true},
+     {"box": [506.0, 260.6, 12.6], "r": 6, "at": [0, 0, 25.1], "cut": true},
+     {"box": [106, 13.5, 36.8], "at": [0.5, 127.0, 0.5]},
+     {
+      "pts": [
+       [50.4, -2], [50.4, 5], [49.4, 20], [49.4, 24.8], [49.18, 26.48], [48.53, 28.05], [47.5, 29.4], [46.15, 30.43], [44.58, 31.08], [42.9, 31.3], [-41.8, 31.3],
+       [-43.48, 31.08], [-45.05, 30.43], [-46.4, 29.4], [-47.43, 28.05], [-48.08, 26.48], [-48.3, 24.8], [-48.3, 20], [-49.4, 5], [-49.4, -2]
+      ],
+      "d": 60,
+      "at": [0, 152.2, 0],
+      "cut": true
+     },
+     {"box": [106, 11, 34], "at": [-18.0, -124.8, 3.2]},
+     {"box": [30.7, 9.2, 31.1], "at": [17.1, -136.3, 5.1], "cut": true},
+     {"box": [69.9, 1.6, 31.1], "at": [-33.2, -136.3, 5.1], "cut": true},
+     {"cyl": [17.6, 30], "at": [-17.5, -153.8, 21.2], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [17.6, 30], "at": [-50.9, -153.8, 21.2], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [16.0, 20], "at": [182.6, -150.3, 15.0], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#4a4e52",
+   "finish": "fine matt texture, dark blue grey",
+   "detail": [
+    "Seen from above a light rim 1.2 mm wide runs round the black plate.",
+    "Both ends are undercut: the end wall stops 24.2 mm below the top face; a slope leads to the narrower lower box.",
+    "The front wall has a crease 24.3 mm below the top face; below it the wall leans in.",
+    "The bay in the middle of the front is open below and holds the jacks and the MIC knob on a wall 14 mm further in.",
+    "Rear: one frame round the sockets; its RCA half is a deep well, its XLR half is hardly sunk.",
+    "Maker lettering on the front (both ends) and on the rear: blank zones."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear wall and both undercut ends",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "the same on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "front wall, crease and bay",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/01_Gemini_GMX_Teaser.jpg",
+     "shows": "front left corner",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "front wall and right end",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {"source": "MDRAW", "url": "https://img.audiomania.ru/data/gemini_gmx.pdf", "shows": "outline of front and rear", "pdf_page": 3}
+   ],
+   "build": [
+    "Rounded box for the upper 24 mm, prism with sloping ends for the lower 15 mm.",
+    "Lean the front wall in below the crease.",
+    "Cut the pocket for the top plate.",
+    "Cut the front bay and the rear well.",
+    "Round the outer top edge by 0.8 mm."
+   ],
+   "unknown": ["the whole underside: feet, screws, vents, label", "whether top and bottom are two shells", "wall thickness"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 511.4, "c": "pub", "src": "SPEC"},
+    "d": {
+     "v": 270.0,
+     "c": "photo",
+     "src": "TOP+B3+B5",
+     "tol": 0.7,
+     "how": "front edge of the case at the level of the top face: 272.3, 271.9 and 272.9; the published 281 includes the cable clip and the power button at the rear - 2.6"
+    },
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "thickness not visible"}
+   },
+   "dims": {"corner_r": {"v": 9.5, "c": "photo", "src": "TOP", "tol": 0.5}},
+   "look": {"type": "plate"},
+   "material": "black sheet, metal or plastic (not known)",
+   "colour": "#303031",
+   "finish": "satin black, fine brushed grain left to right",
+   "detail": ["One plate from end to end, no seams.", "Level with the rim of the case, a fine dark joint round it."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "outline, every opening and print",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "brushed grain",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/05_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Flat plate with rounded corners.", "Cut one opening for every control from assembly.json.", "Brushed texture along x."],
+   "unknown": ["material", "thickness"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 12.0, "c": "est", "src": null, "tol": 5, "how": "not seen; usual size"},
+    "h": {"v": 7.2, "c": "est", "src": null, "tol": 2.0, "how": "never seen; published height 64 less the case (39.3) and the highest cap over the panel (17.5)"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {"source": "SPEC", "url": "https://www.geminisound.com/products/gmx", "shows": "total height 64 mm, from which the foot height follows"},
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "the unit stands clear of the table; the feet themselves are hidden",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Plain cylinder until a picture of the underside turns up."],
+   "unknown": ["shape, size, count and place: all estimated"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "key_dark",
+   "name": "Black key",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 14.4, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "d": {"v": 10.6, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "h": {"v": 2.1, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_d": {"v": 11.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.3},
+    "edge_h": {"v": 0.8, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "profile": {
+    "what": "top bent about the long axis like a piece of a cylinder; heights from the panel",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [-5.3, 0], [-5.3, 0.8], [-4.638, 1.105], [-3.975, 1.369], [-3.312, 1.592], [-2.65, 1.775], [-1.987, 1.917], [-1.325, 2.019], [-0.662, 2.08], [0.0, 2.1], [0.662, 2.08],
+       [1.325, 2.019], [1.987, 1.917], [2.65, 1.775], [3.312, 1.592], [3.975, 1.369], [4.638, 1.105], [5.3, 0.8], [5.3, 0]
+      ],
+      "w": 14.4,
+      "round": 0.25
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#1b1b1c", "hole": {"w": 15.5, "d": 11.5}},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black",
+   "detail": ["The arch gives a soft light band across the middle."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "thirteen of these from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "arched top",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "height",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Block whose top is a shallow arch from front to rear.", "Round the edges.", "Opening in the plate 0.3 to 0.6 mm wider all round, black below."],
+   "unknown": ["depth of the well"],
+   "used_for": [
+    "deck_left.bpm",
+    "deck_left.time",
+    "deck_left.auto_cue",
+    "deck_left.repeat",
+    "deck_left.wave",
+    "deck_left.back",
+    "deck_left.shift",
+    "deck_left.reloop",
+    "deck_right.bpm",
+    "deck_right.time",
+    "deck_right.auto_cue",
+    "deck_right.repeat",
+    "deck_right.wave",
+    "deck_right.back",
+    "deck_right.shift",
+    "deck_right.reloop"
+   ]
+  },
+  {
+   "id": "key_midi",
+   "name": "MIDI key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.4, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "d": {"v": 10.6, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "h": {"v": 2.1, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_d": {"v": 11.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.3},
+    "edge_h": {"v": 0.8, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "profile": {
+    "what": "top bent about the long axis like a piece of a cylinder; heights from the panel",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [-5.3, 0], [-5.3, 0.8], [-4.638, 1.105], [-3.975, 1.369], [-3.312, 1.592], [-2.65, 1.775], [-1.987, 1.917], [-1.325, 2.019], [-0.662, 2.08], [0.0, 2.1], [0.662, 2.08],
+       [1.325, 2.019], [1.987, 1.917], [2.65, 1.775], [3.312, 1.592], [3.975, 1.369], [4.638, 1.105], [5.3, 0.8], [5.3, 0]
+      ],
+      "w": 14.4,
+      "round": 0.25
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#1b1b1c", "hole": {"w": 15.5, "d": 11.5}, "light": "#18a4f0"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black, blue see-through lettering",
+   "detail": ["The same key as the black ones, with lettering that lights blue."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "lit lettering",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit, switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "front view",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Block whose top is a shallow arch from front to rear.", "Round the edges.", "Opening in the plate 0.3 to 0.6 mm wider all round, black below."],
+   "unknown": ["depth of the well"],
+   "used_for": ["mixer.midi"]
+  },
+  {
+   "id": "key_lit",
+   "name": "White lit key",
+   "kind": "button",
+   "count": 14,
+   "size": {
+    "w": {"v": 14.9, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "d": {"v": 11.0, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "h": {"v": 2.4, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_d": {"v": 11.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.3},
+    "edge_h": {"v": 1.1, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "profile": {
+    "what": "top bent about the long axis like a piece of a cylinder; heights from the panel",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [-5.5, 0], [-5.5, 1.1], [-4.812, 1.405], [-4.125, 1.669], [-3.438, 1.892], [-2.75, 2.075], [-2.062, 2.217], [-1.375, 2.319], [-0.688, 2.38], [0.0, 2.4], [0.688, 2.38],
+       [1.375, 2.319], [2.062, 2.217], [2.75, 2.075], [3.438, 1.892], [4.125, 1.669], [4.812, 1.405], [5.5, 1.1], [5.5, 0]
+      ],
+      "w": 14.9,
+      "round": 0.6
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "lit", "cap_color": "#e4e6e8", "hole": {"w": 15.5, "d": 11.5}, "light": "#18a4f0"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e6e8",
+   "finish": "satin, translucent",
+   "detail": ["Off, the key is milky white.", "Lit, the middle is nearly white (#b8dcf5) and the edges are strong blue."],
+   "light": {"colour": "#18a4f0", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "lit, rounded edges",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/01_Gemini_GMX_Teaser.jpg",
+     "shows": "switched off: white",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Block whose top is a shallow arch from front to rear.", "Round the edges.", "Opening in the plate 0.3 to 0.6 mm wider all round, black below."],
+   "unknown": ["depth of the well"],
+   "used_for": [
+    "deck_left.key_lock",
+    "deck_left.hot_cue",
+    "deck_left.loop_in",
+    "deck_left.loop_out",
+    "deck_left.scratch",
+    "deck_left.search",
+    "deck_left.reverse",
+    "deck_right.key_lock",
+    "deck_right.hot_cue",
+    "deck_right.loop_in",
+    "deck_right.loop_out",
+    "deck_right.scratch",
+    "deck_right.search",
+    "deck_right.reverse"
+   ]
+  },
+  {
+   "id": "key_phones",
+   "name": "Headphone cue key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.9, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "d": {"v": 11.2, "c": "photo", "src": "TOP+HERO", "tol": 0.4},
+    "h": {"v": 2.4, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_d": {"v": 11.5, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "mean of all openings of this size"},
+    "opening_corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.3},
+    "edge_h": {"v": 1.3, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "profile": {
+    "what": "top bent about the long axis like a piece of a cylinder; heights from the panel",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [-5.6, 0], [-5.6, 1.3], [-4.9, 1.558], [-4.2, 1.781], [-3.5, 1.97], [-2.8, 2.125], [-2.1, 2.245], [-1.4, 2.331], [-0.7, 2.383], [0.0, 2.4], [0.7, 2.383], [1.4, 2.331],
+       [2.1, 2.245], [2.8, 2.125], [3.5, 1.97], [4.2, 1.781], [4.9, 1.558], [5.6, 1.3], [5.6, 0]
+      ],
+      "w": 14.9,
+      "round": 0.5
+     },
+     {"side": [[-3.4, 1.9], [-3.4, 2.05], [-1.7, 2.35], [0, 2.46], [1.7, 2.35], [3.4, 2.05], [3.4, 1.9]], "w": 11.0, "colour": "#08090b"}
+    ]
+   },
+   "look": {"type": "button", "style": "lit", "cap_color": "#e4e6e8", "hole": {"w": 15.5, "d": 11.5}, "light": "#18a4f0"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e6e8",
+   "finish": "translucent frame, gloss black window with a headphone symbol",
+   "detail": ["Off, the key is milky white.", "Black window 11.0 x 6.8 mm on top; frame and symbol light blue."],
+   "light": {"colour": "#18a4f0", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "both keys, lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "frame and black window",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Block whose top is a shallow arch from front to rear.", "Round the edges.", "Opening in the plate 0.3 to 0.6 mm wider all round, black below."],
+   "unknown": ["depth of the well"],
+   "used_for": ["mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "TOP+HERO", "tol": 0.3},
+    "d": {"v": 20.2, "c": "photo", "src": "TOP+HERO", "tol": 0.3},
+    "h": {"v": 2.6, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.5, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.0, "c": "photo", "src": "TOP+B5", "tol": 0.3, "how": "mean of 16"},
+    "opening_d": {"v": 20.6, "c": "photo", "src": "TOP+B5", "tol": 0.3, "how": "mean of 16"},
+    "edge_h": {"v": 2.0, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.5, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4}
+   },
+   "profile": {
+    "what": "rounded block with a slightly domed top; heights from the panel",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.5,
+    "solids": [{"inset": [[0, 0], [0.1, 1.6], [0.35, 2.0], [1.2, 2.25], [4, 2.5], [7, 2.6]], "w": 20.4, "d": 20.2, "r": 1.2}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#18a4f0", "photo_color": "#e4e6e8", "cap_color": "#e4e6e8", "hole": {"w": 21.0, "d": 20.6}},
+   "material": "milky translucent plastic or silicone (not known)",
+   "colour": "#e4e6e8",
+   "finish": "satin",
+   "detail": ["Off, the key is milky white."],
+   "light": {"colour": "#18a4f0", "where": "a round, nearly white glow (#bfe0f7) that turns strong blue in the four corners"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "switch under the pad"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "sixteen pads, lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "sides and corners",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit, switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Rounded block, top edge softened.", "Emission strongest in a circle of 17 mm."],
+   "unknown": ["depth of the well"],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 23.9, "c": "photo", "src": "TOP+HERO+B2", "tol": 0.4},
+    "h": {"v": 2.4, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_dia": {"v": 25.6, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "circle fit on four holes: 25.59 to 25.63"},
+    "top_bevel": {"v": 0.7, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "profile": {"kind": "revolve", "rz": [[11.95, 0], [11.95, 1.6], [11.75, 2.0], [11.3, 2.3], [10.8, 2.4]], "base": "panel", "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4},
+   "look": {"type": "button", "style": "transport", "light": "#fb5054", "cap_color": "#1c1c1d", "hole_dia": 25.6},
+   "material": "plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin black, flat top with a rounded edge",
+   "detail": ["Only the lettering lights (colour in look.light); the cap stays black.", "Switched off, the lettering is light grey."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "edge",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/06_Gemini_GMX.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Low cylinder with a rounded edge.", "Lettering lies in the surface."],
+   "unknown": ["depth of the well"],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY / PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 23.9, "c": "photo", "src": "TOP+HERO+B2", "tol": 0.4},
+    "h": {"v": 2.4, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_dia": {"v": 25.6, "c": "photo", "src": "TOP+B5", "tol": 0.15, "how": "circle fit on four holes: 25.59 to 25.63"},
+    "top_bevel": {"v": 0.7, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "profile": {"kind": "revolve", "rz": [[11.95, 0], [11.95, 1.6], [11.75, 2.0], [11.3, 2.3], [10.8, 2.4]], "base": "panel", "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4},
+   "look": {"type": "button", "style": "transport", "light": "#14dd8a", "cap_color": "#1c1c1d", "hole_dia": 25.6},
+   "material": "plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin black, flat top with a rounded edge",
+   "detail": ["Only the lettering lights (colour in look.light); the cap stays black.", "Switched off, the lettering is light grey."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "edge",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/06_Gemini_GMX.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Low cylinder with a rounded edge.", "Lettering lies in the surface."],
+   "unknown": ["depth of the well"],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 12.3, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "fluted body at its foot"},
+    "skirt_dia": {"v": 13.2, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "h": {
+     "v": 15.1,
+     "c": "photo",
+     "src": "HERO+REAR+B1+B2",
+     "tol": 0.6,
+     "how": "top edge redrawn over four pictures: maker unit HERO 15.4, REAR 14.9; review unit B1 and B2 14.8"
+    },
+    "top_dia": {"v": 10.0, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_dia": {"v": 16.8, "c": "photo", "src": "TOP+B5", "tol": 0.1, "how": "circle fit on nine holes: 16.77 to 16.86"},
+    "body_dia_top": {"v": 11.0, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "flute_count": {"v": 12.0, "c": "photo", "src": "TOP", "tol": 0, "how": "scallops counted on the lower half"},
+    "flute_depth": {"v": 0.35, "c": "est", "src": null, "tol": 0.15, "how": "wavy outline of the top"},
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.15},
+    "pointer_len": {"v": 5.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "on the top, from the edge"}
+   },
+   "profile": {
+    "what": "turned body with 12 round grooves and a white line; the skirt ring sits at panel level in a hole of 16.8 mm",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.6, 0], [6.55, 0.5], [6.15, 0.9], [5.5, 14.4], [5.35, 14.8], [5.0, 15.1]]},
+     {"cyl": [2.6, 16.92], "at": [1.838, -6.858, 1.0], "axis": [-0.194, 0.724, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [5.02, -5.02, 1.0], "axis": [-0.53, 0.53, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [6.858, -1.838, 1.0], "axis": [-0.724, 0.194, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [6.858, 1.838, 1.0], "axis": [-0.724, -0.194, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [5.02, 5.02, 1.0], "axis": [-0.53, -0.53, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [1.838, 6.858, 1.0], "axis": [-0.194, -0.724, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [-1.838, 6.858, 1.0], "axis": [0.194, -0.724, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [-5.02, 5.02, 1.0], "axis": [0.53, -0.53, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [-6.858, 1.838, 1.0], "axis": [0.724, -0.194, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [-6.858, -1.838, 1.0], "axis": [0.724, 0.194, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [-5.02, -5.02, 1.0], "axis": [0.53, 0.53, 13.9], "cut": true},
+     {"cyl": [2.6, 16.92], "at": [-1.838, -6.858, 1.0], "axis": [0.194, 0.724, 13.9], "cut": true},
+     {"box": [1.0, 5.2, 0.3], "at": [0, -2.75, 14.95], "colour": "#f0f0f0"},
+     {"box": [1.0, 0.5, 13.9], "at": [0, -6.02, 0.9], "axis": [0, 0.047, 1], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1a1a1b", "body_color": "#0f0f10", "ribs": 12, "hole_dia": 16.8},
+   "material": "plastic, soft touch (est)",
+   "colour": "#1a1a1b",
+   "finish": "matt black, white pointer",
+   "detail": ["12 flutes from the skirt to the top.", "The white line runs over the top and down the whole side.", "A dark ring gap 1.8 mm wide lies between skirt and plate."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 3, "how": "end marks at -150 and +150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above, with scales",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "side",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "height",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 12 round flutes that follow the taper.", "Add the white line.", "Hole of 16.8 mm in the plate, black below."],
+   "unknown": ["shaft bore", "depth of the hole round the knob"],
+   "used_for": [
+    "mixer.gain_1",
+    "mixer.high_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.filter_1",
+    "mixer.gain_2",
+    "mixer.high_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.filter_2",
+    "mixer.master",
+    "mixer.booth",
+    "mixer.cue_vol",
+    "mixer.cue_mix"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "Browse knob",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 19.0, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "h": {"v": 12.8, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.6, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "top_dia": {"v": 14.2, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.5, "how": "flat top inside the slope"}
+   },
+   "dims": {
+    "opening_dia": {"v": 22.8, "c": "photo", "src": "TOP+B5", "tol": 0.2, "how": "circle fit: 22.69 to 22.88"},
+    "shoulder_h": {"v": 10.0, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "TOP", "tol": 0, "how": "dimples 29 to 30 degrees apart"},
+    "groove_w": {"v": 0.8, "c": "photo", "src": "HERO+REAR", "tol": 0.3}
+   },
+   "profile": {
+    "what": "turned body, sloping shoulder, slightly domed top, 12 fine grooves",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[9.5, 0], [9.2, 10.0], [8.9, 10.5], [7.3, 11.9], [6.6, 12.25], [4, 12.6], [2, 12.75], [0.4, 12.8]]},
+     {"cyl": [0.8, 12.005], "at": [0.0, -9.55, 0.6], "axis": [-0.0, 0.3, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [4.775, -8.271, 0.6], "axis": [-0.15, 0.26, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [8.271, -4.775, 0.6], "axis": [-0.26, 0.15, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [9.55, -0.0, 0.6], "axis": [-0.3, 0.0, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [8.271, 4.775, 0.6], "axis": [-0.26, -0.15, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [4.775, 8.271, 0.6], "axis": [-0.15, -0.26, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [0.0, 9.55, 0.6], "axis": [-0.0, -0.3, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [-4.775, 8.271, 0.6], "axis": [0.15, -0.26, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [-8.271, 4.775, 0.6], "axis": [0.26, -0.15, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [-9.55, 0.0, 0.6], "axis": [0.3, -0.0, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [-8.271, -4.775, 0.6], "axis": [0.26, 0.15, 9.0], "cut": true},
+     {"cyl": [0.8, 12.005], "at": [-4.775, -8.271, 0.6], "axis": [0.15, 0.26, 9.0], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder fluted", "cap_color": "#1a1a1b", "ribs": 12, "hole_dia": 22.8},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black, top smooth",
+   "detail": ["12 fine grooves end in small bright dimples under the shoulder.", "No pointer."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "side view",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "shoulder and dimples",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 12 grooves.", "Hole of 22.8 mm in the plate, black below."],
+   "unknown": ["detents per turn"],
+   "used_for": ["deck_left.browse", "deck_right.browse"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 19.5, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+     "d": {"v": 9.1, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+     "h": {
+      "v": 15.9,
+      "c": "photo",
+      "src": "HERO+REAR+B1+B2",
+      "tol": 0.8,
+      "how": "top above the panel: 15.1 to 16.5; the two channel caps of the maker unit stand up to 2 mm higher"
+     },
+     "color": "#1d1d1e",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.2, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.7, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "top_w": {"v": 18.7, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "top_d": {"v": 5.3, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2}
+   },
+   "profile": {
+    "what": "saddle: seen from the end it narrows in a hollow curve from 9.1 to 5.3 mm; heights from the panel, underside at 1.2",
+    "c": "photo",
+    "src": "HERO+REAR+B1+B2",
+    "tol": 0.5,
+    "solids": [
+     {"box": [4.0, 1.4, 2.5], "colour": "#0b0b0c"},
+     {
+      "side": [
+       [-4.55, 1.2], [4.55, 1.2], [3.9, 3.2], [3.4, 6.7], [3.0, 10.7], [2.75, 15.0], [2.55, 15.6], [2.2, 15.9], [-2.2, 15.9], [-2.55, 15.6], [-2.75, 15.0], [-3.0, 10.7],
+       [-3.4, 6.7], [-3.9, 3.2]
+      ],
+      "w": 22,
+      "within": {"pts": [[-9.75, 1.2], [9.75, 1.2], [9.35, 15.2], [8.9, 15.9], [-8.9, 15.9], [-9.35, 15.2]], "d": 20},
+      "round": 0.3
+     },
+     {"box": [18.3, 1.0, 0.3], "at": [0, 0, 15.68], "colour": "#f0f0f0"},
+     {"box": [0.4, 1.0, 14.2], "at": [-9.68, 0, 1.4], "axis": [0.029, 0, 1], "colour": "#f0f0f0"},
+     {"box": [0.4, 1.0, 14.2], "at": [9.68, 0, 1.4], "axis": [-0.029, 0, 1], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#1d1d1e",
+   "finish": "satin black",
+   "detail": [
+    "The white line runs over the top and down both ends.",
+    "The same cap on both tempo sliders, both channel faders and the crossfader.",
+    "A shadow under it: it does not touch the panel."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "pub", "src": "MAN", "how": "the manual calls them 60 mm faders"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "three caps at an angle",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "crossfader cap end on, channel caps broadside",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "end and side",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": ["Prism from the end outline, sides leaning in slightly.", "Add the white line over the top and both ends.", "Thin stem in the slot."],
+   "unknown": ["fit on the stem"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo", "mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "cue_switch",
+   "name": "CUE / MSTR slide switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.2, "c": "photo", "src": "TOP", "tol": 0.2},
+    "d": {"v": 4.7, "c": "photo", "src": "TOP", "tol": 0.2},
+    "h": {"v": 0.7, "c": "est", "src": null, "tol": 0.5, "how": "the knob just rises over the plate on HERO and B2"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.2, "c": "photo", "src": "TOP", "tol": 0.2},
+    "opening_d": {"v": 4.7, "c": "photo", "src": "TOP", "tol": 0.2},
+    "knob_w": {"v": 3.5, "c": "photo", "src": "TOP", "tol": 0.3},
+    "knob_offset": {"v": 1.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "left of the middle in the CUE position"}
+   },
+   "profile": {
+    "what": "knob in its window, left position",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [
+     {"box": [9.0, 4.5, 0.1], "at": [0, 0, -1.4], "colour": "#4a4a4b"},
+     {"box": [3.5, 4.2, 2.2], "r": 0.2, "at": [-1.9, 0, -1.5]},
+     {"box": [0.5, 3.8, 0.1], "at": [-1.9, 0, 0.66], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#2a2a2b",
+   "finish": "satin",
+   "detail": ["Small sliding knob with a white line across it.", "The free half of the window shows a grey floor."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 3.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width of the free half"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "front view",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Window in the plate.", "Knob with a white line."],
+   "unknown": ["depth of the floor"],
+   "used_for": ["mixer.cue_switch"]
+  },
+  {
+   "id": "usb_flap",
+   "name": "Rubber flap over the top USB port",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.9, "c": "photo", "src": "TOP+HERO", "tol": 0.3},
+    "d": {"v": 15.1, "c": "photo", "src": "TOP+HERO", "tol": 0.3},
+    "h": {"v": 2.6, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.6, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.3, "c": "photo", "src": "TOP+B5", "tol": 0.2},
+    "opening_d": {"v": 15.6, "c": "photo", "src": "TOP+B5", "tol": 0.2},
+    "flap_h": {"v": 1.5, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "tab_r": {"v": 5.4, "c": "photo", "src": "TOP", "tol": 0.4}
+   },
+   "profile": {
+    "what": "flat flap with a raised half-round finger tab at its front edge",
+    "c": "photo",
+    "src": "HERO+REAR+TOP",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.2], [0.35, 1.5]], "w": 19.9, "d": 15.1, "r": 0.8},
+     {"rz": [[5.4, 0], [5.4, 1.5], [4.6, 2.1], [3, 2.45], [0.4, 2.6]], "at": [0, 7.4, 0], "within": {"box": [14, 15.1, 6]}}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#242425"},
+   "material": "rubber (est)",
+   "colour": "#242425",
+   "finish": "matt black",
+   "detail": ["Covers a USB type A socket that points up; a stick then stands upright in the panel (LIVE)."],
+   "motion": {"kind": "hinge", "axis": "x", "note": "opens from the front; hinge side not seen"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "finger tab",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "LIVE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/Gemini_GMX_USB_Datentraeger.jpg",
+     "shows": "open, with a stick in the port",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "height",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    }
+   ],
+   "build": ["Flat pad with a small edge.", "Half dome at the front edge."],
+   "unknown": ["the socket below it: no picture without the flap"],
+   "used_for": ["mixer.usb_flap"]
+  },
+  {
+   "id": "screen",
+   "name": "Display window",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 96.3, "c": "photo", "src": "TOP+B5", "tol": 0.2, "how": "both windows"},
+    "d": {"v": 36.2, "c": "photo", "src": "TOP+B5", "tol": 0.25, "how": "both windows"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "flush with the plate on every picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 96.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "fine dark gap"},
+    "opening_d": {"v": 36.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "fine dark gap"},
+    "corner_r": {"v": 2.7, "c": "photo", "src": "TOP", "tol": 0.4},
+    "lcd_w": {"v": 54.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "lit field, both displays"},
+    "lcd_d": {"v": 27.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "lit field, both displays"},
+    "lcd_offset_x": {"v": -0.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "middle of the lit field from the middle of the window"},
+    "lcd_offset_y": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "middle of the lit field from the middle of the window"}
+   },
+   "look": {"type": "display", "style": "lcd", "screen": {"w": 54.5, "d": 27.5}, "color": "#050505"},
+   "material": "gloss black acrylic (est)",
+   "colour": "#060607",
+   "finish": "gloss",
+   "detail": ["The lit field is much narrower than the window.", "Shows deck time, BPM, pitch, track name and a wave."],
+   "light": {"colour": "#5fe6ff", "where": "dot characters light cyan on dark navy (#030527); on the review unit light grey blue"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "both displays switched on",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "angled",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit, switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/05_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Gloss black plate with rounded corners, flush.", "Emissive field 54.5 x 27.5 mm."],
+   "unknown": ["display type and pixel count"],
+   "used_for": ["deck_left.screen", "deck_right.screen"]
+  },
+  {
+   "id": "led_red",
+   "name": "Lock indicator, red LED",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP+HERO", "tol": 0.2},
+    "h": {"v": 1.2, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.4, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"}
+   },
+   "dims": {"opening_dia": {"v": 3.5, "c": "photo", "src": "TOP", "tol": 0.2}},
+   "profile": {"kind": "revolve", "rz": [[1.5, 0], [1.5, 0.2], [1.3, 0.7], [0.8, 1.05], [0.1, 1.2]], "base": "panel", "c": "photo", "src": "HERO+REAR", "tol": 0.4},
+   "look": {"type": "led", "color": "#ff1a1a"},
+   "material": "red tinted epoxy",
+   "colour": "#c8141c",
+   "finish": "gloss",
+   "light": {"colour": "#ff1a1a", "where": "whole dome"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "dome",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "dome from behind",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    }
+   ],
+   "build": ["3 mm LED dome in a 3.5 mm hole."],
+   "standard_part": "led-3mm",
+   "used_for": ["deck_left.lock_led", "deck_right.lock_led"]
+  },
+  {
+   "id": "meter_red",
+   "name": "Level meter window, red",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 2.6, "c": "photo", "src": "TOP", "tol": 0.15},
+    "d": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.15},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "flush with the plate"}
+   },
+   "dims": {"opening_w": {"v": 2.6, "c": "photo", "src": "TOP", "tol": 0.15}, "opening_d": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.15}},
+   "look": {"type": "led", "color": "#f3373d", "shape": "rect"},
+   "material": "translucent window",
+   "colour": "#7e8c96",
+   "finish": "flush, switched off grey blue",
+   "detail": ["The two upper of each row of seven."],
+   "light": {"colour": "#f3373d", "where": "whole window"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/05_Gemini_GMX.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    }
+   ],
+   "build": ["Small flush window, evenly lit."],
+   "used_for": ["mixer.meter_1_7", "mixer.meter_1_6", "mixer.meter_2_7", "mixer.meter_2_6"]
+  },
+  {
+   "id": "meter_green",
+   "name": "Level meter window, green",
+   "kind": "led",
+   "count": 10,
+   "size": {
+    "w": {"v": 2.6, "c": "photo", "src": "TOP", "tol": 0.15},
+    "d": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.15},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "flush with the plate"}
+   },
+   "dims": {"opening_w": {"v": 2.6, "c": "photo", "src": "TOP", "tol": 0.15}, "opening_d": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.15}},
+   "look": {"type": "led", "color": "#04dd9d", "shape": "rect"},
+   "material": "translucent window",
+   "colour": "#7e8c96",
+   "finish": "flush, switched off grey blue",
+   "detail": ["The five lower of each row of seven."],
+   "light": {"colour": "#04dd9d", "where": "whole window"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/05_Gemini_GMX.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "lit",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    }
+   ],
+   "build": ["Small flush window, evenly lit."],
+   "used_for": [
+    "mixer.meter_1_5",
+    "mixer.meter_1_4",
+    "mixer.meter_1_3",
+    "mixer.meter_1_2",
+    "mixer.meter_1_1",
+    "mixer.meter_2_5",
+    "mixer.meter_2_4",
+    "mixer.meter_2_3",
+    "mixer.meter_2_2",
+    "mixer.meter_2_1"
+   ]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, silver rim with nine scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 114.4, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.5, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "top_dia": {"v": 104.0, "c": "photo", "src": "HERO+B2+REAR", "tol": 0.3, "how": "edge of the black plate"},
+    "h": {"v": 7.0, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.3, "how": "solved together with the six cameras on the white ring of both jogs"},
+    "recess_dia": {"v": 118.0, "c": "photo", "src": "TOP+B5", "tol": 0.2, "how": "circle fit: 117.9 to 118.1"}
+   },
+   "dims": {
+    "opening_dia": {"v": 118.0, "c": "photo", "src": "TOP+B5", "tol": 0.2, "how": "circle fit: 117.9 to 118.1"},
+    "chamfer_outer_dia": {"v": 108.4, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 1.0, "how": "outline drawn into the solved pictures HERO, REAR, B1 and B2 until it sat on the edges"},
+    "scoop_count": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0, "how": "40 degrees apart"},
+    "first_scoop_deg": {"v": 26.0, "c": "photo", "src": "TOP", "tol": 3, "how": "left jog, clockwise from the rear edge; the wheel turns"},
+    "scoop_len": {"v": 18.7, "c": "photo", "src": "TOP", "tol": 1.0},
+    "scoop_depth": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "shaded floor of the scoops"},
+    "scoop_ledge_h": {"v": 1.6, "c": "photo", "src": "HERO+REAR+B1+B2", "tol": 0.6, "how": "lower end of the scoops"}
+   },
+   "profile": {
+    "what": "turned rim with nine scoops; heights from the panel",
+    "c": "photo",
+    "src": "HERO+REAR+B2+TOP",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[57.2, 0.2], [57.1, 0.9], [56.2, 2.6], [54.7, 5.4], [54.1, 6.4], [53.0, 6.9], [52.3, 7.0]]},
+     {"cyl": [59.4, 9], "at": [36.87, -75.59, 4.6], "axis": [-0.044, 0.09, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [76.83, -34.21, 4.6], "axis": [-0.091, 0.041, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [80.84, 23.18, 4.6], "axis": [-0.096, -0.028, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [47.03, 69.72, 4.6], "axis": [-0.056, -0.083, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [-8.79, 83.64, 4.6], "axis": [0.011, -0.1, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [-60.5, 58.42, 4.6], "axis": [0.072, -0.07, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [-83.9, 5.87, 4.6], "axis": [0.1, -0.007, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [-68.04, -49.43, 4.6], "axis": [0.081, 0.059, 1], "cut": true},
+     {"cyl": [59.4, 9], "at": [-20.35, -81.6, 4.6], "axis": [0.024, 0.097, 1], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact scalloped metal",
+    "top_finish": "flat black",
+    "top_color": "#39393a",
+    "rim_color": "#a4a7a7",
+    "hub_color": "#39393a",
+    "scallops": 9,
+    "scallop_len_mm": 18.7
+   },
+   "material": "plastic",
+   "colour": "#a4a7a7",
+   "finish": "satin silver paint",
+   "detail": [
+    "Bright chamfer 2 mm wide at the top, below it a side that widens in a hollow curve.",
+    "Nine shallow scoops, each ends in a sharp ledge above the foot.",
+    "Black gap 1.8 mm wide round the foot."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "touch sensitive top"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "nine scoops from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "rim and scoops",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/06_Gemini_GMX.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "side",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://medias.audiofanzine.com/images/normal/gemini-dj-gmx-1734509.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/gemini-dj/gmx/"
+    }
+   ],
+   "build": [
+    "Revolve the rim.",
+    "Cut nine scoops with a big leaning cylinder, 59.4 mm across: deepest at the ledge, running out below the bright chamfer.",
+    "Hole of 118 mm in the plate, black below."
+   ],
+   "unknown": ["exact depth of a scoop", "depth of the well"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, black top plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {"dia": {"v": 104.0, "c": "photo", "src": "HERO+B2+REAR", "tol": 0.3}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "thin disc, level with the rim"}},
+   "dims": {
+    "ring_outer_dia": {"v": 40.8, "c": "photo", "src": "TOP+HERO", "tol": 0.4, "how": "white ring"},
+    "ring_inner_dia": {"v": 38.2, "c": "photo", "src": "TOP+HERO", "tol": 0.4, "how": "white ring"}
+   },
+   "look": {"type": "jog_plate"},
+   "material": "plastic or metal disc (not known)",
+   "colour": "#39393a",
+   "finish": "satin black, very smooth",
+   "detail": ["White ring in the middle, 1.3 mm wide. Inside it stands the maker sign: leave blank."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_2.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/06_Gemini_GMX.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    }
+   ],
+   "build": ["Flat disc let into the rim.", "Print the white ring only."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "REAR+B3", "tol": 0.3},
+    "protrude": {"v": 7.0, "c": "photo", "src": "REAR+B3", "tol": 1.2, "how": "from the floor of the well; the tip stands about 2.4 mm in front of the wall"}
+   },
+   "dims": {"collar_dia": {"v": 11.8, "c": "photo", "src": "REAR+B3", "tol": 0.3, "how": "black collar"}},
+   "profile": {
+    "what": "from the floor of the well outward",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 1.0,
+    "solids": [
+     {"rz": [[1.7, 0], [3.45, 0], [3.45, 6.5], [1.7, 6.5], [1.7, 0]], "colour": "#e8e8e8"},
+     {"cyl": [11.8, 1.6], "colour": "#0b0b0c"},
+     {"rz": [[3.45, 0], [4.15, 0], [4.15, 6.8], [3.95, 7.0], [3.45, 7.0], [3.45, 0]], "colour": "#c9c9ca", "metal": true},
+     {"cyl": [3.4, 4.5], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "nickel plated shell, plastic insulator",
+   "colour": "#e8e8e8",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "four sockets",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://www.geminisound.com/cdn/shop/files/medium_9abd3e79-328b-44fe-9c9c-af60bc88889b.jpg?v=1798574165",
+     "shows": "maker close view",
+     "found_on": "https://www.geminisound.com/products/gmx"
+    }
+   ],
+   "build": ["Black collar on the floor of the well.", "Nickel tube with a coloured insulator."],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.booth_l", "rear.master_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "REAR+B3", "tol": 0.3},
+    "protrude": {"v": 7.0, "c": "photo", "src": "REAR+B3", "tol": 1.2, "how": "from the floor of the well; the tip stands about 2.4 mm in front of the wall"}
+   },
+   "dims": {"collar_dia": {"v": 11.8, "c": "photo", "src": "REAR+B3", "tol": 0.3, "how": "black collar"}},
+   "profile": {
+    "what": "from the floor of the well outward",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 1.0,
+    "solids": [
+     {"rz": [[1.7, 0], [3.45, 0], [3.45, 6.5], [1.7, 6.5], [1.7, 0]], "colour": "#d3161e"},
+     {"cyl": [11.8, 1.6], "colour": "#0b0b0c"},
+     {"rz": [[3.45, 0], [4.15, 0], [4.15, 6.8], [3.95, 7.0], [3.45, 7.0], [3.45, 0]], "colour": "#c9c9ca", "metal": true},
+     {"cyl": [3.4, 4.5], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "nickel plated shell, plastic insulator",
+   "colour": "#d3161e",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "four sockets",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://www.geminisound.com/cdn/shop/files/medium_9abd3e79-328b-44fe-9c9c-af60bc88889b.jpg?v=1798574165",
+     "shows": "maker close view",
+     "found_on": "https://www.geminisound.com/products/gmx"
+    }
+   ],
+   "build": ["Black collar on the floor of the well.", "Nickel tube with a coloured insulator."],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.booth_r", "rear.master_r"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR output, male, 3 pins",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 24.1, "c": "photo", "src": "REAR+B3", "tol": 0.2, "how": "both sockets, both pictures: 24.1 to 24.3"},
+    "protrude": {"v": 1.4, "c": "est", "src": null, "tol": 0.8, "how": "low shell edge"}
+   },
+   "dims": {
+    "cavity_dia": {"v": 17.6, "c": "photo", "src": "REAR", "tol": 0.5},
+    "cavity_depth": {"v": 13.0, "c": "est", "src": null, "tol": 3, "how": "usual depth of a male chassis socket"},
+    "pin_dia": {"v": 2.4, "c": "est", "src": null, "tol": 0.2, "how": "XLR standard pin"}
+   },
+   "profile": {
+    "what": "from the panel outward; the cavity lies behind it",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 0.8,
+    "solids": [
+     {"rz": [[8.8, -12.5], [12.05, -0.2], [12.05, 0.8], [11.4, 1.4], [9.6, 1.4], [8.8, 0.4], [8.8, -12.5]], "colour": "#111112"},
+     {"cyl": [17.5, 0.5], "at": [0, 0, -12.9], "colour": "#0a0a0b"},
+     {"cyl": [2.4, 10.5], "at": [-3.7, -1.9, -12.5], "colour": "#cfcfd0", "metal": true},
+     {"cyl": [2.4, 10.5], "at": [3.8, -1.9, -12.5], "colour": "#cfcfd0", "metal": true},
+     {"cyl": [2.4, 10.5], "at": [0, 1.9, -12.5], "colour": "#cfcfd0", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic shell, silvered pins",
+   "colour": "#111112",
+   "finish": "satin black",
+   "detail": ["No flange plate: the shell sits in the panel, two screws hold it from outside.", "A key slot at the top."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "both sockets",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://www.geminisound.com/cdn/shop/files/medium_9abd3e79-328b-44fe-9c9c-af60bc88889b.jpg?v=1798574165",
+     "shows": "maker close view",
+     "found_on": "https://www.geminisound.com/products/gmx"
+    }
+   ],
+   "build": ["Ring round a deep black cavity.", "Three pins."],
+   "unknown": ["depth of the cavity"],
+   "standard_part": "xlr-3-male-chassis",
+   "used_for": ["rear.xlr_l", "rear.xlr_r"]
+  },
+  {
+   "id": "screw",
+   "name": "Socket screw, pan head",
+   "kind": "screw",
+   "count": 5,
+   "size": {"dia": {"v": 5.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "five heads"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "profile": {
+    "what": "head only",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [{"cyl": [5.8, 1.8], "bevel": 0.7}, {"box": [3.2, 0.8, 2], "at": [0, 0, 1.0], "cut": true}, {"box": [0.8, 3.2, 2], "at": [0, 0, 1.0], "cut": true}]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, cross recess",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "five screws round the sockets",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread"],
+   "used_for": ["rear.screw_1", "rear.screw_2", "rear.screw_3", "rear.screw_4", "rear.screw_5"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.6, "c": "photo", "src": "REAR+B3", "tol": 0.4, "how": "metal shell with its lips"},
+    "hgt": {"v": 7.2, "c": "photo", "src": "REAR+B3", "tol": 0.4},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "dims": {
+    "cut_w": {"v": 15.2, "c": "photo", "src": "REAR+B3", "tol": 0.3, "how": "opening in the wall"},
+    "cut_h": {"v": 7.6, "c": "photo", "src": "REAR+B3", "tol": 0.3, "how": "opening in the wall"}
+   },
+   "profile": {
+    "what": "from the wall outward",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 0.4,
+    "solids": [
+     {"box": [15.2, 7.6, 0.05], "colour": "#080808"},
+     {"box": [13.6, 6.4, 0.4], "r": 0.6},
+     {"box": [12.2, 4.8, 1], "at": [0, 0, -0.05], "cut": true},
+     {"box": [12.2, 4.8, 0.08], "colour": "#0a0a0a"},
+     {"box": [10.8, 1.9, 0.3], "at": [0, -0.6, 0.05], "colour": "#e9e9ea"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "nickel plated steel",
+   "colour": "#c4c5c7",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "LIVE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/Gemini_GMX_USB_Datentraeger.jpg",
+     "shows": "with a plug in it",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Shell with a white tongue."],
+   "standard_part": "usb-a-receptacle",
+   "used_for": ["rear.usb_media"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.1, "c": "photo", "src": "REAR+B3", "tol": 0.3},
+    "hgt": {"v": 11.0, "c": "photo", "src": "REAR+B3", "tol": 0.3},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "dims": {
+    "cut_w": {"v": 12.9, "c": "photo", "src": "REAR+B3", "tol": 0.3, "how": "opening in the wall"},
+    "cut_h": {"v": 11.4, "c": "photo", "src": "REAR+B3", "tol": 0.3, "how": "opening in the wall"}
+   },
+   "profile": {
+    "what": "from the wall outward",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 0.4,
+    "solids": [
+     {"box": [12.9, 11.4, 0.05], "colour": "#080808"},
+     {"box": [12.1, 11.0, 0.4], "r": 0.3},
+     {"pts": [[-4.2, -3.9], [4.2, -3.9], [4.2, 2.2], [2.6, 3.9], [-2.6, 3.9], [-4.2, 2.2]], "d": 2, "at": [0, 0, 0.95], "axis": [0, 1, 0], "cut": true},
+     {"box": [8.4, 7.8, 0.06], "colour": "#17303a"},
+     {"box": [5.2, 3.0, 0.3], "colour": "#dfeef0"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "white plastic in a nickel shell",
+   "colour": "#d9dad6",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "LIVE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/Gemini_GMX_USB_Datentraeger.jpg",
+     "shows": "with a plug in it",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Shell, bevelled opening, tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb_pc"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC power jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.0, "c": "photo", "src": "REAR+B3", "tol": 0.3},
+    "hgt": {"v": 11.4, "c": "photo", "src": "REAR+B3", "tol": 0.3},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "dims": {"hole_dia": {"v": 6.2, "c": "photo", "src": "REAR+B3", "tol": 0.4}, "hole_above_middle": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.4}},
+   "profile": {
+    "what": "from the wall outward",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 0.4,
+    "solids": [
+     {"box": [10.0, 11.4, 0.3], "r": 0.2},
+     {"cyl": [6.2, 2], "at": [0, -1.0, -0.05], "cut": true},
+     {"cyl": [6.2, 0.08], "at": [0, -1.0, 0], "colour": "#030303"},
+     {"cyl": [2.0, 0.28], "at": [0, -1.0, 0], "colour": "#bdbdbd", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit, centre pin",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Black block with a round hole and a centre pin."],
+   "unknown": ["pin size: 2.1 mm assumed"],
+   "standard_part": "dc-jack-5.5-2.1",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_button",
+   "name": "POWER push button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "REAR+B3", "tol": 0.4, "how": "12.8 and 13.5"},
+    "protrude": {"v": 6.0, "c": "photo", "src": "REAR+B3", "tol": 1.5, "how": "front face shifts between the pictures: 4.9 to 8"}
+   },
+   "dims": {"hole_dia": {"v": 16.0, "c": "photo", "src": "REAR+B3", "tol": 0.3}},
+   "profile": {
+    "what": "from the wall outward",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 1.0,
+    "solids": [{"cyl": [12.9, 9], "at": [0, 0, -3], "bevel": 0.5}, {"cyl": [15.9, 0.2], "at": [0, 0, -3.5], "colour": "#070707"}]
+   },
+   "look": {"type": "button", "style": "power_push", "cap_color": "#46484b"},
+   "material": "plastic",
+   "colour": "#46484b",
+   "finish": "satin dark grey",
+   "motion": {"kind": "push, latching", "axis": "-y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "usual latching switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Plain round button in a round hole."],
+   "unknown": ["travel"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cable_clip",
+   "name": "Cable clip with its screw",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.3, "c": "photo", "src": "REAR+B3", "tol": 0.5},
+    "hgt": {"v": 20.2, "c": "photo", "src": "REAR+B3", "tol": 0.8},
+    "protrude": {"v": 7.5, "c": "photo", "src": "REAR+B3", "tol": 1.5, "how": "and published depth 281 less the case"}
+   },
+   "dims": {
+    "loop_dia": {"v": 7.0, "c": "photo", "src": "REAR", "tol": 0.8},
+    "screw_dia": {"v": 7.3, "c": "photo", "src": "REAR+B3", "tol": 0.4},
+    "tab_t": {"v": 1.3, "c": "est", "src": null, "tol": 0.5, "how": "thin plastic strap"}
+   },
+   "profile": {
+    "what": "from the wall outward; its own y runs down",
+    "c": "photo",
+    "src": "REAR+B3",
+    "tol": 1.0,
+    "solids": [
+     {
+      "xy": [
+       [-6.1, -7], [6.1, -7], [6.1, 4.0], [5.89, 5.58], [5.28, 7.05], [4.31, 8.31], [3.05, 9.28], [1.58, 9.89], [0.0, 10.1], [-1.58, 9.89], [-3.05, 9.28], [-4.31, 8.31],
+       [-5.28, 7.05], [-5.89, 5.58], [-6.1, 4.0]
+      ],
+      "h": 1.3,
+      "colour": "#d9dbdc",
+      "alpha": 0.8
+     },
+     {"cyl": [7.0, 12.2], "at": [-6.1, -6.6, 3.6], "axis": [1, 0, 0], "colour": "#d9dbdc", "alpha": 0.8},
+     {"cyl": [4.4, 14], "at": [-7, -6.6, 3.6], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [7.3, 2.2], "at": [0, 3.3, 1.3], "bevel": 0.8, "colour": "#121213"}
+    ]
+   },
+   "look": {"type": "terminal", "style": "clip"},
+   "material": "clear plastic strap, black screw",
+   "colour": "#d9dbdc",
+   "finish": "milky clear",
+   "detail": ["A strap folded into a loop, held by one black pan-head screw: strain relief for the power lead."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://www.geminisound.com/cdn/shop/files/medium_9abd3e79-328b-44fe-9c9c-af60bc88889b.jpg?v=1798574165",
+     "shows": "maker view of the same wall",
+     "found_on": "https://www.geminisound.com/products/gmx"
+    }
+   ],
+   "build": ["Strap with a round lower end.", "Loop along x at its top.", "Black screw."],
+   "unknown": ["which way the loop closes"],
+   "used_for": ["rear.cable_clip"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "photo", "src": "REAR+B3", "tol": 0.2},
+    "hgt": {"v": 7.1, "c": "photo", "src": "REAR+B3", "tol": 0.2},
+    "protrude": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "a hole"}
+   },
+   "profile": {"what": "black slot; the hole itself is as deep as the wall", "c": "photo", "src": "REAR+B3", "tol": 0.3, "solids": [{"box": [3.6, 7.1, 0.05], "r": 1.7}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "hole",
+   "colour": "#040404",
+   "finish": "black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/48/optim/48916_3.jpg",
+     "shows": "rear",
+     "found_on": "https://www.sonovente.com/gemini-gmx-p48916.html"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/03_Gemini_GMX.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    }
+   ],
+   "build": ["Cut a slot with round ends."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack socket with nut",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.4, "c": "photo", "src": "B2", "tol": 0.5, "how": "nut over its corners"},
+    "protrude": {"v": 5.5, "c": "photo", "src": "B1+B2", "tol": 1.0, "how": "tip triangulated at y 264.3"}
+   },
+   "dims": {
+    "nut_flats": {"v": 15.1, "c": "photo", "src": "B2", "tol": 0.5},
+    "sleeve_dia": {"v": 9.0, "c": "photo", "src": "B2+B1", "tol": 0.3, "how": "bright ring"},
+    "bore_dia": {"v": 6.5, "c": "est", "src": null, "tol": 0.2, "how": "6.35 mm plug"},
+    "nut_h": {"v": 3.0, "c": "est", "src": null, "tol": 0.8, "how": "usual nut"}
+   },
+   "profile": {
+    "what": "from the wall of the bay outward",
+    "c": "photo",
+    "src": "B1+B2+BAY",
+    "tol": 0.8,
+    "solids": [
+     {"xy": [[7.53, 4.35], [0.0, 8.7], [-7.53, 4.35], [-7.53, -4.35], [-0.0, -8.7], [7.53, -4.35]], "h": 3.0},
+     {"cyl": [11.0, 4.6]},
+     {"cyl": [9.0, 5.5], "colour": "#c9cacc", "metal": true},
+     {"cyl": [6.5, 4], "at": [0, 0, 2.2], "cut": true},
+     {"cyl": [6.4, 0.3], "at": [0, 0, 2.1], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_635"},
+   "material": "black plastic nut, nickel sleeve",
+   "colour": "#111112",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "both jacks",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/01_Gemini_GMX_Teaser.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "BAY",
+     "url": "https://musicmax.eu/image/cache/_product_extra/mm35148_38983-600x800.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicmax.eu/gemini-gmx-dj-controller~p35148en"
+    }
+   ],
+   "build": ["Hexagon nut, threaded neck, bright sleeve."],
+   "standard_part": "jack-6.35",
+   "used_for": ["front.mic", "front.phones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.3, "c": "photo", "src": "B2", "tol": 0.4, "how": "dark ring"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.5, "how": "nearly level with the wall"}
+   },
+   "dims": {"bore_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.2, "how": "3.5 mm plug"}},
+   "profile": {
+    "what": "from the wall of the bay outward",
+    "c": "photo",
+    "src": "B2+BAY",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [7.3, 0.4]},
+     {"cyl": [5.0, 2], "at": [0, 0, 0.15], "cut": true},
+     {"cyl": [5.0, 0.2], "colour": "#8d8e90", "metal": true},
+     {"cyl": [3.6, 2], "at": [0, 0, 0.05], "cut": true},
+     {"cyl": [3.6, 0.1], "colour": "#040404"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_35"},
+   "material": "black plastic",
+   "colour": "#111112",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "front bay",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "BAY",
+     "url": "https://musicmax.eu/image/cache/_product_extra/mm35148_38983-600x800.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicmax.eu/gemini-gmx-dj-controller~p35148en"
+    }
+   ],
+   "build": ["Small dark ring with a metal sleeve."],
+   "standard_part": "jack-3.5",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "MIC level knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 13.4, "c": "photo", "src": "B2", "tol": 0.4}, "protrude": {"v": 10.7, "c": "photo", "src": "B1+B2", "tol": 1.2, "how": "front face triangulated"}},
+   "dims": {
+    "opening_front_dia": {"v": 15.6, "c": "photo", "src": "B2", "tol": 0.6, "how": "dark hole round it"},
+    "flute_count": {"v": 12.0, "c": "est", "src": null, "tol": 0, "how": "the same family as the mixer knobs"}
+   },
+   "profile": {
+    "what": "from the wall of the bay outward",
+    "c": "photo",
+    "src": "B1+B2+BAY",
+    "tol": 0.8,
+    "solids": [
+     {"cyl": [15.6, 0.05], "colour": "#060606"},
+     {"rz": [[6.7, 0.05], [6.6, 0.5], [6.1, 9.9], [5.9, 10.4], [5.5, 10.7]]},
+     {"cyl": [2.6, 12.511], "at": [1.954, -7.293, 1.0], "axis": [-0.117, 0.435, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [5.339, -5.339, 1.0], "axis": [-0.318, 0.318, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [7.293, -1.954, 1.0], "axis": [-0.435, 0.117, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [7.293, 1.954, 1.0], "axis": [-0.435, -0.117, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [5.339, 5.339, 1.0], "axis": [-0.318, -0.318, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [1.954, 7.293, 1.0], "axis": [-0.117, -0.435, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [-1.954, 7.293, 1.0], "axis": [0.117, -0.435, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [-5.339, 5.339, 1.0], "axis": [0.318, -0.318, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [-7.293, 1.954, 1.0], "axis": [0.435, -0.117, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [-7.293, -1.954, 1.0], "axis": [0.435, 0.117, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [-5.339, -5.339, 1.0], "axis": [0.318, 0.318, 9.5], "cut": true},
+     {"cyl": [2.6, 12.511], "at": [-1.954, -7.293, 1.0], "axis": [0.117, 0.435, 9.5], "cut": true},
+     {"box": [1.0, 5.4, 0.3], "at": [0, -2.9, 10.55], "colour": "#f0f0f0"},
+     {"box": [1.0, 0.5, 9.6], "at": [0, -6.5, 0.6], "axis": [0, 0.045, 1], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1a1a1b", "ribs": 12},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "matt black, white pointer",
+   "detail": ["Looks like the mixer knobs, pushed on deeper."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 15, "how": "as the mixer knobs"}},
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/02_Gemini_GMX.jpg",
+     "shows": "front bay",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/01_Gemini_GMX_Teaser.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.bonedo.de/artikel/gemini-gmx-test"
+    },
+    {
+     "source": "BAY",
+     "url": "https://musicmax.eu/image/cache/_product_extra/mm35148_38983-600x800.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicmax.eu/gemini-gmx-dj-controller~p35148en"
+    }
+   ],
+   "build": ["As the mixer knob, shorter."],
+   "unknown": ["whether it is the mixer knob itself"],
+   "used_for": ["front.mic_level"]
+  }
+ ]
+}

@@ -1,0 +1,1966 @@
+{
+ "schema": "parts/2.0",
+ "id": "bozak-ar-6",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Chassis: rear panel and both side walls, one bent sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 429.2, "c": "photo", "src": "SQR+SQA", "tol": 1.5, "how": "outer faces of the side walls"},
+    "d": {"v": 129.1, "c": "photo", "src": "SQR+REAR", "tol": 0.8, "how": "between the two cover sheets"},
+    "h": {"v": 199.8, "c": "photo", "src": "SQA", "tol": 1.5, "how": "rear panel to the back of the front panel"}
+   },
+   "dims": {
+    "sheet_t": {"v": 1.5, "c": "est", "src": null, "tol": 0.3, "how": "edge of the covers reads 1.5 with paint, the same sheet"},
+    "bend_r": {"v": 2.6, "c": "photo", "src": "SQA+REAR", "tol": 0.6, "how": "rounded edges of the rear panel and the side walls"},
+    "corner_notch": {"v": 3.7, "c": "photo", "src": "USED_L+USED_R", "tol": 0.8, "how": "open dark triangle at each of the four rear corners"},
+    "window_right_depth": {"v": 54.0, "c": "photo", "src": "SQA+USED_R", "tol": 1.5, "how": "the right wall begins this far behind the face of the panel; in front of it the bracket shows"},
+    "window_right_rim": {"v": 5.8, "c": "photo", "src": "SQA", "tol": 1.0, "how": "strip of the wall that runs on to the panel along both covers"},
+    "flange_w": {"v": 12.0, "c": "est", "src": null, "tol": 5, "how": "hidden flange under the covers that takes their screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "face of the rear panel",
+    "c": "photo",
+    "src": "SQA+SQR+USED_R",
+    "tol": 1.0,
+    "solids": [
+     {"inset": [[2.6, 0], [0.8, 0.8], [0, 2.6], [0, 199.8]], "w": 429.2, "d": 129.1, "r": 2.6},
+     {"box": [426.2, 126.1, 199.8], "at": [0, 0, 1.5], "r": 1.2, "cut": true},
+     {"box": [405.2, 133.1, 175.8], "at": [0, 0, 12], "cut": true},
+     {"box": [12, 117.5, 51.8], "at": [214.6, 0, 149.0], "cut": true},
+     {"box": [5.2, 5.2, 4.4], "at": [-214.6, -64.55, -0.9], "turn": 45, "cut": true},
+     {"box": [5.2, 5.2, 4.4], "at": [-214.6, 64.55, -0.9], "turn": 45, "cut": true},
+     {"box": [5.2, 5.2, 4.4], "at": [214.6, -64.55, -0.9], "turn": 45, "cut": true},
+     {"box": [5.2, 5.2, 4.4], "at": [214.6, 64.55, -0.9], "turn": 45, "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel (est)",
+   "colour": "#d9d6d2",
+   "finish": "silver-grey powder paint, satin, very fine grain",
+   "detail": [
+    "The rear panel and the walls have rounded bends and an open dark notch at each rear corner.",
+    "Left wall plain, no screw; right wall with six screws and a window at its front end.",
+    "The front end of the left wall is not seen on any picture; the photo of that end shows it plain to within about 55 mm of the panel."
+   ],
+   "printed": "rear print: see rear_panel.prints in dossier.json",
+   "references": [
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "right wall and bends, large",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "the same on the AR-6",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "USED_L",
+     "url": "https://rvb-img.reverb.com/i/s--kUt9fsyh--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/p2lvkygov2akkvj4iuw2.jpg",
+     "shows": "left end",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "USED_R",
+     "url": "https://rvb-img.reverb.com/i/s---gam3rwT--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/zpyvbv984fbyk3irqejp.jpg",
+     "shows": "right end",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "rear panel straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    }
+   ],
+   "build": [
+    "Rounded box, hollowed out, open at the panel, flanges under both covers.",
+    "Cut the four corner notches and the window of the right wall.",
+    "Holes for the sockets are hidden under their flanges."
+   ],
+   "unknown": ["sheet thickness", "front end of the left wall", "holes behind the sockets"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front panel, 3U rack",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 482.6, "c": "pub", "src": "IEC", "tol": 0.4, "how": "the maker rounds it to 483"},
+    "hgt": {"v": 132.55, "c": "pub", "src": "IEC", "tol": 0.4, "how": "3U; the maker rounds it to 133"},
+    "h": {"v": 3.2, "c": "photo", "src": "USED_TOP+USED_BOT", "tol": 0.8, "how": "dark edge between the covers and the knobs"}
+   },
+   "dims": {
+    "corner_r": 0.4,
+    "slot_x": {"v": 8.75, "c": "pub", "src": "IEC", "tol": 0.4, "how": "slot centre from each end: (482.6 - 465.1) / 2"},
+    "slot_y": {"v": 37.7, "c": "pub", "src": "IEC", "tol": 0.3, "how": "first slot from the upper edge; second 57.15 lower"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-241.3, -66.275], [241.3, -66.275], [241.3, 66.275], [-241.3, 66.275]],
+      "holes": [
+       [
+        [-230.9, -31.975], [-229.599, -31.716], [-228.496, -30.979], [-227.759, -29.876], [-227.5, -28.575], [-227.759, -27.274], [-228.496, -26.171], [-229.599, -25.434],
+        [-230.9, -25.175], [-234.2, -25.175], [-235.501, -25.434], [-236.604, -26.171], [-237.341, -27.274], [-237.6, -28.575], [-237.341, -29.876], [-236.604, -30.979],
+        [-235.501, -31.716], [-234.2, -31.975]
+       ],
+       [
+        [-230.9, 25.175], [-229.599, 25.434], [-228.496, 26.171], [-227.759, 27.274], [-227.5, 28.575], [-227.759, 29.876], [-228.496, 30.979], [-229.599, 31.716],
+        [-230.9, 31.975], [-234.2, 31.975], [-235.501, 31.716], [-236.604, 30.979], [-237.341, 29.876], [-237.6, 28.575], [-237.341, 27.274], [-236.604, 26.171],
+        [-235.501, 25.434], [-234.2, 25.175]
+       ],
+       [
+        [234.2, -31.975], [235.501, -31.716], [236.604, -30.979], [237.341, -29.876], [237.6, -28.575], [237.341, -27.274], [236.604, -26.171], [235.501, -25.434],
+        [234.2, -25.175], [230.9, -25.175], [229.599, -25.434], [228.496, -26.171], [227.759, -27.274], [227.5, -28.575], [227.759, -29.876], [228.496, -30.979],
+        [229.599, -31.716], [230.9, -31.975]
+       ],
+       [
+        [234.2, 25.175], [235.501, 25.434], [236.604, 26.171], [237.341, 27.274], [237.6, 28.575], [237.341, 29.876], [236.604, 30.979], [235.501, 31.716], [234.2, 31.975],
+        [230.9, 31.975], [229.599, 31.716], [228.496, 30.979], [227.759, 29.876], [227.5, 28.575], [227.759, 27.274], [228.496, 26.171], [229.599, 25.434], [230.9, 25.175]
+       ]
+      ],
+      "h": 3.2
+     }
+    ],
+    "base": "back of the panel",
+    "c": "pub",
+    "src": "IEC+FLAT",
+    "tol": 0.4
+   },
+   "look": {"type": "panel"},
+   "material": "aluminium",
+   "colour": "#19191b",
+   "finish": "black, brushed along x with fine even lines, satin; warm white print",
+   "detail": ["Four open rack slots with bare bright walls.", "Four black countersunk screws hold it to the case."],
+   "printed": "see front_panel.prints in dossier.json",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "large, from an angle",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "IEC",
+     "url": "https://cdn.standards.iteh.ai/samples/15882/dee9b74d54a1458dbd4896136e80d81f/IEC-60297-3-100-2008.pdf",
+     "shows": "size and slots",
+     "pdf_page": 8
+    },
+    {
+     "source": "USED_F",
+     "url": "https://rvb-img.reverb.com/i/s--8QPmyPwo--/quality=medium-low,height=800,width=800,fit=contain/rvpblpnexswfqhcgtcyz.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Flat plate with shaft holes and four slots.", "Brushing along x as bump and anisotropy.", "Print."],
+   "unknown": ["exact thickness"],
+   "used_for": ["front_panel"]
+  },
+  {
+   "id": "rack_slot",
+   "name": "Wall of a rack slot",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 10.1, "c": "photo", "src": "FLAT+SQF", "tol": 0.2, "how": "the standard says 10.3"},
+    "d": {"v": 6.8, "c": "pub", "src": "IEC", "tol": 0.2},
+    "h": {"v": 3.2, "c": "est", "src": null, "tol": 0.8, "how": "through the panel"}
+   },
+   "dims": {"end_r": 3.4},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [1.65, -3.4], [2.951, -3.141], [4.054, -2.404], [4.791, -1.301], [5.05, -0.0], [4.791, 1.301], [4.054, 2.404], [2.951, 3.141], [1.65, 3.4], [-1.65, 3.4],
+       [-2.951, 3.141], [-4.054, 2.404], [-4.791, 1.301], [-5.05, 0.0], [-4.791, -1.301], [-4.054, -2.404], [-2.951, -3.141], [-1.65, -3.4]
+      ],
+      "holes": [
+       [
+        [1.65, -3.3], [2.913, -3.049], [3.983, -2.333], [4.699, -1.263], [4.95, -0.0], [4.699, 1.263], [3.983, 2.333], [2.913, 3.049], [1.65, 3.3], [-1.65, 3.3],
+        [-2.913, 3.049], [-3.983, 2.333], [-4.699, 1.263], [-4.95, 0.0], [-4.699, -1.263], [-3.983, -2.333], [-2.913, -3.049], [-1.65, -3.3]
+       ]
+      ],
+      "h": 3.15
+     }
+    ],
+    "base": "back of the panel",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.3
+   },
+   "look": {"type": "ring"},
+   "material": "aluminium",
+   "colour": "#2a2a2c",
+   "finish": "edge of the plate inside the slot, black like the panel",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "from an angle",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "IEC", "url": "https://cdn.standards.iteh.ai/samples/15882/dee9b74d54a1458dbd4896136e80d81f/IEC-60297-3-100-2008.pdf", "shows": "size", "pdf_page": 8}
+   ],
+   "build": ["Slot with round ends through the panel; this ring is only the wall of that opening."],
+   "used_for": ["slot_1", "slot_2", "slot_3", "slot_4"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover sheet",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 425.2, "c": "photo", "src": "SQA+SQR", "tol": 1.5, "how": "about 2 mm inside the side walls on both sides"},
+    "d": {"v": 196.2, "c": "photo", "src": "SQA+USED_TOP", "tol": 1.5, "how": "from the panel to about 3.5 mm before the rear panel"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.3, "how": "edge reads 1.5 with paint"}
+   },
+   "dims": {
+    "corner_r": 0.4,
+    "front_notch_w": {"v": 29.0, "c": "photo", "src": "SQA+ANGLED", "tol": 1.5, "how": "shallow notch in the middle of the front edge, a grey tab of the case shows in it"},
+    "front_notch_deep": {"v": 2.5, "c": "photo", "src": "SQA+ANGLED", "tol": 0.8}
+   },
+   "look": {"type": "plate"},
+   "material": "sheet steel (est)",
+   "colour": "#dedbd7",
+   "finish": "silver-grey powder paint, satin, very fine grain",
+   "detail": ["Flat sheet with eight countersunk screws round its edge.", "The notch at the front edge is given in dims; the plate of the kit cannot show it."],
+   "printed": "very large black maker logo (blank zone), one line of small print in a thin box",
+   "references": [
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "large",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "on the AR-6",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://rvb-img.reverb.com/i/s--hoQI2uL4--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/e7yvqnhnjiwsrhihvyjw.jpg",
+     "shows": "real unit, straight from above",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Flat sheet, notch in the middle of the front edge, countersunk screw holes."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["top_cover"]
+  },
+  {
+   "id": "bottom_sheet",
+   "name": "Bottom cover sheet",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 425.2, "c": "photo", "src": "SQA+SQR", "tol": 1.5, "how": "about 2 mm inside the side walls on both sides"},
+    "d": {"v": 196.2, "c": "photo", "src": "SQA+USED_TOP", "tol": 1.5, "how": "from the panel to about 3.5 mm before the rear panel"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.3, "how": "edge reads 1.5 with paint"}
+   },
+   "dims": {
+    "front_notch_w": {"v": 29.0, "c": "photo", "src": "SQA+ANGLED", "tol": 1.5, "how": "shallow notch in the middle of the front edge, a grey tab of the case shows in it"},
+    "front_notch_deep": {"v": 2.5, "c": "photo", "src": "SQA+ANGLED", "tol": 0.8}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its lower face",
+    "c": "photo",
+    "src": "SQA+USED_BOT",
+    "tol": 1.0,
+    "solids": [{"box": [425.2, 196.2, 1.5]}, {"box": [29.0, 5.0, 4], "at": [0, 98.1, -1], "cut": true}]
+   },
+   "look": {"type": "panel"},
+   "material": "sheet steel (est)",
+   "colour": "#dedbd7",
+   "finish": "silver-grey powder paint, satin, very fine grain",
+   "detail": ["Flat, no print, no feet, no vents. Screws round its edge and eleven more spread over it, which hold the circuit boards."],
+   "references": [
+    {
+     "source": "USED_BOT",
+     "url": "https://rvb-img.reverb.com/i/s--nwLe3uor--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/f9cxdcsvzwhqfe6ipxjd.jpg",
+     "shows": "real unit, straight from below",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "its rear edge",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R",
+     "url": "https://rvb-img.reverb.com/i/s---gam3rwT--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/zpyvbv984fbyk3irqejp.jpg",
+     "shows": "its edge from the end",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Flat sheet, notch at the front edge, countersunk screw holes."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["bottom_sheet"]
+  },
+  {
+   "id": "bracket",
+   "name": "Zinc-plated bracket behind the panel, right end",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "edge not seen"},
+    "d": {"v": 116.6, "c": "photo", "src": "SQA+USED_R", "tol": 1.5, "how": "fills the window of the right wall"},
+    "h": {"v": 50.8, "c": "photo", "src": "SQA+USED_R", "tol": 1.5, "how": "visible part, panel to wall"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [1.5, 116.6, 50.8]}], "base": "its rear edge", "c": "photo", "src": "SQA+USED_R", "tol": 1.5},
+   "look": {"type": "panel"},
+   "material": "steel, zinc plated",
+   "colour": "#9aa09c",
+   "finish": "bare grey metal, slightly cloudy",
+   "detail": ["Set about 1.3 mm deeper than the side wall. Two screws near its rear edge."],
+   "references": [
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "AR-6",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "large",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R",
+     "url": "https://rvb-img.reverb.com/i/s---gam3rwT--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/zpyvbv984fbyk3irqejp.jpg",
+     "shows": "real unit, end view",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Flat strip in the window of the right wall."],
+   "unknown": ["part of it that lies under the wall", "whether the left end has one"],
+   "used_for": ["bracket_right"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Panel screw, countersunk, black, cross recess",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.4, "c": "photo", "src": "FLAT+SQF", "tol": 0.3, "how": "head"},
+    "h": {"v": 1.7, "c": "est", "src": null, "tol": 0.3, "how": "countersunk M3 head, ISO 14581 table"}
+   },
+   "dims": {
+    "countersink_dia": {"v": 6.9, "c": "photo", "src": "FLAT+SQF", "tol": 0.3, "how": "dark ring in the panel"},
+    "recess_w": {"v": 3.0, "c": "photo", "src": "SQF", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.35, 0], [2.62, 1.45], [2.7, 1.58], [2.7, 1.7], [0, 1.7], [0, 0]]},
+     {"pts": [[-1.5, 1.72], [1.5, 1.72], [0.675, 0.6], [-0.675, 0.6]], "d": 0.8, "turn": 0, "cut": true},
+     {"pts": [[-1.5, 1.72], [1.5, 1.72], [0.675, 0.6], [-0.675, 0.6]], "d": 0.8, "turn": 90, "cut": true}
+    ],
+    "base": "lower end of the head",
+    "c": "photo",
+    "src": "FLAT+SQF",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#2c2a28",
+   "finish": "black oxide, satin",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQF",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-FRONT-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "ISO14581", "url": "https://cdn.standards.iteh.ai/samples/56219/1ae60f07e2a24bb691e8e71ff0a064f4/ISO-14581-2013.pdf", "shows": "head size of the type"}
+   ],
+   "build": ["Countersunk head with a cross recess, level with the panel, in a dark ring 6.9 mm wide."],
+   "used_for": ["panel_screw_1", "panel_screw_2", "panel_screw_3", "panel_screw_4"]
+  },
+  {
+   "id": "panel_screw_seat",
+   "name": "Countersink of the panel screws",
+   "kind": "ring",
+   "count": 4,
+   "size": {
+    "dia": {"v": 6.9, "c": "photo", "src": "FLAT+SQF", "tol": 0.3, "how": "dark ring"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "only its colour matters"}
+   },
+   "profile": {"kind": "revolve", "rz": [[2.75, 0], [3.45, 0], [3.45, 0.1], [2.75, 0.1], [2.75, 0]], "base": "face of the panel", "c": "photo", "src": "FLAT+SQF", "tol": 0.3},
+   "look": {"type": "ring"},
+   "material": "aluminium, black",
+   "colour": "#0b0b0b",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQF",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-FRONT-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    }
+   ],
+   "build": ["Cone cut into the panel; drawn here as a dark ring."],
+   "used_for": ["panel_screw_seat_1", "panel_screw_seat_2", "panel_screw_seat_3", "panel_screw_seat_4"]
+  },
+  {
+   "id": "cover_screw",
+   "name": "Cover screw, countersunk, cross recess, painted",
+   "kind": "screw",
+   "count": 27,
+   "size": {"dia": {"v": 5.8, "c": "photo", "src": "SQA+CLOSE3", "tol": 0.5, "how": "head"}, "h": {"v": 1.7, "c": "est", "src": null, "tol": 0.3, "how": "countersunk M3 head"}},
+   "dims": {"recess_w": {"v": 3.0, "c": "photo", "src": "CLOSE3", "tol": 0.5}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.45, 0], [2.82, 1.45], [2.9, 1.58], [2.9, 1.7], [0, 1.7], [0, 0]]},
+     {"pts": [[-1.5, 1.72], [1.5, 1.72], [0.675, 0.6], [-0.675, 0.6]], "d": 0.8, "turn": 0, "cut": true},
+     {"pts": [[-1.5, 1.72], [1.5, 1.72], [0.675, 0.6], [-0.675, 0.6]], "d": 0.8, "turn": 90, "cut": true}
+    ],
+    "base": "lower end of the head",
+    "c": "photo",
+    "src": "SQA+CLOSE3",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#cfccc8",
+   "finish": "bright metal, sits in a dimple of the sheet",
+   "references": [
+    {
+     "source": "CLOSE3",
+     "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg",
+     "shows": "two of them close (EQ-6, same cover)",
+     "found_on": "https://www.bozak.com/"
+    },
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "top cover",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://rvb-img.reverb.com/i/s--hoQI2uL4--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/e7yvqnhnjiwsrhihvyjw.jpg",
+     "shows": "top cover, real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "USED_BOT",
+     "url": "https://rvb-img.reverb.com/i/s--nwLe3uor--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/f9cxdcsvzwhqfe6ipxjd.jpg",
+     "shows": "bottom cover, real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Countersunk head level with the sheet."],
+   "used_for": [
+    "top_cover_screw_1",
+    "top_cover_screw_2",
+    "top_cover_screw_3",
+    "top_cover_screw_4",
+    "top_cover_screw_5",
+    "top_cover_screw_6",
+    "top_cover_screw_7",
+    "top_cover_screw_8",
+    "bottom_cover_screw_1",
+    "bottom_cover_screw_2",
+    "bottom_cover_screw_3",
+    "bottom_cover_screw_4",
+    "bottom_cover_screw_5",
+    "bottom_cover_screw_6",
+    "bottom_cover_screw_7",
+    "bottom_cover_screw_8",
+    "bottom_cover_screw_9",
+    "bottom_cover_screw_10",
+    "bottom_cover_screw_11",
+    "bottom_cover_screw_12",
+    "bottom_cover_screw_13",
+    "bottom_cover_screw_14",
+    "bottom_cover_screw_15",
+    "bottom_cover_screw_16",
+    "bottom_cover_screw_17",
+    "bottom_cover_screw_18",
+    "bottom_cover_screw_19"
+   ]
+  },
+  {
+   "id": "side_screw",
+   "name": "Screw of the right wall, countersunk, Pozidriv",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "SQA+USED_R", "tol": 0.5, "how": "head"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.4, "how": "countersunk M3.5 or M4 head"}
+   },
+   "dims": {"recess_w": {"v": 3.4, "c": "photo", "src": "SQA", "tol": 0.5}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.5, 0], [2.92, 1.65], [3.0, 1.78], [3.0, 1.9], [0, 1.9], [0, 0]]},
+     {"pts": [[-1.7, 1.92], [1.7, 1.92], [0.765, 0.7], [-0.765, 0.7]], "d": 0.9, "turn": 0, "cut": true},
+     {"pts": [[-1.7, 1.92], [1.7, 1.92], [0.765, 0.7], [-0.765, 0.7]], "d": 0.9, "turn": 90, "cut": true}
+    ],
+    "base": "lower end of the head",
+    "c": "photo",
+    "src": "SQA",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel, zinc plated",
+   "colour": "#c9cbcb",
+   "finish": "bright zinc; the two upper ones of the pair are blackened in the recess",
+   "references": [
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "large",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "AR-6",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "USED_R",
+     "url": "https://rvb-img.reverb.com/i/s---gam3rwT--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/zpyvbv984fbyk3irqejp.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Countersunk head level with the wall, cross recess."],
+   "used_for": ["side_screw_1", "side_screw_2", "side_screw_3", "side_screw_4", "side_screw_5", "side_screw_6", "bracket_screw_1", "bracket_screw_2"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob: knurled, bar pointer with a white line, spun aluminium disc",
+   "kind": "knob",
+   "count": 18,
+   "size": {
+    "dia": {"v": 17.7, "c": "photo", "src": "ANGLED+SQA", "tol": 0.4, "how": "knurled body"},
+    "h": {"v": 13.8, "c": "photo", "src": "ANGLED+SQA", "tol": 0.5, "how": "underside to the disc; the disc lies 17.3 above the panel"}
+   },
+   "dims": {
+    "disc_dia": {"v": 14.56, "c": "photo", "src": "FLAT+SQF", "tol": 0.2, "how": "bright disc, corrected for its height"},
+    "disc_above_panel": {"v": 17.3, "c": "photo", "src": "ANGLED+SQA", "tol": 0.5, "how": "from two solved three-quarter pictures; spread 0.5"},
+    "gap_under_knob": {"v": 3.5, "c": "photo", "src": "ANGLED+SQA", "tol": 0.6, "how": "lower edge of the knurl above the panel"},
+    "pointer_tip_r": {"v": 11.9, "c": "photo", "src": "ANGLED+SQA", "tol": 0.5, "how": "tip from the shaft"},
+    "pointer_w_tip": {"v": 2.2, "c": "photo", "src": "FLAT+SQA", "tol": 0.4},
+    "pointer_line_w": {"v": 1.5, "c": "photo", "src": "FLAT+SQA", "tol": 0.3, "how": "white, runs along the back of the pointer and 2.3 mm over its front"},
+    "knurl_count": {"v": 72.0, "c": "est", "src": null, "tol": 12, "how": "from the pitch of about 0.8 mm on the visible part"},
+    "knurl_depth": {"v": 0.22, "c": "est", "src": null, "tol": 0.1, "how": "from the shading"},
+    "set_screw_hole_dia": {"v": 3.5, "c": "photo", "src": "SQA+CLOSE2", "tol": 0.5, "how": "threaded hole in the side, a third of the way up"},
+    "lip_h": {"v": 0.75, "c": "photo", "src": "SQA+CLOSE2", "tol": 0.3, "how": "smooth ring above the knurl"},
+    "shaft_hole_dia": {"v": 6.35, "c": "est", "src": null, "tol": 0.4, "how": "quarter-inch bore of the PKJ type; hidden"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.0, -8.85], [0.347, -8.843], [0.542, -8.613], [0.771, -8.816], [1.117, -8.779], [1.29, -8.533], [1.537, -8.716], [1.878, -8.648], [2.029, -8.388], [2.291, -8.548],
+       [2.624, -8.452], [2.753, -8.179], [3.027, -8.316], [3.351, -8.191], [3.455, -7.908], [3.74, -8.021], [4.052, -7.868], [4.131, -7.577], [4.425, -7.664],
+       [4.722, -7.485], [4.776, -7.188], [5.076, -7.249], [5.357, -7.045], [5.384, -6.745], [5.689, -6.779], [5.95, -6.551], [5.951, -6.25], [6.258, -6.258], [6.499, -6.007],
+       [6.473, -5.707], [6.779, -5.689], [6.998, -5.418], [6.946, -5.121], [7.249, -5.076], [7.443, -4.788], [7.366, -4.496], [7.664, -4.425], [7.832, -4.121],
+       [7.73, -3.837], [8.021, -3.74], [8.161, -3.422], [8.035, -3.149], [8.316, -3.027], [8.429, -2.698], [8.279, -2.437], [8.548, -2.291], [8.632, -1.953], [8.46, -1.706],
+       [8.716, -1.537], [8.769, -1.193], [8.576, -0.962], [8.816, -0.771], [8.84, -0.425], [8.627, -0.211], [8.85, -0.0], [8.843, 0.347], [8.613, 0.542], [8.816, 0.771],
+       [8.779, 1.117], [8.533, 1.29], [8.716, 1.537], [8.648, 1.878], [8.388, 2.029], [8.548, 2.291], [8.452, 2.624], [8.179, 2.753], [8.316, 3.027], [8.191, 3.351],
+       [7.908, 3.455], [8.021, 3.74], [7.868, 4.052], [7.577, 4.131], [7.664, 4.425], [7.485, 4.722], [7.188, 4.776], [7.249, 5.076], [7.045, 5.357], [6.745, 5.384],
+       [6.779, 5.689], [6.551, 5.95], [6.25, 5.951], [6.258, 6.258], [6.007, 6.499], [5.707, 6.473], [5.689, 6.779], [5.418, 6.998], [5.121, 6.946], [5.076, 7.249],
+       [4.788, 7.443], [4.496, 7.366], [4.425, 7.664], [4.121, 7.832], [3.837, 7.73], [3.74, 8.021], [3.422, 8.161], [3.149, 8.035], [3.027, 8.316], [2.698, 8.429],
+       [2.437, 8.279], [2.291, 8.548], [1.953, 8.632], [1.706, 8.46], [1.537, 8.716], [1.193, 8.769], [0.962, 8.576], [0.771, 8.816], [0.425, 8.84], [0.211, 8.627],
+       [0.0, 8.85], [-0.347, 8.843], [-0.542, 8.613], [-0.771, 8.816], [-1.117, 8.779], [-1.29, 8.533], [-1.537, 8.716], [-1.878, 8.648], [-2.029, 8.388], [-2.291, 8.548],
+       [-2.624, 8.452], [-2.753, 8.179], [-3.027, 8.316], [-3.351, 8.191], [-3.455, 7.908], [-3.74, 8.021], [-4.052, 7.868], [-4.131, 7.577], [-4.425, 7.664],
+       [-4.722, 7.485], [-4.776, 7.188], [-5.076, 7.249], [-5.357, 7.045], [-5.384, 6.745], [-5.689, 6.779], [-5.95, 6.551], [-5.951, 6.25], [-6.258, 6.258], [-6.499, 6.007],
+       [-6.473, 5.707], [-6.779, 5.689], [-6.998, 5.418], [-6.946, 5.121], [-7.249, 5.076], [-7.443, 4.788], [-7.366, 4.496], [-7.664, 4.425], [-7.832, 4.121],
+       [-7.73, 3.837], [-8.021, 3.74], [-8.161, 3.422], [-8.035, 3.149], [-8.316, 3.027], [-8.429, 2.698], [-8.279, 2.437], [-8.548, 2.291], [-8.632, 1.953], [-8.46, 1.706],
+       [-8.716, 1.537], [-8.769, 1.193], [-8.576, 0.962], [-8.816, 0.771], [-8.84, 0.425], [-8.627, 0.211], [-8.85, 0.0], [-8.843, -0.347], [-8.613, -0.542],
+       [-8.816, -0.771], [-8.779, -1.117], [-8.533, -1.29], [-8.716, -1.537], [-8.648, -1.878], [-8.388, -2.029], [-8.548, -2.291], [-8.452, -2.624], [-8.179, -2.753],
+       [-8.316, -3.027], [-8.191, -3.351], [-7.908, -3.455], [-8.021, -3.74], [-7.868, -4.052], [-7.577, -4.131], [-7.664, -4.425], [-7.485, -4.722], [-7.188, -4.776],
+       [-7.249, -5.076], [-7.045, -5.357], [-6.745, -5.384], [-6.779, -5.689], [-6.551, -5.95], [-6.25, -5.951], [-6.258, -6.258], [-6.007, -6.499], [-5.707, -6.473],
+       [-5.689, -6.779], [-5.418, -6.998], [-5.121, -6.946], [-5.076, -7.249], [-4.788, -7.443], [-4.496, -7.366], [-4.425, -7.664], [-4.121, -7.832], [-3.837, -7.73],
+       [-3.74, -8.021], [-3.422, -8.161], [-3.149, -8.035], [-3.027, -8.316], [-2.698, -8.429], [-2.437, -8.279], [-2.291, -8.548], [-1.953, -8.632], [-1.706, -8.46],
+       [-1.537, -8.716], [-1.193, -8.769], [-0.962, -8.576], [-0.771, -8.816], [-0.425, -8.84], [-0.211, -8.627]
+      ],
+      "h": 13.05
+     },
+     {"rz": [[0, 0], [8.4, 0], [8.4, 13.5], [8.15, 13.8], [0, 13.8]]},
+     {"xy": [[-4.071, -7.611], [-1.15, -11.55], [-0.7, -11.9], [0.7, -11.9], [1.15, -11.55], [4.071, -7.611], [0.0, 0.0]], "h": 13.3},
+     {"cyl": [14.56, 0.6], "at": [0, 0, 13.38], "colour": "#dcdcde", "metal": true},
+     {"cyl": [3.5, 3.0], "at": [9.45, 0, 4.416], "axis": [-1, 0, 0], "cut": true},
+     {"box": [1.5, 0.12, 11.8], "at": [0, -11.92, 1.5], "colour": "#f2efe6"},
+     {"box": [1.5, 2.3, 0.12], "at": [0, -10.77, 13.28], "colour": "#f2efe6"}
+    ],
+    "base": "underside of the knob",
+    "c": "photo",
+    "src": "SQA+ANGLED+CLOSE2",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#dcdcde", "body_color": "#131314", "line_color": "#f2efe6"},
+   "material": "black plastic (phenolic type), aluminium disc",
+   "colour": "#131314",
+   "finish": "satin black, straight fine knurl; disc spun, sunburst of light",
+   "detail": [
+    "Used for source select, balance / trim, headphone select, mix and level, treble, middle, bass.",
+    "The pointer is a straight fin over the whole height; its flanks run tangentially into the round body.",
+    "The set-screw hole lies 90 degrees from the pointer on the small knob, opposite the pointer on the large one."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "FLAT+SQF", "tol": 5, "how": "scale from 7 to 5 o'clock"}},
+   "mount": "on the shaft of the potentiometer or switch, one set screw",
+   "references": [
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "from an angle, large",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "on the AR-6",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {"source": "CLOSE2", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-02.jpg", "shows": "small knob from close", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "KNOBTE",
+     "url": "https://media.digikey.com/pdf/Data%20Sheets/Tyco%20Electronics%20Alcoswitch%20PDFs/Knobs%20cat.pdf",
+     "shows": "type of knob: straight knurl, bar pointer, spun inlay",
+     "pdf_page": 17
+    },
+    {
+     "source": "USED_F",
+     "url": "https://rvb-img.reverb.com/i/s--8QPmyPwo--/quality=medium-low,height=800,width=800,fit=contain/rvpblpnexswfqhcgtcyz.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": [
+    "Extrude the knurled outline, add the smooth lip.",
+    "Add the pointer fin with its white line.",
+    "Inset the spun disc, anisotropic along the circle.",
+    "Cut the set-screw hole."
+   ],
+   "unknown": ["maker's part number", "exact count of the knurl"],
+   "used_for": [
+    "program_1.source",
+    "program_1.balance",
+    "program_2.source",
+    "program_2.balance",
+    "program_3.source",
+    "program_3.balance",
+    "program_4.source",
+    "program_4.balance",
+    "program_5.source",
+    "program_5.balance",
+    "program_6.source",
+    "program_6.balance",
+    "headphone.select",
+    "headphone.mix",
+    "headphone.level",
+    "eq.treble",
+    "eq.middle",
+    "eq.bass"
+   ]
+  },
+  {
+   "id": "knob_large",
+   "name": "Large knob: knurled, bar pointer with a white line, spun aluminium disc",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 23.9, "c": "photo", "src": "ANGLED+SQA", "tol": 0.4, "how": "knurled body"},
+    "h": {"v": 15.2, "c": "photo", "src": "ANGLED+SQA", "tol": 0.5, "how": "underside to the disc; the disc lies 19.0 above the panel"}
+   },
+   "dims": {
+    "disc_dia": {"v": 20.3, "c": "photo", "src": "FLAT+SQF", "tol": 0.2, "how": "bright disc, corrected for its height"},
+    "disc_above_panel": {"v": 19.0, "c": "photo", "src": "ANGLED+SQA", "tol": 0.5, "how": "from two solved three-quarter pictures; spread 0.5"},
+    "gap_under_knob": {"v": 3.8, "c": "photo", "src": "ANGLED+SQA", "tol": 0.6, "how": "lower edge of the knurl above the panel"},
+    "pointer_tip_r": {"v": 15.0, "c": "photo", "src": "ANGLED+SQA", "tol": 0.5, "how": "tip from the shaft"},
+    "pointer_w_tip": {"v": 2.2, "c": "photo", "src": "FLAT+SQA", "tol": 0.4},
+    "pointer_line_w": {"v": 1.5, "c": "photo", "src": "FLAT+SQA", "tol": 0.3, "how": "white, runs along the back of the pointer and 2.3 mm over its front"},
+    "knurl_count": {"v": 96.0, "c": "est", "src": null, "tol": 12, "how": "from the pitch of about 0.8 mm on the visible part"},
+    "knurl_depth": {"v": 0.22, "c": "est", "src": null, "tol": 0.1, "how": "from the shading"},
+    "set_screw_hole_dia": {"v": 3.5, "c": "photo", "src": "SQA+CLOSE2", "tol": 0.5, "how": "threaded hole in the side, a third of the way up"},
+    "lip_h": {"v": 0.75, "c": "photo", "src": "SQA+CLOSE2", "tol": 0.3, "how": "smooth ring above the knurl"},
+    "shaft_hole_dia": {"v": 6.35, "c": "est", "src": null, "tol": 0.4, "how": "quarter-inch bore of the PKJ type; hidden"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.0, -11.95], [0.352, -11.945], [0.553, -11.717], [0.782, -11.924], [1.132, -11.896], [1.318, -11.656], [1.56, -11.848], [1.908, -11.797], [2.077, -11.545],
+       [2.331, -11.72], [2.675, -11.647], [2.828, -11.384], [3.093, -11.543], [3.431, -11.447], [3.566, -11.175], [3.841, -11.316], [4.173, -11.198], [4.29, -10.918],
+       [4.573, -11.04], [4.896, -10.901], [4.994, -10.614], [5.285, -10.718], [5.599, -10.557], [5.678, -10.264], [5.975, -10.349], [6.277, -10.169], [6.337, -9.871],
+       [6.639, -9.936], [6.929, -9.736], [6.969, -9.435], [7.275, -9.481], [7.551, -9.262], [7.571, -8.959], [7.879, -8.984], [8.14, -8.749], [8.141, -8.445], [8.45, -8.45],
+       [8.695, -8.197], [8.676, -7.894], [8.984, -7.879], [9.213, -7.611], [9.174, -7.31], [9.481, -7.275], [9.691, -6.992], [9.632, -6.694], [9.936, -6.639],
+       [10.127, -6.344], [10.049, -6.05], [10.349, -5.975], [10.52, -5.668], [10.423, -5.38], [10.718, -5.285], [10.869, -4.967], [10.753, -4.687], [11.04, -4.573],
+       [11.17, -4.246], [11.037, -3.973], [11.316, -3.841], [11.424, -3.506], [11.273, -3.243], [11.543, -3.093], [11.629, -2.752], [11.461, -2.499], [11.72, -2.331],
+       [11.784, -1.985], [11.6, -1.744], [11.848, -1.56], [11.889, -1.21], [11.689, -0.982], [11.924, -0.782], [11.942, -0.43], [11.728, -0.215], [11.95, -0.0],
+       [11.945, 0.352], [11.717, 0.553], [11.924, 0.782], [11.896, 1.132], [11.656, 1.318], [11.848, 1.56], [11.797, 1.908], [11.545, 2.077], [11.72, 2.331], [11.647, 2.675],
+       [11.384, 2.828], [11.543, 3.093], [11.447, 3.431], [11.175, 3.566], [11.316, 3.841], [11.198, 4.173], [10.918, 4.29], [11.04, 4.573], [10.901, 4.896], [10.614, 4.994],
+       [10.718, 5.285], [10.557, 5.599], [10.264, 5.678], [10.349, 5.975], [10.169, 6.277], [9.871, 6.337], [9.936, 6.639], [9.736, 6.929], [9.435, 6.969], [9.481, 7.275],
+       [9.262, 7.551], [8.959, 7.571], [8.984, 7.879], [8.749, 8.14], [8.445, 8.141], [8.45, 8.45], [8.197, 8.695], [7.894, 8.676], [7.879, 8.984], [7.611, 9.213],
+       [7.31, 9.174], [7.275, 9.481], [6.992, 9.691], [6.694, 9.632], [6.639, 9.936], [6.344, 10.127], [6.05, 10.049], [5.975, 10.349], [5.668, 10.52], [5.38, 10.423],
+       [5.285, 10.718], [4.967, 10.869], [4.687, 10.753], [4.573, 11.04], [4.246, 11.17], [3.973, 11.037], [3.841, 11.316], [3.506, 11.424], [3.243, 11.273], [3.093, 11.543],
+       [2.752, 11.629], [2.499, 11.461], [2.331, 11.72], [1.985, 11.784], [1.744, 11.6], [1.56, 11.848], [1.21, 11.889], [0.982, 11.689], [0.782, 11.924], [0.43, 11.942],
+       [0.215, 11.728], [0.0, 11.95], [-0.352, 11.945], [-0.553, 11.717], [-0.782, 11.924], [-1.132, 11.896], [-1.318, 11.656], [-1.56, 11.848], [-1.908, 11.797],
+       [-2.077, 11.545], [-2.331, 11.72], [-2.675, 11.647], [-2.828, 11.384], [-3.093, 11.543], [-3.431, 11.447], [-3.566, 11.175], [-3.841, 11.316], [-4.173, 11.198],
+       [-4.29, 10.918], [-4.573, 11.04], [-4.896, 10.901], [-4.994, 10.614], [-5.285, 10.718], [-5.599, 10.557], [-5.678, 10.264], [-5.975, 10.349], [-6.277, 10.169],
+       [-6.337, 9.871], [-6.639, 9.936], [-6.929, 9.736], [-6.969, 9.435], [-7.275, 9.481], [-7.551, 9.262], [-7.571, 8.959], [-7.879, 8.984], [-8.14, 8.749],
+       [-8.141, 8.445], [-8.45, 8.45], [-8.695, 8.197], [-8.676, 7.894], [-8.984, 7.879], [-9.213, 7.611], [-9.174, 7.31], [-9.481, 7.275], [-9.691, 6.992], [-9.632, 6.694],
+       [-9.936, 6.639], [-10.127, 6.344], [-10.049, 6.05], [-10.349, 5.975], [-10.52, 5.668], [-10.423, 5.38], [-10.718, 5.285], [-10.869, 4.967], [-10.753, 4.687],
+       [-11.04, 4.573], [-11.17, 4.246], [-11.037, 3.973], [-11.316, 3.841], [-11.424, 3.506], [-11.273, 3.243], [-11.543, 3.093], [-11.629, 2.752], [-11.461, 2.499],
+       [-11.72, 2.331], [-11.784, 1.985], [-11.6, 1.744], [-11.848, 1.56], [-11.889, 1.21], [-11.689, 0.982], [-11.924, 0.782], [-11.942, 0.43], [-11.728, 0.215],
+       [-11.95, 0.0], [-11.945, -0.352], [-11.717, -0.553], [-11.924, -0.782], [-11.896, -1.132], [-11.656, -1.318], [-11.848, -1.56], [-11.797, -1.908], [-11.545, -2.077],
+       [-11.72, -2.331], [-11.647, -2.675], [-11.384, -2.828], [-11.543, -3.093], [-11.447, -3.431], [-11.175, -3.566], [-11.316, -3.841], [-11.198, -4.173],
+       [-10.918, -4.29], [-11.04, -4.573], [-10.901, -4.896], [-10.614, -4.994], [-10.718, -5.285], [-10.557, -5.599], [-10.264, -5.678], [-10.349, -5.975],
+       [-10.169, -6.277], [-9.871, -6.337], [-9.936, -6.639], [-9.736, -6.929], [-9.435, -6.969], [-9.481, -7.275], [-9.262, -7.551], [-8.959, -7.571], [-8.984, -7.879],
+       [-8.749, -8.14], [-8.445, -8.141], [-8.45, -8.45], [-8.197, -8.695], [-7.894, -8.676], [-7.879, -8.984], [-7.611, -9.213], [-7.31, -9.174], [-7.275, -9.481],
+       [-6.992, -9.691], [-6.694, -9.632], [-6.639, -9.936], [-6.344, -10.127], [-6.05, -10.049], [-5.975, -10.349], [-5.668, -10.52], [-5.38, -10.423], [-5.285, -10.718],
+       [-4.967, -10.869], [-4.687, -10.753], [-4.573, -11.04], [-4.246, -11.17], [-3.973, -11.037], [-3.841, -11.316], [-3.506, -11.424], [-3.243, -11.273],
+       [-3.093, -11.543], [-2.752, -11.629], [-2.499, -11.461], [-2.331, -11.72], [-1.985, -11.784], [-1.744, -11.6], [-1.56, -11.848], [-1.21, -11.889], [-0.982, -11.689],
+       [-0.782, -11.924], [-0.43, -11.942], [-0.215, -11.728]
+      ],
+      "h": 14.45
+     },
+     {"rz": [[0, 0], [11.5, 0], [11.5, 14.9], [11.25, 15.2], [0, 15.2]]},
+     {"xy": [[-5.497, -10.277], [-1.15, -14.65], [-0.7, -15.0], [0.7, -15.0], [1.15, -14.65], [5.497, -10.277], [0.0, 0.0]], "h": 14.7},
+     {"cyl": [20.3, 0.6], "at": [0, 0, 14.78], "colour": "#dcdcde", "metal": true},
+     {"cyl": [3.5, 3.0], "at": [0, 12.55, 4.864], "axis": [0, -1, 0], "cut": true},
+     {"box": [1.5, 0.12, 13.2], "at": [0, -15.02, 1.5], "colour": "#f2efe6"},
+     {"box": [1.5, 2.3, 0.12], "at": [0, -13.87, 14.68], "colour": "#f2efe6"}
+    ],
+    "base": "underside of the knob",
+    "c": "photo",
+    "src": "SQA+ANGLED+CLOSE2",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#dcdcde", "body_color": "#131314", "line_color": "#f2efe6"},
+   "material": "black plastic (phenolic type), aluminium disc",
+   "colour": "#131314",
+   "finish": "satin black, straight fine knurl; disc spun, sunburst of light",
+   "detail": [
+    "Used for PGM 1 to 6, booth gain, master gain.",
+    "The pointer is a straight fin over the whole height; its flanks run tangentially into the round body.",
+    "The set-screw hole lies 90 degrees from the pointer on the small knob, opposite the pointer on the large one."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "FLAT+SQF", "tol": 5, "how": "scale from 7 to 5 o'clock"}},
+   "mount": "on the shaft of the potentiometer or switch, one set screw",
+   "references": [
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "from an angle, large",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "on the AR-6",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {"source": "CLOSE2", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-02.jpg", "shows": "small knob from close", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "KNOBTE",
+     "url": "https://media.digikey.com/pdf/Data%20Sheets/Tyco%20Electronics%20Alcoswitch%20PDFs/Knobs%20cat.pdf",
+     "shows": "type of knob: straight knurl, bar pointer, spun inlay",
+     "pdf_page": 17
+    },
+    {
+     "source": "USED_F",
+     "url": "https://rvb-img.reverb.com/i/s--8QPmyPwo--/quality=medium-low,height=800,width=800,fit=contain/rvpblpnexswfqhcgtcyz.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": [
+    "Extrude the knurled outline, add the smooth lip.",
+    "Add the pointer fin with its white line.",
+    "Inset the spun disc, anisotropic along the circle.",
+    "Cut the set-screw hole."
+   ],
+   "unknown": ["maker's part number", "exact count of the knurl"],
+   "used_for": ["program_1.level", "program_2.level", "program_3.level", "program_4.level", "program_5.level", "program_6.level", "output.booth", "output.master"]
+  },
+  {
+   "id": "knob_washer",
+   "name": "Bright washer and nut under a knob",
+   "kind": "ring",
+   "count": 7,
+   "size": {
+    "dia": {"v": 17.6, "c": "photo", "src": "ANGLED+SQA", "tol": 0.8, "how": "ring seen under the source and headphone selectors"},
+    "h": {"v": 2.3, "c": "photo", "src": "ANGLED+SQA", "tol": 0.7, "how": "1.2 to 3.5 above the panel"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.6, 0], [7.0, 0], [7.0, 1.1], [8.8, 1.2], [8.8, 1.8], [7.4, 2.3], [3.6, 2.3], [3.6, 0]],
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "ANGLED+CLOSE2",
+    "tol": 0.8
+   },
+   "look": {"type": "ring"},
+   "material": "steel, nickel plated",
+   "colour": "#c3c4c6",
+   "finish": "bright",
+   "detail": ["Shows as a thin bright ring in the gap between knob and panel, clearest under the seven selector knobs."],
+   "references": [
+    {
+     "source": "ANGLED",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-ANGLED.jpg",
+     "shows": "under the source selectors",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "CLOSE2",
+     "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-02.jpg",
+     "shows": "under a small knob of the EQ-6",
+     "found_on": "https://www.bozak.com/"
+    },
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "same place",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    }
+   ],
+   "build": ["Flat bright ring under the knob."],
+   "unknown": ["whether it is a washer or the skirt of the nut", "form under the other knobs"],
+   "used_for": [
+    "program_1_source_washer",
+    "program_2_source_washer",
+    "program_3_source_washer",
+    "program_4_source_washer",
+    "program_5_source_washer",
+    "program_6_source_washer",
+    "headphone_select_washer"
+   ]
+  },
+  {
+   "id": "power_led",
+   "name": "Green power light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.4, "c": "photo", "src": "FLAT+SQF", "tol": 0.4, "how": "green middle"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "lens level with the bezel"}
+   },
+   "profile": {"kind": "revolve", "rz": [[1.7, 0], [1.7, 0.6], [1.2, 1.0], [0, 1.2], [0, 0]], "base": "seat in the bezel", "c": "photo", "src": "FLAT", "tol": 0.4},
+   "look": {"type": "led", "color": "#35c26a"},
+   "material": "diffused plastic",
+   "colour": "#35c26a",
+   "finish": "translucent",
+   "light": {"colour": "#4be07f", "where": "lens", "off": "pale green"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQF",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-FRONT-scaled.jpg",
+     "shows": "same light, larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "BLOGF",
+     "url": "https://64.media.tumblr.com/72b0978c0e41590b1910994688af238f/3518166bc0fd78de-f4/s500x750/871cad863b241f147881775729237089c27f2de7.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://bozakproducts.tumblr.com/post/17384967132/hooking-up-the-bozak-ar-6-eq-6/amp"
+    },
+    {
+     "source": "CLOSE2",
+     "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-02.jpg",
+     "shows": "the same bezel on the EQ-6",
+     "found_on": "https://www.bozak.com/"
+    }
+   ],
+   "build": ["Low dome in the bezel."],
+   "used_for": ["output.power"]
+  },
+  {
+   "id": "led_bezel",
+   "name": "Chrome bezel of the power light",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.9, "c": "photo", "src": "FLAT+SQF", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 3.0, "c": "photo", "src": "SQA+CLOSE2", "tol": 0.8, "how": "conical ring on a dark neck"}
+   },
+   "dims": {"opening_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.6, "how": "hidden"}},
+   "profile": {
+    "kind": "solids",
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "FLAT+CLOSE2",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[2.2, 0], [3.3, 0], [3.3, 1.0], [2.2, 1.0], [2.2, 0]], "colour": "#101010"},
+     {"rz": [[2.6, 1.0], [3.45, 1.0], [3.45, 2.7], [3.2, 3.0], [1.8, 1.9], [1.8, 1.0], [2.6, 1.0]]}
+    ]
+   },
+   "look": {"type": "ring"},
+   "material": "chrome-plated metal",
+   "colour": "#d5d6d8",
+   "finish": "polished; the inside is a cone",
+   "references": [
+    {"source": "CLOSE2", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-02.jpg", "shows": "close, on the EQ-6", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQF",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-FRONT-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    }
+   ],
+   "build": ["Short dark neck, bright ring with a conical inside."],
+   "used_for": ["power_bezel"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket, 6.35 mm, backlit",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 14.3, "c": "photo", "src": "FLAT+SQF", "tol": 0.4, "how": "over the corners of the nut and washer"},
+    "protrude": {"v": 4.7, "c": "photo", "src": "SQA", "tol": 1.0, "how": "end of the bush in front of the panel"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 12.5, "c": "photo", "src": "SQF+SQA", "tol": 0.4, "how": "12.5 straight, 12.6 on the three-quarter picture"},
+    "nut_h": {"v": 2.3, "c": "photo", "src": "SQA", "tol": 0.5, "how": "face of the nut in front of the washer, solved camera"},
+    "bush_dia": {"v": 9.4, "c": "photo", "src": "REAR+SQR", "tol": 0.4},
+    "bore_dia": {"v": 6.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "6.35 mm plug"},
+    "washer_dia": {"v": 14.2, "c": "photo", "src": "SQR", "tol": 0.5}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.2, 0.6]},
+     {"xy": [[3.608, -6.25], [7.217, -0.0], [3.608, 6.25], [-3.608, 6.25], [-7.217, 0.0], [-3.608, -6.25]], "h": 2.3, "at": [0, 0, 0.6]},
+     {"rz": [[3.3, 0], [4.7, 0], [4.7, 4.7], [3.3, 4.7], [3.3, 0]]},
+     {"cyl": [6.6, 8.7], "at": [0, 0, 0.3], "cut": true},
+     {"cyl": [6.6, 0.2], "at": [0, 0, 0.1], "colour": "#0a0a0a"}
+    ],
+    "base": "panel",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "jack_6_35_hex"},
+   "material": "brass, nickel plated",
+   "colour": "#c5c1b8",
+   "finish": "bright nickel, slightly warm",
+   "detail": ["The maker's page calls it a backlit jack; no picture shows it lit."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-FRONT.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQA",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-62-ANGLED.jpg",
+     "shows": "from an angle",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_F",
+     "url": "https://rvb-img.reverb.com/i/s--8QPmyPwo--/quality=medium-low,height=800,width=800,fit=contain/rvpblpnexswfqhcgtcyz.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Washer, chamfered hexagon nut, threaded bush, dark bore."],
+   "used_for": ["headphone.socket"]
+  },
+  {
+   "id": "jack",
+   "name": "6.35 mm jack socket of the rear panel",
+   "kind": "socket",
+   "count": 23,
+   "size": {
+    "dia": {"v": 14.3, "c": "photo", "src": "REAR+SQR", "tol": 0.4, "how": "over the corners of the nut and washer"},
+    "protrude": {"v": 5.5, "c": "photo", "src": "CLOSE3", "tol": 1.0, "how": "end of the bush in front of the panel"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 12.6, "c": "photo", "src": "SQR+REAR", "tol": 0.3, "how": "hexagon fitted to 8 nuts of the larger picture: 12.4 to 12.7; the smaller one 12.7 to 12.9"},
+    "nut_h": {"v": 2.3, "c": "est", "src": null, "tol": 0.6, "how": "as the headphone nut; no picture of a rear nut is sharp enough"},
+    "bush_dia": {"v": 9.4, "c": "photo", "src": "REAR+SQR", "tol": 0.4},
+    "bore_dia": {"v": 6.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "6.35 mm plug"},
+    "washer_dia": {"v": 14.2, "c": "photo", "src": "SQR", "tol": 0.5}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.2, 0.6]},
+     {"xy": [[3.637, -6.3], [7.275, -0.0], [3.637, 6.3], [-3.637, 6.3], [-7.275, 0.0], [-3.637, -6.3]], "h": 2.3, "at": [0, 0, 0.6]},
+     {"rz": [[3.3, 0], [4.7, 0], [4.7, 5.5], [3.3, 5.5], [3.3, 0]]},
+     {"cyl": [6.6, 9.5], "at": [0, 0, 0.3], "cut": true},
+     {"cyl": [6.6, 0.2], "at": [0, 0, 0.1], "colour": "#0a0a0a"}
+    ],
+    "base": "panel",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "jack_6_35_hex"},
+   "material": "brass, nickel plated",
+   "colour": "#c5c1b8",
+   "finish": "bright nickel, slightly warm",
+   "detail": ["Hexagon nut on a thin washer; the nuts are turned as the spanner left them.", "Green light of a circuit board shows through some of the holes."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "USED_R1",
+     "url": "https://rvb-img.reverb.com/i/s--qtXLyR-y--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/b1pcnhbg8cjdevh8bihe.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {"source": "HIDJAX", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/211750_datasheet.pdf", "shows": "type", "pdf_page": 1}
+   ],
+   "build": ["Washer, chamfered hexagon nut, threaded bush, dark bore."],
+   "used_for": [
+    "rear.booth_return",
+    "rear.booth_send",
+    "rear.mono",
+    "rear.loop1_out_l",
+    "rear.loop1_in_l",
+    "rear.loop1_out_r",
+    "rear.loop1_in_r",
+    "rear.loop2_out_l",
+    "rear.loop2_in_l",
+    "rear.loop2_out_r",
+    "rear.loop2_in_r",
+    "rear.send_6",
+    "rear.return_6",
+    "rear.send_5",
+    "rear.return_5",
+    "rear.send_4",
+    "rear.return_4",
+    "rear.send_3",
+    "rear.return_3",
+    "rear.send_2",
+    "rear.return_2",
+    "rear.send_1",
+    "rear.return_1"
+   ]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, gold, white insert (left)",
+   "kind": "socket",
+   "count": 14,
+   "size": {
+    "dia": {"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "outer ring on the panel"},
+    "protrude": {"v": 7.5, "c": "photo", "src": "CLOSE3+USED_L", "tol": 1.0, "how": "gold barrel in front of the panel: 6.8 on the close-up, 8 on the end photo"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.5, "c": "photo", "src": "REAR+CLOSE3", "tol": 0.4},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.4},
+    "bore_dia": {"v": 3.2, "c": "photo", "src": "REAR", "tol": 0.4},
+    "base_ring_h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "thin ring with two notches"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[1.6, 0.5], [3.1, 0.5], [3.1, 6.6], [1.6, 6.6], [1.6, 0.5]], "colour": "#e6e3da", "metal": false},
+     {"cyl": [11.0, 0.8], "colour": "#d9cfae", "metal": true},
+     {"box": [11.4, 0.6, 0.5], "at": [0, 0, 0.45], "turn": -45, "cut": true},
+     {"rz": [[3.3, 0.5], [4.25, 0.5], [4.25, 7.0], [3.95, 7.5], [3.5, 7.5], [3.1, 6.9], [3.1, 0.5], [3.3, 0.5]]},
+     {"cyl": [3.2, 0.3], "at": [0, 0, 0.8], "colour": "#0b0b0b", "metal": false}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated brass, plastic insert",
+   "colour": "#c9a24c",
+   "finish": "polished gold, white insert",
+   "detail": ["The base ring is bright with two small notches, from upper right to lower left on the left sockets."],
+   "references": [
+    {"source": "REAR", "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg", "shows": "all 28", "found_on": "https://www.bozak.com/product/ar-6-mixer/"},
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "USED_R1",
+     "url": "https://rvb-img.reverb.com/i/s--qtXLyR-y--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/b1pcnhbg8cjdevh8bihe.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {"source": "RCAJ", "url": "https://www.sameskydevices.com/product/resource/rcj-04.pdf", "shows": "type"}
+   ],
+   "build": ["Base ring, gold barrel with a rounded end, coloured insert, dark hole."],
+   "standard_part": "rca_jack_pcb_single",
+   "used_for": [
+    "rear.booth_rca_l",
+    "rear.master_rca_l",
+    "rear.tape_l",
+    "rear.aux_e_l",
+    "rear.aux_d_l",
+    "rear.aux_c_l",
+    "rear.aux_b_l",
+    "rear.aux_a_l",
+    "rear.in_6_l",
+    "rear.in_5_l",
+    "rear.in_4_l",
+    "rear.in_3_l",
+    "rear.in_2_l",
+    "rear.in_1_l"
+   ]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, gold, red insert (right)",
+   "kind": "socket",
+   "count": 14,
+   "size": {
+    "dia": {"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "outer ring on the panel"},
+    "protrude": {"v": 7.5, "c": "photo", "src": "CLOSE3+USED_L", "tol": 1.0, "how": "gold barrel in front of the panel: 6.8 on the close-up, 8 on the end photo"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.5, "c": "photo", "src": "REAR+CLOSE3", "tol": 0.4},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.4},
+    "bore_dia": {"v": 3.2, "c": "photo", "src": "REAR", "tol": 0.4},
+    "base_ring_h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "thin ring with two notches"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[1.6, 0.5], [3.1, 0.5], [3.1, 6.6], [1.6, 6.6], [1.6, 0.5]], "colour": "#8e1f22", "metal": false},
+     {"cyl": [11.0, 0.8], "colour": "#d9cfae", "metal": true},
+     {"box": [11.4, 0.6, 0.5], "at": [0, 0, 0.45], "turn": -45, "cut": true},
+     {"rz": [[3.3, 0.5], [4.25, 0.5], [4.25, 7.0], [3.95, 7.5], [3.5, 7.5], [3.1, 6.9], [3.1, 0.5], [3.3, 0.5]]},
+     {"cyl": [3.2, 0.3], "at": [0, 0, 0.8], "colour": "#0b0b0b", "metal": false}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated brass, plastic insert",
+   "colour": "#c9a24c",
+   "finish": "polished gold, red insert",
+   "detail": ["The base ring is bright with two small notches, from upper right to lower left on the left sockets."],
+   "references": [
+    {"source": "REAR", "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg", "shows": "all 28", "found_on": "https://www.bozak.com/product/ar-6-mixer/"},
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "USED_R1",
+     "url": "https://rvb-img.reverb.com/i/s--qtXLyR-y--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/b1pcnhbg8cjdevh8bihe.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {"source": "RCAJ", "url": "https://www.sameskydevices.com/product/resource/rcj-04.pdf", "shows": "type"}
+   ],
+   "build": ["Base ring, gold barrel with a rounded end, coloured insert, dark hole."],
+   "standard_part": "rca_jack_pcb_single",
+   "used_for": [
+    "rear.booth_rca_r",
+    "rear.master_rca_r",
+    "rear.tape_r",
+    "rear.aux_e_r",
+    "rear.aux_d_r",
+    "rear.aux_c_r",
+    "rear.aux_b_r",
+    "rear.aux_a_r",
+    "rear.in_6_r",
+    "rear.in_5_r",
+    "rear.in_4_r",
+    "rear.in_3_r",
+    "rear.in_2_r",
+    "rear.in_1_r"
+   ]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR male socket, round metal collar",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 22.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "collar"},
+    "protrude": {"v": 2.2, "c": "est", "src": null, "tol": 0.8, "how": "low collar, B series; from the shading"}
+   },
+   "dims": {
+    "cavity_dia": {"v": 16.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark cavity"},
+    "pin_circle_r": {"v": 3.9, "c": "photo", "src": "REAR", "tol": 0.3},
+    "screw_offset": {"v": 9.9, "c": "3p", "src": "NEUTRIK", "tol": 0.2, "how": "to both sides; 9.8 on the picture"},
+    "cavity_depth": {"v": 13.0, "c": "est", "src": null, "tol": 3, "how": "usual XLR depth"},
+    "pin_dia": {"v": 2.4, "c": "photo", "src": "SQR", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.1, 0], [11.0, 0], [11.0, 1.6], [10.4, 2.2], [8.6, 2.2], [8.1, 1.6], [8.1, 0]]},
+     {"cyl": [16.2, 0.2], "colour": "#141414", "metal": false},
+     {"cyl": [2.4, 1.6], "at": [-3.8, 0.2, 0.1], "colour": "#c9a24c", "metal": true},
+     {"cyl": [2.4, 1.6], "at": [3.8, 0.2, 0.1], "colour": "#c9a24c", "metal": true},
+     {"cyl": [2.4, 1.6], "at": [0, 4.0, 0.1], "colour": "#c9a24c", "metal": true}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+SQR",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "xlr_male", "shape": "round"},
+   "material": "nickel-plated metal collar, black insert, gold pins",
+   "colour": "#cfcac0",
+   "finish": "satin nickel; black inside",
+   "detail": ["Three gold pins: left, right and below; key notch at the bottom.", "Two black screws, upper left and lower right seen from behind."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R2",
+     "url": "https://rvb-img.reverb.com/i/s--dDgCYcnI--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/bfqiuzjijacftru4uv7i.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "NEUTRIK",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf",
+     "shows": "size of the type",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Collar ring, dark cavity 13 mm deep, three gold pins.", "Two screws beside it."],
+   "unknown": ["depth of the cavity"],
+   "standard_part": "xlr_male_b_neutrik",
+   "used_for": ["rear.booth_xlr_l", "rear.booth_xlr_r", "rear.master_xlr_l", "rear.master_xlr_r"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "XLR female socket with PUSH tab",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 21.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "collar"}, "protrude": {"v": 2.2, "c": "est", "src": null, "tol": 0.8, "how": "low collar"}},
+   "dims": {
+    "insert_dia": {"v": 19.2, "c": "photo", "src": "REAR", "tol": 0.4},
+    "tab_w": {"v": 9.6, "c": "photo", "src": "REAR", "tol": 0.3},
+    "tab_d": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3},
+    "tab_centre_above": {"v": 12.6, "c": "photo", "src": "REAR", "tol": 0.4},
+    "screw_offset": {"v": 9.9, "c": "3p", "src": "NEUTRIK", "tol": 0.3, "how": "9.65 on the picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.6, 0], [10.9, 0], [10.9, 1.6], [10.4, 2.2], [9.9, 2.2], [9.6, 1.6], [9.6, 0]]},
+     {"cyl": [19.2, 1.0], "colour": "#1a1a1a", "metal": false},
+     {"rz": [[0, 0], [7.4, 0], [7.4, 1.9], [0, 1.9]], "colour": "#232323", "metal": false},
+     {"cyl": [2.7, 2.4], "at": [-4.0, 0.4, -0.1], "cut": true},
+     {"cyl": [2.7, 2.4], "at": [4.0, 0.4, -0.1], "cut": true},
+     {"cyl": [2.7, 2.4], "at": [0, 4.3, -0.1], "cut": true},
+     {"box": [9.6, 6.0, 1.6], "at": [0, -12.6, 0], "r": 1.6}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+SQR",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "xlr_female", "shape": "round"},
+   "material": "nickel-plated metal collar and tab, black insert",
+   "colour": "#c9c4b9",
+   "finish": "satin nickel; black inside",
+   "detail": ["Raised word PUSH on the tab.", "Three holes: left, right and below."],
+   "references": [
+    {"source": "REAR", "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg", "shows": "both", "found_on": "https://www.bozak.com/product/ar-6-mixer/"},
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R3",
+     "url": "https://rvb-img.reverb.com/i/s--riemE1Wt--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/gxjbmhbls4jblpkq4mwf.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "tab from an angle", "found_on": "https://www.bozak.com/"}
+   ],
+   "build": ["Collar ring, black insert with three holes, tab above it."],
+   "standard_part": "xlr_female_b_neutrik",
+   "used_for": ["rear.mic_2", "rear.mic_1"]
+  },
+  {
+   "id": "screw_black",
+   "name": "Black pan-head screw between the RCA sockets",
+   "kind": "screw",
+   "count": 14,
+   "size": {"dia": {"v": 5.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "head"}, "h": {"v": 2.0, "c": "photo", "src": "CLOSE3", "tol": 0.6, "how": "rounded head"}},
+   "dims": {"recess_w": {"v": 2.9, "c": "photo", "src": "SQR", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.5, 0], [2.6, 0.2], [2.6, 0.9], [2.15, 1.7], [1.4, 2.0], [0, 2.0]]},
+     {"pts": [[-1.43, 2.02], [1.43, 2.02], [0.644, 0.9], [-0.644, 0.9]], "d": 0.7, "turn": 0, "cut": true},
+     {"pts": [[-1.43, 2.02], [1.43, 2.02], [0.644, 0.9], [-0.644, 0.9]], "d": 0.7, "turn": 90, "cut": true}
+    ],
+    "base": "under the head",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.5
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1f1f22",
+   "finish": "black oxide, satin",
+   "references": [
+    {"source": "REAR", "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg", "shows": "all", "found_on": "https://www.bozak.com/product/ar-6-mixer/"},
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "USED_R1",
+     "url": "https://rvb-img.reverb.com/i/s--qtXLyR-y--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/b1pcnhbg8cjdevh8bihe.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Rounded head with a cross recess."],
+   "used_for": [
+    "rear.booth_screw",
+    "rear.master_screw",
+    "rear.tape_screw",
+    "rear.aux_e_screw",
+    "rear.aux_d_screw",
+    "rear.aux_c_screw",
+    "rear.aux_b_screw",
+    "rear.aux_a_screw",
+    "rear.in_6_screw",
+    "rear.in_5_screw",
+    "rear.in_4_screw",
+    "rear.in_3_screw",
+    "rear.in_2_screw",
+    "rear.in_1_screw"
+   ]
+  },
+  {
+   "id": "screw_xlr",
+   "name": "Black pan-head screw of the XLR sockets",
+   "kind": "screw",
+   "count": 12,
+   "size": {"dia": {"v": 4.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "head"}, "h": {"v": 1.8, "c": "photo", "src": "CLOSE3", "tol": 0.6, "how": "rounded head"}},
+   "dims": {"recess_w": {"v": 2.6, "c": "photo", "src": "SQR", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.25, 0], [2.35, 0.2], [2.35, 0.81], [1.9, 1.53], [1.15, 1.8], [0, 1.8]]},
+     {"pts": [[-1.293, 1.82], [1.293, 1.82], [0.582, 0.7], [-0.582, 0.7]], "d": 0.7, "turn": 0, "cut": true},
+     {"pts": [[-1.293, 1.82], [1.293, 1.82], [0.582, 0.7], [-0.582, 0.7]], "d": 0.7, "turn": 90, "cut": true}
+    ],
+    "base": "under the head",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.5
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1f1f22",
+   "finish": "black oxide, satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "all twelve",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R2",
+     "url": "https://rvb-img.reverb.com/i/s--dDgCYcnI--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/bfqiuzjijacftru4uv7i.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Rounded head with a cross recess."],
+   "used_for": [
+    "rear.booth_xlr_l_screw_1",
+    "rear.booth_xlr_l_screw_2",
+    "rear.booth_xlr_r_screw_1",
+    "rear.booth_xlr_r_screw_2",
+    "rear.master_xlr_l_screw_1",
+    "rear.master_xlr_l_screw_2",
+    "rear.master_xlr_r_screw_1",
+    "rear.master_xlr_r_screw_2",
+    "rear.mic_2_screw_1",
+    "rear.mic_2_screw_2",
+    "rear.mic_1_screw_1",
+    "rear.mic_1_screw_2"
+   ]
+  },
+  {
+   "id": "screw_selector",
+   "name": "Black pan-head screw of the voltage selector",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "head"}, "h": {"v": 2.2, "c": "photo", "src": "CLOSE3", "tol": 0.6, "how": "rounded head"}},
+   "dims": {"recess_w": {"v": 3.1, "c": "photo", "src": "SQR", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.7, 0], [2.8, 0.2], [2.8, 0.99], [2.35, 1.87], [1.6, 2.2], [0, 2.2]]},
+     {"pts": [[-1.54, 2.22], [1.54, 2.22], [0.693, 1.1], [-0.693, 1.1]], "d": 0.7, "turn": 0, "cut": true},
+     {"pts": [[-1.54, 2.22], [1.54, 2.22], [0.693, 1.1], [-0.693, 1.1]], "d": 0.7, "turn": 90, "cut": true}
+    ],
+    "base": "under the head",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.5
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1f1f22",
+   "finish": "black oxide, satin",
+   "references": [
+    {"source": "REAR", "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg", "shows": "both", "found_on": "https://www.bozak.com/product/ar-6-mixer/"},
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "USED_R2",
+     "url": "https://rvb-img.reverb.com/i/s--dDgCYcnI--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/bfqiuzjijacftru4uv7i.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Rounded head with a cross recess."],
+   "used_for": ["rear.selector_screw_1", "rear.selector_screw_2"]
+  },
+  {
+   "id": "mains_inlet",
+   "name": "IEC C14 mains inlet with fuse drawer",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 44.3, "c": "photo", "src": "REAR", "tol": 0.6, "how": "six-sided flange"},
+    "hgt": {"v": 32.1, "c": "photo", "src": "REAR", "tol": 0.5},
+    "protrude": {"v": 8.0, "c": "photo", "src": "USED_R+CLOSE3", "tol": 1.5, "how": "raised block in front of the rear panel"}
+   },
+   "dims": {
+    "screw_pitch": {"v": 36.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "two countersunk screws, left and right"},
+    "flange_h": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "lower outer part, from the close-up"},
+    "block_w": {"v": 28.0, "c": "photo", "src": "REAR", "tol": 0.8, "how": "raised middle block"},
+    "opening_w": {"v": 24.1, "c": "photo", "src": "REAR", "tol": 0.4, "how": "socket opening"},
+    "opening_h": {"v": 16.4, "c": "photo", "src": "REAR", "tol": 0.4},
+    "drawer_w": {"v": 24.1, "c": "photo", "src": "REAR", "tol": 0.4},
+    "drawer_h": {"v": 8.4, "c": "photo", "src": "REAR", "tol": 0.4},
+    "pin_w": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "C14 blade, about 2 x 4 mm; reads the same"},
+    "opening_depth": {"v": 16.0, "c": "est", "src": null, "tol": 3, "how": "C14 socket"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 1.0,
+    "solids": [
+     {
+      "xy": [
+       [-14.0, -16.0], [14.0, -16.0], [16.6, -13.6], [22.1, -2.6], [22.1, 2.6], [16.6, 13.6], [14.0, 16.0], [-14.0, 16.0], [-16.6, 13.6], [-22.1, 2.6], [-22.1, -2.6],
+       [-16.6, -13.6]
+      ],
+      "h": 3.0
+     },
+     {"box": [28.0, 31.6, 8.0], "r": 2.0, "bevel": 0.6},
+     {"xy": [[-12.05, 3.0], [-12.05, -8.6], [-7.2, -13.4], [7.2, -13.4], [12.05, -8.6], [12.05, 3.0]], "h": 9, "at": [0, 0, 0.8], "cut": true},
+     {"box": [2.0, 4.0, 5.0], "at": [-7.0, -2.2, 0.8], "colour": "#d8d8d8", "metal": true},
+     {"box": [2.0, 4.0, 5.0], "at": [0.0, -6.2, 0.8], "colour": "#d8d8d8", "metal": true},
+     {"box": [2.0, 4.0, 5.0], "at": [7.0, -2.2, 0.8], "colour": "#d8d8d8", "metal": true},
+     {"box": [24.1, 8.4, 0.5], "at": [0, 9.3, 7.7], "cut": true},
+     {"box": [23.7, 8.0, 0.4], "at": [0, 9.3, 7.6], "r": 0.5},
+     {"cyl": [6.4, 0.3], "at": [-18.05, 0, 2.9], "colour": "#3a3a3a", "metal": true},
+     {"box": [3.2, 0.7, 0.5], "at": [-18.05, 0, 2.95], "cut": true},
+     {"box": [0.7, 3.2, 0.5], "at": [-18.05, 0, 2.95], "cut": true},
+     {"cyl": [6.4, 0.3], "at": [18.05, 0, 2.9], "colour": "#3a3a3a", "metal": true},
+     {"box": [3.2, 0.7, 0.5], "at": [18.05, 0, 2.95], "cut": true},
+     {"box": [0.7, 3.2, 0.5], "at": [18.05, 0, 2.95], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "iec_c14"},
+   "material": "black plastic, bright blades",
+   "colour": "#17171a",
+   "finish": "satin black, fine grain",
+   "detail": ["Fuse drawer below the socket with a small finger notch and raised small letters."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"},
+    {
+     "source": "USED_IEC",
+     "url": "https://rvb-img.reverb.com/i/s--y45C_Ki2--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/wviltdwgnsvhbupj9zrq.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Six-sided flange, raised block, socket opening with three blades, fuse drawer.", "Two black countersunk screws."],
+   "unknown": ["part number", "how far each step stands out"],
+   "standard_part": "iec_c14_fused",
+   "used_for": ["rear.mains"]
+  },
+  {
+   "id": "voltage_selector",
+   "name": "Voltage selector, red slide, set to 230",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.3},
+    "hgt": {"v": 12.9, "c": "photo", "src": "REAR", "tol": 0.4},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.6, "how": "about level with the panel; sunk a little on the close-up"}
+   },
+   "dims": {"slide_step_from_top": {"v": 5.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "line between the plain and the numbered half"}},
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.6,
+    "solids": [{"box": [6.4, 12.9, 0.2], "colour": "#3d0a0c"}, {"box": [6.0, 7.3, 0.2], "at": [0, 2.6, 0.2]}, {"box": [6.0, 5.0, 0.12], "at": [0, -3.8, 0.2], "colour": "#a81a20"}]
+   },
+   "look": {"type": "switch", "style": "slide", "position": "230"},
+   "material": "red plastic",
+   "colour": "#c4222a",
+   "finish": "satin, 230 in white",
+   "printed": "230",
+   "motion": {"kind": "slide", "travel_mm": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "two places, 115 and 230"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R2",
+     "url": "https://rvb-img.reverb.com/i/s--dDgCYcnI--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/bfqiuzjijacftru4uv7i.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "from an angle", "found_on": "https://www.bozak.com/"}
+   ],
+   "build": ["Red slide in a slot, number 230 in white on its lower half."],
+   "unknown": ["depth of the slot"],
+   "used_for": ["rear.voltage"]
+  },
+  {
+   "id": "dome_screw",
+   "name": "Large domed bolt head (holds the transformer)",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.3}, "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "from the shading and the close-up"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0], [6.0, 0], [6.2, 0.4], [6.0, 1.3], [5.0, 2.5], [3.3, 3.5], [1.6, 3.9], [0, 4.0]],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+CLOSE3",
+    "tol": 0.8
+   },
+   "look": {"type": "screw"},
+   "material": "steel, chrome or zinc plated",
+   "colour": "#c6c8c6",
+   "finish": "mirror bright",
+   "detail": ["Smooth dome, no recess."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "CLOSE3",
+     "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg",
+     "shows": "from an angle, on the EQ-6",
+     "found_on": "https://www.bozak.com/"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://www.bozak.com/wp-content/uploads/Closeup-AR-6-internals-01.jpg",
+     "shows": "the ring transformer inside, with its bolt",
+     "found_on": "https://www.bozak.com/"
+    }
+   ],
+   "build": ["Revolve the dome."],
+   "used_for": ["rear.dome"]
+  },
+  {
+   "id": "pale_plug",
+   "name": "Small pale round plug below the selector",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 4.7, "c": "photo", "src": "REAR", "tol": 0.3}, "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "flat; it hardly throws a shadow"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [2.35, 0], [2.35, 0.25], [2.1, 0.4], [0, 0.4]], "base": "rear panel", "c": "photo", "src": "REAR", "tol": 0.4},
+   "look": {"type": "disc"},
+   "material": "plastic (est)",
+   "colour": "#dfe6e0",
+   "finish": "pale, slightly translucent",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {"source": "CLOSE3", "url": "https://www.bozak.com/wp-content/uploads/Closeup-EQ-6-03.jpg", "shows": "same place on the EQ-6", "found_on": "https://www.bozak.com/"}
+   ],
+   "build": ["Flat disc."],
+   "unknown": ["what it is: a plug, a rivet or a light"],
+   "used_for": ["rear.plug"]
+  },
+  {
+   "id": "dsub_15",
+   "name": "15-pin high-density D-sub socket (MIXER)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.0, "c": "photo", "src": "REAR", "tol": 0.8, "how": "with both screw posts"},
+    "hgt": {"v": 11.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "metal flange"},
+    "protrude": {"v": 5.8, "c": "est", "src": null, "tol": 1.0, "how": "usual D-sub shell with its posts"}
+   },
+   "dims": {
+    "flange_w": {"v": 20.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "part between the posts"},
+    "shell_w": {"v": 16.5, "c": "photo", "src": "REAR", "tol": 0.4},
+    "shell_h": {"v": 8.3, "c": "photo", "src": "REAR", "tol": 0.4},
+    "post_pitch": {"v": 24.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "25.0 is usual"},
+    "post_dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.5},
+    "holes": 15
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+SQR",
+    "tol": 0.8,
+    "solids": [
+     {"box": [20.2, 11.6, 0.8], "r": 2.5},
+     {"xy": [[-8.25, -4.15], [8.25, -4.15], [6.9, 4.15], [-6.9, 4.15]], "h": 5.8},
+     {"xy": [[-7.6, -3.5], [7.6, -3.5], [6.3, 3.5], [-6.3, 3.5]], "h": 0.5, "at": [0, 0, 5.35], "colour": "#2a2a2c", "metal": false},
+     {"cyl": [1.0, 0.6], "at": [-5.0, -2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-2.7, -2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-0.4, -2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [1.9, -2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [4.2, -2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-4.2, 0, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-1.9, 0, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [0.4, 0, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [2.7, 0, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [5.0, 0, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-5.0, 2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-2.7, 2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [-0.4, 2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [1.9, 2.3, 5.5], "cut": true},
+     {"cyl": [1.0, 0.6], "at": [4.2, 2.3, 5.5], "cut": true},
+     {"xy": [[-10.857, -2.5], [-9.413, -0.0], [-10.857, 2.5], [-13.743, 2.5], [-15.187, 0.0], [-13.743, -2.5]], "h": 5.0},
+     {"xy": [[13.743, -2.5], [15.187, -0.0], [13.743, 2.5], [10.857, 2.5], [9.413, 0.0], [10.857, -2.5]], "h": 5.0},
+     {"cyl": [2.6, 3], "at": [-12.3, 0, 3.5], "cut": true},
+     {"cyl": [2.6, 3], "at": [12.3, 0, 3.5], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dsub", "contacts": 15},
+   "material": "tin-plated steel shell, black insert",
+   "colour": "#c9c6bf",
+   "finish": "satin tin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger, same socket",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_R3",
+     "url": "https://rvb-img.reverb.com/i/s--riemE1Wt--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/gxjbmhbls4jblpkq4mwf.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "BLOGR",
+     "url": "https://64.media.tumblr.com/7ea443760c1931fc4b439a102f22b2f6/3518166bc0fd78de-5a/s500x750/aaa66e320c50a7877df7004734f756bcfab3324d.jpg",
+     "shows": "real unit",
+     "found_on": "https://bozakproducts.tumblr.com/post/17384967132/hooking-up-the-bozak-ar-6-eq-6/amp"
+    }
+   ],
+   "build": ["Flange, D-shaped shell, black insert with three rows of five holes, two hexagon posts."],
+   "standard_part": "dsub_hd15_female",
+   "used_for": ["rear.mixer_link"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post with knurled nut",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "knurled nut"},
+    "protrude": {"v": 20.0, "c": "photo", "src": "USED_BOT+USED_L", "tol": 2.0, "how": "tip of the stud"}
+   },
+   "dims": {
+    "stud_dia": {"v": 3.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "M4"},
+    "nut_h": {"v": 9.0, "c": "photo", "src": "USED_BOT+USED_L", "tol": 3.0, "how": "knurled part"},
+    "nut_top": {"v": 13.0, "c": "photo", "src": "USED_BOT", "tol": 4.0, "how": "the nut can be turned along the stud; it stands at another height on each post"},
+    "neck_dia": {"v": 7.5, "c": "photo", "src": "SQR", "tol": 0.6, "how": "lighter raised ring in the face of the nut"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+USED_BOT",
+    "tol": 2.0,
+    "solids": [
+     {"cyl": [8.5, 4.0]},
+     {
+      "xy": [
+       [0.0, -5.95], [0.28, -5.943], [0.429, -5.684], [0.622, -5.917], [0.9, -5.882], [1.021, -5.608], [1.237, -5.82], [1.51, -5.755], [1.602, -5.47], [1.839, -5.659],
+       [2.103, -5.566], [2.165, -5.273], [2.42, -5.436], [2.673, -5.316], [2.704, -5.018], [2.975, -5.153], [3.214, -5.007], [3.214, -4.708], [3.497, -4.814], [3.72, -4.644],
+       [3.688, -4.346], [3.981, -4.422], [4.185, -4.229], [4.122, -3.937], [4.422, -3.981], [4.604, -3.769], [4.511, -3.484], [4.814, -3.497], [4.973, -3.267],
+       [4.851, -2.993], [5.153, -2.975], [5.287, -2.729], [5.137, -2.47], [5.436, -2.42], [5.544, -2.161], [5.367, -1.92], [5.659, -1.839], [5.739, -1.57], [5.538, -1.348],
+       [5.82, -1.237], [5.872, -0.962], [5.649, -0.762], [5.917, -0.622], [5.94, -0.343], [5.698, -0.167], [5.95, -0.0], [5.943, 0.28], [5.684, 0.429], [5.917, 0.622],
+       [5.882, 0.9], [5.608, 1.021], [5.82, 1.237], [5.755, 1.51], [5.47, 1.602], [5.659, 1.839], [5.566, 2.103], [5.273, 2.165], [5.436, 2.42], [5.316, 2.673],
+       [5.018, 2.704], [5.153, 2.975], [5.007, 3.214], [4.708, 3.214], [4.814, 3.497], [4.644, 3.72], [4.346, 3.688], [4.422, 3.981], [4.229, 4.185], [3.937, 4.122],
+       [3.981, 4.422], [3.769, 4.604], [3.484, 4.511], [3.497, 4.814], [3.267, 4.973], [2.993, 4.851], [2.975, 5.153], [2.729, 5.287], [2.47, 5.137], [2.42, 5.436],
+       [2.161, 5.544], [1.92, 5.367], [1.839, 5.659], [1.57, 5.739], [1.348, 5.538], [1.237, 5.82], [0.962, 5.872], [0.762, 5.649], [0.622, 5.917], [0.343, 5.94],
+       [0.167, 5.698], [0.0, 5.95], [-0.28, 5.943], [-0.429, 5.684], [-0.622, 5.917], [-0.9, 5.882], [-1.021, 5.608], [-1.237, 5.82], [-1.51, 5.755], [-1.602, 5.47],
+       [-1.839, 5.659], [-2.103, 5.566], [-2.165, 5.273], [-2.42, 5.436], [-2.673, 5.316], [-2.704, 5.018], [-2.975, 5.153], [-3.214, 5.007], [-3.214, 4.708],
+       [-3.497, 4.814], [-3.72, 4.644], [-3.688, 4.346], [-3.981, 4.422], [-4.185, 4.229], [-4.122, 3.937], [-4.422, 3.981], [-4.604, 3.769], [-4.511, 3.484],
+       [-4.814, 3.497], [-4.973, 3.267], [-4.851, 2.993], [-5.153, 2.975], [-5.287, 2.729], [-5.137, 2.47], [-5.436, 2.42], [-5.544, 2.161], [-5.367, 1.92], [-5.659, 1.839],
+       [-5.739, 1.57], [-5.538, 1.348], [-5.82, 1.237], [-5.872, 0.962], [-5.649, 0.762], [-5.917, 0.622], [-5.94, 0.343], [-5.698, 0.167], [-5.95, 0.0], [-5.943, -0.28],
+       [-5.684, -0.429], [-5.917, -0.622], [-5.882, -0.9], [-5.608, -1.021], [-5.82, -1.237], [-5.755, -1.51], [-5.47, -1.602], [-5.659, -1.839], [-5.566, -2.103],
+       [-5.273, -2.165], [-5.436, -2.42], [-5.316, -2.673], [-5.018, -2.704], [-5.153, -2.975], [-5.007, -3.214], [-4.708, -3.214], [-4.814, -3.497], [-4.644, -3.72],
+       [-4.346, -3.688], [-4.422, -3.981], [-4.229, -4.185], [-3.937, -4.122], [-3.981, -4.422], [-3.769, -4.604], [-3.484, -4.511], [-3.497, -4.814], [-3.267, -4.973],
+       [-2.993, -4.851], [-2.975, -5.153], [-2.729, -5.287], [-2.47, -5.137], [-2.42, -5.436], [-2.161, -5.544], [-1.92, -5.367], [-1.839, -5.659], [-1.57, -5.739],
+       [-1.348, -5.538], [-1.237, -5.82], [-0.962, -5.872], [-0.762, -5.649], [-0.622, -5.917], [-0.343, -5.94], [-0.167, -5.698]
+      ],
+      "h": 8.0,
+      "at": [0, 0, 4.0]
+     },
+     {"cyl": [7.5, 1.0], "at": [0, 0, 12.0]},
+     {"cyl": [3.8, 20.0]}
+    ]
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "brass, nickel plated",
+   "colour": "#cbc7bd",
+   "finish": "bright nickel, straight knurl, turned face",
+   "motion": {"kind": "unscrew", "axis": "z"},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "both, straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "USED_BOT",
+     "url": "https://rvb-img.reverb.com/i/s--nwLe3uor--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/f9cxdcsvzwhqfe6ipxjd.jpg",
+     "shows": "their length, from below",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {
+     "source": "USED_L",
+     "url": "https://rvb-img.reverb.com/i/s--kUt9fsyh--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/p2lvkygov2akkvj4iuw2.jpg",
+     "shows": "from the end",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    },
+    {"source": "GNDSCREW", "url": "https://cdn.shopify.com/s/files/1/0585/4419/3741/files/DS_24790_0096__en.pdf", "shows": "type"},
+    {
+     "source": "USED_R3",
+     "url": "https://rvb-img.reverb.com/i/s--riemE1Wt--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/gxjbmhbls4jblpkq4mwf.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Stud M4, knurled nut with a turned face."],
+   "unknown": ["exact length and form behind the nut"],
+   "standard_part": "ground_terminal_knurled",
+   "used_for": ["rear.ground_left", "rear.ground_right"]
+  },
+  {
+   "id": "serial_plate",
+   "name": "Serial number field",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.4, "c": "photo", "src": "REAR", "tol": 0.4},
+    "hgt": {"v": 8.2, "c": "photo", "src": "REAR", "tol": 0.3},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "print and a stuck-on label"}
+   },
+   "dims": {
+    "black_w": {"v": 17.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "black part with SERIAL"},
+    "sticker_w": {"v": 25.1, "c": "photo", "src": "REAR", "tol": 0.4, "how": "grey sticker"},
+    "sticker_h": {"v": 6.5, "c": "photo", "src": "REAR", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [45.4, 8.2, 0.05], "colour": "#2b2a38"},
+     {"box": [27.0, 7.4, 0.03], "at": [8.7, 0, 0.05], "colour": "#f4f2ee"},
+     {"box": [25.1, 6.5, 0.05], "at": [8.9, -0.3, 0.05], "colour": "#bdb6b4"}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "ink; sticker of silvered film",
+   "colour": "#2b2a38",
+   "finish": "matt",
+   "printed": "SERIAL, white on black; number on the sticker (left blank)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6-REAR.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bozak.com/product/ar-6-mixer/"
+    },
+    {
+     "source": "SQR",
+     "url": "https://www.bozak.com/wp-content/uploads/Bozak-AR-6mk2-REAR-scaled.jpg",
+     "shows": "larger, empty field",
+     "found_on": "https://www.bozak.com/product/ar-6-squared/"
+    },
+    {
+     "source": "USED_IEC",
+     "url": "https://rvb-img.reverb.com/i/s--y45C_Ki2--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/wviltdwgnsvhbupj9zrq.jpg",
+     "shows": "real unit",
+     "found_on": "https://reverb.com/item/79718725-bozak-ar-6-rotary-mixer"
+    }
+   ],
+   "build": ["Printed frame with a black field and a grey sticker."],
+   "used_for": ["rear.serial"]
+  }
+ ]
+}

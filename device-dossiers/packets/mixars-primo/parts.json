@@ -1,0 +1,3155 @@
+{
+ "schema": "parts/2.0",
+ "id": "mixars-primo",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case shell: four leaning walls with the rim",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 508.4, "c": "pub", "src": "SPEC"},
+    "d": {"v": 318.2, "c": "drw", "src": "M5", "tol": 0.4, "how": "outline at the foot of the walls, without sockets and knobs"},
+    "h": {"v": 45.0, "c": "drw", "src": "M4F+M4R", "tol": 0.2, "how": "top edge above the lowest line: 46.82 on the front, 46.80 on the rear drawing - 1.75 front, 1.90 rear"},
+    "corner_r": {"v": 20.4, "c": "drw", "src": "M5", "tol": 0.6, "how": "outer outline"}
+   },
+   "dims": {
+    "pocket_w": {"v": 503.2, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner line of the top"},
+    "pocket_d": {"v": 311.7, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner line of the top"},
+    "pocket_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "as deep as the plate is thick"},
+    "bottom_opening_w": {"v": 490.0, "c": "est", "src": null, "tol": 6, "how": "behind the hand grips"},
+    "bottom_opening_d": {"v": 300.0, "c": "est", "src": null, "tol": 8, "how": "wall 3 mm, a ledge and the fields"},
+    "top_edge_w": {"v": 506.4, "c": "drw", "src": "M4F", "tol": 0.3, "how": "top edge"},
+    "top_edge_d": {"v": 316.2, "c": "drw", "src": "M5", "tol": 0.3, "how": "top edge line"},
+    "top_edge_corner_r": {"v": 19.4, "c": "drw", "src": "M5", "tol": 0.6, "how": "top edge line"},
+    "field_x0": {"v": 40.2, "c": "drw", "src": "M4F", "tol": 0.3, "how": "outer line of the front field"},
+    "field_x1": {"v": 468.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "outer line of the front field"},
+    "field_top_z": {"v": 36.8, "c": "drw", "src": "M4F", "tol": 0.3, "how": "outer line, above the desk"},
+    "field_inner_x0": {"v": 43.3, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line"},
+    "field_inner_x1": {"v": 465.3, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line"},
+    "field_inner_top_z": {"v": 33.8, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line"},
+    "field_corner_r": {"v": 12.5, "c": "drw", "src": "M4F", "tol": 1, "how": "outer line"},
+    "field_depth": {
+     "v": 3.9,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT",
+     "tol": 0.4,
+     "how": "printed words of the front matched in three solved pictures: panel 314.3 from the rear edge, case 318.2"
+    },
+    "side_field_y0": {"v": 47.0, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 4, "how": "outline of both ends in three solved pictures"},
+    "side_field_y1": {"v": 268.0, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 4, "how": "outline of both ends"},
+    "side_field_depth": {"v": 3.6, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 0.8, "how": "lower edge read as lying at the foot of the case"},
+    "grip_y0": {"v": 74.0, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 3, "how": "outline of both ends"},
+    "grip_y1": {"v": 244.0, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 4, "how": "outline of both ends"},
+    "grip_depth_total": {"v": 6.2, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 1, "how": "lower edge read as lying at the foot of the case"},
+    "side_field_top_z": {"v": 36.8, "c": "est", "src": null, "tol": 6, "how": "as at the front; no picture shows it"},
+    "grip_top_z": {"v": 28.0, "c": "est", "src": null, "tol": 8, "how": "no picture shows it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "rounded box with leaning walls; a shallow field with a sloping edge in the front, the rear and both ends, open below; a deeper hand grip in the field of each end; heights from the foot of the case",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0.95, 44.4], [1.5, 45.0]], "w": 508.4, "d": 318.2, "r": 20.4},
+     {
+      "pts": [
+       [-214.0, -3.0], [-214.0, 22.5], [-213.57, 25.74], [-212.33, 28.75], [-210.34, 31.34], [-207.75, 33.33], [-204.74, 34.57], [-201.5, 35.0], [201.3, 35.0],
+       [204.54, 34.57], [207.55, 33.33], [210.14, 31.34], [212.13, 28.75], [213.37, 25.74], [213.8, 22.5], [213.8, -3.0]
+      ],
+      "d": 2.6,
+      "at": [0, 159.1, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-212.5, -3.0], [-212.5, 22.5], [-212.13, 25.35], [-211.03, 28.0], [-209.28, 30.28], [-207.0, 32.03], [-204.35, 33.13], [-201.5, 33.5], [201.5, 33.5], [204.35, 33.13],
+       [207.0, 32.03], [209.28, 30.28], [211.03, 28.0], [212.13, 25.35], [212.5, 22.5], [212.5, -3.0]
+      ],
+      "d": 5.2,
+      "at": [0, 159.1, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-210.9, -3.0], [-210.9, 22.5], [-210.58, 24.96], [-209.63, 27.25], [-208.12, 29.22], [-206.15, 30.73], [-203.86, 31.68], [-201.4, 32.0], [201.6, 32.0],
+       [204.06, 31.68], [206.35, 30.73], [208.32, 29.22], [209.83, 27.25], [210.78, 24.96], [211.1, 22.5], [211.1, -3.0]
+      ],
+      "d": 12.8,
+      "at": [0, 159.1, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-214.0, -3.0], [-214.0, 22.5], [-213.57, 25.74], [-212.33, 28.75], [-210.34, 31.34], [-207.75, 33.33], [-204.74, 34.57], [-201.5, 35.0], [201.3, 35.0],
+       [204.54, 34.57], [207.55, 33.33], [210.14, 31.34], [212.13, 28.75], [213.37, 25.74], [213.8, 22.5], [213.8, -3.0]
+      ],
+      "d": 2.6,
+      "at": [0, -159.1, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-212.5, -3.0], [-212.5, 22.5], [-212.13, 25.35], [-211.03, 28.0], [-209.28, 30.28], [-207.0, 32.03], [-204.35, 33.13], [-201.5, 33.5], [201.5, 33.5], [204.35, 33.13],
+       [207.0, 32.03], [209.28, 30.28], [211.03, 28.0], [212.13, 25.35], [212.5, 22.5], [212.5, -3.0]
+      ],
+      "d": 5.2,
+      "at": [0, -159.1, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-210.9, -3.0], [-210.9, 22.5], [-210.58, 24.96], [-209.63, 27.25], [-208.12, 29.22], [-206.15, 30.73], [-203.86, 31.68], [-201.4, 32.0], [201.6, 32.0],
+       [204.06, 31.68], [206.35, 30.73], [208.32, 29.22], [209.83, 27.25], [210.78, 24.96], [211.1, 22.5], [211.1, -3.0]
+      ],
+      "d": 12.8,
+      "at": [0, -159.1, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-114.6, -3.0], [-114.6, 22.5], [-114.17, 25.74], [-112.93, 28.75], [-110.94, 31.34], [-108.35, 33.33], [-105.34, 34.57], [-102.1, 35.0], [98.4, 35.0],
+       [101.64, 34.57], [104.65, 33.33], [107.24, 31.34], [109.23, 28.75], [110.47, 25.74], [110.9, 22.5], [110.9, -3.0]
+      ],
+      "d": 2.4,
+      "turn": 90,
+      "at": [254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-111.1, -3.0], [-111.1, 22.5], [-110.73, 25.35], [-109.63, 28.0], [-107.88, 30.28], [-105.6, 32.03], [-102.95, 33.13], [-100.1, 33.5], [96.9, 33.5], [99.75, 33.13],
+       [102.4, 32.03], [104.68, 30.28], [106.43, 28.0], [107.53, 25.35], [107.9, 22.5], [107.9, -3.0]
+      ],
+      "d": 4.8,
+      "turn": 90,
+      "at": [254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-107.6, -3.0], [-107.6, 22.5], [-107.28, 24.96], [-106.33, 27.25], [-104.82, 29.22], [-102.85, 30.73], [-100.56, 31.68], [-98.1, 32.0], [95.4, 32.0], [97.86, 31.68],
+       [100.15, 30.73], [102.12, 29.22], [103.63, 27.25], [104.58, 24.96], [104.9, 22.5], [104.9, -3.0]
+      ],
+      "d": 7.2,
+      "turn": 90,
+      "at": [254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-84.1, -3.0], [-84.1, 18.2], [-83.83, 20.27], [-83.03, 22.2], [-81.76, 23.86], [-80.1, 25.13], [-78.17, 25.93], [-76.1, 26.2], [77.9, 26.2], [79.97, 25.93],
+       [81.9, 25.13], [83.56, 23.86], [84.83, 22.2], [85.63, 20.27], [85.9, 18.2], [85.9, -3.0]
+      ],
+      "d": 12.4,
+      "turn": 90,
+      "at": [254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-114.6, -3.0], [-114.6, 22.5], [-114.17, 25.74], [-112.93, 28.75], [-110.94, 31.34], [-108.35, 33.33], [-105.34, 34.57], [-102.1, 35.0], [98.4, 35.0],
+       [101.64, 34.57], [104.65, 33.33], [107.24, 31.34], [109.23, 28.75], [110.47, 25.74], [110.9, 22.5], [110.9, -3.0]
+      ],
+      "d": 2.4,
+      "turn": 90,
+      "at": [-254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-111.1, -3.0], [-111.1, 22.5], [-110.73, 25.35], [-109.63, 28.0], [-107.88, 30.28], [-105.6, 32.03], [-102.95, 33.13], [-100.1, 33.5], [96.9, 33.5], [99.75, 33.13],
+       [102.4, 32.03], [104.68, 30.28], [106.43, 28.0], [107.53, 25.35], [107.9, 22.5], [107.9, -3.0]
+      ],
+      "d": 4.8,
+      "turn": 90,
+      "at": [-254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-107.6, -3.0], [-107.6, 22.5], [-107.28, 24.96], [-106.33, 27.25], [-104.82, 29.22], [-102.85, 30.73], [-100.56, 31.68], [-98.1, 32.0], [95.4, 32.0], [97.86, 31.68],
+       [100.15, 30.73], [102.12, 29.22], [103.63, 27.25], [104.58, 24.96], [104.9, 22.5], [104.9, -3.0]
+      ],
+      "d": 7.2,
+      "turn": 90,
+      "at": [-254.2, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-84.1, -3.0], [-84.1, 18.2], [-83.83, 20.27], [-83.03, 22.2], [-81.76, 23.86], [-80.1, 25.13], [-78.17, 25.93], [-76.1, 26.2], [77.9, 26.2], [79.97, 25.93],
+       [81.9, 25.13], [83.56, 23.86], [84.83, 22.2], [85.63, 20.27], [85.9, 18.2], [85.9, -3.0]
+      ],
+      "d": 12.4,
+      "turn": 90,
+      "at": [-254.2, 0, 0],
+      "cut": true
+     },
+     {"box": [503.2, 311.7, 6], "r": 17.3, "at": [0, 0, 43.5], "cut": true},
+     {"box": [490, 300, 55.0], "r": 13, "at": [0, 0, -5], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "fine matt texture",
+   "detail": [
+    "The four corners stand out; between them front, rear and both ends step in.",
+    "Both ends: a field 220 mm long steps in 3.6 mm, in it a hand grip 170 mm long steps in 2.6 mm more.",
+    "Front and rear: the step runs over a sloping edge 3 mm wide with round upper corners; a flat metal panel closes the opening.",
+    "The rim stands 2.5 mm wide round the aluminium top plate."
+   ],
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "front outline and field",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "outline from above with the steps",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "rear corners and field on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "front corners and field on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "left end from above",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": [
+    "Rounded box, corner radius 20.4 mm, walls lean in 1 mm.",
+    "Cut the pocket for the top plate.",
+    "Cut the front and rear fields with their sloping edge and open the wall behind the panels.",
+    "Cut the field in both ends.",
+    "Open it from below."
+   ],
+   "unknown": ["how high the field and the grip in both ends go: no picture shows an end straight on", "wall thickness", "draft inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: brushed aluminium plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 503.2, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner line of the top"},
+    "d": {"v": 311.7, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner line of the top"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet for such a panel"},
+    "corner_r": {"v": 17.3, "c": "drw", "src": "M5", "tol": 0.6, "how": "inner line of the top"}
+   },
+   "dims": {"rim_to_case_edge": {"v": 2.1, "c": "drw", "src": "M5", "tol": 0.3, "how": "top edge line to inner line"}},
+   "look": {"type": "plate"},
+   "material": "aluminium",
+   "colour": "#19191b",
+   "finish": "black, brushed, hairlines run left to right, satin",
+   "detail": ["Held by 41 black cross-head screws.", "All print is on this plate."],
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "plate from above",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "brushed surface and rim",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Flat rounded plate.", "Cut one opening for every control from assembly.json.", "Brushed texture along x."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 489.0, "c": "est", "src": null, "tol": 6, "how": "fills the opening below"},
+    "d": {"v": 299.0, "c": "est", "src": null, "tol": 8, "how": "fills the opening below"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "usual sheet"},
+    "corner_r": {"v": 16.0, "c": "est", "src": null, "tol": 4, "how": "follows the case"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet (est)",
+   "colour": "#121213",
+   "finish": "matt black",
+   "detail": ["Not shown in any picture found. The row of screws along the lower edge of front and rear suggests a sheet with folded edges."],
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "lower edge and feet",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "lower edge, screws and feet",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Flat rounded plate under the case.", "Set the feet on it."],
+   "unknown": ["everything but the lower edge: screws, vents, label"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front panel: metal sheet with the sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 422.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line of the field"},
+    "hgt": {"v": 32.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line of the field to the lower edge"},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet"},
+    "corner_r": {"v": 9.5, "c": "drw", "src": "M4F", "tol": 1, "how": "inner line"}
+   },
+   "profile": {
+    "what": "outline as you look at the wall",
+    "c": "drw",
+    "src": "M4F",
+    "tol": 0.3,
+    "xy": [
+     [-210.9, 16.2], [-210.9, -6.2], [-210.58, -8.66], [-209.63, -10.95], [-208.12, -12.92], [-206.15, -14.43], [-203.86, -15.38], [-201.4, -15.7], [201.6, -15.7],
+     [204.06, -15.38], [206.35, -14.43], [208.32, -12.92], [209.83, -10.95], [210.78, -8.66], [211.1, -6.2], [211.1, 16.2]
+    ],
+    "h": 1.5
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium",
+   "colour": "#19191a",
+   "finish": "fine matt black",
+   "detail": ["Sunk behind the front of the case; the step round it slopes.", "Straight at the lower edge, both upper corners round."],
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "outline and every hole",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "panel on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Flat plate with two round corners.", "Holes for sockets, knobs and screws from assembly.json."],
+   "unknown": ["whether it is folded into the bottom plate"],
+   "used_for": ["front_panel"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel: metal sheet with the sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 422.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line of the field"},
+    "hgt": {"v": 32.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner line of the field to the lower edge"},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet"},
+    "corner_r": {"v": 9.5, "c": "drw", "src": "M4F", "tol": 1, "how": "inner line"}
+   },
+   "profile": {
+    "what": "outline as you look at the wall",
+    "c": "drw",
+    "src": "M4R",
+    "tol": 0.3,
+    "xy": [
+     [210.9, 16.2], [210.9, -6.2], [210.58, -8.66], [209.63, -10.95], [208.12, -12.92], [206.15, -14.43], [203.86, -15.38], [201.4, -15.7], [-201.6, -15.7],
+     [-204.06, -15.38], [-206.35, -14.43], [-208.32, -12.92], [-209.83, -10.95], [-210.78, -8.66], [-211.1, -6.2], [-211.1, 16.2]
+    ],
+    "h": 1.5
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium",
+   "colour": "#19191a",
+   "finish": "fine matt black",
+   "detail": ["Sunk behind the front of the case; the step round it slopes.", "Straight at the lower edge, both upper corners round."],
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "outline and every hole",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "panel on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Flat plate with two round corners.", "Holes for sockets, knobs and screws from assembly.json."],
+   "unknown": ["whether it is folded into the bottom plate"],
+   "used_for": ["rear_panel"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 6,
+   "size": {
+    "dia": {"v": 7.9, "c": "drw", "src": "M4F+M4R", "tol": 0.2, "how": "width of six feet"},
+    "h": {"v": 1.8, "c": "drw", "src": "M4F+M4R", "tol": 0.15, "how": "1.75 front, 1.90 rear"}
+   },
+   "dims": {"edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}},
+   "look": {"type": "foot"},
+   "material": "rubber, glued on",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "three feet across",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "three feet across",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {"source": "TEST", "url": "https://www.bonedo.de/artikel/mixars-primo-test/2/", "shows": "glued rubber feet"}
+   ],
+   "build": ["Low disc with a soft lower edge."],
+   "unknown": ["round or square: only seen from the side"],
+   "used_for": ["foot_rear_1", "foot_front_1", "foot_rear_2", "foot_front_2", "foot_rear_3", "foot_front_3"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Top plate screw",
+   "kind": "screw",
+   "count": 41,
+   "size": {"dia": {"v": 5.5, "c": "drw", "src": "M5", "tol": 0.15, "how": "mean of 32"}, "h": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.4, "how": "low head, sunk edge"}},
+   "dims": {"cross_w": {"v": 2.5, "c": "drw", "src": "M5", "tol": 0.3, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "41 heads",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "heads at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "heads close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Low round head with a cross recess."],
+   "unknown": ["thread"],
+   "used_for": [
+    "top_screw_1",
+    "top_screw_2",
+    "top_screw_3",
+    "top_screw_4",
+    "top_screw_5",
+    "top_screw_6",
+    "top_screw_7",
+    "top_screw_8",
+    "top_screw_9",
+    "top_screw_10",
+    "top_screw_11",
+    "top_screw_12",
+    "top_screw_13",
+    "top_screw_14",
+    "top_screw_15",
+    "top_screw_16",
+    "top_screw_17",
+    "top_screw_18",
+    "top_screw_19",
+    "top_screw_20",
+    "top_screw_21",
+    "top_screw_22",
+    "top_screw_23",
+    "top_screw_24",
+    "top_screw_25",
+    "top_screw_26",
+    "top_screw_27",
+    "top_screw_28",
+    "top_screw_29",
+    "top_screw_30",
+    "top_screw_31",
+    "top_screw_32",
+    "top_screw_33",
+    "top_screw_34",
+    "top_screw_35",
+    "top_screw_36",
+    "top_screw_37",
+    "top_screw_38",
+    "top_screw_39",
+    "top_screw_40",
+    "top_screw_41"
+   ]
+  },
+  {
+   "id": "wall_screw",
+   "name": "Screw of the front and rear panel and of the sockets",
+   "kind": "screw",
+   "count": 27,
+   "size": {"dia": {"v": 5.9, "c": "drw", "src": "M4F+M4R", "tol": 0.15, "how": "mean of 25"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "pan head"}},
+   "dims": {"cross_w": {"v": 3.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "11 heads",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "16 heads",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "heads on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "heads on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Low round head with a cross recess."],
+   "unknown": ["thread"],
+   "used_for": [
+    "front_screw_1",
+    "front_screw_2",
+    "front_screw_3",
+    "front_screw_4",
+    "front_screw_5",
+    "front_screw_6",
+    "front_screw_7",
+    "front_screw_8",
+    "front_screw_9",
+    "front_screw_10",
+    "front_screw_11",
+    "rear_screw_1",
+    "rear_screw_2",
+    "rear_screw_3",
+    "rear_screw_4",
+    "rear_screw_5",
+    "rear_screw_6",
+    "rear_screw_7",
+    "rear_screw_8",
+    "rear_screw_9",
+    "rear_screw_10",
+    "rear_screw_11",
+    "rear_screw_12",
+    "rear_screw_13",
+    "rear_screw_14",
+    "rear_screw_15",
+    "rear_screw_16"
+   ]
+  },
+  {
+   "id": "usb_screw",
+   "name": "Small screw beside the USB socket",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 3.6, "c": "drw", "src": "M4R", "tol": 0.2, "how": "head"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "small pan head"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "head right of the USB socket",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "the same head on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Low round head with a cross recess."],
+   "used_for": ["usb_screw"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Clamp for the adapter cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.7, "c": "drw", "src": "M4R", "tol": 0.4, "how": "strap width"},
+    "d": {"v": 12.5, "c": "drw", "src": "M4R", "tol": 0.5, "how": "strap from the screw to its end"},
+    "h": {"v": 4.5, "c": "photo", "src": "REAR", "tol": 1.2, "how": "height of the bend against the strap width"}
+   },
+   "dims": {"turn_deg": {"v": 24.0, "c": "drw", "src": "M4R", "tol": 2, "how": "leans out of the upright"}},
+   "profile": {
+    "what": "bent strap: flat at the screw, then a round loop; y down from the screw",
+    "c": "photo",
+    "src": "REAR+M4R",
+    "tol": 1,
+    "solids": [
+     {"cyl": [7.2, 1.0], "at": [0, -3.0, 0]},
+     {"box": [6.7, 4.5, 1.0], "at": [0, -0.8, 0]},
+     {
+      "side": [[0.8, 0], [1.6, 0], [2.6, 2.6], [5.0, 3.6], [7.6, 3.2], [9.4, 1.4], [9.4, 0.2], [8.4, 0.2], [7.0, 2.2], [5.0, 2.6], [3.4, 1.9], [2.0, 0], [0.8, 0]],
+      "w": 6.7
+     }
+    ]
+   },
+   "look": {"type": "bracket"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "strap and screw",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "the bent strap on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Bend a strap 6.7 mm wide and 1 mm thick over the cable.", "Screw it at its upper end."],
+   "unknown": ["exact bend"],
+   "used_for": ["cable_clamp"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob, white ring",
+   "kind": "knob",
+   "count": 16,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "HERO", "tol": 0.3, "how": "foot of the fluted body"},
+    "skirt_dia": {"v": 16.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "trim.w"},
+    "h": {
+     "v": 17.2,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT",
+     "tol": 0.5,
+     "how": "top edge of the FX knobs in three solved pictures; the drawing has 18.2, so the real knobs sit about 1 mm lower"
+    },
+    "top_dia": {"v": 10.2, "c": "photo", "src": "SERA", "tol": 0.5, "how": "top face; 10.8 on the drawing"}
+   },
+   "dims": {
+    "opening_dia": {"v": 17.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "dark gap round the ring"},
+    "base_ring_h": {"v": 1.3, "c": "photo", "src": "HERO", "tol": 0.5, "how": "upper edge of the ring"},
+    "base_ring_top_dia": {"v": 13.2, "c": "photo", "src": "HERO", "tol": 0.4, "how": "the ring slopes up to the body"},
+    "base_ring_foot": {"v": -0.6, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 0.4, "how": "the ring sits a little inside its opening"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "pointer line"},
+    "pointer_rises_above_cap": {"v": 0.55, "c": "drw", "src": "M4F", "tol": 0.15, "how": "65.55 less 65.0"},
+    "drawn_height": {"v": 18.2, "c": "drw", "src": "M4F", "tol": 0.3, "how": "65.0 above the desk"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M5", "tol": 0, "how": "flutes round one knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring, body, pointer rib; heights from the top face",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.6], [8.05, -1.6], [8.05, -0.2], [6.6, 1.3], [0, 1.3]], "colour": "#e8e8ea"},
+     {"rz": [[0, 1.3], [6.5, 1.3], [6.45, 2.2], [5.55, 16.4], [5.15, 17.2], [0, 17.2]], "colour": "#111113"},
+     {"cyl": [1.3, 14.6], "at": [6.52, 1.747, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [4.773, 4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [1.747, 6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-1.747, 6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-4.773, 4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-6.52, 1.747, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-6.52, -1.747, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-4.773, -4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-1.747, -6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [1.747, -6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [4.773, -4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [6.52, -1.747, 2.0], "cut": true},
+     {"side": [[-1.2, 16.6], [-1.2, 17.7], [-5.3, 17.7], [-5.9, 17.0], [-6.9, 1.0], [-6.0, 1.0], [-5.2, 16.6]], "w": 1.3, "colour": "#e8e8ea"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#111113", "body_color": "#0e0e0f", "ribs": 12, "base_color": "#e8e8ea", "pointer_color": "#e8e8ea"},
+   "material": "plastic, metal shaft",
+   "colour": "#111113, ring and pointer #e8e8ea",
+   "finish": "satin black, top face slightly dished",
+   "detail": [
+    "A sloping ring 16 mm wide lies round the foot, let into the plate.",
+    "The pointer is a raised rib from the middle of the top over the edge and down the side.",
+    "12 flutes."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 4, "how": "end marks at 150 degrees left and right"}},
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "side view",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "FX knobs from behind",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Lathe ring and body.", "Cut 12 flutes.", "Add the pointer rib in the ring colour."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "deck_left.fx_level1",
+    "deck_left.fx_level2",
+    "deck_left.fx_level3",
+    "deck_right.fx_level1",
+    "deck_right.fx_level2",
+    "deck_right.fx_level3",
+    "mixer.trim1",
+    "mixer.hi1",
+    "mixer.mid1",
+    "mixer.low1",
+    "mixer.trim2",
+    "mixer.hi2",
+    "mixer.mid2",
+    "mixer.low2",
+    "mixer.booth",
+    "mixer.sampler"
+   ]
+  },
+  {
+   "id": "knob_blue",
+   "name": "Rotary knob, blue ring (MASTER)",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "HERO", "tol": 0.3, "how": "foot of the fluted body"},
+    "skirt_dia": {"v": 16.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "trim.w"},
+    "h": {
+     "v": 17.2,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT",
+     "tol": 0.5,
+     "how": "top edge of the FX knobs in three solved pictures; the drawing has 18.2, so the real knobs sit about 1 mm lower"
+    },
+    "top_dia": {"v": 10.2, "c": "photo", "src": "SERA", "tol": 0.5, "how": "top face; 10.8 on the drawing"}
+   },
+   "dims": {
+    "opening_dia": {"v": 17.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "dark gap round the ring"},
+    "base_ring_h": {"v": 1.3, "c": "photo", "src": "HERO", "tol": 0.5, "how": "upper edge of the ring"},
+    "base_ring_top_dia": {"v": 13.2, "c": "photo", "src": "HERO", "tol": 0.4, "how": "the ring slopes up to the body"},
+    "base_ring_foot": {"v": -0.6, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 0.4, "how": "the ring sits a little inside its opening"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "pointer line"},
+    "pointer_rises_above_cap": {"v": 0.55, "c": "drw", "src": "M4F", "tol": 0.15, "how": "65.55 less 65.0"},
+    "drawn_height": {"v": 18.2, "c": "drw", "src": "M4F", "tol": 0.3, "how": "65.0 above the desk"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M5", "tol": 0, "how": "flutes round one knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring, body, pointer rib; heights from the top face",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.6], [8.05, -1.6], [8.05, -0.2], [6.6, 1.3], [0, 1.3]], "colour": "#2f86d6"},
+     {"rz": [[0, 1.3], [6.5, 1.3], [6.45, 2.2], [5.55, 16.4], [5.15, 17.2], [0, 17.2]], "colour": "#111113"},
+     {"cyl": [1.3, 14.6], "at": [6.52, 1.747, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [4.773, 4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [1.747, 6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-1.747, 6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-4.773, 4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-6.52, 1.747, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-6.52, -1.747, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-4.773, -4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [-1.747, -6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [1.747, -6.52, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [4.773, -4.773, 2.0], "cut": true},
+     {"cyl": [1.3, 14.6], "at": [6.52, -1.747, 2.0], "cut": true},
+     {"side": [[-1.2, 16.6], [-1.2, 17.7], [-5.3, 17.7], [-5.9, 17.0], [-6.9, 1.0], [-6.0, 1.0], [-5.2, 16.6]], "w": 1.3, "colour": "#2f86d6"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#111113", "body_color": "#0e0e0f", "ribs": 12, "base_color": "#2f86d6", "pointer_color": "#2f86d6"},
+   "material": "plastic, metal shaft",
+   "colour": "#111113, ring and pointer #2f86d6",
+   "finish": "satin black, top face slightly dished",
+   "detail": [
+    "A sloping ring 16 mm wide lies round the foot, let into the plate.",
+    "The pointer is a raised rib from the middle of the top over the edge and down the side.",
+    "12 flutes."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 4, "how": "end marks at 150 degrees left and right"}},
+   "references": [
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "MASTER knob with blue ring and pointer on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "side view",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Lathe ring and body.", "Cut 12 flutes.", "Add the pointer rib in the ring colour."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.master"]
+  },
+  {
+   "id": "encoder",
+   "name": "BEATS encoder",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "body below the chamfer"},
+    "h": {"v": 17.1, "c": "drw", "src": "M4F", "tol": 0.3, "how": "63.9 above the desk"},
+    "skirt_dia": {"v": 18.84, "c": "drw", "src": "M5", "tol": 0.2, "how": "beats.w"}
+   },
+   "dims": {
+    "top_dia": {"v": 13.25, "c": "drw", "src": "M5", "tol": 0.2, "how": "beats_cap.w"},
+    "body_foot_dia": {"v": 16.9, "c": "drw", "src": "M4F", "tol": 0.4, "how": "at 49.8 above the desk"},
+    "flute_count": {"v": 18.0, "c": "drw", "src": "M5", "tol": 1, "how": "ribs counted round the plan"},
+    "opening_dia": {"v": 19.4, "c": "photo", "src": "HERO", "tol": 0.5, "how": "dark gap round the ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "translucent ring and fluted body; heights from the top face",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.4], [9.35, -1.4], [9.35, 0.4], [8.6, 1.4], [0, 1.4]], "colour": "#8f9694"},
+     {"rz": [[0, 1.4], [8.45, 1.4], [8.45, 3.0], [7.5, 15.5], [6.8, 17.1], [0, 17.1]], "colour": "#121213"},
+     {"cyl": [1.3, 14.5], "at": [8.5, 0.0, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [7.987, 2.907, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [6.511, 5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [4.25, 7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [1.476, 8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-1.476, 8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-4.25, 7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-6.511, 5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-7.987, 2.907, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-8.5, 0.0, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-7.987, -2.907, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-6.511, -5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-4.25, -7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-1.476, -8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [1.476, -8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [4.25, -7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [6.511, -5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [7.987, -2.907, 2.4], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder fluted", "cap_color": "#131314", "body_color": "#101011", "ribs": 18, "base_color": "#8f9694"},
+   "material": "plastic",
+   "colour": "#121213, ring #8f9694",
+   "finish": "satin black, no pointer; the ring is pale grey",
+   "detail": ["Fluted all round, dished top, no pointer.", "A pale ring 18.8 mm wide lies round the foot."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "side view",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "encoder and pale ring from behind",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "encoder at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Lathe ring and body.", "Cut the flutes."],
+   "unknown": ["detents per turn"],
+   "used_for": ["deck_left.beats", "deck_right.beats"]
+  },
+  {
+   "id": "encoder_library",
+   "name": "LIBRARY encoder in a dished well",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "body below the chamfer"},
+    "h": {"v": 17.1, "c": "drw", "src": "M4F", "tol": 0.3, "how": "63.9 above the desk"},
+    "skirt_dia": {"v": 18.84, "c": "drw", "src": "M5", "tol": 0.2, "how": "beats.w"}
+   },
+   "dims": {
+    "top_dia": {"v": 13.25, "c": "drw", "src": "M5", "tol": 0.2, "how": "beats_cap.w"},
+    "body_foot_dia": {"v": 16.9, "c": "drw", "src": "M4F", "tol": 0.4, "how": "at 49.8 above the desk"},
+    "flute_count": {"v": 18.0, "c": "drw", "src": "M5", "tol": 1, "how": "ribs counted round the plan"},
+    "opening_dia": {"v": 20.6, "c": "drw", "src": "M5", "tol": 0.6, "how": "well"},
+    "well_dia": {"v": 23.82, "c": "drw", "src": "M5", "tol": 0.2, "how": "library_well.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "translucent ring and fluted body; heights from the top face",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.4], [9.35, -1.4], [9.35, 0.4], [8.6, 1.4], [0, 1.4]], "colour": "#8f9694"},
+     {"rz": [[0, 1.4], [8.45, 1.4], [8.45, 3.0], [7.5, 15.5], [6.8, 17.1], [0, 17.1]], "colour": "#121213"},
+     {"cyl": [1.3, 14.5], "at": [8.5, 0.0, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [7.987, 2.907, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [6.511, 5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [4.25, 7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [1.476, 8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-1.476, 8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-4.25, 7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-6.511, 5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-7.987, 2.907, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-8.5, 0.0, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-7.987, -2.907, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-6.511, -5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-4.25, -7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [-1.476, -8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [1.476, -8.371, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [4.25, -7.361, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [6.511, -5.464, 2.4], "cut": true},
+     {"cyl": [1.3, 14.5], "at": [7.987, -2.907, 2.4], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder fluted", "cap_color": "#131314", "body_color": "#101011", "ribs": 18, "base_color": "#8f9694"},
+   "material": "plastic",
+   "colour": "#121213, ring #8f9694",
+   "finish": "satin black, no pointer; the ring is pale grey",
+   "detail": ["Fluted all round, dished top, no pointer.", "A pale ring 18.8 mm wide lies round the foot."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan with the well",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "encoder at an angle",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "encoder and well from above",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    }
+   ],
+   "build": ["Lathe ring and body.", "Cut the flutes."],
+   "unknown": ["detents per turn"],
+   "used_for": ["mixer.library"]
+  },
+  {
+   "id": "texture_knob",
+   "name": "Sound texture knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 12.96, "c": "drw", "src": "M5", "tol": 0.2, "how": "texture_cap.w"},
+    "skirt_dia": {"v": 18.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "texture.w"},
+    "h": {"v": 17.3, "c": "drw", "src": "M4F", "tol": 0.5, "how": "64.1 above the desk, behind the fader cap"},
+    "top_dia": {"v": 11.6, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner circle"}
+   },
+   "dims": {
+    "opening_dia": {"v": 18.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "texture.w"},
+    "body_foot_dia": {"v": 16.2, "c": "drw", "src": "M5", "tol": 0.5, "how": "middle circle"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "pointer"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M5", "tol": 1, "how": "ribs counted"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black ring in the opening, fluted body, white pointer",
+    "c": "drw",
+    "src": "M5+M4F",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, -0.6], [9.3, -0.6], [9.3, 0.3], [8.6, 0.9], [0, 0.9]], "colour": "#0b0b0c"},
+     {"rz": [[0, 0.9], [8.0, 0.9], [7.7, 3.0], [6.5, 16.2], [5.8, 17.3], [0, 17.3]], "colour": "#101011"},
+     {"cyl": [1.5, 14.5], "at": [7.727, 2.071, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [5.657, 5.657, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [2.071, 7.727, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [-2.071, 7.727, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [-5.657, 5.657, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [-7.727, 2.071, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [-7.727, -2.071, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [-5.657, -5.657, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [-2.071, -7.727, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [2.071, -7.727, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [5.657, -5.657, 1.6], "cut": true},
+     {"cyl": [1.5, 14.5], "at": [7.727, -2.071, 1.6], "cut": true},
+     {"pts": [[-0.6, 12.0], [0.6, 12.0], [0.6, 17.6], [-0.6, 17.6]], "d": 6.2, "at": [0, -3.2, 0], "colour": "#e8e8ea"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#101011", "body_color": "#0d0d0e", "ribs": 12, "base_color": "#0b0b0c"},
+   "material": "plastic",
+   "colour": "#101011, pointer white",
+   "finish": "satin black",
+   "detail": ["All black, white pointer.", "It stands in a black ring; a thick blue arc is printed round it."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 6, "how": "ends of the printed arc"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "knob with its blue arc close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "MIXD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/13_Mixars_Primo.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Lathe ring and body.", "Cut 12 flutes.", "White pointer rib."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.texture1", "mixer.texture2"]
+  },
+  {
+   "id": "wall_knob",
+   "name": "Small knob on the front",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 9.57, "c": "drw", "src": "M4F", "tol": 0.2, "how": "level.dia"},
+    "protrude": {
+     "v": 9.6,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT+M5",
+     "tol": 0.4,
+     "how": "printed words of the front matched in three solved pictures: panel 314.3 from the rear edge, case 318.2 + knob ends 323.9 from the rear edge, case 318.2"
+    }
+   },
+   "dims": {
+    "cap_dia": {"v": 7.35, "c": "drw", "src": "M4F", "tol": 0.3, "how": "inner circle"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M4F", "tol": 0.2, "how": "pointer"},
+    "pointer_len": {"v": 3.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "pointer"}
+   },
+   "look": {"type": "knob", "style": "smooth", "cap_color": "#121213", "body_color": "#0e0e0f", "pointer_color": "#e8e8ea"},
+   "material": "plastic",
+   "colour": "#121213, white pointer",
+   "finish": "gloss black, bevelled edge",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 290.0, "c": "drw", "src": "M4F", "tol": 6, "how": "ends of the printed ring"}},
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "six knobs",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "six knobs on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "how far they stand out",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Short cylinder with a wide bevel.", "White pointer line from the edge to the cap."],
+   "unknown": ["whether it can be pushed in"],
+   "used_for": ["front.mic_level", "front.tone", "front.echo", "front.curve", "front.cue_mix", "front.phones_level"]
+  },
+  {
+   "id": "key_assign",
+   "name": "FX assign key (DECK 1, DECK 2)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 14.1, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1.w - 0.7"},
+    "d": {"v": 7.67, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 2.05, "c": "drw", "src": "M5", "tol": 0.3, "how": "assign1.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.8, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1.w"},
+    "opening_d": {"v": 8.37, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1.h"},
+    "opening_corner_r": {"v": 2.4, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"},
+    "top_print_w": {"v": 11.86, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1p.w"},
+    "top_print_d": {"v": 5.88, "c": "drw", "src": "M5", "tol": 0.2, "how": "assign1p.h"}
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#101012", "hole": {"w": 14.8, "d": 8.37}, "light": "#1f4dff"},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#101012",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "edge band and letters; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "keys at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "unlit keys",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": ["deck_left.assign1", "deck_left.assign2", "deck_right.assign1", "deck_right.assign2"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Framed key, long (FX ON, TAP, KEY LOCK, pad modes, AUTOLOOP)",
+   "kind": "button",
+   "count": 20,
+   "size": {
+    "w": {"v": 20.93, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1.w - 0.7"},
+    "d": {"v": 8.55, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 1.85, "c": "drw", "src": "M5", "tol": 0.3, "how": "on1.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.63, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1.w"},
+    "opening_d": {"v": 9.25, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1.h"},
+    "opening_corner_r": {"v": 2.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"},
+    "top_print_w": {"v": 18.84, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1p.w"},
+    "top_print_d": {"v": 6.86, "c": "drw", "src": "M5", "tol": 0.2, "how": "on1p.h"}
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#101012", "hole": {"w": 21.63, "d": 9.25}, "light": "#1f4dff"},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#101012",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "edge band and letters; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "keys at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit keys close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": [
+    "deck_left.fx_on1",
+    "deck_left.fx_on2",
+    "deck_left.fx_on3",
+    "deck_left.tap",
+    "deck_left.key_lock",
+    "deck_left.mode1",
+    "deck_left.mode2",
+    "deck_left.mode3",
+    "deck_left.mode4",
+    "deck_left.autoloop",
+    "deck_right.fx_on1",
+    "deck_right.fx_on2",
+    "deck_right.fx_on3",
+    "deck_right.tap",
+    "deck_right.key_lock",
+    "deck_right.mode1",
+    "deck_right.mode2",
+    "deck_right.mode3",
+    "deck_right.mode4",
+    "deck_right.autoloop"
+   ]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "shift.w - 0.7"},
+    "d": {"v": 8.67, "c": "drw", "src": "M5", "tol": 0.2, "how": "shift.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 1.85, "c": "drw", "src": "M5", "tol": 0.3, "how": "shift.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.7, "c": "drw", "src": "M5", "tol": 0.2, "how": "shift.w"},
+    "opening_d": {"v": 9.37, "c": "drw", "src": "M5", "tol": 0.2, "how": "shift.h"},
+    "opening_corner_r": {"v": 2.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "shift.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"},
+    "top_print_w": {"v": 18.84, "c": "drw", "src": "M5", "tol": 0.2, "how": "shiftp.w"},
+    "top_print_d": {"v": 6.88, "c": "drw", "src": "M5", "tol": 0.2, "how": "shiftp.h"}
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#101012", "hole": {"w": 21.7, "d": 9.37}, "light": "#e9ecff"},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#101012",
+   "finish": "soft matt top",
+   "detail": ["Lights white.", "Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#e9ecff", "where": "edge band and letters; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MIXD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/13_Mixars_Primo.jpg",
+     "shows": "unlit key",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "key at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": ["mixer.shift"]
+  },
+  {
+   "id": "key_small",
+   "name": "Framed key, small (1/2, X2, PARAMETER)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 8.85, "c": "drw", "src": "M5", "tol": 0.2, "how": "half.w - 0.7"},
+    "d": {"v": 7.67, "c": "drw", "src": "M5", "tol": 0.2, "how": "half.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 1.55, "c": "drw", "src": "M5", "tol": 0.3, "how": "half.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.55, "c": "drw", "src": "M5", "tol": 0.2, "how": "half.w"},
+    "opening_d": {"v": 8.37, "c": "drw", "src": "M5", "tol": 0.2, "how": "half.h"},
+    "opening_corner_r": {"v": 1.9, "c": "drw", "src": "M5", "tol": 0.2, "how": "half.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#101012", "hole": {"w": 9.55, "d": 8.37}, "light": "#1f4dff"},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#101012",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "edge band and letters; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit keys close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit keys",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": [
+    "deck_left.loop_half",
+    "deck_left.loop_double",
+    "deck_left.param_left",
+    "deck_left.param_right",
+    "deck_right.loop_half",
+    "deck_right.loop_double",
+    "deck_right.param_left",
+    "deck_right.param_right"
+   ]
+  },
+  {
+   "id": "key_vinyl",
+   "name": "Lit key, medium (VINYL, PFL)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 14.1, "c": "drw", "src": "M5", "tol": 0.2, "how": "vinyl.w - 0.7"},
+    "d": {"v": 8.17, "c": "drw", "src": "M5", "tol": 0.2, "how": "vinyl.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 2.05, "c": "drw", "src": "M5", "tol": 0.3, "how": "vinyl.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.8, "c": "drw", "src": "M5", "tol": 0.2, "how": "vinyl.w"},
+    "opening_d": {"v": 8.87, "c": "drw", "src": "M5", "tol": 0.2, "how": "vinyl.h"},
+    "opening_corner_r": {"v": 2.4, "c": "drw", "src": "M5", "tol": 0.2, "how": "vinyl.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#8f8f94", "hole": {"w": 14.8, "d": 8.87}, "light": "#1f4dff", "lit_full": true},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#8f8f94",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "whole key glows, dark letters"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit key",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "MIXD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/13_Mixars_Primo.jpg",
+     "shows": "unlit PFL keys",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": ["deck_left.vinyl", "deck_right.vinyl", "mixer.pfl1", "mixer.pfl2"]
+  },
+  {
+   "id": "key_sync",
+   "name": "Lit key, long (SYNC)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.73, "c": "drw", "src": "M5", "tol": 0.2, "how": "sync.w - 0.7"},
+    "d": {"v": 8.67, "c": "drw", "src": "M5", "tol": 0.2, "how": "sync.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 1.85, "c": "drw", "src": "M5", "tol": 0.3, "how": "sync.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.43, "c": "drw", "src": "M5", "tol": 0.2, "how": "sync.w"},
+    "opening_d": {"v": 9.37, "c": "drw", "src": "M5", "tol": 0.2, "how": "sync.h"},
+    "opening_corner_r": {"v": 2.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "sync.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#8f8f94", "hole": {"w": 21.43, "d": 9.37}, "light": "#1f4dff", "lit_full": true},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#8f8f94",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "whole key glows, dark letters"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit key close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit key",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.38, "c": "drw", "src": "M5", "tol": 0.2, "how": "load.w - 0.7"},
+    "d": {"v": 9.17, "c": "drw", "src": "M5", "tol": 0.2, "how": "load.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 2.05, "c": "drw", "src": "M5", "tol": 0.3, "how": "load.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.08, "c": "drw", "src": "M5", "tol": 0.2, "how": "load.w"},
+    "opening_d": {"v": 9.87, "c": "drw", "src": "M5", "tol": 0.2, "how": "load.h"},
+    "opening_corner_r": {"v": 2.4, "c": "drw", "src": "M5", "tol": 0.2, "how": "load.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#c9c9cc", "hole": {"w": 21.08, "d": 9.87}, "light": "#1f4dff", "lit_full": true},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#c9c9cc",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "whole key glows; no letters on it"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit key",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "unlit key from behind",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": ["mixer.load1", "mixer.load2"]
+  },
+  {
+   "id": "key_soft",
+   "name": "Lit key, small (ADJUST, SLIDE, PITCH BEND)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 8.77, "c": "drw", "src": "M5", "tol": 0.2, "how": "adjust.w - 0.7"},
+    "d": {"v": 8.12, "c": "drw", "src": "M5", "tol": 0.2, "how": "adjust.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 1.55, "c": "drw", "src": "M5", "tol": 0.3, "how": "adjust.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.47, "c": "drw", "src": "M5", "tol": 0.2, "how": "adjust.w"},
+    "opening_d": {"v": 8.82, "c": "drw", "src": "M5", "tol": 0.2, "how": "adjust.h"},
+    "opening_corner_r": {"v": 1.9, "c": "drw", "src": "M5", "tol": 0.2, "how": "adjust.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#8f8f94", "hole": {"w": 9.47, "d": 8.82}, "light": "#1f4dff", "lit_full": true},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#8f8f94",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "whole key glows, dark letters"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit PITCH BEND keys",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit keys",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": [
+    "deck_left.grid_adjust",
+    "deck_left.grid_slide",
+    "deck_left.bend_down",
+    "deck_left.bend_up",
+    "deck_right.grid_adjust",
+    "deck_right.grid_slide",
+    "deck_right.bend_down",
+    "deck_right.bend_up"
+   ]
+  },
+  {
+   "id": "key_texture",
+   "name": "Lit key, small (NOISE, FILTER, ECHO, CRUSH)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.17, "c": "drw", "src": "M5", "tol": 0.2, "how": "noise.w - 0.7"},
+    "d": {"v": 7.77, "c": "drw", "src": "M5", "tol": 0.2, "how": "noise.h - 0.7"},
+    "h": {"v": 1.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "keys end 48.4 above the desk"},
+    "corner_r": {"v": 1.55, "c": "drw", "src": "M5", "tol": 0.3, "how": "noise.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.87, "c": "drw", "src": "M5", "tol": 0.2, "how": "noise.w"},
+    "opening_d": {"v": 8.47, "c": "drw", "src": "M5", "tol": 0.2, "how": "noise.h"},
+    "opening_corner_r": {"v": 1.9, "c": "drw", "src": "M5", "tol": 0.2, "how": "noise.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#8f8f94", "hole": {"w": 9.87, "d": 8.47}, "light": "#1f4dff", "lit_full": true},
+   "material": "translucent rubber or plastic with a printed top",
+   "colour": "#8f8f94",
+   "finish": "soft matt top",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "whole key glows, dark letters"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MIXD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/13_Mixars_Primo.jpg",
+     "shows": "unlit keys",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "unlit keys at an angle",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": ["mixer.noise", "mixer.filter", "mixer.echo", "mixer.crush"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 24.43, "c": "drw", "src": "M5", "tol": 0.2, "how": "pad1.w - 0.6"},
+    "d": {"v": 24.36, "c": "drw", "src": "M5", "tol": 0.2, "how": "pad1.h - 0.6"},
+    "h": {"v": 1.9, "c": "drw", "src": "M4F", "tol": 0.3, "how": "pads end 48.7 above the desk"},
+    "corner_r": {"v": 2.7, "c": "drw", "src": "M5", "tol": 0.3, "how": "pad1.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 25.03, "c": "drw", "src": "M5", "tol": 0.2, "how": "pad1.w"},
+    "opening_d": {"v": 24.96, "c": "drw", "src": "M5", "tol": 0.2, "how": "pad1.h"},
+    "opening_corner_r": {"v": 3.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "pad1.r"},
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "bright edge of the keys"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "soft pad, sides lean in to the top",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0, 0.4], [0.45, 1.6], [0.8, 1.9]], "w": 24.4, "d": 24.4, "r": 2.7, "colour": "#e9e9ea"}]
+   },
+   "look": {
+    "type": "performance_pad",
+    "style": "rubber pad_rgb",
+    "cap_color": "#e9e9ea",
+    "hole": {"w": 25.03, "d": 24.96},
+    "light": "#ff4fa0",
+    "photo_color": "#ff4fa0",
+    "lit_full": true
+   },
+   "material": "white translucent silicone (est)",
+   "colour": "#e9e9ea",
+   "finish": "matt, slightly rough",
+   "detail": [
+    "White when off; a dark function word stands in the upper left corner.",
+    "Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."
+   ],
+   "light": {"colour": "#ff4fa0", "where": "whole pad glows in any colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit white pads close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "PADS",
+     "url": "https://mixars.com/wp-content/uploads/2016/11/primo-post.jpg",
+     "shows": "lit pads close up",
+     "found_on": "https://mixars.com/primo-uno-quattro/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "pads at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "The opening in the plate is 0.3 to 0.4 mm larger all round."],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "CUE and PLAY key in its well",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.48, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue_key.w"},
+    "d": {"v": 20.28, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue_key.h"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO+SERA+RIGHT", "tol": 0.5, "how": "height fitted from marks on the keys in three solved pictures: 1.9, 1.7, 1.5"},
+    "corner_r": {"v": 1.6, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue_key.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 25.71, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue.w"},
+    "opening_d": {"v": 25.81, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue.h"},
+    "opening_corner_r": {"v": 4.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue.r"},
+    "well_line_w": {"v": 23.57, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue_line.w"},
+    "face_w": {"v": 17.04, "c": "drw", "src": "M5", "tol": 0.2, "how": "cue_print.w"},
+    "face_sunk": {"v": 0.5, "c": "photo", "src": "HERO", "tol": 0.4, "how": "face lies below the frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black tray with a rim, key with a raised translucent frame and a sunk black face; heights from the top face",
+    "c": "photo",
+    "src": "HERO+M5",
+    "tol": 0.6,
+    "solids": [
+     {"inset": [[0, -2.5], [0, 0.2], [0.5, 0.5]], "w": 25.4, "d": 25.5, "r": 3.8, "colour": "#0d0d0e"},
+     {"box": [22.4, 22.3, 3.2], "r": 2.2, "at": [0, 0, -1.2], "cut": true},
+     {"inset": [[0, -1.4], [0, 0.2], [0.6, 1.7], [0.8, 1.8]], "w": 20.5, "d": 20.3, "r": 1.6, "colour": "#77777c"},
+     {"box": [17.1, 17.1, 2.0], "r": 0.4, "at": [0, 0, 1.2], "cut": true},
+     {"box": [17.0, 17.0, 0.4], "r": 0.4, "at": [0, 0, 0.9], "colour": "#141416", "metal": true}
+    ]
+   },
+   "look": {"type": "button", "style": "framed transport", "cap_color": "#141416", "hole": {"w": 25.71, "d": 25.81}},
+   "material": "translucent plastic frame, metal-look face",
+   "colour": "#141416 face, #77777c frame",
+   "finish": "face spun black, frame clear and glossy",
+   "detail": [
+    "A square tray with a low rim stands in the plate.",
+    "The clear frame carries the light; the face is spun black with see-through letters.",
+    "CUE lights red, PLAY lights blue.",
+    "Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."
+   ],
+   "light": {"colour": "red CUE, blue PLAY", "where": "frame and letters"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan with four outlines",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "both keys at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit keys close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Tray with a low rim.", "Key with a clear frame 1.7 mm wide.", "Sunk black face with letters that let the light through."],
+   "unknown": ["depth of the tray"],
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_slip",
+   "name": "SLIP key in a dished ring",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 11.01, "c": "drw", "src": "M5", "tol": 0.2, "how": "slip_in.w - 1.6"}, "h": {"v": 1.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "top of the key"}},
+   "dims": {
+    "opening_dia": {"v": 14.95, "c": "drw", "src": "M5", "tol": 0.2, "how": "slip.w"},
+    "ring_inner_dia": {"v": 12.61, "c": "drw", "src": "M5", "tol": 0.2, "how": "slip_in.w"},
+    "top_print_dia": {"v": 7.82, "c": "drw", "src": "M5", "tol": 0.2, "how": "slip_print.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black dished ring and a round key",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.4, -1.4], [6.4, -0.9], [7.1, 0.3], [7.45, 0.3], [7.45, -1.4], [6.4, -1.4]], "colour": "#0d0d0e"},
+     {"rz": [[0, -1.4], [5.5, -1.4], [5.4, 0.7], [4.8, 1.2], [0, 1.2]], "colour": "#6f6f78"},
+     {"cyl": [7.8, 0.1], "at": [0, 0, 1.18], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "cap_color": "#101012", "hole_dia": 14.95, "light": "#1f4dff"},
+   "material": "translucent plastic with a printed top",
+   "colour": "#101012, edge #6f6f78",
+   "finish": "gloss print",
+   "detail": ["Off, the edge and the letters are translucent grey (about #8d8d92); all colour comes from the light."],
+   "light": {"colour": "#1f4dff", "where": "edge band and letters"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit key",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "key at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Dished ring 15 mm wide.", "Round key with a dark printed disc."],
+   "unknown": ["depth of the ring"],
+   "used_for": ["deck_left.slip", "deck_right.slip"]
+  },
+  {
+   "id": "key_censor",
+   "name": "CENSOR key, domed, in a dished ring",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 9.61, "c": "drw", "src": "M5", "tol": 0.2, "how": "censor_in.w - 3"}, "h": {"v": 1.8, "c": "photo", "src": "HERO", "tol": 0.6, "how": "top of the dome"}},
+   "dims": {
+    "opening_dia": {"v": 14.8, "c": "drw", "src": "M5", "tol": 0.2, "how": "censor.w"},
+    "ring_inner_dia": {"v": 12.61, "c": "drw", "src": "M5", "tol": 0.2, "how": "censor_in.w"},
+    "dome_dia": {"v": 8.18, "c": "drw", "src": "M5", "tol": 0.2, "how": "censor_ball.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black dished ring and a domed key",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.3, -1.4], [6.3, -0.9], [7.0, 0.3], [7.4, 0.3], [7.4, -1.4], [6.3, -1.4]], "colour": "#0d0d0e"},
+     {"rz": [[0, -1.4], [4.8, -1.4], [4.7, 0.2], [4.1, 1.0], [2.8, 1.55], [0, 1.8]], "colour": "#9a9aa0"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "cap_color": "#8f8f94", "hole_dia": 14.8, "light": "#1f4dff", "lit_full": true},
+   "material": "clear plastic",
+   "colour": "#8f8f94",
+   "finish": "clear, glossy",
+   "detail": ["Clear dome, no letters on it."],
+   "light": {"colour": "#1f4dff", "where": "whole dome"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "unlit key close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "lit key at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Dished ring 14.8 mm wide.", "Clear dome."],
+   "unknown": ["depth of the ring"],
+   "used_for": ["deck_left.censor", "deck_right.censor"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, rim with 30 finger scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 154.37, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog.dia"},
+    "top_dia": {"v": 133.54, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_top.dia"},
+    "h": {"v": 15.0, "c": "drw", "src": "M4F", "tol": 0.3, "how": "61.8 above the desk"},
+    "recess_dia": {"v": 160.65, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_recess.dia"},
+    "hub_dia": {"v": 44.75, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_hub.dia"}
+   },
+   "dims": {
+    "opening_dia": {"v": 160.65, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_recess.dia"},
+    "scoop_count": {"v": 30.0, "c": "drw", "src": "M5", "tol": 0, "how": "counted; one points to the rear and one to the player"},
+    "scoop_pitch_deg": {"v": 12.0, "c": "drw", "src": "M5", "tol": 0.1, "how": "360 / 30"},
+    "scoop_width_bottom": {"v": 13.2, "c": "drw", "src": "M4F", "tol": 0.3, "how": "middle scoop"},
+    "scoop_width_top": {"v": 3.4, "c": "drw", "src": "M4F", "tol": 0.3, "how": "middle scoop"},
+    "scoop_z0": {"v": 2.8, "c": "drw", "src": "M4F", "tol": 0.3, "how": "49.6 above the desk"},
+    "scoop_z1": {"v": 12.9, "c": "drw", "src": "M4F", "tol": 0.3, "how": "59.7 above the desk"},
+    "scoop_depth": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "read by eye from the shading at an angle"},
+    "rim_foot_r": {"v": 76.4, "c": "drw", "src": "M4F", "tol": 0.5, "how": "at 48.3 above the desk"},
+    "rim_top_r": {"v": 66.8, "c": "drw", "src": "M4F", "tol": 0.3, "how": "at 61.7 above the desk"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring in the plate and a leaning rim with 30 scoops; heights from the top face",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, -1.0], [80.3, -1.0], [80.3, 0.3], [79.3, 0.3], [78.4, -0.6], [0, -0.6]], "colour": "#0c0c0d"},
+     {"rz": [[0, 0.4], [76.6, 0.4], [76.4, 1.5], [75.0, 2.8], [67.6, 14.4], [66.8, 15.0], [65.0, 15.0], [65.0, 14.2], [0, 14.2]], "colour": "#1a1a1c"},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [0.0, -75.0, 2.8], "axis": [-0.0, 0.537, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [0.0, -75.0, 2.8], "axis": [-0.0, 0.537, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [15.593, -73.361, 2.8],
+      "axis": [-0.112, 0.526, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [15.593, -73.361, 2.8], "axis": [-0.112, 0.526, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [30.505, -68.516, 2.8],
+      "axis": [-0.219, 0.491, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [30.505, -68.516, 2.8], "axis": [-0.219, 0.491, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [44.084, -60.676, 2.8],
+      "axis": [-0.316, 0.435, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [44.084, -60.676, 2.8], "axis": [-0.316, 0.435, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [55.736, -50.185, 2.8],
+      "axis": [-0.399, 0.36, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [55.736, -50.185, 2.8], "axis": [-0.399, 0.36, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [64.952, -37.5, 2.8], "axis": [-0.465, 0.269, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [64.952, -37.5, 2.8], "axis": [-0.465, 0.269, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [71.329, -23.176, 2.8],
+      "axis": [-0.511, 0.166, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [71.329, -23.176, 2.8], "axis": [-0.511, 0.166, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [74.589, -7.84, 2.8], "axis": [-0.534, 0.056, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [74.589, -7.84, 2.8], "axis": [-0.534, 0.056, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [74.589, 7.84, 2.8], "axis": [-0.534, -0.056, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [74.589, 7.84, 2.8], "axis": [-0.534, -0.056, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [71.329, 23.176, 2.8],
+      "axis": [-0.511, -0.166, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [71.329, 23.176, 2.8], "axis": [-0.511, -0.166, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [64.952, 37.5, 2.8], "axis": [-0.465, -0.269, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [64.952, 37.5, 2.8], "axis": [-0.465, -0.269, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [55.736, 50.185, 2.8],
+      "axis": [-0.399, -0.36, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [55.736, 50.185, 2.8], "axis": [-0.399, -0.36, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [44.084, 60.676, 2.8],
+      "axis": [-0.316, -0.435, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [44.084, 60.676, 2.8], "axis": [-0.316, -0.435, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [30.505, 68.516, 2.8],
+      "axis": [-0.219, -0.491, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [30.505, 68.516, 2.8], "axis": [-0.219, -0.491, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [15.593, 73.361, 2.8],
+      "axis": [-0.112, -0.526, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [15.593, 73.361, 2.8], "axis": [-0.112, -0.526, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [0.0, 75.0, 2.8], "axis": [-0.0, -0.537, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [0.0, 75.0, 2.8], "axis": [-0.0, -0.537, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-15.593, 73.361, 2.8],
+      "axis": [0.112, -0.526, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-15.593, 73.361, 2.8], "axis": [0.112, -0.526, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-30.505, 68.516, 2.8],
+      "axis": [0.219, -0.491, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-30.505, 68.516, 2.8], "axis": [0.219, -0.491, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-44.084, 60.676, 2.8],
+      "axis": [0.316, -0.435, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-44.084, 60.676, 2.8], "axis": [0.316, -0.435, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-55.736, 50.185, 2.8],
+      "axis": [0.399, -0.36, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-55.736, 50.185, 2.8], "axis": [0.399, -0.36, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [-64.952, 37.5, 2.8], "axis": [0.465, -0.269, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-64.952, 37.5, 2.8], "axis": [0.465, -0.269, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-71.329, 23.176, 2.8],
+      "axis": [0.511, -0.166, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-71.329, 23.176, 2.8], "axis": [0.511, -0.166, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [-74.589, 7.84, 2.8], "axis": [0.534, -0.056, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-74.589, 7.84, 2.8], "axis": [0.534, -0.056, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [-74.589, -7.84, 2.8], "axis": [0.534, 0.056, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-74.589, -7.84, 2.8], "axis": [0.534, 0.056, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-71.329, -23.176, 2.8],
+      "axis": [0.511, 0.166, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-71.329, -23.176, 2.8], "axis": [0.511, 0.166, 0.843], "cut": true},
+     {"pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]], "d": 2.2, "at": [-64.952, -37.5, 2.8], "axis": [0.465, 0.269, 0.843], "cut": true},
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-64.952, -37.5, 2.8], "axis": [0.465, 0.269, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-55.736, -50.185, 2.8],
+      "axis": [0.399, 0.36, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-55.736, -50.185, 2.8], "axis": [0.399, 0.36, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-44.084, -60.676, 2.8],
+      "axis": [0.316, 0.435, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-44.084, -60.676, 2.8], "axis": [0.316, 0.435, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-30.505, -68.516, 2.8],
+      "axis": [0.219, 0.491, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-30.505, -68.516, 2.8], "axis": [0.219, 0.491, 0.843], "cut": true},
+     {
+      "pts": [[-6.6, 0], [6.6, 0], [6.4, 1.9], [1.7, 12.0], [-1.7, 12.0], [-6.4, 1.9]],
+      "d": 2.2,
+      "at": [-15.593, -73.361, 2.8],
+      "axis": [0.112, 0.526, 0.843],
+      "cut": true
+     },
+     {"pts": [[-4.0, 1.7], [4.0, 1.7], [1.1, 9.8], [-1.1, 9.8]], "d": 5.0, "at": [-15.593, -73.361, 2.8], "axis": [0.112, 0.526, 0.843], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact scalloped",
+    "top_finish": "metal",
+    "top_color": "#1c1b1e",
+    "rim_color": "#1a1a1c",
+    "hub_color": "#060607",
+    "scallops": 30,
+    "scallop_len_mm": 13.0,
+    "light": "#1f4dff"
+   },
+   "material": "plastic",
+   "colour": "#1a1a1c",
+   "finish": "satin, dark grey to black",
+   "detail": [
+    "The side leans in from 153 mm at the foot to 134 mm at the top.",
+    "30 three-sided scoops, point up, each with a small flat in the middle.",
+    "It stands in a round opening with a thin raised black ring."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": null,
+    "touch_press_mm": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "touch by capacity, the plate does not move"}
+   },
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "side view with scoops",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan with 30 scoops",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/15_Mixars_Primo.jpg",
+     "shows": "rim close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "rim from the side on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "rim at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Lathe the rim.", "Cut 30 scoops at 12 degrees.", "Set light ring and plate into the top.", "Thin ring round the opening."],
+   "unknown": ["exact depth of a scoop", "depth of the opening"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_light",
+   "name": "Jog wheel, light ring",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 129.86, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_plate.dia"},
+    "h": {"v": 0.5, "c": "drw", "src": "M4F", "tol": 0.2, "how": "ends 62.3 above the desk"}
+   },
+   "dims": {"inner_dia": {"v": 125.17, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_metal.dia"}},
+   "profile": {"kind": "revolve", "c": "drw", "src": "M5", "tol": 0.2, "rz": [[62.6, 0], [64.95, 0], [64.95, 0.5], [62.6, 0.5], [62.6, 0]]},
+   "look": {"type": "light_ring"},
+   "material": "translucent plastic",
+   "colour": "#77777c off",
+   "finish": "frosted",
+   "light": {"colour": "#1f4dff", "where": "whole ring"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "two circles",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit ring",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/15_Mixars_Primo.jpg",
+     "shows": "unlit grey ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/16_Mixars_Primo.jpg",
+     "shows": "ring lit in the dark",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Flat ring 2.35 mm wide."],
+   "unknown": ["how deep it goes"],
+   "used_for": ["deck_left.jog_light", "deck_right.jog_light"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, top plate with hub",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 125.17, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_metal.dia"},
+    "h": {"v": 0.5, "c": "drw", "src": "M4F", "tol": 0.2, "how": "ends 62.3 above the desk"}
+   },
+   "dims": {
+    "hub_dia": {"v": 44.75, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_hub.dia"},
+    "logo_ring_outer_dia": {"v": 25.31, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_logo.dia"},
+    "logo_ring_inner_dia": {"v": 20.83, "c": "drw", "src": "M5", "tol": 0.2, "how": "jog_logo_in.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "metal plate, gloss hub",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[22.5, 0], [62.55, 0], [62.55, 0.5], [22.5, 0.5], [22.5, 0]], "colour": "#1c1b1e", "metal": true},
+     {"cyl": [44.7, 0.48], "colour": "#060607"},
+     {"rz": [[10.4, 0.47], [12.65, 0.47], [12.65, 0.5], [10.4, 0.5], [10.4, 0.47]], "colour": "#c8f2f4", "glow": 0.6}
+    ]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "metal",
+   "colour": "#1c1b1e, hub #060607",
+   "finish": "spun metal with circular hairlines and fan highlights; hub gloss black",
+   "detail": ["The hub is gloss black and carries a lit round maker sign: draw only a plain lit ring."],
+   "light": {"colour": "blue-white or red", "where": "sign in the hub"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "circles",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/15_Mixars_Primo.jpg",
+     "shows": "spun plate and hub",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/16_Mixars_Primo.jpg",
+     "shows": "hub lit red",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    }
+   ],
+   "build": ["Flat disc with a radial anisotropic finish.", "Gloss disc 44.8 mm in the middle.", "Plain lit ring in place of the sign."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "touch_strip",
+   "name": "Touch strip in a sunk frame",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "w": {"v": 118.6, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip.w"},
+    "d": {"v": 16.46, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip.h"},
+    "h": {"v": 0.5, "c": "drw", "src": "M4F", "tol": 0.4, "how": "thin line above the face"},
+    "corner_r": {"v": 3.6, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 118.6, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip.w"},
+    "opening_d": {"v": 16.46, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip.h"},
+    "opening_corner_r": {"v": 3.6, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip.r"},
+    "floor_w": {"v": 111.72, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip_floor.w"},
+    "floor_d": {"v": 9.37, "c": "drw", "src": "M5", "tol": 0.2, "how": "strip_floor.h"},
+    "floor_below_top": {"v": 2.0, "c": "photo", "src": "HERO", "tol": 0.8, "how": "width of the sloping inner wall"},
+    "mark_count": {"v": 26.0, "c": "drw", "src": "M5", "tol": 0, "how": "marks counted, the two ends are triangles"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame with sloping inner walls, flat floor",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.6], [0, 0.1], [0.5, 0.5]], "w": 118.6, "d": 16.4, "r": 3.6, "colour": "#111113"},
+     {"inset": [[2.5, -2.0], [0.9, 0.1], [0.3, 0.8]], "w": 116.4, "d": 14.2, "r": 2.8, "cut": true}
+    ]
+   },
+   "look": {"type": "touch_strip", "style": "sunk", "color": "#0e0e10"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "satin frame, matt floor",
+   "detail": ["26 white marks on the floor, a triangle at each end."],
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "three outlines and marks",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/12_Mixars_Primo.jpg",
+     "shows": "strip close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/primo_quer_veit-1.png",
+     "shows": "strip at an angle",
+     "found_on": "https://mixars.com/product/primo/"
+    }
+   ],
+   "build": ["Frame with a small raised edge.", "Sloping walls down to a floor 111.7 x 9.4 mm.", "Print the marks on the floor."],
+   "unknown": ["exact depth"],
+   "used_for": ["deck_left.strip", "deck_right.strip"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.44, "c": "drw", "src": "M5", "tol": 0.2, "how": "tempo.w"},
+     "d": {"v": 19.73, "c": "drw", "src": "M5", "tol": 0.2, "how": "tempo.h"},
+     "h": {"v": 11.1, "c": "drw", "src": "M4F", "tol": 0.3, "how": "57.9 above the desk"},
+     "color": "#121213",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#e8e8e8"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.4, "c": "drw", "src": "M4F", "tol": 0.3, "how": "48.2 above the desk"},
+    "ridge_d": {"v": 6.98, "c": "drw", "src": "M5", "tol": 0.2, "how": "tempo_ridge.h"},
+    "line_d": {"v": 0.9, "c": "drw", "src": "M5", "tol": 0.3, "how": "two lines in the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "saddle seen from the end: a ridge in the middle, both sides scooped down; heights from the top face",
+    "c": "drw",
+    "src": "M5+M4F",
+    "tol": 0.6,
+    "solids": [
+     {
+      "side": [[-9.8, 1.4], [9.8, 1.4], [9.8, 2.6], [6.0, 3.6], [3.9, 6.5], [3.4, 10.4], [2.6, 11.1], [-2.6, 11.1], [-3.4, 10.4], [-3.9, 6.5], [-6.0, 3.6], [-9.8, 2.6]],
+      "w": 16.4,
+      "colour": "#121213"
+     },
+     {"box": [16.45, 0.9, 0.08], "at": [0, 0, 11.08], "colour": "#e8e8e8"},
+     {"box": [4.0, 1.2, 3], "at": [0, 0, -1.5], "colour": "#0a0a0a"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, white line across the ridge",
+   "detail": ["A ridge 7 mm deep in the middle, thin lips to front and rear."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "3p", "src": "TEST"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "front view",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/15_Mixars_Primo.jpg",
+     "shows": "cap at an angle",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "LIT2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/17_Mixars_Primo.jpg",
+     "shows": "cap at an angle",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Extrude the saddle outline across the width.", "White line on the ridge."],
+   "unknown": ["exact side outline"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 19.9, "c": "drw", "src": "M4F", "tol": 0.3, "how": "foot of the cap"},
+     "d": {"v": 8.97, "c": "drw", "src": "M5", "tol": 0.2, "how": "fader.h"},
+     "h": {"v": 15.9, "c": "drw", "src": "M4F", "tol": 0.3, "how": "62.7 above the desk"},
+     "color": "#101011",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#ececee"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.3, "c": "drw", "src": "M4F", "tol": 0.3, "how": "48.1 above the desk"},
+    "top_w": {"v": 18.7, "c": "drw", "src": "M4F", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.8, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner lines of the plan"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "two lines in the middle"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "what": "wedge; heights from the top face",
+    "c": "drw",
+    "src": "M4F+M5",
+    "tol": 0.3,
+    "wide": [[-9.95, 1.3], [9.95, 1.3], [9.35, 15.3], [8.8, 15.9], [-8.8, 15.9], [-9.35, 15.3], [-9.95, 1.3]],
+    "narrow": [[-4.5, 1.3], [4.5, 1.3], [3.2, 15.3], [2.6, 15.9], [-2.6, 15.9], [-3.2, 15.3], [-4.5, 1.3]]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, white line",
+   "detail": ["Wedge: 9 mm deep at the foot, 5.8 mm at the top.", "The same cap sits on the crossfader, turned by 90 degrees.", "The crossfader can be changed by the user."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "3p", "src": "TEST"}},
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "wide view",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "plan of both kinds",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MIXD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/13_Mixars_Primo.jpg",
+     "shows": "three caps from above",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "cap at an angle",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "caps from the side on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Loft from the foot to the top.", "White line in a shallow groove."],
+   "unknown": ["stem under the cap"],
+   "used_for": ["mixer.fader1", "mixer.fader2", "mixer.crossfader"]
+  },
+  {
+   "id": "meter_channel",
+   "name": "Channel level meter",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 3.99, "c": "drw", "src": "M5", "tol": 0.2, "how": "meter1.w"},
+    "d": {"v": 71.36, "c": "drw", "src": "M5", "tol": 0.2, "how": "meter1.h"},
+    "h": {"v": 0.4, "c": "drw", "src": "M4F", "tol": 0.2, "how": "47.2 above the desk"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "meter1.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 3.19, "c": "drw", "src": "M5", "tol": 0.2, "how": "meter1.w - 0.8"},
+    "opening_d": {"v": 70.56, "c": "drw", "src": "M5", "tol": 0.2, "how": "meter1.h - 0.8"},
+    "opening_corner_r": {"v": 1.6, "c": "drw", "src": "M5", "tol": 0.3, "how": "as the window"},
+    "led_w": {"v": 1.76, "c": "drw", "src": "M5", "tol": 0.15, "how": "one window"},
+    "led_d": {"v": 4.7, "c": "drw", "src": "M5", "tol": 0.15, "how": "one window"},
+    "led_pitch": {"v": 7.03, "c": "drw", "src": "M5", "tol": 0.05, "how": "ten windows"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked plastic",
+   "colour": "#0a0a0b",
+   "finish": "satin",
+   "detail": ["10 small windows in one row; dark when off."],
+   "light": {"colour": "2 red, 2 yellow, 6 green from the rear", "count": 10},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "outline and ten windows",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit meters",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "MIXA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/14_Mixars_Primo.jpg",
+     "shows": "unlit meter at an angle",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Low bar with round ends.", "10 emissive bars behind the face."],
+   "unknown": ["where the light sits under the face"],
+   "used_for": ["mixer.meter1", "mixer.meter2"]
+  },
+  {
+   "id": "meter_master",
+   "name": "Master level meter",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 4.29, "c": "drw", "src": "M5", "tol": 0.2, "how": "mm1.w"},
+    "d": {"v": 50.63, "c": "drw", "src": "M5", "tol": 0.2, "how": "mm1.h"},
+    "h": {"v": 0.4, "c": "drw", "src": "M4F", "tol": 0.2, "how": "47.2 above the desk"},
+    "corner_r": {"v": 2.1, "c": "drw", "src": "M5", "tol": 0.2, "how": "mm1.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 3.49, "c": "drw", "src": "M5", "tol": 0.2, "how": "mm1.w - 0.8"},
+    "opening_d": {"v": 49.83, "c": "drw", "src": "M5", "tol": 0.2, "how": "mm1.h - 0.8"},
+    "opening_corner_r": {"v": 1.6, "c": "drw", "src": "M5", "tol": 0.3, "how": "as the window"},
+    "led_w": {"v": 1.64, "c": "drw", "src": "M5", "tol": 0.15, "how": "one window"},
+    "led_d": {"v": 4.8, "c": "drw", "src": "M5", "tol": 0.15, "how": "one window"},
+    "led_pitch": {"v": 7.03, "c": "drw", "src": "M5", "tol": 0.05, "how": "seven windows"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked plastic",
+   "colour": "#0a0a0b",
+   "finish": "satin",
+   "detail": ["7 small windows in one row; dark when off."],
+   "light": {"colour": "2 red, 5 green from the rear", "count": 7},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "outline and seven windows",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "lit meters",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "MIXD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/13_Mixars_Primo.jpg",
+     "shows": "unlit meters from above",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Low bar with round ends.", "7 emissive bars behind the face."],
+   "unknown": ["where the light sits under the face"],
+   "used_for": ["mixer.master_meter_left", "mixer.master_meter_right"]
+  },
+  {
+   "id": "input_switch",
+   "name": "Input slide switch in a sunk frame",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.25, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw.w"},
+    "d": {"v": 9.82, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw.h"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO", "tol": 1.0, "how": "lever above the plate"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.25, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw.w"},
+    "opening_d": {"v": 9.82, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw.h"},
+    "window_w": {"v": 11.16, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw_win.w"},
+    "window_d": {"v": 7.08, "c": "drw", "src": "M5", "tol": 0.2, "how": "insw_win.h"},
+    "lever_w": {"v": 4.9, "c": "drw", "src": "M5", "tol": 0.3, "how": "lever"},
+    "lever_d": {"v": 6.6, "c": "drw", "src": "M5", "tol": 0.3, "how": "lever"},
+    "throw": {"v": 5.6, "c": "drw", "src": "M5", "tol": 0.5, "how": "window less lever"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame, sunk floor, ribbed lever with a white line",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.2], [0, 0.1], [0.3, 0.3]], "w": 14.1, "d": 9.7, "r": 1.2, "colour": "#0e0e0f"},
+     {"box": [11.2, 7.1, 3], "r": 0.3, "at": [0, 0, -1.6], "cut": true},
+     {"box": [4.9, 6.6, 3.1], "at": [0, 0, -1.6], "bevel": 0.3, "colour": "#171718"},
+     {"box": [1.0, 5.6, 0.08], "at": [0, 0, 1.46], "colour": "#dcdce0"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#0e0e0f, lever #171718",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "positions": 2},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "frame, window and lever",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/mixars/mixars-primo/gallery/top-down-flat/mixars-primo-top-down-flat-xl.jpg",
+     "shows": "switch from above",
+     "found_on": "https://serato.com/dj/hardware/mixars-primo"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "switch from behind on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Frame let into the plate.", "Sunk floor.", "Ribbed lever with a white line."],
+   "unknown": ["depth of the window"],
+   "used_for": ["mixer.input1", "mixer.input2"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch with round silver lever",
+   "kind": "switch",
+   "count": 3,
+   "size": {
+    "w": {"v": 10.6, "c": "drw", "src": "M4F", "tol": 0.2, "how": "s_aux.w"},
+    "hgt": {"v": 6.6, "c": "drw", "src": "M4F", "tol": 0.2, "how": "s_aux.h"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "FRONT", "tol": 1.2, "how": "lever stands a little out of the panel"},
+    "corner_r": {"v": 3.3, "c": "drw", "src": "M4F", "tol": 0.2, "how": "s_aux.r"}
+   },
+   "dims": {"lever_dia": {"v": 5.6, "c": "drw", "src": "M4F", "tol": 0.3, "how": "round lever"}},
+   "profile": {
+    "kind": "solids",
+    "what": "sunk slot with a round lever",
+    "c": "drw",
+    "src": "M4F",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.1]], "w": 10.6, "d": 6.6, "r": 3.2, "colour": "#060607"},
+     {"cyl": [5.4, 1.6], "at": [2.2, 0, 0], "bevel": 0.3, "colour": "#d8d8da", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "metal lever, dark slot",
+   "colour": "#d8d8da lever",
+   "finish": "bright",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.9, "c": "drw", "src": "M4F", "tol": 0.4, "how": "slot less lever"}},
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "three switches",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "three switches on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Slot with round ends in the panel.", "Round lever in it."],
+   "unknown": ["depth of the slot"],
+   "used_for": ["front.mic_aux", "front.reverse", "front.split"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket, gold",
+   "kind": "socket",
+   "count": 8,
+   "size": {
+    "dia": {"v": 9.8, "c": "drw", "src": "M4R", "tol": 0.3, "how": "outer ring of the nut"},
+    "protrude": {
+     "v": 6.7,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT+M5",
+     "tol": 0.4,
+     "how": "printed words of the front matched in three solved pictures: panel 314.3 from the rear edge, case 318.2 + rear sockets end 2.8 mm behind the case edge"
+    }
+   },
+   "dims": {
+    "recess_dia": {"v": 11.8, "c": "drw", "src": "M4R", "tol": 0.2, "how": "mas_r.dia"},
+    "barrel_dia": {"v": 8.2, "c": "drw", "src": "M4R", "tol": 0.2, "how": "barrel"},
+    "insert_dia": {"v": 6.3, "c": "drw", "src": "M4R", "tol": 0.2, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.1, "c": "drw", "src": "M4R", "tol": 0.2, "how": "hole"},
+    "pitch": {"v": 14.0, "c": "drw", "src": "M4R", "tol": 0.1, "how": "left to right"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "red R, white L",
+   "finish": "gold",
+   "detail": ["Round clearance hole 11.8 mm wide, gold foot, gold barrel, coloured insert."],
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "five rings",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "gold sockets on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "front pair on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Gold barrel 8.2 mm wide.", "Coloured ring insert with a dark hole.", "One screw above every pair."],
+   "unknown": ["depth of the hole behind the panel"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["front.aux_l", "front.aux_r", "rear.master_r", "rear.ch2_r", "rear.ch1_r", "rear.master_l", "rear.ch2_l", "rear.ch1_l"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack with nut and washer",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 17.88, "c": "drw", "src": "M4R", "tol": 0.2, "how": "booth_r.dia"},
+    "protrude": {
+     "v": 7.3,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT+M5",
+     "tol": 0.4,
+     "how": "printed words of the front matched in three solved pictures: panel 314.3 from the rear edge, case 318.2 + BOOTH sockets end 3.4 mm behind the case edge"
+    }
+   },
+   "dims": {
+    "washer_dia": {"v": 17.88, "c": "drw", "src": "M4R", "tol": 0.2, "how": "booth_r.dia"},
+    "nut_across_flats": {"v": 13.9, "c": "drw", "src": "M4R", "tol": 0.3, "how": "hexagon"},
+    "bush_dia": {"v": 11.9, "c": "drw", "src": "M4R", "tol": 0.2, "how": "thread"},
+    "collar_dia": {"v": 8.9, "c": "drw", "src": "M4R", "tol": 0.3, "how": "inner collar"},
+    "hole_dia": {"v": 6.35, "c": "drw", "src": "M4R", "tol": 0.1, "how": "hole"}
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex"},
+   "material": "nickel washer and nut, black bush, gold inside",
+   "colour": "#c9c4b8",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "washer, hexagon and circles",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "two BOOTH jacks on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "headphone jack on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Washer, hexagon nut, threaded bush, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.phones_635", "rear.booth_r", "rear.booth_l"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 7.5, "c": "drw", "src": "M4F", "tol": 0.2, "how": "jack35.dia"}, "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "low black bush"}},
+   "dims": {"ring_dia": {"v": 5.85, "c": "drw", "src": "M4F", "tol": 0.2, "how": "inner ring"}, "hole_dia": {"v": 3.45, "c": "drw", "src": "M4F", "tol": 0.1, "how": "hole"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M4F",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "three circles",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/07_Mixars_Primo.jpg",
+     "shows": "black jack on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Black bush with a dark hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR plug, 3 pins, male",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 21.15, "c": "drw", "src": "M4R", "tol": 0.2, "how": "xlr_r.dia"}, "protrude": {"v": 1.5, "c": "photo", "src": "REAR", "tol": 1.0, "how": "raised ring"}},
+   "dims": {
+    "opening_dia_inner": {"v": 16.7, "c": "drw", "src": "M4R", "tol": 0.2, "how": "inside"},
+    "pin_dia": {"v": 2.3, "c": "drw", "src": "M4R", "tol": 0.3, "how": "pin"},
+    "depth": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "usual depth of the shell"}
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, metal pins",
+   "colour": "#0e0e0f",
+   "finish": "satin",
+   "detail": ["Black ring; two black screws hold it, upper left and lower right as you look at the wall."],
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "ring, inside and pins",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "both plugs on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Black ring 21.2 mm wide.", "Deep black shell with three pins."],
+   "standard_part": "xlr-3-male-panel",
+   "used_for": ["rear.xlr_r", "rear.xlr_l"]
+  },
+  {
+   "id": "combo",
+   "name": "Combo socket, XLR and 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.6, "c": "drw", "src": "M4R", "tol": 0.2, "how": "combo.dia"},
+    "protrude": {
+     "v": 8.5,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT+M5",
+     "tol": 0.4,
+     "how": "printed words of the front matched in three solved pictures: panel 314.3 from the rear edge, case 318.2 + ends 4.6 mm behind the case edge"
+    }
+   },
+   "dims": {
+    "inner_ring_dia": {"v": 19.3, "c": "drw", "src": "M4R", "tol": 0.3, "how": "inner ring"},
+    "insert_dia": {"v": 17.0, "c": "drw", "src": "M4R", "tol": 0.3, "how": "insert"},
+    "latch_w": {"v": 5.5, "c": "drw", "src": "M4R", "tol": 0.4, "how": "latch at the top"}
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "black plastic, metal latch",
+   "colour": "#0e0e0f",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "rings, latch and slots",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "socket on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Rounded black ring.", "Insert with three round slots and the middle hole.", "Metal latch at the top."],
+   "standard_part": "combo-xlr-635-panel",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.5, "c": "drw", "src": "M4R", "tol": 0.2, "how": "opening"},
+    "hgt": {"v": 8.0, "c": "drw", "src": "M4R", "tol": 0.3, "how": "opening"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "nearly flush"}
+   },
+   "dims": {
+    "shell_w": {"v": 11.9, "c": "drw", "src": "M4R", "tol": 0.3, "how": "outer frame"},
+    "shell_h": {"v": 11.4, "c": "drw", "src": "M4R", "tol": 0.3, "how": "outer frame"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell",
+   "colour": "#d6d6d8 shell, white inside",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "frame, opening and tongue",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "bright shell on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Shared USB-B socket with a bright shell."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "rocker",
+   "name": "Power rocker switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.9, "c": "drw", "src": "M4R", "tol": 0.2, "how": "rocker.w"},
+    "hgt": {"v": 17.6, "c": "drw", "src": "M4R", "tol": 0.2, "how": "rocker.h"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 1.5, "how": "frame and rocker stand out"}
+   },
+   "dims": {
+    "rocker_w": {"v": 14.9, "c": "drw", "src": "M4R", "tol": 0.2, "how": "rocker_key.w"},
+    "rocker_h": {"v": 12.2, "c": "drw", "src": "M4R", "tol": 0.5, "how": "rocker"},
+    "guard_w": {"v": 1.9, "c": "drw", "src": "M4R", "tol": 0.3, "how": "upright guard at each side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "guard frame round a rocker; own y runs down",
+    "c": "drw",
+    "src": "M4R",
+    "tol": 0.6,
+    "solids": [
+     {"box": [22.8, 17.5, 2.0], "r": 0.6, "colour": "#101011"},
+     {"box": [1.9, 17.5, 5.0], "at": [-10.45, 0, 0], "colour": "#101011"},
+     {"box": [1.9, 17.5, 5.0], "at": [10.45, 0, 0], "colour": "#101011"},
+     {"box": [17.0, 1.2, 4.0], "at": [0, -8.15, 0], "colour": "#101011"},
+     {"side": [[-6.1, 1.5], [6.1, 1.5], [6.1, 3.0], [0, 3.4], [-6.1, 4.8]], "w": 14.9, "colour": "#19191a"}
+    ]
+   },
+   "look": {"type": "rocker", "style": "rocker"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "motion": {"kind": "rock", "positions": 2},
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "frame, guards and rocker",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "switch on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Frame with two upright guards and a ledge at the top.", "Rocker between them."],
+   "unknown": ["tilt of the rocker"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC input",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.6, "c": "drw", "src": "M4R", "tol": 0.2, "how": "dc.w"},
+    "hgt": {"v": 11.2, "c": "drw", "src": "M4R", "tol": 0.2, "how": "dc.h"},
+    "protrude": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.5, "how": "nearly flush"}
+   },
+   "dims": {"hole_dia": {"v": 5.9, "c": "drw", "src": "M4R", "tol": 0.2, "how": "opening"}, "pin_dia": {"v": 2.1, "c": "drw", "src": "M4R", "tol": 0.3, "how": "pin"}},
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "square body and round opening",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "socket on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Square black body with a round opening and a pin."],
+   "standard_part": "dc-barrel-5.5-2.1",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "ground",
+   "name": "Ground screw",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.62, "c": "drw", "src": "M4R", "tol": 0.2, "how": "gnd.dia"},
+    "protrude": {
+     "v": 10.5,
+     "c": "photo",
+     "src": "HERO+SERA+RIGHT+M5",
+     "tol": 0.4,
+     "how": "printed words of the front matched in three solved pictures: panel 314.3 from the rear edge, case 318.2 + ends 6.6 mm behind the case edge"
+    }
+   },
+   "dims": {"knurl_len": {"v": 6.7, "c": "drw", "src": "M5", "tol": 0.5, "how": "knurled part"}, "slot_w": {"v": 0.9, "c": "drw", "src": "M4R", "tol": 0.3, "how": "slot"}},
+   "profile": {
+    "kind": "solids",
+    "what": "knurled thumb nut on a stud",
+    "c": "drw",
+    "src": "M5+M4R",
+    "tol": 0.8,
+    "solids": [
+     {"cyl": [3.6, 5.0], "colour": "#d9d9da", "metal": true},
+     {"cyl": [6.65, 6.7], "at": [0, 0, 4.4], "bevel": 0.3, "colour": "#d9d9da", "metal": true},
+     {"rz": [[0, 11.1], [3.2, 11.1], [2.4, 12.2], [0, 12.6]], "colour": "#d9d9da", "metal": true},
+     {"box": [7, 0.9, 1.4], "at": [0, 0, 11.8], "cut": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "nickel-plated brass",
+   "colour": "#d9d9da",
+   "finish": "bright, knurled",
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "round head with slot",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "knurled part from above",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "white-metal screw on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Knurled thumb screw with a slot."],
+   "unknown": ["thread"],
+   "used_for": ["rear.ground"]
+  },
+  {
+   "id": "phono_switch",
+   "name": "Phono/line slide switch",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.2, "c": "drw", "src": "M4R", "tol": 0.2, "how": "pl1.w"},
+    "hgt": {"v": 4.0, "c": "drw", "src": "M4R", "tol": 0.2, "how": "pl1.h"},
+    "protrude": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.8, "how": "small lever"}
+   },
+   "dims": {"lever_w": {"v": 2.6, "c": "drw", "src": "M4R", "tol": 0.3, "how": "lever"}},
+   "profile": {
+    "kind": "solids",
+    "what": "dark slot with a small lever",
+    "c": "drw",
+    "src": "M4R",
+    "tol": 0.4,
+    "solids": [{"box": [5.2, 4.0, 0.1], "colour": "#050505"}, {"box": [2.5, 3.6, 1.2], "at": [-1.3, 0, 0], "bevel": 0.2, "colour": "#161617"}]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "positions": 2},
+   "references": [
+    {
+     "source": "M4R",
+     "url": "https://mixars.com/wp-content/uploads/2022/11/primo-manual-en-fr-d-it-es.pdf",
+     "shows": "two switches",
+     "found_on": "https://mixars.com/product/primo/",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/03/09_Mixars_Primo.jpg",
+     "shows": "two switches on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-primo-test/3"
+    }
+   ],
+   "build": ["Slot with a small ribbed lever."],
+   "unknown": ["depth of the slot"],
+   "used_for": ["rear.phono1", "rear.phono2"]
+  }
+ ]
+}
