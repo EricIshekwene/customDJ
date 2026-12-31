@@ -20,11 +20,16 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from slope import Top
+
 import bpy
 import bmesh  # only there once bpy is loaded
 import numpy as np
 from mathutils import Matrix, Vector
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFile, ImageFont
+
+ImageFile.LOAD_TRUNCATED_IMAGES = True  # some shops send pictures whose last bytes are missing; they still show everything
 
 WORDS = dict(
     black="#101012",
@@ -162,6 +167,14 @@ def prism(points, depth, across):
     return stack(rings)
 
 
+def case(front, side, width, depth):
+    """front [x, z] pulled along the depth, side [y, z] (y toward the player) pulled along the width; None = that outline is not given"""
+    centred = lambda line: [(u - (max(q[0] for q in line) + min(q[0] for q in line)) / 2, z) for u, z in line]
+    one = prism(centred(front), depth + (2 if side else 0), True) if front else None
+    two = prism([(-u, z) for u, z in centred(side)], width + (2 if front else 0), False) if side else None
+    return one, two
+
+
 def flipped(shape):
     """from the packet's plan (y toward the player) to Blender's (y to the rear)"""
     return [(x, -y, z) for x, y, z in shape[0]], [f[::-1] for f in shape[1]]
@@ -247,6 +260,8 @@ def solid(q):
         return aimed(plan(q["xy"], q.get("holes"), q["h"]), at, None, turn)
     if q.get("pts"):
         return aimed(prism([tuple(v) for v in q["pts"]], q["d"], True), at, q.get("axis"), turn)
+    if q.get("side"):
+        return aimed(prism([(-y, z) for y, z in q["side"]], q["w"], False), at, q.get("axis"), turn)
     if q.get("path"):
         return aimed(tube([(x, -y, z) for x, y, z in q["path"]], q["dia"]), at)
     r = q["ball"] / 2
@@ -343,7 +358,8 @@ def both(name, one, two, mat, base=None, how="INTERSECT"):
 
 # ---- the printed artwork, drawn at its measured places -------------------------------------------------------------------------
 class Artwork:
-    def __init__(self, w, d, ground, flip):
+    def __init__(self, w, d, ground, flip, back=False):
+        self.back = back  # a wall that is looked at against x (rear) or against y (right end): its letters run the other way
         self.image = Image.new("RGBA", (round(w * PX), round(d * PX)), ground or (0, 0, 0, 0))
         self.draw, self.flip, self.d = ImageDraw.Draw(self.image), flip, d
 
@@ -364,6 +380,7 @@ class Artwork:
         mask = Image.new("L", (c - a, e - b))
         ImageDraw.Draw(mask).text((-a, -b), words, 255, font=font)
         mask = mask.resize((max(1, round(x1 - x0)), max(1, round(y1 - y0))), Image.LANCZOS)
+        mask = mask.transpose(Image.FLIP_LEFT_RIGHT) if self.back else mask
         self.image.paste(Image.new("RGBA", mask.size, color), (round(x0), round(y0)), mask)
 
     def round_text(self, f, color):
@@ -397,8 +414,8 @@ class Artwork:
             )
 
     def ring(self, centre, r, a0, a1, w0, w1, color):
-        for a in np.arange(a0, a1 + 0.25, 0.5):
-            w = w0 + (w1 - w0) * (a - a0) / max(1e-6, a1 - a0)
+        for u in np.linspace(0, 1, max(2, round((a1 - a0) / 0.5) + 1)):
+            a, w = a0 + (a1 - a0) * u, w0 + (w1 - w0) * u
             x, y = centre[0] + r * math.sin(math.radians(a)), centre[1] + (1 if self.flip else -1) * r * math.cos(math.radians(a))
             self.dot(x, y, w, color)
 
@@ -412,7 +429,13 @@ class Artwork:
     def add(self, f):
         kind, r, color = f["kind"], f.get("rect"), hexes(f.get("color") or "#e6e6e6")[0]
         if kind == "printed_text":
-            self.text(f["text"], r, color)
+            lines = f["text"] if isinstance(f["text"], list) else [f["text"]]
+            step = (r[3] - r[1]) / len(lines)
+            rows = f.get("line_rects") or [
+                [r[0], r[1] + (i + 0.1) * step, r[2], r[1] + (i + 0.9) * step] for i in range(len(lines))
+            ]
+            for word, place in zip(lines, rows if len(lines) > 1 else [r]):
+                self.text(word, place, color)
         elif kind in ("printed_box", "printed_fill"):
             radius = (f.get("corner_r") or 0.2) * PX
             self.draw.rounded_rectangle(self.rect(r), radius, fill=color)
@@ -430,6 +453,19 @@ class Artwork:
                 )
         elif kind == "printed_arc_text" and f.get("centre"):
             self.round_text(f, color)
+        elif kind == "printed_icon" and (f.get("outlines") or f.get("outline")):
+            for shape in f.get("outlines") or [f["outline"]]:
+                shape = [tuple(p) for p in shape]
+                if len(shape) > 2 and f.get("line_mm"):
+                    self.line(shape + shape[:1], f["line_mm"], color)
+                elif len(shape) > 2:
+                    self.draw.polygon([self.at(*p) for p in shape], fill=color)
+        elif kind == "printed_ticks" and f.get("centre") and f.get("marks"):
+            up = 1 if self.flip else -1
+            for a, wide in f["marks"]:
+                s, c = math.sin(math.radians(a)), up * math.cos(math.radians(a))
+                ends = [(f["centre"][0] + q * s, f["centre"][1] + q * c) for q in (f["r0"], f["r1"])]
+                self.line(ends, wide, color)
         elif kind == "printed_icon" and r:  # only the place and size of a small sign: a screen on its foot
             x0, y0, x1, y1 = r
             low, up = (y0, y1) if self.flip else (y1, y0)
@@ -466,9 +502,13 @@ class Artwork:
                     w0, w1 = w1, w0
                 radius = f["r_inner"] + max(w0, w1) / 2 if f.get("r_inner") else f["r_outer"] - max(w0, w1) / 2
                 self.ring(f["centre"], radius, q["a0"], q["a1"], w0, w1, color)
-        elif kind in ("printed_lines", "printed_line"):
-            if f.get("points"):
-                self.line(f["points"], f.get("line_mm") or 0.4, color)
+        elif kind in ("printed_lines", "printed_line", "printed_path"):
+            P = f.get("points") or []
+            if P and len(P[0]) == 4:  # several separate strokes: [x0, y0, x1, y1] each
+                for x0, y0, x1, y1 in P:
+                    self.line([(x0, y0), (x1, y1)], f.get("line_mm") or 0.4, color)
+            elif P:
+                self.line(P, f.get("line_mm") or 0.4, color)
             elif r:
                 self.draw.rectangle(self.rect(r), fill=color)
         elif kind == "recess" and r:
@@ -490,6 +530,14 @@ class Artwork:
             else:
                 y = s["y0"] + u * (s["y1"] - s["y0"])
                 self.line([(s["x0"], y), (s["x1"], y)], wide, "#d8d8d8")
+
+
+def flat(f):
+    """a print on a leaning plane, written in the plane's own two directions"""
+    names = {"uv": "rect", "points_uv": "points", "centre_uv": "centre", "outline_uv": "outline", "outlines_uv": "outlines"}
+    names["line_rects_uv"] = "line_rects"
+    drop = {v for k, v in names.items() if k in f}
+    return dict({k: v for k, v in f.items() if k not in drop and k not in names}, **{v: f[k] for k, v in names.items() if k in f})
 
 
 # ---- one mesh for each part ------------------------------------------------------------------------------------------------------
@@ -560,9 +608,11 @@ def part_mesh(p, dossier):
                 ),
             )
         return made
-    if f.get("wide") and f.get("narrow") or f.get("pts") and p["kind"] != "chassis":
+    if f.get("wide") and f.get("narrow") or (f.get("pts") or f.get("side")) and p["kind"] != "chassis":
         if f.get("pts"):
             made = mesh(p["id"], prism(f["pts"], d, True), mat)
+        elif f.get("side"):
+            made = mesh(p["id"], prism([(-y, z) for y, z in f["side"]], w, False), mat)
         else:
             made = both(p["id"], prism(f["wide"], 2 * d, True), prism(f["narrow"], 2 * w, False), mat)
         lines = [v for v in (dims("line_w"), dims("line_d")) if v]
@@ -606,14 +656,58 @@ def join(name, a, b):
     return data
 
 
-def cover(p, holes, dossier, art, W, D):
-    """the top cover: a flat plate with every slot and opening cut through"""
+def bent(data, D, at):
+    """a level plate or film (its rear edge at y = D / 2) laid onto a sloping top. at(y, up) = height for a plan y, up = its own height"""
+    whole = bmesh.new()
+    whole.from_mesh(data)
+    for y, _ in SURFACE.line[1:-1]:
+        bmesh.ops.bisect_plane(
+            whole,
+            geom=whole.verts[:] + whole.edges[:] + whole.faces[:],
+            plane_co=(0, D / 2 - y, 0),
+            plane_no=(0, 1, 0),
+            dist=1e-4,
+        )
+    for v in whole.verts:
+        v.co.z = at(D / 2 - v.co.y, v.co.z)
+    whole.to_mesh(data)
+    whole.free()
+    data.update()
+    return data
+
+
+SURFACE = Top(0, 1)  # the top face of the unit, set by main
+
+
+def covers(item, p, W, D):
+    """does this piece lie on the top face, so that the openings are cut through it and the print is on it?"""
+    if p["kind"] != "plate" or (item.get("face") or "top") != "top" or item.get("axis"):
+        return False
+    if "cover" in (p["id"] + p.get("name", "")).lower():
+        return True
+    if p.get("profile"):
+        return False
+    w, d, h = (number(p["size"].get(n)) for n in "wdh")
+    return bool(w and d and h) and w * d > 0.03 * W * D and abs(item["z"] + h - SURFACE.z(item["y"])) < 1.5
+
+
+def cover(item, p, holes, dossier, art, W, D):
+    """a top cover or one of several top plates: every slot and opening cut through, level or laid along the slope"""
     curve = bpy.data.curves.new(p["id"], "CURVE")
     h = number(p["size"].get("h")) or 2.0
     curve.dimensions, curve.fill_mode, curve.extrude = "2D", "BOTH", h / 2
-    corner = number((dossier["body"].get("silhouette_top") or {}).get("corner_radius_mm")) or 1.0
     wide, deep = number(p["size"].get("w")) or W, number(p["size"].get("d")) or D
-    for points in [rounded(wide, deep, corner)] + holes:
+    whole = wide * deep > 0.8 * W * D
+    corner = number((p.get("size") or {}).get("corner_r")) or number((p.get("dims") or {}).get("corner_r"))
+    if whole:
+        corner = number((dossier["body"].get("silhouette_top") or {}).get("corner_radius_mm")) or 1.0
+    cx, cy = item["x"] - W / 2, D / 2 - item["y"]
+    room = lambda x, y: (
+        min(max(x, cx - wide / 2 + 0.05), cx + wide / 2 - 0.05),
+        min(max(y, cy - deep / 2 + 0.05), cy + deep / 2 - 0.05),
+    )
+    inside = [[room(*q) for q in points] for points in holes if whole or any(room(*q) == tuple(q) for q in points)]
+    for points in [[(x + cx, y + cy) for x, y in rounded(wide, deep, corner or 0.5)]] + inside:
         line = curve.splines.new("POLY")
         line.points.add(len(points) - 1)
         for point, (x, y) in zip(line.points, points):
@@ -632,6 +726,10 @@ def cover(p, holes, dossier, art, W, D):
         uv.data[loop.index].uv = (x / W + 0.5, y / D + 0.5)
     data.materials.clear()
     data.materials.append(material("#1b1b1d", image=art, rough=0.4))
+    if not SURFACE.level:
+        ends = [y for y, _ in SURFACE.line]
+        data = bent(data, D, lambda y, up: up + SURFACE.z(min(max(y, ends[0]), ends[-1])) - SURFACE.H)
+    data.transform(Matrix.Translation((-cx, -cy, 0)))
     return data
 
 
@@ -653,8 +751,9 @@ def turned(face, at):
 
 def hole(item, W, D):
     """outlines cut through the cover for one placed piece"""
-    place = lambda pts, x, y: [(u + x - W / 2, v + D / 2 - y) for u, v in pts]
     s, o = item.get("slot"), item.get("opening")
+    c = math.cos(math.radians(item.get("tilt_deg") or 0.0))
+    place = lambda pts, x, y: [(u + x - W / 2, v * c + D / 2 - y) for u, v in pts]
     if (item.get("face") or "top") != "top" or item.get("axis"):
         return
     if s and "y0" in s:
@@ -665,6 +764,75 @@ def hole(item, W, D):
         yield place(rounded(o["dia"], o["dia"], o["dia"] / 2 - 2e-3, 12), item["x"], item["y"])
     elif o and o.get("w") and o.get("d"):
         yield place(rounded(o["w"], o["d"], o.get("corner_r") or 0.5), item["x"], item["y"])
+
+
+def buried(items, controls, catalog, W, D):
+    """controls that stand proud of their face and still can not be seen from outside, because another piece covers them"""
+    scene, graph = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
+    by, out, tried = {i["id"]: i for i in items["instances"]}, [], 0
+
+    def belongs(name, item):
+        """the piece itself, a piece that sits on it, or one with the same centre"""
+        for _ in range(9):
+            if name == item["id"]:
+                return True
+            other = by.get(name) or {}
+            if other and other.get("z", 0) >= item["z"] and abs(other["x"] - item["x"]) + abs(other["y"] - item["y"]) < 1.5:
+                return True
+            name = other.get("parent")
+        return False
+
+    for item in items["instances"]:
+        c, p = controls.get(item["id"]), catalog.get(item["part"]) or {}
+        face, cap = item.get("face") or "top", (c or {}).get("cap") or {}
+        if (
+            not c
+            or item.get("shown") is False
+            or p.get("kind") in ("lens", "display", "screen", "panel", "plate", "led", "label")
+        ):
+            continue
+        tall = [number(v) for v in (c.get("h"), c.get("protrude"), cap.get("h")) if number(v)]
+        if not tall or face == "top" and item["z"] + tall[0] < SURFACE.z(item["y"]) + 0.05 or max(tall) < 0.2:
+            continue
+        size = [
+            number(v)
+            for v in (c.get("w") or c.get("dia") or cap.get("w"), c.get("d") or c.get("hgt") or c.get("dia") or cap.get("d"))
+        ]
+        if None in size:
+            continue
+        tried += 1
+        x, y, z = item["x"] - W / 2, D / 2 - item["y"], item["z"]
+        where, over = turned(face, (x, y, z)), {}
+        if item.get("axis"):  # look at it along the way it points: on a steep panel a knob does not hide the one below it
+            where = Matrix.Translation((x, y, z)) @ aim(item["axis"]).to_4x4()
+        elif item.get("tilt_deg"):
+            where = where @ Matrix.Rotation(math.radians(item["tilt_deg"]), 4, "X")
+        away, clear = where.to_3x3() @ Vector((0, 0, 1)), False
+        for u, v in ((0, 0), (0.35, 0), (-0.35, 0), (0, 0.35), (0, -0.35), (0.3, 0.3), (-0.3, -0.3)):
+            at = where @ Vector((u * size[0], v * size[1], 300))
+            for _ in range(8):  # printed films lie on the pieces: look through them
+                hit, spot, _, _, o, _ = scene.ray_cast(graph, at, -away)
+                name = o.name if hit else ""
+                if hit and (name.startswith("print") or name.endswith((" text", " led"))):
+                    at = spot - away * 0.02
+                    continue
+                break
+            if not hit:
+                continue
+            name = o.get("id") or name
+            if belongs(name, item):
+                clear = True
+                break
+            deep = (spot - where.translation).dot(away) - max(tall)
+            if deep > 0.05:
+                over.setdefault(name, []).append(deep)
+        if not clear and over:
+            name = max(over, key=lambda n: len(over[n]))
+            out.append((item["id"], name, max(over[name])))
+    return out, tried
+
+
+TINT = {"rca_red": "#c4202a", "rca_white": "#e8e8e4", "rca_yellow": "#e0b020", "rca_black": "#141415"}
 
 
 def lights(size):
@@ -708,11 +876,15 @@ def camera(rows, key, size):
 
 
 # ---- the maker's picture under it ------------------------------------------------------------------------------------------------
-def best_camera(rows):
-    """the largest solved picture that is not taken from straight above; the smaller error decides between equals"""
+def best_camera(rows, width):
+    """a solved picture of the whole unit that is not taken from straight above: the largest one, then the one with the smaller error"""
     rows = [r for r in rows if r.get("rotation")]
     straight = lambda r: abs(r["camera_position_mm"][0]) + abs(r["camera_position_mm"][1]) < 200
-    rows.sort(key=lambda r: (straight(r), -min(r["frame"][0], 1600), r.get("test_mm") or r.get("solve_mm") or 9))
+    part = lambda r: r["frame"][0] * (r.get("mm_per_px") or 1) < 0.95 * width
+    below = lambda r: r["camera_position_mm"][2] < 0
+    rows.sort(
+        key=lambda r: (below(r), part(r), straight(r), -min(r["frame"][0], 1600), r.get("test_mm") or r.get("solve_mm") or 9)
+    )
     return rows[0]["source"] if rows else None
 
 
@@ -782,22 +954,35 @@ def main():
         read("assembly.json"),
         read("references.json"),
     )
+    global SURFACE
     W, D = items["size_mm"]
     H, name = items["top_face_z"], dossier["id"]
+    SURFACE = Top(H, D, items.get("top_profile"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.scale_length = 0.001
     ground = hexes(((dossier["body"].get("engine") or {}).get("top_color")) or "#1b1b1d")[0]
-    art, raised = {}, {}
-    for face, across in (("top", (W, D)), ("rear", (W, H)), ("front", (W, H))):
+    art, raised, planes = {}, {}, {}
+    for key, plane in (items.get("faces") or {}).items():
+        if isinstance(plane, dict) and plane.get("size_uv_mm") and plane.get("origin_mm"):
+            planes[key] = dict(plane, sheet=Artwork(*plane["size_uv_mm"], None, False))
+    for face, across in (("top", (W, D)), ("rear", (W, H)), ("front", (W, H)), ("left", (D, H)), ("right", (D, H))):
         panel = dossier.get(face + "_panel") or {}
         prints = panel.get("panels_and_prints") or panel.get("prints") or []
-        sheet = Artwork(*across, ground if face == "top" else None, face != "top")
+        if face in ("left", "right") and not prints:
+            continue
+        sheet = Artwork(*across, ground if face == "top" else None, face != "top", face in ("rear", "right"))
         for module in (dossier["body"].get("engine") or {}).get("modules") or dossier["body"].get("modules") or []:
             if face == "top" and module.get("color") and module.get("x"):
                 sheet.draw.rectangle(sheet.rect([module["x"][0], 0, module["x"][1], D]), fill=module["color"])
+        rise = {c["id"]: number(c.get("h")) or number((c.get("cap") or {}).get("h")) or 0 for c in panel.get("controls") or []}
+        for f in prints:  # on="<id>": the print lies on the top of that key
+            if face == "top" and f.get("on") in rise and f.get("level") is None and rise[f["on"]] > 0.05:
+                f["level"] = rise[f["on"]]
         order = {"printed_box": 0, "printed_fill": 0, "recess": 1}
         for f in sorted(prints, key=lambda f: order.get(f["kind"], 2)):
-            if face == "top" and f.get("level"):  # printed on a piece that stands above the top face
+            if f.get("on") in planes and f.get("uv"):  # printed on a leaning plane of the case
+                planes[f["on"]]["sheet"].add(flat(f))
+            elif face == "top" and f.get("level"):  # printed on a piece that stands above the top face
                 level = round(number(f["level"]), 2)
                 raised.setdefault(level, Artwork(W, D, None, False)).add(f)
             else:
@@ -806,32 +991,36 @@ def main():
             sheet.scale(c)
         art[face] = out / f"{name}-print-{face}.png"
         sheet.image.save(art[face])
-    catalog, meshes, faults, holes = {p["id"]: p for p in parts}, {}, [], []
+    catalog, meshes, plates, faults, holes = {p["id"]: p for p in parts}, {}, {}, [], []
     for item in items["instances"]:
-        holes += list(hole(item, W, D))
+        if item.get("on") not in planes:  # what stands on a leaning face has its opening in that piece, not in the top cover
+            holes += list(hole(item, W, D))
     for key, p in catalog.items():
         outline = (p.get("profile") or {}).get("pts")
-        if (
-            p["kind"] == "plate"
-            and "cover" in key + p.get("name", "").lower()
-            and not any(k.startswith("cover:") for k in meshes)
-        ):
-            meshes[key] = cover(p, holes, dossier, art["top"], W, D)
-        elif p["kind"] == "chassis" and outline:
-            top = number(p["size"].get("d")) or D
-            mid = [(x - (max(q[0] for q in outline) + min(q[0] for q in outline)) / 2, z) for x, z in outline]
+        mine = [i for i in items["instances"] if i["part"] == key and covers(i, p, W, D)]
+        if mine:
+            for i in mine:
+                meshes[key] = plates[i["id"]] = cover(i, p, holes, dossier, art["top"], W, D)
+        elif p["kind"] == "chassis" and (outline or (p.get("profile") or {}).get("side")):
+            side = (p.get("profile") or {}).get("side")
             paint = material(hexes(p.get("colour"))[0], rough=0.6)
             pocket = [number((p.get("dims") or {}).get("pocket_" + n)) for n in ("w", "d", "depth")]
-            meshes[key] = mesh(key, prism(mid, top, True), paint)
+            one, two = case(outline, side, number(p["size"].get("w")) or W, number(p["size"].get("d")) or D)
+            meshes[key] = both(key, one, two, paint) if one and two else mesh(key, one or two, paint)
+            if all(pocket) and SURFACE.level:
+                room = box(pocket[0], pocket[1], 50, 0.5, 0, max(z for _, z in outline or side) - pocket[2])
+            elif all(pocket):  # let in along the slope: the floor of the pocket follows the top face
+                y0 = number(p["dims"].get("pocket_y0"))
+                y0 = (D - pocket[1]) / 2 if y0 is None else y0
+                ys = [y0] + [y for y, _ in SURFACE.line if y0 < y < y0 + pocket[1]] + [y0 + pocket[1]]
+                room = [(D / 2 - y, SURFACE.z(min(y, SURFACE.line[-1][0])) - pocket[2]) for y in ys]
+                room = prism(room + [(room[-1][0], H + 60), (room[0][0], H + 60)], pocket[0], False)
             if all(pocket):
-                meshes[key] = both(
-                    key,
-                    None,
-                    box(pocket[0], pocket[1], 50, 0.5, 0, max(z for _, z in mid) - pocket[2]),
-                    paint,
-                    meshes[key],
-                    "DIFFERENCE",
-                )
+                meshes[key] = both(key, None, room, paint, meshes[key], "DIFFERENCE")
+            below = [number((p.get("dims") or {}).get("bottom_opening_" + n)) for n in ("w", "d")]
+            if all(below):  # open below: the bottom plate is a piece of its own, let in between the walls
+                floor = max(z for _, z in outline or side) - (pocket[2] or 2) - 0.6
+                meshes[key] = both(key, None, box(below[0], below[1], floor + 20, 0.5, 0, -20), paint, meshes[key], "DIFFERENCE")
         else:
             meshes[key] = part_mesh(p, dossier)
         if not meshes[key]:
@@ -845,17 +1034,26 @@ def main():
         for c in (dossier.get(f + "_panel") or {}).get("controls") or []
     }
     for item in items["instances"]:
-        data, face = meshes.get(item["part"]), item.get("face") or "top"
+        data, face = plates.get(item["id"]) or meshes.get(item["part"]), item.get("face") or "top"
         if not data or item.get("shown") is False and "--all" not in sys.argv:
             continue
         x, y, z = item["x"] - W / 2, D / 2 - item["y"], item["z"]
         where = turned(face, (x, y, z))
+        style = str((controls.get(item["id"]) or {}).get("style"))
+        code = next((v for k, v in TINT.items() if k in style), None)
+        if code:  # one piece, placed in two colours: the red and the white phono socket
+            data = data.copy()
+            data.materials[0] = material(code, rough=0.4)
         if item.get("axis"):
             where = Matrix.Translation((x, y, z)) @ aim(item["axis"]).to_4x4()
+        elif item.get("tilt_deg"):  # leans toward the player with a sloping top, or a display that stands up
+            where = where @ Matrix.Rotation(math.radians(item["tilt_deg"]), 4, "X")
         o = add(item["id"], data, where, root)
-        o["part"], o["known"] = item["part"], item.get("c") or ""
+        o["id"], o["part"], o["known"] = item["id"], item["part"], item.get("c") or ""
         if item.get("rot_deg") is not None:
             o.matrix_basis = o.matrix_basis @ Matrix.Rotation(math.radians(-item["rot_deg"]), 4, "Z")
+        if item.get("mirror"):
+            o.matrix_basis = o.matrix_basis @ Matrix.Diagonal((-1, 1, 1, 1))
         c = controls.get(item["id"]) or {}
         if c.get("orientation") == "horizontal":
             o.matrix_basis = o.matrix_basis @ Matrix.Rotation(math.pi / 2, 4, "Z")
@@ -866,12 +1064,12 @@ def main():
                 if led.get("w") and led.get("d") and led.get("pitch"):
                     code = (led.get("colors") or ["#58c43c"])[min(i, len(led.get("colors") or [1]) - 1)]
                     cell = mesh("led", box(led["w"], led["d"], 0.05), material(code, glow=1.0))
-                    add(
-                        f"{item['id']} led",
-                        cell,
-                        turned("top", (u - W / 2, D / 2 - led["y0"] - i * led["pitch"], z + (c.get("h") or 0) - deep)),
-                        root,
-                    )
+                    if SURFACE.level:
+                        spot = turned("top", (u - W / 2, D / 2 - led["y0"] - i * led["pitch"], z + (c.get("h") or 0) - deep))
+                    else:
+                        fx, fy, fz = SURFACE.up(u, led["y0"] + i * led["pitch"], (c.get("h") or 0) - deep)
+                        spot = turned("top", (fx - W / 2, D / 2 - fy, fz)) @ Matrix.Rotation(SURFACE.angle(fy), 4, "X")
+                    add(f"{item['id']} led", cell, spot, root)
         if c.get("cap_icon") == "play_pause":
             c["cap_text"] = ">/II"
         printed = any(
@@ -888,18 +1086,28 @@ def main():
             bpy.context.view_layer.update()
             room = 0.72 * (c.get("w") or c.get("dia") or 8)
             k = min(room / max(1e-3, t.dimensions.x), 0.5 * (c.get("d") or c.get("dia") or 8) / max(1e-3, t.dimensions.y))
-            t.matrix_basis = Matrix.Translation((x, y, z + (c.get("h") or 1) + 0.1)) @ Matrix.Scale(k, 4)
-    for face, y in (("rear", D / 2 + 0.06), ("front", -D / 2 - 0.06)):
+            lean = Matrix.Rotation(math.radians(item.get("tilt_deg") or 0.0), 4, "X")
+            t.matrix_basis = (
+                Matrix.Translation((x, y, z)) @ lean @ Matrix.Translation((0, 0, (c.get("h") or 1) + 0.1)) @ Matrix.Scale(k, 4)
+            )
+    for face, line in (  # the wall's own line from 0 to its end, as x (front, rear) or y (left, right) of the prints runs
+        ("rear", ((-W / 2, D / 2 + 0.06), (W / 2, D / 2 + 0.06))),
+        ("front", ((-W / 2, -D / 2 - 0.06), (W / 2, -D / 2 - 0.06))),
+        ("left", ((-W / 2 - 0.06, D / 2), (-W / 2 - 0.06, -D / 2))),
+        ("right", ((W / 2 + 0.06, D / 2), (W / 2 + 0.06, -D / 2))),
+    ):
         if (dossier.get(face + "_panel") or {}).get("prints"):
             sheet = bpy.data.meshes.new("print " + face)
-            around = [(-W / 2, 0, 0), (W / 2, 0, 0), (W / 2, 0, H), (-W / 2, 0, H)]
-            sheet.from_pydata(around, [], [(3, 2, 1, 0) if face == "rear" else (0, 1, 2, 3)])
+            z0 = H if SURFACE.level else SURFACE.z(0 if face != "front" else SURFACE.line[-1][0])
+            z1 = z0 if SURFACE.level or face in ("rear", "front") else SURFACE.z(SURFACE.line[-1][0])
+            (xa, ya), (xb, yb) = line
+            around = [(xa, ya, 0), (xb, yb, 0), (xb, yb, z1), (xa, ya, z0)]
+            sheet.from_pydata(around, [], [(3, 2, 1, 0) if face in ("rear", "right") else (0, 1, 2, 3)])
             uv = sheet.uv_layers.new(name="print")
             for loop in sheet.loops:
-                v = sheet.vertices[loop.vertex_index].co
-                uv.data[loop.index].uv = (v.x / W + 0.5, v.z / H)
+                uv.data[loop.index].uv = ((0, 0), (1, 0), (1, z1 / H), (0, z0 / H))[loop.vertex_index]
             sheet.materials.append(material("#121213", image=art[face], rough=0.5))
-            add("print " + face, sheet, None, root).location = (0, y, 0)
+            add("print " + face, sheet, None, root)
     for level, sheet in raised.items():
         path = out / f"{name}-print-level-{level:g}.png"
         sheet.image.save(path)
@@ -912,11 +1120,31 @@ def main():
             v = film.vertices[loop.vertex_index].co
             uv.data[loop.index].uv = (v.x / W + 0.5, v.y / D + 0.5)
         film.materials.append(material("#121214", image=path, rough=0.5))
+        if not SURFACE.level:
+            tall = lambda y, up: SURFACE.z(y) + (level + 0.05) / math.cos(SURFACE.angle(y)) - H - level - 0.05
+            film = bent(film, D, tall)
         add(film.name, film, None, root).location = (0, 0, H + level + 0.05)
+    for key, plane in planes.items():
+        if not plane["sheet"].image.getbbox():
+            continue
+        path, (u1, v1) = out / f"{name}-print-{key}.png", plane["size_uv_mm"]
+        plane["sheet"].image.save(path)
+        spot = lambda u, v: [
+            o + u * a + v * b + 0.05 * n
+            for o, a, b, n in zip(plane["origin_mm"], plane["u_axis"], plane["v_axis"], plane["normal"])
+        ]
+        film = bpy.data.meshes.new("print " + key)
+        corners = [spot(0, v1), spot(u1, v1), spot(u1, 0), spot(0, 0)]
+        film.from_pydata([(x - W / 2, D / 2 - y, z) for x, y, z in corners], [], [(0, 1, 2, 3)])
+        uv = film.uv_layers.new(name="print")
+        for loop in film.loops:
+            uv.data[loop.index].uv = ((0, 0), (1, 0), (1, 1), (0, 1))[loop.vertex_index]
+        film.materials.append(material("#121215", image=path, rough=0.5))
+        add(film.name, film, None, root)
     size = max(W, D)
     lights(size)
     view = option("--camera")
-    view = best_camera(cameras) if view == "auto" else view
+    view = best_camera(cameras, W) if view == "auto" else view
     camera(cameras, view, size)
     scene = bpy.context.scene
     scene.render.engine, scene.cycles.samples, scene.cycles.use_denoising = "CYCLES", int(option("--samples", 24)), True
@@ -931,6 +1159,15 @@ def main():
     )
     for fault in faults:
         print("  MISSING", fault)
+    lost, tried = buried(items, controls, catalog, W, D)
+    under = {}
+    for key, over, deep in lost:
+        under.setdefault(over, []).append((key, deep))
+    for over, L in under.items():
+        names = ", ".join(k for k, _ in L[:8]) + (f" and {len(L) - 8} more" if len(L) > 8 else "")
+        print(
+            f"  HIDDEN {len(L)} of {tried} controls can not be seen, {over} covers them by up to {max(d for _, d in L):.1f} mm: {names}"
+        )
     row = next((r for r in cameras if r["source"] == view), None)
     if option("--overlay") and row:
         print("  " + overlay(scene.render.filepath, row, option("--raw", folder), option("--overlay")))

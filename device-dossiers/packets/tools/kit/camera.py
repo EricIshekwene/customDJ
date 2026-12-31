@@ -13,7 +13,7 @@
                                                                 turntables: starts from the same hand marks, then finds the
                                                                 strobe dots of the platter by itself and solves on hundreds of
                                                                 them; good to about 0.05 mm. Works on any angled picture.
-  camera.py look <packet folder> <camera.json> <picture> <x,y,z> <out.jpg> [--span 120] [--zoom 8] [--bright 2]
+  camera.py look <packet folder> <camera.json> <picture> <x,y,z | x,y,+h | x,y> <out.jpg> [--span 120] [--zoom 8] [--bright 2]
                                                                 one place of the device enlarged, with the picture's own pixel
                                                                 numbers on a grid: to read marks from by eye
   camera.py meet <packet folder> <marks.json>                   the same mark in two solved pictures gives its x, y and z, also
@@ -27,6 +27,10 @@
                                                                 "spot": 7 moves a mark to the middle of the bright spot within
                                                                 7 px (-7: dark spot): use it for letters and dots.
 
+Sloping tops (P.slope in the packet): places on the straight-on picture count in plan. flat and solve take --seen above (the picture
+looks straight down on the desk) or --seen panel (it looks square onto the slope); without it the depth of the box decides, and
+the choice is printed. In points and marks a place on the top face can be given as [x, y], and one h mm above it as [x, y, "+h"].
+
 How: a straight-on picture gives x and y in mm for every mark on it. The same marks are found in the angled picture (SIFT), each
 one gets the height of the control it lies on (from dossier.json), and one camera is fitted to all of them. A fifth of the marks is
 kept out and used as the test. Then each control's height is fitted again from its own marks: that is a second, independent
@@ -34,6 +38,9 @@ reading of h. Works best when both pictures are the maker's renders. Read-only o
 
 import sys, json, math, os
 import numpy as np, cv2
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from slope import Top
 
 
 def opt(a, k, d=None):
@@ -92,20 +99,45 @@ def heights(d):
     return H, out
 
 
-def zmap(P, H, L):
-    """height and owner of a panel position: inside the flat top of a control, on the panel, or on a slope (dropped)"""
-    z = np.full(len(P), H)
+def zmap(P, top, L, seen="above"):
+    """the point of the unit behind every place of the straight-on picture, its owner, and the way it moves when the piece is higher: inside
+    the flat top of a control, on the panel, or on the side of a piece (dropped)"""
+    X = np.c_[P, [top.z(y) for y in P[:, 1]]].astype(float)
+    way = np.tile([0.0, 0.0, 1.0], (len(P), 1))
     own = np.array([""] * len(P), dtype=object)
     bad = np.zeros(len(P), bool)
     for i, part, x, y, w, e, rnd, h, full in L:
-        dx, dy = np.abs(P[:, 0] - x), np.abs(P[:, 1] - y)
+        c, s = math.cos(top.angle(y)), math.sin(top.angle(y))
+        mid = y + (h * s if seen == "above" else 0.0)  # where its flat top shows on the picture
+        dx, dy = np.abs(P[:, 0] - x), np.abs(P[:, 1] - mid) / c
+        foot = np.abs(P[:, 1] - y) / c
         r = np.hypot(dx, dy)
         inn = r < 0.9 * w if rnd else (dx < 0.85 * w) & (dy < 0.85 * e)
-        near = r < max(full, w) + 0.5 if rnd else (dx < w + 0.4) & (dy < e + 0.4)
-        z[inn] = H + h
+        near = (
+            (r < max(full, w) + 0.5) | (np.hypot(dx, foot) < max(full, w) + 0.5)
+            if rnd
+            else (dx < w + 0.4) & ((dy < e + 0.4) | (foot < e + 0.4))
+        )
+        v = (P[inn, 1] - mid) / c
+        X[inn, 1], X[inn, 2] = y + v * c + h * s, top.z(y) - v * s + h * c
+        way[inn] = (0.0, 0.0, 1.0 / c) if seen == "above" else (0.0, s, c)
         own[inn] = i
         bad |= near & ~inn
-    return z, own, bad
+    return X, own, bad, way
+
+
+def seen_from(a, top, W, D, bx):
+    """does the straight-on picture of a sloping unit look straight down (above) or square onto the panel? -> name, height / width scale"""
+    if top.level:
+        return "above", 1.0
+    lean = max(top.runs, key=lambda r: r[1][0] - r[0][0])
+    square = 1 / math.cos(top.angle((lean[0][0] + lean[1][0]) / 2))
+    found = ((bx[3] - bx[1]) / D) / ((bx[2] - bx[0]) / W)
+    pick = opt(a, "--seen") or ("above" if abs(found - 1) <= abs(found - square) else "panel")
+    print(
+        f"sloping top: the box is {100 * (found - 1):+.2f} % deeper than the plan; straight from above would be +0.00 %, square onto the panel {100 * (square - 1):+.2f} %: taken as seen from {'above' if pick == 'above' else 'square on'}"
+    )
+    return pick, 1.0 if pick == "above" else square
 
 
 def project(q, X, wh):
@@ -147,8 +179,11 @@ def fit(X, U, wh, pp, q0=None, loss="soft_l1"):
     return best[1]
 
 
-def outline(q, n=64, full=True):
+def outline(q, n=64, full=True, top=None):
     """points along a piece's outline seen from above, and the outward direction at each"""
+    if top and not top.level:
+        P, N = outline(q, n, full)
+        return np.c_[P[:, 0], q[3] + (P[:, 1] - q[3]) * math.cos(top.angle(q[3]))], N
     _, _, x, y, w, e, rnd, h, r = q
     if rnd:
         t = np.linspace(0, 2 * np.pi, n, endpoint=False)
@@ -163,7 +198,7 @@ def outline(q, n=64, full=True):
     )
 
 
-def flatfit(im, L, W, D, bx, verbose=True):
+def flatfit(im, L, W, D, bx, verbose=True, top=None, deep=1.0):
     """fit the straight-on picture to the measured layout with one scale: px = origin + s * mm; then see how far each control is off"""
     from scipy.optimize import minimize
 
@@ -171,7 +206,7 @@ def flatfit(im, L, W, D, bx, verbose=True):
     hh, ww = g.shape
     x0, y0, x1, y1 = bx
     use = [q for q in L if q[4] > 0]
-    O = [outline(q) for q in use]
+    O = [outline(q, top=top) for q in use]
     P = np.vstack([o[0] for o in O])
     N = np.vstack([o[1] for o in O])
     f = np.linspace(0.03, 0.97, 80)
@@ -190,17 +225,17 @@ def flatfit(im, L, W, D, bx, verbose=True):
         return gx / m, gy / m
 
     def strength(F, q, Q, M):
-        U = (q[:2] + q[2] * Q).astype(np.float32)
+        U = (q[:2] + q[2] * Q * [1.0, deep]).astype(np.float32)
         a = cv2.remap(F[0], U[:, :1], U[:, 1:], 1).ravel()
         b = cv2.remap(F[1], U[:, :1], U[:, 1:], 1).ravel()
         return np.clip(a * M[:, 0] + b * M[:, 1], -4, 4)  # signed: an outline must sit on one kind of edge all the way round
 
-    s0 = (y1 - y0) / D
+    s0 = (y1 - y0) / D / deep
     q = np.array([(x0 + x1) / 2 - s0 * W / 2, y0, s0])
     for sig, rx, rs in ((2.5, 6, 0.008), (1.5, 2.5, 0.003), (0.9, 1.0, 0.001)):
         F = field(sig)
         score = lambda v: -float((np.abs(np.bincount(gid, strength(F, v, P, N)) / cnt) * wt).sum())
-        mid = np.array([W / 2, D / 2])
+        mid = np.array([W / 2, D / 2 * deep])
         best = min(
             (
                 (score(np.r_[q[:2] - ds * q[2] * mid + [a, b], q[2] * (1 + ds)]), a, b, ds)
@@ -244,7 +279,7 @@ def flatfit(im, L, W, D, bx, verbose=True):
     v = np.array(list(base.values()) or [9.0])
     res = dict(
         px_per_mm=round(float(k), 4),
-        body_px=[round(float(t), 1) for t in (q[0], q[1], q[0] + k * W, q[1] + k * D)],
+        body_px=[round(float(t), 1) for t in (q[0], q[1], q[0] + k * W, q[1] + k * deep * D)],
         compared=len(base),
         within_half_mm=int((v <= 0.5).sum()),
         moved=moved,
@@ -260,15 +295,20 @@ def flatfit(im, L, W, D, bx, verbose=True):
             )
             + (f"; no clear edge on {len(weak)}" if weak else "")
         )
-    return np.r_[q[:2], k, k], res
+    return np.r_[q[:2], k, k * deep], res
 
 
 def flat(a):
     d = json.load(open(f"{a[0]}/dossier.json"))
     W, D = d["top_panel"]["size_mm"]
     H, L = heights(d)
+    top = Top.of(d)
     im = read(a[1])
-    q, res = flatfit(im, L, W, D, list(map(float, a[2].split(","))))
+    bx = list(map(float, a[2].split(",")))
+    seen, deep = seen_from(a, top, W, D, bx)
+    q, res = flatfit(im, L, W, D, bx, top=top, deep=deep)
+    if not top.level:
+        res["seen"] = seen
     json.dump(dict(picture=os.path.basename(a[1]), **res), open(a[3], "w"), indent=1)
     if "--overlay" in a:
         z = max(1, round(2600 / im.shape[1]))
@@ -276,7 +316,7 @@ def flat(a):
         for c in L:
             cv2.polylines(
                 o,
-                [np.round((outline(c, 72)[0] * q[2:4] + q[0:2] + 0.5) * z).astype(np.int32)],
+                [np.round((outline(c, 72, top=top)[0] * q[2:4] + q[0:2] + 0.5) * z).astype(np.int32)],
                 True,
                 (255, 0, 255),
                 1,
@@ -290,7 +330,9 @@ def solve(a):
     d = json.load(open(f"{folder}/dossier.json"))
     W, D = d["top_panel"]["size_mm"]
     H, L = heights(d)
+    top = Top.of(d)
     x0, y0, x1, y1 = map(float, bx.split(","))
+    seen, deep = seen_from(a, top, W, D, (x0, y0, x1, y1))
     A, B = read(flat), read(ang)
     sb = min(1, 2400 / B.shape[1])
     B = cv2.resize(B, None, fx=sb, fy=sb, interpolation=cv2.INTER_AREA) if sb < 1 else B
@@ -298,11 +340,11 @@ def solve(a):
     k = (x1 - x0) / W
     ky = (y1 - y0) / D
     if len(L) > 7:
-        (x0, y0, k, ky), fl = flatfit(A, L, W, D, (x0, y0, x1, y1))
+        (x0, y0, k, ky), fl = flatfit(A, L, W, D, (x0, y0, x1, y1), top=top, deep=deep)
         y1, x1 = y0 + ky * D, x0 + k * W
     else:
         fl = None
-    if abs(ky / k - 1) > 0.012:
+    if abs(ky / k / deep - 1) > 0.012:
         print(
             f"warning: the straight-on picture is {100 * (ky / k - 1):+.1f} % off in depth: check the box or the picture is not straight on"
         )
@@ -357,16 +399,18 @@ def solve(a):
             pa[[q.queryIdx for q in m]].reshape(-1, 1, 2).astype(np.float64), np.linalg.inv(Hm)
         ).reshape(-1, 2)
         X, U = mm(src), pbk[[q.trainIdx for q in m]].astype(float)
-        z, own, bad = zmap(X, H, L)
+        X, own, bad, way = zmap(X, top, L, seen)
         pan = (own == "") & ~bad
         if pan.sum() >= 12:
             Hp, inl = cv2.findHomography(src[pan], U[pan], cv2.USAC_MAGSAC, 2.5)
             Hm = Hp if Hp is not None else Hm
     keep = ~bad
-    X, U, z, own = X[keep], U[keep], z[keep], own[keep]
+    X, U, z, own, way = X[keep], U[keep], X[keep][:, 2], own[keep], way[keep] * [1, -1, 1]
     P3 = np.c_[X[:, 0] - W / 2, D / 2 - X[:, 1], z]
     rng = np.random.default_rng(1)
     test = rng.random(len(X)) < 0.2
+    if (~test & (own == "")).sum() < 12:
+        raise SystemExit(f"only {len(X)} matching marks: the pictures differ too much, mark points by hand with P.camera")
     q = fit(P3[~test & (own == "")][:2500], U[~test & (own == "")][:2500], wh, False)
     ok = np.hypot(*(project(q, P3, wh) - U).T) < 0.02 * wh[0]
     for lim in (12, 6, 3):
@@ -400,7 +444,7 @@ def solve(a):
             dict(
                 x=[round(float(v), 2) for v in X[:, 0]],
                 y=[round(float(v), 2) for v in X[:, 1]],
-                z=[round(float(v - H), 2) for v in z],
+                z=[round(float(v - top.z(y)), 2) for v, y in zip(z, X[:, 1])],
                 u=[[round(float(t), 1) for t in v] for v in U],
                 r=[[round(float(t), 2) for t in v] for v in (project(q, P3, wh) - U)],
                 ok=[bool(v) for v in ok],
@@ -419,13 +463,13 @@ def solve(a):
             continue
         zz = np.linspace(-6, 6, 121)
         near = np.hypot(*(project(q, P3[s], wh) - U[s]).T) < 25
-        Y, V = P3[s][near], U[s][near]
+        Y, V, go = P3[s][near], U[s][near], way[s][near]
         if len(Y) < 6:
             continue
-        cost = [np.median(np.hypot(*(project(q, Y + [0, 0, t], wh) - V).T)) for t in zz]
+        cost = [np.median(np.hypot(*(project(q, Y + t * go, wh) - V).T)) for t in zz]
         b = int(np.argmin(cost))
-        good = np.hypot(*(project(q, Y + [0, 0, zz[b]], wh) - V).T) < 2.5
-        slope = np.hypot(*(project(q, Y + [0, 0, 1.0], wh) - project(q, Y, wh)).T).mean()
+        good = np.hypot(*(project(q, Y + zz[b] * go, wh) - V).T) < 2.5
+        slope = np.hypot(*(project(q, Y + go, wh) - project(q, Y, wh)).T).mean()
         if good.sum() >= 6 and slope > 0.25:
             rows[p] = dict(
                 h_packet=round(float(np.median([hh[i] for i in ids])), 2),
@@ -436,6 +480,8 @@ def solve(a):
             )
     res["heights"] = rows
     res["straight_on_fit"] = fl
+    if not top.level:
+        res["straight_on_seen"] = seen
     json.dump(res, open(out, "w"), indent=1)
     print(
         f"{res['picture']}: {res['marks']} of {res['of']} marks, solve {res['solve_px']} px, test {res['test_px']} px = {res['test_mm']} mm on {res['test_marks']} marks left out"
@@ -452,14 +498,14 @@ def solve(a):
             for p in project(q, np.array([[x - W / 2, D / 2 - y, zz] for x, y, zz in P], float), wh)
         ]
         ln = lambda P, col, t=1: cv2.polylines(o, [np.array(T(P), np.int32)], True, col, t, cv2.LINE_AA)
-        ln([(0, 0, H), (W, 0, H), (W, D, H), (0, D, H)], (0, 220, 255), 2)
+        ln([(0, y, z_) for y, z_ in top.line] + [(W, y, z_) for y, z_ in top.line[::-1]], (0, 220, 255), 2)
         for i, p, x, y, w, e_, rnd, h, full in L:
-            for zz, col, r in ((H, (255, 200, 0), full), (H + h, (255, 0, 255), w)):
+            for hh_, col, r in ((0.0, (255, 200, 0), full), (h, (255, 0, 255), w)):
                 ln(
                     (
-                        [(x + r * math.cos(t), y + r * math.sin(t), zz) for t in np.linspace(0, 6.2832, 41)]
+                        [top.up(x, y, hh_, r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 6.2832, 41)]
                         if rnd
-                        else [(x - w, y - e_, zz), (x + w, y - e_, zz), (x + w, y + e_, zz), (x - w, y + e_, zz)]
+                        else [top.up(x, y, hh_, u, v) for u, v in ((-w, -e_), (w, -e_), (w, e_), (-w, e_))]
                     ),
                     col,
                 )
@@ -490,6 +536,13 @@ def result(q, wh, pic, X, U, test, how):
     return res
 
 
+def spot3(top, p):
+    """[x, y, z above the desk], [x, y] on the top face, or [x, y, '+h'] square above the top face"""
+    if len(p) == 2 or isinstance(p[2], str):
+        return top.up(float(p[0]), float(p[1]), float(p[2]) if len(p) > 2 else 0.0)
+    return p
+
+
 def by_hand(a):
     folder, pic, pts = a[:3]
     d = json.load(open(f"{folder}/dossier.json"))
@@ -497,7 +550,7 @@ def by_hand(a):
     im = read(pic)
     wh = (im.shape[1], im.shape[0])
     L = json.load(open(pts))
-    X = np.array([[p[0] - W / 2, D / 2 - p[1], p[2]] for p, _ in L], float)
+    X = np.array([[p[0] - W / 2, D / 2 - p[1], p[2]] for p in (spot3(Top.of(d), p) for p, _ in L)], float)
     U = np.array([u for _, u in L], float)
     if len(X) < 6:
         raise SystemExit("mark 6 points or more")
@@ -644,8 +697,10 @@ def size_of(folder):
 def look(a):
     folder, cam, pic, place, out = a[:5]
     s = Seen(cam, pic, *size_of(folder))
+    place = [v if v.startswith("+") else float(v) for v in place.split(",")]
+    place = spot3(Top.of(json.load(open(f"{folder}/dossier.json"))), place)
     span, zoom, bright = int(opt(a, "--span", 120)), float(opt(a, "--zoom", 8)), float(opt(a, "--bright", 1))
-    u, v = s.at(*[float(q) for q in place.split(",")])
+    u, v = s.at(*place)
     h, w = s.im.shape[:2]
     x0, y0 = max(0, int(u - span / 2)), max(0, int(v - span * 0.36))
     x1, y1 = min(w, x0 + span), min(h, y0 + int(span * 0.72))
@@ -667,6 +722,7 @@ def look(a):
 def meet(a):
     folder, marks = a[:2]
     W, D = size_of(folder)
+    top = Top.of(json.load(open(f"{folder}/dossier.json")))
     L = json.load(open(marks))
     seen = {k: Seen(cam, pic, W, D) for k, (cam, pic) in L["pictures"].items()}
     rows = []
@@ -698,6 +754,10 @@ def meet(a):
             print(f"  {m['name']}: needs two pictures, or one picture and x, y, z or round")
             continue
         rows.append(dict(name=m["name"], x=round(float(P[0]), 2), y=round(float(P[1]), 2), z=round(float(P[2]), 2)))
+        if not top.level:
+            foot, h = top.under(P[1], P[2])
+            rows[-1].update(foot_y=round(foot, 2), h=round(h, 2))
+            note = f"= foot y {foot:.2f} on the top face, h {h:.2f}   {note}"
         print(f"  {m['name'][:40]:40s} x {P[0]:8.2f}  y {P[1]:8.2f}  z {P[2]:8.2f}   {note}")
     if opt(a, "--out"):
         json.dump(rows, open(opt(a, "--out"), "w"), indent=1)

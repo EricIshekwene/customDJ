@@ -1,6 +1,6 @@
-"""<MODEL> packet. Copy this file to /home/user/packets/<id>/tools/packet.py, fill it in, then run it:
-     /home/user/envs/measure/bin/python tools/packet.py            (from the packet folder)
-It needs the private raw folder /home/user/raw/<id>/ (see fetch.py). Every number is one of:
+"""<MODEL> packet. Copy this file to device-dossiers/packets/<id>/tools/packet.py, fill it in, then run it:
+     python3 tools/packet.py            (from the packet folder)
+It needs the private raw folder $RAW_ROOT/<id>/ (see fetch.py). Every number is one of:
      T['F12'].w                      read from a drawing or a snapped picture (keeps tag, source and tolerance by itself)
      pub(482.6, 'SPEC')              stated by the maker          tp(…) stated by someone else (shop, review)
      drw(9.1, 'M9f', 'what')         read off a drawing by you    photo(6.6, 'REAR', 'what', .2)   measured on a picture
@@ -9,12 +9,12 @@ It needs the private raw folder /home/user/raw/<id>/ (see fetch.py). Every numbe
 
 import os, sys
 
-KIT = os.environ.get("MEASURE_KIT", "/home/user/measure-kit")
+KIT = os.environ.get("MEASURE_KIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/kit")
 sys.path.insert(0, KIT)
 from kit import *
 
 ID = "brand-model"  # the id from the batch list, also the folder name
-P = Packet(ID, raw=os.environ.get("RAW", f"/home/user/raw/{ID}"), kit=KIT)
+P = Packet(ID, raw=os.environ.get("RAW") or os.path.join(os.environ.get("RAW_ROOT", "raw"), ID), kit=KIT)
 
 # 1. SOURCES: key, file in the raw folder (or url= for a page you only read), title. tol = how far off a reading can be, in mm
 P.source("TOP", "manual/<file>.pdf", page=6, title="Manual p.6: top view drawing", tag="drw", tol=0.3)
@@ -28,6 +28,7 @@ T, F = P.drawing("work/top.json", "TOP"), P.drawing("work/front.json", "FRONT_D"
 # 2. BODY
 W, D = pub(482.6, "SPEC"), T["F7"].h
 H, FOOT = F["F144"].z1, F["F145"].h  # H: desk to top face (not to the knob tops)
+# P.slope([(0, 71.2), (214, 44.6)], "SIDE")   # only for a top that leans toward the player: see SHAPES.md, "Tops that slope"
 P.identity = dict(
     brand="",
     model="",

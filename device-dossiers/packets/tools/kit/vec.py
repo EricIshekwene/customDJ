@@ -5,10 +5,15 @@
                 [--origin-bottom]                    every shape inside the clip in mm, classified, with an id (F12)
   vec.py show   <read.json> <out.png> [--box x0,y0,x1,y1] [--ppmm 8] [--ids] [--min 1] [--kinds circle,rrect,rect]
                                                      draw the page region with a 10 mm grid and the shape ids on it
+  vec.py pictures <pdf> <page> <out.jpg>             the photos on a page at their full size, put together from their strips, without the
+                                                     arrows, numbers and coloured labels that are drawn over them
 Body: the rectangle of the unit's own outline in pt (default: the clip's largest closed outline). x_mm runs right from the
 body's left edge, y_mm runs down from its top edge. --origin-bottom: y_mm is the height up from the bottom edge (front and
 rear views); --z0 1.3 adds the foot height when the outline stops at the shell. --mirror: x counted from the right edge (rear
-views, so x matches the top view)."""
+views, so x matches the top view).
+--round: guides often squeeze a drawing in one direction when it is placed on the page (seen: 0.5 to 1.9 %). Drawn circles show it:
+their width divided by their height is the squeeze. read always prints it; with --round (or --squeeze 1.0048) y is corrected by it.
+"""
 
 import sys, json, math, collections
 import numpy as np
@@ -196,6 +201,31 @@ def read(a):
     k = W / (bx[2] - bx[0])
     mirror = "--mirror" in a
     bottom = "--origin-bottom" in a
+    rr = []  # how round are the drawn circles? weighted by size, only clean ones
+    for q in raw:
+        w, h = q["hi"] - q["lo"]
+        if q["closed"] and min(w, h) > 5 and abs(w / h - 1) < 0.05 and len(q["P"]) > 30:
+            c = (q["lo"] + q["hi"]) / 2
+            e = np.hypot((q["P"][:, 0] - c[0]) / (w / 2), (q["P"][:, 1] - c[1]) / (h / 2))
+            if e.std() < 0.004:
+                rr.append((w / h, w))
+    rr = np.array(rr) if rr else np.zeros((0, 2))
+    sq = float(np.median(np.repeat(rr[:, 0], np.maximum(1, rr[:, 1].astype(int))))) if len(rr) else 1.0
+    if len(rr):
+        print(
+            f"{len(rr)} circles, width / height {sq:.5f} (spread {rr[:, 0].std():.5f})"
+            + (
+                ""
+                if abs(sq - 1) < 0.002
+                else (
+                    ": the page squeezes this drawing, read it again with --round"
+                    if "--round" not in a and "--squeeze" not in a
+                    else ""
+                )
+            )
+        )
+    ks = float(opt(a, "--squeeze", sq if "--round" in a else 1.0))
+    ky = k * ks
 
     def X(v):
         return (bx[2] - v) * k if mirror else (v - bx[0]) * k
@@ -203,7 +233,7 @@ def read(a):
     z0 = float(opt(a, "--z0", 0))
 
     def Y(v):
-        return (bx[3] - v) * k + z0 if bottom else (v - bx[1]) * k
+        return (bx[3] - v) * ky + z0 if bottom else (v - bx[1]) * ky
 
     hexc = lambda c: None if c is None else "#%02x%02x%02x" % tuple(round(255 * v) for v in (c if len(c) == 3 else [c[0]] * 3))
     feats = []
@@ -259,10 +289,12 @@ def read(a):
         clip=clip,
         body_pt=[float(v) for v in bx],
         mm_per_pt=k,
+        mm_per_pt_y=ky,
+        squeeze=ks,
         mirror=mirror,
         origin_bottom=bottom,
         z0=z0,
-        body_mm=[round((bx[2] - bx[0]) * k, 2), round((bx[3] - bx[1]) * k, 2)],
+        body_mm=[round((bx[2] - bx[0]) * k, 2), round((bx[3] - bx[1]) * ky, 2)],
         features=feats,
         text=text,
     )
@@ -281,6 +313,7 @@ def show(a):
     d = json.load(open(a[0]))
     ppmm = float(opt(a, "--ppmm", 6))
     k = d["mm_per_pt"]
+    ky = d.get("mm_per_pt_y", k)
     bx = d["body_pt"]
     Wm, Hm = d["body_mm"]
     box = nums(opt(a, "--box")) if "--box" in a else [-4, -4, Wm + 4, Hm + 4]
@@ -289,7 +322,7 @@ def show(a):
         return bx[2] - x / k if d["mirror"] else bx[0] + x / k
 
     def PY(y):
-        return bx[3] - (y - d.get("z0", 0)) / k if d["origin_bottom"] else bx[1] + y / k
+        return bx[3] - (y - d.get("z0", 0)) / ky if d["origin_bottom"] else bx[1] + y / ky
 
     xs = sorted([PX(box[0]), PX(box[2])])
     ys = sorted([PY(box[1]), PY(box[3])])
@@ -338,6 +371,73 @@ def show(a):
     print(a[1], im.shape[1], "x", im.shape[0])
 
 
+def pictures(pdf, page, out):
+    """many guides and folders hold a large straight-on photo under their labels: only the picture tiles are drawn here"""
+    import cv2
+
+    doc = pymupdf.open(pdf)
+    sheet = doc[page - 1]
+    turn = sheet.rotation
+    sheet.set_rotation(0)
+    tiles = [i for i in sheet.get_image_info(xrefs=True) if i["xref"] and i["width"] * i["height"] > 0]
+    if not tiles:
+        print("no photo on this page")
+        return None
+    fine = lambda i: max(
+        i["width"] / max(1e-6, math.hypot(*i["transform"][0:2])), i["height"] / max(1e-6, math.hypot(*i["transform"][2:4]))
+    )
+    scale = min(fine(max(tiles, key=lambda i: i["width"] * i["height"])), 9000 / max(sheet.rect.width, sheet.rect.height))
+    whole = np.full((round(sheet.rect.height * scale), round(sheet.rect.width * scale), 3), 255, np.uint8)
+    done = np.zeros(whole.shape[:2], bool)
+    for i in tiles:
+        pix, soft = pymupdf.Pixmap(doc, i["xref"]), doc.extract_image(i["xref"]).get("smask")
+        if pix.colorspace is None:
+            continue
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix) if pix.colorspace.n != 3 else pix
+        pix = pymupdf.Pixmap(pix, 0) if pix.alpha else pix
+        w, h, t = pix.width, pix.height, i["transform"]
+        tile = np.frombuffer(pix.samples, np.uint8).reshape(h, pix.stride)[:, : 3 * w].reshape(h, w, 3)
+        clear = np.full((h, w), 255, np.uint8)
+        if soft:
+            m = pymupdf.Pixmap(doc, soft)
+            clear = np.frombuffer(m.samples, np.uint8).reshape(m.height, m.stride)[:, : m.width]
+            clear = cv2.resize(clear, (w, h), interpolation=cv2.INTER_AREA) if clear.shape != (h, w) else clear
+        M = np.array([[t[0] / w, t[2] / h, t[4]], [t[1] / w, t[3] / h, t[5]]]) * scale
+        ends = np.array([[0, 0], [w, 0], [w, h], [0, h]], float) @ M[:, :2].T + M[:, 2]
+        x0, y0 = np.maximum(np.floor(ends.min(0)).astype(int) - 1, 0)
+        x1, y1 = np.minimum(np.ceil(ends.max(0)).astype(int) + 1, whole.shape[1::-1])
+        if x1 <= x0 or y1 <= y0:
+            continue
+        flat = tile[clear > 100]
+        plain = len(flat) and np.median(np.abs(flat - np.median(flat, 0)), 0).max() < 6
+        small = (x1 - x0) * (y1 - y0) < 0.01 * whole.shape[0] * whole.shape[1]
+        label = plain and small and np.ptp(np.median(flat, 0)) > 30 and done[y0:y1, x0:x1].mean() > 0.7
+        if label:  # one bright colour all over, on top of a photo: the ground of a label
+            continue
+        M[:, 2] += (M[:, 0] + M[:, 1]) / 2 - 0.5 - [x0, y0]
+        near = cv2.INTER_AREA if math.hypot(*M[:, 0]) < 0.9 else cv2.INTER_CUBIC
+        box = (int(x1 - x0), int(y1 - y0))
+        ink = cv2.warpAffine(tile, M, box, flags=near, borderMode=cv2.BORDER_REPLICATE)
+        k = cv2.warpAffine(clear, M, box, flags=cv2.INTER_LINEAR if soft else cv2.INTER_NEAREST, borderValue=0)
+        k = k[..., None].astype(np.float32) / 255
+        under = whole[y0:y1, x0:x1]
+        under[:] = np.clip(ink * k + under * (1 - k) + 0.5, 0, 255).astype(np.uint8)
+        done[y0:y1, x0:x1] |= k[..., 0] > 0.5
+    whole = np.rot90(whole, -(turn // 90)) if turn else whole
+    step = max(1, max(whole.shape[:2]) // 700)  # keep the large pictures, leave the maker's name and the bars of the table out
+    ink = cv2.dilate((whole[::step, ::step].min(2) < 245).astype(np.uint8), np.ones((9, 9), np.uint8))
+    count, _, box, _ = cv2.connectedComponentsWithStats(ink)
+    spans = [box[k, 2] * box[k, 3] for k in range(1, count)]
+    keep = [box[k + 1] for k, v in enumerate(spans) if v > 0.08 * max(spans) and min(box[k + 1][2:4]) > 40]
+    if keep:
+        x0, y0 = (min(b[n] for b in keep) * step for n in (0, 1))
+        x1, y1 = (max(b[n] + b[n + 2] for b in keep) * step for n in (0, 1))
+        whole = whole[y0:y1, x0:x1]
+    cv2.imwrite(out, np.ascontiguousarray(whole[..., ::-1]), [cv2.IMWRITE_JPEG_QUALITY, 94])
+    print(out, whole.shape[1], "x", whole.shape[0], f"from {len(tiles)} tiles")
+    return out
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
@@ -348,3 +448,5 @@ if __name__ == "__main__":
         read(a)
     elif c == "show":
         show(a)
+    elif c == "pictures":
+        pictures(a[0], int(a[1]), a[2])

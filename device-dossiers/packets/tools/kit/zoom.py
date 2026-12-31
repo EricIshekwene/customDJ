@@ -10,6 +10,7 @@ import numpy as np, cv2
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from camera import read, heights
+from slope import Top
 
 
 def opt(a, k, d=None):
@@ -25,6 +26,7 @@ def main():
     im = read(a[1])
     W, D = d["top_panel"]["size_mm"]
     H, L = heights(d)
+    top = Top.of(d)
     s = im.shape[1] / c["frame"][0]
     R = np.array(c["rotation"])
     C = np.array(c["camera_position_mm"])
@@ -40,7 +42,7 @@ def main():
     r = float(opt(a, "--span", 60)) / 2
     part, _, vs = opt(a, "--sweep", "").partition("=")
     vs = [float(v) for v in vs.split(",")] if vs else [None]
-    q = px([(x + u, y + v, H + z) for u in (-r, r) for v in (-r, r) for z in (0, max([v for v in vs if v] + [0]))])
+    q = px([top.up(x, y, z, u, v) for u in (-r, r) for v in (-r, r) for z in (0, max([v for v in vs if v] + [0]))])
     lo, hi = np.maximum(q.min(0), 0), np.minimum(q.max(0), im.shape[1::-1])
     cols = min(len(vs), 3)
     z = max(0.5, (1500 / cols) / (hi - lo).max())
@@ -54,10 +56,10 @@ def main():
 
         for i, p, u, w_, w, e, rnd, h, full in L:
             h = v if v is not None and p == part else h
-            ring = lambda rr, zz: [(u + rr * math.cos(t), w_ + rr * math.sin(t), zz) for t in np.linspace(0, 6.2832, 73)]
-            bx = lambda zz: [(u - w, w_ - e, zz), (u + w, w_ - e, zz), (u + w, w_ + e, zz), (u - w, w_ + e, zz)]
-            ln(ring(full, H) if rnd else bx(H), (0, 230, 255))
-            ln(ring(w, H + h) if rnd else bx(H + h), (255, 0, 255))
+            ring = lambda rr, up: [top.up(u, w_, up, rr * math.cos(t), rr * math.sin(t)) for t in np.linspace(0, 6.2832, 73)]
+            bx = lambda up: [top.up(u, w_, up, i_, j_) for i_, j_ in ((-w, -e), (w, -e), (w, e), (-w, e))]
+            ln(ring(full, 0.0) if rnd else bx(0.0), (0, 230, 255))
+            ln(ring(w, h) if rnd else bx(h), (255, 0, 255))
         if v is not None:
             cv2.rectangle(o, (0, 0), (150, 26), (255, 255, 255), -1)
             cv2.putText(o, f"h = {v:g}", (6, 19), 0, 0.6, (0, 0, 0), 1, cv2.LINE_AA)

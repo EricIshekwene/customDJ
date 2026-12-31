@@ -1,7 +1,7 @@
 """Check a finished device packet.   python3 -I check_packet.py <device folder> [<device folder> ...]
 ERROR = must be fixed. WARN = fix it or say why in the gaps. Exit code 1 when any folder has an error."""
 
-import json, os, re, sys, collections
+import json, math, os, re, sys, collections, shutil, subprocess, tempfile
 
 NEED = [
     "dossier.json",
@@ -134,6 +134,28 @@ def unplaced_labels(D):
             )
 
 
+def studio(d, id):
+    """what the studio itself says when it reads the packet; None when there is no copy of the repo or no node on this machine"""
+    roots = (
+        os.environ.get("STUDIO", ""),
+        f"{HERE}/../../../studio",
+    )
+    root = next((r for r in roots if os.path.exists(f"{r}/factory/control-profiles.json")), None)
+    if not root or not shutil.which("node") or not os.path.exists(f"{HERE}/studio_check.mjs"):
+        return None
+    with tempfile.TemporaryDirectory() as t:
+        os.symlink(os.path.abspath(d), f"{t}/{id}")
+        try:
+            r = subprocess.run(
+                ["node", f"{HERE}/studio_check.mjs", root, f"{t}/{id}"], capture_output=True, text=True, timeout=90
+            )
+        except subprocess.TimeoutExpired:
+            return None
+    if "ERR_MODULE_NOT_FOUND" in r.stderr:  # the copy of the repo has no node_modules yet
+        return None
+    return r.stdout.strip().split("\n")[0] or "NO: " + r.stderr.strip()[-300:]
+
+
 def run(d):
     E, W = [], []
     J = {}
@@ -174,10 +196,14 @@ def run(d):
     drift = [c for c in top if c["type"] not in KNOWN]
     if drift:
         W.append("types the engine does not know: " + ", ".join(sorted({c["type"] for c in drift})))
+    slotless = []
     for c in top:
         hx, hy = half(c)
         if not hx and not c.get("slot"):
             E.append(f"{c['id']} has no size")
+        s = c.get("slot") or {}
+        if c["type"].endswith("fader") and not {"x0", "x1"} <= set(s) and not {"y0", "y1"} <= set(s):
+            slotless.append(c["id"])
         if c["x"] - hx < -3 or c["x"] + hx > w + 3 or c["y"] - hy < -3 or c["y"] + hy > dep + 3:
             W.append(f"{c['id']} reaches outside the top face")
         if (
@@ -186,6 +212,11 @@ def run(d):
             and c["type"] not in ("display", "led_meter", "lamp", "led", "label", "touch_strip")
         ):
             W.append(f"{c['id']} has no height")
+    if slotless:
+        E.append(
+            f"no slot on {', '.join(slotless)}: every slider needs slot=dict(x=, y0=, y1=, w=) (or y=, x0=, x1=), the slit the cap runs in,"
+            " also when that slit lies in a panel of its own; the studio takes the travel from it"
+        )
     solid = [
         c
         for c in top
@@ -211,9 +242,56 @@ def run(d):
     for f in ("front", "rear", "left", "right"):
         W += overlaps((D.get(f + "_panel") or {}).get("controls", []), f)
     W += unplaced_labels(D)
+    says = studio(d, D.get("id") or P.get("id"))
+    if says is None:
+        NOTES.add("the studio's own import rule could not be asked here: run setup.sh, then check again")
+    near = re.search(r"shell moves ([^|]+)", says or "")
+    if near:
+        W.append(
+            f"the studio's own plain case would move {near[1].strip()}: that is close to an end or an edge of the wall. Check the place once more;"
+            " when it is measured, leave it (Codex lists the unit as an exception)"
+        )
+    if says and not says.startswith("OK"):
+        tip = (
+            " A panel that fills a whole wall is a case piece: P.place(..., face='left'), not P.put."
+            if " crosses the " in says
+            else ""
+        )
+        E.append("the studio refuses the unit: " + says.split(": ", 1)[-1].split(" | ")[0] + tip)
+    # leaning planes: a piece or a print that names one must lie on it
+    planes = {k: q for k, q in (A.get("faces") or {}).items() if isinstance(q, dict) and q.get("origin_mm")}
+    spot = lambda q, u, v, h=0.0: [
+        o + u * a + v * b + h * n for o, a, b, n in zip(q["origin_mm"], q["u_axis"], q["v_axis"], q["normal"])
+    ]
+    for i in A["instances"]:
+        if i.get("on") in planes and i.get("uv"):
+            far = math.dist(spot(planes[i["on"]], *i["uv"], i.get("h_seat") or 0.0), (i["x"], i["y"], i["z"]))
+            if far > 0.3:
+                E.append(f"{i['id']} is {far:.1f} mm away from its own place on the leaning face {i['on']} (uv, h_seat)")
+    prints = tp.get("panels_and_prints") or tp.get("prints") or []
+    keys = {c["id"] for c in top}
+    lost = sorted({str(f["on"]) for f in prints if f.get("on") and f["on"] not in planes and f["on"] not in keys})
+    if lost:
+        W.append(f"prints lie on {', '.join(lost[:5])}: that is neither a key of the top nor a leaning face (P.plane)")
+    for f in prints:
+        if f.get("on") in planes and f.get("uv") and f.get("rect"):
+            q, r = f["uv"], f["rect"]
+            a, b = spot(planes[f["on"]], q[0], q[1]), spot(planes[f["on"]], q[2], q[3])
+            if max(abs(m - n) for m, n in zip((a[0], a[1], b[0], b[1]), r)) > 0.5:
+                W.append(f"print {f.get('text') or f['kind']}: rect and uv do not say the same place on {f['on']}")
     # pieces
     placed = collections.Counter(i["part"] for i in A["instances"])
     tally = collections.Counter()
+    H = A.get("top_face_z")
+    for i in A["instances"]:
+        f = (parts.get(i["part"]) or {}).get("profile") or {}
+        L = [q[1] for q in (f.get("pts") or f.get("side") or [])]
+        if parts.get(i["part"], {}).get("kind") == "chassis" and L and H and i.get("z") is not None:
+            if abs(max(L) - H) < 1.5 and i["z"] + max(L) > H + 2 and not A.get("top_profile"):
+                E.append(
+                    f"{i['id']} is counted twice: its outline already runs from {min(L):g} to {max(L):g} mm above the desk, and it is placed at"
+                    f" z {i['z']:g} on top of that, so it covers the keys. Place it at z 0"
+                )
     for i in A["instances"]:
         if i["part"] not in parts:
             E.append(f"{i['id']} uses unknown piece {i['part']}")
@@ -269,6 +347,11 @@ def run(d):
         for k in ("material", "colour"):
             if not p.get(k):
                 W.append(f"piece {n} has no {k}")
+        f = p.get("profile") or {}
+        if f and not set(f) & {"rz", "inset", "xy", "pts", "side", "wide", "narrow", "path", "dots", "solids"}:
+            W.append(
+                f"piece {n}: the builder cannot read the shape '{f.get('kind')}' and makes a plain block; use the words of SHAPES.md"
+            )
         for e in outline_faults(p):
             E.append(f"piece {n}: {e}")
         if not p.get("build") and not p.get("same_as"):
@@ -290,8 +373,11 @@ def run(d):
     unl = sum(1 for i in I["images"] if not i.get("view") or not i.get("shows"))
     if unl:
         W.append(f'{unl} of {len(I["images"])} images have no view or no "shows" text')
-    if len(I["images"]) < 10:
-        W.append(f'only {len(I["images"])} images found')
+    if (len(I["images"]) < 25 or real < 6) and "looked for pictures" not in gaps:
+        W.append(
+            f"only {len(I['images'])} pictures, {real} of them real photos: run `fetch.py search <model>` and `fetch.py used $R <model>`; "
+            "when there are no more, name the places in the gaps ('looked for pictures on ...')"
+        )
     good = [c for c in R if c["solve_px"] <= (10 if "photo" in c["name"].lower() else 5) * max(1, c["frame"][0] / 1200)]
     if len(good) < 3:
         W.append(f"{len(good)} photo cameras within the limit (3 wanted)")
@@ -313,7 +399,7 @@ def run(d):
                     E.append(f"{f}: contains a signed or secret link")
     for p in parts.values():
         for q in (p.get("profile") or {}).get("solids") or []:
-            if not set(q) & {"box", "cyl", "rz", "xy", "pts", "path", "ball", "inset"}:
+            if not set(q) & {"box", "cyl", "rz", "xy", "pts", "side", "path", "ball", "inset"}:
                 E.append(f"piece {p['id']}: a solid without a shape: {str(q)[:80]}")
     h = [c["conf"].get("h") for c in top if c.get("conf", {}).get("h")]
     info = (
@@ -334,5 +420,31 @@ def out(d, E, W, info):
     return not E
 
 
+NOTES = set()  # things to know that are no fault of the packet
+SHARED = ""
+
+
+def news(packets):
+    """what the shared folder has for this machine: a newer kit, news for all groups, and the answer to this very packet"""
+    read = lambda p: open(p).read().strip() if os.path.exists(p) else ""
+    mine, shared = read(f"{HERE}/VERSION"), read(f"{SHARED}/kit/VERSION")
+    if "measure-kit" not in HERE:  # the copy in the repository has no shared folder
+        return
+    if shared > mine:
+        NOTES.add(f"the shared kit is newer ({shared}): run bash {SHARED}/kit/setup.sh and check again")
+    head = [x[3:] for x in read(f"{SHARED}/NEWS.md").split("\n") if x.startswith("## ")]
+    if head:
+        NOTES.add(f"latest news for all groups: {head[0]} ({SHARED}/NEWS.md)")
+    for d in packets:
+        id = os.path.basename(os.path.abspath(d))
+        said = read(f"{SHARED}/feedback/{id}.md")
+        if said:
+            print(f"-- the lead thread checked {id}, its answer ({SHARED}/feedback/{id}.md):\n" + said)
+
+
 if __name__ == "__main__":
-    sys.exit(0 if all([run(d) for d in sys.argv[1:]]) else 1)
+    good = all([run(d) for d in sys.argv[1:]])
+    news(sys.argv[1:])
+    for n in sorted(NOTES):
+        print("NOTE", n)
+    sys.exit(0 if good else 1)

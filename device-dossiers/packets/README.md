@@ -11,19 +11,37 @@ packet up when you build it.
 2. Fetch the private pictures and manuals, then open `gallery.html`:
    `python3 -I device-dossiers/packets/tools/fetch_refs.py <id>`. They go to `$RAW_ROOT`, never into this repository.
 3. Put the unit together from its piece list: `"$BP" device-dossiers/packets/tools/kit/assemble.py device-dossiers/packets/<id> <out>
-   --camera auto --raw $RAW_ROOT/<id> --overlay <out>/overlay.jpg` (`$BP` is the factory's Python with `bpy`). In ten seconds you
+   --camera auto --raw $RAW_ROOT/<id> --overlay <out>/overlay.jpg` (`$BP` is the factory's Python with `bpy`). In less than a minute you
    have a `.blend` with every piece at its place and its size, named by its id, with the holes cut and the printing on it, and a
    picture that lies over the maker's own. Use it as the starting scene, and run the overlay again while you model.
 4. Move the packet: `git mv device-dossiers/packets/<id> device-dossiers/<id>`.
 5. From `studio/`, make the first automatic build: `bash factory/build.sh <id>`. The Blender factory reads `dossier.json` as it
-   is and writes a GLB for every packet here. The generic factory does not know the special shapes of a unit yet, so its last check
-   may still stop the script after the GLB is written: on the label of a generic jog wheel ("thin overlay on Machined record"), and
-   on turntable shapes that are drawn only for units named in `turntable_io.py` and `arms.py`. Those messages go away as you model
-   the unit; they are not faults in the packet.
+   is and writes a GLB. The generic factory does not know the special shapes of a unit yet, so a check may stop the script. The last
+   column of `INDEX.md` says what to expect: most stops are the label check on a generic jog wheel ("thin overlay on Machined
+   record"), after the GLB is written. A turntable stops at pieces that are drawn only for units named in `turntable_io.py` and
+   `arms.py`. Those messages go away as you model the unit; they are not faults in the packet.
 6. Model the pieces in `parts.json` one by one. Use `profile` for the side outline and `build` for the order of the steps, then
    follow `../../studio/AGENTS.md` for lettering, views and review.
 7. Continue with "Adding another measured preset" in `../../studio/V3-PLAN.md`. `node device-dossiers/packets/tools/studio_check.mjs
    studio device-dossiers/<id>` prints the row for `studio/catalog/inventory.json`.
+
+## What the first factory build leaves out
+
+The generic factory reads every `dossier.json` here, but it does not know every word in it yet. `tools/kit/assemble.py` draws all of
+these, so compare with its picture, and copy its drawing code when you add one of them to `ink.py`.
+
+- Printing on the top: `printed_path` (a stroke that bends; `printed_line` is always one straight bar that fills its rectangle),
+  `printed_lines`, `printed_dots`, `printed_ticks`, `printed_arc` with `arcs`, `printed_arc_text`, `printed_icon` with `outline` or
+  `outlines`, `printed_pattern` and `recess_ring`. They all carry their points, radii and widths in mm.
+- A round control without its own `scale` gets the factory's generic ring of ticks. The measured ring of the unit is in the prints,
+  so switch the generic one off for the unit.
+- Faces that lean by themselves (a raised screen, a sloped connector bay, a tilted fader panel). `assembly.json` lists them under
+  `faces`: `origin_mm`, `u_axis`, `v_axis` and `normal` in unit coordinates, `tilt_deg` and `size_uv_mm`. A piece or a print on such a
+  face has `on` with the name of the face and `uv`, its place in the plane of the face. Its `x`, `y`, `z` are the same place in unit
+  coordinates. A top face that slopes as a whole is `engine.top_tilt` or `body.top_profile` in `dossier.json`.
+- A round key with lettering lower than about 0.7 mm stops the last check with "thin overlay". The GLB is there already.
+- `mill.py` stops when touching keys (a cursor cross, for example) cut an island out of the drill plate, because it wants one solid.
+  `forge.py` builds the unit without that step. The true outlines of such keys are in `parts.json` under `look.outline_xy`.
 
 ## Files
 

@@ -1,7 +1,8 @@
 """Write INDEX.md and index.json: one line per packet, read from the packets themselves.
 
-  python3 -I device-dossiers/packets/tools/index.py
+python3 -I device-dossiers/packets/tools/index.py
 """
+
 import json
 from collections import Counter
 from pathlib import Path
@@ -36,10 +37,13 @@ def row(folder):
     faces = [dossier.get(f + "_panel") or {} for f in ("top", "front", "rear", "left", "right")]
     tests = [c.get("test_mm") or c.get("solve_mm") for c in cameras if c.get("test_mm") or c.get("solve_mm")]
     who = dossier["identity"]
+    brand, model = who.get("brand") or "", who.get("model") or ""
+    if model.lower().startswith(brand.lower() + " "):
+        model = model[len(brand) + 1 :]
     return {
         "id": folder.name,
-        "brand": who.get("brand"),
-        "model": who.get("model"),
+        "brand": brand,
+        "model": model,
         "category": who.get("category"),
         "status": who.get("status"),
         "size_mm": dossier["top_panel"].get("size_mm"),
@@ -68,26 +72,43 @@ def shared(folders):
 
 def main():
     rows = [row(p.parent) for p in sorted(PACKETS.glob("*/assembly.json"))]
+    # checks.json: every packet was put together from its pieces and built once by the factory, without a change by hand
+    checks = read(PACKETS, "checks.json") if (PACKETS / "checks.json").exists() else {}
+    for r in rows:
+        r["first_factory_build"] = checks.get(r["id"], {}).get("first_factory_build")
     (PACKETS / "index.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    head = "| Packet | Unit | Pieces / placed | Controls | Numbers measured / estimated | Pictures (real photos) | Camera check | Gaps |"
+    head = (
+        "| Packet | Unit | Pieces / placed | Controls | Numbers measured / estimated | Pictures (real photos) | Camera check | Gaps "
+        "| First factory build |"
+    )
     lines = [
         "# Packets",
         "",
         f"{len(rows)} devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.",
         "Camera check: the largest error of the packet drawn over the maker's own angled pictures.",
+        "First factory build: what `bash factory/build.sh <id>` does with the untouched packet (step 5 in `README.md`).",
         "",
         head,
         "|" + " --- |" * (head.count("|") - 1),
     ]
     for r in rows:
-        error = f"{r['cameras']} pictures, {r['camera_error_mm']:.2f} mm" if r["camera_error_mm"] else "none"
+        error = f"{r['cameras']} pictures" if r["cameras"] else "none"
+        if r["camera_error_mm"]:
+            error += f", {r['camera_error_mm']:.2f} mm"
         lines.append(
             f"| [{r['id']}]({r['id']}/MODEL-BRIEF.md) | {r['brand']} {r['model']} | {r['pieces']} / {r['placed']} | {r['controls']} "
-            f"| {r['numbers_measured']} / {r['numbers_estimated']} | {r['pictures']} ({r['real_photos']}) | {error} | {r['gaps']} |"
+            f"| {r['numbers_measured']} / {r['numbers_estimated']} | {r['pictures']} ({r['real_photos']}) | {error} | {r['gaps']} "
+            f"| {r['first_factory_build'] or 'not tried'} |"
         )
     same = shared([PACKETS / r["id"] for r in rows])
     if same:
-        lines += ["", "## Pieces that several units share", "", "The maker's part number is the same, so model the piece once.", ""]
+        lines += [
+            "",
+            "## Pieces that several units share",
+            "",
+            "The maker's part number is the same, so model the piece once.",
+            "",
+        ]
         lines += ["| Part number | Piece | Units |", "| --- | --- | --- |"]
         lines += [f"| {n} | {u[0][2]} | {', '.join(f'{d} (`{p}`)' for d, p, _ in u)} |" for n, u in same.items()]
     (PACKETS / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

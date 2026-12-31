@@ -7,10 +7,12 @@
         for a front or rear face: top-left, top-right, bottom-right, bottom-left. Size: the face in mm.
         Clean straight-on render: camera.py box prints the box; its four corners are the corners. --pad: mm kept round it (more
         on a rear picture of a unit with tall parts, such as a tonearm).
-  pic.py wall <packet folder> <picture> <cam.json> <out.png> --face front|rear|left|right|top [--level mm] [--ppmm 8] [--pad 6]
+  pic.py wall <packet folder> <picture> <cam.json> <out.png> --face front|rear|left|right|top|bottom [--level mm] [--draft deg] [--ppmm 8] [--pad 6]
         the same from an angled picture whose camera is solved: lays any side of the unit flat, so its printing, sockets, slots
         and screws can be read. --level: a plane that lies so many mm outside the wall (minus = inside). Then use grid, snap and
-        show on it as usual; height and mirroring are set by themselves.
+        show on it as usual; height and mirroring are set by themselves. --draft: a wall that leans inward by so many degrees on
+        its way up; level then counts at its lower edge, and the heights you read are still true heights above the desk.
+        A sloping top is laid out in plan, bend by bend.
   pic.py grid <flat.png> <out.jpg> [--at x,y --span mm] [--step 5] [--up H] [--mirror]
         a close-up with a mm ruler. Read a rough x, y, width and depth of every piece off it (1 mm is good enough).
   pic.py snap <flat.png> <guesses.json> <out.json> [--overlay out.jpg] [--search 1.6] [--up H] [--mirror]
@@ -32,6 +34,7 @@ import numpy as np, cv2
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from camera import read, opt
+from slope import Top
 
 
 def info(p):
@@ -96,6 +99,9 @@ def wall(a):
     W, D = dossier["top_panel"]["size_mm"]
     shell = dossier["body"]["measured"]
     foot, H = (float((shell.get(n) or {}).get("v") or 0) for n in ("body_bottom_above_desk_mm", "top_face_above_desk_mm"))
+    surface, lean = Top.of(dossier), math.tan(math.radians(float(opt(a, "--draft", 0))))
+    H = dict(front=surface.z(D), rear=surface.z(0)).get(face, max(z for _, z in surface.line))
+    out = lambda v: level - (H - v - foot) * lean  # how far outside the nominal wall, at v mm below its upper edge
     s = im.shape[1] / cam["frame"][0]
     R, C = np.array(cam["rotation"]), np.array(cam["camera_position_mm"])
 
@@ -103,16 +109,19 @@ def wall(a):
         q = R @ (np.array([x - W / 2, D / 2 - y, z]) - C)
         return [s * (cam["focal_px"] * q[i] / q[2] + cam["centre_px"][i]) for i in (0, 1)]
 
-    seen = dict(front=C[1] < -D / 2, rear=C[1] > D / 2, left=C[0] < -W / 2, right=C[0] > W / 2, top=C[2] > H)[face]
+    seen = dict(front=C[1] < -D / 2, rear=C[1] > D / 2, left=C[0] < -W / 2, right=C[0] > W / 2, top=C[2] > H, bottom=C[2] < 0)[
+        face
+    ]
     if not seen:
         raise SystemExit(f"this camera does not see the {face}")
-    across, tall = (W if face in ("front", "rear", "top") else D), (D if face == "top" else H - foot)
+    across, tall = (D if face in ("left", "right") else W), (D if face in ("top", "bottom") else H - foot)
     at = dict(
-        front=lambda u, v: (u, D + level, H - v),
-        rear=lambda u, v: (W - u, -level, H - v),
-        left=lambda u, v: (-level, u, H - v),
-        right=lambda u, v: (W + level, D - u, H - v),
-        top=lambda u, v: (u, v, H + level),
+        front=lambda u, v: (u, D + out(v), H - v),
+        rear=lambda u, v: (W - u, -out(v), H - v),
+        left=lambda u, v: (-out(v), u, H - v),
+        right=lambda u, v: (W + out(v), D - u, H - v),
+        top=lambda u, v: surface.up(u, v, level),
+        bottom=lambda u, v: (W - u, v, foot - level),  # turned over with the rear edge still away from you
     )[face]
     pad = float(opt(a, "--pad", 6))
     corners = [(-pad, -pad), (across + pad, -pad), (across + pad, tall + pad), (-pad, tall + pad)]
@@ -124,13 +133,28 @@ def wall(a):
     M = cv2.getPerspectiveTransform(there, here)
     if im.ndim == 3 and im.shape[2] == 4:
         im = im[..., :3]
-    o = cv2.warpPerspective(
-        im, M, (round((across + 2 * pad) * k), round((tall + 2 * pad) * k)), flags=cv2.INTER_CUBIC, borderValue=(255, 255, 255)
-    )
+    wide, high = round((across + 2 * pad) * k), round((tall + 2 * pad) * k)
+    if face == "top" and not surface.level:  # not one plane: follow the bends, place by place
+        nu, nv = int(wide / k / 4) + 2, int(high / k / 0.5) + 2
+        U, V = np.linspace(-pad, wide / k - pad, nu), np.linspace(-pad, high / k - pad, nv)
+        there = np.array([[px(*at(u, v)) for u in U] for v in V], np.float32)
+        gx = ((np.arange(wide) + 0.0) / k * (nu - 1) / (wide / k)).astype(np.float32)
+        gy = ((np.arange(high) + 0.0) / k * (nv - 1) / (high / k)).astype(np.float32)
+        gx, gy = np.meshgrid(gx, gy)
+        o = cv2.remap(
+            im,
+            cv2.remap(there[..., 0], gx, gy, cv2.INTER_LINEAR),
+            cv2.remap(there[..., 1], gx, gy, cv2.INTER_LINEAR),
+            cv2.INTER_CUBIC,
+            borderValue=(255, 255, 255),
+        )
+    else:
+        o = cv2.warpPerspective(im, M, (wide, high), flags=cv2.INTER_CUBIC, borderValue=(255, 255, 255))
     cv2.imwrite(a[3], o)
     facts = dict(picture=os.path.basename(a[1]), face=face, size_mm=[across, tall], px_per_mm=k, pad_mm=pad, to_flat=M.tolist())
-    if face != "top":
-        facts.update(up=foot, mirror=face in ("rear", "right"))
+    if face not in ("top", "bottom"):
+        facts.update(up=foot)
+    facts.update(mirror=face in ("rear", "right", "bottom"))
     json.dump(facts, open(a[3] + ".json", "w"), indent=1)
     print(
         f"{a[3]}: the {face} laid flat, {o.shape[1]} x {o.shape[0]}, {k:.1f} px/mm; the picture itself has {side:.2f} px/mm across and {rise:.2f} up"
@@ -245,8 +269,10 @@ def show(a):
                 cv2.circle(im, pt(*q), int(f["dot_mm"] / 2 * k * z) + 1, pink, 1, cv2.LINE_AA)
         elif t == "printed_arc" and f.get("centre"):
             [arc(f["centre"], f.get("r_outer") or f["r_inner"], q["a0"], q["a1"], pink) for q in f["arcs"]]
-        elif t == "printed_lines" and f.get("points"):
-            cv2.polylines(im, [np.array([pt(*q) for q in f["points"]], np.int32)], False, pink, 1, cv2.LINE_AA)
+        elif t in ("printed_lines", "printed_line", "printed_path") and f.get("points"):
+            P4 = [[q[:2], q[2:]] for q in f["points"] if len(q) == 4] or [f["points"]]  # strokes of 4 numbers, or one long stroke
+            for stroke in P4:
+                cv2.polylines(im, [np.array([pt(*q) for q in stroke], np.int32)], False, pink, 1, cv2.LINE_AA)
         elif f.get("dia"):
             r = f["rect"]
             cv2.circle(im, pt((r[0] + r[2]) / 2, (r[1] + r[3]) / 2), int(f["dia"] / 2 * k * z), pink, 1, cv2.LINE_AA)

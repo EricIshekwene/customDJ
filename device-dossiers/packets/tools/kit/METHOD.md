@@ -1,7 +1,7 @@
 # How a packet is measured
 
 Install `requirements.txt` in its own Python environment. `$K` is `python3 -I` with this folder, `$R` the private raw folder of the
-device, outside git. Set `MEASURE_KIT` to this folder and `RAW` to `$R` before you run a `packet.py`.
+device, outside git. Set `RAW` to `$R`, or `RAW_ROOT` to the folder above it, before you run a `packet.py`.
 
 `K="python3 -I <kit>"`, `R=<private raw folder of the device>`, packet folder
 `<packet>/`. Every tool prints its use when called without arguments.
@@ -16,15 +16,32 @@ teardown or repair, spare knob / fader cap / pads, used for sale, decksaver or s
   page, archive page. `$K/fetch.py pics $R <page url>` lists the picture links on a page, `get $R photo <urls> --page <page>` saves.
 - **Straight-on pictures**: `https://serato.com/dj/hardware/<slug>` and
   `https://virtualdj.com/manuals/hardware/<maker>/<model>/layout.html` (also /layout/deck.html, mixer.html, frontrear.html).
-- **Thomann** has its own studio photos of most units it sells or sold, often every side **including the bottom**. Search
-  `thomann <model>`, read the `www.thomann.de/be/<name>.htm` page with WebFetch ("list every product picture URL exactly as written"),
-  and give the links to `fetch.py get`: it takes the 800 px originals from images.static-thomann.de by itself.
+  Pioneer DJ and AlphaTheta: `$K/fetch.py diagram $R <model>` gets the maker's own one out of the rekordbox hardware diagram (49 units, up to 5,500 px, without the numbers).
+  A photo under the labels of any other PDF: `$K/vec.py pictures <pdf> <page> <out.jpg>`.
+- **Thomann** (open site) has its own studio photos of most units it sells or sold, often every side **including the bottom**, and since 21:02 UTC at
+  **3,000 to 5,500 px**: good enough to measure from. Search `thomann <model>`; the product page is worth one of your WebFetch calls ("list every
+  product picture URL exactly as written"). Give the links to `fetch.py get`: it takes the 3,000 px original by itself. You already have 800 px copies?
+  `$K/fetch.py bigger $R` fetches the big one of each, labels kept. If Thomann shows a bot check, stop there for good.
+- **Search and used units with one command each (new, 22:00 UTC).** `$K/fetch.py search <model>` asks 17 shops, second-hand shops, magazines and archives with their own
+  search page, in 5 seconds, and lists the pages about your device. It costs no WebSearch call: all groups share one limit there, and when WebSearch answers
+  "rate limited", wait a few minutes instead of asking again and again. `$K/fetch.py used $R <model>` fetches the photos of a used unit: often 10 to 20 per listing,
+  1,280 to 1,600 px, **front, rear, both ends, straight from below, close-ups, accessories, box**. Look at them (`pic.py sheet`), label them, and measure the underside
+  and the ends from them. A side is missing? Take another listing: `$K/fetch.py used $R <listing address>`. Try spellings: `DDJ-SB3`, `DDJSB3`.
+- **Used units** show the ends, the bottom, screws and wear. Yahoo Auctions Japan answers our tool as well: `$K/fetch.py pics $R
+  "https://auctions.yahoo.co.jp/jp/auction/<number>"` lists the 5 to 20 photos of a listing, `https://auctions.yahoo.co.jp/search/search?p=<model>` finds
+  listings. One search and three listings per device, a few seconds apart, and stop when it says 表示できません. The pages of eBay and Reverb turn the
+  tool away, but their pictures can be fetched (i.ebayimg.com, rvb-img.reverb.com): take picture links from a web search.
 - **Real photos**: reviews, shops, teardown and repair threads, used listings (these show the bottom, the ends and wear), FCC
   filings (fccid.io: inside and outside photos of anything with radio).
-- **Every piece on its own**: `SPARES.md` links 127 of the devices to spare part shops that show single knobs, keys, caps,
-  pads, sockets and screws with the maker's part number. Read your device's pages with WebFetch and add each picture with `P.spare`.
-- A page that cannot be opened from here can often still be read with WebFetch: ask it for "every image URL with its caption". Save
-  each link with `$K/fetch.py found $R <picture url> --page <page> --view <v> --real yes|no|unknown --shows "..."`.
+- **Exploded view and every piece on its own**: `$K/fetch.py spares <id>` prints the maker's exploded view with the parts list (39 devices) and the
+  picture and part number of every spare on sale (73 units). Sister units help too: `spares ddj-s` shows all of them. Start from the exploded view: it
+  is the list of pieces and the build order. `SPARES.md` has the other shops. Add each picture with `P.spare`.
+- **The underside** gets its own look: feet, screws, vents, label, and whether the bottom is a plate of its own. One photo from below is enough:
+  `$K/pic.py straight` with the four corners of the flat underside, then `$K/pic.py grid ... --mirror`; or solve a camera and use `$K/pic.py wall ...
+  --face bottom`, which shows unit coordinates on the grid. A separate bottom plate: `bottom_opening_w` and `bottom_opening_d` in `dims` of the case
+  open the case from below, and the plate is a piece of its own (worked example: `pioneer-dj-ddj-sb3`).
+- A page or picture on a site that turns us away: save only the link, `$K/fetch.py found $R <picture or page url> --page <page where you saw it>
+  --view <v> --real yes|no|unknown --shows "..."`. See "Open sites and WebFetch" above.
 
 Look at the pictures (put several on one sheet), then label them:
 `$K/fetch.py label $R <part of file name> --view top|front|rear|left|right|bottom|angle|detail|inside --real yes|no --shows "..."`.
@@ -51,7 +68,8 @@ pictures**. When two sources disagree: a front or rear drawing is usually drawn 
 `$K/vec.py read $R/manual/x.pdf <page> $R/work/top.json --clip x0,y0,x1,y1 --width-mm 482.6` turns one into shapes in mm (front and
 rear: add `--origin-bottom`, rear also `--mirror`, `--z0 <foot height>` when the outline stops above the feet);
 `$K/vec.py show $R/work/top.json $R/work/top.png --box x0,y0,x1,y1 --ids` draws them with their ids. A drawing is usable when its width
-and depth agree with the published size within 1 %. A key often has two outlines: the outer one is the opening, the inner one is the
+and depth agree with the published size within 1 %. Many guides squeeze a drawing in one direction by 0.5 to 1.9 %: add `--round`, which
+measures it on the drawn circles and corrects it. A key often has two outlines: the outer one is the opening, the inner one is the
 key, sometimes only its printed top. In front views the first row hides what is behind it.
 
 **With pictures only:** `$K/camera.py box <picture>` finds the outline of a clean straight-on picture;
@@ -77,6 +95,13 @@ Copy `template_packet.py` to `<packet>/tools/packet.py` and fill it in (example 
   on** (0 = the top face for a knob, key, cap or jog). Only the case outline counts from the desk, with x from the left edge.
 - The size of a socket is the socket itself; the hole, recess or ring round it goes in `recess_dia` or `dims`. Nothing on a wall may touch.
 - A screw, or any `P.place` piece that does not point up, needs `face='rear'` (front, left, right, bottom).
+- A panel that slopes (higher at the back than at the front, or in steps): write `P.slope([(y, height), ...], 'SRC')` before `P.body`. Every place is
+  then given flat on the panel and the kit works out the height. Read the slope from a side picture or a side drawing.
+- A raised screen, display housing or bay that leans by itself: `P.plane('screen', ...)` once, then `on='screen'` with every key, glass, screw and print on it
+  (`SHAPES.md`, "Faces that lean by themselves"). Its prints and keys then lie on that face in the Blender check too.
+- A panel, grille or cheek that fills a whole wall is a case piece: `P.place(..., face='left')`, never `P.put`. The studio refuses controls that
+  come closer than 2.5 mm to the end of a wall.
+- Words on two lines are one label (`TRACK` over `MIX`): two `P.text` lines with the control's own label are joined by the kit.
 - A top plate that is let into the case: give the plate its real size, and the case `pocket_w`, `pocket_d`, `pocket_depth` and the dark gap.
 - A jog that stands in a hole of the cover needs `opening_dia` in its `dims`. Say for every wall panel whether it is raised or sunk.
 - Say how a lit key looks when it is off (often light grey or clear) as well as its light.
@@ -140,12 +165,11 @@ Copy `packets/pioneer-dj-plx-500/tools/packet.py`. What was special there:
   Old RANE units: `www.ranecommercial.com/legacy/olddj.html`.
 - **Native Instruments**: product pages and `docs.native-instruments.com`. **Hercules**: `ts.hercules.com` has manuals and pictures.
 - **Allen & Heath, Reloop, Roland, Technics, Korg, Behringer**: manuals on the maker's own site.
-- Exploded views by WebFetch: `instrumentalparts.com/content/pdf/`, `pliki.elektroda.pl`. Single pieces, device by device: `SPARES.md`.
+- Exploded views: `instrumentalparts.com/content/pdf/` (open). Single pieces, device by device: `SPARES.md`.
 - **Behringer**: the product page has one picture per side (Top, Left, Right, Rear) on cdn-media.empowertribe.com. **Novation**: 2,400 px top,
   front, rear and bottom pictures on the product page (cdn11.bigcommerce.com). **Omnitronic**: `steinigke.de`, pictures up to 7,640 px. **Used
   units**: reverb.com (rvb-img.reverb.com) and ebay.com (i.ebayimg.com, `s-l1600.jpg` is the large size) show real wear, ends and bottoms.
-  auctions.yahoo.co.jp keeps closed auctions with about ten photos per unit: search the model name with the word 中古 and read the page with
-  WebFetch.
-  Try `fetch.py get`; where a host is still closed the link is kept.
-- Refused from here (keep links only): support.alphatheta.com, support.pioneerdj.com, elektrotanya.com, www.native-instruments.com,
-  www.hercules.com, www.manualslib.com, manualzz.com, www.thomann.de. The hosts that are open are listed in `HOSTS.md`.
+  The picture hosts of eBay, Reverb and Yahoo Auctions Japan answer; the pages of eBay and Reverb do not.
+  Try `fetch.py get` once; where a site refuses, the link is kept.
+- These sites turn `fetch.py` away themselves: support.alphatheta.com, support.pioneerdj.com, elektrotanya.com,
+  www.native-instruments.com, www.hercules.com, www.manualslib.com, manualzz.com. Keep the links and go on. `HOSTS.md` lists the good sites by kind.
