@@ -738,6 +738,8 @@ class Packet:
         c[ax], c[ay] = plain(it["a"]), plain(it["b"])
         if face == "rear":
             c["x_rear_view"] = round(float(s.W) - c["x"], 2)
+        if face != "top" and "dia" not in size and "hgt" not in size:  # on a wall the studio reads the height as hgt, not as d
+            size = {{"d": "hgt"}.get(k, "protrude" if k == "h" and "protrude" not in size else k): v for k, v in size.items()}
         c.update(plain(size))
         c.update({k: v for k, v in plain(p["look"]).items() if k != "type"})
         c.update(plain(kw))
