@@ -1,0 +1,3247 @@
+{
+ "schema": "parts/2.0",
+ "id": "hercules-djcontrol-jogvision",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: walls and floor",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 455.0, "c": "3p", "src": "LMQ", "tol": 0.5, "how": "also i Muso; the scale of all pictures"},
+    "d": {
+     "v": 255.7,
+     "c": "photo",
+     "src": "FLAT",
+     "tol": 0.5,
+     "how": "straight-on render with the width set to 455; the round jog plate is round on the retail photos at this depth"
+    },
+    "h": {"v": 31.55, "c": "photo", "src": "FRONT+REAR", "tol": 0.4, "how": "floor to the underside of the top cover"}
+   },
+   "dims": {
+    "recess_wall_y": {"v": 243.15, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "front wall under the mixer"},
+    "recess_left_x": {"v": 121.5, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "the deck front ends here"},
+    "recess_left_x_in": {"v": 139.5, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "the slanted side meets the recessed wall"},
+    "recess_right_x_in": {"v": 315.5, "c": "photo", "src": "FLAT", "tol": 0.4},
+    "recess_right_x": {"v": 333.5, "c": "photo", "src": "FLAT", "tol": 0.4},
+    "corner_r": {"v": 3.0, "c": "photo", "src": "FLAT", "tol": 0.7},
+    "wall_thickness": {"v": 2.4, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"},
+    "bottom_seam_above_case_bottom": {"v": 2.75, "c": "photo", "src": "ANGLE+FRONT+REAR", "tol": 0.25, "how": "dark line round all walls: above it the wall, below it the edge of the bottom shell"},
+    "bottom_seam_h": {"v": 0.4, "c": "photo", "src": "ANGLE", "tol": 0.15, "how": "dark line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the case, 3.2 above the desk",
+    "c": "photo",
+    "src": "FLAT+FRONT+REAR+ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [-224.5, -127.85], [224.5, -127.85], [226.6, -126.95], [227.5, -124.85], [227.5, 124.85], [226.6, 126.95], [224.5, 127.85], [106.0, 127.85], [102.0, 126.55],
+       [93.4, 117.75], [88.0, 115.3], [-88.0, 115.3], [-93.4, 117.75], [-102.0, 126.55], [-106.0, 127.85], [-224.5, 127.85], [-226.6, 126.95], [-227.5, 124.85],
+       [-227.5, -124.85], [-226.6, -126.95]
+      ],
+      "holes": [
+       [
+        [-222.1, -125.45], [222.1, -125.45], [224.2, -124.55], [225.1, -122.45], [225.1, 122.45], [224.2, 124.55], [222.1, 125.45], [106.96, 125.45], [102.96, 124.15],
+        [94.36, 115.35], [88.0, 112.9], [-88.0, 112.9], [-94.36, 115.35], [-102.96, 124.15], [-106.96, 125.45], [-222.1, 125.45], [-224.2, 124.55], [-225.1, 122.45],
+        [-225.1, -122.45], [-224.2, -124.55]
+       ]
+      ],
+      "h": 2.55
+     },
+     {
+      "xy": [
+       [-224.1, -127.45], [224.1, -127.45], [226.2, -126.55], [227.1, -124.45], [227.1, 124.45], [226.2, 126.55], [224.1, 127.45], [106.16, 127.45], [102.16, 126.15],
+       [93.56, 117.35], [88.0, 114.9], [-88.0, 114.9], [-93.56, 117.35], [-102.16, 126.15], [-106.16, 127.45], [-224.1, 127.45], [-226.2, 126.55], [-227.1, 124.45],
+       [-227.1, -124.45], [-226.2, -126.55]
+      ],
+      "holes": [
+       [
+        [-222.1, -125.45], [222.1, -125.45], [224.2, -124.55], [225.1, -122.45], [225.1, 122.45], [224.2, 124.55], [222.1, 125.45], [106.96, 125.45], [102.96, 124.15],
+        [94.36, 115.35], [88.0, 112.9], [-88.0, 112.9], [-94.36, 115.35], [-102.96, 124.15], [-106.96, 125.45], [-222.1, 125.45], [-224.2, 124.55], [-225.1, 122.45],
+        [-225.1, -122.45], [-224.2, -124.55]
+       ]
+      ],
+      "h": 0.4,
+      "at": [0, 0, 2.55],
+      "colour": "#050506"
+     },
+     {
+      "xy": [
+       [-224.5, -127.85], [224.5, -127.85], [226.6, -126.95], [227.5, -124.85], [227.5, 124.85], [226.6, 126.95], [224.5, 127.85], [106.0, 127.85], [102.0, 126.55],
+       [93.4, 117.75], [88.0, 115.3], [-88.0, 115.3], [-93.4, 117.75], [-102.0, 126.55], [-106.0, 127.85], [-224.5, 127.85], [-226.6, 126.95], [-227.5, 124.85],
+       [-227.5, -124.85], [-226.6, -126.95]
+      ],
+      "holes": [
+       [
+        [-222.1, -125.45], [222.1, -125.45], [224.2, -124.55], [225.1, -122.45], [225.1, 122.45], [224.2, 124.55], [222.1, 125.45], [106.96, 125.45], [102.96, 124.15],
+        [94.36, 115.35], [88.0, 112.9], [-88.0, 112.9], [-94.36, 115.35], [-102.96, 124.15], [-106.96, 125.45], [-222.1, 125.45], [-224.2, 124.55], [-225.1, 122.45],
+        [-225.1, -122.45], [-224.2, -124.55]
+       ]
+      ],
+      "h": 28.6,
+      "at": [0, 0, 2.95]
+     },
+     {
+      "xy": [
+       [-223.5, -126.85], [223.5, -126.85], [225.6, -125.95], [226.5, -123.85], [226.5, 123.85], [225.6, 125.95], [223.5, 126.85], [106.4, 126.85], [102.4, 125.55],
+       [93.8, 116.75], [88.0, 114.3], [-88.0, 114.3], [-93.8, 116.75], [-102.4, 125.55], [-106.4, 126.85], [-223.5, 126.85], [-225.6, 125.95], [-226.5, 123.85],
+       [-226.5, -123.85], [-225.6, -125.95]
+      ],
+      "h": 2.2,
+      "at": [0, 0, 0.05]
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#18181a",
+   "finish": "satin black with a fine grain",
+   "detail": [
+    "Upright walls, corners rounded about 3 mm. Under the mixer the front steps back 12.5 mm; both sides of the step run slanted with soft bends.",
+    "A thin dark line runs round all walls 2.75 mm above the lower edge: there the bottom shell meets the walls.",
+    "Maker lettering on both ends, on both deck fronts and on the rear: leave these zones blank."
+   ],
+   "references": [
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "right end, front corner and bottom seam",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "outline from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "front with the step",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "rear",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Pull the outline (first entry of profile.solids) up, hollow it.", "Cut the thin line 2.75 mm above the lower edge.", "Round the long upper edge about 0.5 mm."],
+   "unknown": ["the whole underside: screws, vents, label", "wall thickness", "how the shells are joined"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: brushed face of both decks",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 455.0, "c": "3p", "src": "LMQ", "tol": 0.5, "how": "also i Muso; the scale of all pictures"},
+    "d": {"v": 243.15, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "up to the recessed front wall; the two deck fronts go on with deck_front_left and _right"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a moulded cover"}
+   },
+   "dims": {
+    "groove_x_left": {"v": 168.9, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "groove_x_right": {"v": 286.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "groove_w": {"v": 1.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "dark groove between deck and mixer"},
+    "groove_depth": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "black to the bottom on the photos"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic with a brushed metal look (est)",
+   "colour": "#1f1f21",
+   "finish": "brushed from left to right, satin black",
+   "detail": [
+    "One face with the two deck fronts: model top_cover, deck_front_left and deck_front_right as ONE plate with the outline of the case; the packet only parts them so that the openings can be cut.",
+    "It reaches the outer edge of the case; its edge is rounded a little.",
+    "Two grooves 1.4 mm wide part the decks from the raised mixer face."
+   ],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "whole face",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "brushed finish and groove close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "brushed finish",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": [
+    "Plate with the outline of the case, 2 mm thick.",
+    "Cut the openings of all deck keys, pads, lights, slots and jogs.",
+    "Brushed normal map with long lines from left to right, roughness 0.35 to 0.45.",
+    "Cut the two grooves."
+   ],
+   "unknown": ["true thickness", "whether it is a metal sheet or a film on plastic"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "deck_front_left",
+   "name": "Front end of the left deck face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 139.5, "c": "photo", "src": "FLAT", "tol": 0.4},
+    "d": {"v": 12.55, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "as the cover"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the cover",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-69.75, -9.24], [-69.52, -8.09], [-68.87, -7.11], [-67.9, -6.46], [-66.75, -6.23], [69.75, -6.3], [64.35, -3.8], [55.75, 5.0], [51.75, 6.3], [-66.75, 6.3],
+       [-68.85, 5.4], [-69.75, 3.3]
+      ],
+      "h": 2.0
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "as top_cover",
+   "colour": "#1f1f21",
+   "finish": "brushed, satin black",
+   "detail": ["Part of the one top face, see top_cover."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "left one",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "right one",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Join it with top_cover, no seam."],
+   "used_for": ["deck_front.left"]
+  },
+  {
+   "id": "deck_front_right",
+   "name": "Front end of the right deck face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 139.5, "c": "photo", "src": "FLAT", "tol": 0.4},
+    "d": {"v": 12.55, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "as the cover"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the cover",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [69.75, 3.3], [68.85, 5.4], [66.75, 6.3], [-51.75, 6.3], [-55.75, 5.0], [-64.35, -3.8], [-69.75, -6.3], [66.75, -6.23], [67.9, -6.46], [68.87, -7.11], [69.52, -8.09],
+       [69.75, -9.24]
+      ],
+      "h": 2.0
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "as top_cover",
+   "colour": "#1f1f21",
+   "finish": "brushed, satin black",
+   "detail": ["Part of the one top face, see top_cover."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "left one",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "right one",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Join it with top_cover, no seam."],
+   "used_for": ["deck_front.right"]
+  },
+  {
+   "id": "mixer_face",
+   "name": "Raised mixer face with soft shoulders",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 115.8, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "groove to groove"},
+    "d": {"v": 243.15, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 2.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.2, "how": "two solved renders; 2.18 on the four retail photos"}
+   },
+   "dims": {
+    "flat_w": {"v": 97.0, "c": "photo", "src": "FLAT", "tol": 1.5, "how": "between the shoulders"},
+    "shoulder_w": {"v": 9.4, "c": "photo", "src": "FRONT+FLAT", "tol": 1.0, "how": "soft S-shaped slope on both sides"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "deck face",
+    "c": "photo",
+    "src": "FLAT+ANGLE+FRONT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [
+       [-57.9, 0], [57.9, 0], [55.5, 0.35], [53.0, 0.95], [50.5, 1.65], [49.0, 1.93], [47.5, 2.0], [-47.5, 2.0], [-49.0, 1.93], [-50.5, 1.65], [-53.0, 0.95], [-55.5, 0.35]
+      ],
+      "d": 243.1
+     },
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [-32.25, 7.77, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [-10.85, 7.77, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [10.7, 7.77, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [32.25, 7.77, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [-10.85, 51.67, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [10.7, 51.67, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [-10.85, 70.12, -3], "cut": true},
+     {"box": [14.3, 11.4, 8], "r": 0.4, "at": [10.7, 70.12, -3], "cut": true},
+     {"box": [2.75, 52.7, 8], "r": 0.4, "at": [-34.62, 48.33, -3], "cut": true},
+     {"box": [2.75, 52.7, 8], "r": 0.4, "at": [34.67, 48.33, -3], "cut": true},
+     {"box": [41.2, 2.7, 8], "r": 0.4, "at": [0.1, 96.17, -3], "cut": true},
+     {"box": [20.2, 9.1, 8], "r": 0.8, "at": [0.1, -103.75, -3], "cut": true},
+     {"box": [5.35, 3.35, 8], "r": 0.15, "at": [-35.5, -103.88, -3], "cut": true},
+     {"box": [5.35, 3.35, 8], "r": 0.15, "at": [-27.53, -103.88, -3], "cut": true},
+     {"box": [5.35, 3.35, 8], "r": 0.15, "at": [-19.5, -103.88, -3], "cut": true},
+     {"box": [5.35, 3.35, 8], "r": 0.15, "at": [19.5, -103.88, -3], "cut": true},
+     {"box": [5.35, 3.35, 8], "r": 0.15, "at": [27.5, -103.88, -3], "cut": true},
+     {"box": [5.35, 3.35, 8], "r": 0.15, "at": [35.5, -103.88, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [-13.0, 29.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [-13.0, 35.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [-4.33, 29.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [-4.33, 35.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [4.32, 29.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [4.32, 35.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [13.0, 29.02, -3], "cut": true},
+     {"box": [5.3, 3.3, 8], "r": 0.15, "at": [13.0, 35.02, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [-47.07, 25.87, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [-47.07, 34.79, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [-47.07, 43.83, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [-47.07, 52.83, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [-47.07, 61.83, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [-47.07, 70.73, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [47.07, 25.87, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [47.07, 34.79, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [47.07, 43.83, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [47.07, 52.83, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [47.07, 61.83, -3], "cut": true},
+     {"box": [2.8, 8.0, 8], "r": 0.15, "at": [47.07, 70.73, -3], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "as top_cover",
+   "colour": "#232325",
+   "finish": "brushed from left to right; the shoulders catch a soft wavy band of light",
+   "detail": [
+    "The mixer stands 2 mm higher than the decks. At both sides it swings down in a soft S over about 9 mm to the groove.",
+    "Seen from the front and the rear the wall under it follows the same line."
+   ],
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-angle/hercules-dj-control-jogvision-top-down-angle-xl.jpg",
+     "shows": "step and shoulders",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "left shoulder close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "shoulder at the rear edge",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "line of the shoulders",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Pull the shoulder outline along the depth.", "Cut the openings.", "Same brushed finish as the decks, run over the shoulders."],
+   "unknown": ["whether it is one piece with the decks"],
+   "used_for": ["mixer.face"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front socket panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 174.3, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "x 140.35 to 314.6"},
+    "hgt": {"v": 29.1, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "middle part; 27.2 at the ends"},
+    "h": {"v": 0.04, "c": "est", "src": null, "tol": 0.3, "how": "its face is level with the wall: only the dark line shows"}
+   },
+   "dims": {
+    "gap_w": {"v": 0.45, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "dark line round it"},
+    "top_below_deck_ends": {"v": 2.8, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "top_below_deck_middle": {"v": 0.9, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "bottom_below_deck": {"v": 30.0, "c": "photo", "src": "FRONT", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-87.41, 13.87], [87.41, 13.87], [87.41, -13.87], [54.66, -13.87], [47.64, -15.81], [-47.64, -15.81], [-54.66, -13.87], [-87.41, -13.87]],
+      "h": 0.02,
+      "colour": "#050506"
+     },
+     {"xy": [[-87.15, 13.6], [87.15, 13.6], [87.15, -13.6], [54.5, -13.6], [47.5, -15.5], [-47.5, -15.5], [-54.5, -13.6], [-87.15, -13.6]], "h": 0.04}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est)",
+   "colour": "#18181a",
+   "finish": "satin black like the wall",
+   "detail": ["A panel of its own in the recessed front wall; its upper edge follows the raised mixer face. Only a thin dark line parts it from the wall."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "panel with all sockets",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "the same on the retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat panel with that outline, thin dark gap round it."],
+   "unknown": ["how it is held"],
+   "used_for": ["front.panel"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear socket panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "x 2.4 to 452.6"},
+    "hgt": {"v": 30.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "middle part; 28.1 at the ends"},
+    "h": {"v": 0.04, "c": "est", "src": null, "tol": 0.3, "how": "its face is level with the wall: only the dark line shows"}
+   },
+   "dims": {
+    "gap_w": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark line round it"},
+    "top_below_deck_ends": {"v": 2.8, "c": "photo", "src": "REAR", "tol": 0.3},
+    "top_below_deck_middle": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.3},
+    "bottom_below_deck": {"v": 30.9, "c": "photo", "src": "REAR", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-225.34, 14.33], [225.34, 14.33], [225.34, -14.33], [54.58, -14.33], [47.57, -16.27], [-47.57, -16.27], [-54.58, -14.33], [-225.34, -14.33]],
+      "h": 0.02,
+      "colour": "#050506"
+     },
+     {"xy": [[-225.0, 14.05], [225.0, 14.05], [225.0, -14.05], [54.5, -14.05], [47.5, -15.95], [-47.5, -15.95], [-54.5, -14.05], [-225.0, -14.05]], "h": 0.04}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est)",
+   "colour": "#18181a",
+   "finish": "satin black like the wall",
+   "detail": ["Nearly as wide as the unit; its upper edge follows the raised mixer face."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "whole rear",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "the same on the retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    }
+   ],
+   "build": ["Flat panel with that outline, thin dark gap round it."],
+   "unknown": ["how it is held"],
+   "used_for": ["rear.panel"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 6,
+   "size": {
+    "dia": {"v": 31.5, "c": "photo", "src": "FRONT+REAR", "tol": 1.0, "how": "silhouette of the corner feet"},
+    "h": {"v": 3.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.4, "how": "case bottom to the lowest point of the feet"}
+   },
+   "profile": {"kind": "revolve", "base": "the desk", "c": "photo", "src": "FRONT+REAR", "tol": 0.6, "rz": [[0, 0], [13.6, 0], [14.6, 0.5], [15.75, 3.2], [0, 3.2]]},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#0d0d0e",
+   "finish": "matt",
+   "detail": ["Large low round foot, sides lean in toward the desk."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "corner feet and the middle foot under the front",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "corner feet and the middle foot from behind",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Low cone 31.5 mm wide at the case, 29 mm below, edge rounded."],
+   "unknown": ["its shape seen from below", "its distance from the front and rear edge (between 15 and 40 mm)", "whether there are one or two middle feet"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right", "foot_rear_middle", "foot_front_middle"]
+  },
+  {
+   "id": "knob_eq",
+   "name": "EQ knob with white pointer (TREBLE, MEDIUM, BASS)",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 15.7, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.4, "how": "skirt"},
+    "top_dia": {"v": 9.0, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.4, "how": "flat top"},
+    "h": {
+     "v": 18.1,
+     "c": "photo",
+     "src": "R_ANGLE+R_FRONT+R_REAR",
+     "tol": 0.3,
+     "how": "above the mixer face; the render shows a slightly bigger knob, 19.1 high with a skirt of 16.8"
+    }
+   },
+   "dims": {
+    "gap_under": {"v": 0.2, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.3, "how": "the skirt stands this far off the face"},
+    "flute_w": {"v": 0.5, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.2, "how": "dark lines"},
+    "flute_foot": {"v": 5.5, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.5, "how": "height where the flutes end above the skirt"},
+    "pointer_w": {"v": 1.6, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.2, "how": "white bar"},
+    "pointer_len": {"v": 5.4, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "on the flat top, from near the middle to the edge"},
+    "pointer_side_foot": {"v": 4.3, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.4, "how": "the bar runs down the side to this height"},
+    "pointer_rises_above_cap": {"v": 0.15, "c": "est", "src": null, "tol": 0.15, "how": "hardly raised"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.85, 0.2], [7.85, 1.8], [7.6, 2.4], [6.1, 3.7], [5.8, 4.4], [5.1, 17.4], [4.9, 17.8], [4.5, 18.1]],
+    "base": "the face it stands on",
+    "c": "photo",
+    "src": "R_ANGLE+R_FRONT+R_REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#242426", "body_color": "#161618", "pointer_color": "#f2f2f0", "ribs": 11},
+   "material": "plastic with a soft satin feel",
+   "colour": "#1a1a1c",
+   "finish": "satin black, white pointer",
+   "detail": [
+    "Round body that narrows toward the top, with narrow straight flutes; a wide smooth skirt below.",
+    "The white bar starts near the middle of the top, runs over the edge and down the side to the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "FLAT", "tol": 3, "how": "long marks at 150 degrees to both sides"}},
+   "mount": "push fit on a pot shaft (est)",
+   "references": [
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/02_Hercules_DJControl_Jogvision_07-2048x1205.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "six of them close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 narrow flutes (est) from the top down to just above the skirt.", "Add the white bar, 1.6 mm wide, over the top and down the side."],
+   "unknown": ["shaft bore", "number of flutes: about 11 by eye"],
+   "used_for": ["mixer.treble_a", "mixer.medium_a", "mixer.bass_a", "mixer.treble_b", "mixer.medium_b", "mixer.bass_b"]
+  },
+  {
+   "id": "knob_fx",
+   "name": "DRY / WET and loop size knob, no pointer",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.7, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.4, "how": "skirt"},
+    "top_dia": {"v": 9.0, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.4, "how": "flat top"},
+    "h": {"v": 18.2, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.3, "how": "above the deck face; the render shows 19.1"}
+   },
+   "dims": {
+    "gap_under": {"v": 0.2, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.3, "how": "the skirt stands this far off the face"},
+    "flute_w": {"v": 0.5, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.2, "how": "dark lines"},
+    "flute_foot": {"v": 5.5, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR", "tol": 0.5, "how": "height where the flutes end above the skirt"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.85, 0.2], [7.85, 1.8], [7.6, 2.4], [5.9, 3.6], [5.5, 4.2], [5.0, 17.5], [4.8, 17.9], [4.5, 18.2]],
+    "base": "the face it stands on",
+    "c": "photo",
+    "src": "R_ANGLE+R_FRONT+R_REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "no_pointer fluted", "cap_color": "#242426", "body_color": "#161618", "pointer_color": "#f2f2f0", "ribs": 11},
+   "material": "plastic with a soft satin feel",
+   "colour": "#1a1a1c",
+   "finish": "satin black",
+   "detail": ["Round body that narrows toward the top, with narrow straight flutes; a wide smooth skirt below.", "No pointer: it turns without end."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "mount": "push fit on a pot shaft (est)",
+   "references": [
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/02_Hercules_DJControl_Jogvision_07-2048x1205.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 narrow flutes (est) from the top down to just above the skirt."],
+   "unknown": ["shaft bore", "number of flutes: about 11 by eye"],
+   "used_for": ["deck_left.dry_wet", "deck_right.dry_wet"]
+  },
+  {
+   "id": "knob_wall",
+   "name": "Level knob on the front and rear wall",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 14.4, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "skirt"},
+    "top_dia": {"v": 10.4, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "flat top"},
+    "protrude": {"v": 16.1, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "seen from above beyond the edge of the case"}
+   },
+   "dims": {
+    "gap_under": {"v": 0.8, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "the skirt stands this far off the face"},
+    "flute_w": {"v": 0.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "dark lines"},
+    "flute_foot": {"v": 6.0, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "height where the flutes end above the skirt"},
+    "pointer_w": {"v": 1.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white bar"},
+    "pointer_len": {"v": 5.4, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "on the flat top, from near the middle to the edge"},
+    "pointer_side_foot": {"v": 4.3, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "the bar runs down the side to this height"},
+    "pointer_rises_above_cap": {"v": 0.15, "c": "est", "src": null, "tol": 0.15, "how": "hardly raised"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.2, 0.8], [7.2, 3.3], [6.6, 4.5], [6.3, 5.5], [5.75, 15.2], [5.2, 16.1]],
+    "base": "the face it stands on",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#242426", "body_color": "#161618", "pointer_color": "#f2f2f0", "ribs": 11},
+   "material": "plastic with a soft satin feel",
+   "colour": "#1a1a1c",
+   "finish": "satin black, white pointer",
+   "detail": [
+    "Round body that narrows toward the top, with narrow straight flutes; a wide smooth skirt below.",
+    "The white bar starts near the middle of the top, runs over the edge and down the side to the skirt.",
+    "Same knob at the front (headphones, microphone) and at the rear (booth)."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "FLAT", "tol": 3, "how": "long marks at 150 degrees to both sides"}},
+   "mount": "push fit on a pot shaft (est)",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "side outline from above: both front knobs and the booth knob",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "both front knobs",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "booth knob",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "booth knob",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 narrow flutes (est) from the top down to just above the skirt.", "Add the white bar, 1.6 mm wide, over the top and down the side."],
+   "unknown": ["shaft bore", "number of flutes: about 11 by eye"],
+   "used_for": ["front.phones_level", "front.mic_level", "rear.booth_level"]
+  },
+  {
+   "id": "browser_knob",
+   "name": "Browser knob with chrome cap (push encoder)",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 26.3, "c": "photo", "src": "FRONT+REAR", "tol": 0.5, "how": "foot"},
+    "h": {"v": 19.5, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "top at 21.5 above the deck face"},
+    "top_dia": {"v": 20.4, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.4, "how": "flat chrome top"}
+   },
+   "dims": {
+    "chrome_from": {"v": 17.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "the chrome cap starts here"},
+    "chrome_dia_low": {"v": 22.1, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "at its lower edge"},
+    "gap_under": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "thin dark line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "mixer face",
+    "c": "photo",
+    "src": "FRONT+FLAT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0.5], [13.3, 0.5], [13.2, 1.5], [13.0, 3.0], [13.0, 8.5], [12.85, 10.0], [12.3, 13.0], [11.7, 15.0], [11.05, 17.2], [0, 17.2]], "colour": "#19191b"},
+     {"rz": [[0, 17.2], [10.95, 17.25], [10.55, 18.4], [10.2, 19.2], [9.7, 19.5], [0, 19.55]], "colour": "#d9d8d4", "metal": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large smooth no_pointer chrome", "cap_color": "#d9d8d4", "body_color": "#19191b"},
+   "material": "soft black plastic, chromed cap",
+   "colour": "#19191b",
+   "finish": "black part matt and smooth; cap mirror chrome",
+   "detail": [
+    "Barrel shape: straight in the lower half, then it curves in toward the top.",
+    "A chromed cap closes the top; its rounded side is 2 mm high, its face flat like a mirror. On the used unit a raised maker ring can be seen on the cap: leave it blank."
+   ],
+   "motion": {"kind": "rotate and press", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "chrome cap in the dark",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Revolve both outlines.", "Chrome: roughness 0.05, metal."],
+   "unknown": ["number of steps per turn"],
+   "used_for": ["mixer.browser"]
+  },
+  {
+   "id": "key",
+   "name": "Small key with light bar",
+   "kind": "button",
+   "count": 24,
+   "size": {
+    "w": {"v": 13.7, "c": "photo", "src": "FLAT", "tol": 0.25, "how": "key body"},
+    "corner_r": {"v": 0.7, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "d": {"v": 10.9, "c": "photo", "src": "FLAT", "tol": 0.25, "how": "key body"},
+    "h": {"v": 2.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.2, "how": "above the face it stands in; 1.9 and 2.15 on the retail photos"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.3, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_d": {"v": 11.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_edge_r": {"v": 0.45, "c": "photo", "src": "R_FADERS", "tol": 0.2, "how": "soft edge all round"},
+    "bar_w": {"v": 10.6, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "light bar"},
+    "bar_d": {"v": 2.0, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "light bar"},
+    "bar_below_middle": {"v": 3.5, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "middle of the bar, toward the player"},
+    "bar_end_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "round ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the face it stands in",
+    "c": "photo",
+    "src": "FLAT+ANGLE",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.25], [0.15, 1.65], [0.45, 2.0]], "w": 13.7, "d": 10.9, "r": 0.7},
+     {"box": [10.6, 2.0, 0.06], "r": 0.9, "at": [0, 3.5, 1.98], "colour": "#6b7884"}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#1b1b1d", "print_color": "#f0f0f0", "light": "#5f7dff"},
+   "material": "rubber or soft-coated plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "matt black, soft edges, white printed letters",
+   "detail": ["A bar with round ends lies level with the top near the edge toward the player. Off it is dull blue-grey (#6b7884); lit it is blue with a touch of violet."],
+   "light": {"colour": "#5f7dff", "where": "only the bar", "off": "#6b7884"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber key over a contact or small switch"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-angle/hercules-dj-control-jogvision-top-down-angle-xl.jpg",
+     "shows": "sides",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Low rounded box with a soft top edge.", "Let the light bar in level with the top.", "Print the word on top."],
+   "unknown": ["how far the key moves"],
+   "used_for": [
+    "deck_left.fx_mode",
+    "deck_left.keylock",
+    "deck_left.loop_1",
+    "deck_left.loop_2",
+    "deck_left.loop_3",
+    "deck_left.loop_4",
+    "deck_left.multi_fx",
+    "deck_left.shift",
+    "deck_left.sync",
+    "deck_right.fx_mode",
+    "deck_right.keylock",
+    "deck_right.loop_1",
+    "deck_right.loop_2",
+    "deck_right.loop_3",
+    "deck_right.loop_4",
+    "deck_right.multi_fx",
+    "deck_right.shift",
+    "deck_right.sync",
+    "mixer.phones_a",
+    "mixer.phones_b",
+    "mixer.vinyl",
+    "mixer.mic",
+    "mixer.view",
+    "mixer.prepare"
+   ]
+  },
+  {
+   "id": "key_plain",
+   "name": "Small key without light (MODE, LOAD A, LOAD B)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 13.7, "c": "photo", "src": "FLAT", "tol": 0.25, "how": "key body"},
+    "corner_r": {"v": 0.7, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "d": {"v": 10.9, "c": "photo", "src": "FLAT", "tol": 0.25, "how": "key body"},
+    "h": {"v": 2.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.2, "how": "above the face it stands in; 1.9 and 2.15 on the retail photos"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.3, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_d": {"v": 11.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_edge_r": {"v": 0.45, "c": "photo", "src": "R_FADERS", "tol": 0.2, "how": "soft edge all round"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the face it stands in",
+    "c": "photo",
+    "src": "FLAT+ANGLE",
+    "tol": 0.25,
+    "solids": [{"inset": [[0, 0], [0, 1.25], [0.15, 1.65], [0.45, 2.0]], "w": 13.7, "d": 10.9, "r": 0.7}]
+   },
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#1b1b1d", "print_color": "#f0f0f0"},
+   "material": "rubber or soft-coated plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "matt black, soft edges, white printed letters",
+   "detail": ["No light.", "Same body as the small key, without the bar."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber key over a contact or small switch"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "LOAD keys close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "MODE close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Low rounded box with a soft top edge.", "Print the word on top."],
+   "unknown": ["how far the key moves"],
+   "same_as": "key",
+   "used_for": ["deck_left.mode", "deck_right.mode", "mixer.load_a", "mixer.load_b"]
+  },
+  {
+   "id": "key_big",
+   "name": "CUE and PLAY key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.6, "c": "photo", "src": "FLAT", "tol": 0.25, "how": "key body"},
+    "corner_r": {"v": 0.7, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "d": {"v": 16.2, "c": "photo", "src": "FLAT", "tol": 0.25, "how": "key body"},
+    "h": {"v": 2.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.2, "how": "above the face it stands in; 1.9 and 2.15 on the retail photos"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.2, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_d": {"v": 16.7, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_edge_r": {"v": 0.45, "c": "photo", "src": "R_FADERS", "tol": 0.2, "how": "soft edge all round"},
+    "bar_w": {"v": 17.5, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "light bar"},
+    "bar_d": {"v": 1.75, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "light bar"},
+    "bar_below_middle": {"v": 6.05, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "middle of the bar, toward the player"},
+    "bar_end_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "round ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the face it stands in",
+    "c": "photo",
+    "src": "FLAT+ANGLE",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.25], [0.15, 1.65], [0.45, 2.0]], "w": 20.6, "d": 16.2, "r": 0.7},
+     {"box": [17.5, 1.75, 0.06], "r": 0.9, "at": [0, 6.05, 1.98], "colour": "#6b7884"}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#1b1b1d", "print_color": "#f0f0f0", "light": "#5f7dff"},
+   "material": "rubber or soft-coated plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "matt black, soft edges, white printed letters",
+   "detail": ["A bar with round ends lies level with the top near the edge toward the player. Off it is dull blue-grey (#6b7884); lit it is blue with a touch of violet."],
+   "light": {"colour": "#5f7dff", "where": "only the bar", "off": "#6b7884"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber key over a contact or small switch"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "both close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Low rounded box with a soft top edge.", "Let the light bar in level with the top.", "Print the word on top."],
+   "unknown": ["how far the key moves"],
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_wall",
+   "name": "Front key (CUE, MIX)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.4, "c": "photo", "src": "FRONT", "tol": 0.25, "how": "key body"},
+    "corner_r": {"v": 0.7, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "d": {"v": 9.9, "c": "photo", "src": "FRONT", "tol": 0.25, "how": "key body"},
+    "hgt": {"v": 9.9, "c": "photo", "src": "FRONT", "tol": 0.25, "how": "the same as d: height of the key on the wall"},
+    "protrude": {"v": 1.9, "c": "photo", "src": "R_ANGLE", "tol": 0.4, "how": "how far its face stands out of the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_d": {"v": 10.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "dark line round the key"},
+    "opening_corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_edge_r": {"v": 0.45, "c": "photo", "src": "R_FADERS", "tol": 0.2, "how": "soft edge all round"},
+    "bar_w": {"v": 10.9, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "light bar"},
+    "bar_d": {"v": 1.8, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "light bar"},
+    "bar_below_middle": {"v": 3.5, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "middle of the bar, toward the player"},
+    "bar_end_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "round ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the face it stands in",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.25], [0.15, 1.65], [0.45, 2.0]], "w": 13.4, "d": 9.9, "r": 0.7},
+     {"box": [10.9, 1.8, 0.06], "r": 0.9, "at": [0, 3.5, 1.98], "colour": "#6b7884"}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#1b1b1d", "print_color": "#f0f0f0", "light": "#5f7dff"},
+   "material": "rubber or soft-coated plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "matt black, soft edges, white printed letters",
+   "detail": ["A bar with round ends lies level with the top near the edge toward the player. Off it is dull blue-grey (#6b7884); lit it is blue with a touch of violet."],
+   "light": {"colour": "#5f7dff", "where": "only the bar", "off": "#6b7884"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber key over a contact or small switch"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "retail lettering",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "MIX close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Low rounded box with a soft top edge.", "Let the light bar in level with the top.", "Print the word on top."],
+   "unknown": ["how far the key moves"],
+   "used_for": ["front.cue", "front.mix"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 23.6, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "foot"},
+    "d": {"v": 23.4, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "foot"},
+    "h": {"v": 1.3, "c": "photo", "src": "FRONT+ANGLE", "tol": 0.4, "how": "front edge on the level render 1.2; between 0.9 and 1.6 on the angled one"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3}
+   },
+   "dims": {
+    "opening_w": {"v": 23.9, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "opening_d": {"v": 23.7, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "opening_corner_r": {"v": 1.0, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "top_inset": {"v": 0.45, "c": "photo", "src": "ANGLE", "tol": 0.3, "how": "the top is this much smaller on every side"}
+   },
+   "profile": {"kind": "inset", "inset": [[0, 0], [0.1, 0.8], [0.45, 1.3]], "base": "deck face", "c": "photo", "src": "FLAT+ANGLE+FRONT", "tol": 0.4},
+   "look": {"type": "performance_pad", "style": "pad_rgb", "cap_color": "#eceff2", "photo_color": "#eceff2"},
+   "material": "milky silicone",
+   "colour": "#eceff2",
+   "finish": "matt, off it is milky white",
+   "detail": ["No printing on the pad; its number stands beside it in a printed frame that the pad partly covers.", "Render: lit from below, brighter in the middle."],
+   "light": {"colour": "#ffffff", "where": "the whole pad, any colour (RGB)", "modes": {"cues_1_4": "yellow", "samples": "red", "cues_5_8": "blue", "sample_bank": "green"}},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber key over a contact or small switch"}},
+   "references": [
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "four pads, off",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-angle/hercules-dj-control-jogvision-top-down-angle-xl.jpg",
+     "shows": "four colours, sides",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "lit warm white",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat rounded square with a small bevel.", "Emission brightest in the middle."],
+   "unknown": ["depth below the face"],
+   "used_for": ["deck_left.pad1", "deck_left.pad2", "deck_left.pad3", "deck_left.pad4", "deck_right.pad1", "deck_right.pad2", "deck_right.pad3", "deck_right.pad4"]
+  },
+  {
+   "id": "jog_collar",
+   "name": "Collar round the jog wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 157.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.4, "how": "silhouette, 78.8 radius"},
+    "h": {"v": 2.3, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "above the deck face"}
+   },
+   "dims": {"inner_dia": {"v": 151.2, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.5, "how": "black gap to the wheel"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[75.6, -2.0], [79.0, -2.0], [79.0, 1.2], [78.6, 1.8], [78.2, 2.1], [77.6, 2.3], [76.2, 2.3], [75.6, 1.9], [75.6, -2.0]],
+    "base": "deck face",
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.25
+   },
+   "look": {"type": "ring", "color": "#121214"},
+   "material": "plastic",
+   "colour": "#121214",
+   "finish": "smooth satin black",
+   "detail": ["A low black ring that stands on the deck round the wheel, outer edge rounded.", "At its outer rear side the clear tab cuts through it."],
+   "references": [
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "collar in front of the right jog",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "close up beside the mixer",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Open it where the tab lies."],
+   "unknown": ["whether it is part of the top cover"],
+   "used_for": ["deck_left.jog_collar", "deck_right.jog_collar"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel: black cone with four rows of dots",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 150.2, "c": "photo", "src": "FRONT+REAR+FLAT", "tol": 0.3, "how": "outside of the lower silver ring, the widest place"},
+    "top_dia": {"v": 131.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "outside of the upper silver ring"},
+    "h": {"v": 17.5, "c": "photo", "src": "FRONT+REAR+R_ANGLE+R_FRONT+R_REAR+R_TOP", "tol": 0.2, "how": "four retail photos solved together give 17.55, the renders 17.5"},
+    "hub_dia": {"v": 68.1, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3, "how": "edge of the hole in the plate"}
+   },
+   "dims": {
+    "opening_dia": {"v": 151.2, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.5, "how": "hole in the deck"},
+    "rows": {"v": 4.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0, "how": "counted"},
+    "dots_per_row": {"v": 60.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0, "how": "counted"},
+    "dot_dia_small": {"v": 2.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3},
+    "dot_dia_large": {"v": 3.1, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3, "how": "second row from below"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "deck face; it goes on down into the well",
+    "c": "photo",
+    "src": "FRONT+REAR+FLAT+ANGLE",
+    "tol": 0.3,
+    "solids": [{"rz": [[60, -2], [73.6, -2], [73.6, 3.7], [60, 3.7], [60, -2]]}, {"rz": [[60, 3.6], [73.5, 3.6], [66.0, 15.3], [60, 15.3], [60, 3.6]]}],
+    "dots": [
+     {"r": 72.88, "count": 60, "dia": 2.0, "top_dia": 1.0, "z": 5.6, "lean_deg": 57, "rise": 0.75, "first_deg": 3},
+     {"r": 70.99, "count": 60, "dia": 3.1, "top_dia": 2.0, "z": 8.52, "lean_deg": 57, "rise": 0.85, "first_deg": 0},
+     {"r": 69.09, "count": 60, "dia": 2.0, "top_dia": 1.0, "z": 11.43, "lean_deg": 57, "rise": 0.75, "first_deg": 3},
+     {"r": 67.19, "count": 60, "dia": 2.0, "top_dia": 1.0, "z": 14.35, "lean_deg": 57, "rise": 0.75, "first_deg": 0}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "metal display_centre dots",
+    "top_finish": "metal",
+    "top_color": "#c4c4c2",
+    "rim_color": "#18181a",
+    "hub_color": "#0c0c0e",
+    "dot_color": "#cfcfd2"
+   },
+   "material": "plastic; dots chromed",
+   "colour": "#18181a",
+   "finish": "black part satin, dots bright chrome",
+   "detail": [
+    "A steep black cone between two bright rings. Four rows of 60 raised round dots; the second row from below has larger dots. Rows 1 and 3 stand half a step beside rows 2 and 4.",
+    "Every dot is a small polished button; its place is known to 0.1 mm (profile.dots: radius, height, first angle).",
+    "The light under the clear tab makes the dots beside it flash like the strobe of a turntable."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "dots and rings close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "dots close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Revolve the cone.", "Set the four rows of dots.", "Add the two rings, the plate and the display pieces."],
+   "unknown": ["how far it goes down into its well"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_ring_low",
+   "name": "Jog wheel: lower silver ring",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 150.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.3}, "h": {"v": 3.4, "c": "photo", "src": "FRONT+REAR", "tol": 0.5, "how": "from the gap to the cone"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[73.0, 0.4], [75.1, 0.4], [75.1, 2.5], [74.75, 3.0], [74.3, 3.5], [73.6, 3.8], [73.0, 3.8], [73.0, 0.4]],
+    "base": "deck face",
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.25
+   },
+   "look": {"type": "ring", "color": "#d8d8da"},
+   "material": "chromed plastic (est)",
+   "colour": "#d8d8da",
+   "finish": "bright chrome",
+   "detail": ["Rounded bright ring at the foot of the cone."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "bright ring at the foot",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Revolve the outline, chrome."],
+   "unknown": ["its lower edge"],
+   "used_for": ["deck_left.jog_ring_low", "deck_right.jog_ring_low"]
+  },
+  {
+   "id": "jog_ring_top",
+   "name": "Jog wheel: upper silver ring",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 131.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.2}, "h": {"v": 2.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.3}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[63.7, 0], [65.8, 0], [65.8, 0.8], [65.6, 1.2], [65.3, 1.65], [65.05, 2.2], [64.0, 2.2], [63.8, 2.1], [63.7, 1.8], [63.7, 0]],
+    "base": "its lower edge, 15.3 above the deck face",
+    "c": "photo",
+    "src": "FRONT+REAR+R_ANGLE",
+    "tol": 0.4
+   },
+   "look": {"type": "ring", "color": "#d8d8da"},
+   "material": "chromed plastic (est)",
+   "colour": "#d8d8da",
+   "finish": "bright chrome",
+   "detail": ["Bright ring with a slanted outer edge; the plate lies inside it, level with it."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "bright ring round the plate",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Revolve the outline, chrome."],
+   "unknown": ["whether there is a step between ring and plate; none is seen above 0.2 mm"],
+   "used_for": ["deck_left.jog_ring_top", "deck_right.jog_ring_top"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel: brushed metal plate (touch surface)",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 127.5, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR+R_TOP", "tol": 0.3, "how": "edge; 128.2 on the render"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "thin sheet"}
+   },
+   "dims": {"hole_dia": {"v": 68.1, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3, "how": "round opening over the display"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[34.05, 0], [63.7, 0], [63.7, 1.0], [34.3, 1.0], [34.05, 0.75], [34.05, 0]],
+    "base": "its underside, 16.5 above the deck face",
+    "c": "photo",
+    "src": "R_ANGLE+R_FRONT+R_REAR+R_TOP",
+    "tol": 0.5
+   },
+   "look": {"type": "jog_plate", "top_color": "#c4c4c2"},
+   "material": "aluminium",
+   "colour": "#c4c4c2",
+   "finish": "fine turned circles; two bright and two dark fans of light turn round the middle",
+   "detail": ["Flat ring from radius 34 to 63.9; touch it to scratch."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "grain close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "plate from above",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Flat ring.", "Circular brushed normal map, strong anisotropy, roughness 0.3."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "display_well",
+   "name": "Jog display: black bevel ring round the window",
+   "kind": "bezel",
+   "count": 2,
+   "size": {"dia": {"v": 68.1, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3}, "h": {"v": 2.4, "c": "est", "src": null, "tol": 0.7, "how": "from below the glass to the plate"}},
+   "dims": {"inner_dia": {"v": 59.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.6, "how": "edge of the glass"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[29.5, 0], [34.05, 0], [34.05, 2.4], [33.4, 2.4], [32.6, 2.1], [29.5, 1.1], [29.5, 0]],
+    "base": "its underside, 15.0 above the deck face",
+    "c": "est",
+    "src": "FLAT+R_MIXER",
+    "tol": 0.7
+   },
+   "look": {"type": "ring", "color": "#0c0c0e"},
+   "material": "plastic",
+   "colour": "#0c0c0e",
+   "finish": "satin black",
+   "detail": ["A black ring that slopes down from the plate to the glass. A narrow step 1.4 mm wide runs along its outer edge."],
+   "references": [
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "black ring round the display close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "the same from above",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above: a faint step at radius 32.7",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["whether it turns with the plate"],
+   "used_for": ["deck_left.display_well", "deck_right.display_well"]
+  },
+  {
+   "id": "display_glass",
+   "name": "Jog display: clear window",
+   "kind": "display",
+   "count": 2,
+   "size": {"dia": {"v": 59.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.6}, "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "thin clear sheet"}},
+   "dims": {"glass_above_print": {"v": 0.25, "c": "est", "src": null, "tol": 0.3, "how": "the lights seem to lie just behind the glass"}},
+   "profile": {"kind": "solids", "base": "its underside", "c": "est", "src": "R_JOG", "tol": 0.5, "solids": [{"cyl": [59.0, 0.6], "colour": "#20242c", "alpha": 0.12}]},
+   "look": {"type": "display", "style": "glass", "color": "#101114"},
+   "material": "clear plastic",
+   "colour": "#20242c",
+   "finish": "high gloss, mirrors the room",
+   "detail": ["Smoked clear window; the lights mirror once more in the wall of the well."],
+   "references": [
+    {
+     "source": "R_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/14_Hercules_DJControl_Jogvision_34-2048x1205.jpg",
+     "shows": "glass with the lights behind it",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "mirror images at its edge",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Thin clear disc, gloss, slight smoke tint."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.display_glass", "deck_right.display_glass"]
+  },
+  {
+   "id": "display_face",
+   "name": "Jog display: black printed face under the glass",
+   "kind": "display",
+   "count": 2,
+   "size": {"dia": {"v": 59.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.6}, "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "printed film"}},
+   "dims": {
+    "print_above_deck": {"v": 15.6, "c": "photo", "src": "R_ANGLE+R_FRONT+R_REAR+R_TOP", "tol": 0.4, "how": "where the lights seem to lie on four retail photos; the render has them at 17.1"},
+    "tick_r0": {"v": 25.5, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15},
+    "tick_r1": {"v": 28.6, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15},
+    "tick_w": {"v": 0.35, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.1},
+    "circle_r": {"v": 28.8, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "thin white circle round everything"},
+    "circle_w": {"v": 0.4, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.1},
+    "triangle_tip_r": {"v": 20.05, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.2, "how": "four small triangles that point outward"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside",
+    "c": "photo",
+    "src": "FLAT+R_ANGLE",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [59.0, 0.4], "colour": "#0e0f12"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 0.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 22.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 45.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 67.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 90.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 112.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 135.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 157.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 180.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 202.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 225.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 247.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 270.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 292.5, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 315.0, "colour": "#e6e6e6"},
+     {"xy": [[-0.17, -28.6], [0.17, -28.6], [0.17, -25.5], [-0.17, -25.5]], "h": 0.03, "at": [0, 0, 0.4], "turn": 337.5, "colour": "#e6e6e6"},
+     {"rz": [[28.6, 0.4], [29.0, 0.4], [29.0, 0.43], [28.6, 0.43], [28.6, 0.4]], "colour": "#e6e6e6"},
+     {"xy": [[0, -20.05], [0.62, -18.8], [-0.62, -18.8]], "h": 0.03, "at": [0, 0, 0.4], "turn": 0, "colour": "#e6e6e6"},
+     {"xy": [[0, -20.05], [0.62, -18.8], [-0.62, -18.8]], "h": 0.03, "at": [0, 0, 0.4], "turn": 90, "colour": "#e6e6e6"},
+     {"xy": [[0, -20.05], [0.62, -18.8], [-0.62, -18.8]], "h": 0.03, "at": [0, 0, 0.4], "turn": 180, "colour": "#e6e6e6"},
+     {"xy": [[0, -20.05], [0.62, -18.8], [-0.62, -18.8]], "h": 0.03, "at": [0, 0, 0.4], "turn": 270, "colour": "#e6e6e6"}
+    ]
+   },
+   "look": {"type": "display", "style": "printed", "color": "#0e0f12"},
+   "material": "printed film (est)",
+   "colour": "#0e0f12",
+   "finish": "matt black behind the glass, white printing",
+   "detail": [
+    "Printed in white: a thin circle, 16 straight ticks that part the outer lights in groups of two, and four small triangles with 1, 1/4, 1/2 and 3/4 (rear, right, front, left).",
+    "In the middle a round maker emblem, radius 8.6: leave it blank.",
+    "It stands still while the wheel turns (est)."
+   ],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "straight from above, 0.1 mm",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/14_Hercules_DJControl_Jogvision_34-2048x1205.jpg",
+     "shows": "retail unit, lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "retail unit, lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Black disc 1.9 mm below the plate.", "Print ticks, circle, triangles and figures.", "Leave the middle blank."],
+   "unknown": ["whether the display is one lit film or single LEDs behind windows"],
+   "used_for": ["deck_left.display_face", "deck_right.display_face"]
+  },
+  {
+   "id": "display_ring_outer",
+   "name": "Jog display: outer light ring, 32 blue segments",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 56.1, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "outer edge"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "lights behind the film"}
+   },
+   "dims": {
+    "count": {"v": 32.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0, "how": "counted: two between every two ticks"},
+    "r0": {"v": 25.95, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "two solved renders"},
+    "r1": {"v": 28.05, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "two solved renders"},
+    "segment_deg": {"v": 7.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3, "how": "width of one segment"},
+    "first_deg": {"v": 5.6, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3, "how": "middle of the first; then 11.25 on average: 5.6 and 16.9 in every group of 22.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the printed face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 5.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 16.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 28.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 39.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 50.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 61.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 73.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 84.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 95.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 106.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 118.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 129.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 140.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 151.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 163.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 174.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 185.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 196.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 208.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 219.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 230.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 241.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 253.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 264.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 275.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 286.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 298.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 309.4, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 320.6, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 331.9, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 343.1, "colour": "#3a62ff", "glow": 1.6},
+     {"xy": [[-1.65, -28.05], [1.65, -28.05], [1.65, -25.95], [-1.65, -25.95]], "h": 0.06, "turn": 354.4, "colour": "#3a62ff", "glow": 1.6}
+    ]
+   },
+   "look": {"type": "led", "style": "ring", "light": "#3a62ff"},
+   "material": "LED behind the film",
+   "colour": "#3a62ff",
+   "finish": "bright, white-blue core on the retail unit",
+   "detail": ["32 nearly square blocks, 3.3 wide and 2.1 deep. A few dark ones run round like the mark on a record.", "Cyan on the renders, blue on the retail unit: use blue."],
+   "light": {"colour": "#3a62ff", "off": "#5a5f66", "where": "each segment on its own; shows the turning platter (33 or 45 turns)"},
+   "references": [
+    {
+     "source": "R_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/14_Hercules_DJControl_Jogvision_34-2048x1205.jpg",
+     "shows": "lit blue on the retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "lit blue",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "straight from above; two of them off",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["32 flat blocks with emission, two of them off."],
+   "used_for": ["deck_left.display_ring_outer", "deck_right.display_ring_outer"]
+  },
+  {
+   "id": "display_ring_inner",
+   "name": "Jog display: inner light ring, 16 white arcs",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 45.5, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "outer edge"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "lights behind the film"}
+   },
+   "dims": {
+    "count": {"v": 16.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0, "how": "counted"},
+    "r0": {"v": 21.4, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "two solved renders"},
+    "r1": {"v": 22.75, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.15, "how": "two solved renders"},
+    "arc_from_deg": {"v": 2.0, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3, "how": "first arc; then every 22.5"},
+    "arc_to_deg": {"v": 19.6, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the printed face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 0.0,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 22.5,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 45.0,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 67.5,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 90.0,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 112.5,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 135.0,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 157.5,
+      "colour": "#fff6e0",
+      "glow": 1.4
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 180.0,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 202.5,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 225.0,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 247.5,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 270.0,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 292.5,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 315.0,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     },
+     {
+      "xy": [
+       [0.794, -22.736], [1.956, -22.666], [3.114, -22.536], [4.263, -22.347], [5.401, -22.1], [6.525, -21.794], [7.632, -21.432], [7.179, -20.16], [6.138, -20.501],
+       [5.08, -20.788], [4.01, -21.021], [2.929, -21.199], [1.84, -21.321], [0.747, -21.387]
+      ],
+      "h": 0.06,
+      "turn": 337.5,
+      "colour": "#6a6c70",
+      "glow": 0.0
+     }
+    ]
+   },
+   "look": {"type": "led", "style": "ring", "light": "#fff6e0"},
+   "material": "LED behind the film",
+   "colour": "#fff6e0",
+   "finish": "warm white; grey when off",
+   "detail": ["16 thin arcs of 17.6 degrees with gaps of 4.9 degrees; the gaps stand at 1, 1/4, 1/2 and 3/4."],
+   "light": {"colour": "#fff6e0", "off": "#6a6c70", "where": "each arc on its own; fills up clockwise with the place in the track"},
+   "references": [
+    {
+     "source": "R_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/14_Hercules_DJControl_Jogvision_34-2048x1205.jpg",
+     "shows": "warm white on the retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "half of them lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "straight from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["16 flat arcs, half of them lit."],
+   "used_for": ["deck_left.display_ring_inner", "deck_right.display_ring_inner"]
+  },
+  {
+   "id": "strobe_tab",
+   "name": "Clear light tab beside the jog",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 12.2, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "from its round end to the wheel"},
+    "d": {"v": 12.0, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "h": {"v": 2.4, "c": "photo", "src": "REAR+R_JOG", "tol": 0.5, "how": "rises to the height of the collar beside the wheel"}
+   },
+   "dims": {
+    "end_r": {"v": 6.0, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "half round end"},
+    "low_h": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "thickness of the round end above the deck"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "deck face",
+    "c": "photo",
+    "src": "FLAT+REAR",
+    "tol": 0.5,
+    "solids": [
+     {
+      "xy": [
+       [-1.6, 6.0], [-2.85, 5.87], [-4.04, 5.48], [-5.13, 4.85], [-6.06, 4.01], [-6.8, 3.0], [-7.31, 1.85], [-7.57, 0.63], [-7.57, -0.63], [-7.31, -1.85], [-6.8, -3.0],
+       [-6.06, -4.01], [-5.13, -4.85], [-4.04, -5.48], [-2.85, -5.87], [-1.6, -6.0], [4.6, -5.9], [4.6, 5.9]
+      ],
+      "h": 0.9,
+      "colour": "#c9ccd0",
+      "alpha": 0.75
+     },
+     {"box": [3.6, 11.8, 2.5], "r": 0.3, "at": [2.8, 0, 0], "colour": "#d4d7da", "alpha": 0.75}
+    ]
+   },
+   "look": {"type": "lens", "style": "clear", "color": "#c9ccd0"},
+   "material": "clear frosted plastic",
+   "colour": "#c9ccd0",
+   "finish": "frosted, glossy at the edge",
+   "detail": [
+    "A half-round clear tongue lies on the deck at the outer rear side of the wheel. Next to the wheel it bends up to the height of the collar and fills a gap in it.",
+    "It guides light from below onto the dots (the strobe of a turntable)."
+   ],
+   "references": [
+    {
+     "source": "R_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/14_Hercules_DJControl_Jogvision_34-2048x1205.jpg",
+     "shows": "left tab close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "right tab",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "right tab with its upright part",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Half-round flat tongue.", "Upright block against the wheel.", "Frosted glass look."],
+   "unknown": ["colour of its light: it is off on every photo"],
+   "used_for": ["deck_left.strobe_tab", "deck_right.strobe_tab"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 18.9, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "at its foot"},
+     "d": {"v": 8.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "at its foot"},
+     "h": {"v": 13.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.25, "how": "top at 15.6 above the deck face"},
+     "color": "#19191b",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f4f2"
+    }
+   },
+   "dims": {
+    "gap_under": {"v": 1.1, "c": "photo", "src": "FRONT+REAR", "tol": 0.3},
+    "top_w": {"v": 17.0, "c": "photo", "src": "FRONT+REAR", "tol": 0.3},
+    "top_d": {"v": 4.6, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "line_w": {"v": 17.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "over the top and down both ends"},
+    "line_d": {"v": 1.15, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "white line"},
+    "line_h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "level with the cap"},
+    "stem_w": {"v": 1.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "dark lever under the cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-9.45, 1.1], [9.45, 1.1], [8.6, 12.7], [7.9, 13.6], [-7.9, 13.6], [-8.6, 12.7]],
+    "narrow": [
+     [4.1, 1.1], [4.05, 3.3], [3.7, 5.0], [3.25, 7.0], [2.8, 9.0], [2.5, 11.0], [2.3, 12.9], [2.0, 13.6], [-2.0, 13.6], [-2.3, 12.9], [-2.5, 11.0], [-2.8, 9.0], [-3.25, 7.0],
+     [-3.7, 5.0], [-4.05, 3.3], [-4.1, 1.1]
+    ],
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "channel_fader", "cap_shape": "fin"},
+   "material": "plastic",
+   "colour": "#19191b",
+   "finish": "satin black, one white line over the top and down both ends",
+   "detail": [
+    "Upright fin: wide at the foot, narrow at the top, both flat sides curve in a little, edges rounded about 1 mm.",
+    "The crossfader has the same cap turned by 90 degrees. A small maker emblem is moulded on its side: leave it out."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "between the end lines of the scale"}},
+   "references": [
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "three caps close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "front and side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Body both outlines share.", "Round the edges.", "White line 1.15 mm wide over the top and down both ends."],
+   "unknown": ["stem under the cap"],
+   "used_for": ["mixer.fader_a", "mixer.fader_b", "mixer.crossfader"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 20.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "at its foot"},
+     "d": {"v": 8.8, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "at its foot"},
+     "h": {"v": 13.7, "c": "photo", "src": "REAR", "tol": 0.3},
+     "color": "#19191b",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f4f2"
+    }
+   },
+   "dims": {
+    "gap_under": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.3},
+    "top_w": {"v": 17.3, "c": "photo", "src": "REAR", "tol": 0.3},
+    "top_d": {"v": 4.9, "c": "photo", "src": "FLAT", "tol": 0.5},
+    "line_w": {"v": 17.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "line_d": {"v": 1.15, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white line"},
+    "line_h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "level with the cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-10.0, 0.9], [10.0, 0.9], [8.75, 12.8], [8.05, 13.7], [-8.05, 13.7], [-8.75, 12.8]],
+    "narrow": [
+     [4.4, 0.9], [4.35, 3.3], [4.0, 5.0], [3.5, 7.0], [3.05, 9.0], [2.7, 11.0], [2.45, 12.9], [2.1, 13.7], [-2.1, 13.7], [-2.45, 12.9], [-2.7, 11.0], [-3.05, 9.0],
+     [-3.5, 7.0], [-4.0, 5.0], [-4.35, 3.3], [-4.4, 0.9]
+    ],
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "pitch_fader", "cap_shape": "fin"},
+   "material": "plastic",
+   "colour": "#19191b",
+   "finish": "satin black, one white line over the top and down both ends",
+   "detail": ["Same shape as the channel fader cap, about 1 mm wider at the foot."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.0, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "between the end lines of the scale"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "outline from behind",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/07_Hercules_DJControl_Jogvision_16-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/14_Hercules_DJControl_Jogvision_34-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["As the channel fader cap."],
+   "unknown": ["whether it is the very same part as the channel cap"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "level_led",
+   "name": "Air control level light (blue)",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "w": {"v": 5.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 3.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_w": {"v": 5.35, "c": "photo", "src": "FLAT", "tol": 0.15}, "opening_d": {"v": 3.35, "c": "photo", "src": "FLAT", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [{"box": [5.3, 3.3, 0.3], "r": 0.15, "colour": "#2f8cff", "glow": 1.0}]
+   },
+   "look": {"type": "led", "style": "bar", "light": "#2f8cff"},
+   "material": "milky plastic",
+   "colour": "#2f8cff",
+   "finish": "smooth and level with the face; #aeb0b8 when off",
+   "detail": ["Three on each side of the sensor window between MIN and MAX."],
+   "light": {"colour": "#2f8cff", "off": "#aeb0b8", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "three on each side of the sensor, lit",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-angle/hercules-dj-control-jogvision-top-down-angle-xl.jpg",
+     "shows": "lit",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "used_for": ["mixer.air_led_1", "mixer.air_led_2", "mixer.air_led_3", "mixer.air_led_4", "mixer.air_led_5", "mixer.air_led_6"]
+  },
+  {
+   "id": "beat_led_red",
+   "name": "Beat light, rear row (red)",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.25, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 3.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_w": {"v": 5.3, "c": "photo", "src": "FLAT", "tol": 0.15}, "opening_d": {"v": 3.35, "c": "photo", "src": "FLAT", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [{"box": [5.25, 3.3, 0.3], "r": 0.15, "colour": "#ff5a50", "glow": 1.0}]
+   },
+   "look": {"type": "led", "style": "bar", "light": "#ff5a50"},
+   "material": "milky plastic",
+   "colour": "#ff5a50",
+   "finish": "smooth and level with the face; #b0b2b8 when off",
+   "detail": ["Off they are light grey."],
+   "light": {"colour": "#ff5a50", "off": "#b0b2b8", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "four in a row, lit",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "one lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "used_for": ["mixer.beat_a_1", "mixer.beat_a_2", "mixer.beat_a_3", "mixer.beat_a_4"]
+  },
+  {
+   "id": "beat_led_blue",
+   "name": "Beat light, front row (blue)",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.25, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 3.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_w": {"v": 5.3, "c": "photo", "src": "FLAT", "tol": 0.15}, "opening_d": {"v": 3.35, "c": "photo", "src": "FLAT", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [{"box": [5.25, 3.3, 0.3], "r": 0.15, "colour": "#3f86ff", "glow": 1.0}]
+   },
+   "look": {"type": "led", "style": "bar", "light": "#3f86ff"},
+   "material": "milky plastic",
+   "colour": "#3f86ff",
+   "finish": "smooth and level with the face; #b0b2b8 when off",
+   "detail": ["Same lens as the rear row."],
+   "light": {"colour": "#3f86ff", "off": "#b0b2b8", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "four in a row, lit",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "one lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "same_as": "beat_led_red",
+   "used_for": ["mixer.beat_b_1", "mixer.beat_b_2", "mixer.beat_b_3", "mixer.beat_b_4"]
+  },
+  {
+   "id": "meter_led_green",
+   "name": "Level meter light, green",
+   "kind": "led",
+   "count": 8,
+   "size": {
+    "w": {"v": 2.8, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 8.0, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {
+    "bar_w": {"v": 1.2, "c": "photo", "src": "FLAT", "tol": 0.1},
+    "bar_d": {"v": 7.6, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_w": {"v": 2.85, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_d": {"v": 8.05, "c": "photo", "src": "FLAT", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [{"box": [2.8, 8.0, 0.2], "colour": "#060607"}, {"box": [1.2, 7.6, 0.28], "r": 0.1, "colour": "#35e04a", "glow": 1.0}]
+   },
+   "look": {"type": "led", "style": "bar", "light": "#35e04a"},
+   "material": "milky plastic",
+   "colour": "#35e04a",
+   "finish": "smooth and level with the face; #c6c8cc when off",
+   "detail": ["A light bar 1.2 mm wide lies in the middle of a black slot 2.8 mm wide. Six in a column: four green, one yellow, one red at the rear."],
+   "light": {"colour": "#35e04a", "off": "#c6c8cc", "where": "the bar in the middle"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "six in a column, lit on the right",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "three lit green",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "used_for": ["mixer.meter_a_4", "mixer.meter_a_3", "mixer.meter_a_2", "mixer.meter_a_1", "mixer.meter_b_4", "mixer.meter_b_3", "mixer.meter_b_2", "mixer.meter_b_1"]
+  },
+  {
+   "id": "meter_led_yellow",
+   "name": "Level meter light, yellow",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.8, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 8.0, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {
+    "bar_w": {"v": 1.2, "c": "photo", "src": "FLAT", "tol": 0.1},
+    "bar_d": {"v": 7.6, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_w": {"v": 2.85, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_d": {"v": 8.05, "c": "photo", "src": "FLAT", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [{"box": [2.8, 8.0, 0.2], "colour": "#060607"}, {"box": [1.2, 7.6, 0.28], "r": 0.1, "colour": "#ffc31a", "glow": 1.0}]
+   },
+   "look": {"type": "led", "style": "bar", "light": "#ffc31a"},
+   "material": "milky plastic",
+   "colour": "#ffc31a",
+   "finish": "smooth and level with the face; #c6c8cc when off",
+   "detail": ["A light bar 1.2 mm wide lies in the middle of a black slot 2.8 mm wide. Six in a column: four green, one yellow, one red at the rear."],
+   "light": {"colour": "#ffc31a", "off": "#c6c8cc", "where": "the bar in the middle"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "six in a column, lit on the right",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "three lit green",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "same_as": "meter_led_green",
+   "used_for": ["mixer.meter_a_5", "mixer.meter_b_5"]
+  },
+  {
+   "id": "meter_led_red",
+   "name": "Level meter light, red",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.8, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 8.0, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {
+    "bar_w": {"v": 1.2, "c": "photo", "src": "FLAT", "tol": 0.1},
+    "bar_d": {"v": 7.6, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_w": {"v": 2.85, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_d": {"v": 8.05, "c": "photo", "src": "FLAT", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.15,
+    "solids": [{"box": [2.8, 8.0, 0.2], "colour": "#060607"}, {"box": [1.2, 7.6, 0.28], "r": 0.1, "colour": "#ff4a3c", "glow": 1.0}]
+   },
+   "look": {"type": "led", "style": "bar", "light": "#ff4a3c"},
+   "material": "milky plastic",
+   "colour": "#ff4a3c",
+   "finish": "smooth and level with the face; #c6c8cc when off",
+   "detail": ["A light bar 1.2 mm wide lies in the middle of a black slot 2.8 mm wide. Six in a column: four green, one yellow, one red at the rear."],
+   "light": {"colour": "#ff4a3c", "off": "#c6c8cc", "where": "the bar in the middle"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "six in a column, lit on the right",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "three lit green",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "same_as": "meter_led_green",
+   "used_for": ["mixer.meter_a_6", "mixer.meter_b_6"]
+  },
+  {
+   "id": "mode_led_yellow",
+   "name": "Pad mode light, yellow (round)",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_dia": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.1}},
+   "profile": {"kind": "solids", "base": "just under the face", "c": "photo", "src": "FLAT", "tol": 0.15, "solids": [{"cyl": [2.1, 0.3], "colour": "#ffb81c", "glow": 1.0}]},
+   "look": {"type": "led", "style": "bar", "light": "#ffb81c"},
+   "material": "milky plastic",
+   "colour": "#ffb81c",
+   "finish": "smooth and level with the face; #2a2a2c when off",
+   "detail": ["Four small round lights beside the pads: 1 yellow, 2 red, 3 blue, 4 green.", "Off they look like small dark holes."],
+   "light": {"colour": "#ffb81c", "off": "#2a2a2c", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "four in a column, lit in four colours",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "off: small dark holes",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "first one lit orange",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "used_for": ["deck_left.mode_led_1", "deck_right.mode_led_1"]
+  },
+  {
+   "id": "mode_led_red",
+   "name": "Pad mode light, red (round)",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_dia": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.1}},
+   "profile": {"kind": "solids", "base": "just under the face", "c": "photo", "src": "FLAT", "tol": 0.15, "solids": [{"cyl": [2.1, 0.3], "colour": "#ff4f4f", "glow": 1.0}]},
+   "look": {"type": "led", "style": "bar", "light": "#ff4f4f"},
+   "material": "milky plastic",
+   "colour": "#ff4f4f",
+   "finish": "smooth and level with the face; #2a2a2c when off",
+   "detail": ["Four small round lights beside the pads: 1 yellow, 2 red, 3 blue, 4 green.", "Off they look like small dark holes."],
+   "light": {"colour": "#ff4f4f", "off": "#2a2a2c", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "four in a column, lit in four colours",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "off: small dark holes",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "first one lit orange",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "same_as": "mode_led_yellow",
+   "used_for": ["deck_left.mode_led_2", "deck_right.mode_led_2"]
+  },
+  {
+   "id": "mode_led_blue",
+   "name": "Pad mode light, blue (round)",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_dia": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.1}},
+   "profile": {"kind": "solids", "base": "just under the face", "c": "photo", "src": "FLAT", "tol": 0.15, "solids": [{"cyl": [2.1, 0.3], "colour": "#3f9cff", "glow": 1.0}]},
+   "look": {"type": "led", "style": "bar", "light": "#3f9cff"},
+   "material": "milky plastic",
+   "colour": "#3f9cff",
+   "finish": "smooth and level with the face; #2a2a2c when off",
+   "detail": ["Four small round lights beside the pads: 1 yellow, 2 red, 3 blue, 4 green.", "Off they look like small dark holes."],
+   "light": {"colour": "#3f9cff", "off": "#2a2a2c", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "four in a column, lit in four colours",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "off: small dark holes",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "first one lit orange",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "same_as": "mode_led_yellow",
+   "used_for": ["deck_left.mode_led_3", "deck_right.mode_led_3"]
+  },
+  {
+   "id": "mode_led_green",
+   "name": "Pad mode light, green (round)",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "d": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {"opening_dia": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.1}},
+   "profile": {"kind": "solids", "base": "just under the face", "c": "photo", "src": "FLAT", "tol": 0.15, "solids": [{"cyl": [2.1, 0.3], "colour": "#4fe06a", "glow": 1.0}]},
+   "look": {"type": "led", "style": "bar", "light": "#4fe06a"},
+   "material": "milky plastic",
+   "colour": "#4fe06a",
+   "finish": "smooth and level with the face; #2a2a2c when off",
+   "detail": ["Four small round lights beside the pads: 1 yellow, 2 red, 3 blue, 4 green.", "Off they look like small dark holes."],
+   "light": {"colour": "#4fe06a", "off": "#2a2a2c", "where": "the whole field"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "four in a column, lit in four colours",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/13_Hercules_DJControl_Jogvision_10-2048x1205.jpg",
+     "shows": "off: small dark holes",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "first one lit orange",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Flat lens level with the face, emission when lit."],
+   "same_as": "mode_led_yellow",
+   "used_for": ["deck_left.mode_led_4", "deck_right.mode_led_4"]
+  },
+  {
+   "id": "track_led_left",
+   "name": "TRACK light, left deck (curved)",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.6, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "box round it"},
+    "d": {"v": 16.7, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "box round it"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {
+    "arc_r": {"v": 87.0, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "middle line, same centre as the jog"},
+    "bar_w": {"v": 2.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "from_deg": {"v": 136.6, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "from the rear edge, clockwise; round ends included"},
+    "to_deg": {"v": 153.1, "c": "photo", "src": "FLAT", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [8.14, -8.05], [6.73, -6.78], [5.31, -5.55], [3.85, -4.34], [2.38, -3.18], [0.87, -2.05], [-0.66, -0.94], [-2.21, 0.13], [-3.79, 1.16], [-5.39, 2.16], [-7.01, 3.13],
+       [-8.65, 4.05], [-10.32, 4.95], [-10.76, 5.35], [-10.93, 5.92], [-10.79, 6.5], [-10.39, 6.94], [-9.82, 7.11], [-9.24, 6.97], [-7.55, 6.07], [-5.85, 5.11],
+       [-4.19, 4.12], [-2.55, 3.1], [-0.93, 2.03], [0.66, 0.94], [2.23, -0.19], [3.78, -1.36], [5.29, -2.56], [6.79, -3.79], [8.25, -5.06], [9.68, -6.35], [10.0, -6.85],
+       [10.03, -7.44], [9.76, -7.97], [9.26, -8.29], [8.67, -8.32]
+      ],
+      "h": 0.3,
+      "colour": "#35e04a",
+      "glow": 1.0
+     }
+    ]
+   },
+   "look": {
+    "type": "led",
+    "style": "bar",
+    "outline_xy": [
+     [8.14, -8.05], [6.73, -6.78], [5.31, -5.55], [3.85, -4.34], [2.38, -3.18], [0.87, -2.05], [-0.66, -0.94], [-2.21, 0.13], [-3.79, 1.16], [-5.39, 2.16], [-7.01, 3.13],
+     [-8.65, 4.05], [-10.32, 4.95], [-10.76, 5.35], [-10.93, 5.92], [-10.79, 6.5], [-10.39, 6.94], [-9.82, 7.11], [-9.24, 6.97], [-7.55, 6.07], [-5.85, 5.11], [-4.19, 4.12],
+     [-2.55, 3.1], [-0.93, 2.03], [0.66, 0.94], [2.23, -0.19], [3.78, -1.36], [5.29, -2.56], [6.79, -3.79], [8.25, -5.06], [9.68, -6.35], [10.0, -6.85], [10.03, -7.44],
+     [9.76, -7.97], [9.26, -8.29], [8.67, -8.32]
+    ],
+    "light": "#35e04a"
+   },
+   "material": "milky plastic",
+   "colour": "#35e04a",
+   "finish": "smooth, level with the face; #a9adb2 when off",
+   "detail": ["A bent bar with round ends that runs along the jog wheel."],
+   "light": {"colour": "#35e04a", "off": "#a9adb2", "where": "the whole bar"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "lit green",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "lit on both decks",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Bent bar level with the face."],
+   "used_for": ["deck_left.track_light"]
+  },
+  {
+   "id": "track_led_right",
+   "name": "TRACK light, right deck (curved)",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.6, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "box round it"},
+    "d": {"v": 16.7, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "box round it"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin lens"}
+   },
+   "dims": {
+    "arc_r": {"v": 87.0, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "middle line, same centre as the jog"},
+    "bar_w": {"v": 2.3, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "from_deg": {"v": 136.6, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "from the rear edge, clockwise; round ends included"},
+    "to_deg": {"v": 153.1, "c": "photo", "src": "FLAT", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "just under the face",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [-8.14, -8.05], [-6.73, -6.78], [-5.31, -5.55], [-3.85, -4.34], [-2.38, -3.18], [-0.87, -2.05], [0.66, -0.94], [2.21, 0.13], [3.79, 1.16], [5.39, 2.16], [7.01, 3.13],
+       [8.65, 4.05], [10.32, 4.95], [10.76, 5.35], [10.93, 5.92], [10.79, 6.5], [10.39, 6.94], [9.82, 7.11], [9.24, 6.97], [7.55, 6.07], [5.85, 5.11], [4.19, 4.12],
+       [2.55, 3.1], [0.93, 2.03], [-0.66, 0.94], [-2.23, -0.19], [-3.78, -1.36], [-5.29, -2.56], [-6.79, -3.79], [-8.25, -5.06], [-9.68, -6.35], [-10.0, -6.85],
+       [-10.03, -7.44], [-9.76, -7.97], [-9.26, -8.29], [-8.67, -8.32]
+      ],
+      "h": 0.3,
+      "colour": "#35e04a",
+      "glow": 1.0
+     }
+    ]
+   },
+   "look": {
+    "type": "led",
+    "style": "bar",
+    "outline_xy": [
+     [-8.14, -8.05], [-6.73, -6.78], [-5.31, -5.55], [-3.85, -4.34], [-2.38, -3.18], [-0.87, -2.05], [0.66, -0.94], [2.21, 0.13], [3.79, 1.16], [5.39, 2.16], [7.01, 3.13],
+     [8.65, 4.05], [10.32, 4.95], [10.76, 5.35], [10.93, 5.92], [10.79, 6.5], [10.39, 6.94], [9.82, 7.11], [9.24, 6.97], [7.55, 6.07], [5.85, 5.11], [4.19, 4.12],
+     [2.55, 3.1], [0.93, 2.03], [-0.66, 0.94], [-2.23, -0.19], [-3.78, -1.36], [-5.29, -2.56], [-6.79, -3.79], [-8.25, -5.06], [-9.68, -6.35], [-10.0, -6.85],
+     [-10.03, -7.44], [-9.76, -7.97], [-9.26, -8.29], [-8.67, -8.32]
+    ],
+    "light": "#35e04a"
+   },
+   "material": "milky plastic",
+   "colour": "#35e04a",
+   "finish": "smooth, level with the face; #a9adb2 when off",
+   "detail": ["A bent bar with round ends that runs along the jog wheel."],
+   "light": {"colour": "#35e04a", "off": "#a9adb2", "where": "the whole bar"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "lit green",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_DARK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/12_Hercules_DJControl_Jogvision_26-2048x1205.jpg",
+     "shows": "lit on both decks",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Bent bar level with the face."],
+   "same_as": "track_led_left",
+   "used_for": ["deck_right.track_light"]
+  },
+  {
+   "id": "air_window",
+   "name": "Air control sensor window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.9, "c": "photo", "src": "FLAT", "tol": 0.25},
+    "d": {"v": 8.8, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "dark clear plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.2, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_d": {"v": 9.1, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "opening_corner_r": {"v": 0.8, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "window_below_face": {"v": 0.6, "c": "photo", "src": "R_MIXER", "tol": 0.4, "how": "a thin edge shows all round, by eye"}
+   },
+   "look": {"type": "display", "style": "smoked", "color": "#140d0c"},
+   "material": "infrared-clear dark plastic",
+   "colour": "#140d0c",
+   "finish": "glossy, dark red-brown in the light",
+   "detail": ["Rounded rectangle let in a little below the mixer face.", "Two infrared parts lie behind it; they do not show."],
+   "references": [
+    {
+     "source": "R_MIXER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/05_Hercules_DJControl_Jogvision_13-2048x1205.jpg",
+     "shows": "dark red-brown window close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_AIR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/15_Hercules_DJControl_Jogvision_aircontrol-2048x1205.jpg",
+     "shows": "hand above it",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Sunk smoked plate, gloss, very dark red-brown."],
+   "unknown": ["depth below the face"],
+   "used_for": ["mixer.air_sensor"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "barrel"},
+    "protrude": {"v": 6.8, "c": "photo", "src": "R_REAR+FLAT", "tol": 0.4, "how": "6.7 on the retail photo, 7.0 from above"}
+   },
+   "dims": {"insert_dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"}, "hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "REAR+R_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[3.05, -2], [4.5, -2], [4.5, 6.8], [3.05, 6.8], [3.05, -2]], "colour": "#d9d9da", "metal": true},
+     {"rz": [[1.65, -2], [3.0, -2], [3.0, 6.0], [1.65, 6.0], [1.65, -2]], "colour": "#d2302c"},
+     {"cyl": [3.3, 0.5], "at": [0, 0, -2], "colour": "#b08a2e", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel barrel, plastic insert, gold contact",
+   "colour": "#d2302c",
+   "finish": "bright nickel; insert glossy",
+   "detail": ["The body behind the bright ring is black on the retail unit."],
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "how far they stand out",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Barrel, coloured ring, dark hole with a gold contact."],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.booth_r", "rear.master_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "barrel"},
+    "protrude": {"v": 6.8, "c": "photo", "src": "R_REAR+FLAT", "tol": 0.4, "how": "6.7 on the retail photo, 7.0 from above"}
+   },
+   "dims": {"insert_dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"}, "hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "REAR+R_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[3.05, -2], [4.5, -2], [4.5, 6.8], [3.05, 6.8], [3.05, -2]], "colour": "#d9d9da", "metal": true},
+     {"rz": [[1.65, -2], [3.0, -2], [3.0, 6.0], [1.65, 6.0], [1.65, -2]], "colour": "#ecebe6"},
+     {"cyl": [3.3, 0.5], "at": [0, 0, -2], "colour": "#b08a2e", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert, gold contact",
+   "colour": "#ecebe6",
+   "finish": "bright nickel; insert glossy",
+   "detail": ["The body behind the bright ring is black on the retail unit."],
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/top-down-flat/hercules-djcontrol-jogvision-top-down-xl.jpg",
+     "shows": "how far they stand out",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Barrel, coloured ring, dark hole with a gold contact."],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.booth_l", "rear.master_l"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw between the RCA sockets",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "head"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "low pan head"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [1.8, 0], [1.8, 0.4], [1.5, 0.8], [0, 1.0]]},
+     {"box": [2.0, 0.5, 2], "at": [0, 0, 0.55], "cut": true},
+     {"box": [0.5, 2.0, 2], "at": [0, 0, 0.55], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1c",
+   "finish": "black",
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "both screws",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Pan head with a cross."],
+   "unknown": ["thread and length"],
+   "used_for": ["rear.screw_booth", "rear.screw_master"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm jack",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "bright ring"},
+    "protrude": {"v": 0.3, "c": "photo", "src": "R_REAR+R_ANGLE", "tol": 0.4, "how": "about level with the wall"}
+   },
+   "dims": {"hole_dia": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "REAR+FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[2.05, -1], [3.0, -1], [3.0, 0.3], [2.05, 0.3], [2.05, -1]], "colour": "#d5d6d8", "metal": true},
+     {"cyl": [4.1, 0.5], "at": [0, 0, -1.6], "colour": "#060607"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5 metal"},
+   "material": "nickel ring",
+   "colour": "#d5d6d8",
+   "finish": "bright",
+   "detail": ["Used three times: AUX in and master at the rear, headphones in front."],
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "AUX IN and master",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "headphones",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "headphones",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Bright ring 0.95 mm wide round a dark hole."],
+   "used_for": ["front.phones_35", "rear.aux", "rear.master_35"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack with nut and washer",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 18.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "washer"},
+    "protrude": {"v": 8.0, "c": "photo", "src": "FLAT+R_ANGLE", "tol": 0.6, "how": "8.4 from above, 7.5 on the retail photo"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 14.2, "c": "photo", "src": "FRONT", "tol": 0.4},
+    "nut_h": {"v": 2.4, "c": "est", "src": null, "tol": 0.7, "how": "usual ring nut"},
+    "washer_h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "usual washer"},
+    "nose_dia": {"v": 10.0, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "hole_dia": {"v": 6.4, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "lip_w": {"v": 1.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "gold-coloured inner ring at the mouth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "FRONT+FLAT+R_ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [18.3, 0.8], "bevel": 0.2, "colour": "#cfd0d2", "metal": true},
+     {"xy": [[8.2, 0.0], [4.1, 7.1], [-4.1, 7.1], [-8.2, 0.0], [-4.1, -7.1], [4.1, -7.1]], "h": 2.4, "at": [0, 0, 0.8], "colour": "#d9dadc", "metal": true},
+     {"rz": [[3.4, 0], [5.0, 0], [5.0, 7.6], [3.4, 7.6], [3.4, 0]], "colour": "#161618"},
+     {"rz": [[3.2, 7.6], [4.75, 7.6], [4.75, 8.0], [3.2, 8.0], [3.2, 7.6]], "colour": "#c9ab62", "metal": true},
+     {"cyl": [6.6, 0.5], "at": [0, 0, 0], "colour": "#050506"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex"},
+   "material": "black nose, chromed nut and washer, gold-coloured mouth",
+   "colour": "#d9dadc",
+   "finish": "nut and washer mirror bright, nose black and smooth",
+   "detail": ["Washer, six-sided nut, then a black tube with a gold-coloured lip."],
+   "references": [
+    {
+     "source": "R_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/06_Hercules_DJControl_Jogvision_11-2048x1205.jpg",
+     "shows": "microphone jack close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "R_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/01_Hercules_DJControl_Jogvision_22.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/front/hercules-dj-control-jogvision-front-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Washer, nut, tube, lip."],
+   "standard_part": "jack_6_35_panel",
+   "used_for": ["front.phones_635", "front.mic"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.9, "c": "photo", "src": "R_REAR", "tol": 0.3, "how": "outside of the bright shell"},
+    "hgt": {"v": 10.0, "c": "photo", "src": "R_REAR", "tol": 0.4, "how": "outside of the bright shell"},
+    "recess": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "about level with the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.3, "c": "photo", "src": "R_REAR", "tol": 0.4, "how": "dark opening"},
+    "opening_h": {"v": 7.8, "c": "photo", "src": "R_REAR", "tol": 0.4, "how": "dark opening"},
+    "dish_w": {"v": 16.7, "c": "photo", "src": "REAR", "tol": 0.5, "how": "shallow dish round it on the render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "R_REAR",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[-5.95, -5], [5.95, -5], [5.95, 5], [-5.95, 5]],
+      "holes": [[[-4.65, -3.9], [4.65, -3.9], [4.65, 2.3], [3.1, 3.9], [-3.1, 3.9], [-4.65, 2.3]]],
+      "h": 8,
+      "at": [0, 0, -7.7],
+      "colour": "#d3d3cf",
+      "metal": true
+     },
+     {"box": [9.4, 7.9, 0.4], "at": [0, 0, -7.7], "colour": "#060607"},
+     {"box": [5.6, 3.0, 6], "at": [0, -0.6, -7.5], "colour": "#1c1c1f"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#d3d3cf",
+   "finish": "bright shell, dark inside",
+   "detail": ["On the retail unit it sits 3.6 mm lower than on the maker render, with its two cut corners at the bottom. The retail place is used."],
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "retail unit: slanted corners at the bottom",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "render",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Bright frame, dark opening with two cut corners below, tongue."],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_in",
+   "name": "Power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.3, "c": "photo", "src": "R_REAR", "tol": 0.3, "how": "square black face"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "R_REAR", "tol": 0.4},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "level with the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 5.9, "c": "photo", "src": "R_REAR", "tol": 0.4},
+    "hole_below_middle": {"v": 1.2, "c": "photo", "src": "R_REAR", "tol": 0.5},
+    "pin_dia": {"v": 2.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "bright pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "R_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [9.3, 11.0, 2], "at": [0, 0, -1.9], "colour": "#0e0e10"},
+     {"cyl": [5.9, 5], "at": [0, 1.2, -1.2], "cut": true},
+     {"cyl": [5.9, 0.3], "at": [0, 1.2, -2.1], "colour": "#030304"},
+     {"cyl": [2.0, 1.6], "at": [0, 1.2, -1.9], "colour": "#cfcfcf", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, steel pin",
+   "colour": "#0e0e10",
+   "finish": "satin",
+   "detail": ["7.5 V, 1 A on the retail unit, plus in the middle.", "Like the USB socket it sits lower than on the render."],
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "render",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    }
+   ],
+   "build": ["Black block level with the wall, round hole, pin."],
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "lock_cover",
+   "name": "Rubber cover of the lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "x 327.5 to 344.5"},
+    "hgt": {"v": 5.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "wide end"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "thin rubber, level or a little proud"}
+   },
+   "dims": {"head_w": {"v": 8.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "oval end"}, "tail_h": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "thin strip"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall; negative heights lie behind it",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [{"box": [8.8, 5.4, 0.4], "r": 2.3, "at": [4.1, 0, 0]}, {"box": [10.0, 1.9, 0.4], "r": 0.5, "at": [-3.5, 0.1, 0]}]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "rubber",
+   "colour": "#101012",
+   "finish": "matt",
+   "detail": ["An oval cap with a thin strip that holds it to the case. The lock slot lies under the oval end."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/dj-control-jogvision/gallery/reverse/hercules-dj-control-jogvision-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-jogvision"
+    },
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/03_Hercules_DJControl_Jogvision_23-2048x1205.jpg",
+     "shows": "retail unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_17_129b316ef62507349dbf96486c156927_IMG_1760.webp",
+     "shows": "oval end",
+     "found_on": "https://www.long-mcquade.com/GearHunter/818538/Hercules-DJC-JOG-VISION.htm"
+    }
+   ],
+   "build": ["Oval 8.8 x 5.4 mm with a strip 1.9 mm high to its left, seen from behind."],
+   "unknown": ["slot under the cover"],
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "mains_adapter",
+   "name": "Mains adapter with exchangeable plugs",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.0, "c": "est", "src": null, "tol": 10, "how": "by eye beside the unit"},
+    "d": {"v": 75.0, "c": "est", "src": null, "tol": 15, "how": "by eye"},
+    "h": {"v": 30.0, "c": "est", "src": null, "tol": 10, "how": "by eye"}
+   },
+   "look": {"type": "other"},
+   "material": "black plastic",
+   "colour": "#151517",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "R_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/04_Hercules_DJControl_Jogvision_02-2048x1205.jpg",
+     "shows": "adapter with EU and UK plugs beside the unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Only for a picture of the box contents."],
+   "unknown": ["true size"],
+   "used_for": ["box.adapter"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable with ferrite",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 4.5, "c": "est", "src": null, "tol": 1, "how": "usual USB cable"}},
+   "profile": {"kind": "path", "path": [[0, 0, 2.3], [60, 15, 2.3], [120, 0, 2.3]], "c": "est", "src": "R_TOP", "tol": 5},
+   "look": {"type": "cable"},
+   "material": "black PVC",
+   "colour": "#141416",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "R_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/09/04_Hercules_DJControl_Jogvision_02-2048x1205.jpg",
+     "shows": "coiled beside the unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-jogvision-test/"
+    }
+   ],
+   "build": ["Only for a picture of the box contents."],
+   "unknown": ["length"],
+   "used_for": ["box.usb_cable"]
+  }
+ ]
+}

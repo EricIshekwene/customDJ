@@ -1,0 +1,2832 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-kut",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case: front wall, bottom and both sides, folded from one sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 213.99, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "right side of the case - left side of the case"},
+    "d": {
+     "v": 334.33,
+     "c": "photo",
+     "src": "PP+BA",
+     "tol": 0.9,
+     "how": "front wall: value of the sister mixer RMX-22i, its lower corner lies within 0.3 on the solved photos PP and AB1 - rear wall behind the edge of the plate: value of the sister mixer RMX-22i, on this mixer the solved photos say 8.5 (PP) and 8.0 to 9.9 (BA)"
+    },
+    "h": {"v": 76.49, "c": "drw", "src": "FRONT_D", "tol": 0.6, "how": "desk to the top face - edge of the plate - case bottom above the desk"}
+   },
+   "dims": {
+    "side_screw_y_mm": [51.9, 181.7, 301.3],
+    "side_screw_z_mm": 74.2,
+    "side_small_screw": [14.7, 42.49],
+    "dish_dia": {"v": 8.7, "c": "photo", "src": "S33_R", "tol": 0.7, "how": "round pressed dish of the three large screws in each side, sister mixer"},
+    "sheet": {"v": 1.0, "c": "drw", "src": "FRONT_D", "tol": 0.05, "how": "wall of the case, front and rear drawing"},
+    "edge_r": {"v": 1.0, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "outside of the lower corners"},
+    "front_edge_r": {"v": 1.3, "c": "photo", "src": "PP", "tol": 0.5, "how": "upright edges between front and sides"},
+    "notch_w": {"v": 11.0, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "two notches in the upper edge of the front wall, middles at x 52.0 and 202.0"},
+    "notch_h": {"v": 1.0, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "the same notches"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lower face of the case",
+    "c": "photo",
+    "src": "FRONT_D+REAR_D+BA+FR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [
+       [-106.995, 76.49], [-106.995, 1.3], [-106.895, 0.8], [-106.615, 0.38], [-106.195, 0.1], [-105.695, 0.0], [105.695, 0.0], [106.195, 0.1], [106.615, 0.38],
+       [106.895, 0.8], [106.995, 1.3], [106.995, 76.49]
+      ],
+      "d": 334.33,
+      "within": {
+       "xy": [
+        [-106.995, -167.165], [-106.995, 165.865], [-106.97, 166.119], [-106.896, 166.362], [-106.776, 166.587], [-106.614, 166.784], [-106.417, 166.946],
+        [-106.192, 167.066], [-105.949, 167.14], [-105.695, 167.165], [105.695, 167.165], [105.949, 167.14], [106.192, 167.066], [106.417, 166.946], [106.614, 166.784],
+        [106.776, 166.587], [106.896, 166.362], [106.97, 166.119], [106.995, 165.865], [106.995, -167.165]
+       ],
+       "h": 76.49
+      },
+      "colour": "#151516"
+     },
+     {"box": [211.99, 342.33, 90.0], "at": [0, -5.0, 1.0], "cut": true},
+     {"box": [10.9, 4.0, 3.0], "at": [-74.99, 166.66, 75.49], "cut": true},
+     {"box": [10.9, 4.0, 3.0], "at": [75.01, 166.66, 75.49], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel, painted",
+   "colour": "#151516",
+   "finish": "black, fine texture, half matt",
+   "detail": [
+    "A plain box, 214 x 334 x 76.5 mm, much smaller than the plate above it: the plate stands out 20 mm at both sides and 9 mm at the front and the rear.",
+    "Upright front edges and the lower edges are bends of about 1.3 mm radius; the sheet's cut edge shows all round the rear panel.",
+    "Both sides are plain: no vent, no print, no handle (PP, AB1, AB2). Three black screws sit in round pressed dishes in a row 10 mm under the plate, one small screw stands near the rear edge: seen on the sister mixer RMX-33i, whose case is the same; this mixer's own front and rear drawing show the head of the small screw at the same height, 42.5 above the desk.",
+    "The bottom, seen at a flat angle on the sister mixer, shows no opening and no vent, only the feet and one screw at each rear corner."
+   ],
+   "references": [
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg",
+     "shows": "front wall, right side, bends",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB2.jpg",
+     "shows": "left side",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "cut edge round the rear panel",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "front outline", "pdf_page": 3},
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "front wall straight on",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "S33_R",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173046.jpg",
+     "shows": "right side with its screws, sister mixer",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    },
+    {
+     "source": "S33_L",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173058.jpg",
+     "shows": "left side with its screws, sister mixer",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    }
+   ],
+   "build": [
+    "Fold front, bottom and sides from 1 mm sheet, bends 1.3 mm outside radius, close the corners.",
+    "Cut two notches 10.9 x 1.0 mm into the upper edge of the front wall for the plate's tabs.",
+    "Leave the rear open for the rear panel."
+   ],
+   "unknown": ["bottom seen from straight below: more screws, label", "inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel, let into the open rear of the case",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 211.2, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "inside the wall lines, with a gap of 0.4 at both sides"},
+    "hgt": {"v": 74.7, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "from the case bottom to the top plate, with its gap"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "taken as thick as the sheet of the case, whose cut edge shows; its own edge is hidden"}
+   },
+   "dims": {
+    "gap": {"v": 0.4, "c": "photo", "src": "BA", "tol": 0.2, "how": "dark gap to the cut edge of the case, left and right"},
+    "gap_below": {"v": 0.7, "c": "photo", "src": "BA", "tol": 0.3, "how": "dark gap above the case bottom"},
+    "corner_cut": {"v": 1.9, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "both lower corners are cut away"},
+    "notch_w": {"v": 16.0, "c": "drw", "src": "REAR_D", "tol": 0.5, "how": "one notch in the upper edge, middle at x 52.0"},
+    "notch_h": {"v": 1.0, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "the same notch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-105.6, -37.35], [66.99, -37.35], [66.99, -36.35], [82.99, -36.35], [82.99, -37.35], [105.6, -37.35], [105.6, 35.95], [104.6, 36.35], [104.0, 37.35], [-104.0, 37.35],
+       [-104.6, 36.35], [-105.6, 35.95]
+      ],
+      "holes": [
+       [
+        [-42.22, 23.24], [-42.393, 25.22], [-42.908, 27.139], [-43.747, 28.94], [-44.887, 30.568], [-46.292, 31.973], [-47.92, 33.113], [-49.721, 33.952], [-51.64, 34.467],
+        [-53.62, 34.64], [-55.6, 34.467], [-57.519, 33.952], [-59.32, 33.113], [-60.948, 31.973], [-62.353, 30.568], [-63.493, 28.94], [-64.332, 27.139], [-64.847, 25.22],
+        [-65.02, 23.24], [-64.847, 21.26], [-64.332, 19.341], [-63.493, 17.54], [-62.353, 15.912], [-60.948, 14.507], [-59.32, 13.367], [-57.519, 12.528], [-55.6, 12.013],
+        [-53.62, 11.84], [-51.64, 12.013], [-49.721, 12.528], [-47.92, 13.367], [-46.292, 14.507], [-44.887, 15.912], [-43.747, 17.54], [-42.908, 19.341], [-42.393, 21.26]
+       ],
+       [
+        [-15.02, 23.24], [-15.193, 25.22], [-15.708, 27.139], [-16.547, 28.94], [-17.687, 30.568], [-19.092, 31.973], [-20.72, 33.113], [-22.521, 33.952], [-24.44, 34.467],
+        [-26.42, 34.64], [-28.4, 34.467], [-30.319, 33.952], [-32.12, 33.113], [-33.748, 31.973], [-35.153, 30.568], [-36.293, 28.94], [-37.132, 27.139], [-37.647, 25.22],
+        [-37.82, 23.24], [-37.647, 21.26], [-37.132, 19.341], [-36.293, 17.54], [-35.153, 15.912], [-33.748, 14.507], [-32.12, 13.367], [-30.319, 12.528], [-28.4, 12.013],
+        [-26.42, 11.84], [-24.44, 12.013], [-22.521, 12.528], [-20.72, 13.367], [-19.092, 14.507], [-17.687, 15.912], [-16.547, 17.54], [-15.708, 19.341], [-15.193, 21.26]
+       ],
+       [
+        [-91.04, 17.05], [-91.034, 16.991], [-91.017, 16.935], [-90.989, 16.883], [-90.952, 16.838], [-90.907, 16.801], [-90.855, 16.773], [-90.799, 16.756], [-90.74, 16.75],
+        [-81.94, 16.75], [-81.881, 16.756], [-81.825, 16.773], [-81.773, 16.801], [-81.728, 16.838], [-81.691, 16.883], [-81.663, 16.935], [-81.646, 16.991], [-81.64, 17.05],
+        [-81.64, 27.85], [-81.646, 27.909], [-81.663, 27.965], [-81.691, 28.017], [-81.728, 28.062], [-81.773, 28.099], [-81.825, 28.127], [-81.881, 28.144], [-81.94, 28.15],
+        [-90.74, 28.15], [-90.799, 28.144], [-90.855, 28.127], [-90.907, 28.099], [-90.952, 28.062], [-90.989, 28.017], [-91.017, 27.965], [-91.034, 27.909], [-91.04, 27.85]
+       ],
+       [
+        [88.735, 16.74], [88.75, 16.584], [88.796, 16.434], [88.87, 16.296], [88.969, 16.174], [89.091, 16.075], [89.229, 16.001], [89.379, 15.955], [89.535, 15.94],
+        [91.085, 15.94], [91.241, 15.955], [91.391, 16.001], [91.529, 16.075], [91.651, 16.174], [91.75, 16.296], [91.824, 16.434], [91.87, 16.584], [91.885, 16.74],
+        [91.885, 22.28], [91.87, 22.436], [91.824, 22.586], [91.75, 22.724], [91.651, 22.846], [91.529, 22.945], [91.391, 23.019], [91.241, 23.065], [91.085, 23.08],
+        [89.535, 23.08], [89.379, 23.065], [89.229, 23.019], [89.091, 22.945], [88.969, 22.846], [88.87, 22.724], [88.796, 22.586], [88.75, 22.436], [88.735, 22.28]
+       ],
+       [
+        [-51.92, -2.61], [-51.914, -2.669], [-51.897, -2.725], [-51.869, -2.777], [-51.832, -2.822], [-51.787, -2.859], [-51.735, -2.887], [-51.679, -2.904], [-51.62, -2.91],
+        [-39.62, -2.91], [-39.561, -2.904], [-39.505, -2.887], [-39.453, -2.859], [-39.408, -2.822], [-39.371, -2.777], [-39.343, -2.725], [-39.326, -2.669], [-39.32, -2.61],
+        [-39.32, 7.89], [-39.326, 7.949], [-39.343, 8.005], [-39.371, 8.057], [-39.408, 8.102], [-39.453, 8.139], [-39.505, 8.167], [-39.561, 8.184], [-39.62, 8.19],
+        [-51.62, 8.19], [-51.679, 8.184], [-51.735, 8.167], [-51.787, 8.139], [-51.832, 8.102], [-51.869, 8.057], [-51.897, 8.005], [-51.914, 7.949], [-51.92, 7.89]
+       ],
+       [
+        [22.535, 23.22], [22.539, 23.181], [22.55, 23.143], [22.569, 23.109], [22.594, 23.079], [22.624, 23.054], [22.658, 23.035], [22.696, 23.024], [22.735, 23.02],
+        [27.945, 23.02], [27.984, 23.024], [28.022, 23.035], [28.056, 23.054], [28.086, 23.079], [28.111, 23.109], [28.13, 23.143], [28.141, 23.181], [28.145, 23.22],
+        [28.145, 27.02], [28.141, 27.059], [28.13, 27.097], [28.111, 27.131], [28.086, 27.161], [28.056, 27.186], [28.022, 27.205], [27.984, 27.216], [27.945, 27.22],
+        [22.735, 27.22], [22.696, 27.216], [22.658, 27.205], [22.624, 27.186], [22.594, 27.161], [22.569, 27.131], [22.55, 27.097], [22.539, 27.059], [22.535, 27.02]
+       ],
+       [
+        [41.535, 23.22], [41.539, 23.181], [41.55, 23.143], [41.569, 23.109], [41.594, 23.079], [41.624, 23.054], [41.658, 23.035], [41.696, 23.024], [41.735, 23.02],
+        [46.945, 23.02], [46.984, 23.024], [47.022, 23.035], [47.056, 23.054], [47.086, 23.079], [47.111, 23.109], [47.13, 23.143], [47.141, 23.181], [47.145, 23.22],
+        [47.145, 27.02], [47.141, 27.059], [47.13, 27.097], [47.111, 27.131], [47.086, 27.161], [47.056, 27.186], [47.022, 27.205], [46.984, 27.216], [46.945, 27.22],
+        [41.735, 27.22], [41.696, 27.216], [41.658, 27.205], [41.624, 27.186], [41.594, 27.161], [41.569, 27.131], [41.55, 27.097], [41.539, 27.059], [41.535, 27.02]
+       ],
+       [
+        [-19.075, 1.24], [-19.071, 1.201], [-19.06, 1.163], [-19.041, 1.129], [-19.016, 1.099], [-18.986, 1.074], [-18.952, 1.055], [-18.914, 1.044], [-18.875, 1.04],
+        [-13.665, 1.04], [-13.626, 1.044], [-13.588, 1.055], [-13.554, 1.074], [-13.524, 1.099], [-13.499, 1.129], [-13.48, 1.163], [-13.469, 1.201], [-13.465, 1.24],
+        [-13.465, 5.04], [-13.469, 5.079], [-13.48, 5.117], [-13.499, 5.151], [-13.524, 5.181], [-13.554, 5.206], [-13.588, 5.225], [-13.626, 5.236], [-13.665, 5.24],
+        [-18.875, 5.24], [-18.914, 5.236], [-18.952, 5.225], [-18.986, 5.206], [-19.016, 5.181], [-19.041, 5.151], [-19.06, 5.117], [-19.071, 5.079], [-19.075, 5.04]
+       ],
+       [
+        [38.695, 1.24], [38.699, 1.201], [38.71, 1.163], [38.729, 1.129], [38.754, 1.099], [38.784, 1.074], [38.818, 1.055], [38.856, 1.044], [38.895, 1.04], [44.105, 1.04],
+        [44.144, 1.044], [44.182, 1.055], [44.216, 1.074], [44.246, 1.099], [44.271, 1.129], [44.29, 1.163], [44.301, 1.201], [44.305, 1.24], [44.305, 5.04], [44.301, 5.079],
+        [44.29, 5.117], [44.271, 5.151], [44.246, 5.181], [44.216, 5.206], [44.182, 5.225], [44.144, 5.236], [44.105, 5.24], [38.895, 5.24], [38.856, 5.236], [38.818, 5.225],
+        [38.784, 5.206], [38.754, 5.181], [38.729, 5.151], [38.71, 5.117], [38.699, 5.079], [38.695, 5.04]
+       ]
+      ],
+      "h": 1.0,
+      "colour": "#151516"
+     }
+    ],
+    "base": "its inner face; x to the right and y down as seen from behind",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "sheet steel, painted",
+   "colour": "#151516",
+   "finish": "black, fine texture, champagne print",
+   "detail": [
+    "Flush with the cut edge of the case, with a narrow dark gap all round.",
+    "Two small round dimples are pressed outward near the security slot.",
+    "Cut-outs for the DC socket, the XLR plugs, the USB port, four slide switches and the security slot show dark gaps."
+   ],
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "edges, gaps, cut-outs, print",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "places", "pdf_page": 3},
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105540.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Cut the panel with its openings, press two dimples.", "Set it into the rear of the case, flush, 0.5 mm gap."],
+   "unknown": ["how it is fastened inside"],
+   "used_for": ["rear_panel"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate with four rack notches, half black, half bare metal",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 254.0, "c": "pub", "src": "SPEC", "how": "width of the top plate; the drawing's scale is set on it"},
+    "d": {"v": 352.99, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "rear edge to front edge of the top plate; the maker's straight photo gives 352.7"},
+    "h": {"v": 2.01, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "edge of the plate"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "corner"},
+    "notch_deep": {"v": 10.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "rack notch, from the edge to its inner end"},
+    "notch_high": {"v": 6.4, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "rack notch"},
+    "notch_mouth_r": {"v": 1.9, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "round corners at the mouth of the notch"},
+    "notch_from_rear": {"v": 51.46, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "middle of the rear pair from the rear edge"},
+    "notch_from_front": {"v": 51.53, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "middle of the front pair from the front edge"},
+    "black_field_d": {"v": 208.05, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "black lacquer from the rear edge to this line, over the whole width"}
+   },
+   "profile": {
+    "kind": "plan",
+    "xy": [
+     [-124.0, -176.5], [-124.585, -176.442], [-125.148, -176.272], [-125.667, -175.994], [-126.121, -175.621], [-126.494, -175.167], [-126.772, -174.648],
+     [-126.942, -174.085], [-127.0, -173.5], [-127.0, -130.14], [-126.963, -129.769], [-126.855, -129.413], [-126.68, -129.084], [-126.444, -128.796], [-126.156, -128.56],
+     [-125.827, -128.385], [-125.471, -128.277], [-125.1, -128.24], [-119.7, -128.24], [-119.076, -128.179], [-118.475, -127.996], [-117.922, -127.701], [-117.437, -127.303],
+     [-117.039, -126.818], [-116.744, -126.265], [-116.561, -125.664], [-116.5, -125.04], [-116.561, -124.416], [-116.744, -123.815], [-117.039, -123.262],
+     [-117.437, -122.777], [-117.922, -122.379], [-118.475, -122.084], [-119.076, -121.901], [-119.7, -121.84], [-125.1, -121.84], [-125.471, -121.803], [-125.827, -121.695],
+     [-126.156, -121.52], [-126.444, -121.284], [-126.68, -120.996], [-126.855, -120.667], [-126.963, -120.311], [-127.0, -119.94], [-127.0, 119.86], [-126.963, 120.231],
+     [-126.855, 120.587], [-126.68, 120.916], [-126.444, 121.204], [-126.156, 121.44], [-125.827, 121.615], [-125.471, 121.723], [-125.1, 121.76], [-119.7, 121.76],
+     [-119.076, 121.821], [-118.475, 122.004], [-117.922, 122.299], [-117.437, 122.697], [-117.039, 123.182], [-116.744, 123.735], [-116.561, 124.336], [-116.5, 124.96],
+     [-116.561, 125.584], [-116.744, 126.185], [-117.039, 126.738], [-117.437, 127.223], [-117.922, 127.621], [-118.475, 127.916], [-119.076, 128.099], [-119.7, 128.16],
+     [-125.1, 128.16], [-125.471, 128.197], [-125.827, 128.305], [-126.156, 128.48], [-126.444, 128.716], [-126.68, 129.004], [-126.855, 129.333], [-126.963, 129.689],
+     [-127.0, 130.06], [-127.0, 173.5], [-126.942, 174.085], [-126.772, 174.648], [-126.494, 175.167], [-126.121, 175.621], [-125.667, 175.994], [-125.148, 176.272],
+     [-124.585, 176.442], [-124.0, 176.5], [124.0, 176.5], [124.585, 176.442], [125.148, 176.272], [125.667, 175.994], [126.121, 175.621], [126.494, 175.167],
+     [126.772, 174.648], [126.942, 174.085], [127.0, 173.5], [127.0, 130.06], [126.963, 129.689], [126.855, 129.333], [126.68, 129.004], [126.444, 128.716],
+     [126.156, 128.48], [125.827, 128.305], [125.471, 128.197], [125.1, 128.16], [119.7, 128.16], [119.076, 128.099], [118.475, 127.916], [117.922, 127.621],
+     [117.437, 127.223], [117.039, 126.738], [116.744, 126.185], [116.561, 125.584], [116.5, 124.96], [116.561, 124.336], [116.744, 123.735], [117.039, 123.182],
+     [117.437, 122.697], [117.922, 122.299], [118.475, 122.004], [119.076, 121.821], [119.7, 121.76], [125.1, 121.76], [125.471, 121.723], [125.827, 121.615],
+     [126.156, 121.44], [126.444, 121.204], [126.68, 120.916], [126.855, 120.587], [126.963, 120.231], [127.0, 119.86], [127.0, -119.94], [126.963, -120.311],
+     [126.855, -120.667], [126.68, -120.996], [126.444, -121.284], [126.156, -121.52], [125.827, -121.695], [125.471, -121.803], [125.1, -121.84], [119.7, -121.84],
+     [119.076, -121.901], [118.475, -122.084], [117.922, -122.379], [117.437, -122.777], [117.039, -123.262], [116.744, -123.815], [116.561, -124.416], [116.5, -125.04],
+     [116.561, -125.664], [116.744, -126.265], [117.039, -126.818], [117.437, -127.303], [117.922, -127.701], [118.475, -127.996], [119.076, -128.179], [119.7, -128.24],
+     [125.1, -128.24], [125.471, -128.277], [125.827, -128.385], [126.156, -128.56], [126.444, -128.796], [126.68, -129.084], [126.855, -129.413], [126.963, -129.769],
+     [127.0, -130.14], [127.0, -173.5], [126.942, -174.085], [126.772, -174.648], [126.494, -175.167], [126.121, -175.621], [125.667, -175.994], [125.148, -176.272],
+     [124.585, -176.442], [124.0, -176.5]
+    ],
+    "base": "lower face; outline from above, x and y from the middle of the plate",
+    "c": "drw",
+    "src": "TOP_D",
+    "tol": 0.1
+   },
+   "look": {"type": "plate"},
+   "material": "sheet metal, brushed",
+   "colour": "#c3b9ab",
+   "finish": "fine straight brushing that runs from the rear to the front; bare part warm silver, satin; black part covered with see-through black lacquer, the brushing shines through",
+   "detail": [
+    "One sheet, two colours: the rear 208 mm are black, the front 145 mm are bare metal. The border is a sharp straight line over the whole width; the knob CUE VOL and the frame of the effect strip stand on it.",
+    "The cut edge of the sheet is bare all round, also at the black part, and shines as a bright line (BA, FR).",
+    "Four notches with a round inner end, open to the left and right edge, so that the mixer can be screwed into a rack or a coffin.",
+    "Nine black cross-head screws lie sunk in it; on the bare metal a bright sunk ring shows round each.",
+    "Openings are only a little larger than the pieces in them; dark gaps show round keys, slots and knobs.",
+    "Bent tabs hang from it into notches of the walls: two at the front, one at the rear."
+   ],
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "outline, openings, printing", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/13_Reloop_KUT.jpg",
+     "shows": "colours in flat light",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/14_Reloop_KUT.jpg",
+     "shows": "bare metal, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_TRIM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/21_Reloop_KUT.jpg",
+     "shows": "the border between black and bare, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "edge from behind",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "edge from the front",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": [
+    "Cut the plate with the outline given (the notches are part of it).",
+    "Cut one opening for every control.",
+    "Brushed metal material with the stripes along y; black see-through layer from the rear edge to y 208.05.",
+    "Print champagne on the black part, black on the bare part."
+   ],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "rack_notch",
+   "name": "Rack notch, cut edge",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 10.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "depth of the notch"},
+    "d": {"v": 6.4, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "height of the notch"},
+    "h": {"v": 2.01, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "edge of the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.7, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "10.5 inside the plate, 3.2 reach out over its edge"},
+    "opening_d": {"v": 6.4, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "notch"},
+    "opening_corner_r": {"v": 3.19, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "round inner end"},
+    "mouth_r": {"v": 1.9, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "round corners at the edge of the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-3.6, -3.2], [3.7, -3.2], [4.324, -3.139], [4.925, -2.956], [5.478, -2.661], [5.963, -2.263], [6.361, -1.778], [6.656, -1.225], [6.839, -0.624], [6.9, 0.0],
+       [6.839, 0.624], [6.656, 1.225], [6.361, 1.778], [5.963, 2.263], [5.478, 2.661], [4.925, 2.956], [4.324, 3.139], [3.7, 3.2], [-3.6, 3.2], [-3.6, 3.1], [3.6, 3.1],
+       [4.224, 3.041], [4.825, 2.864], [5.378, 2.578], [5.863, 2.192], [6.261, 1.722], [6.556, 1.187], [6.739, 0.605], [6.8, 0.0], [6.739, -0.605], [6.556, -1.187],
+       [6.261, -1.722], [5.863, -2.192], [5.378, -2.578], [4.825, -2.864], [4.224, -3.041], [3.6, -3.1], [-3.6, -3.1]
+      ],
+      "h": 2.0,
+      "colour": "#c3b9ab"
+     }
+    ],
+    "base": "lower face of the plate; its x runs from the edge of the plate inward, 0 lies 3.6 from the edge",
+    "c": "drw",
+    "src": "TOP_D",
+    "tol": 0.15
+   },
+   "look": {"type": "label"},
+   "material": "the same metal as the plate",
+   "colour": "#c3b9ab",
+   "finish": "bare cut edge",
+   "detail": [
+    "Only the cut edge. It helps a builder that makes the plate from a plain rectangle: the opening cuts the notch. The true outline of the plate with its notches and their round mouth corners is in the piece top_cover."
+   ],
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "outline and place", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB1.jpg",
+     "shows": "both front notches from the side",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "U_TOP",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105428.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Part of the plate's outline: nothing to add."],
+   "used_for": ["cover.notch_left_rear", "cover.notch_left_front", "cover.notch_right_rear", "cover.notch_right_front"]
+  },
+  {
+   "id": "plate_tab",
+   "name": "Bent tab of the top plate",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 11.0, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "tab in its notch"},
+    "hgt": {"v": 4.0, "c": "est", "src": null, "tol": 3, "how": "only its upper 1.0 mm shows in the notch, the rest is hidden behind the wall"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "sheet"}
+   },
+   "dims": {"shows": {"v": 1.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "below the plate"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [11.0, 4.0, 1.0], "r": 0.3, "at": [0, 1.5, 0], "colour": "#b5b0a6", "metal": true}],
+    "base": "inner side of the wall",
+    "c": "drw",
+    "src": "FRONT_D",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "metal, not painted",
+   "colour": "#b5b0a6",
+   "finish": "bare",
+   "detail": ["Shows as a strip under the plate above two front screws and above one rear screw."],
+   "references": [
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "two tabs", "pdf_page": 3},
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "one tab", "pdf_page": 3},
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "one tab, bright",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/10_Reloop_KUT.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Flat strip behind the notch."],
+   "used_for": ["cover.tab_front_1", "cover.tab_front_2", "cover.tab_rear"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 18.2, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "at the case"},
+    "h": {"v": 7.62, "c": "drw", "src": "FRONT_D", "tol": 0.6, "how": "case bottom above the desk"}
+   },
+   "dims": {
+    "low_dia": {"v": 16.9, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "just above the rounded lower edge"},
+    "low_edge_r": {"v": 0.9, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "round lower edge"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.0, 0.0], [7.5, 0.0], [7.95, 0.12], [8.27, 0.45], [8.45, 0.92], [9.1, 7.62], [0.0, 7.62]],
+    "base": "desk",
+    "c": "drw",
+    "src": "FRONT_D",
+    "tol": 0.2
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0c0d",
+   "finish": "matt",
+   "detail": ["Conical: wider at the case than at the desk."],
+   "references": [
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "outline, place across", "pdf_page": 3},
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "the same from behind", "pdf_page": 3},
+    {
+     "source": "S33_R",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173046.jpg",
+     "shows": "place from front to rear, sister mixer",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    },
+    {
+     "source": "S33_L",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173058.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/10_Reloop_KUT.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["the screw in its middle"],
+   "used_for": ["foot_left_rear", "foot_left_front", "foot_right_rear", "foot_right_front"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob, black, pale blue ring",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 13.8, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 15.76, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "light ring at the foot"},
+    "h": {"v": 17.9, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "top of the pointer rib above the panel"}
+   },
+   "dims": {
+    "top_dia": {"v": 10.88, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 9.88, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "flat top"},
+    "top_h": {"v": 17.4, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 1.9, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 0.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 0.94, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower end of the grooves above the panel"},
+    "pointer_w": {"v": 1.6, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "rib"},
+    "pointer_from_r": {"v": 2.75, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "inner end of the pointer on the flat top"},
+    "pointer_rises": {"v": 0.5, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "above the flat top"},
+    "ring_from": {"v": -0.1, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "lower edge of the ring; it lies in the mouth of the hole"},
+    "ring_top": {"v": 0.35, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "upper edge of the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0.0, 0.5], [6.9, 0.5], [5.44, 17.14], [5.29, 17.42], [4.94, 17.6], [0.0, 17.6]], "colour": "#17181a", "at": [0, 0, -0.2]},
+     {"cyl": [2.305, 19.0], "at": [3.725, -6.453, 0.96], "axis": [-0.044, 0.076, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [6.453, -3.725, 0.96], "axis": [-0.076, 0.044, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [7.451, -0.0, 0.96], "axis": [-0.088, 0.0, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [6.453, 3.725, 0.96], "axis": [-0.076, -0.044, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [3.725, 6.453, 0.96], "axis": [-0.044, -0.076, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [0.0, 7.451, 0.96], "axis": [-0.0, -0.088, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [-3.725, 6.453, 0.96], "axis": [0.044, -0.076, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [-6.453, 3.725, 0.96], "axis": [0.076, -0.044, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [-7.451, 0.0, 0.96], "axis": [0.088, -0.0, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [-6.453, -3.725, 0.96], "axis": [0.076, 0.044, 1.0], "cut": true},
+     {"cyl": [2.305, 19.0], "at": [-3.725, -6.453, 0.96], "axis": [0.044, 0.076, 1.0], "cut": true},
+     {"rz": [[6.4, 0.05], [7.88, 0.05], [7.88, 0.16], [6.9, 0.55], [6.4, 0.55], [6.4, 0.05]], "colour": "#a9c0cf", "at": [0, 0, -0.2]},
+     {
+      "pts": [[-7.45, 0.3], [-7.3, 0.6], [-5.86, 17.2], [-5.5, 17.85], [-5.0, 18.1], [-3.0, 18.1], [-2.75, 17.9], [-2.75, 17.2], [-5.0, 17.2], [-6.5, 0.3]],
+      "d": 1.6,
+      "turn": 90,
+      "colour": "#c3d2dc",
+      "at": [0, 0, -0.2]
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.15
+   },
+   "look": {"type": "knob", "style": "pointer ring pale blue", "body_color": "#17181a", "cap_color": "#17181a", "ring_color": "#a9c0cf", "pointer_color": "#c3d2dc"},
+   "material": "plastic, soft-touch black, ring and pointer moulded in milky pale blue",
+   "colour": "#17181a",
+   "finish": "matt",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.6 wide, runs from near the middle of the flat top over the edge down to the ring.",
+    "Used for AUX/MIC, GAIN, HIGH, MID, LOW, CUE MIX, CUE VOL and BOOTH; the equaliser knobs click in the middle."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 2, "how": "scale dots or arc from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft",
+   "references": [
+    {
+     "source": "B_TRIM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/21_Reloop_KUT.jpg",
+     "shows": "CUE VOL from the side, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/19_Reloop_KUT.jpg",
+     "shows": "CUE MIX, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "side outline", "pdf_page": 3},
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "from above, lit by the keys",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"},
+    {"source": "AB1", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB1.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"}
+   ],
+   "build": ["Revolve the outline.", "Cut 11 leaning flutes with round lower ends.", "Add the ring and the pointer rib, round their edges by 0.3 mm."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "mic.level",
+    "mic.high",
+    "mic.low",
+    "headphones.cue_mix",
+    "headphones.cue_vol",
+    "channel_1.gain",
+    "channel_1.high",
+    "channel_1.mid",
+    "channel_1.low",
+    "channel_2.gain",
+    "channel_2.high",
+    "channel_2.mid",
+    "channel_2.low",
+    "master.booth"
+   ]
+  },
+  {
+   "id": "knob_master",
+   "name": "Large knob, black, pale blue ring",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 17.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 19.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "light ring at the foot"},
+    "h": {"v": 17.8, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "top of the pointer rib above the panel"}
+   },
+   "dims": {
+    "top_dia": {"v": 15.06, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 14.08, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "flat top"},
+    "top_h": {"v": 17.3, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 2.45, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 1.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 4.8, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower end of the grooves above the panel"},
+    "pointer_w": {"v": 1.6, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "rib"},
+    "pointer_from_r": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "inner end of the pointer on the flat top"},
+    "pointer_rises": {"v": 0.5, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "above the flat top"},
+    "ring_from": {"v": 0.89, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "lower edge of the ring"},
+    "ring_top": {"v": 3.5, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "upper edge of the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0.0, 1.2], [8.5, 1.2], [8.5, 3.8], [7.53, 17.14], [7.38, 17.42], [7.04, 17.6], [0.0, 17.6]], "colour": "#17181a", "at": [0, 0, -0.3]},
+     {"cyl": [2.501, 19.0], "at": [4.227, -7.321, 4.8], "axis": [-0.029, 0.051, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [7.321, -4.227, 4.8], "axis": [-0.051, 0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [8.453, -0.0, 4.8], "axis": [-0.058, 0.0, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [7.321, 4.227, 4.8], "axis": [-0.051, -0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [4.227, 7.321, 4.8], "axis": [-0.029, -0.051, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [0.0, 8.453, 4.8], "axis": [-0.0, -0.058, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-4.227, 7.321, 4.8], "axis": [0.029, -0.051, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-7.321, 4.227, 4.8], "axis": [0.051, -0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-8.453, 0.0, 4.8], "axis": [0.058, -0.0, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-7.321, -4.227, 4.8], "axis": [0.051, 0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-4.227, -7.321, 4.8], "axis": [0.029, 0.051, 1.0], "cut": true},
+     {"rz": [[0.0, 0.0], [8.05, 0.0], [8.02, 1.2], [0.0, 1.2]], "colour": "#0a0a0b", "at": [0, 0, -0.3]},
+     {"rz": [[8.0, 1.2], [9.5, 1.2], [9.46, 2.74], [8.55, 3.8], [8.0, 3.8], [8.0, 1.2]], "colour": "#a9c0cf", "at": [0, 0, -0.3]},
+     {
+      "pts": [[-9.4, 2.9], [-8.75, 3.9], [-7.98, 17.2], [-7.6, 17.85], [-7.1, 18.1], [-3.2, 18.1], [-3.0, 17.9], [-3.0, 17.2], [-7.0, 17.2], [-8.0, 2.9]],
+      "d": 1.6,
+      "turn": 90,
+      "colour": "#c3d2dc",
+      "at": [0, 0, -0.3]
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.15
+   },
+   "look": {"type": "knob", "style": "pointer ring pale blue", "body_color": "#17181a", "cap_color": "#17181a", "ring_color": "#a9c0cf", "pointer_color": "#c3d2dc"},
+   "material": "plastic, soft-touch black, ring and pointer moulded in milky pale blue",
+   "colour": "#17181a",
+   "finish": "matt",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.6 wide, runs from near the middle of the flat top over the edge down to the ring.",
+    "Used once, for MASTER."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 2, "how": "scale dots or arc from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "from behind, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "U_ANGLE",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105412.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "side outline", "pdf_page": 3},
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "from above, lit by the keys",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"},
+    {"source": "AB1", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB1.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"}
+   ],
+   "build": ["Revolve the outline.", "Cut 11 leaning flutes with round lower ends.", "Add the ring and the pointer rib, round their edges by 0.3 mm."],
+   "unknown": ["shaft"],
+   "used_for": ["master.level"]
+  },
+  {
+   "id": "knob_gold",
+   "name": "Large knob, gold, white ring",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 19.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "light ring at the foot"},
+    "h": {"v": 17.8, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "top of the pointer rib above the panel"}
+   },
+   "dims": {
+    "top_dia": {"v": 15.06, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 14.08, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "flat top"},
+    "top_h": {"v": 17.3, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 2.45, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 1.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 4.8, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "lower end of the grooves above the panel"},
+    "pointer_w": {"v": 1.6, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "rib"},
+    "pointer_from_r": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "inner end of the pointer on the flat top"},
+    "pointer_rises": {"v": 0.5, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "above the flat top"},
+    "ring_from": {"v": 0.89, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "lower edge of the ring"},
+    "ring_top": {"v": 3.5, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "upper edge of the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0.0, 1.2], [8.5, 1.2], [8.5, 3.8], [7.53, 17.14], [7.38, 17.42], [7.04, 17.6], [0.0, 17.6]], "colour": "#c9b183", "metal": true, "at": [0, 0, -0.3]},
+     {"cyl": [2.501, 19.0], "at": [4.227, -7.321, 4.8], "axis": [-0.029, 0.051, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [7.321, -4.227, 4.8], "axis": [-0.051, 0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [8.453, -0.0, 4.8], "axis": [-0.058, 0.0, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [7.321, 4.227, 4.8], "axis": [-0.051, -0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [4.227, 7.321, 4.8], "axis": [-0.029, -0.051, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [0.0, 8.453, 4.8], "axis": [-0.0, -0.058, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-4.227, 7.321, 4.8], "axis": [0.029, -0.051, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-7.321, 4.227, 4.8], "axis": [0.051, -0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-8.453, 0.0, 4.8], "axis": [0.058, -0.0, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-7.321, -4.227, 4.8], "axis": [0.051, 0.029, 1.0], "cut": true},
+     {"cyl": [2.501, 19.0], "at": [-4.227, -7.321, 4.8], "axis": [0.029, 0.051, 1.0], "cut": true},
+     {"rz": [[0.0, 0.0], [8.05, 0.0], [8.02, 1.2], [0.0, 1.2]], "colour": "#0a0a0b", "at": [0, 0, -0.3]},
+     {"rz": [[8.0, 1.2], [9.5, 1.2], [9.46, 2.74], [8.55, 3.8], [8.0, 3.8], [8.0, 1.2]], "colour": "#eef3f5", "at": [0, 0, -0.3]},
+     {
+      "pts": [[-9.4, 2.9], [-8.75, 3.9], [-7.98, 17.2], [-7.6, 17.85], [-7.1, 18.1], [-3.2, 18.1], [-3.0, 17.9], [-3.0, 17.2], [-7.0, 17.2], [-8.0, 2.9]],
+      "d": 1.6,
+      "turn": 90,
+      "colour": "#ffffff",
+      "at": [0, 0, -0.3]
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.15
+   },
+   "look": {"type": "knob", "style": "pointer ring white", "body_color": "#c9b183", "cap_color": "#c9b183", "ring_color": "#eef3f5", "pointer_color": "#ffffff"},
+   "material": "plastic, coated gold, ring and pointer moulded in milky white",
+   "colour": "#c9b183",
+   "finish": "satin metal",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.6 wide, runs from near the middle of the flat top over the edge down to the ring.",
+    "Used for the two DYNAMIC FX knobs; clicks in the middle. The black lacquer round it carries two thick grey arcs. On the maker's photos green light of the keys mirrors in it."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP_D", "tol": 2, "how": "scale dots or arc from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft",
+   "references": [
+    {
+     "source": "B_TRIM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/21_Reloop_KUT.jpg",
+     "shows": "from the side, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/22_Reloop_KUT.jpg",
+     "shows": "both, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "side outline", "pdf_page": 3},
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "from above, lit by the keys",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"},
+    {"source": "AB1", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB1.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"}
+   ],
+   "build": ["Revolve the outline.", "Cut 11 leaning flutes with round lower ends.", "Add the ring and the pointer rib, round their edges by 0.3 mm."],
+   "unknown": ["shaft"],
+   "used_for": ["channel_1.fx", "channel_2.fx"]
+  },
+  {
+   "id": "trimmer",
+   "name": "Fader curve trimmer",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "finely ribbed knob"},
+    "h": {"v": 5.18, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "top above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.02, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole in the plate"},
+    "top_dia": {"v": 7.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "flat top"},
+    "top_print_dia": {"v": 6.27, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "inner ring on the top face"},
+    "rib_top": {"v": 4.8, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "upper end of the ribs"},
+    "rib_count": {"v": 56.0, "c": "est", "src": null, "tol": 10, "how": "fine upright ribs, 0.45 mm apart in the front drawing"},
+    "dot_dia": {"v": 0.95, "c": "photo", "src": "TP", "tol": 0.15, "how": "white dot"},
+    "dot_r": {"v": 2.6, "c": "photo", "src": "TP", "tol": 0.3, "how": "dot from the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.0], [3.9, -1.0], [3.9, 4.7], [3.5, 5.18], [0, 5.18]], "colour": "#1c1c1e"},
+     {"box": [0.24, 0.3, 4.9], "at": [0.0, -4.0, -0.1], "turn": 0.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [0.448, -3.975, -0.1], "turn": 6.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [0.89, -3.9, -0.1], "turn": 12.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [1.321, -3.776, -0.1], "turn": 19.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [1.736, -3.604, -0.1], "turn": 25.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [2.128, -3.387, -0.1], "turn": 32.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [2.494, -3.127, -0.1], "turn": 38.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [2.828, -2.828, -0.1], "turn": 45.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.127, -2.494, -0.1], "turn": 51.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.387, -2.128, -0.1], "turn": 57.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.604, -1.736, -0.1], "turn": 64.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.776, -1.321, -0.1], "turn": 70.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.9, -0.89, -0.1], "turn": 77.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.975, -0.448, -0.1], "turn": 83.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [4.0, -0.0, -0.1], "turn": 90.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.975, 0.448, -0.1], "turn": 96.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.9, 0.89, -0.1], "turn": 102.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.776, 1.321, -0.1], "turn": 109.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.604, 1.736, -0.1], "turn": 115.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.387, 2.128, -0.1], "turn": 122.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [3.127, 2.494, -0.1], "turn": 128.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [2.828, 2.828, -0.1], "turn": 135.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [2.494, 3.127, -0.1], "turn": 141.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [2.128, 3.387, -0.1], "turn": 147.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [1.736, 3.604, -0.1], "turn": 154.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [1.321, 3.776, -0.1], "turn": 160.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [0.89, 3.9, -0.1], "turn": 167.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [0.448, 3.975, -0.1], "turn": 173.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [0.0, 4.0, -0.1], "turn": 180.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-0.448, 3.975, -0.1], "turn": 186.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-0.89, 3.9, -0.1], "turn": 192.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-1.321, 3.776, -0.1], "turn": 199.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-1.736, 3.604, -0.1], "turn": 205.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-2.128, 3.387, -0.1], "turn": 212.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-2.494, 3.127, -0.1], "turn": 218.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-2.828, 2.828, -0.1], "turn": 225.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.127, 2.494, -0.1], "turn": 231.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.387, 2.128, -0.1], "turn": 237.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.604, 1.736, -0.1], "turn": 244.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.776, 1.321, -0.1], "turn": 250.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.9, 0.89, -0.1], "turn": 257.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.975, 0.448, -0.1], "turn": 263.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-4.0, 0.0, -0.1], "turn": 270.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.975, -0.448, -0.1], "turn": 276.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.9, -0.89, -0.1], "turn": 282.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.776, -1.321, -0.1], "turn": 289.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.604, -1.736, -0.1], "turn": 295.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.387, -2.128, -0.1], "turn": 302.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-3.127, -2.494, -0.1], "turn": 308.57, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-2.828, -2.828, -0.1], "turn": 315.0, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-2.494, -3.127, -0.1], "turn": 321.43, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-2.128, -3.387, -0.1], "turn": 327.86, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-1.736, -3.604, -0.1], "turn": 334.29, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-1.321, -3.776, -0.1], "turn": 340.71, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-0.89, -3.9, -0.1], "turn": 347.14, "colour": "#55565a", "metal": true},
+     {"box": [0.24, 0.3, 4.9], "at": [-0.448, -3.975, -0.1], "turn": 353.57, "colour": "#55565a", "metal": true},
+     {"cyl": [0.95, 0.05], "at": [0, -2.6, 5.18], "colour": "#f4f4f4"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "smooth no_pointer", "body_color": "#0a0a0b", "cap_color": "#232324"},
+   "material": "black plastic, top face with a fine turned grain",
+   "colour": "#1c1c1e",
+   "finish": "glossy; the ribs mirror light like chrome",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 40, "how": "the two signs below stand for the two ends"}},
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "side, ribs", "pdf_page": 3},
+    {
+     "source": "B_TRIM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/21_Reloop_KUT.jpg",
+     "shows": "both, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/14_Reloop_KUT.jpg",
+     "shows": "side",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": ["Revolve the knob.", "Add fine ribs round it.", "Add the dot."],
+   "used_for": ["faders.curve", "crossfader.curve"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 20.02, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "long side at the foot; photos 20.0 to 20.2"},
+     "d": {"v": 11.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "short side at the foot"},
+     "h": {"v": 16.4, "c": "photo", "src": "PP", "tol": 0.4, "how": "top above the panel; three solved photos, line in the groove at 15.7"},
+     "color": "#b9aa99",
+     "finish": "satin metal",
+     "line": true,
+     "line_color": "#0d0d0e"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.9, "c": "photo", "src": "PP", "tol": 0.3, "how": "underside above the panel, four corners in three solved photos"},
+    "cap_h": {"v": 14.5, "c": "photo", "src": "PP", "tol": 0.4, "how": "the cap itself"},
+    "top_w": {"v": 19.0, "c": "photo", "src": "PP", "tol": 0.3, "how": "length of the black line on the top, three solved photos"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "PP", "tol": 0.5, "how": "flat top, short side"},
+    "shoulder_d": {"v": 6.6, "c": "photo", "src": "PP", "tol": 0.5, "how": "short side where the rounding of the top begins, 14.9 above the panel"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "upper corners seen along the slot"},
+    "line_w": {"v": 1.2, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "black line"},
+    "line_deep": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "the line lies in a groove, seen in B_HALF"},
+    "stem_w": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "hidden under the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[10.01, 1.9], [9.68, 14.6], [9.42, 15.6], [8.85, 16.2], [8.0, 16.4], [-8.0, 16.4], [-8.85, 16.2], [-9.42, 15.6], [-9.68, 14.6], [-10.01, 1.9]],
+      "d": 11.2,
+      "within": {"pts": [[5.5, 1.9], [3.3, 14.9], [2.9, 15.9], [2.3, 16.4], [-2.3, 16.4], [-2.9, 15.9], [-3.3, 14.9], [-5.5, 1.9]], "d": 20.4, "turn": 90},
+      "colour": "#b9aa99",
+      "metal": true
+     },
+     {"box": [30, 1.0, 3.0], "at": [0, 0, 15.85], "cut": true},
+     {
+      "pts": [[9.76, 1.9], [9.43, 14.6], [9.17, 15.6], [8.6, 15.85], [7.75, 15.85], [-7.75, 15.85], [-8.6, 15.85], [-9.17, 15.6], [-9.43, 14.6], [-9.76, 1.9]],
+      "d": 1.02,
+      "colour": "#0d0d0e"
+     },
+     {"box": [4.0, 1.2, 6.0], "at": [0, 0, -4.0], "colour": "#0a0a0b"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP_D+PP+AB1+AB2",
+    "tol": 0.35
+   },
+   "look": {"type": "channel_fader"},
+   "material": "satin metal shell or metal-coated plastic, black insert",
+   "colour": "#b9aa99",
+   "finish": "satin, warm silver like the plate",
+   "detail": [
+    "A black line runs over the top and down both narrow ends in a shallow groove.",
+    "Broad faces are plain and slope to the top; light breaks softly along a line in the middle of each broad face, as if it were folded by one or two degrees (PP, AB1, AB2).",
+    "Short faces slope much less; upper corners are round, upright edges are rounded by about 0.4 mm.",
+    "The front view of the manual draws the cap 22.2 mm wide and 0.7 mm lower; the top view and all photos say 20.0, so 20.0 is given here."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 44.0, "c": "drw", "src": "TOP_D", "tol": 1, "how": "scale, first to last line"}},
+   "mount": "push fit on the lever",
+   "references": [
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/14_Reloop_KUT.jpg",
+     "shows": "both kinds, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "both outlines", "pdf_page": 3},
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "U_ANGLE",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105412.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Take the body that both outlines share.", "Round the edges by 0.5 mm.", "Cut the groove and lay in the black strip."],
+   "unknown": ["lever of the fader"],
+   "used_for": ["channel_1.fader", "channel_2.fader"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 20.02, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "long side at the foot; photos 20.0 to 20.2"},
+     "d": {"v": 11.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "short side at the foot"},
+     "h": {"v": 16.7, "c": "photo", "src": "PP", "tol": 0.4, "how": "top above the panel; three solved photos, line in the groove at 15.7"},
+     "color": "#b9aa99",
+     "finish": "satin metal",
+     "line": true,
+     "line_color": "#0d0d0e"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.2, "c": "photo", "src": "PP", "tol": 0.3, "how": "underside above the panel, four corners in three solved photos"},
+    "cap_h": {"v": 14.5, "c": "photo", "src": "PP", "tol": 0.4, "how": "the cap itself"},
+    "top_w": {"v": 19.0, "c": "photo", "src": "PP", "tol": 0.3, "how": "length of the black line on the top, three solved photos"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "PP", "tol": 0.5, "how": "flat top, short side"},
+    "shoulder_d": {"v": 6.6, "c": "photo", "src": "PP", "tol": 0.5, "how": "short side where the rounding of the top begins, 14.9 above the panel"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "upper corners seen along the slot"},
+    "line_w": {"v": 1.2, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "black line"},
+    "line_deep": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "the line lies in a groove, seen in B_HALF"},
+    "stem_w": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "hidden under the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[10.01, 2.2], [9.68, 14.9], [9.42, 15.9], [8.85, 16.5], [8.0, 16.7], [-8.0, 16.7], [-8.85, 16.5], [-9.42, 15.9], [-9.68, 14.9], [-10.01, 2.2]],
+      "d": 11.2,
+      "within": {"pts": [[5.5, 2.2], [3.3, 15.2], [2.9, 16.2], [2.3, 16.7], [-2.3, 16.7], [-2.9, 16.2], [-3.3, 15.2], [-5.5, 2.2]], "d": 20.4, "turn": 90},
+      "colour": "#b9aa99",
+      "metal": true
+     },
+     {"box": [30, 1.0, 3.0], "at": [0, 0, 16.15], "cut": true},
+     {
+      "pts": [[9.76, 2.2], [9.43, 14.9], [9.17, 15.9], [8.6, 16.15], [7.75, 16.15], [-7.75, 16.15], [-8.6, 16.15], [-9.17, 15.9], [-9.43, 14.9], [-9.76, 2.2]],
+      "d": 1.02,
+      "colour": "#0d0d0e"
+     },
+     {"box": [4.0, 1.2, 6.0], "at": [0, 0, -4.0], "colour": "#0a0a0b"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP_D+PP+AB1+AB2",
+    "tol": 0.35
+   },
+   "look": {"type": "crossfader"},
+   "material": "satin metal shell or metal-coated plastic, black insert",
+   "colour": "#b9aa99",
+   "finish": "satin, warm silver like the plate",
+   "detail": [
+    "A black line runs over the top and down both narrow ends in a shallow groove.",
+    "Broad faces are plain and slope to the top; light breaks softly along a line in the middle of each broad face, as if it were folded by one or two degrees (PP, AB1, AB2).",
+    "Short faces slope much less; upper corners are round, upright edges are rounded by about 0.4 mm.",
+    "The front view of the manual draws the cap 22.2 mm wide and 0.7 mm lower; the top view and all photos say 20.0, so 20.0 is given here."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 41.51, "c": "drw", "src": "TOP_D", "tol": 1, "how": "scale, first to last line"}},
+   "mount": "push fit on the lever",
+   "references": [
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/14_Reloop_KUT.jpg",
+     "shows": "both kinds, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "both outlines", "pdf_page": 3},
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "side", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "U_ANGLE",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105412.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Take the body that both outlines share.", "Round the edges by 0.5 mm.", "Cut the groove and lay in the black strip."],
+   "unknown": ["lever of the fader"],
+   "same_as": "fader_cap",
+   "used_for": ["crossfader.fader"]
+  },
+  {
+   "id": "crossfader_plate",
+   "name": "Crossfader plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 117.7, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "plate; the drawn cut-out line less the gap"},
+    "d": {"v": 29.7, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "plate; the drawn cut-out line less the gap"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "sheet like the top plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 118.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "cut-out in the top plate"},
+    "opening_d": {"v": 30.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "cut-out in the top plate"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "TP", "tol": 0.4, "how": "cut-out"},
+    "corner_r": {"v": 1.85, "c": "photo", "src": "TP", "tol": 0.4, "how": "corner"},
+    "slot_w": {"v": 4.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot across"},
+    "slot_len": {"v": 58.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot, round ends"},
+    "below_panel": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "flush in B_HALF"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [117.7, 29.7, 1.5], "r": 1.85, "bevel": 0.15, "colour": "#c3b9ab", "metal": true},
+     {"box": [58.0, 4.01, 9.0], "r": 2.0, "at": [0.0, -0.01, -3.0], "cut": true},
+     {"cyl": [6.0, 0.6], "at": [-52.49, -0.01, 1.0], "cut": true},
+     {"cyl": [6.0, 0.6], "at": [52.51, -0.01, 1.0], "cut": true}
+    ],
+    "base": "its own underside",
+    "c": "drw",
+    "src": "TOP_D+TP",
+    "tol": 0.2
+   },
+   "look": {"type": "plate"},
+   "material": "the same brushed metal as the front half of the top plate",
+   "colour": "#c3b9ab",
+   "finish": "brushed, the stripes run from the rear to the front like those of the plate round it; black scale lines",
+   "detail": [
+    "Lies flush in the top plate and covers the crossfader; two screws hold it, so that the fader can be changed.",
+    "A thin dark gap runs round it; its edge has a narrow bright bevel."
+   ],
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "outline, slot, scale", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/14_Reloop_KUT.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Cut the plate and its slot.", "Place it flush with the top face, 0.15 mm gap all round."],
+   "unknown": ["its bent edge under the plate"],
+   "used_for": ["crossfader.plate"]
+  },
+  {
+   "id": "slide_frame",
+   "name": "Slide switch body in its window",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 11.3, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "window across"},
+    "d": {"v": 7.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "window along"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "black body under the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.3, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "window"},
+    "opening_d": {"v": 7.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "window"},
+    "opening_corner_r": {"v": 0.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "window"},
+    "floor_below_panel": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "black floor seen beside the knob in B_KEYS"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [11.24, 6.96, 0.8], "r": 0.3, "colour": "#060607"}], "base": "floor of the window", "c": "est", "src": "B_KEYS", "tol": 1},
+   "look": {"type": "bezel"},
+   "material": "black plastic",
+   "colour": "#060607",
+   "finish": "matt",
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "window", "pdf_page": 3},
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/22_Reloop_KUT.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/19_Reloop_KUT.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Cut the window, put a black floor 2.5 mm below the panel."],
+   "used_for": ["headphones.eq_preset_frame", "crossfader.reverse_frame"]
+  },
+  {
+   "id": "slide_knob",
+   "name": "Slide switch knob",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.52, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "foot, along the travel"},
+    "d": {"v": 6.6, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "foot, across"},
+    "h": {"v": 2.6, "c": "photo", "src": "PP", "tol": 0.5, "how": "top above the panel"}
+   },
+   "dims": {
+    "top_w": {"v": 4.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "flat top along the travel"},
+    "top_d": {"v": 6.2, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "flat top across"},
+    "mark_w": {"v": 1.02, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "pale mark"},
+    "mark_d": {"v": 4.73, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "pale mark"},
+    "shoulder_h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "where the sides begin to slope, B_KEYS"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-2.76, -2.0], [2.76, -2.0], [2.76, 1.8], [2.0, 2.6], [-2.0, 2.6], [-2.76, 1.8]],
+      "d": 6.6,
+      "within": {"pts": [[-3.3, -2.0], [3.3, -2.0], [3.3, 2.15], [3.1, 2.6], [-3.1, 2.6], [-3.3, 2.15]], "d": 6.0, "turn": 90},
+      "colour": "#17181a"
+     },
+     {"box": [1.02, 4.73, 0.05], "at": [0, 0, 2.6], "colour": "#e9e2d8"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP_D+B_KEYS",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#17181a"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, pale mark",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.0, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "two places, 2.0 to each side of the middle"}},
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan, place and mark", "pdf_page": 3},
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/22_Reloop_KUT.jpg",
+     "shows": "three facets and the mark, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/19_Reloop_KUT.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": ["Extrude the outline.", "Add the pale mark."],
+   "used_for": ["headphones.eq_preset_knob", "crossfader.reverse_knob"]
+  },
+  {
+   "id": "lever_well",
+   "name": "Black well of an input lever",
+   "kind": "bezel",
+   "count": 3,
+   "size": {
+    "w": {"v": 20.2, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot"},
+    "d": {"v": 7.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "black floor"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.2, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot"},
+    "opening_d": {"v": 7.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot"},
+    "opening_corner_r": {"v": 3.49, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "round ends"},
+    "floor_below_panel": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "no floor can be seen in the pictures"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [20.1, 6.9, 1.0], "r": 3.4, "colour": "#050506"}], "base": "floor of the well", "c": "est", "src": "TP", "tol": 1},
+   "look": {"type": "bezel"},
+   "material": "black plastic",
+   "colour": "#050506",
+   "finish": "matt",
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "slot", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/13_Reloop_KUT.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Cut the slot with round ends."],
+   "used_for": ["mic.input_well", "channel_1.input_well", "channel_2.input_well"]
+  },
+  {
+   "id": "lever",
+   "name": "Input select lever",
+   "kind": "lever",
+   "count": 3,
+   "size": {
+    "dia": {"v": 4.5, "c": "photo", "src": "TP", "tol": 0.3, "how": "across the lever"},
+    "h": {"v": 20.15, "c": "photo", "src": "PP", "tol": 0.8, "how": "from its turning point to the end; the turning point lies about 9.3 below the top face, the rest shows"}
+   },
+   "dims": {
+    "above_panel": {"v": 10.85, "c": "photo", "src": "PP", "tol": 0.6, "how": "end of an upright lever above the panel"},
+    "pivot_below_panel": {"v": 9.3, "c": "est", "src": null, "tol": 1.0, "how": "turning point as measured on the sister mixer RMX-22i with the same lever"},
+    "lean_deg": {"v": 31.0, "c": "est", "src": null, "tol": 3, "how": "from upright in both outer places, sister mixer RMX-22i"},
+    "end_bevel": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "narrow bright line round the end face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [2.25, 0], [2.25, 19.65], [1.75, 20.15], [0, 20.15]], "colour": "#1a1a1b"}],
+    "base": "turning point",
+    "c": "photo",
+    "src": "PP+TP",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#17181a"},
+   "material": "metal lever with a black sleeve",
+   "colour": "#1a1a1b",
+   "finish": "satin",
+   "motion": {"kind": "flip", "axis": "y", "range_deg": {"v": 62.0, "c": "est", "src": null, "tol": 6, "how": "three places: left, upright, right"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "upright, from above",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg",
+     "shows": "upright, from the side",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB2.jpg",
+     "shows": "upright, from the left",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "place", "pdf_page": 3}
+   ],
+   "build": ["Cylinder with a small bevel at its flat end; it stands upright or leans 31 degrees to the left or right."],
+   "used_for": ["mic.input_lever", "channel_1.input_lever", "channel_2.input_lever"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Effect key (PHASE / FLANGE, WHITE NOISE, LPF/HPF FILTER, GATE / CRUSH)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 14.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "foot"},
+    "d": {"v": 9.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "foot"},
+    "h": {"v": 2.5, "c": "photo", "src": "AB1", "tol": 0.4, "how": "top above the panel; key tops in three solved photos give 2.1 to 2.9, the drawing 2.0"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.5, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "foot"},
+    "top_print_w": {"v": 12.2, "c": "photo", "src": "TP", "tol": 0.3, "how": "black field"},
+    "top_print_d": {"v": 7.3, "c": "photo", "src": "TP", "tol": 0.3, "how": "black field"},
+    "top_print_r": {"v": 0.9, "c": "photo", "src": "TP", "tol": 0.3, "how": "black field"},
+    "opening_w": {"v": 15.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole in the plate"},
+    "opening_d": {"v": 10.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole in the plate"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.7], [0.12, 2.1], [0.45, 2.42]], "w": 14.0, "d": 9.0, "r": 1.5, "colour": "#86a3ba", "glow": 0.25},
+     {"box": [12.2, 7.3, 0.08], "r": 0.9, "bevel": 0.02, "at": [0, 0, 2.42], "colour": "#272c33"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP_D+FRONT_D+TP",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#35e06a"},
+   "material": "milky silicone rubber, top printed black",
+   "colour": "#86a3ba",
+   "finish": "sides matt",
+   "detail": ["Two lines of words on each key; on the maker's photos all four are lit green."],
+   "light": {"colour": "#35e06a", "where": "the frame round the black field and the word on it", "off": "milky blue-grey frame and word, dark grey field #272c33 (B_KEYS)"},
+   "printed": "black field with the word left clear, letters 2.3 mm high",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "usual for a rubber key"}},
+   "references": [
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/22_Reloop_KUT.jpg",
+     "shows": "all four switched off, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "side", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB1.jpg",
+     "shows": "lit, sides, height",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": ["Box with upright sides, upper edge rounded by about 0.5 mm.", "Black print on top with the word left open."],
+   "used_for": ["effects.phase_flange", "effects.white_noise", "effects.filter", "effects.gate_crush"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "foot"},
+    "d": {"v": 9.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "foot"},
+    "h": {"v": 2.5, "c": "photo", "src": "AB1", "tol": 0.4, "how": "top above the panel; key tops in three solved photos give 2.1 to 2.9, the drawing 2.0"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.5, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "foot"},
+    "top_print_w": {"v": 12.2, "c": "photo", "src": "TP", "tol": 0.3, "how": "black field"},
+    "top_print_d": {"v": 7.3, "c": "photo", "src": "TP", "tol": 0.3, "how": "black field"},
+    "top_print_r": {"v": 0.9, "c": "photo", "src": "TP", "tol": 0.3, "how": "black field"},
+    "opening_w": {"v": 15.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole in the plate"},
+    "opening_d": {"v": 10.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole in the plate"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.7], [0.12, 2.1], [0.45, 2.42]], "w": 14.0, "d": 9.0, "r": 1.5, "colour": "#86a3ba", "glow": 0.25},
+     {"box": [12.2, 7.3, 0.08], "r": 0.9, "bevel": 0.02, "at": [0, 0, 2.42], "colour": "#272c33"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP_D+FRONT_D+TP",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fbfaf0"},
+   "material": "milky silicone rubber, top printed black",
+   "colour": "#86a3ba",
+   "finish": "sides matt",
+   "detail": ["The same key as the effect keys, with white light."],
+   "light": {"colour": "#fbfaf0", "where": "the frame round the black field and the word on it", "off": "milky blue-grey frame and word, dark grey field #272c33 (B_KEYS)"},
+   "printed": "black field with the word left clear, letters 3.1 mm high",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "usual for a rubber key"}},
+   "references": [
+    {
+     "source": "B_TRIM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/21_Reloop_KUT.jpg",
+     "shows": "switched off, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB2.jpg",
+     "shows": "lit, sides",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": ["Box with upright sides, upper edge rounded by about 0.5 mm.", "Black print on top with the word left open."],
+   "used_for": ["channel_1.cue", "channel_2.cue"]
+  },
+  {
+   "id": "led_peak",
+   "name": "SG/PK lamp",
+   "kind": "led",
+   "count": 1,
+   "size": {"dia": {"v": 3.4, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "lens"}, "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "as the effect lamp"}},
+   "dims": {"opening_dia": {"v": 3.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole"}},
+   "profile": {"kind": "revolve", "rz": [[0, -1.5], [1.7, -1.5], [1.7, 0.1], [1.25, 0.45], [0.6, 0.6], [0, 0.6]], "base": "top face", "c": "drw", "src": "TOP_D", "tol": 0.3},
+   "look": {"type": "lamp", "style": "led", "light": "#ff2a1c"},
+   "material": "milky clear plastic",
+   "colour": "#b8b4a8",
+   "finish": "glossy",
+   "light": {"colour": "#ff2a1c", "where": "whole lens: the manual calls it a level lamp for signal and peak; its colours are not told", "off": "milky pale grey"},
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "off, from above",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {"source": "USE", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "level lamp of the microphone", "pdf_page": 4}
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["mic.peak"]
+  },
+  {
+   "id": "led_fx",
+   "name": "Effect lamp",
+   "kind": "led",
+   "count": 2,
+   "size": {"dia": {"v": 3.4, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "lens"}, "h": {"v": 0.7, "c": "photo", "src": "B_KEYS", "tol": 0.4, "how": "dome above the panel"}},
+   "dims": {"opening_dia": {"v": 3.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "hole"}},
+   "profile": {"kind": "revolve", "rz": [[0, -1.5], [1.7, -1.5], [1.7, 0.1], [1.3, 0.5], [0.6, 0.7], [0, 0.7]], "base": "top face", "c": "drw", "src": "TOP_D+B_KEYS", "tol": 0.3},
+   "look": {"type": "lamp", "style": "led", "light": "#3dff6a"},
+   "material": "clear green plastic",
+   "colour": "#2f9a5a",
+   "finish": "glossy",
+   "light": {"colour": "#3dff6a", "where": "whole lens, very bright green", "off": "clear green"},
+   "references": [
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/22_Reloop_KUT.jpg",
+     "shows": "off, close, behind the gold knob",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "TP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg", "shows": "lit", "found_on": "https://www.reloop.com/reloop-kut"},
+    {"source": "AB2", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB2.jpg", "shows": "lit", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/13_Reloop_KUT.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["channel_1.fx_lamp", "channel_2.fx_lamp"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "Level meter window",
+   "kind": "lens",
+   "count": 3,
+   "size": {
+    "w": {"v": 5.6, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "window; the hole is 5.70"},
+    "d": {"v": 75.6, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "window; the hole is 75.72"},
+    "h": {"v": 0.65, "c": "est", "src": null, "tol": 0.3, "how": "above the panel, as on the sister mixer RMX-22i"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.8, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "round ends"},
+    "opening_w": {"v": 5.7, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot in the plate"},
+    "opening_d": {"v": 75.72, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot in the plate"},
+    "opening_corner_r": {"v": 2.84, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "slot in the plate"},
+    "top_edge": {"v": 0.7, "c": "drw", "src": "TOP_D", "tol": 0.4, "how": "sloping rim: the inner line is 1.4 smaller on every side, half of it is the slope"},
+    "leds_below_window_top": {"v": 1.6, "c": "est", "src": null, "tol": 0.8, "how": "lamps lie behind the window"},
+    "led_w": {"v": 2.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "field across"},
+    "led_d": {"v": 5.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "field along"},
+    "led_pitch": {"v": 6.0, "c": "drw", "src": "TOP_D", "tol": 0.02, "how": "field to field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -2.0], [0, 0.15], [0.6, 0.65]], "w": 5.6, "d": 75.6, "r": 2.79, "colour": "#101313", "alpha": 0.45}],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP_D",
+    "tol": 0.2
+   },
+   "look": {"type": "led_meter", "style": "dark window"},
+   "material": "smoky clear plastic",
+   "colour": "#101313",
+   "finish": "glossy",
+   "light": {
+    "colour": "#4be01c, #e0c040, #f0304a",
+    "where": "twelve fields behind the window: 2 red at the rear, 2 yellow, 8 green",
+    "off": "the fields stay coloured: dark red #7a2226, dull yellow #a49a3a, green #2f7a4e (B_TOP)"
+   },
+   "references": [
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/13_Reloop_KUT.jpg",
+     "shows": "switched off: dark red, yellow and green fields",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "plan, twelve fields", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "green lit, yellow and red off",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB1.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": ["Long window with round ends.", "Twelve lamps behind it."],
+   "used_for": ["channel_1.meter", "master.meter", "channel_2.meter"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Sunk screw of the top plate",
+   "kind": "screw",
+   "count": 11,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "bright sunk ring round the head"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "flush with the plate"}
+   },
+   "dims": {
+    "head_dia": {"v": 5.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "black head"},
+    "cross_w": {"v": 2.7, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "cross recess"},
+    "rim": {"v": 0.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "bright sunk ring between head and plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.02], [0, 0.02]], "colour": "#d9d2c6", "metal": true},
+     {"rz": [[0, 0], [2.5, 0], [2.5, 0.03], [2.3, 0.05], [0, 0.05]], "colour": "#19191a", "metal": true},
+     {"box": [2.7, 0.75, 0.02], "at": [0, 0, 0.045], "turn": 28, "colour": "#040404"},
+     {"box": [2.7, 0.75, 0.02], "at": [0, 0, 0.045], "turn": 118, "colour": "#040404"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP_D+TP",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#19191a",
+   "finish": "black, glossy",
+   "detail": [
+    "Cross recess (Phillips); every screw stands at its own angle.",
+    "A bright bare ring, the sunk edge of the hole, shows round every head, also in the black part (TP, B_KEYS)."
+   ],
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "heads and places", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/22_Reloop_KUT.jpg",
+     "shows": "one between the effect keys, close",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/14_Reloop_KUT.jpg",
+     "shows": "on the bare metal",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Flat sunk head with cross recess."],
+   "used_for": [
+    "cover.screw_1",
+    "cover.screw_2",
+    "cover.screw_3",
+    "cover.screw_4",
+    "cover.screw_5",
+    "cover.screw_6",
+    "cover.screw_7",
+    "cover.screw_8",
+    "cover.screw_9",
+    "crossfader.screw_1",
+    "crossfader.screw_2"
+   ]
+  },
+  {
+   "id": "screw_wall",
+   "name": "Screw with round head in the walls",
+   "kind": "screw",
+   "count": 21,
+   "size": {
+    "dia": {"v": 6.27, "c": "drw", "src": "REAR_D", "tol": 0.7, "how": "heads as drawn; the photos of the sister mixer give 5.6"},
+    "h": {"v": 2.0, "c": "photo", "src": "BA", "tol": 0.5, "how": "side of the head seen from above, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {"cross_w": {"v": 3.3, "c": "photo", "src": "BA", "tol": 0.3, "how": "cross recess, first read on the sister mixer RMX-22i with the same piece"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.95, 0], [2.95, 0.9], [2.537, 1.56], [1.652, 2.0], [0, 2.0]], "colour": "#1a1a1b", "metal": true},
+     {"box": [3.48, 0.9, 2.2], "at": [0, 0, 0.8], "turn": 20, "cut": true},
+     {"box": [0.9, 3.48, 2.2], "at": [0, 0, 0.8], "turn": 20, "cut": true},
+     {"cyl": [2.95, 0.05], "at": [0, 0, 0.8], "colour": "#040404"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "REAR_D",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black, glossy",
+   "detail": [
+    "One kind on all walls: 2 at the upper edge of the front wall, 2 beside the microphone socket, 14 of this size on the rear panel, 1 near the rear edge of each side; the clamp's screw is the same.",
+    "Every screw stands at its own angle."
+   ],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "heads and places", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "S33_R",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173046.jpg",
+     "shows": "side, sister mixer",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    }
+   ],
+   "build": ["Round head by its outline, cross recess (Phillips)."],
+   "used_for": [
+    "side_left.small_screw",
+    "side_right.small_screw",
+    "front.mic_screw_1",
+    "front.mic_screw_2",
+    "front.screw_1",
+    "front.screw_2",
+    "rear.clamp_screw",
+    "rear.screw_1",
+    "rear.screw_2",
+    "rear.screw_3",
+    "rear.screw_4",
+    "rear.screw_5",
+    "rear.screw_6",
+    "rear.screw_7",
+    "rear.screw_8",
+    "rear.screw_9",
+    "rear.screw_10",
+    "rear.screw_11",
+    "rear.screw_12",
+    "rear.screw_13",
+    "rear.screw_14"
+   ]
+  },
+  {
+   "id": "screw_dish",
+   "name": "Screw in a pressed dish in the sides",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 8.7, "c": "photo", "src": "S33_R", "tol": 0.7, "how": "round dish, six of them, 8.0 to 9.0"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "the head stands at about the wall's surface"}
+   },
+   "dims": {
+    "head_dia": {"v": 5.6, "c": "photo", "src": "S33_R", "tol": 0.6, "how": "screw head"},
+    "dish_deep": {"v": 0.7, "c": "est", "src": null, "tol": 0.4, "how": "as measured on the sister mixer RMX-44 BT"},
+    "cross_w": {"v": 3.3, "c": "est", "src": null, "tol": 0.4, "how": "as the other screws of the walls"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.35, 0.0], [4.35, -1.0], [2.0, -1.7], [2.0, -0.7], [3.45, -0.7], [4.2, -0.12], [4.35, 0.0]], "colour": "#151516"},
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.54], [2.408, 0.936], [1.568, 1.2], [0, 1.2]], "colour": "#1a1a1b", "metal": true, "at": [0, 0, -0.7]},
+     {"box": [3.3, 0.9, 1.84], "at": [0, 0, -0.34], "turn": 20, "cut": true},
+     {"box": [0.9, 3.3, 1.84], "at": [0, 0, -0.34], "turn": 20, "cut": true},
+     {"cyl": [2.8, 0.05], "at": [0, 0, -0.34], "colour": "#040404"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "S33_R",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black, glossy",
+   "detail": [
+    "The wall is pressed inward to a round dish and the screw sits at its bottom.",
+    "Three in each side, 10 mm under the plate. Seen on the sister mixer RMX-33i with the same case; hidden under the plate in all photos of this mixer."
+   ],
+   "references": [
+    {
+     "source": "S33_R",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173046.jpg",
+     "shows": "right side",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    },
+    {
+     "source": "S33_L",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101077/IMG_20261202_173058.jpg",
+     "shows": "left side",
+     "found_on": "https://netmall.hardoff.co.jp/product/6761125/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg",
+     "shows": "the same wall of this mixer, the dishes hidden by the plate",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    }
+   ],
+   "build": ["Round head by its outline, cross recess (Phillips).", "Press a round dish into the wall, set the screw at its bottom."],
+   "used_for": ["side_left.dish_screw_1", "side_left.dish_screw_2", "side_left.dish_screw_3", "side_right.dish_screw_1", "side_right.dish_screw_2", "side_right.dish_screw_3"]
+  },
+  {
+   "id": "screw_small",
+   "name": "Small screw over the USB port",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.35, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "head"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "round head like the others, smaller"}
+   },
+   "dims": {"cross_w": {"v": 2.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [1.675, 0], [1.675, 0.54], [1.441, 0.936], [0.938, 1.2], [0, 1.2]], "colour": "#1a1a1b", "metal": true},
+     {"box": [1.98, 0.9, 1.84], "at": [0, 0, 0.36], "turn": 20, "cut": true},
+     {"box": [0.9, 1.98, 1.84], "at": [0, 0, 0.36], "turn": 20, "cut": true},
+     {"cyl": [1.68, 0.05], "at": [0, 0, 0.36], "colour": "#040404"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "REAR_D",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black, glossy",
+   "detail": ["One, 9.0 above the middle of the USB port."],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "head, cross and place", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Round head by its outline, cross recess (Phillips)."],
+   "used_for": ["rear.usb_screw"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket with bright stepped foot, white",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "sleeve"},
+    "protrude": {"v": 6.0, "c": "photo", "src": "BA", "tol": 0.6, "how": "length by the shift between base and end, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "foot_dia": {"v": 9.5, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "bright foot"},
+    "foot_h": {"v": 1.3, "c": "photo", "src": "BA", "tol": 0.4, "how": "bright foot, first read on the sister mixer RMX-22i with the same piece"},
+    "hole_in_panel_dia": {"v": 10.5, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "dark gap round the foot"},
+    "notch_w": {"v": 1.6, "c": "photo", "src": "BA", "tol": 0.3, "how": "black notch in the foot, first read on the sister mixer RMX-22i with the same piece"},
+    "insert_dia": {"v": 6.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "coloured ring at the end"},
+    "hole_dia": {"v": 3.3, "c": "photo", "src": "BA", "tol": 0.4, "how": "hole; the drawing shows 4.0 with its bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.65, 0.6], [3.1, 0.6], [3.1, 5.65], [2.1, 5.65], [1.65, 5.05], [1.65, 0.6]], "colour": "#e8e8ec"},
+     {"rz": [[0, 0], [5.25, 0], [5.25, 0.08], [0, 0.08]], "colour": "#050505"},
+     {"rz": [[4.0, 0], [4.75, 0], [4.75, 1.05], [4.55, 1.3], [4.35, 1.3], [4.35, 0.9], [4.0, 0.9], [4.0, 0]], "colour": "#d3cfc8", "metal": true},
+     {"box": [1.6, 1.4, 2.0], "at": [-3.1, -3.3, 0.35], "turn": -43, "cut": true},
+     {"box": [1.5, 1.1, 0.9], "at": [-3.05, -3.25, 0.1], "turn": -43, "colour": "#080808"},
+     {"rz": [[3.1, 0.5], [4.02, 0.5], [4.02, 5.4], [3.85, 5.88], [3.5, 6.0], [3.2, 5.9], [3.1, 5.7], [3.1, 0.5]], "colour": "#d3cfc8", "metal": true},
+     {"cyl": [3.3, 0.1], "at": [0, 0, 0.75], "colour": "#030303"},
+     {"box": [0.4, 2.2, 1.2], "at": [0, 0, 0.8], "colour": "#5a4a3a", "metal": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated sleeve and foot, plastic insert",
+   "colour": "#d3cfc8",
+   "finish": "polished",
+   "detail": [
+    "All twelve sockets are this kind: a bright stepped foot with one black notch, turned to another side at every socket.",
+    "New units carry black rubber caps, about 12 mm wide and 9 mm long, on the four PHONO sockets (B_REAR, B_TOP); they pull off."
+   ],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "rings and places", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "foot, notch, sleeve, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on, PHONO pairs closed with black caps",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105540.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Revolve foot, sleeve and insert, cut the notch."],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.ch1_line_left", "rear.ch1_phono_left", "rear.ch2_line_left", "rear.ch2_phono_left", "rear.master_2_left", "rear.booth_left"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket with bright stepped foot, red",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "sleeve"},
+    "protrude": {"v": 6.0, "c": "photo", "src": "BA", "tol": 0.6, "how": "length by the shift between base and end, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "foot_dia": {"v": 9.5, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "bright foot"},
+    "foot_h": {"v": 1.3, "c": "photo", "src": "BA", "tol": 0.4, "how": "bright foot, first read on the sister mixer RMX-22i with the same piece"},
+    "hole_in_panel_dia": {"v": 10.5, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "dark gap round the foot"},
+    "notch_w": {"v": 1.6, "c": "photo", "src": "BA", "tol": 0.3, "how": "black notch in the foot, first read on the sister mixer RMX-22i with the same piece"},
+    "insert_dia": {"v": 6.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "coloured ring at the end"},
+    "hole_dia": {"v": 3.3, "c": "photo", "src": "BA", "tol": 0.4, "how": "hole; the drawing shows 4.0 with its bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.65, 0.6], [3.1, 0.6], [3.1, 5.65], [2.1, 5.65], [1.65, 5.05], [1.65, 0.6]], "colour": "#d3323c"},
+     {"rz": [[0, 0], [5.25, 0], [5.25, 0.08], [0, 0.08]], "colour": "#050505"},
+     {"rz": [[4.0, 0], [4.75, 0], [4.75, 1.05], [4.55, 1.3], [4.35, 1.3], [4.35, 0.9], [4.0, 0.9], [4.0, 0]], "colour": "#d3cfc8", "metal": true},
+     {"box": [1.6, 1.4, 2.0], "at": [-3.1, -3.3, 0.35], "turn": -43, "cut": true},
+     {"box": [1.5, 1.1, 0.9], "at": [-3.05, -3.25, 0.1], "turn": -43, "colour": "#080808"},
+     {"rz": [[3.1, 0.5], [4.02, 0.5], [4.02, 5.4], [3.85, 5.88], [3.5, 6.0], [3.2, 5.9], [3.1, 5.7], [3.1, 0.5]], "colour": "#d3cfc8", "metal": true},
+     {"cyl": [3.3, 0.1], "at": [0, 0, 0.75], "colour": "#030303"},
+     {"box": [0.4, 2.2, 1.2], "at": [0, 0, 0.8], "colour": "#5a4a3a", "metal": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel-plated sleeve and foot, plastic insert",
+   "colour": "#d3cfc8",
+   "finish": "polished",
+   "detail": [
+    "All twelve sockets are this kind: a bright stepped foot with one black notch, turned to another side at every socket.",
+    "New units carry black rubber caps, about 12 mm wide and 9 mm long, on the four PHONO sockets (B_REAR, B_TOP); they pull off."
+   ],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "rings and places", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "foot, notch, sleeve, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on, PHONO pairs closed with black caps",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105540.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Revolve foot, sleeve and insert, cut the notch."],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.ch1_line_right", "rear.ch1_phono_right", "rear.ch2_line_right", "rear.ch2_phono_right", "rear.master_2_right", "rear.booth_right"]
+  },
+  {
+   "id": "jack_black",
+   "name": "3.5 mm socket, black",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.5, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "ring"},
+    "protrude": {"v": 1.4, "c": "photo", "src": "BA", "tol": 0.4, "how": "ring out of the wall, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.5, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "hole"},
+    "funnel_dia": {"v": 5.0, "c": "photo", "src": "BA", "tol": 0.3, "how": "step inside the ring, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.75, 0], [3.75, 0], [3.75, 1.1], [3.45, 1.4], [2.9, 1.4], [2.5, 0.95], [2.1, 0.85], [1.75, 0.6], [1.75, 0]], "colour": "#141415"},
+     {"cyl": [3.6, 0.1], "colour": "#020202"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+TH_REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#141415",
+   "finish": "glossy",
+   "detail": ["Used twice, for CONTROL of both channels."],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "rings", "pdf_page": 3},
+    {"source": "BA", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg", "shows": "close", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Revolve the ring with its stepped funnel."],
+   "standard_part": "jack-3-5",
+   "used_for": ["rear.ch1_control", "rear.ch2_control"]
+  },
+  {
+   "id": "gnd_post",
+   "name": "GND post",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.4, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "knurled head"},
+    "protrude": {"v": 11.1, "c": "drw", "src": "TOP_D", "tol": 0.5, "how": "the end stands 1.96 behind the plate, the wall 9.1 in front of the plate's edge"}
+   },
+   "dims": {
+    "slot_w": {"v": 1.3, "c": "photo", "src": "BA", "tol": 0.3, "how": "slot across the end, first read on the sister mixer RMX-22i with the same piece"},
+    "foot_ring_dia": {"v": 7.9, "c": "photo", "src": "BA", "tol": 0.3, "how": "thin ring at the wall, first read on the sister mixer RMX-22i with the same piece"},
+    "knurl_count": {"v": 27.0, "c": "est", "src": null, "tol": 4, "how": "teeth counted on the sister mixer RMX-22i"},
+    "knurl_deep": {"v": 0.3, "c": "photo", "src": "BA", "tol": 0.15, "how": "teeth, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.95, 0], [3.95, 0.35], [2.6, 0.35], [2.6, 0.7], [3.72, 0.7], [3.72, 10.75], [3.45, 11.1], [0, 11.1]], "colour": "#d3cfc8", "metal": true},
+     {"box": [0.42, 0.6, 12.0], "at": [0.0, -3.72, 0.7], "turn": 0.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [0.858, -3.62, 0.7], "turn": 13.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [1.67, -3.324, 0.7], "turn": 26.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [2.391, -2.85, 0.7], "turn": 40.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [2.984, -2.221, 0.7], "turn": 53.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [3.416, -1.473, 0.7], "turn": 66.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [3.663, -0.646, 0.7], "turn": 80.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [3.714, 0.216, 0.7], "turn": 93.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [3.564, 1.067, 0.7], "turn": 106.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [3.222, 1.86, 0.7], "turn": 120.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [2.706, 2.553, 0.7], "turn": 133.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [2.044, 3.108, 0.7], "turn": 146.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [1.272, 3.496, 0.7], "turn": 160.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [0.432, 3.695, 0.7], "turn": 173.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-0.432, 3.695, 0.7], "turn": 186.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-1.272, 3.496, 0.7], "turn": 200.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-2.044, 3.108, 0.7], "turn": 213.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-2.706, 2.553, 0.7], "turn": 226.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-3.222, 1.86, 0.7], "turn": 240.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-3.564, 1.067, 0.7], "turn": 253.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-3.714, 0.216, 0.7], "turn": 266.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-3.663, -0.646, 0.7], "turn": 280.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-3.416, -1.473, 0.7], "turn": 293.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-2.984, -2.221, 0.7], "turn": 306.67, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-2.391, -2.85, 0.7], "turn": 320.0, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-1.67, -3.324, 0.7], "turn": 333.33, "cut": true},
+     {"box": [0.42, 0.6, 12.0], "at": [-0.858, -3.62, 0.7], "turn": 346.67, "cut": true},
+     {"box": [1.3, 9.0, 3.0], "at": [0, 0, 9.6], "turn": 62, "cut": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "TOP_D+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "nickel-plated steel",
+   "colour": "#d3cfc8",
+   "finish": "bright, straight knurl along the whole head, slot across the end",
+   "detail": ["Every post stands at its own angle; the end is a little domed (top view of the drawing)."],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "head and slot", "pdf_page": 3},
+    {
+     "source": "TOP_D",
+     "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf",
+     "shows": "length: it is all that stands out behind the plate",
+     "pdf_page": 3
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "knurl and slot, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Turned post, 27 grooves, slot across the end."],
+   "used_for": ["rear.ch1_ground", "rear.ch2_ground"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR plug, male",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.3, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "ring"},
+    "protrude": {"v": 1.1, "c": "photo", "src": "BA", "tol": 0.3, "how": "ring out of the wall, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "cup_dia": {"v": 17.2, "c": "photo", "src": "BA", "tol": 0.3, "how": "inner edge of the ring, first read on the sister mixer RMX-22i with the same piece"},
+    "pin_dia": {"v": 2.3, "c": "photo", "src": "BA", "tol": 0.2, "how": "pins, first read on the sister mixer RMX-22i with the same piece"},
+    "pin_circle_r": {"v": 4.0, "c": "photo", "src": "BA", "tol": 0.15, "how": "pins from the middle, first read on the sister mixer RMX-22i with the same piece"},
+    "recess": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "the pins stand in a deep cup; its floor is not visible"},
+    "flat": {"v": 1.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "the ring is cut away toward its two screws, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.6, 0], [11.15, 0], [11.15, 0.8], [10.85, 1.1], [9.0, 1.1], [8.6, 0.7], [8.6, 0]], "colour": "#1b1b1c"},
+     {"cyl": [17.2, 0.12], "colour": "#070707"},
+     {"cyl": [7.0, 3.0], "at": [10.46, -10.49, 0.4], "cut": true},
+     {"cyl": [7.0, 3.0], "at": [-10.46, 10.49, 0.4], "cut": true},
+     {"cyl": [2.3, 0.6], "at": [0, -4.0, 0.05], "bevel": 0.5, "colour": "#c9a35a", "metal": true},
+     {"cyl": [2.3, 0.6], "at": [-4.0, 0, 0.05], "bevel": 0.5, "colour": "#c9a35a", "metal": true},
+     {"cyl": [2.3, 0.6], "at": [0, 4.0, 0.05], "bevel": 0.5, "colour": "#c9a35a", "metal": true},
+     {"box": [0.35, 5.0, 0.5], "at": [8.05, 0.2, 0.1], "colour": "#d8d6d2", "metal": true},
+     {"box": [1.2, 1.6, 0.3], "at": [-7.6, -3.2, 0.1], "colour": "#55544f", "metal": true}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins with round ends",
+   "colour": "#1b1b1c",
+   "finish": "satin ring, dark cup",
+   "detail": [
+    "Pins at the top, the left and the bottom as seen from behind; a bright contact strip at the right edge of the cup.",
+    "In this drawing the pins are shown as short stubs on a dark floor: in the true socket they stand in a cup about 12 deep.",
+    "A small round maker's sign lies in the cup: leave it out."
+   ],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "ring, pins and place", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "pins, ring, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Revolve the ring, cut it toward both screws, sink the cup.", "Three gold pins with round ends, contact strip."],
+   "standard_part": "xlr-male",
+   "used_for": ["rear.master_1_right", "rear.master_1_left"]
+  },
+  {
+   "id": "power_switch",
+   "name": "POWER rocker switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.98, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "frame"},
+    "hgt": {"v": 15.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "frame"},
+    "protrude": {"v": 5.4, "c": "photo", "src": "BA", "tol": 0.6, "how": "ridge of the rocker, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "frame_h": {"v": 0.7, "c": "photo", "src": "BA", "tol": 0.3, "how": "frame out of the wall, first read on the sister mixer RMX-22i with the same piece"},
+    "rocker_w": {"v": 15.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "rocker"},
+    "rocker_h": {"v": 10.54, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "rocker"},
+    "ridge_x": {
+     "v": 4.2,
+     "c": "photo",
+     "src": "BA",
+     "tol": 0.4,
+     "how": "ridge to the right of the middle, seen from behind, first read on the sister mixer RMX-22i with the same piece"
+    },
+    "dot_dia": {"v": 1.7, "c": "photo", "src": "BA", "tol": 0.2, "how": "white dot, first read on the sister mixer RMX-22i with the same piece"},
+    "dot_x": {
+     "v": 1.5,
+     "c": "photo",
+     "src": "BA",
+     "tol": 0.3,
+     "how": "white dot to the right of the middle, seen from behind, first read on the sister mixer RMX-22i with the same piece"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [20.98, 15.0, 0.7], "r": 0.5, "bevel": 0.2, "colour": "#1b1b1c"},
+     {"box": [15.2, 10.75, 3.0], "at": [0, 0, 0.25], "cut": true},
+     {"box": [15.15, 10.7, 0.06], "at": [0, 0, 0.2], "colour": "#030303"},
+     {"pts": [[-7.5, 0.2], [-7.5, 1.4], [0.0, 3.9], [2.5, 4.75], [4.0, 5.35], [4.3, 5.3], [7.5, 1.1], [7.5, 0.2]], "d": 10.5, "colour": "#17171a"},
+     {"cyl": [1.7, 0.06], "at": [1.5, -0.4, 4.42], "axis": [-0.31, 0, 0.95], "colour": "#f2f2f2"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.5
+   },
+   "look": {"type": "switch", "style": "rocker", "cap_color": "#17171a"},
+   "material": "black plastic",
+   "colour": "#17171a",
+   "finish": "fine texture",
+   "detail": ["Seen from behind the ON side is at the right, the OFF side at the left.", "In BA and B_REAR the ridge stands right of the middle: the switch is OFF there."],
+   "motion": {"kind": "rocker", "axis": "z", "range_deg": {"v": 16.0, "c": "est", "src": null, "tol": 6, "how": "usual rocker"}},
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "frame and rocker", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "ridge, dot, frame, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Frame, opening, rocker with its ridge, white dot."],
+   "standard_part": "rocker-switch",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "dc_inlet",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.38, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "block"},
+    "hgt": {"v": 10.39, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "block"},
+    "protrude": {"v": 0.1, "c": "photo", "src": "BA", "tol": 0.3, "how": "flush with the wall, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "hole"},
+    "hole_off_z": {"v": 1.0, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "hole above the middle of the block"},
+    "opening_w": {"v": 9.4, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "cut-out in the wall"},
+    "opening_h": {"v": 11.4, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "cut-out in the wall"},
+    "pin_dia": {"v": 1.9, "c": "photo", "src": "BA", "tol": 0.3, "how": "bright pin with a round end, first read on the sister mixer RMX-22i with the same piece"},
+    "gap": {"v": 0.5, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "dark gap to the cut-out in the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [9.4, 11.4, 0.03], "colour": "#020202"},
+     {"box": [8.38, 10.39, 3.0], "r": 0.3, "at": [0, 0, -2.9], "colour": "#161617"},
+     {"cyl": [6.0, 4.0], "at": [0, -1.0, -2.4], "cut": true},
+     {"cyl": [5.95, 0.1], "at": [0, -1.0, -2.4], "colour": "#030303"},
+     {"cyl": [1.9, 1.8], "at": [0, -1.0, -2.3], "bevel": 0.7, "colour": "#cfcdc8", "metal": true}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "REAR_D+BA",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, nickel-plated pin",
+   "colour": "#161617",
+   "finish": "matt",
+   "detail": ["The plug's fit (5.5 x 2.1 or 2.5 mm) is not given anywhere."],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "block, hole, place", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "block, hole and pin, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Block with a round hole and a pin, flush in the wall."],
+   "unknown": ["inner size of the plug"],
+   "standard_part": "dc-jack 5.5 mm plug",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Cable clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.5, "c": "photo", "src": "BA", "tol": 0.3, "how": "from the round end to the loop, first read on the sister mixer RMX-22i with the same piece"},
+    "hgt": {"v": 8.1, "c": "photo", "src": "BA", "tol": 0.3, "how": "at the loop, first read on the sister mixer RMX-22i with the same piece"},
+    "protrude": {"v": 4.5, "c": "photo", "src": "BA", "tol": 1.5, "how": "loop, by its shift against the wall, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "band": {
+     "v": 1.0,
+     "c": "photo",
+     "src": "BA",
+     "tol": 0.3,
+     "how": "thickness of the band, seen at the top of the loop, first read on the sister mixer RMX-22i with the same piece"
+    },
+    "loop_w": {"v": 4.0, "c": "photo", "src": "BA", "tol": 0.5, "how": "loop, outside, first read on the sister mixer RMX-22i with the same piece"},
+    "hole_from_loop": {"v": 9.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "screw to the edge of the loop, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-2.83, -3.97], [1.2, -3.6], [5.2, -3.35], [6.0, -2.9], [6.15, -2.4], [6.15, 3.5], [5.0, 3.9], [2.9, 4.05], [1.4, 3.75], [0.4, 3.05], [-2.6, 2.87], [-3.72, 2.75],
+       [-4.54, 2.41], [-5.25, 1.87], [-5.79, 1.16], [-6.13, 0.34], [-6.25, -0.55], [-6.13, -1.44], [-5.79, -2.26], [-5.25, -2.97], [-4.54, -3.51], [-3.72, -3.85]
+      ],
+      "h": 1.2,
+      "colour": "#dfe4ea"
+     },
+     {"rz": [[1.25, 0], [2.05, 0], [2.05, 7.0], [1.25, 7.0], [1.25, 0]], "at": [4.05, 4.0, 2.05], "axis": [0, -1, 0], "colour": "#dfe4ea"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.6
+   },
+   "look": {"type": "label"},
+   "material": "nylon, milky white, a little see-through",
+   "colour": "#dfe4ea",
+   "finish": "smooth",
+   "detail": ["A band bent to a loop beside the screw, for the cable of the power supply; the loop is open toward the top and the bottom."],
+   "references": [
+    {"source": "BA", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg", "shows": "close", "found_on": "https://www.reloop.com/reloop-kut"},
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "place and size", "pdf_page": 3},
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Band 1 mm thick with a round end, bent to a loop at the other end.", "One black screw holds it."],
+   "used_for": ["rear.cable_clamp"]
+  },
+  {
+   "id": "slide_rear_window",
+   "name": "Window of a slide switch in the rear wall",
+   "kind": "bezel",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.61, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "window"},
+    "hgt": {"v": 4.2, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "window"},
+    "h": {"v": 0.06, "c": "est", "src": null, "tol": 0.05, "how": "only its floor shows"}
+   },
+   "dims": {
+    "bright_w": {
+     "v": 0.8,
+     "c": "photo",
+     "src": "BA",
+     "tol": 0.3,
+     "how": "strip of bright metal at the right end, on MIDI and FADER START, first read on the sister mixer RMX-22i with the same piece"
+    },
+    "bright_h": {"v": 2.8, "c": "photo", "src": "BA", "tol": 0.4, "how": "the same, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [5.61, 4.2, 0.02], "colour": "#050505"}, {"box": [0.7, 2.8, 0.04], "at": [2.4, -0.4, 0.01], "colour": "#dedcd6", "metal": true}],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "bezel"},
+   "material": "cut-out in the wall, metal frame of the switch behind it",
+   "colour": "#050505",
+   "finish": "dark, one bright corner",
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "window", "pdf_page": 3},
+    {"source": "BA", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg", "shows": "close", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Cut the window; the bright frame of the switch shows beside the knob."],
+   "used_for": ["rear.midi_all_window", "rear.fader_start_window", "rear.ch1_source_window", "rear.ch2_source_window"]
+  },
+  {
+   "id": "slide_rear_knob",
+   "name": "Knob of a slide switch in the rear wall",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "w": {"v": 2.3, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "ribbed knob"},
+    "hgt": {"v": 3.08, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "ribbed knob"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "BA", "tol": 0.4, "how": "out of the wall, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "rib_count": {"v": 4.0, "c": "est", "src": null, "tol": 1, "how": "ribs seen in BA; the drawing hatches the knob"},
+    "rib_w": {"v": 0.4, "c": "photo", "src": "BA", "tol": 0.15, "how": "ribs, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [2.3, 3.08, 1.2], "bevel": 0.1, "colour": "#161617"},
+     {"box": [0.3, 3.08, 0.4], "at": [-0.99, 0, 1.2], "colour": "#232324"},
+     {"box": [0.3, 3.08, 0.4], "at": [-0.33, 0, 1.2], "colour": "#232324"},
+     {"box": [0.3, 3.08, 0.4], "at": [0.33, 0, 1.2], "colour": "#232324"},
+     {"box": [0.3, 3.08, 0.4], "at": [0.99, 0, 1.2], "colour": "#232324"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#161617"},
+   "material": "black plastic",
+   "colour": "#161617",
+   "finish": "matt, ribs up and down",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.3, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "from one end of the window's inner line to the other"}},
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "place", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "close, at ON and LN",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on, at OFF and LN",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Block with ribs."],
+   "used_for": ["rear.midi_all", "rear.fader_start", "rear.ch1_source", "rear.ch2_source"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.15, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "slot"},
+    "hgt": {"v": 7.14, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "slot"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "usual depth"}
+   },
+   "dims": {"corner_r": {"v": 0.8, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "corner"}},
+   "profile": {"kind": "solids", "solids": [{"box": [3.15, 7.14, 0.05], "r": 0.8, "colour": "#020202"}], "base": "wall", "c": "drw", "src": "REAR_D", "tol": 0.2},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the rear panel",
+   "colour": "#020202",
+   "finish": "dark",
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "slot", "pdf_page": 3},
+    {"source": "BA", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg", "shows": "close", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Cut the slot."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "dimple",
+   "name": "Pressed bump in the rear panel",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "dia": {"v": 2.0, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "bump"},
+    "h": {"v": 0.4, "c": "photo", "src": "BA", "tol": 0.3, "how": "by its shade, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [1.0, 0], [0.9, 0.3], [0.6, 0.4], [0, 0.4]], "colour": "#151516"}],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.2
+   },
+   "look": {"type": "label"},
+   "material": "part of the rear panel",
+   "colour": "#151516",
+   "finish": "as the wall",
+   "detail": ["Two of them stand beside the security slot."],
+   "references": [
+    {"source": "BA", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg", "shows": "close", "found_on": "https://www.reloop.com/reloop-kut"},
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "two small circles", "pdf_page": 3}
+   ],
+   "build": ["Press two low bumps outward."],
+   "used_for": ["rear.dimple_1", "rear.dimple_2"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB-B port",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.1, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "metal shell"},
+    "hgt": {"v": 9.98, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "metal shell"},
+    "protrude": {"v": 0.3, "c": "photo", "src": "BA", "tol": 0.4, "how": "nearly flush with the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.6, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "cut-out in the wall"},
+    "opening_h": {"v": 11.1, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "cut-out in the wall"},
+    "hole_w": {"v": 8.9, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "opening"},
+    "hole_h": {"v": 8.2, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "opening; its upper corners are cut away by 1.6"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "tongue"},
+    "tongue_h": {"v": 3.2, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "tongue"},
+    "tongue_deep": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "front of the tongue behind the edge of the shell"},
+    "deep": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "usual depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [12.6, 11.1, 0.03], "colour": "#050505"},
+     {"box": [11.1, 9.98, 9.3], "r": 0.3, "at": [0, 0, -9.0], "colour": "#8b8a86", "metal": true},
+     {"xy": [[-2.83, -4.11], [2.83, -4.11], [4.46, -2.49], [4.46, 4.09], [-4.44, 4.09], [-4.44, -2.49]], "h": 9.5, "at": [0, 0, -8.5], "cut": true},
+     {"xy": [[-2.802, -4.069], [2.802, -4.069], [4.415, -2.465], [4.415, 4.049], [-4.396, 4.049], [-4.396, -2.465]], "h": 0.2, "at": [0, 0, -8.5], "colour": "#c23a1c"},
+     {
+      "xy": [[-2.83, -4.11], [2.83, -4.11], [4.46, -2.49], [4.46, 4.09], [-4.44, 4.09], [-4.44, -2.49]],
+      "holes": [[[-2.66, -3.863], [2.66, -3.863], [4.192, -2.341], [4.192, 3.845], [-4.174, 3.845], [-4.174, -2.341]]],
+      "h": 7.6,
+      "at": [0, 0, -8.4],
+      "colour": "#e2502a"
+     },
+     {"box": [5.6, 3.2, 6.8], "at": [0, 0.03, -8.4], "colour": "#f0582c"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated shell, orange-red plastic inside",
+   "colour": "#8b8a86",
+   "finish": "dull metal, bright orange-red inside",
+   "detail": ["The plastic inside is a strong orange red, the most striking spot of the rear wall.", "Contacts lie above and below the tongue."],
+   "references": [
+    {"source": "REAR_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "shell, opening, tongue", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_BA.jpg",
+     "shows": "colour, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/12_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_67_82af3bb6fb111544d7d0e9139dce4f1a_20220604_105540.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/463286/Reloop-KUT.htm"
+    }
+   ],
+   "build": ["Shell with its six-cornered opening, orange lining, tongue in the middle."],
+   "standard_part": "usb-b",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "jack_635",
+   "name": "Headphones socket, 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "washer"},
+    "protrude": {"v": 7.56, "c": "photo", "src": "PP", "tol": 0.3, "how": "end ring out of the wall, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "washer_h": {"v": 0.9, "c": "photo", "src": "PP", "tol": 0.3, "how": "washer, first read on the sister mixer RMX-22i with the same piece"},
+    "nut_af": {"v": 14.0, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "hexagon nut, across the flats"},
+    "nut_h": {"v": 2.4, "c": "photo", "src": "PP", "tol": 0.5, "how": "nut on its washer, first read on the sister mixer RMX-22i with the same piece"},
+    "collar_dia": {"v": 12.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "black collar on the nut"},
+    "sleeve_dia": {"v": 10.9, "c": "photo", "src": "PP", "tol": 0.3, "how": "black sleeve, first read on the sister mixer RMX-22i with the same piece"},
+    "end_ring_dia": {"v": 10.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "bright ring at the end"},
+    "hole_dia": {"v": 6.3, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [18.06, 0.9], "bevel": 0.25, "colour": "#d3cfc8", "metal": true},
+     {
+      "xy": [[0.0, -8.083], [7.0, -4.041], [7.0, 4.041], [0.0, 8.083], [-7.0, 4.041], [-7.0, -4.041]],
+      "h": 2.4,
+      "at": [0, 0, 0.9],
+      "colour": "#d3cfc8",
+      "metal": true,
+      "round": 0.35
+     },
+     {"rz": [[3.2, 0.5], [6.0, 0.5], [6.0, 3.6], [5.45, 3.9], [5.45, 6.7], [5.1, 7.0], [3.2, 7.0], [3.2, 0.5]], "colour": "#101011"},
+     {"rz": [[3.2, 6.0], [4.95, 6.0], [4.95, 7.3], [4.75, 7.56], [3.5, 7.56], [3.2, 7.3], [3.2, 6.0]], "colour": "#d3cfc8", "metal": true},
+     {"cyl": [6.4, 0.1], "at": [0, 0, 0.55], "colour": "#020202"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "FRONT_D+PP+FR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex"},
+   "material": "nickel-plated steel washer, nut and end ring, black plastic sleeve",
+   "colour": "#d3cfc8",
+   "finish": "polished",
+   "detail": ["The nut has its corners at the top and the bottom in the drawing; the corners are rounded."],
+   "references": [
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "washer, nut, collar, hole", "pdf_page": 3},
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "depth", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_AB2.jpg",
+     "shows": "from the left",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/10_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Washer, hexagon nut, black collar and sleeve, bright end ring."],
+   "standard_part": "jack-6-35",
+   "used_for": ["front.phones_1"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm socket with bright ring",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "ring"},
+    "protrude": {
+     "v": 1.6,
+     "c": "photo",
+     "src": "PP",
+     "tol": 0.3,
+     "how": "ring out of the wall: 1.65 and 1.52 on the two sockets, first read on the sister mixer RMX-22i with the same piece"
+    }
+   },
+   "dims": {
+    "ring_in_dia": {"v": 8.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "inner edge of the ring"},
+    "hole_dia": {"v": 3.5, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "hole"},
+    "notches": {"v": 2.0, "c": "drw", "src": "FRONT_D", "tol": 1, "how": "small notches in the ring, left and right"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.05, 0], [5.02, 0], [5.02, 1.4], [4.85, 1.6], [4.2, 1.6], [4.05, 1.4], [4.05, 0]], "colour": "#d3cfc8", "metal": true},
+     {"box": [0.5, 1.6, 0.5], "at": [4.55, -0.0, 1.3], "turn": 90, "cut": true},
+     {"box": [0.5, 1.6, 0.5], "at": [-4.55, 0.0, 1.3], "turn": 270, "cut": true},
+     {"rz": [[1.75, 0], [4.05, 0], [4.05, 1.3], [3.3, 1.2], [2.9, 0.8], [2.2, 0.6], [1.75, 0.2], [1.75, 0]], "colour": "#101011"},
+     {"cyl": [3.6, 0.05], "colour": "#020202"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "FRONT_D+PP",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_3_5 metal"},
+   "material": "nickel-plated ring nut, black plastic funnel",
+   "colour": "#d3cfc8",
+   "finish": "polished ring",
+   "detail": ["Used twice: second headphones socket and AUX."],
+   "references": [
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "rings", "pdf_page": 3},
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg",
+     "shows": "AUX from the side",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/10_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Ring nut with two notches, black stepped funnel."],
+   "standard_part": "jack-3-5",
+   "used_for": ["front.phones_2", "front.aux"]
+  },
+  {
+   "id": "combo_mic",
+   "name": "MIC combo socket, XLR and 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 24.0, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "body"},
+    "protrude": {"v": 5.7, "c": "photo", "src": "PP", "tol": 0.4, "how": "face of the disc, two photos together, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "dims": {
+    "body_h": {
+     "v": 4.25,
+     "c": "photo",
+     "src": "PP",
+     "tol": 0.4,
+     "how": "straight side of the body, two photos together, first read on the sister mixer RMX-22i with the same piece"
+    },
+    "ring_in_dia": {"v": 20.1, "c": "photo", "src": "PP", "tol": 0.3, "how": "inner edge of the sloping ring, first read on the sister mixer RMX-22i with the same piece"},
+    "disc_dia": {"v": 15.9, "c": "photo", "src": "PP", "tol": 0.3, "how": "disc with the holes, first read on the sister mixer RMX-22i with the same piece"},
+    "pin_from_middle": {
+     "v": 4.15,
+     "c": "photo",
+     "src": "PP",
+     "tol": 0.3,
+     "how": "two holes at the sides; the third 4.4 above the middle, first read on the sister mixer RMX-22i with the same piece"
+    },
+    "pin_hole_dia": {"v": 2.6, "c": "photo", "src": "PP", "tol": 0.3, "how": "holes, first read on the sister mixer RMX-22i with the same piece"},
+    "gap_w": {
+     "v": 11.0,
+     "c": "photo",
+     "src": "PP",
+     "tol": 0.6,
+     "how": "at the bottom the sloping ring is missing over this width, first read on the sister mixer RMX-22i with the same piece"
+    },
+    "jack_r": {"v": 3.8, "c": "photo", "src": "PP", "tol": 0.3, "how": "lower edge of the hole for a 6.35 mm plug, first read on the sister mixer RMX-22i with the same piece"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[10.05, 2.5], [12.0, 2.5], [12.0, 4.25], [10.05, 5.6], [10.05, 2.5]], "colour": "#1c1c1d"},
+     {"box": [11.0, 2.8, 4.0], "at": [0, 10.75, 2.6], "cut": true},
+     {"rz": [[0, 0], [12.0, 0], [12.0, 2.6], [0, 2.6]], "colour": "#0b0b0c"},
+     {"rz": [[11.7, 2.5], [12.0, 2.5], [12.0, 4.2], [11.7, 4.4], [11.7, 2.5]], "colour": "#1c1c1d"},
+     {"rz": [[0, 2.5], [7.95, 2.5], [7.95, 5.5], [7.75, 5.7], [0, 5.7]], "colour": "#1c1c1d"},
+     {"cyl": [2.6, 3.0], "at": [-4.15, 0, 3.7], "cut": true},
+     {"cyl": [2.6, 3.0], "at": [4.15, 0, 3.7], "cut": true},
+     {"cyl": [2.2, 3.0], "at": [0, -4.4, 3.7], "cut": true},
+     {
+      "path": [
+       [-3.668, 0.88, 5.7], [-3.399, 1.685, 5.7], [-2.955, 2.409, 5.7], [-2.36, 3.014, 5.7], [-1.644, 3.47, 5.7], [-0.844, 3.754, 5.7], [-0.0, 3.85, 5.7],
+       [0.844, 3.754, 5.7], [1.644, 3.47, 5.7], [2.36, 3.014, 5.7], [2.955, 2.409, 5.7], [3.399, 1.685, 5.7], [3.668, 0.88, 5.7]
+      ],
+      "dia": 0.7,
+      "cut": true
+     },
+     {"cyl": [2.5, 0.05], "at": [-4.15, 0, 3.72], "colour": "#030303"},
+     {"cyl": [2.5, 0.05], "at": [4.15, 0, 3.72], "colour": "#030303"},
+     {"cyl": [2.5, 0.05], "at": [0, -4.4, 3.72], "colour": "#030303"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "FRONT_D+PP+FR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "black plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin",
+   "detail": [
+    "The body stands well out of the wall; its front edge is a wide slope.",
+    "Holes for pins at the left, the right and the top; a curved groove below joins the two side holes: the lower edge of the flap for the 6.35 mm plug.",
+    "Fine raised figures 1, 2, 3 and maker's lettering on the disc: leave them out."
+   ],
+   "references": [
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/36096-KUTInstructionManual.pdf", "shows": "body, disc, holes, screws", "pdf_page": 3},
+    {"source": "PP", "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_PP.jpg", "shows": "depth", "found_on": "https://www.reloop.com/reloop-kut"},
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236497_Reloop_FR.jpg",
+     "shows": "straight on, close",
+     "found_on": "https://www.reloop.com/reloop-kut"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/02/10_Reloop_KUT.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/?p=220468"
+    }
+   ],
+   "build": ["Revolve body, slope, groove and disc.", "Cut three holes and the curved groove, cut the slope away at the bottom."],
+   "unknown": ["the figures and letters on the disc"],
+   "standard_part": "xlr-combo",
+   "used_for": ["front.mic"]
+  }
+ ]
+}

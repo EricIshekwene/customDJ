@@ -1,0 +1,2389 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-touch",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Lower case with four sloping walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 594.0, "c": "pub", "src": "WEB"},
+    "d": {"v": 354.95, "c": "drw", "src": "M4", "tol": 0.4, "how": "body without the screen housing, which reaches 21.5 mm further back"},
+    "h": {"v": 35.6, "c": "drw", "src": "M4", "tol": 0.6, "how": "from the foot to the top plate"}
+   },
+   "dims": {
+    "bottom_w": {"v": 550.0, "c": "drw", "src": "M4", "tol": 1.2, "how": "front view"},
+    "bottom_d": {"v": 311.0, "c": "drw", "src": "M4", "tol": 1.6, "how": "from the slope of the walls"},
+    "wall_run": {"v": 22.0, "c": "drw", "src": "M4", "tol": 0.7, "how": "front view"},
+    "lip_h": {"v": 6.35, "c": "drw", "src": "M4", "tol": 0.4, "how": "vertical edge"},
+    "groove_h": {"v": 0.6, "c": "drw", "src": "M4", "tol": 0.3, "how": "dark line under the lip"},
+    "groove_depth": {"v": 0.9, "c": "est", "src": null, "tol": 0.5, "how": "a dark line in every picture"},
+    "front_recess_w": {"v": 71.5, "c": "drw", "src": "M4", "tol": 0.8, "how": "both recesses"},
+    "front_recess_top": {"v": 26.4, "c": "drw", "src": "M4", "tol": 0.8, "how": "above the desk; 27.3 in the artwork, 25.8 in FR"},
+    "rear_recess_w": {"v": 172.5, "c": "drw", "src": "M4", "tol": 0.8, "how": "upper part"},
+    "rear_box_w": {"v": 178.9, "c": "drw", "src": "M4", "tol": 0.8, "how": "lower box that stands out of the slope"}
+   },
+   "profile": {
+    "what": "frustum under a vertical lip, two recesses in front, one socket bay behind; heights from the desk",
+    "c": "drw",
+    "src": "M4",
+    "tol": 0.6,
+    "solids": [
+     {"inset": [[22.0, 3.0], [0.9, 33.05], [0.9, 34.25]], "w": 594.0, "d": 354.95, "r": 3.0},
+     {"inset": [[0, 34.25], [0, 38.5]], "w": 594.0, "d": 354.95, "r": 3.0},
+     {"inset": [[0, 38.5], [0, 38.6]], "w": 594.0, "d": 354.95, "r": 3.0, "colour": "#050506"},
+     {"box": [178.9, 14.0, 13.7], "at": [0, -158.475, 3.0]},
+     {"box": [172.5, 40, 12.6], "at": [0, -185.475, 16.7], "cut": true, "colour": "#141416"},
+     {"box": [71.7, 40, 22.5], "at": [-169.45, 177.025, 3.9], "cut": true},
+     {"box": [71.3, 40, 22.5], "at": [169.65, 177.025, 3.9], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS plastic",
+   "colour": "#161618",
+   "finish": "satin black, very fine texture",
+   "detail": [
+    "All four walls lean in by 22 mm on 30.7 mm height, so the unit seems to float.",
+    "A 6.35 mm high vertical lip of the top shell runs round it; a dark groove 0.6 mm high separates it from the walls.",
+    "Both front recesses are cut straight into the sloping wall: their side walls are dark triangles, 14 mm deep at the top and flush at the bottom.",
+    "Behind, the lower box with the sockets stands out of the slope; above it the bay is cut into the slope as wide as 172.5 mm."
+   ],
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "front and rear views", "pdf_page": 4},
+    {"source": "FR", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg", "shows": "front wall", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "BA",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg",
+     "shows": "rear wall and socket bay",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/16_Reloop_Touch.jpg",
+     "shows": "one front recess close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "rear wall from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Box with leaning walls (inset 22 mm at the foot).", "Vertical lip on top, groove under it.", "Cut the two front recesses and the socket bay, add the lower box."],
+   "unknown": ["wall thickness", "underside: screws, vents, label"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate: two decks and the mixer",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 594.0, "c": "pub", "src": "WEB"},
+    "d": {"v": 354.95, "c": "drw", "src": "M4", "tol": 0.4, "how": "body without the screen housing, which reaches 21.5 mm further back"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {
+    "seam_x0": {"v": 210.3, "c": "drw", "src": "M4", "tol": 0.6, "how": "seam between left deck and mixer"},
+    "seam_x1": {"v": 383.1, "c": "drw", "src": "M4", "tol": 0.6, "how": "seam between mixer and right deck"},
+    "edge_r": {"v": 0.7, "c": "photo", "src": "B16", "tol": 0.4, "how": "soft upper edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic",
+   "colour": "#19191a",
+   "finish": "satin black, fine texture, white and slate-grey print",
+   "detail": [
+    "Two fine seams run from the screen to the front edge between the decks and the mixer.",
+    "The slate-grey field with the LOAD keys and the ring round the browse knob is print."
+   ],
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "outline, openings, print", "pdf_page": 4},
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "seams and finish",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Flat plate, plan corners 3 mm, soft upper edge.", "Cut the openings from assembly.json.", "Two seams 0.3 mm wide."],
+   "unknown": ["true thickness", "whether the three fields are separate plates"],
+   "used_for": ["top_cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 29.6, "c": "drw", "src": "M4", "tol": 0.6, "how": "front and rear views"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 6, "how": "only the width is seen"},
+    "h": {"v": 3.0, "c": "drw", "src": "M4", "tol": 0.4, "how": "feet in the front and rear views"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0c0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf",
+     "shows": "two feet in the front view and in the rear view",
+     "pdf_page": 4
+    },
+    {
+     "source": "FR",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg",
+     "shows": "shadow under the case",
+     "found_on": "https://djworx.com/reloop-touch/"
+    }
+   ],
+   "build": ["Flat rubber block; make it an oblong pad until a picture of the underside turns up."],
+   "unknown": ["depth and outline", "how many in the middle"],
+   "used_for": ["foot_00", "foot_01", "foot_10", "foot_11"]
+  },
+  {
+   "id": "screen_shell",
+   "name": "Screen housing, rear shell",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 181.7, "c": "drw", "src": "M4", "tol": 0.4, "how": "housing, width"},
+    "d": {"v": 118.26, "c": "drw", "src": "M4", "tol": 0.8, "how": "rear edge to front foot"},
+    "h": {"v": 39.3, "c": "drw", "src": "M4", "tol": 0.8, "how": "rear lower edge to the seam at the top"}
+   },
+   "dims": {
+    "rear_overhang": {"v": 21.46, "c": "drw", "src": "M4", "tol": 0.4, "how": "behind the body"},
+    "side_edge_r": {"v": 1.8, "c": "drw", "src": "M4", "tol": 0.5, "how": "plan corners"},
+    "screw_recess_dia": {"v": 7.7, "c": "photo", "src": "BA", "tol": 0.4, "how": "three round-topped recesses"}
+   },
+   "profile": {
+    "what": "housing seen from its end, pulled along the width; heights from 1.5 mm under the panel",
+    "c": "drw",
+    "src": "M4",
+    "tol": 0.8,
+    "solids": [
+     {"side": [[-53.27, 39.25], [-59.13, 25.7], [-59.13, 11.8], [-46.67, 0.0], [-37.82, 0.0], [-37.82, 1.5], [51.01, 1.5]], "w": 181.7, "round": 1.0},
+     {"side": [[50.33, 1.5], [59.13, 1.5], [56.23, 2.6], [50.33, 3.5]], "w": 181.7},
+     {"cyl": [7.7, 14.0], "at": [-76.4, -61.67, 4.6], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.7, 14.0], "at": [0, -61.67, 4.6], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.7, 14.0], "at": [76.4, -61.67, 4.6], "axis": [0, 1, 0], "cut": true},
+     {"box": [7.7, 14.0, 6], "at": [-76.4, -54.67, -1.4], "cut": true},
+     {"box": [7.7, 14.0, 6], "at": [0, -54.67, -1.4], "cut": true},
+     {"box": [7.7, 14.0, 6], "at": [76.4, -54.67, -1.4], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic",
+   "colour": "#1a1b1e",
+   "finish": "satin black",
+   "detail": [
+    "The housing is fixed: it does not tilt.",
+    "Seen from behind it is a plain box, 181.7 mm wide, that overhangs the rear wall; a seam runs round it a few mm below the face.",
+    "Three round-topped screw recesses in its lower rear edge."
+   ],
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "top, front and rear views", "pdf_page": 4},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "rear and top from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "BA",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg",
+     "shows": "rear, three screw recesses",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "PP",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg",
+     "shows": "front foot of the housing",
+     "found_on": "https://djworx.com/reloop-touch/"
+    }
+   ],
+   "build": ["Pull the end outline along the width, round the edges 1 mm.", "Cut the three screw recesses.", "Set the bezel on it with a fine seam."],
+   "unknown": ["shape of the underside behind the body: read from the rear view only", "how the housing is fixed"],
+   "used_for": ["screen_shell"]
+  },
+  {
+   "id": "housing_screw",
+   "name": "Screw of the screen housing",
+   "kind": "screw",
+   "count": 3,
+   "size": {
+    "dia": {"v": 5.5, "c": "est", "src": null, "tol": 0.8, "how": "fits the 7.7 mm recess"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#0f0f10",
+   "finish": "black",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg",
+     "shows": "dark recesses, the head is not clearly seen",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "two of the recesses",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Pan head with a cross recess, deep in the recess."],
+   "unknown": ["head type"],
+   "used_for": ["housing_screw_0", "housing_screw_1", "housing_screw_2"]
+  },
+  {
+   "id": "screen_bezel",
+   "name": "Screen housing, front frame",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 181.7, "c": "drw", "src": "M4", "tol": 0.4, "how": "housing, width"},
+    "d": {"v": 115.4, "c": "drw", "src": "M4", "tol": 0.8, "how": "face of the housing, measured down the slope"},
+    "h": {"v": 2.5, "c": "photo", "src": "B7", "tol": 0.8, "how": "seam below the face"}
+   },
+   "dims": {
+    "window_w": {"v": 177.3, "c": "drw", "src": "M4", "tol": 0.5, "how": "glass"},
+    "window_l": {"v": 109.9, "c": "drw", "src": "M4", "tol": 0.8, "how": "glass, down the slope"}
+   },
+   "profile": {
+    "what": "flat frame round the glass",
+    "c": "drw",
+    "src": "M4",
+    "tol": 0.6,
+    "solids": [{"inset": [[0, 0], [0, 1.7], [0.8, 2.5]], "w": 181.7, "d": 115.4, "r": 2.0}, {"box": [177.7, 110.3, 3], "r": 2.0, "at": [0, -1.45, 1.0], "cut": true}]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic",
+   "colour": "#131315",
+   "finish": "satin black",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "frame round the glass", "pdf_page": 4},
+    {
+     "source": "SCR",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-6.jpg",
+     "shows": "frame and glass",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {"source": "PP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg", "shows": "seam", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Rounded frame, 2.2 mm wide at the sides, 4.2 mm at the front.", "Let the glass in flush."],
+   "used_for": ["screen_bezel"]
+  },
+  {
+   "id": "screen_glass",
+   "name": "Touch glass",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 177.3, "c": "drw", "src": "M4", "tol": 0.5, "how": "inner outline"},
+    "d": {"v": 109.9, "c": "drw", "src": "M4", "tol": 0.8, "how": "down the slope"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "usual cover glass"}
+   },
+   "dims": {"corner_r": {"v": 2.0, "c": "drw", "src": "M4", "tol": 0.6, "how": "corners"}},
+   "profile": {"what": "flat glass, black edge print", "c": "drw", "src": "M4", "tol": 0.6, "solids": [{"inset": [[0, 0], [0, 1.2], [0.2, 1.4]], "w": 177.3, "d": 109.9, "r": 2.0}]},
+   "look": {"type": "glass"},
+   "material": "glass with a black printed edge",
+   "colour": "#08090b",
+   "finish": "high gloss",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "outline", "pdf_page": 4},
+    {
+     "source": "SCR",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-6.jpg",
+     "shows": "the lit screen",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {"source": "PP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg", "shows": "reflection", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Flat plate, black behind the glass outside the active field."],
+   "unknown": ["thickness"],
+   "used_for": ["screen_glass"]
+  },
+  {
+   "id": "display",
+   "name": "Active field of the 7 inch screen",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 154.35, "c": "drw", "src": "M4", "tol": 0.4, "how": "active field; cameras 154.2 to 154.5"},
+    "d": {"v": 85.6, "c": "photo", "src": "PP+AB1", "tol": 0.5, "how": "down the slope, two solved cameras"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "a picture under the glass, modelled as a thin film"}
+   },
+   "look": {"type": "display"},
+   "material": "LCD",
+   "colour": "#0c1420",
+   "finish": "glossy, under the glass",
+   "detail": [
+    "Shows the software: two waveforms side by side on top, one deck block for each side, a mixer strip, a browser list below. Draw a neutral DJ screen, no maker or software logo."
+   ],
+   "light": {"colour": "#5aa0ff", "where": "whole field"},
+   "references": [
+    {
+     "source": "SCR",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-6.jpg",
+     "shows": "screen content",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B27",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/27_Reloop_Touch_at.jpg",
+     "shows": "lit screen at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Emissive picture 0.1 mm above the black edge print, or 1.5 mm under the glass."],
+   "used_for": ["screen"]
+  },
+  {
+   "id": "key_bend",
+   "name": "Pitch bend key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 15.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 11.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 12.0, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 14.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 10.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 13.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 8.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 15.6, "d": 11.4, "r": 0.5, "colour": "#c9dd2e", "glow": 0.35},
+     {"box": [13.1, 8.9, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#c9dd2e", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#c9dd2e",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#c9dd2e", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "foot", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "side", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "LIT", "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-8.jpg", "shows": "close up", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["deck_left.bend_minus", "deck_left.bend_plus", "deck_right.bend_minus", "deck_right.bend_plus"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 30.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 9.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 10.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 29.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 8.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 28.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 7.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 30.6, "d": 9.6, "r": 0.5, "colour": "#f1f4f6", "glow": 0.35},
+     {"box": [28.1, 7.1, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f1f4f6", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#f1f4f6",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#f1f4f6", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "TP",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg",
+     "shows": "lettering upper left",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/006_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Blue key: MODE and the FX ON keys",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 30.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 9.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 10.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 29.8, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 8.8, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 28.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 7.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 30.9, "d": 9.9, "r": 0.5, "colour": "#2f8dff", "glow": 0.35},
+     {"box": [28.4, 7.4, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2f8dff", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#2f8dff",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#2f8dff", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "LIT",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-8.jpg",
+     "shows": "blue keys close up",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/014_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": [
+    "deck_left.xcoder_mode",
+    "deck_left.fx_on_1",
+    "deck_left.fx_on_2",
+    "deck_left.fx_on_3",
+    "deck_left.fx_on_4",
+    "deck_right.xcoder_mode",
+    "deck_right.fx_on_1",
+    "deck_right.fx_on_2",
+    "deck_right.fx_on_3",
+    "deck_right.fx_on_4"
+   ]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 37.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 14.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 38.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 15.0, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 36.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 13.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 35.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 11.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 37.6, "d": 14.4, "r": 0.5, "colour": "#f3e33a", "glow": 0.35},
+     {"box": [35.1, 11.9, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f3e33a", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#f3e33a",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#f3e33a", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "LIT", "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-8.jpg", "shows": "close up", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/014_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 37.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 30.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 38.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 31.0, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 36.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 29.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 35.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 27.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 37.6, "d": 30.4, "r": 0.5, "colour": "#ff8a3c", "glow": 0.35},
+     {"box": [35.1, 27.9, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff8a3c", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#ff8a3c",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#ff8a3c", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "LIT", "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-8.jpg", "shows": "close up", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/014_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 37.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 30.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 38.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 31.0, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 36.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 29.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 35.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 27.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 37.6, "d": 30.4, "r": 0.5, "colour": "#3fcf6a", "glow": 0.35},
+     {"box": [35.1, 27.9, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#3fcf6a", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#3fcf6a",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#3fcf6a", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "LIT", "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-8.jpg", "shows": "close up", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/014_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_pad_mode",
+   "name": "Orange key: PAD MODE and PARAM",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 30.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 9.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 10.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 29.8, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 8.8, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 28.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 7.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 30.9, "d": 9.9, "r": 0.5, "colour": "#ff8a3c", "glow": 0.35},
+     {"box": [28.4, 7.4, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff8a3c", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#ff8a3c",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#ff8a3c", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "lit", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/014_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["deck_left.pad_mode", "deck_left.param", "deck_right.pad_mode", "deck_right.param"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 25.4, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 10.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.9"},
+    "opening_d": {"v": 11.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.9"},
+    "top_w": {"v": 24.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 9.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 22.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 7.8, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 25.4, "d": 10.3, "r": 0.5, "colour": "#c9dd2e", "glow": 0.35},
+     {"box": [22.9, 7.8, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#c9dd2e", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#c9dd2e",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#c9dd2e", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "side", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/11_Reloop_Touch.jpg",
+     "shows": "off, dark gap at both short sides",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["browser.load_3", "browser.load_1", "browser.load_2", "browser.load_4"]
+  },
+  {
+   "id": "key_ch",
+   "name": "Headphone key CH 1 to 4",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 25.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 10.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 10.7, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 24.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 9.0, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 23.1, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 7.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 25.6, "d": 10.1, "r": 0.5, "colour": "#ff8a3c", "glow": 0.35},
+     {"box": [23.1, 7.6, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff8a3c", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#ff8a3c",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#ff8a3c", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "lit", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["channel_3.phones_cue", "channel_1.phones_cue", "channel_2.phones_cue", "channel_4.phones_cue"]
+  },
+  {
+   "id": "key_back",
+   "name": "BACK key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.0, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture"},
+    "d": {"v": 7.7, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 0.6 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture + 0.6"},
+    "opening_d": {"v": 8.3, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture + 0.6"},
+    "top_w": {"v": 11.9, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 1.1"},
+    "top_d": {"v": 6.6, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 1.1"},
+    "face_print_w": {"v": 10.5, "c": "photo", "src": "TP", "tol": 0.35, "how": "width, foot of the key on the straight picture - 2.5"},
+    "face_print_d": {"v": 5.2, "c": "photo", "src": "TP", "tol": 0.35, "how": "depth, foot of the key on the straight picture - 2.5"},
+    "frame_w": {"v": 0.75, "c": "photo", "src": "B14", "tol": 0.25, "how": "light frame round the dark face"}
+   },
+   "profile": {
+    "what": "key with sides that lean in, dark face inside a light frame",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0.35], [0.45, 1.3], [0.6, 1.5]], "w": 13.0, "d": 7.7, "r": 0.5, "colour": "#f1f4f6", "glow": 0.35},
+     {"box": [10.5, 5.2, 0.03], "r": 0.25, "at": [0, 0, 1.5], "colour": "#19191b"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f1f4f6", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic with a printed dark face",
+   "colour": "#f1f4f6",
+   "finish": "satin",
+   "detail": ["Off, the body, the frame and the lettering are a dull grey (about #6d7378); the colour comes only from the light."],
+   "light": {"colour": "#f1f4f6", "where": "body, frame and lettering glow; the printed face stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/11_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "PP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg", "shows": "side", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Rounded block, sides lean in 0.6 mm.", "Dark printed face, light frame 0.75 mm wide left round it.", "Opening 0.3 mm larger all round."],
+   "used_for": ["browser.back"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 30.2, "c": "photo", "src": "B14", "tol": 0.3, "how": "straight-on photo and TP; the artwork has 29.9"},
+    "d": {"v": 30.1, "c": "photo", "src": "B14", "tol": 0.3, "how": "straight-on photo and TP"},
+    "h": {"v": 1.5, "c": "photo", "src": "PP+AB1+B7", "tol": 0.5, "how": "upper edge matched on solved pictures: 1.0 to 2.0"}
+   },
+   "dims": {
+    "opening_w": {"v": 30.8, "c": "photo", "src": "B14", "tol": 0.3, "how": "narrow dark line round it"},
+    "opening_d": {"v": 30.7, "c": "photo", "src": "B14", "tol": 0.3, "how": "narrow dark line round it"},
+    "corner_r": {"v": 1.6, "c": "photo", "src": "B14", "tol": 0.4, "how": "corners"},
+    "top_bevel": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}
+   },
+   "profile": {
+    "what": "flat rubber pad with a soft edge",
+    "c": "photo",
+    "src": "B14",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.6], [0, 0.8], [0.2, 1.3], [0.6, 1.5]], "w": 30.2, "d": 30.1, "r": 1.6, "colour": "#e8edf3", "glow": 0.15}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#e8edf3", "light": "#2aa7ff"},
+   "material": "translucent white rubber",
+   "colour": "#e8edf3",
+   "finish": "matt; milky white when off",
+   "light": {"colour": "#2aa7ff", "where": "whole pad, any colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "firm rubber pad"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/014_Reloop_Touch.jpg",
+     "shows": "eight pads off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "LIT",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/reloop-touch-8.jpg",
+     "shows": "lit in several colours",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded pad, 1.6 mm corners, soft edge.", "Slightly brighter in the middle when lit."],
+   "used_for": [
+    "deck_left.pad_1",
+    "deck_left.pad_2",
+    "deck_left.pad_3",
+    "deck_left.pad_4",
+    "deck_left.pad_5",
+    "deck_left.pad_6",
+    "deck_left.pad_7",
+    "deck_left.pad_8",
+    "deck_right.pad_1",
+    "deck_right.pad_2",
+    "deck_right.pad_3",
+    "deck_right.pad_4",
+    "deck_right.pad_5",
+    "deck_right.pad_6",
+    "deck_right.pad_7",
+    "deck_right.pad_8"
+   ]
+  },
+  {
+   "id": "round_dish",
+   "name": "Dish of the SLIP and DECK keys",
+   "kind": "ring",
+   "count": 4,
+   "size": {"dia": {"v": 13.6, "c": "photo", "src": "TP", "tol": 0.4, "how": "outer edge"}, "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "as deep as the plate"}},
+   "dims": {"opening_dia": {"v": 13.6, "c": "photo", "src": "TP", "tol": 0.4, "how": "outer edge"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.8, 0], [6.8, 0], [6.8, 2.0], [6.4, 2.0], [4.0, 0.35], [3.8, 0.35]],
+    "c": "est",
+    "src": "TP",
+    "tol": 0.8,
+    "base": "0 = 2 mm under the panel"
+   },
+   "look": {"type": "ring"},
+   "material": "ABS plastic",
+   "colour": "#1c1d1f",
+   "finish": "satin black",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "AB1",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB1.jpg",
+     "shows": "dish with the key at an angle",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Cone-shaped dish, let into the plate."],
+   "unknown": ["depth"],
+   "used_for": ["deck_left.slip_dish", "deck_left.deck_select_dish", "deck_right.slip_dish", "deck_right.deck_select_dish"]
+  },
+  {
+   "id": "key_round",
+   "name": "SLIP / DECK key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 7.0, "c": "photo", "src": "B6", "tol": 0.3, "how": "body"},
+    "h": {"v": 1.2, "c": "photo", "src": "B6+AB1", "tol": 0.5, "how": "upper edge on solved pictures"}
+   },
+   "dims": {
+    "ring_w": {"v": 1.0, "c": "photo", "src": "TP", "tol": 0.3, "how": "light ring"},
+    "top_print_dia": {"v": 4.9, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark disc"}
+   },
+   "profile": {
+    "what": "short light tube with a dark disc in its end; starts at the bottom of the dish",
+    "c": "photo",
+    "src": "B6",
+    "tol": 0.5,
+    "solids": [{"cyl": [7.0, 2.8], "at": [0, 0, -1.6], "bevel": 0.3, "colour": "#ff9a2e", "glow": 0.4}, {"cyl": [4.9, 0.04], "at": [0, 0, 1.2], "colour": "#19191b"}]
+   },
+   "look": {"type": "button", "style": "round", "light": "#ff9a2e", "cap_color": "#1a1a1c"},
+   "material": "translucent plastic",
+   "colour": "#ff9a2e",
+   "finish": "satin",
+   "light": {"colour": "#ff9a2e", "where": "body and ring"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click key"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "AB1",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB1.jpg",
+     "shows": "body and dish",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/006_Reloop_Touch.jpg",
+     "shows": "off, light grey",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Short tube 7 mm wide, dark disc inside the ring."],
+   "used_for": ["deck_left.slip", "deck_left.deck_select", "deck_right.slip", "deck_right.deck_select"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Mixer knob (GAIN, HIGH, LOW, MASTER, CUE VOL, CUE MIX)",
+   "kind": "knob",
+   "count": 15,
+   "size": {
+    "dia": {"v": 15.7, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "dark skirt in the panel"},
+    "h": {"v": 16.3, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.5, "how": "flat top matched on solved pictures"},
+    "top_dia": {"v": 10.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.9, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "edge of the dark skirt"},
+    "body_dia_foot": {"v": 11.7, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "body above the skirt"},
+    "flute_count": {"v": 16.0, "c": "drw", "src": "M4", "tol": 0, "how": "ring of dark notches in the plan view: 16 steps"},
+    "flute_dia": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "fine grooves"},
+    "mark_w": {"v": 1.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.3, "how": "line"},
+    "mark_len": {"v": 3.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.5, "how": "line on the flat top"}
+   },
+   "profile": {
+    "what": "turned body on a flat skirt that lies level with the panel, fine flutes",
+    "c": "photo",
+    "src": "B1+B6+B7+AB1",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [7.85, 0], [7.85, 0.3], [6.2, 1.0], [5.85, 1.05], [5.35, 15.7], [5.1, 16.05], [4.8, 16.3], [0, 16.3]]},
+     {"cyl": [1.3, 16.3], "at": [1.2, 6.032, 1.05], "axis": [-0.009, -0.045, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [3.417, 5.114, 1.05], "axis": [-0.026, -0.038, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [5.114, 3.417, 1.05], "axis": [-0.038, -0.026, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [6.032, 1.2, 1.05], "axis": [-0.045, -0.009, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [6.032, -1.2, 1.05], "axis": [-0.045, 0.009, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [5.114, -3.417, 1.05], "axis": [-0.038, 0.026, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [3.417, -5.114, 1.05], "axis": [-0.026, 0.038, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [1.2, -6.032, 1.05], "axis": [-0.009, 0.045, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-1.2, -6.032, 1.05], "axis": [0.009, 0.045, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-3.417, -5.114, 1.05], "axis": [0.026, 0.038, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-5.114, -3.417, 1.05], "axis": [0.038, 0.026, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-6.032, -1.2, 1.05], "axis": [0.045, 0.009, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-6.032, 1.2, 1.05], "axis": [0.045, -0.009, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-5.114, 3.417, 1.05], "axis": [0.038, -0.026, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-3.417, 5.114, 1.05], "axis": [0.026, -0.038, 1], "cut": true},
+     {"cyl": [1.3, 16.3], "at": [-1.2, 6.032, 1.05], "axis": [0.009, -0.045, 1], "cut": true},
+     {"cyl": [9.4, 0.02], "at": [0, 0, 16.3], "colour": "#3b3c3e"},
+     {"box": [1.2, 3.2, 0.08], "at": [0, -3.3, 16.28], "colour": "#f2f4f5"},
+     {"side": [[-5.97, 1.2], [-5.05, 1.2], [-4.6, 16.2], [-5.38, 15.8]], "w": 1.2, "colour": "#f2f4f5"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "cap_color": "#1b1b1d", "body_color": "#111112", "ribs": 16},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, flat top slightly lighter",
+   "detail": ["The white line starts at the edge of the flat top and runs down the side to the skirt."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M4", "tol": 4, "how": "end marks at 210 and 150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan, 16 flutes", "pdf_page": 4},
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind: the white line runs all the way down",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "side", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Revolve the outline, skirt included.", "Cut 16 fine flutes.", "Small bevel round the flat top.", "Add the line on the top and down the side."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "channel_3.gain",
+    "channel_3.high",
+    "channel_3.low",
+    "channel_1.gain",
+    "channel_1.high",
+    "channel_1.low",
+    "channel_2.gain",
+    "channel_2.high",
+    "channel_2.low",
+    "channel_4.gain",
+    "channel_4.high",
+    "channel_4.low",
+    "master.master",
+    "master.cuevol",
+    "master.cuemix"
+   ]
+  },
+  {
+   "id": "knob_filter",
+   "name": "FILTER knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "dark skirt in the panel"},
+    "h": {"v": 12.6, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.5, "how": "flat top matched on solved pictures"},
+    "top_dia": {"v": 15.0, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "edge of the dark skirt"},
+    "body_dia_foot": {"v": 16.3, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "body above the skirt"},
+    "flute_count": {"v": 24.0, "c": "drw", "src": "M4", "tol": 0, "how": "ring of dark notches in the plan view: 24 steps"},
+    "flute_dia": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "fine grooves"},
+    "mark_w": {"v": 1.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.3, "how": "line"},
+    "mark_len": {"v": 3.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.5, "how": "line on the flat top"}
+   },
+   "profile": {
+    "what": "turned body on a flat skirt that lies level with the panel, fine flutes",
+    "c": "photo",
+    "src": "B1+B6+B7+AB1",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [10.0, 0], [10.0, 0.3], [8.5, 1.0], [8.15, 1.05], [7.75, 12.0], [7.5, 12.35], [7.2, 12.6], [0, 12.6]]},
+     {"cyl": [1.3, 12.6], "at": [1.103, 8.378, 1.05], "axis": [-0.007, -0.051, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [3.234, 7.807, 1.05], "axis": [-0.02, -0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [5.144, 6.704, 1.05], "axis": [-0.031, -0.041, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [6.704, 5.144, 1.05], "axis": [-0.041, -0.031, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [7.807, 3.234, 1.05], "axis": [-0.048, -0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [8.378, 1.103, 1.05], "axis": [-0.051, -0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [8.378, -1.103, 1.05], "axis": [-0.051, 0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [7.807, -3.234, 1.05], "axis": [-0.048, 0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [6.704, -5.144, 1.05], "axis": [-0.041, 0.031, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [5.144, -6.704, 1.05], "axis": [-0.031, 0.041, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [3.234, -7.807, 1.05], "axis": [-0.02, 0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [1.103, -8.378, 1.05], "axis": [-0.007, 0.051, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-1.103, -8.378, 1.05], "axis": [0.007, 0.051, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-3.234, -7.807, 1.05], "axis": [0.02, 0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-5.144, -6.704, 1.05], "axis": [0.031, 0.041, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-6.704, -5.144, 1.05], "axis": [0.041, 0.031, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-7.807, -3.234, 1.05], "axis": [0.048, 0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-8.378, -1.103, 1.05], "axis": [0.051, 0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-8.378, 1.103, 1.05], "axis": [0.051, -0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-7.807, 3.234, 1.05], "axis": [0.048, -0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-6.704, 5.144, 1.05], "axis": [0.041, -0.031, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-5.144, 6.704, 1.05], "axis": [0.031, -0.041, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-3.234, 7.807, 1.05], "axis": [0.02, -0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.6], "at": [-1.103, 8.378, 1.05], "axis": [0.007, -0.051, 1], "cut": true},
+     {"cyl": [14.2, 0.02], "at": [0, 0, 12.6], "colour": "#3b3c3e"},
+     {"box": [1.2, 3.2, 0.08], "at": [0, -5.7, 12.58], "colour": "#6fd0ff"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "cap_color": "#1b1b1d", "body_color": "#111112", "ribs": 24},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, flat top slightly lighter",
+   "detail": ["Light blue line on the flat top only."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M4", "tol": 4, "how": "end marks at 210 and 150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan, 24 flutes", "pdf_page": 4},
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "PP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg", "shows": "side", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Revolve the outline, skirt included.", "Cut 24 fine flutes.", "Small bevel round the flat top.", "Add the line on the top."],
+   "unknown": ["shaft bore"],
+   "used_for": ["channel_3.filter", "channel_1.filter", "channel_2.filter", "channel_4.filter"]
+  },
+  {
+   "id": "knob_xcoder",
+   "name": "XCODER encoder",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.4, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "dark skirt in the panel"},
+    "h": {"v": 12.4, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.5, "how": "flat top matched on solved pictures"},
+    "top_dia": {"v": 15.0, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.6, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "edge of the dark skirt"},
+    "body_dia_foot": {"v": 16.3, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "body above the skirt"},
+    "flute_count": {"v": 24.0, "c": "drw", "src": "M4", "tol": 0, "how": "ring of dark notches in the plan view: 24 steps"},
+    "flute_dia": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "fine grooves"},
+    "mark_w": {"v": 1.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.3, "how": "line"},
+    "mark_len": {"v": 3.6, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.5, "how": "line on the flat top"}
+   },
+   "profile": {
+    "what": "turned body on a flat skirt that lies level with the panel, fine flutes",
+    "c": "photo",
+    "src": "B1+B6+B7+AB1",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [10.2, 0], [10.2, 0.3], [8.5, 1.0], [8.15, 1.05], [7.75, 11.8], [7.5, 12.15], [7.2, 12.4], [0, 12.4]]},
+     {"cyl": [1.3, 12.4], "at": [1.103, 8.378, 1.05], "axis": [-0.007, -0.052, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [3.234, 7.807, 1.05], "axis": [-0.02, -0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [5.144, 6.704, 1.05], "axis": [-0.032, -0.042, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [6.704, 5.144, 1.05], "axis": [-0.042, -0.032, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [7.807, 3.234, 1.05], "axis": [-0.048, -0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [8.378, 1.103, 1.05], "axis": [-0.052, -0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [8.378, -1.103, 1.05], "axis": [-0.052, 0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [7.807, -3.234, 1.05], "axis": [-0.048, 0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [6.704, -5.144, 1.05], "axis": [-0.042, 0.032, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [5.144, -6.704, 1.05], "axis": [-0.032, 0.042, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [3.234, -7.807, 1.05], "axis": [-0.02, 0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [1.103, -8.378, 1.05], "axis": [-0.007, 0.052, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-1.103, -8.378, 1.05], "axis": [0.007, 0.052, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-3.234, -7.807, 1.05], "axis": [0.02, 0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-5.144, -6.704, 1.05], "axis": [0.032, 0.042, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-6.704, -5.144, 1.05], "axis": [0.042, 0.032, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-7.807, -3.234, 1.05], "axis": [0.048, 0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-8.378, -1.103, 1.05], "axis": [0.052, 0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-8.378, 1.103, 1.05], "axis": [0.052, -0.007, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-7.807, 3.234, 1.05], "axis": [0.048, -0.02, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-6.704, 5.144, 1.05], "axis": [0.042, -0.032, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-5.144, 6.704, 1.05], "axis": [0.032, -0.042, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-3.234, 7.807, 1.05], "axis": [0.02, -0.048, 1], "cut": true},
+     {"cyl": [1.3, 12.4], "at": [-1.103, 8.378, 1.05], "axis": [0.007, -0.052, 1], "cut": true},
+     {"cyl": [14.2, 0.02], "at": [0, 0, 12.4], "colour": "#3b3c3e"},
+     {"box": [1.2, 3.6, 0.08], "at": [0, -5.5, 12.38], "colour": "#2a2b2d"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#1b1b1d", "body_color": "#111112", "ribs": 24},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, flat top slightly lighter",
+   "detail": ["Same body as the FILTER knob; only a dark notch on the top, no coloured line.", "Push function is stated in the manual."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan, 24 flutes", "pdf_page": 4},
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "side", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/006_Reloop_Touch.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Revolve the outline, skirt included.", "Cut 24 fine flutes.", "Small bevel round the flat top.", "Add the line on the top."],
+   "unknown": ["shaft bore"],
+   "used_for": ["deck_left.xcoder", "deck_right.xcoder"]
+  },
+  {
+   "id": "knob_browse",
+   "name": "Browse encoder",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 25.3, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "foot"},
+    "h": {"v": 10.8, "c": "photo", "src": "B7+AB1", "tol": 0.6, "how": "flat top on solved pictures"},
+    "top_dia": {"v": 24.2, "c": "photo", "src": "B1+B6+B7+AB1", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 26.3, "c": "photo", "src": "TP+B1", "tol": 0.4, "how": "edge of the opening"},
+    "notch_w": {"v": 3.2, "c": "photo", "src": "B1", "tol": 0.6, "how": "bright cut in the edge"}
+   },
+   "profile": {
+    "what": "low smooth knob, spun top with a bright bevel",
+    "c": "photo",
+    "src": "B1",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, -1.5], [12.65, -1.5], [12.65, 0.4], [12.25, 10.0], [12.1, 10.4], [11.7, 10.8], [0, 10.8]], "colour": "#1c1c1e"},
+     {"cyl": [23.2, 0.05], "at": [0, 0, 10.8], "colour": "#77787a", "metal": true},
+     {"box": [3.2, 0.7, 0.5], "at": [3.0, 11.4, 10.45], "colour": "#e6e8ea", "metal": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_large smooth metal_top", "cap_color": "#6a6b6d", "body_color": "#161618"},
+   "material": "plastic with a metal top",
+   "colour": "#4b4c4e",
+   "finish": "gloss black side, spun dark grey metal top with fan highlights",
+   "detail": ["The maker pictures show a silver knob; the real unit is black with a dark grey spun top."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/11_Reloop_Touch.jpg",
+     "shows": "real knob: dark spun top",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "AB1",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB1.jpg",
+     "shows": "maker picture shows it brighter",
+     "found_on": "https://djworx.com/reloop-touch/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Spun top disc, small bright cut in its edge."],
+   "unknown": ["detents per turn"],
+   "used_for": ["browser.browse"]
+  },
+  {
+   "id": "cap_channel",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 22.2, "c": "drw", "src": "M4", "tol": 0.4, "how": "artwork; 21.6 to 22.5 on solved pictures"},
+     "d": {"v": 10.1, "c": "drw", "src": "M4", "tol": 0.4, "how": "foot, artwork"},
+     "h": {"v": 16.6, "c": "photo", "src": "PP+AB1+B6", "tol": 0.5, "how": "crest on solved pictures 16.0 to 17.2; the front view gives 16.3"},
+     "color": "#17181a",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f6f7"
+    }
+   },
+   "dims": {
+    "top_len": {"v": 20.0, "c": "photo", "src": "PP+B1", "tol": 0.4, "how": "crest"},
+    "top_deep": {"v": 5.6, "c": "photo", "src": "B7", "tol": 0.4, "how": "over both shoulders"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "B7", "tol": 0.25, "how": "white line"},
+    "foot_above_panel": {"v": 1.2, "c": "photo", "src": "B7", "tol": 0.6, "how": "gap over the panel"},
+    "stem_w": {"v": 1.4, "c": "photo", "src": "B7", "tol": 0.4, "how": "bright metal stem under the cap"}
+   },
+   "profile": {
+    "what": "wedge-shaped cap; a white rib runs over the crest and down both ends",
+    "c": "photo",
+    "src": "B7",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-10.95, 1.2], [10.95, 1.2], [10.9, 3.0], [10.15, 15.4], [9.6, 16.1], [-9.6, 16.1], [-10.15, 15.4], [-10.9, 3.0]],
+      "d": 10.1,
+      "within": {"side": [[-5.05, 1.2], [5.05, 1.2], [2.95, 15.2], [2.2, 16.1], [-2.2, 16.1], [-2.95, 15.2]], "w": 22.9}
+     },
+     {"pts": [[-11.03, 1.6], [11.03, 1.6], [10.98, 3.0], [10.25, 15.6], [9.7, 16.5], [-9.7, 16.5], [-10.25, 15.6], [-10.98, 3.0]], "d": 1.1, "colour": "#f4f6f7"},
+     {"box": [1.4, 2.4, 3.6], "at": [0, 0, -2.0], "colour": "#b9bcc0", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, white line",
+   "detail": ["The front face carries the sunk maker mark: leave it blank.", "It rides on a bright metal stem."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "B12", "tol": 1.5, "how": "slot length less the stem room; the review says 4.5 cm"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "PP",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg",
+     "shows": "side with the sunk mark",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "end", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": [
+    "Wedge: long side leans in from 21.9 to 20.3 mm, deep side from 10.1 to 5.9 mm.",
+    "Rounded shoulders, white rib 1.1 mm wide over the crest and down both ends.",
+    "Leave the sunk maker mark on the front face out (blank)."
+   ],
+   "used_for": ["channel_3.fader", "channel_1.fader", "channel_2.fader", "channel_4.fader"]
+  },
+  {
+   "id": "cap_fx",
+   "name": "FX fader cap",
+   "kind": "fader_cap",
+   "count": 8,
+   "size": {
+    "cap": {
+     "w": {"v": 22.2, "c": "drw", "src": "M4", "tol": 0.4, "how": "artwork; 21.6 to 22.5 on solved pictures"},
+     "d": {"v": 10.1, "c": "drw", "src": "M4", "tol": 0.4, "how": "foot, artwork"},
+     "h": {"v": 16.6, "c": "photo", "src": "PP+AB1+B6", "tol": 0.5, "how": "crest on solved pictures 16.0 to 17.2; the front view gives 16.3"},
+     "color": "#17181a",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f6f7"
+    }
+   },
+   "dims": {
+    "top_len": {"v": 20.0, "c": "photo", "src": "PP+B1", "tol": 0.4, "how": "crest"},
+    "top_deep": {"v": 5.6, "c": "photo", "src": "B7", "tol": 0.4, "how": "over both shoulders"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "B7", "tol": 0.25, "how": "white line"},
+    "foot_above_panel": {"v": 1.2, "c": "photo", "src": "B7", "tol": 0.6, "how": "gap over the panel"},
+    "stem_w": {"v": 1.4, "c": "photo", "src": "B7", "tol": 0.4, "how": "bright metal stem under the cap"}
+   },
+   "profile": {
+    "what": "wedge-shaped cap; a white rib runs over the crest and down both ends",
+    "c": "photo",
+    "src": "B7",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-10.95, 1.2], [10.95, 1.2], [10.9, 3.0], [10.15, 15.4], [9.6, 16.1], [-9.6, 16.1], [-10.15, 15.4], [-10.9, 3.0]],
+      "d": 10.1,
+      "within": {"side": [[-5.05, 1.2], [5.05, 1.2], [2.95, 15.2], [2.2, 16.1], [-2.2, 16.1], [-2.95, 15.2]], "w": 22.9}
+     },
+     {"pts": [[-11.03, 1.6], [11.03, 1.6], [10.98, 3.0], [10.25, 15.6], [9.7, 16.5], [-9.7, 16.5], [-10.25, 15.6], [-10.98, 3.0]], "d": 1.1, "colour": "#f4f6f7"},
+     {"box": [1.4, 2.4, 3.6], "at": [0, 0, -2.0], "colour": "#b9bcc0", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, white line",
+   "detail": ["The front face carries the sunk maker mark: leave it blank.", "It rides on a bright metal stem."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "B12", "tol": 1.5, "how": "slot length less the stem room; the review says 4.5 cm"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "PP",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg",
+     "shows": "side with the sunk mark",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "end", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": [
+    "Wedge: long side leans in from 21.9 to 20.3 mm, deep side from 10.1 to 5.9 mm.",
+    "Rounded shoulders, white rib 1.1 mm wide over the crest and down both ends.",
+    "Leave the sunk maker mark on the front face out (blank)."
+   ],
+   "same_as": "cap_channel",
+   "used_for": [
+    "deck_left.fx_fader_1",
+    "deck_left.fx_fader_2",
+    "deck_left.fx_fader_3",
+    "deck_left.fx_fader_4",
+    "deck_right.fx_fader_1",
+    "deck_right.fx_fader_2",
+    "deck_right.fx_fader_3",
+    "deck_right.fx_fader_4"
+   ]
+  },
+  {
+   "id": "cap_cross",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 10.1, "c": "drw", "src": "M4", "tol": 0.4, "how": "foot, artwork"},
+     "d": {"v": 22.2, "c": "drw", "src": "M4", "tol": 0.4, "how": "artwork; 21.6 to 22.5 on solved pictures"},
+     "h": {"v": 16.6, "c": "photo", "src": "PP+AB1+B6", "tol": 0.5, "how": "crest on solved pictures 16.0 to 17.2; the front view gives 16.3"},
+     "color": "#17181a",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f6f7"
+    }
+   },
+   "dims": {
+    "top_len": {"v": 20.0, "c": "photo", "src": "PP+B1", "tol": 0.4, "how": "crest"},
+    "top_deep": {"v": 5.6, "c": "photo", "src": "B7", "tol": 0.4, "how": "over both shoulders"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "B7", "tol": 0.25, "how": "white line"},
+    "foot_above_panel": {"v": 1.2, "c": "photo", "src": "B7", "tol": 0.6, "how": "gap over the panel"},
+    "stem_w": {"v": 1.4, "c": "photo", "src": "B7", "tol": 0.4, "how": "bright metal stem under the cap"}
+   },
+   "profile": {
+    "what": "wedge-shaped cap; a white rib runs over the crest and down both ends",
+    "c": "photo",
+    "src": "B7",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-10.95, 1.2], [10.95, 1.2], [10.9, 3.0], [10.15, 15.4], [9.6, 16.1], [-9.6, 16.1], [-10.15, 15.4], [-10.9, 3.0]],
+      "d": 10.1,
+      "within": {"side": [[-5.05, 1.2], [5.05, 1.2], [2.95, 15.2], [2.2, 16.1], [-2.2, 16.1], [-2.95, 15.2]], "w": 22.9, "turn": 90},
+      "turn": 90
+     },
+     {
+      "pts": [[-11.03, 1.6], [11.03, 1.6], [10.98, 3.0], [10.25, 15.6], [9.7, 16.5], [-9.7, 16.5], [-10.25, 15.6], [-10.98, 3.0]],
+      "d": 1.1,
+      "colour": "#f4f6f7",
+      "turn": 90
+     },
+     {"box": [2.4, 1.2, 3.6], "at": [0, 0, -2.0], "colour": "#b9bcc0", "metal": true}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, white line",
+   "detail": ["The front face carries the sunk maker mark: leave it blank.", "It rides on a bright metal stem."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "B12", "tol": 1.5, "how": "slot length less the stem room; the review says 4.5 cm"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "PP",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_PP.jpg",
+     "shows": "side with the sunk mark",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "end", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": [
+    "Wedge: long side leans in from 21.9 to 20.3 mm, deep side from 10.1 to 5.9 mm.",
+    "Rounded shoulders, white rib 1.1 mm wide over the crest and down both ends.",
+    "Leave the sunk maker mark on the front face out (blank)."
+   ],
+   "same_as": "cap_channel",
+   "used_for": ["master.crossfader"]
+  },
+  {
+   "id": "cap_pitch",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.2, "c": "photo", "src": "PP+B1", "tol": 0.3, "how": "17.05 at the line, 17.2 at the foot"},
+     "d": {"v": 17.8, "c": "photo", "src": "B1+AB2", "tol": 0.5, "how": "front foot 8.9 mm from the line; the artwork has 18.5"},
+     "h": {"v": 10.7, "c": "photo", "src": "PP+B1+AB1", "tol": 0.4, "how": "crest on solved pictures"},
+     "color": "#1a1b1d",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f6f7"
+    }
+   },
+   "dims": {"line_w": {"v": 0.9, "c": "photo", "src": "B1", "tol": 0.25, "how": "white line"}},
+   "profile": {
+    "what": "cap seen from its end: narrow crest, both sides hollow, wide foot that dips 0.8 mm into the tray",
+    "c": "photo",
+    "src": "AB1",
+    "tol": 0.7,
+    "solids": [
+     {
+      "side": [
+       [-8.9, -0.8], [8.9, -0.8], [8.9, 1.2], [7.4, 1.9], [5.4, 3.2], [3.9, 5.0], [3.1, 7.0], [3.0, 8.2], [3.4, 9.2], [2.4, 9.9], [1.0, 10.6], [-1.0, 10.6], [-2.4, 9.9],
+       [-3.4, 9.2], [-3.0, 8.2], [-3.1, 7.0], [-3.9, 5.0], [-5.4, 3.2], [-7.4, 1.9], [-8.9, 1.2]
+      ],
+      "w": 17.2
+     },
+     {"box": [17.05, 0.9, 0.12], "at": [0, 0, 10.58], "colour": "#f4f6f7"},
+     {"box": [1.4, 3.0, 3.4], "at": [0, 0, -3.0], "colour": "#b9bcc0", "metal": true}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#1a1b1d",
+   "finish": "satin black, white line",
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "drw", "src": "M4", "tol": 10, "how": "printed scale; the maker states 50, a review 60"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "AB1", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB1.jpg", "shows": "end outline", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "saddle", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Pull the end outline along the width.", "White line on the crest."],
+   "unknown": ["the lower outline is read by eye from two angled pictures"],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "pitch_tray",
+   "name": "Sunk tray under the pitch fader",
+   "kind": "fader_slot",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "TP", "tol": 0.4, "how": "straight-on picture"},
+    "d": {"v": 81.9, "c": "photo", "src": "TP", "tol": 0.5, "how": "straight-on picture"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin floor"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.7, "c": "photo", "src": "TP", "tol": 0.4, "how": "edge"},
+    "opening_d": {"v": 81.9, "c": "photo", "src": "TP", "tol": 0.5, "how": "edge"},
+    "floor_below_panel": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "narrow shadow along its left and upper edge"},
+    "slot_w": {"v": 2.42, "c": "drw", "src": "M4", "tol": 0.3, "how": "Lpslot.w"},
+    "slot_len": {"v": 69.49, "c": "drw", "src": "M4", "tol": 0.3, "how": "Lpslot.h"}
+   },
+   "profile": {
+    "what": "flat floor with the slot",
+    "c": "photo",
+    "src": "TP",
+    "tol": 0.5,
+    "solids": [{"box": [19.6, 81.8, 0.8]}, {"box": [2.4, 69.5, 3], "at": [0, 0.25, -1], "cut": true}]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "references": [
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "sunk tray", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "shadow edges",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "AB2",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg",
+     "shows": "tray at an angle",
+     "found_on": "https://djworx.com/reloop-touch/"
+    }
+   ],
+   "build": ["Flat floor 1.2 mm under the panel, slot 2.4 mm wide in it."],
+   "unknown": ["depth"],
+   "used_for": ["deck_left.pitch_tray", "deck_right.pitch_tray"]
+  },
+  {
+   "id": "pitch_led",
+   "name": "Centre light of the pitch fader",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.6, "c": "drw", "src": "M4", "tol": 0.4, "how": "red field"},
+    "d": {"v": 2.2, "c": "drw", "src": "M4", "tol": 0.3, "how": "red field"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a flat lens that stands a little proud"}
+   },
+   "look": {"type": "led"},
+   "material": "translucent plastic",
+   "colour": "#e0485a",
+   "finish": "satin",
+   "light": {"colour": "#ff2a3a", "where": "whole lens"},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {"source": "AB2", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB2.jpg", "shows": "red lens", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "place", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Small rounded lens."],
+   "used_for": ["deck_left.pitch_led", "deck_right.pitch_led"]
+  },
+  {
+   "id": "eq_switch_frame",
+   "name": "Frame of the EQ MODE switch",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.2, "c": "photo", "src": "B12", "tol": 0.5, "how": "outer edge"},
+    "d": {"v": 13.1, "c": "photo", "src": "B12", "tol": 0.5, "how": "outer edge"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.7, "how": "sunk frame"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.2, "c": "photo", "src": "B12", "tol": 0.5, "how": "outer edge"},
+    "opening_d": {"v": 13.1, "c": "photo", "src": "B12", "tol": 0.5, "how": "outer edge"},
+    "window_w": {"v": 14.6, "c": "photo", "src": "B1", "tol": 0.6, "how": "inner edge of the slope"},
+    "slot_w": {"v": 7.2, "c": "photo", "src": "B1", "tol": 0.5, "how": "dark slot"},
+    "slot_d": {"v": 6.3, "c": "photo", "src": "B1", "tol": 0.5, "how": "dark slot"}
+   },
+   "profile": {
+    "what": "sunk frame with sloping sides",
+    "c": "photo",
+    "src": "B12",
+    "tol": 0.6,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.8]], "w": 20.1, "d": 13.0, "r": 0.6},
+     {"inset": [[4.4, 0.7], [1.4, 1.5], [1.4, 3.0]], "w": 20.1, "d": 13.0, "r": 0.6, "cut": true},
+     {"box": [7.2, 6.3, 4], "at": [0.2, 0, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "AB1",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB1.jpg",
+     "shows": "sloping sides",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "slot",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Rounded frame let into the panel.", "Sides slope down to the slot."],
+   "unknown": ["depth"],
+   "used_for": ["master.eq_mode_frame"]
+  },
+  {
+   "id": "eq_switch",
+   "name": "EQ MODE slide switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 4.4, "c": "photo", "src": "B1", "tol": 0.4, "how": "grip"},
+    "d": {"v": 6.1, "c": "photo", "src": "B1", "tol": 0.4, "how": "grip"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.6, "how": "its top is about level with the panel"}
+   },
+   "dims": {"line_w": {"v": 0.9, "c": "photo", "src": "B1", "tol": 0.2, "how": "white line"}, "line_len": {"v": 4.4, "c": "photo", "src": "B1", "tol": 0.4, "how": "white line"}},
+   "profile": {
+    "what": "small block with a white line",
+    "c": "photo",
+    "src": "B1",
+    "tol": 0.5,
+    "solids": [{"box": [4.4, 6.1, 2.4], "r": 0.4, "bevel": 0.3, "at": [0, 0, -2.2]}, {"box": [0.9, 4.4, 0.04], "at": [0, 0, 0.2], "colour": "#f4f6f7"}]
+   },
+   "look": {"type": "switch", "style": "slide_switch", "positions": 2},
+   "material": "plastic",
+   "colour": "#1c1d1f",
+   "finish": "satin black",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.0, "c": "photo", "src": "TP+B1", "tol": 0.6, "how": "left in the maker picture, right in the real photo"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/012_Reloop_Touch.jpg",
+     "shows": "right position",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "left position", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Small block with a raised white line."],
+   "used_for": ["master.eq_mode"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Bevelled ring round the jog wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 141.0, "c": "drw", "src": "M4", "tol": 0.4, "how": "outer edge; the photo gives 140.8"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "as deep as the plate"}
+   },
+   "dims": {
+    "opening_dia": {"v": 141.0, "c": "drw", "src": "M4", "tol": 0.4, "how": "outer edge"},
+    "inner_dia": {"v": 131.6, "c": "drw", "src": "M4", "tol": 0.6, "how": "fine bright line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[64.0, 0], [70.45, 0], [70.45, 2.0], [69.9, 2.0], [66.0, 0.5], [64.0, 0.5], [64.0, 0]],
+    "c": "est",
+    "src": "M4",
+    "tol": 1.0,
+    "base": "0 = 2 mm under the panel"
+   },
+   "look": {"type": "ring"},
+   "material": "ABS plastic",
+   "colour": "#1a1b1d",
+   "finish": "satin black",
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "dark ring", "pdf_page": 4},
+    {
+     "source": "TP",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg",
+     "shows": "bevel catches the light",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "real photo",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Ring whose upper side slopes down to the wheel."],
+   "unknown": ["depth"],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, scalloped body",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 130.5, "c": "drw", "src": "M4", "tol": 0.5, "how": "foot, rear view; the review says 13 cm"},
+    "top_dia": {"v": 121.6, "c": "drw", "src": "M4", "tol": 0.6, "how": "upper edge, rear view"},
+    "h": {"v": 14.0, "c": "drw", "src": "M4", "tol": 0.5, "how": "rear view 13.9"}
+   },
+   "dims": {
+    "scoop_count": {"v": 24.0, "c": "drw", "src": "M4", "tol": 0, "how": "counted all round in the plan view"},
+    "first_scoop_deg": {"v": 0.0, "c": "drw", "src": "M4", "tol": 2, "how": "one scoop faces the rear"},
+    "scoop_depth": {"v": 1.1, "c": "est", "src": null, "tol": 0.5, "how": "seen as shallow facets with a curved lower edge"},
+    "side_lean_deg": {"v": 19.4, "c": "drw", "src": "M4", "tol": 1.5, "how": "rear view"},
+    "gap_under_rim": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "dark line under the wheel"}
+   },
+   "profile": {
+    "what": "turned cone-shaped rim with 24 shallow scoops; heights from the panel",
+    "c": "drw",
+    "src": "M4",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[60.0, 0.0], [65.25, 0.0], [65.25, 1.0], [60.95, 13.2], [60.3, 13.7], [56.6, 14.0], [55.5, 14.0], [55.3, 12.6], [54.0, 12.6], [54.0, 11.6], [60.0, 0.0]]},
+     {"cyl": [60, 30], "at": [0.0, 94.986, -4.319], "axis": [-0.0, -0.332, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [24.584, 91.749, -4.319], "axis": [-0.086, -0.321, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [47.493, 82.26, -4.319], "axis": [-0.166, -0.288, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [67.165, 67.165, -4.319], "axis": [-0.235, -0.235, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [82.26, 47.493, -4.319], "axis": [-0.288, -0.166, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [91.749, 24.584, -4.319], "axis": [-0.321, -0.086, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [94.986, 0.0, -4.319], "axis": [-0.332, -0.0, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [91.749, -24.584, -4.319], "axis": [-0.321, 0.086, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [82.26, -47.493, -4.319], "axis": [-0.288, 0.166, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [67.165, -67.165, -4.319], "axis": [-0.235, 0.235, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [47.493, -82.26, -4.319], "axis": [-0.166, 0.288, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [24.584, -91.749, -4.319], "axis": [-0.086, 0.321, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [0.0, -94.986, -4.319], "axis": [-0.0, 0.332, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-24.584, -91.749, -4.319], "axis": [0.086, 0.321, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-47.493, -82.26, -4.319], "axis": [0.166, 0.288, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-67.165, -67.165, -4.319], "axis": [0.235, 0.235, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-82.26, -47.493, -4.319], "axis": [0.288, 0.166, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-91.749, -24.584, -4.319], "axis": [0.321, 0.086, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-94.986, -0.0, -4.319], "axis": [0.332, 0.0, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-91.749, 24.584, -4.319], "axis": [0.321, -0.086, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-82.26, 47.493, -4.319], "axis": [0.288, -0.166, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-67.165, 67.165, -4.319], "axis": [0.235, -0.235, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-47.493, 82.26, -4.319], "axis": [0.166, -0.288, 0.943], "cut": true},
+     {"cyl": [60, 30], "at": [-24.584, 91.749, -4.319], "axis": [0.086, -0.321, 0.943], "cut": true},
+     {"cyl": [108, 11.4], "at": [0, 0, 0], "colour": "#101011"}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_large scalloped metal",
+    "top_finish": "metal",
+    "top_color": "#c9cbcd",
+    "rim_color": "#121214",
+    "hub_color": "#0b0b0c",
+    "scallops": 24
+   },
+   "material": "plastic",
+   "colour": "#121214",
+   "finish": "gloss black side, satin on top",
+   "detail": ["The scoops are flat-looking facets that end in a soft curve just above the foot; between them stand narrow ridges."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch_press_mm": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "touch sensitive plate, does not move"}},
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan and rear view", "pdf_page": 4},
+    {
+     "source": "BA",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg",
+     "shows": "scoops from behind",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "real wheel from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "AB1", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_AB1.jpg", "shows": "angled", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/001_Reloop_Touch.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Revolve the rim.", "Cut 24 shallow scoops along the slope.", "Drop the metal plate in, 0.2 mm under the edge."],
+   "unknown": ["exact depth of a scoop"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, metal plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 109.8, "c": "photo", "src": "PP+AB1+AB2+B1", "tol": 0.4, "how": "edge on solved pictures 109.8; artwork 110.3"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "sheet let into the rim"}
+   },
+   "dims": {"hub_print_dia": {"v": 53.8, "c": "drw", "src": "M4", "tol": 0.4, "how": "black disc"}},
+   "profile": {
+    "what": "flat plate, black printed disc in the middle",
+    "c": "photo",
+    "src": "B1",
+    "tol": 0.4,
+    "solids": [{"cyl": [109.8, 1.2], "bevel": 0.25}, {"cyl": [53.8, 0.03], "at": [0, 0, 1.2], "colour": "#141517"}]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "aluminium",
+   "colour": "#c9cbcd",
+   "finish": "spun metal, fine circular lines, bright fan highlights",
+   "detail": ["The black disc carries a grey maker sign (an open ring with a dot): leave it blank."],
+   "references": [
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "plan", "pdf_page": 4},
+    {
+     "source": "B10",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/010_Reloop_Touch.jpg",
+     "shows": "real plate",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "at a low angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "TP", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_TP.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"}
+   ],
+   "build": ["Flat disc with a radial anisotropic finish.", "Black printed disc 53.8 mm; leave the grey maker sign on it out."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "cap, scaled between the two ends of the socket box"},
+    "protrude": {"v": 2.5, "c": "est", "src": null, "tol": 1.5, "how": "seen from above it stands a little out"}
+   },
+   "dims": {"top_bevel": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}},
+   "look": {"type": "button", "style": "round", "cap_color": "#1c1d1f"},
+   "material": "plastic",
+   "colour": "#1c1d1f",
+   "finish": "satin black, slightly domed",
+   "motion": {"kind": "press, latching", "axis": "y", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "latching switch"}},
+   "references": [
+    {"source": "BA", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Round cap with a soft edge."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.8, "c": "photo", "src": "BA", "tol": 0.4, "how": "black housing, scaled between the two ends of the socket box"},
+    "hgt": {"v": 11.2, "c": "photo", "src": "BA", "tol": 0.5, "how": "black housing, scaled between the two ends of the socket box"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 5.6, "c": "photo", "src": "BA", "tol": 0.4, "how": "round hole, scaled between the two ends of the socket box"},
+    "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "usual 5.5 / 2.1 mm plug"}
+   },
+   "profile": {
+    "what": "square black housing with a round hole and a pin",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.4,
+    "solids": [
+     {"box": [8.8, 11.2, 0.6], "r": 0.3, "colour": "#0e0e0f"},
+     {"cyl": [5.6, 0.05], "at": [0, -1.3, 0.58], "colour": "#020202"},
+     {"cyl": [2.1, 0.12], "at": [0, -1.3, 0.58], "colour": "#c9ccd0", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc_barrel"},
+   "material": "plastic, metal pin",
+   "colour": "#0e0e0f",
+   "finish": "satin",
+   "references": [
+    {"source": "BA", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Black square, hole in its upper half, metal pin."],
+   "standard_part": "dc-barrel-5.5x2.1-panel",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "cord_clamp",
+   "name": "Cord clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.8, "c": "photo", "src": "BA", "tol": 0.4, "how": "bracket, scaled between the two ends of the socket box"},
+    "hgt": {"v": 17.1, "c": "photo", "src": "BA", "tol": 0.6, "how": "bracket, scaled between the two ends of the socket box"},
+    "protrude": {"v": 4.0, "c": "est", "src": null, "tol": 2.0, "how": "a loop for the cord"}
+   },
+   "profile": {
+    "what": "flat bracket with a round upper end, bent out over the cord",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.8,
+    "solids": [
+     {"pts": [[-4.9, 0], [4.9, 0], [4.9, 1.6], [-4.9, 1.6]], "d": 8.0, "at": [0, 0, 0]},
+     {"cyl": [9.8, 1.6], "at": [0, -4.0, 0]},
+     {"box": [9.8, 5.0, 1.4], "at": [0, 5.6, 1.6], "bevel": 0.4}
+    ]
+   },
+   "look": {"type": "socket", "style": "clamp"},
+   "material": "translucent plastic",
+   "colour": "#b9c2bf",
+   "finish": "satin, slightly see-through",
+   "references": [
+    {"source": "BA", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Bracket with a round upper end.", "Bent foot, screw in the round end."],
+   "unknown": ["shape seen from the side"],
+   "used_for": ["cord_clamp"]
+  },
+  {
+   "id": "clamp_screw",
+   "name": "Screw of the cord clamp",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "head, scaled between the two ends of the socket box"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#c4c7ca",
+   "finish": "bright",
+   "references": [
+    {"source": "BA", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg", "shows": "cross head", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "used_for": ["clamp_screw"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "metal shell, scaled between the two ends of the socket box"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "metal shell, scaled between the two ends of the socket box"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "profile": {
+    "what": "metal shell, orange insert",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.4,
+    "solids": [
+     {"box": [12.0, 11.0, 0.5], "r": 0.4, "colour": "#c9ccd0", "metal": true},
+     {"xy": [[-4.3, 3.9], [4.3, 3.9], [4.3, -2.2], [2.8, -3.9], [-2.8, -3.9], [-4.3, -2.2]], "h": 0.05, "at": [0, 0, 0.5], "colour": "#5a2a08"},
+     {"box": [5.6, 3.2, 0.1], "at": [0, 0, 0.5], "colour": "#ff9a2a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel shell, orange plastic insert",
+   "colour": "#c9ccd0",
+   "finish": "bright metal",
+   "references": [
+    {"source": "BA", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg", "shows": "orange insert", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Metal shell with small spring tabs, orange tongue, two cut upper corners."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 9.9, "c": "photo", "src": "BA", "tol": 0.4, "how": "metal ring, scaled between the two ends of the socket box"},
+    "protrude": {"v": 0.8, "c": "photo", "src": "B7", "tol": 0.6, "how": "end of the ring on a solved picture"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.6, "c": "photo", "src": "BA", "tol": 0.4, "how": "dark hole, scaled between the two ends of the socket box"},
+    "ring_dia": {"v": 9.9, "c": "photo", "src": "BA", "tol": 0.4, "how": "metal ring, scaled between the two ends of the socket box"}
+   },
+   "profile": {
+    "what": "metal ring with a dark hole",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.4,
+    "solids": [{"rz": [[3.3, 0], [4.95, 0], [4.95, 0.5], [4.6, 0.8], [3.3, 0.8], [3.3, 0]], "colour": "#c9ccd0", "metal": true}, {"cyl": [6.6, 0.1], "colour": "#050506"}]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel bush",
+   "colour": "#c9ccd0",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg",
+     "shows": "two at the rear",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/16_Reloop_Touch.jpg",
+     "shows": "phones jack close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "FR", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg", "shows": "two in front", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Metal ring, dark hole; in front a thin dark gap 1 mm wide lies round it."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.master2_r", "rear.master2_l", "front.phones_635", "front.mic"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.3, "c": "photo", "src": "FR", "tol": 0.4, "how": "black bush"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "stands a little out"}
+   },
+   "dims": {"hole_dia": {"v": 3.6, "c": "photo", "src": "FR", "tol": 0.3, "how": "hole"}},
+   "profile": {
+    "what": "black bush with a hole",
+    "c": "photo",
+    "src": "FR",
+    "tol": 0.4,
+    "solids": [{"rz": [[1.8, 0], [3.15, 0], [3.15, 0.4], [2.9, 0.6], [1.8, 0.6], [1.8, 0]], "colour": "#1b1c1e"}, {"cyl": [3.6, 0.1], "colour": "#030303"}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic bush",
+   "colour": "#1b1c1e",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/16_Reloop_Touch.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "FR", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg", "shows": "place", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Black bush with a 3.6 mm hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.2, "c": "photo", "src": "BA", "tol": 0.3, "how": "barrel, scaled between the two ends of the socket box"},
+    "protrude": {"v": 4.5, "c": "photo", "src": "B7", "tol": 1.0, "how": "front end on a solved picture"}
+   },
+   "dims": {
+    "insert_dia": {"v": 6.4, "c": "photo", "src": "BA", "tol": 0.4, "how": "coloured ring, scaled between the two ends of the socket box"},
+    "hole_dia": {"v": 3.2, "c": "photo", "src": "BA", "tol": 0.4, "how": "dark hole, scaled between the two ends of the socket box"},
+    "foot_dia": {"v": 9.6, "c": "est", "src": null, "tol": 0.8, "how": "black bush behind the barrel"}
+   },
+   "profile": {
+    "what": "metal barrel with a coloured insert",
+    "c": "photo",
+    "src": "B7",
+    "tol": 0.8,
+    "solids": [
+     {"cyl": [9.6, 1.0], "colour": "#101011"},
+     {"rz": [[3.2, 0], [4.1, 0], [4.1, 4.3], [3.9, 4.5], [3.2, 4.5], [3.2, 0]], "colour": "#c9ccd0", "metal": true},
+     {"cyl": [6.4, 4.3]},
+     {"cyl": [3.2, 0.05], "at": [0, 0, 4.3], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "#eceef0",
+   "finish": "bright metal",
+   "references": [
+    {"source": "BA", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg", "shows": "red and white", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Barrel 8.2 mm wide, coloured insert (red R, white L), dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master1_r", "rear.master1_l"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.1, "c": "photo", "src": "BA", "tol": 0.3, "how": "slot, scaled between the two ends of the socket box"},
+    "hgt": {"v": 7.3, "c": "photo", "src": "BA", "tol": 0.4, "how": "slot, scaled between the two ends of the socket box"},
+    "protrude": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "a hole in the wall"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "hole in the wall",
+   "colour": "#030303",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_BA.jpg",
+     "shows": "slot above the lock sign",
+     "found_on": "https://djworx.com/reloop-touch/"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/07_Reloop_Touch.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    }
+   ],
+   "build": ["Cut an upright slot with round corners."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "front_panel_phones",
+   "name": "Glossy panel of the headphone recess",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 69.0, "c": "photo", "src": "FR", "tol": 1.0, "how": "glossy field"},
+    "hgt": {"v": 19.2, "c": "photo", "src": "FR", "tol": 0.8, "how": "glossy field"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin plate"}
+   },
+   "look": {"type": "plate"},
+   "material": "acrylic or gloss film",
+   "colour": "#0c0d0f",
+   "finish": "high gloss black",
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/01/16_Reloop_Touch.jpg",
+     "shows": "close up, protective film still on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-touch-test/2"
+    },
+    {"source": "FR", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4}
+   ],
+   "build": ["Flat glossy plate; print in grey, jacks through it."],
+   "used_for": ["front_panel_phones"]
+  },
+  {
+   "id": "front_panel_mic",
+   "name": "Glossy panel of the microphone recess",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 69.0, "c": "photo", "src": "FR", "tol": 1.0, "how": "glossy field"},
+    "hgt": {"v": 19.2, "c": "photo", "src": "FR", "tol": 0.8, "how": "glossy field"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin plate"}
+   },
+   "look": {"type": "plate"},
+   "material": "acrylic or gloss film",
+   "colour": "#0c0d0f",
+   "finish": "high gloss black",
+   "references": [
+    {"source": "FR", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {"source": "M4", "url": "https://www.allfordj.ru/upload/iblock/00a/rukovodstvo_polzovatelya_reloop_touch.pdf", "shows": "place", "pdf_page": 4},
+    {
+     "source": "CONN",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2017/10/Reloop-Touch-Connection-Shot.jpg",
+     "shows": "both recesses",
+     "found_on": "https://djtechtools.com/2017/10/17/reloop-touch-virtual-djs-never-looked-better-new-controller-touchscreen/"
+    }
+   ],
+   "build": ["Flat glossy plate; print in grey, jack and knob through it."],
+   "same_as": "front_panel_phones",
+   "used_for": ["front_panel_mic"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "Microphone level knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.5, "c": "photo", "src": "FR", "tol": 0.6, "how": "cap"},
+    "protrude": {"v": 9.0, "c": "est", "src": null, "tol": 3.0, "how": "ends about level with the lip above it"},
+    "top_dia": {"v": 8.2, "c": "photo", "src": "FR", "tol": 0.6, "how": "flat end"}
+   },
+   "dims": {"mark_w": {"v": 1.0, "c": "photo", "src": "FR", "tol": 0.2, "how": "white line"}},
+   "profile": {
+    "what": "small round knob with a white line",
+    "c": "photo",
+    "src": "FR",
+    "tol": 0.8,
+    "solids": [{"rz": [[0, 0], [4.75, 0], [4.75, 1.0], [4.3, 8.4], [3.9, 9.0], [0, 9.0]]}, {"box": [1.0, 3.6, 0.08], "at": [0, -2.2, 9.0], "colour": "#eef0f2"}]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#2a2b2d", "body_color": "#141416"},
+   "material": "plastic",
+   "colour": "#1d1e20",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 15, "how": "0 and 10 at the lower left and right"}},
+   "references": [
+    {"source": "FR", "url": "https://djworx.com/wp-content/uploads/2017/10/Reloop-Touch_FR.jpg", "shows": "straight on", "found_on": "https://djworx.com/reloop-touch/"},
+    {
+     "source": "VDJF",
+     "url": "https://virtualdj.com/img/245758/98477/Frontpanel.png",
+     "shows": "front panel",
+     "found_on": "https://virtualdj.com/manuals/hardware/reloop/touch/layout/frontrear.html"
+    },
+    {
+     "source": "CONN",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2017/10/Reloop-Touch-Connection-Shot.jpg",
+     "shows": "place",
+     "found_on": "https://djtechtools.com/2017/10/17/reloop-touch-virtual-djs-never-looked-better-new-controller-touchscreen/"
+    }
+   ],
+   "build": ["Small turned knob, white line."],
+   "unknown": ["how far it stands out"],
+   "used_for": ["front.mic_level"]
+  }
+ ]
+}

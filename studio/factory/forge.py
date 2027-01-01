@@ -40,7 +40,7 @@ def mat(n, color="ffffff", r=0.5, m=0.0, glow=0, image=None, grain=False):
     p.inputs["Roughness"].default_value = r
     if image:
         tex = tree.nodes.new("ShaderNodeTexImage")
-        tex.image = M._pack(n.replace("/", "_").replace(":", "-")[:56], image())
+        tex.image = M._pack(n.replace("/", "_").replace("\\", "_").replace(":", "-")[:56], image())
         tex.extension = "EXTEND"
         tex.location = (-700, 370)
         tree.links.new(tex.outputs["Color"], p.inputs["Base Color"])

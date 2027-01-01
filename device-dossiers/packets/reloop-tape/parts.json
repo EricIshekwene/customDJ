@@ -1,0 +1,1856 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-tape",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_a",
+   "name": "Upper case half (A side)",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 103.0, "c": "pub", "src": "PAGE", "how": "width of the case without the ground screw; sets the scale of the views"},
+    "d": {"v": 65.0, "c": "pub", "src": "PAGE", "how": "their depth; the view gives 65.0 with the same scale"},
+    "h": {"v": 8.1, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "parting line 8.10 to the smooth plate 16.20"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "outline seen from above"},
+    "draft_mm": {
+     "v": 0.17,
+     "c": "est",
+     "src": null,
+     "tol": 0.08,
+     "how": "each wall leans in by about this from the parting line to the upper edge: seen on the ends of the straight views"
+    },
+    "edge_r": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "small rounding of the upper edge in the photos"},
+    "recess_w": {"v": 88.4, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "upper rim, x 7.3 to 95.7"},
+    "recess_d": {"v": 40.4, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "upper rim, y 6.0 to 46.4"},
+    "recess_r": {"v": 2.7, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "corner of the rim"},
+    "recess_floor_w": {"v": 87.0, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "inside the bevel"},
+    "recess_floor_d": {"v": 39.0, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "inside the bevel"},
+    "recess_depth": {"v": 0.75, "c": "est", "src": null, "tol": 0.3, "how": "depth of the label recess: sheet 0.5 below the face (measured), film and glue about 0.25"},
+    "field_w": {"v": 59.03, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "raised field that carries hubs and key, x 21.99 to 81.02"},
+    "field_d": {"v": 17.01, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "y 20.79 to 37.80"},
+    "field_h": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "about as high as the sheet round it"},
+    "well_dia": {"v": 3.95, "c": "photo", "src": "AB1", "tol": 0.15, "how": "best round on six rims in the solved picture; bright rim on TP 4.05"},
+    "well_depth": {"v": 6.0, "c": "est", "src": null, "tol": 2.0, "how": "the screw heads sit deep in the wells, below half the case in the angled photos"},
+    "lamp_hole_dia": {"v": 3.05, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "white lens"},
+    "trapezoid_foot_front_w": {"v": 69.7, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "at the front edge"},
+    "trapezoid_foot_rear_w": {"v": 61.0, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "straight part of the rear flank between the corners"},
+    "trapezoid_height": {"v": 1.35, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "above the face, with the smooth plate"},
+    "key_opening_w": {"v": 17.2, "c": "photo", "src": "TP", "tol": 0.2, "how": "dark gap round the key"},
+    "key_opening_d": {"v": 12.2, "c": "photo", "src": "TP", "tol": 0.2, "how": "dark gap round the key"},
+    "texture_pitch": {"v": 0.84, "c": "photo", "src": "TP", "tol": 0.01, "how": "strongest repeat over 75 mm across and 50 mm deep"},
+    "usb_opening_w": {"v": 14.7, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "397.2 to 594.0 px"},
+    "usb_opening_h": {"v": 7.3, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "55.0 to 152.7 px"},
+    "ground_opening_w": {"v": 9.05, "c": "drw", "src": "RIGHT_D", "tol": 0.15, "how": "dark frame round the plate"},
+    "ground_opening_h": {"v": 7.5, "c": "drw", "src": "RIGHT_D", "tol": 0.2, "how": "dark frame round the plate"},
+    "switch_opening_w": {"v": 4.75, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "242.7 to 306.3 px"},
+    "switch_opening_h": {"v": 2.6, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "parting line to 11.2"},
+    "block_out": {"v": 1.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "raised blocks on both ends: 1.05 left, 1.0 right"},
+    "block_h": {"v": 2.77, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "z 6.7 to 9.45"},
+    "block_left_len": {"v": 17.6, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "foot y 41.7 to 59.3, flat top 42.9 to 58.0"},
+    "block_right_len": {"v": 9.0, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "foot y 50.1 to 59.1, flat top 50.1 to 58.0"},
+    "wall": {"v": 1.8, "c": "est", "src": null, "tol": 0.6, "how": "usual wall of a small moulded case; no picture of the inside was found"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP_D+RIGHT_D+FRONT_D",
+    "tol": 0.15,
+    "base": "the desk (z 0 = plate of the B side)",
+    "solids": [
+     {"box": [69.71, 16.12, 1.25], "at": [-0.005, 24.25, 14.85]},
+     {"box": [40.0, 40.0, 14.0], "at": [-33.455, 24.795, 14.85], "axis": [-0.802, -0.154, 0.577], "cut": true},
+     {"box": [40.0, 40.0, 14.0], "at": [33.445, 24.795, 14.85], "axis": [0.799, -0.154, 0.582], "cut": true},
+     {"box": [90, 90, 14.0], "at": [-0.005, 16.19, 14.85], "axis": [0.0, -0.816, 0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [-30.616, 16.119, 14.85], "axis": [-0.306, -0.756, 0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [-31.258, 16.305, 14.85], "axis": [-0.577, -0.577, 0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [-31.776, 16.727, 14.85], "axis": [-0.756, -0.306, 0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [31.533, 16.494, 14.85], "axis": [0.306, -0.756, 0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [31.955, 17.012, 14.85], "axis": [0.577, -0.577, 0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [32.141, 17.654, 14.85], "axis": [0.756, -0.306, 0.579], "cut": true},
+     {"xy": [[-28.94, 31.58], [-27.41, 23.68], [27.33, 23.68], [28.86, 31.58]], "h": 0.1, "at": [0, 0, 16.1]},
+     {"inset": [[0, 0], [0.17, 6.56], [0.23, 6.69], [0.37, 6.75]], "w": 103.0, "d": 65.0, "r": 3.0, "at": [0, 0, 8.1]},
+     {"xy": [[-51.2, 9.15], [-51.5, 9.2], [-52.55, 10.35], [-52.55, 25.5], [-51.5, 26.8], [-51.2, 26.95]], "h": 1.36, "at": [0, 0, 8.1]},
+     {"xy": [[51.2, 17.62], [52.5, 17.62], [52.5, 25.55], [51.5, 26.62], [51.2, 26.8]], "h": 1.36, "at": [0, 0, 8.1]},
+     {"box": [25.68, 6, 3.5], "at": [17.5, 32.5, 6.38], "cut": true},
+     {"box": [4.0, 35.98, 3.5], "at": [51.5, -8.49, 5.18], "cut": true},
+     {"box": [86.98, 38.99, 5], "r": 2.0, "at": [-0.04, -6.32, 14.1], "cut": true},
+     {"inset": [[0.7, 0], [0, 0.45], [0, 3]], "w": 88.39, "d": 40.39, "r": 2.71, "at": [-0.04, -6.32, 14.4], "cut": true},
+     {"box": [17.2, 12.2, 9], "r": 1.6, "at": [0.0, -3.2, 11.5], "cut": true},
+     {"box": [16.1, 16.1, 5], "r": 1.55, "at": [-21.0, -3.2, 13.1], "cut": true},
+     {"box": [16.1, 16.1, 5], "r": 1.55, "at": [20.99, -3.2, 13.1], "cut": true},
+     {"cyl": [3.95, 12], "at": [-48.57, -29.54, 8.85], "cut": true},
+     {"cyl": [3.95, 12], "at": [-0.08, -29.54, 8.85], "cut": true},
+     {"cyl": [3.95, 12], "at": [48.42, -29.54, 8.85], "cut": true},
+     {"cyl": [3.95, 12], "at": [-48.57, 29.4, 8.85], "cut": true},
+     {"cyl": [3.95, 12], "at": [48.42, 29.4, 8.85], "cut": true},
+     {"cyl": [3.95, 12], "at": [-0.1, 21.87, 10.1], "cut": true},
+     {"cyl": [4.7, 5], "at": [-24.27, 28.58, 15.0], "cut": true},
+     {"cyl": [4.7, 5], "at": [24.26, 28.58, 15.0], "cut": true},
+     {"box": [4.1, 3.6, 5], "r": 1.2, "at": [-14.1, 27.02, 15.0], "cut": true},
+     {"box": [3.5, 3.6, 5], "r": 1.2, "at": [14.14, 27.02, 15.0], "cut": true},
+     {
+      "pts": [[-21.75, 4.85], [-9.25, 4.85], [-8.15, 5.95], [-8.15, 11.05], [-9.25, 12.15], [-21.75, 12.15], [-22.85, 11.05], [-22.85, 5.95]],
+      "d": 28.0,
+      "at": [0, 32.5, 0],
+      "cut": true
+     },
+     {"pts": [[5.45, 3.85], [14.5, 3.85], [14.5, 11.35], [5.45, 11.35]], "d": 6.0, "turn": 90, "at": [51.5, 0, 0], "cut": true},
+     {"cyl": [5.25, 12], "at": [9.5, 21.5, 9.85], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [5.25, 12], "at": [25.5, 21.5, 9.85], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [4.25, 10], "at": [42.5, -21.97, 8.62], "axis": [1, 0, 0], "cut": true},
+     {"pts": [[-14.35, 8.61], [-9.61, 8.61], [-9.61, 11.2], [-14.35, 11.2]], "d": 4.4, "turn": 90, "at": [51.5, 0, 0], "cut": true},
+     {"pts": [[-3.89, 8.61], [0.87, 8.61], [0.87, 11.2], [-3.89, 11.2]], "d": 4.4, "turn": 90, "at": [51.5, 0, 0], "cut": true},
+     {
+      "xy": [
+       [29.515, 3.605], [29.457, 4.045], [29.287, 4.455], [29.017, 4.807], [28.665, 5.077], [28.255, 5.247], [27.815, 5.305], [-27.815, 5.305], [-28.255, 5.247],
+       [-28.665, 5.077], [-29.017, 4.807], [-29.287, 4.455], [-29.457, 4.045], [-29.515, 3.605], [-29.515, -10.005], [-29.457, -10.445], [-29.287, -10.855],
+       [-29.017, -11.207], [-28.665, -11.477], [-28.255, -11.647], [-27.815, -11.705], [27.815, -11.705], [28.255, -11.647], [28.665, -11.477], [29.017, -11.207],
+       [29.287, -10.855], [29.457, -10.445], [29.515, -10.005]
+      ],
+      "holes": [
+       [
+        [8.6, 1.3], [8.545, 1.714], [8.386, 2.1], [8.131, 2.431], [7.8, 2.686], [7.414, 2.845], [7.0, 2.9], [-7.0, 2.9], [-7.414, 2.845], [-7.8, 2.686], [-8.131, 2.431],
+        [-8.386, 2.1], [-8.545, 1.714], [-8.6, 1.3], [-8.6, -7.7], [-8.545, -8.114], [-8.386, -8.5], [-8.131, -8.831], [-7.8, -9.086], [-7.414, -9.245], [-7.0, -9.3],
+        [7.0, -9.3], [7.414, -9.245], [7.8, -9.086], [8.131, -8.831], [8.386, -8.5], [8.545, -8.114], [8.6, -7.7]
+       ],
+       [
+        [-12.95, 3.3], [-13.003, 3.701], [-13.158, 4.075], [-13.404, 4.396], [-13.725, 4.642], [-14.099, 4.797], [-14.5, 4.85], [-27.5, 4.85], [-27.901, 4.797],
+        [-28.275, 4.642], [-28.596, 4.396], [-28.842, 4.075], [-28.997, 3.701], [-29.05, 3.3], [-29.05, -9.7], [-28.997, -10.101], [-28.842, -10.475], [-28.596, -10.796],
+        [-28.275, -11.042], [-27.901, -11.197], [-27.5, -11.25], [-14.5, -11.25], [-14.099, -11.197], [-13.725, -11.042], [-13.404, -10.796], [-13.158, -10.475],
+        [-13.003, -10.101], [-12.95, -9.7]
+       ],
+       [
+        [29.04, 3.3], [28.987, 3.701], [28.832, 4.075], [28.586, 4.396], [28.265, 4.642], [27.891, 4.797], [27.49, 4.85], [14.49, 4.85], [14.089, 4.797], [13.715, 4.642],
+        [13.394, 4.396], [13.148, 4.075], [12.993, 3.701], [12.94, 3.3], [12.94, -9.7], [12.993, -10.101], [13.148, -10.475], [13.394, -10.796], [13.715, -11.042],
+        [14.089, -11.197], [14.49, -11.25], [27.49, -11.25], [27.891, -11.197], [28.265, -11.042], [28.586, -10.796], [28.832, -10.475], [28.987, -10.101], [29.04, -9.7]
+       ]
+      ],
+      "h": 0.3,
+      "at": [0, 0, 14.05]
+     },
+     {
+      "xy": [[40.08, 26.49], [41.05, 26.49], [41.34, 25.57], [43.08, 25.57], [43.38, 26.49], [44.35, 26.49], [42.73, 21.99], [41.67, 21.99]],
+      "h": 0.25,
+      "at": [0, 0, 14.8]
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1d1d1e",
+   "finish": "face satin with a fine raised pattern, walls and trapezoid flanks smooth and glossy",
+   "detail": [
+    "The satin fields of both faces carry a fine raised pattern: small upright rectangles in straight rows, pitch 0.845 mm across and deep (measured on the straight studio photo over 40 to 75 repeats; the computer view in the manual shows it coarser, at 1.0 mm), each about 0.5 x 0.6 mm and about 0.05 mm high (est). Rows and columns run on through the whole face, also on the trapezoid.",
+    "The pattern stops 0.6 mm before the outer edge, 0.6 mm before the label recess, round every screw well (smooth ring to dia 5.6) and at the flank of the trapezoid. Smooth without pattern: the plate with the four holes, the 6.5 mm square with the letter, all side walls.",
+    "Label recess: upper rim 88.4 x 40.4 mm (r 2.7), bevelled inwards by 0.7 mm to 87.0 x 39.0 mm (r 2.0), then straight down to the floor.",
+    "In the recess lies one raised smooth field, 59.0 x 17.0 mm with round corners, glossy black: both hubs and the key stand in it, REC/STOP is printed on it, and the sheet is cut out round it.",
+    "Trapezoid: foot line 69.7 mm wide at the front edge, 61.0 mm between the rear corners; its flanks rise 1.17 mm while they move in 0.85 mm and end in a 0.2 mm rounding; corners r 1.6 at the foot, 0.77 at the upper edge, same centre.",
+    "Smooth plate on the trapezoid, 0.10 mm proud: corners (22.56, 64.08) (24.09, 56.18) (78.83, 56.18) (80.36, 64.08).",
+    "Four blind holes in that plate: two round, dia 4.70, at x 27.23 and 75.76, y 61.08; two rounded squares, 4.10 x 3.60 at (37.40, 59.52) and 3.50 x 3.60 at (65.64, 59.52), r 1.2.",
+    "Letter A, 4.3 x 4.5 mm, raised 0.25 mm, in a smooth square of 6.5 mm (90.50 to 97.00, 53.46 to 59.98) without pattern.",
+    "Both ends carry one raised block with a slanted front end (left: both ends slanted), 2.8 mm high and 1 mm out; the parting line runs through it, the upper half of the block is glossy.",
+    "First press photos show a unit without the step in the parting line between the jacks; the unit that was sold has it (test photo from the front left corner), as the manual's view."
+   ],
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "outline, recess, wells, trapezoid", "pdf_page": 1},
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "heights", "pdf_page": 1},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_TP.jpg",
+     "shows": "pattern, bevels, wells",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "gloss of the walls, step between the jacks, left block",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB1.jpg",
+     "shows": "right end, right block, openings",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    }
+   ],
+   "build": [
+    "Rounded box 103 x 65 mm, r 3.0, from the parting line 8.10 to 14.85, each wall leaning in 0.17 mm, upper edge rounded 0.2 mm.",
+    "Add the trapezoid with its leaning flanks, the 0.10 mm smooth plate and the two blocks on the ends.",
+    "Cut the label recess with its bevel, the key opening, the six screw wells and the four blind holes; add the raised field.",
+    "Cut the openings of the walls: USB with slanted corners, two jacks, ground plate, two switches, DC IN.",
+    "Pattern: repeat one raised rectangle at 0.845 mm as geometry or as a height map, masked by the smooth fields.",
+    "Add the raised letter A."
+   ],
+   "unknown": ["inside: bosses, ribs and circuit board were not found on any picture", "true height of the pattern"],
+   "used_for": ["upper_case"]
+  },
+  {
+   "id": "case_b",
+   "name": "Lower case half (B side)",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 103.0, "c": "pub", "src": "PAGE", "how": "width of the case without the ground screw; sets the scale of the views"},
+    "d": {"v": 65.0, "c": "pub", "src": "PAGE", "how": "their depth; the view gives 65.0 with the same scale"},
+    "h": {"v": 9.85, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "desk to the tongue between the jacks"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "outline seen from above"},
+    "face_to_parting_line": {"v": 6.75, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "1.35 to 8.10"},
+    "tongue_x0": {"v": 56.19, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "left end of the tongue between the jacks"},
+    "tongue_x1": {"v": 81.81, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "right end of the tongue"},
+    "tongue_h": {"v": 1.75, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "above the parting line"},
+    "right_tongue_y0": {"v": 6.0, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "step near the rear"},
+    "right_tongue_h": {"v": 0.55, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "parting line at 8.65 from there to the ground screw"},
+    "recess_w": {"v": 88.4, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "same mould shape as on the A side; its rim is seen in the photos of the B side"},
+    "recess_d": {"v": 40.4, "c": "drw", "src": "TOP_D", "tol": 0.3, "how": "as above"},
+    "recess_depth": {"v": 0.75, "c": "est", "src": null, "tol": 0.3, "how": "depth of the label recess: sheet 0.5 below the face (measured), film and glue about 0.25"},
+    "trapezoid_height": {"v": 1.35, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "below the B face, with the smooth plate"},
+    "texture_pitch": {"v": 0.84, "c": "photo", "src": "TP", "tol": 0.02, "how": "same pattern as on the A side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RIGHT_D+FRONT_D+TOP_D",
+    "tol": 0.15,
+    "base": "the desk (z 0 = plate of this side)",
+    "solids": [
+     {"box": [69.71, 16.12, 1.25], "at": [-0.005, 24.25, 0.1]},
+     {"box": [40.0, 40.0, 14.0], "at": [-33.455, 24.795, 1.35], "axis": [-0.802, -0.154, -0.577], "cut": true},
+     {"box": [40.0, 40.0, 14.0], "at": [33.445, 24.795, 1.35], "axis": [0.799, -0.154, -0.582], "cut": true},
+     {"box": [90, 90, 14.0], "at": [-0.005, 16.19, 1.35], "axis": [0.0, -0.816, -0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [-30.616, 16.119, 1.35], "axis": [-0.306, -0.756, -0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [-31.258, 16.305, 1.35], "axis": [-0.577, -0.577, -0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [-31.776, 16.727, 1.35], "axis": [-0.756, -0.306, -0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [31.533, 16.494, 1.35], "axis": [0.306, -0.756, -0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [31.955, 17.012, 1.35], "axis": [0.577, -0.577, -0.579], "cut": true},
+     {"box": [12, 12, 5], "at": [32.141, 17.654, 1.35], "axis": [0.756, -0.306, -0.579], "cut": true},
+     {"xy": [[-28.94, 31.58], [-27.41, 23.68], [27.33, 23.68], [28.86, 31.58]], "h": 0.12, "at": [0, 0, 0]},
+     {"inset": [[0.37, 0], [0.23, 0.06], [0.17, 0.19], [0, 6.75]], "w": 103.0, "d": 65.0, "r": 3.0, "at": [0, 0, 1.35]},
+     {
+      "xy": [[-40.55, 22.0], [-42.95, 22.0], [-43.65, 22.5], [-43.65, 23.65], [-43.25, 24.1], [-43.95, 24.65], [-43.95, 25.95], [-43.25, 26.5], [-40.55, 26.5]],
+      "holes": [[[-41.25, 22.6], [-42.95, 22.6], [-42.95, 23.8], [-41.25, 23.8]], [[-41.25, 24.4], [-43.25, 24.4], [-43.25, 25.9], [-41.25, 25.9]]],
+      "h": 0.25,
+      "at": [0, 0, 1.15]
+     },
+     {"xy": [[-51.2, 9.15], [-51.5, 9.2], [-52.55, 10.35], [-52.55, 25.5], [-51.5, 26.8], [-51.2, 26.95]], "h": 1.41, "at": [0, 0, 6.69]},
+     {"xy": [[51.2, 17.62], [52.5, 17.62], [52.5, 25.55], [51.5, 26.62], [51.2, 26.8]], "h": 1.41, "at": [0, 0, 6.69]},
+     {"box": [25.62, 2.2, 1.95], "at": [17.5, 31.25, 7.9]},
+     {"box": [1.7, 35.98, 0.75], "at": [50.5, -8.49, 7.9]},
+     {"box": [86.98, 38.99, 3.75], "r": 2.0, "at": [-0.04, -6.32, -1.65], "cut": true},
+     {"box": [16.1, 16.1, 4.75], "r": 1.55, "at": [21.0, -3.2, -1.65], "cut": true},
+     {"box": [16.1, 16.1, 4.75], "r": 1.55, "at": [-20.99, -3.2, -1.65], "cut": true},
+     {
+      "pts": [[-21.75, 4.85], [-9.25, 4.85], [-8.15, 5.95], [-8.15, 11.05], [-9.25, 12.15], [-21.75, 12.15], [-22.85, 11.05], [-22.85, 5.95]],
+      "d": 28.0,
+      "at": [0, 32.5, 0],
+      "cut": true
+     },
+     {"pts": [[5.45, 3.85], [14.5, 3.85], [14.5, 11.35], [5.45, 11.35]], "d": 6.0, "turn": 90, "at": [51.5, 0, 0], "cut": true},
+     {"cyl": [5.25, 12], "at": [9.5, 21.5, 9.85], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [5.25, 12], "at": [25.5, 21.5, 9.85], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [4.25, 10], "at": [42.5, -21.97, 8.62], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.7, 5], "at": [24.27, 28.58, -3.8], "cut": true},
+     {"cyl": [4.7, 5], "at": [-24.26, 28.58, -3.8], "cut": true},
+     {"box": [4.1, 3.6, 5], "r": 1.2, "at": [14.1, 27.02, -3.8], "cut": true},
+     {"box": [3.5, 3.6, 5], "r": 1.2, "at": [-14.14, 27.02, -3.8], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1d1d1e",
+   "finish": "face satin with a fine raised pattern, walls and trapezoid flanks smooth and glossy",
+   "detail": [
+    "The satin fields of both faces carry a fine raised pattern: small upright rectangles in straight rows, pitch 0.845 mm across and deep (measured on the straight studio photo over 40 to 75 repeats; the computer view in the manual shows it coarser, at 1.0 mm), each about 0.5 x 0.6 mm and about 0.05 mm high (est). Rows and columns run on through the whole face, also on the trapezoid.",
+    "The pattern stops 0.6 mm before the outer edge, 0.6 mm before the label recess, round every screw well (smooth ring to dia 5.6) and at the flank of the trapezoid. Smooth without pattern: the plate with the four holes, the 6.5 mm square with the letter, all side walls.",
+    "The B face has the same recess, trapezoid, plate and four holes as the A face, but no screw wells, no key, no raised field and no lamps; the sheet fits round each hub on its own.",
+    "Tongue: between x 56.2 and 81.8 the front wall rises 1.75 mm above the parting line to the middle line of both jacks. On the right end the parting line lies 0.55 mm higher from y 6.0 to the ground screw.",
+    "Letter B, 3.4 x 4.5 mm, raised 0.2 mm, in a smooth square of 6.5 mm near the front left corner of the unit (x 6.0 to 12.5, y 53.5 to 60.0), upright as seen from below with the trapezoid toward you."
+   ],
+   "references": [
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "heights", "pdf_page": 1},
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "tongue and step", "pdf_page": 1},
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB2.jpg",
+     "shows": "face, trapezoid, letter B",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "AB4",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB4.jpg",
+     "shows": "the same with the black sheet",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "left wall and step",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": [
+    "Rounded box 103 x 65 mm, r 3.0, from 1.35 to 8.10, walls leaning in 0.17 mm toward the face.",
+    "Mirror the trapezoid, plate, holes and recess of the A half to this face.",
+    "Raise the tongue between the jacks and the low one on the right end.",
+    "Cut the lower halves of the wall openings."
+   ],
+   "unknown": ["inside", "whether the upper and lower half meet in a lip"],
+   "used_for": ["lower_case"]
+  },
+  {
+   "id": "hub",
+   "name": "Square hub cap",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 16.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "outer square"},
+    "d": {"v": 16.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "outer square"},
+    "h": {
+     "v": 1.6,
+     "c": "est",
+     "src": null,
+     "tol": 0.4,
+     "how": "rim measured 0.15 below the A face in the solved pictures; the part under the floor of the recess, 1.0 mm, is never seen"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 1.5, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "outer corner"},
+    "inner_w": {"v": 14.0, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "inside the rim"},
+    "inner_r": {"v": 0.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "F20"},
+    "ring_dia": {"v": 10.75, "c": "photo", "src": "TP", "tol": 0.2, "how": "bright line round the raised disc"},
+    "hollow_dia": {"v": 12.4, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark circle where the dished faces meet the floor round the disc"},
+    "disc_dia": {"v": 11.1, "c": "photo", "src": "TP", "tol": 0.2, "how": "raised disc"},
+    "rim_level": {
+     "v": -0.15,
+     "c": "photo",
+     "src": "AB1",
+     "tol": 0.2,
+     "how": "inner edge of the rim against the A face: -0.25 and -0.15 here, -0.15 on the blue one; the manual shows nothing above the face"
+    },
+    "disc_level": {"v": -0.95, "c": "photo", "src": "AB1", "tol": 0.25, "how": "top of the round disc against the A face: -1.00 and -0.90; -1.15 on the blue one"},
+    "rim_w": {"v": 0.95, "c": "photo", "src": "TP", "tol": 0.2, "how": "flat top of the rim, between its two bright edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": "TOP_D+TP+T_LEFT",
+    "tol": 0.3,
+    "base": "1.0 mm below the floor of the label recess",
+    "solids": [
+     {"inset": [[0, 0], [0, 1.1], [0.15, 1.4], [0.5, 1.6], [0.9, 1.6]], "w": 16.0, "d": 16.0, "r": 1.5},
+     {"inset": [[1.8, 0], [0.9, 0.35], [0, 1.0], [0, 2]], "w": 14.2, "d": 14.2, "r": 0.8, "at": [0, 0, 0.6], "cut": true},
+     {"cyl": [10.75, 0.4], "bevel": 0.12, "at": [0, 0, 0.4]}
+    ]
+   },
+   "material": "plastic, ABS (est)",
+   "colour": "#111113",
+   "finish": "glossy",
+   "detail": [
+    "Square cap with a rounded rim; inside the rim four curved faces fall to a hollow of 12.4 mm diameter; in it stands a flat round disc of 10.75 mm.",
+    "On the disc lies the maker's round sign in low relief (9.08 mm): keep a blank zone, never draw it.",
+    "The same cap sits twice on each side of the unit, at the same places."
+   ],
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "square, inner square, disc", "pdf_page": 1},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_TP.jpg",
+     "shows": "bright edges of rim, dish and disc",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "gloss and depth",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "height against the foil",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Rounded square 16 x 16 mm, rim rounded.", "Dish the inside with four curved faces.", "Add the round disc; leave its sign blank."],
+   "unknown": ["whether the cap is a piece of its own or moulded with the case half"],
+   "used_for": ["hub_a_left", "hub_b_left", "hub_a_right", "hub_b_right"]
+  },
+  {
+   "id": "rec_key",
+   "name": "REC/STOP key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.85, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "key"},
+    "d": {"v": 10.95, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "key, 146.7 px"},
+    "h": {"v": 0.65, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "key top 0.66, ribs 0.90 above the A face"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "corner of the key"},
+    "top_w": {"v": 15.5, "c": "photo", "src": "TP", "tol": 0.15, "how": "inside the rounded edge"},
+    "top_d": {"v": 10.6, "c": "photo", "src": "TP", "tol": 0.15, "how": "inside the rounded edge"},
+    "rib_w": {"v": 0.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "dark and light edge of each rib"},
+    "rib_len": {"v": 7.0, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "345.4 to 439.3 px"},
+    "rib_h": {"v": 0.24, "c": "drw", "src": "RIGHT_D", "tol": 0.05, "how": "ribs end 0.90 above the A face"},
+    "rib_pitch": {"v": 1.8, "c": "drw", "src": "TOP_D", "tol": 0.03, "how": "eight ribs"},
+    "opening_w": {"v": 17.2, "c": "photo", "src": "TP", "tol": 0.2, "how": "dark gap round the key: x 42.7 to 60.0"},
+    "opening_d": {"v": 12.2, "c": "photo", "src": "TP", "tol": 0.2, "how": "dark gap round the key: y 23.1 to 35.4"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP_D+RIGHT_D",
+    "tol": 0.15,
+    "base": "the A face; the key reaches down through its opening",
+    "solids": [
+     {"inset": [[0, -3.0], [0, 0.45], [0.06, 0.59], [0.2, 0.65]], "w": 15.85, "d": 10.95, "r": 1.0},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [-6.42, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [-4.62, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [-2.82, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [-1.02, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [0.78, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [2.58, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [4.38, 0, 0.63]},
+     {"box": [0.5, 7.0, 0.26], "bevel": 0.1, "r": 0.24, "at": [6.18, 0, 0.63]}
+    ]
+   },
+   "look": {"type": "button", "style": "ribbed", "cap_color": "#121214"},
+   "material": "plastic, ABS (est)",
+   "colour": "#121214",
+   "finish": "satin, a little less glossy than the hubs",
+   "detail": ["One key in the middle with eight upright ribs. A press starts the recording, the next press ends it."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small tact switch under the key"}},
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "plan and ribs", "pdf_page": 1},
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "heights", "pdf_page": 1},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_TP.jpg",
+     "shows": "ribs and rounding",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": [
+    "Rounded block 15.85 x 10.95 mm, r 1.0, upper edge rounded 0.2 mm.",
+    "Eight ribs 0.50 x 7.00 x 0.24 mm at 1.80 mm, ends rounded.",
+    "Leave a gap of about 0.6 mm to the opening."
+   ],
+   "unknown": ["how it is guided inside"],
+   "used_for": ["top.rec_stop"]
+  },
+  {
+   "id": "lamp",
+   "name": "Lamp lens",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "white lens, 14.51 to 17.49; the studio photo gives 3.03"},
+    "h": {
+     "v": 0.35,
+     "c": "est",
+     "src": null,
+     "tol": 0.25,
+     "how": "end of a light guide that stands in the round hole of the sheet, a little lower than the sheet in the angled photos"
+    }
+   },
+   "dims": {"hole_in_sheet_dia": {"v": 4.95, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "dark ring, 13.57 to 18.54"}},
+   "look": {"type": "led", "style": "round"},
+   "material": "milky light guide",
+   "colour": "#e0e4e1",
+   "finish": "white and matt when off; lit from the middle outward",
+   "detail": ["A white round lens, 3 mm, in the middle of a round hole of 5 mm in the sheet: between them a dark ring of 1 mm, the floor of the recess, is seen."],
+   "light": {"colour": "#c8e020", "where": "whole disc, brightest in the middle"},
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "places and sizes", "pdf_page": 1},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_TP.jpg",
+     "shows": "white lens, dark ring",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "lamps off, from the side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_PP.jpg",
+     "shows": "lamps on",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_SHEET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_03-2048x1205.jpg",
+     "shows": "round holes in the loose sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Flat milky disc in the middle of the hole, with an emitting face behind it."],
+   "used_for": ["top.led_power", "top.led_usb", "top.led_rec", "top.led_signal"]
+  },
+  {
+   "id": "sheet_a_c60",
+   "name": "Sheet A, black C60 (shown on the unit)",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 85.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "d": {"v": 37.9, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed sticker film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.3, "c": "photo", "src": "T_SHEET", "tol": 0.3, "how": "corner of the loose sheet"},
+    "field_cut_w": {"v": 59.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "one large opening round hubs and key"},
+    "field_cut_d": {"v": 17.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "as above"},
+    "lamp_hole_dia": {"v": 4.95, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "round holes for the lamps"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TP",
+    "tol": 0.4,
+    "base": "floor of the label recess",
+    "solids": [
+     {
+      "xy": [
+       [42.8, 17.65], [42.756, 17.986], [42.626, 18.3], [42.419, 18.569], [42.15, 18.776], [41.836, 18.906], [41.5, 18.95], [-41.5, 18.95], [-41.836, 18.906],
+       [-42.15, 18.776], [-42.419, 18.569], [-42.626, 18.3], [-42.756, 17.986], [-42.8, 17.65], [-42.8, -17.65], [-42.756, -17.986], [-42.626, -18.3], [-42.419, -18.569],
+       [-42.15, -18.776], [-41.836, -18.906], [-41.5, -18.95], [41.5, -18.95], [41.836, -18.906], [42.15, -18.776], [42.419, -18.569], [42.626, -18.3], [42.756, -17.986],
+       [42.8, -17.65]
+      ],
+      "holes": [
+       [
+        [29.705, 10.055], [29.644, 10.521], [29.464, 10.955], [29.178, 11.328], [28.805, 11.614], [28.371, 11.794], [27.905, 11.855], [-27.825, 11.855], [-28.291, 11.794],
+        [-28.725, 11.614], [-29.098, 11.328], [-29.384, 10.955], [-29.564, 10.521], [-29.625, 10.055], [-29.625, -3.655], [-29.564, -4.121], [-29.384, -4.555],
+        [-29.098, -4.928], [-28.725, -5.214], [-28.291, -5.394], [-27.825, -5.455], [27.905, -5.455], [28.371, -5.394], [28.805, -5.214], [29.178, -4.928], [29.464, -4.555],
+        [29.644, -4.121], [29.705, -3.655]
+       ],
+       [
+        [-33.005, -1.8], [-33.035, -1.413], [-33.126, -1.035], [-33.275, -0.676], [-33.478, -0.345], [-33.73, -0.05], [-34.025, 0.202], [-34.356, 0.405], [-34.715, 0.554],
+        [-35.093, 0.645], [-35.48, 0.675], [-35.867, 0.645], [-36.245, 0.554], [-36.604, 0.405], [-36.935, 0.202], [-37.23, -0.05], [-37.482, -0.345], [-37.685, -0.676],
+        [-37.834, -1.035], [-37.925, -1.413], [-37.955, -1.8], [-37.925, -2.187], [-37.834, -2.565], [-37.685, -2.924], [-37.482, -3.255], [-37.23, -3.55], [-36.935, -3.802],
+        [-36.604, -4.005], [-36.245, -4.154], [-35.867, -4.245], [-35.48, -4.275], [-35.093, -4.245], [-34.715, -4.154], [-34.356, -4.005], [-34.025, -3.802],
+        [-33.73, -3.55], [-33.478, -3.255], [-33.275, -2.924], [-33.126, -2.565], [-33.035, -2.187]
+       ],
+       [
+        [-33.005, 8.19], [-33.035, 8.577], [-33.126, 8.955], [-33.275, 9.314], [-33.478, 9.645], [-33.73, 9.94], [-34.025, 10.192], [-34.356, 10.395], [-34.715, 10.544],
+        [-35.093, 10.635], [-35.48, 10.665], [-35.867, 10.635], [-36.245, 10.544], [-36.604, 10.395], [-36.935, 10.192], [-37.23, 9.94], [-37.482, 9.645], [-37.685, 9.314],
+        [-37.834, 8.955], [-37.925, 8.577], [-37.955, 8.19], [-37.925, 7.803], [-37.834, 7.425], [-37.685, 7.066], [-37.482, 6.735], [-37.23, 6.44], [-36.935, 6.188],
+        [-36.604, 5.985], [-36.245, 5.836], [-35.867, 5.745], [-35.48, 5.715], [-35.093, 5.745], [-34.715, 5.836], [-34.356, 5.985], [-34.025, 6.188], [-33.73, 6.44],
+        [-33.478, 6.735], [-33.275, 7.066], [-33.126, 7.425], [-33.035, 7.803]
+       ],
+       [
+        [38.015, -1.8], [37.985, -1.413], [37.894, -1.035], [37.745, -0.676], [37.542, -0.345], [37.29, -0.05], [36.995, 0.202], [36.664, 0.405], [36.305, 0.554],
+        [35.927, 0.645], [35.54, 0.675], [35.153, 0.645], [34.775, 0.554], [34.416, 0.405], [34.085, 0.202], [33.79, -0.05], [33.538, -0.345], [33.335, -0.676],
+        [33.186, -1.035], [33.095, -1.413], [33.065, -1.8], [33.095, -2.187], [33.186, -2.565], [33.335, -2.924], [33.538, -3.255], [33.79, -3.55], [34.085, -3.802],
+        [34.416, -4.005], [34.775, -4.154], [35.153, -4.245], [35.54, -4.275], [35.927, -4.245], [36.305, -4.154], [36.664, -4.005], [36.995, -3.802], [37.29, -3.55],
+        [37.542, -3.255], [37.745, -2.924], [37.894, -2.565], [37.985, -2.187]
+       ],
+       [
+        [38.015, 8.19], [37.985, 8.577], [37.894, 8.955], [37.745, 9.314], [37.542, 9.645], [37.29, 9.94], [36.995, 10.192], [36.664, 10.395], [36.305, 10.544],
+        [35.927, 10.635], [35.54, 10.665], [35.153, 10.635], [34.775, 10.544], [34.416, 10.395], [34.085, 10.192], [33.79, 9.94], [33.538, 9.645], [33.335, 9.314],
+        [33.186, 8.955], [33.095, 8.577], [33.065, 8.19], [33.095, 7.803], [33.186, 7.425], [33.335, 7.066], [33.538, 6.735], [33.79, 6.44], [34.085, 6.188], [34.416, 5.985],
+        [34.775, 5.836], [35.153, 5.745], [35.54, 5.715], [35.927, 5.745], [36.305, 5.836], [36.664, 5.985], [36.995, 6.188], [37.29, 6.44], [37.542, 6.735], [37.745, 7.066],
+        [37.894, 7.425], [37.985, 7.803]
+       ]
+      ],
+      "h": 0.2
+     }
+    ]
+   },
+   "material": "printed plastic film, self-adhesive",
+   "colour": "#20201e",
+   "finish": "semi-matt",
+   "detail": [
+    "black C60 sheet: cream title field, straw and red stripe at the front",
+    "Openings: one of 59.3 x 17.3 mm round hubs and key and four round holes of 5 mm for the lamps.",
+    "The full list of printed marks with places, sizes and colours is under printed.marks."
+   ],
+   "printed": {
+    "frame": "x and y in mm as on the unit, seen from the front of this sheet with the trapezoid toward you, x from the left edge of the case, y from the rear edge",
+    "marks": [
+     {"kind": "printed_box", "rect": [8.66, 7.15, 94.26, 45.05], "color": "#20201e", "corner_r": 1.3, "what": "black ground, whole sheet"},
+     {"kind": "printed_box", "rect": [10.43, 10.09, 92.41, 20.15], "color": "#e9e7ce", "corner_r": 1.0, "what": "cream title field, round corners"},
+     {
+      "kind": "printed_box",
+      "rect": [10.43, 17.2, 92.41, 20.15],
+      "color": "#e0daa4",
+      "corner_r": 0.9,
+      "what": "darker band at its front; only the two front corners are round"
+     },
+     {"kind": "printed_box", "rect": [10.43, 17.2, 92.41, 18.4], "color": "#e0daa4", "corner_r": 0.02, "what": "rear part of that band, square corners"},
+     {"kind": "printed_text", "text": "A", "rect": [11.45, 11.7, 14.8, 15.65], "size_mm": 3.95, "color": "#20201e", "font": "regular sans"},
+     {
+      "kind": "printed_path",
+      "rect": [15.8, 11.5, 32.5, 15.45],
+      "color": "#20201e",
+      "points": [[20.75, 15.45], [15.8, 15.45], [18.1, 11.5], [32.5, 11.5], [31.25, 13.7]],
+      "line_mm": 0.28,
+      "what": "slanted frame round the words, open at the lower right"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Compact",
+      "rect": [18.6, 12.1, 29.85, 14.25],
+      "size_mm": 2.15,
+      "color": "#20201e",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {"kind": "printed_text", "text": "Mixtape", "rect": [20.9, 14.4, 31.4, 16.45], "size_mm": 2.05, "color": "#20201e", "font": "heavy italic sans, first letter larger"},
+     {"kind": "printed_line", "rect": [31.8, 15.27, 87.6, 15.57], "color": "#20201e", "line_mm": 0.3, "points": [[31.8, 15.42], [87.6, 15.42]]},
+     {"kind": "printed_text", "text": "NOISE RED :", "rect": [72.45, 13.6, 81.2, 14.85], "size_mm": 1.25, "color": "#20201e", "font": "light sans"},
+     {"kind": "printed_box", "rect": [10.53, 38.85, 92.43, 42.62], "color": "#eae3b1", "corner_r": 0.02, "what": "straw stripe"},
+     {"kind": "printed_box", "rect": [10.53, 42.92, 92.43, 44.55], "color": "#e04a24", "corner_r": 0.02, "what": "red stripe"},
+     {"kind": "brand_mark", "rect": [21.4, 39.4, 39.0, 42.1], "what": "maker's mark, black outline on straw", "note": "leave blank"},
+     {"kind": "printed_text", "text": "TAPE", "rect": [66.1, 39.1, 79.0, 42.35], "size_mm": 3.25, "color": "#e04a24", "font": "heavy sans"},
+     {"kind": "brand_mark", "rect": [82.6, 39.2, 91.1, 42.2], "what": "slanted USB sign, black", "note": "leave blank"},
+     {"kind": "printed_text", "text": "POWER", "rect": [12.9, 27.3, 18.5, 28.5], "size_mm": 1.2, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "USB", "rect": [14.1, 37.35, 17.35, 38.55], "size_mm": 1.2, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "REC", "rect": [85.7, 27.15, 88.7, 28.3], "size_mm": 1.15, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "SIGNAL/PEAK", "rect": [81.6, 37.3, 92.8, 38.55], "size_mm": 1.25, "color": "#fafafa", "font": "bold sans"}
+    ]
+   },
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_TP.jpg",
+     "shows": "artwork",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_SHEET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_03-2048x1205.jpg",
+     "shows": "real sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "three sets belong to the unit"}
+   ],
+   "build": [
+    "Flat sheet with rounded corners, openings cut out.",
+    "Print from printed.marks: grounds first, then stripes, fields, lines, words.",
+    "Leave every brand_mark zone blank."
+   ],
+   "used_for": ["sheet_a"]
+  },
+  {
+   "id": "sheet_b_c60",
+   "name": "Sheet B, black C60 (shown on the unit)",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 85.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "d": {"v": 37.9, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed sticker film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.3, "c": "photo", "src": "T_SHEET", "tol": 0.3, "how": "corner of the loose sheet"},
+    "hub_cut_w": {"v": 17.0, "c": "photo", "src": "AB4", "tol": 0.3, "how": "opening round the hub"},
+    "hub_cut_d": {"v": 17.0, "c": "photo", "src": "AB4", "tol": 0.3, "how": "opening round the hub"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "AB4",
+    "tol": 0.4,
+    "base": "floor of the label recess",
+    "solids": [
+     {
+      "xy": [
+       [-42.8, -17.65], [-42.756, -17.986], [-42.626, -18.3], [-42.419, -18.569], [-42.15, -18.776], [-41.836, -18.906], [-41.5, -18.95], [41.5, -18.95], [41.836, -18.906],
+       [42.15, -18.776], [42.419, -18.569], [42.626, -18.3], [42.756, -17.986], [42.8, -17.65], [42.8, 17.65], [42.756, 17.986], [42.626, 18.3], [42.419, 18.569],
+       [42.15, 18.776], [41.836, 18.906], [41.5, 18.95], [-41.5, 18.95], [-41.836, 18.906], [-42.15, 18.776], [-42.419, 18.569], [-42.626, 18.3], [-42.756, 17.986],
+       [-42.8, 17.65]
+      ],
+      "holes": [
+       [
+        [12.46, -9.8], [12.525, -10.292], [12.715, -10.75], [13.016, -11.144], [13.41, -11.445], [13.868, -11.635], [14.36, -11.7], [27.56, -11.7], [28.052, -11.635],
+        [28.51, -11.445], [28.904, -11.144], [29.205, -10.75], [29.395, -10.292], [29.46, -9.8], [29.46, 3.4], [29.395, 3.892], [29.205, 4.35], [28.904, 4.744],
+        [28.51, 5.045], [28.052, 5.235], [27.56, 5.3], [14.36, 5.3], [13.868, 5.235], [13.41, 5.045], [13.016, 4.744], [12.715, 4.35], [12.525, 3.892], [12.46, 3.4]
+       ],
+       [
+        [-29.53, -9.8], [-29.465, -10.292], [-29.275, -10.75], [-28.974, -11.144], [-28.58, -11.445], [-28.122, -11.635], [-27.63, -11.7], [-14.43, -11.7],
+        [-13.938, -11.635], [-13.48, -11.445], [-13.086, -11.144], [-12.785, -10.75], [-12.595, -10.292], [-12.53, -9.8], [-12.53, 3.4], [-12.595, 3.892], [-12.785, 4.35],
+        [-13.086, 4.744], [-13.48, 5.045], [-13.938, 5.235], [-14.43, 5.3], [-27.63, 5.3], [-28.122, 5.235], [-28.58, 5.045], [-28.974, 4.744], [-29.275, 4.35],
+        [-29.465, 3.892], [-29.53, 3.4]
+       ]
+      ],
+      "h": 0.2
+     }
+    ]
+   },
+   "material": "printed plastic film, self-adhesive",
+   "colour": "#20201e",
+   "finish": "semi-matt",
+   "detail": [
+    "black C60 sheet: cream title field, straw and red stripe at the front",
+    "Openings: two rounded squares for the hubs.",
+    "The outline in profile is turned by 180 degrees against the frame of the printed marks, because the piece lies upside down on the B side.",
+    "The full list of printed marks with places, sizes and colours is under printed.marks."
+   ],
+   "printed": {
+    "frame": "x and y in mm as on the unit, seen from the front of this sheet with the trapezoid toward you, x from the left edge of the case, y from the rear edge",
+    "marks": [
+     {"kind": "printed_box", "rect": [8.66, 7.15, 94.26, 45.05], "color": "#20201e", "corner_r": 1.3, "what": "black ground, whole sheet"},
+     {"kind": "printed_box", "rect": [10.7, 9.85, 91.7, 19.9], "color": "#f8f1d5", "corner_r": 0.9, "what": "cream title field, round corners"},
+     {
+      "kind": "printed_box",
+      "rect": [10.7, 17.0, 91.7, 19.9],
+      "color": "#cdc7a3",
+      "corner_r": 0.9,
+      "what": "darker band at its front; only the two front corners are round"
+     },
+     {"kind": "printed_box", "rect": [10.7, 17.0, 91.7, 18.1], "color": "#cdc7a3", "corner_r": 0.02, "what": "rear part of that band, square corners"},
+     {"kind": "printed_text", "text": "B", "rect": [12.2, 11.3, 15.0, 15.3], "size_mm": 4.0, "color": "#20201e", "font": "regular sans"},
+     {"kind": "printed_line", "rect": [15.8, 15.04, 86.9, 15.26], "color": "#20201e", "line_mm": 0.22, "points": [[15.8, 15.15], [86.9, 15.15]]},
+     {"kind": "printed_text", "text": "NOISE RED :", "rect": [72.05, 13.4, 80.5, 14.65], "size_mm": 1.25, "color": "#20201e", "font": "light sans"},
+     {"kind": "printed_text", "text": "HI-FI", "rect": [12.7, 25.7, 19.4, 28.05], "size_mm": 2.35, "color": "#f8f1d5", "font": "bold sans"},
+     {"kind": "printed_text", "text": "C60", "rect": [11.7, 28.55, 20.6, 32.65], "size_mm": 4.1, "color": "#c2352e", "font": "regular sans"},
+     {"kind": "brand_mark", "rect": [12.4, 33.5, 14.9, 37.0], "what": "crossed-out bin with bar, cream, thin lines", "note": "leave blank"},
+     {"kind": "brand_mark", "rect": [15.6, 34.35, 18.0, 36.2], "what": "CE sign, cream", "note": "leave blank"},
+     {
+      "kind": "printed_path",
+      "rect": [41.55, 26.4, 61.26, 31.06],
+      "color": "#f8f1d5",
+      "points": [[47.39, 31.06], [41.55, 31.06], [44.26, 26.4], [61.26, 26.4], [59.78, 29.0]],
+      "line_mm": 0.33,
+      "what": "slanted frame round the words, open at the lower right"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Compact",
+      "rect": [44.85, 27.11, 58.13, 29.64],
+      "size_mm": 2.53,
+      "color": "#f8f1d5",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Mixtape",
+      "rect": [47.57, 29.82, 59.96, 32.24],
+      "size_mm": 2.42,
+      "color": "#f8f1d5",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {"kind": "printed_text", "text": "LOW", "rect": [84.45, 25.4, 90.05, 27.35], "size_mm": 1.95, "color": "#f8f1d5", "font": "bold sans"},
+     {"kind": "printed_text", "text": "NOISE", "rect": [83.65, 27.85, 91.0, 29.8], "size_mm": 1.95, "color": "#f8f1d5", "font": "bold sans"},
+     {"kind": "brand_mark", "rect": [83.4, 32.4, 91.5, 35.3], "what": "slanted USB sign, cream", "note": "leave blank"},
+     {"kind": "printed_box", "rect": [11.1, 38.1, 92.3, 42.45], "color": "#cdc7a3", "corner_r": 0.02, "what": "straw stripe"},
+     {"kind": "printed_box", "rect": [11.1, 42.75, 92.4, 44.6], "color": "#c2352e", "corner_r": 0.02, "what": "red stripe"},
+     {"kind": "brand_mark", "rect": [21.9, 38.95, 39.3, 41.75], "what": "maker's mark, black on straw", "note": "leave blank"},
+     {"kind": "printed_text", "text": "TAPE", "rect": [64.9, 38.35, 80.4, 42.35], "size_mm": 4.0, "color": "#c2352e", "font": "heavy sans"}
+    ]
+   },
+   "references": [
+    {
+     "source": "AB4",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB4.jpg",
+     "shows": "artwork",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_SHEET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_03-2048x1205.jpg",
+     "shows": "real sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "three sets belong to the unit"}
+   ],
+   "build": [
+    "Flat sheet with rounded corners, openings cut out.",
+    "Print from printed.marks: grounds first, then stripes, fields, lines, words.",
+    "Leave every brand_mark zone blank."
+   ],
+   "used_for": ["sheet_b"]
+  },
+  {
+   "id": "sheet_a_white",
+   "name": "Sheet A, white and green",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 85.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "d": {"v": 37.9, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed sticker film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.3, "c": "photo", "src": "T_SHEET", "tol": 0.3, "how": "corner of the loose sheet"},
+    "field_cut_w": {"v": 59.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "one large opening round hubs and key"},
+    "field_cut_d": {"v": 17.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "as above"},
+    "lamp_hole_dia": {"v": 4.95, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "round holes for the lamps"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "AB1",
+    "tol": 0.4,
+    "base": "floor of the label recess",
+    "solids": [
+     {
+      "xy": [
+       [42.8, 17.65], [42.756, 17.986], [42.626, 18.3], [42.419, 18.569], [42.15, 18.776], [41.836, 18.906], [41.5, 18.95], [-41.5, 18.95], [-41.836, 18.906],
+       [-42.15, 18.776], [-42.419, 18.569], [-42.626, 18.3], [-42.756, 17.986], [-42.8, 17.65], [-42.8, -17.65], [-42.756, -17.986], [-42.626, -18.3], [-42.419, -18.569],
+       [-42.15, -18.776], [-41.836, -18.906], [-41.5, -18.95], [41.5, -18.95], [41.836, -18.906], [42.15, -18.776], [42.419, -18.569], [42.626, -18.3], [42.756, -17.986],
+       [42.8, -17.65]
+      ],
+      "holes": [
+       [
+        [29.705, 10.055], [29.644, 10.521], [29.464, 10.955], [29.178, 11.328], [28.805, 11.614], [28.371, 11.794], [27.905, 11.855], [-27.825, 11.855], [-28.291, 11.794],
+        [-28.725, 11.614], [-29.098, 11.328], [-29.384, 10.955], [-29.564, 10.521], [-29.625, 10.055], [-29.625, -3.655], [-29.564, -4.121], [-29.384, -4.555],
+        [-29.098, -4.928], [-28.725, -5.214], [-28.291, -5.394], [-27.825, -5.455], [27.905, -5.455], [28.371, -5.394], [28.805, -5.214], [29.178, -4.928], [29.464, -4.555],
+        [29.644, -4.121], [29.705, -3.655]
+       ],
+       [
+        [-33.005, -1.8], [-33.035, -1.413], [-33.126, -1.035], [-33.275, -0.676], [-33.478, -0.345], [-33.73, -0.05], [-34.025, 0.202], [-34.356, 0.405], [-34.715, 0.554],
+        [-35.093, 0.645], [-35.48, 0.675], [-35.867, 0.645], [-36.245, 0.554], [-36.604, 0.405], [-36.935, 0.202], [-37.23, -0.05], [-37.482, -0.345], [-37.685, -0.676],
+        [-37.834, -1.035], [-37.925, -1.413], [-37.955, -1.8], [-37.925, -2.187], [-37.834, -2.565], [-37.685, -2.924], [-37.482, -3.255], [-37.23, -3.55], [-36.935, -3.802],
+        [-36.604, -4.005], [-36.245, -4.154], [-35.867, -4.245], [-35.48, -4.275], [-35.093, -4.245], [-34.715, -4.154], [-34.356, -4.005], [-34.025, -3.802],
+        [-33.73, -3.55], [-33.478, -3.255], [-33.275, -2.924], [-33.126, -2.565], [-33.035, -2.187]
+       ],
+       [
+        [-33.005, 8.19], [-33.035, 8.577], [-33.126, 8.955], [-33.275, 9.314], [-33.478, 9.645], [-33.73, 9.94], [-34.025, 10.192], [-34.356, 10.395], [-34.715, 10.544],
+        [-35.093, 10.635], [-35.48, 10.665], [-35.867, 10.635], [-36.245, 10.544], [-36.604, 10.395], [-36.935, 10.192], [-37.23, 9.94], [-37.482, 9.645], [-37.685, 9.314],
+        [-37.834, 8.955], [-37.925, 8.577], [-37.955, 8.19], [-37.925, 7.803], [-37.834, 7.425], [-37.685, 7.066], [-37.482, 6.735], [-37.23, 6.44], [-36.935, 6.188],
+        [-36.604, 5.985], [-36.245, 5.836], [-35.867, 5.745], [-35.48, 5.715], [-35.093, 5.745], [-34.715, 5.836], [-34.356, 5.985], [-34.025, 6.188], [-33.73, 6.44],
+        [-33.478, 6.735], [-33.275, 7.066], [-33.126, 7.425], [-33.035, 7.803]
+       ],
+       [
+        [38.015, -1.8], [37.985, -1.413], [37.894, -1.035], [37.745, -0.676], [37.542, -0.345], [37.29, -0.05], [36.995, 0.202], [36.664, 0.405], [36.305, 0.554],
+        [35.927, 0.645], [35.54, 0.675], [35.153, 0.645], [34.775, 0.554], [34.416, 0.405], [34.085, 0.202], [33.79, -0.05], [33.538, -0.345], [33.335, -0.676],
+        [33.186, -1.035], [33.095, -1.413], [33.065, -1.8], [33.095, -2.187], [33.186, -2.565], [33.335, -2.924], [33.538, -3.255], [33.79, -3.55], [34.085, -3.802],
+        [34.416, -4.005], [34.775, -4.154], [35.153, -4.245], [35.54, -4.275], [35.927, -4.245], [36.305, -4.154], [36.664, -4.005], [36.995, -3.802], [37.29, -3.55],
+        [37.542, -3.255], [37.745, -2.924], [37.894, -2.565], [37.985, -2.187]
+       ],
+       [
+        [38.015, 8.19], [37.985, 8.577], [37.894, 8.955], [37.745, 9.314], [37.542, 9.645], [37.29, 9.94], [36.995, 10.192], [36.664, 10.395], [36.305, 10.544],
+        [35.927, 10.635], [35.54, 10.665], [35.153, 10.635], [34.775, 10.544], [34.416, 10.395], [34.085, 10.192], [33.79, 9.94], [33.538, 9.645], [33.335, 9.314],
+        [33.186, 8.955], [33.095, 8.577], [33.065, 8.19], [33.095, 7.803], [33.186, 7.425], [33.335, 7.066], [33.538, 6.735], [33.79, 6.44], [34.085, 6.188], [34.416, 5.985],
+        [34.775, 5.836], [35.153, 5.745], [35.54, 5.715], [35.927, 5.745], [36.305, 5.836], [36.664, 5.985], [36.995, 6.188], [37.29, 6.44], [37.542, 6.735], [37.745, 7.066],
+        [37.894, 7.425], [37.985, 7.803]
+       ]
+      ],
+      "h": 0.2
+     }
+    ]
+   },
+   "material": "printed plastic film, self-adhesive",
+   "colour": "#fafafa",
+   "finish": "semi-matt",
+   "detail": [
+    "white sheet with green words, brown and black stripe; the B side has a green band across the middle",
+    "Openings: one of 59.3 x 17.3 mm round hubs and key and four round holes of 5 mm for the lamps.",
+    "The full list of printed marks with places, sizes and colours is under printed.marks."
+   ],
+   "printed": {
+    "frame": "x and y in mm as on the unit, seen from the front of this sheet with the trapezoid toward you, x from the left edge of the case, y from the rear edge",
+    "marks": [
+     {"kind": "printed_box", "rect": [8.66, 7.15, 94.26, 45.05], "color": "#fafafa", "corner_r": 1.3, "what": "white ground, whole sheet"},
+     {
+      "kind": "printed_path",
+      "rect": [12.15, 10.95, 31.02, 15.41],
+      "color": "#181a19",
+      "points": [[17.74, 15.41], [12.15, 15.41], [14.75, 10.95], [31.02, 10.95], [29.61, 13.44]],
+      "line_mm": 0.32,
+      "what": "slanted frame round the words, open at the lower right"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Compact",
+      "rect": [15.31, 11.63, 28.03, 14.06],
+      "size_mm": 2.43,
+      "color": "#181a19",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Mixtape",
+      "rect": [17.91, 14.23, 29.78, 16.54],
+      "size_mm": 2.31,
+      "color": "#181a19",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_line",
+      "rect": [18.4, 13.575, 84.6, 13.825],
+      "color": "#181a19",
+      "line_mm": 0.25,
+      "points": [[18.4, 13.7], [84.6, 13.7]],
+      "what": "0.25 on the sold unit, 0.4 in the press photo"
+     },
+     {"kind": "printed_line", "rect": [18.5, 18.725, 84.7, 18.975], "color": "#181a19", "line_mm": 0.25, "points": [[18.5, 18.85], [84.7, 18.85]], "what": "as above"},
+     {"kind": "printed_text", "text": "Power", "rect": [13.15, 27.35, 18.6, 28.75], "size_mm": 1.4, "color": "#7d7d7d", "font": "regular sans"},
+     {"kind": "printed_text", "text": "USB", "rect": [14.0, 37.3, 17.9, 38.75], "size_mm": 1.45, "color": "#7d7d7d", "font": "regular sans"},
+     {"kind": "printed_text", "text": "REC", "rect": [84.9, 19.6, 88.75, 20.95], "size_mm": 1.35, "color": "#7d7d7d", "font": "regular sans"},
+     {"kind": "printed_text", "text": "Signal", "rect": [84.2, 27.7, 89.35, 29.4], "size_mm": 1.7, "color": "#7d7d7d", "font": "regular sans"},
+     {"kind": "printed_text", "text": "/Peak", "rect": [84.4, 29.6, 89.35, 31.0], "size_mm": 1.4, "color": "#7d7d7d", "font": "regular sans"},
+     {"kind": "printed_box", "rect": [8.66, 40.2, 27.65, 41.5], "color": "#5b4c39", "corner_r": 0.02, "what": "brown stripe, starts at the left edge of the sheet"},
+     {"kind": "printed_box", "rect": [8.66, 41.5, 27.65, 42.95], "color": "#181a19", "corner_r": 0.02, "what": "black stripe right in front of it"},
+     {"kind": "printed_text", "text": "RELOOP", "rect": [27.95, 40.1, 45.0, 42.9], "size_mm": 2.8, "color": "#181a19", "font": "heavy sans"},
+     {"kind": "printed_text", "text": "TAPE", "rect": [46.4, 40.1, 57.2, 42.85], "size_mm": 2.75, "color": "#96ca44", "font": "heavy sans"},
+     {"kind": "brand_mark", "rect": [62.8, 40.0, 80.3, 42.8], "what": "maker's mark, brown on white", "note": "leave blank"},
+     {"kind": "brand_mark", "rect": [82.8, 40.0, 90.4, 42.8], "what": "slanted USB sign, brown", "note": "leave blank"}
+    ]
+   },
+   "references": [
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB1.jpg",
+     "shows": "artwork",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_04-2048x1205.jpg",
+     "shows": "real sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "three sets belong to the unit"}
+   ],
+   "build": [
+    "Flat sheet with rounded corners, openings cut out.",
+    "Print from printed.marks: grounds first, then stripes, fields, lines, words.",
+    "Leave every brand_mark zone blank."
+   ],
+   "used_for": ["sheet_a_white"]
+  },
+  {
+   "id": "sheet_b_white",
+   "name": "Sheet B, white and green",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 85.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "d": {"v": 37.9, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed sticker film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.3, "c": "photo", "src": "T_SHEET", "tol": 0.3, "how": "corner of the loose sheet"},
+    "hub_cut_w": {"v": 17.0, "c": "photo", "src": "AB2", "tol": 0.3, "how": "opening round the hub"},
+    "hub_cut_d": {"v": 17.0, "c": "photo", "src": "AB2", "tol": 0.3, "how": "opening round the hub"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "AB2",
+    "tol": 0.4,
+    "base": "floor of the label recess",
+    "solids": [
+     {
+      "xy": [
+       [-42.8, -17.65], [-42.756, -17.986], [-42.626, -18.3], [-42.419, -18.569], [-42.15, -18.776], [-41.836, -18.906], [-41.5, -18.95], [41.5, -18.95], [41.836, -18.906],
+       [42.15, -18.776], [42.419, -18.569], [42.626, -18.3], [42.756, -17.986], [42.8, -17.65], [42.8, 17.65], [42.756, 17.986], [42.626, 18.3], [42.419, 18.569],
+       [42.15, 18.776], [41.836, 18.906], [41.5, 18.95], [-41.5, 18.95], [-41.836, 18.906], [-42.15, 18.776], [-42.419, 18.569], [-42.626, 18.3], [-42.756, 17.986],
+       [-42.8, 17.65]
+      ],
+      "holes": [
+       [
+        [12.46, -9.8], [12.525, -10.292], [12.715, -10.75], [13.016, -11.144], [13.41, -11.445], [13.868, -11.635], [14.36, -11.7], [27.56, -11.7], [28.052, -11.635],
+        [28.51, -11.445], [28.904, -11.144], [29.205, -10.75], [29.395, -10.292], [29.46, -9.8], [29.46, 3.4], [29.395, 3.892], [29.205, 4.35], [28.904, 4.744],
+        [28.51, 5.045], [28.052, 5.235], [27.56, 5.3], [14.36, 5.3], [13.868, 5.235], [13.41, 5.045], [13.016, 4.744], [12.715, 4.35], [12.525, 3.892], [12.46, 3.4]
+       ],
+       [
+        [-29.53, -9.8], [-29.465, -10.292], [-29.275, -10.75], [-28.974, -11.144], [-28.58, -11.445], [-28.122, -11.635], [-27.63, -11.7], [-14.43, -11.7],
+        [-13.938, -11.635], [-13.48, -11.445], [-13.086, -11.144], [-12.785, -10.75], [-12.595, -10.292], [-12.53, -9.8], [-12.53, 3.4], [-12.595, 3.892], [-12.785, 4.35],
+        [-13.086, 4.744], [-13.48, 5.045], [-13.938, 5.235], [-14.43, 5.3], [-27.63, 5.3], [-28.122, 5.235], [-28.58, 5.045], [-28.974, 4.744], [-29.275, 4.35],
+        [-29.465, 3.892], [-29.53, 3.4]
+       ]
+      ],
+      "h": 0.2
+     }
+    ]
+   },
+   "material": "printed plastic film, self-adhesive",
+   "colour": "#fafafa",
+   "finish": "semi-matt",
+   "detail": [
+    "white sheet with green words, brown and black stripe; the B side has a green band across the middle",
+    "Openings: two rounded squares for the hubs.",
+    "The outline in profile is turned by 180 degrees against the frame of the printed marks, because the piece lies upside down on the B side.",
+    "The full list of printed marks with places, sizes and colours is under printed.marks."
+   ],
+   "printed": {
+    "frame": "x and y in mm as on the unit, seen from the front of this sheet with the trapezoid toward you, x from the left edge of the case, y from the rear edge",
+    "marks": [
+     {"kind": "printed_box", "rect": [8.66, 7.15, 94.26, 45.05], "color": "#fafafa", "corner_r": 1.3, "what": "white ground, whole sheet"},
+     {
+      "kind": "printed_path",
+      "rect": [12.15, 10.7, 31.02, 15.16],
+      "color": "#181a19",
+      "points": [[17.74, 15.16], [12.15, 15.16], [14.75, 10.7], [31.02, 10.7], [29.61, 13.19]],
+      "line_mm": 0.32,
+      "what": "slanted frame round the words, open at the lower right"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Compact",
+      "rect": [15.31, 11.38, 28.03, 13.81],
+      "size_mm": 2.43,
+      "color": "#181a19",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Mixtape",
+      "rect": [17.91, 13.98, 29.78, 16.29],
+      "size_mm": 2.31,
+      "color": "#181a19",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_line",
+      "rect": [18.4, 13.575, 84.6, 13.825],
+      "color": "#181a19",
+      "line_mm": 0.25,
+      "points": [[18.4, 13.7], [84.6, 13.7]],
+      "what": "0.25 on the sold unit, 0.4 in the press photo"
+     },
+     {"kind": "printed_line", "rect": [18.5, 18.725, 84.7, 18.975], "color": "#181a19", "line_mm": 0.25, "points": [[18.5, 18.85], [84.7, 18.85]], "what": "as above"},
+     {"kind": "printed_box", "rect": [8.66, 19.9, 94.26, 38.95], "color": "#96ca44", "corner_r": 0.02, "what": "green band from edge to edge"},
+     {"kind": "brand_mark", "rect": [15.4, 23.5, 19.45, 26.7], "what": "CE sign, white", "note": "leave blank"},
+     {"kind": "brand_mark", "rect": [15.5, 29.3, 19.5, 35.05], "what": "crossed-out bin with bar, white, thin lines", "note": "leave blank"},
+     {"kind": "printed_box", "rect": [8.66, 40.4, 27.65, 41.7], "color": "#5b4c39", "corner_r": 0.02, "what": "brown stripe, starts at the left edge of the sheet"},
+     {"kind": "printed_box", "rect": [8.66, 41.7, 27.65, 43.15], "color": "#181a19", "corner_r": 0.02, "what": "black stripe right in front of it"},
+     {"kind": "printed_text", "text": "RELOOP", "rect": [27.95, 40.3, 45.0, 43.1], "size_mm": 2.8, "color": "#181a19", "font": "heavy sans"},
+     {"kind": "printed_text", "text": "TAPE", "rect": [46.4, 40.3, 57.2, 43.05], "size_mm": 2.75, "color": "#96ca44", "font": "heavy sans"},
+     {"kind": "brand_mark", "rect": [62.8, 40.2, 80.3, 43.0], "what": "maker's mark, brown on white", "note": "leave blank"},
+     {"kind": "brand_mark", "rect": [82.8, 40.2, 90.4, 43.0], "what": "slanted USB sign, brown", "note": "leave blank"}
+    ]
+   },
+   "references": [
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB2.jpg",
+     "shows": "artwork",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_SHEET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_03-2048x1205.jpg",
+     "shows": "real sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "three sets belong to the unit"}
+   ],
+   "build": [
+    "Flat sheet with rounded corners, openings cut out.",
+    "Print from printed.marks: grounds first, then stripes, fields, lines, words.",
+    "Leave every brand_mark zone blank."
+   ],
+   "used_for": ["sheet_b_white"]
+  },
+  {
+   "id": "sheet_a_blue",
+   "name": "Sheet A, blue",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 85.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "d": {"v": 37.9, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed sticker film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.3, "c": "photo", "src": "T_SHEET", "tol": 0.3, "how": "corner of the loose sheet"},
+    "field_cut_w": {"v": 59.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "one large opening round hubs and key"},
+    "field_cut_d": {"v": 17.3, "c": "drw", "src": "TOP_D", "tol": 0.2, "how": "as above"},
+    "lamp_hole_dia": {"v": 4.95, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "round holes for the lamps"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "BLUE",
+    "tol": 0.4,
+    "base": "floor of the label recess",
+    "solids": [
+     {
+      "xy": [
+       [42.8, 17.65], [42.756, 17.986], [42.626, 18.3], [42.419, 18.569], [42.15, 18.776], [41.836, 18.906], [41.5, 18.95], [-41.5, 18.95], [-41.836, 18.906],
+       [-42.15, 18.776], [-42.419, 18.569], [-42.626, 18.3], [-42.756, 17.986], [-42.8, 17.65], [-42.8, -17.65], [-42.756, -17.986], [-42.626, -18.3], [-42.419, -18.569],
+       [-42.15, -18.776], [-41.836, -18.906], [-41.5, -18.95], [41.5, -18.95], [41.836, -18.906], [42.15, -18.776], [42.419, -18.569], [42.626, -18.3], [42.756, -17.986],
+       [42.8, -17.65]
+      ],
+      "holes": [
+       [
+        [29.705, 10.055], [29.644, 10.521], [29.464, 10.955], [29.178, 11.328], [28.805, 11.614], [28.371, 11.794], [27.905, 11.855], [-27.825, 11.855], [-28.291, 11.794],
+        [-28.725, 11.614], [-29.098, 11.328], [-29.384, 10.955], [-29.564, 10.521], [-29.625, 10.055], [-29.625, -3.655], [-29.564, -4.121], [-29.384, -4.555],
+        [-29.098, -4.928], [-28.725, -5.214], [-28.291, -5.394], [-27.825, -5.455], [27.905, -5.455], [28.371, -5.394], [28.805, -5.214], [29.178, -4.928], [29.464, -4.555],
+        [29.644, -4.121], [29.705, -3.655]
+       ],
+       [
+        [-33.005, -1.8], [-33.035, -1.413], [-33.126, -1.035], [-33.275, -0.676], [-33.478, -0.345], [-33.73, -0.05], [-34.025, 0.202], [-34.356, 0.405], [-34.715, 0.554],
+        [-35.093, 0.645], [-35.48, 0.675], [-35.867, 0.645], [-36.245, 0.554], [-36.604, 0.405], [-36.935, 0.202], [-37.23, -0.05], [-37.482, -0.345], [-37.685, -0.676],
+        [-37.834, -1.035], [-37.925, -1.413], [-37.955, -1.8], [-37.925, -2.187], [-37.834, -2.565], [-37.685, -2.924], [-37.482, -3.255], [-37.23, -3.55], [-36.935, -3.802],
+        [-36.604, -4.005], [-36.245, -4.154], [-35.867, -4.245], [-35.48, -4.275], [-35.093, -4.245], [-34.715, -4.154], [-34.356, -4.005], [-34.025, -3.802],
+        [-33.73, -3.55], [-33.478, -3.255], [-33.275, -2.924], [-33.126, -2.565], [-33.035, -2.187]
+       ],
+       [
+        [-33.005, 8.19], [-33.035, 8.577], [-33.126, 8.955], [-33.275, 9.314], [-33.478, 9.645], [-33.73, 9.94], [-34.025, 10.192], [-34.356, 10.395], [-34.715, 10.544],
+        [-35.093, 10.635], [-35.48, 10.665], [-35.867, 10.635], [-36.245, 10.544], [-36.604, 10.395], [-36.935, 10.192], [-37.23, 9.94], [-37.482, 9.645], [-37.685, 9.314],
+        [-37.834, 8.955], [-37.925, 8.577], [-37.955, 8.19], [-37.925, 7.803], [-37.834, 7.425], [-37.685, 7.066], [-37.482, 6.735], [-37.23, 6.44], [-36.935, 6.188],
+        [-36.604, 5.985], [-36.245, 5.836], [-35.867, 5.745], [-35.48, 5.715], [-35.093, 5.745], [-34.715, 5.836], [-34.356, 5.985], [-34.025, 6.188], [-33.73, 6.44],
+        [-33.478, 6.735], [-33.275, 7.066], [-33.126, 7.425], [-33.035, 7.803]
+       ],
+       [
+        [38.015, -1.8], [37.985, -1.413], [37.894, -1.035], [37.745, -0.676], [37.542, -0.345], [37.29, -0.05], [36.995, 0.202], [36.664, 0.405], [36.305, 0.554],
+        [35.927, 0.645], [35.54, 0.675], [35.153, 0.645], [34.775, 0.554], [34.416, 0.405], [34.085, 0.202], [33.79, -0.05], [33.538, -0.345], [33.335, -0.676],
+        [33.186, -1.035], [33.095, -1.413], [33.065, -1.8], [33.095, -2.187], [33.186, -2.565], [33.335, -2.924], [33.538, -3.255], [33.79, -3.55], [34.085, -3.802],
+        [34.416, -4.005], [34.775, -4.154], [35.153, -4.245], [35.54, -4.275], [35.927, -4.245], [36.305, -4.154], [36.664, -4.005], [36.995, -3.802], [37.29, -3.55],
+        [37.542, -3.255], [37.745, -2.924], [37.894, -2.565], [37.985, -2.187]
+       ],
+       [
+        [38.015, 8.19], [37.985, 8.577], [37.894, 8.955], [37.745, 9.314], [37.542, 9.645], [37.29, 9.94], [36.995, 10.192], [36.664, 10.395], [36.305, 10.544],
+        [35.927, 10.635], [35.54, 10.665], [35.153, 10.635], [34.775, 10.544], [34.416, 10.395], [34.085, 10.192], [33.79, 9.94], [33.538, 9.645], [33.335, 9.314],
+        [33.186, 8.955], [33.095, 8.577], [33.065, 8.19], [33.095, 7.803], [33.186, 7.425], [33.335, 7.066], [33.538, 6.735], [33.79, 6.44], [34.085, 6.188], [34.416, 5.985],
+        [34.775, 5.836], [35.153, 5.745], [35.54, 5.715], [35.927, 5.745], [36.305, 5.836], [36.664, 5.985], [36.995, 6.188], [37.29, 6.44], [37.542, 6.735], [37.745, 7.066],
+        [37.894, 7.425], [37.985, 7.803]
+       ]
+      ],
+      "h": 0.2
+     }
+    ]
+   },
+   "material": "printed plastic film, self-adhesive",
+   "colour": "#55c2e9",
+   "finish": "semi-matt",
+   "detail": [
+    "light blue sheet with white index field and black band",
+    "Openings: one of 59.3 x 17.3 mm round hubs and key and four round holes of 5 mm for the lamps.",
+    "The full list of printed marks with places, sizes and colours is under printed.marks."
+   ],
+   "printed": {
+    "frame": "x and y in mm as on the unit, seen from the front of this sheet with the trapezoid toward you, x from the left edge of the case, y from the rear edge",
+    "marks": [
+     {"kind": "printed_box", "rect": [8.66, 7.15, 94.26, 45.05], "color": "#55c2e9", "corner_r": 1.3, "what": "blue ground, whole sheet"},
+     {
+      "kind": "printed_field",
+      "rect": [11.4, 10.35, 92.5, 20.3],
+      "color": "#fafafa",
+      "points": [[14.5, 10.35], [89.2, 10.35], [92.5, 13.45], [92.5, 20.3], [11.4, 20.3], [11.4, 13.55]],
+      "filled": true,
+      "what": "white index field, the two rear corners cut off"
+     },
+     {"kind": "printed_text", "text": "A", "rect": [16.5, 11.5, 19.4, 14.9], "size_mm": 3.4, "color": "#20201e", "font": "regular sans"},
+     {"kind": "brand_mark", "rect": [19.6, 11.4, 29.5, 15.0], "what": "slanted USB sign, blue", "note": "leave blank"},
+     {"kind": "printed_line", "rect": [16.4, 15.39, 87.55, 15.71], "color": "#55c2e9", "line_mm": 0.32, "points": [[16.4, 15.55], [87.55, 15.55]]},
+     {"kind": "printed_text", "text": "INDEX", "rect": [16.4, 16.25, 22.45, 17.85], "size_mm": 1.6, "color": "#20201e", "font": "medium sans"},
+     {"kind": "printed_text", "text": "POWER", "rect": [13.4, 27.2, 18.95, 28.3], "size_mm": 1.1, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "USB", "rect": [14.5, 37.2, 17.7, 38.3], "size_mm": 1.1, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "REC", "rect": [85.55, 27.05, 88.6, 28.15], "size_mm": 1.1, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "SIGNAL/PEAK", "rect": [81.4, 37.15, 92.6, 38.25], "size_mm": 1.1, "color": "#fafafa", "font": "bold sans"},
+     {
+      "kind": "printed_box",
+      "rect": [8.66, 38.8, 94.26, 43.7],
+      "color": "#20201e",
+      "corner_r": 0.02,
+      "what": "black band from edge to edge; a blue strip stays in front of it"
+     },
+     {"kind": "brand_mark", "rect": [22.6, 39.85, 40.0, 42.55], "what": "maker's mark, white on black", "note": "leave blank"},
+     {"kind": "printed_text", "text": "TAPE", "rect": [42.3, 39.85, 53.2, 42.5], "size_mm": 2.65, "color": "#55c2e9", "font": "heavy sans"},
+     {
+      "kind": "printed_path",
+      "rect": [72.1, 39.2, 87.96, 42.95],
+      "color": "#55c2e9",
+      "points": [[76.8, 42.95], [72.1, 42.95], [74.28, 39.2], [87.96, 39.2], [86.78, 41.29]],
+      "line_mm": 0.27,
+      "what": "slanted frame round the words, open at the lower right"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Compact",
+      "rect": [74.76, 39.77, 85.45, 41.81],
+      "size_mm": 2.04,
+      "color": "#55c2e9",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Mixtape",
+      "rect": [76.94, 41.96, 86.92, 43.9],
+      "size_mm": 1.94,
+      "color": "#55c2e9",
+      "font": "heavy italic sans, first letter larger"
+     }
+    ]
+   },
+   "references": [
+    {
+     "source": "BLUE",
+     "url": "https://djworx.com/wp-content/uploads/2012/10/Reloop_Tape_Blau.jpg",
+     "shows": "artwork",
+     "found_on": "https://djworx.com/review-reloop-tape-audio-recorder/"
+    },
+    {
+     "source": "T_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_02-2048x1205.jpg",
+     "shows": "real sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "three sets belong to the unit"}
+   ],
+   "build": [
+    "Flat sheet with rounded corners, openings cut out.",
+    "Print from printed.marks: grounds first, then stripes, fields, lines, words.",
+    "Leave every brand_mark zone blank."
+   ],
+   "used_for": ["sheet_a_blue"]
+  },
+  {
+   "id": "sheet_b_blue",
+   "name": "Sheet B, blue C90",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 85.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "d": {"v": 37.9, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "white edge on the black case"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed sticker film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.3, "c": "photo", "src": "T_SHEET", "tol": 0.3, "how": "corner of the loose sheet"},
+    "hub_cut_w": {"v": 17.0, "c": "photo", "src": "AB3", "tol": 0.3, "how": "opening round the hub"},
+    "hub_cut_d": {"v": 17.0, "c": "photo", "src": "AB3", "tol": 0.3, "how": "opening round the hub"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "AB3",
+    "tol": 0.4,
+    "base": "floor of the label recess",
+    "solids": [
+     {
+      "xy": [
+       [-42.8, -17.65], [-42.756, -17.986], [-42.626, -18.3], [-42.419, -18.569], [-42.15, -18.776], [-41.836, -18.906], [-41.5, -18.95], [41.5, -18.95], [41.836, -18.906],
+       [42.15, -18.776], [42.419, -18.569], [42.626, -18.3], [42.756, -17.986], [42.8, -17.65], [42.8, 17.65], [42.756, 17.986], [42.626, 18.3], [42.419, 18.569],
+       [42.15, 18.776], [41.836, 18.906], [41.5, 18.95], [-41.5, 18.95], [-41.836, 18.906], [-42.15, 18.776], [-42.419, 18.569], [-42.626, 18.3], [-42.756, 17.986],
+       [-42.8, 17.65]
+      ],
+      "holes": [
+       [
+        [12.46, -9.8], [12.525, -10.292], [12.715, -10.75], [13.016, -11.144], [13.41, -11.445], [13.868, -11.635], [14.36, -11.7], [27.56, -11.7], [28.052, -11.635],
+        [28.51, -11.445], [28.904, -11.144], [29.205, -10.75], [29.395, -10.292], [29.46, -9.8], [29.46, 3.4], [29.395, 3.892], [29.205, 4.35], [28.904, 4.744],
+        [28.51, 5.045], [28.052, 5.235], [27.56, 5.3], [14.36, 5.3], [13.868, 5.235], [13.41, 5.045], [13.016, 4.744], [12.715, 4.35], [12.525, 3.892], [12.46, 3.4]
+       ],
+       [
+        [-29.53, -9.8], [-29.465, -10.292], [-29.275, -10.75], [-28.974, -11.144], [-28.58, -11.445], [-28.122, -11.635], [-27.63, -11.7], [-14.43, -11.7],
+        [-13.938, -11.635], [-13.48, -11.445], [-13.086, -11.144], [-12.785, -10.75], [-12.595, -10.292], [-12.53, -9.8], [-12.53, 3.4], [-12.595, 3.892], [-12.785, 4.35],
+        [-13.086, 4.744], [-13.48, 5.045], [-13.938, 5.235], [-14.43, 5.3], [-27.63, 5.3], [-28.122, 5.235], [-28.58, 5.045], [-28.974, 4.744], [-29.275, 4.35],
+        [-29.465, 3.892], [-29.53, 3.4]
+       ]
+      ],
+      "h": 0.2
+     }
+    ]
+   },
+   "material": "printed plastic film, self-adhesive",
+   "colour": "#95cbe5",
+   "finish": "semi-matt",
+   "detail": [
+    "light blue sheet with white index field and black band",
+    "Openings: two rounded squares for the hubs.",
+    "The outline in profile is turned by 180 degrees against the frame of the printed marks, because the piece lies upside down on the B side.",
+    "The full list of printed marks with places, sizes and colours is under printed.marks."
+   ],
+   "printed": {
+    "frame": "x and y in mm as on the unit, seen from the front of this sheet with the trapezoid toward you, x from the left edge of the case, y from the rear edge",
+    "marks": [
+     {"kind": "printed_box", "rect": [8.66, 7.15, 94.26, 45.05], "color": "#95cbe5", "corner_r": 1.3, "what": "blue ground, whole sheet"},
+     {
+      "kind": "printed_field",
+      "rect": [10.8, 9.9, 91.85, 20.05],
+      "color": "#fafafa",
+      "points": [[13.8, 9.9], [87.6, 9.9], [91.8, 13.1], [91.85, 20.05], [10.8, 20.05], [10.8, 13.1]],
+      "filled": true,
+      "what": "white index field, the two rear corners cut off"
+     },
+     {"kind": "printed_text", "text": "B", "rect": [15.85, 11.0, 18.25, 14.45], "size_mm": 3.45, "color": "#20201e", "font": "regular sans"},
+     {"kind": "printed_line", "rect": [15.9, 15.09, 87.0, 15.41], "color": "#95cbe5", "line_mm": 0.32, "points": [[15.9, 15.25], [87.0, 15.25]]},
+     {"kind": "printed_text", "text": "INDEX", "rect": [15.9, 15.85, 21.95, 17.45], "size_mm": 1.6, "color": "#20201e", "font": "medium sans"},
+     {"kind": "brand_mark", "rect": [10.85, 23.1, 20.8, 26.7], "what": "slanted USB sign, white", "note": "leave blank"},
+     {"kind": "printed_text", "text": "HI-FI", "rect": [12.5, 27.9, 19.4, 30.35], "size_mm": 2.45, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "brand_mark", "rect": [12.6, 31.25, 15.5, 35.55], "what": "crossed-out bin with bar, white, thin lines", "note": "leave blank"},
+     {"kind": "brand_mark", "rect": [16.4, 32.15, 19.45, 34.55], "what": "CE sign, white", "note": "leave blank"},
+     {"kind": "printed_text", "text": "C90", "rect": [45.55, 26.2, 57.6, 31.8], "size_mm": 5.6, "color": "#fafafa", "font": "medium sans"},
+     {"kind": "printed_text", "text": "LOW", "rect": [84.0, 26.5, 90.65, 29.0], "size_mm": 2.5, "color": "#fafafa", "font": "bold sans"},
+     {"kind": "printed_text", "text": "NOISE", "rect": [83.0, 29.4, 91.85, 31.8], "size_mm": 2.4, "color": "#fafafa", "font": "bold sans"},
+     {
+      "kind": "printed_box",
+      "rect": [8.66, 38.5, 94.26, 45.05],
+      "color": "#20201e",
+      "corner_r": 1.3,
+      "what": "black band, reaches the front edge of the sheet; its rear corners are square"
+     },
+     {"kind": "printed_box", "rect": [8.66, 38.5, 94.26, 41.0], "color": "#20201e", "corner_r": 0.02, "what": "rear part of the black band, square corners"},
+     {"kind": "brand_mark", "rect": [22.8, 39.35, 40.3, 42.1], "what": "maker's mark, white on black", "note": "leave blank"},
+     {"kind": "printed_text", "text": "TAPE", "rect": [42.6, 39.4, 53.5, 42.1], "size_mm": 2.7, "color": "#95cbe5", "font": "heavy sans"},
+     {
+      "kind": "printed_path",
+      "rect": [64.95, 39.35, 80.81, 43.1],
+      "color": "#fafafa",
+      "points": [[69.65, 43.1], [64.95, 43.1], [67.14, 39.35], [80.81, 39.35], [79.63, 41.44]],
+      "line_mm": 0.27,
+      "what": "slanted frame round the words, open at the lower right"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Compact",
+      "rect": [67.61, 39.92, 78.3, 41.96],
+      "size_mm": 2.04,
+      "color": "#fafafa",
+      "font": "heavy italic sans, first letter larger"
+     },
+     {
+      "kind": "printed_text",
+      "text": "Mixtape",
+      "rect": [69.8, 42.11, 79.77, 44.05],
+      "size_mm": 1.94,
+      "color": "#fafafa",
+      "font": "heavy italic sans, first letter larger"
+     }
+    ]
+   },
+   "references": [
+    {
+     "source": "AB3",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB3.jpg",
+     "shows": "artwork",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_02-2048x1205.jpg",
+     "shows": "real sheet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "three sets belong to the unit"}
+   ],
+   "build": [
+    "Flat sheet with rounded corners, openings cut out.",
+    "Print from printed.marks: grounds first, then stripes, fields, lines, words.",
+    "Leave every brand_mark zone blank."
+   ],
+   "used_for": ["sheet_b_blue"]
+  },
+  {
+   "id": "screw",
+   "name": "Case screw",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 3.28, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "head of the six screws"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "pan head of a self-tapping screw of about 2 mm"}
+   },
+   "dims": {
+    "cross": {"v": 2.46, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "width of the cross slot"},
+    "cross_w": {"v": 0.55, "c": "est", "src": null, "tol": 0.15, "how": "Phillips cross as seen in the photo"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": "TOP_D+TP",
+    "tol": 0.4,
+    "base": "seat of the head in the well",
+    "solids": [
+     {"rz": [[0, 0], [1.64, 0], [1.64, 0.7], [1.45, 1.2], [1.0, 1.5], [0, 1.6]]},
+     {"box": [2.46, 0.55, 1.2], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.55, 2.46, 1.2], "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "material": "steel, blackened",
+   "colour": "#1c1c1e",
+   "finish": "semi-gloss, the cross slot worn a little brighter",
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "six places, head and cross", "pdf_page": 1},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_TP.jpg",
+     "shows": "heads in their wells",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "screw in its well",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Pan head with Phillips cross.", "Seat it deep in the well; only the cross catches light from above."],
+   "unknown": ["thread and length"],
+   "used_for": ["screw_1", "screw_2", "screw_3", "screw_4", "screw_5", "screw_6"]
+  },
+  {
+   "id": "slide_lever",
+   "name": "Slide switch lever (PHN/LINE and 192/320)",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 1.51, "c": "drw", "src": "RIGHT_D", "tol": 0.08, "how": "278.0 to 298.2 px"},
+    "hgt": {"v": 1.5, "c": "drw", "src": "RIGHT_D", "tol": 0.08, "how": "75.5 to 95.6 px"},
+    "protrude": {"v": 1.0, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "stands out of the wall in the view from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 4.75, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "opening"},
+    "opening_h": {"v": 2.6, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "opening"},
+    "travel": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "the lever stands 1.0 mm in front of the middle of its opening; the other place is taken as far behind it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RIGHT_D+TOP_D",
+    "tol": 0.2,
+    "base": "the wall; the lever comes out of a slide switch about 2 mm behind it",
+    "solids": [{"box": [1.51, 1.5, 3.0], "bevel": 0.12, "r": 0.12, "at": [0, 0, -2.0]}]
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#29292b", "positions": ["front", "rear"]},
+   "material": "plastic",
+   "colour": "#29292b",
+   "finish": "matt, fine grain",
+   "detail": ["Two equal switches with two positions each: PHN and 192 toward the front, LINE and 320 toward the rear. Behind the opening the black body of the switch is seen."],
+   "motion": {
+    "kind": "slide",
+    "axis": "x",
+    "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "the lever stands 1.0 mm in front of the middle of its opening; the other place is taken as far behind it"}
+   },
+   "references": [
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "openings and levers", "pdf_page": 1},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_BA.jpg",
+     "shows": "close view from the end",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB1.jpg",
+     "shows": "levers from the side",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_END",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_07_korr-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Small square lever with a fine grain on its end.", "Cut the opening in the wall; the slide switch behind it is black."],
+   "used_for": ["right.input", "right.rate"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.2, "c": "photo", "src": "FR", "tol": 0.2, "how": "over the bent side lips: 952 to 1281 px at 23 px per mm"},
+    "hgt": {"v": 7.1, "c": "photo", "src": "FR", "tol": 0.2, "how": "over the upper and lower lip"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "the lips end level with the wall in the angled photos"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.7, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "opening in the case, corners cut at 45 degrees by 1.1 mm"},
+    "opening_h": {"v": 7.3, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "opening in the case"},
+    "mouth_w": {"v": 12.6, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "inside the shell, x 29.6 to 42.4 less the wall"},
+    "mouth_h": {"v": 5.2, "c": "drw", "src": "FRONT_D", "tol": 0.3, "how": "inside the shell"},
+    "tongue_w": {"v": 11.1, "c": "photo", "src": "FR", "tol": 0.2, "how": "white contact block"},
+    "tongue_h": {"v": 1.9, "c": "photo", "src": "FR", "tol": 0.2, "how": "white contact block"},
+    "lip_w": {"v": 11.3, "c": "photo", "src": "FR", "tol": 0.2, "how": "upper and lower lip"},
+    "side_lip_h": {"v": 3.9, "c": "photo", "src": "FR", "tol": 0.2, "how": "left and right lip"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FR+FRONT_D",
+    "tol": 0.3,
+    "base": "the wall; the socket reaches 12 mm into the case; own y down",
+    "solids": [
+     {"box": [14.6, 7.2, 0.4], "at": [0, 0, -13.0], "colour": "#08080a"},
+     {
+      "xy": [
+       [6.6, 2.4], [6.583, 2.529], [6.533, 2.65], [6.454, 2.754], [6.35, 2.833], [6.229, 2.883], [6.1, 2.9], [-6.1, 2.9], [-6.229, 2.883], [-6.35, 2.833], [-6.454, 2.754],
+       [-6.533, 2.65], [-6.583, 2.529], [-6.6, 2.4], [-6.6, -2.4], [-6.583, -2.529], [-6.533, -2.65], [-6.454, -2.754], [-6.35, -2.833], [-6.229, -2.883], [-6.1, -2.9],
+       [6.1, -2.9], [6.229, -2.883], [6.35, -2.833], [6.454, -2.754], [6.533, -2.65], [6.583, -2.529], [6.6, -2.4]
+      ],
+      "holes": [
+       [
+        [6.3, 2.2], [6.286, 2.304], [6.246, 2.4], [6.183, 2.483], [6.1, 2.546], [6.004, 2.586], [5.9, 2.6], [-5.9, 2.6], [-6.004, 2.586], [-6.1, 2.546], [-6.183, 2.483],
+        [-6.246, 2.4], [-6.286, 2.304], [-6.3, 2.2], [-6.3, -2.2], [-6.286, -2.304], [-6.246, -2.4], [-6.183, -2.483], [-6.1, -2.546], [-6.004, -2.586], [-5.9, -2.6],
+        [5.9, -2.6], [6.004, -2.586], [6.1, -2.546], [6.183, -2.483], [6.246, -2.4], [6.286, -2.304], [6.3, -2.2]
+       ]
+      ],
+      "h": 12.1,
+      "at": [0, 0, -12.6],
+      "colour": "#c4c2bd",
+      "metal": true
+     },
+     {"box": [11.3, 0.9, 0.45], "bevel": 0.1, "at": [0, -3.1, -0.6], "colour": "#cfcdc8", "metal": true},
+     {"box": [11.3, 0.9, 0.45], "bevel": 0.1, "at": [0, 3.1, -0.6], "colour": "#cfcdc8", "metal": true},
+     {"box": [0.9, 3.9, 0.45], "bevel": 0.1, "at": [-6.65, -0.1, -0.6], "colour": "#cfcdc8", "metal": true},
+     {"box": [0.9, 3.9, 0.45], "bevel": 0.1, "at": [6.65, -0.1, -0.6], "colour": "#cfcdc8", "metal": true},
+     {"box": [11.1, 1.9, 9.6], "bevel": 0.3, "at": [0, -1.1, -11.0], "colour": "#f1f0ec"},
+     {"box": [1.1, 0.12, 7.0], "at": [-3.5, -0.1, -9.5], "colour": "#b99b5a", "metal": true},
+     {"box": [1.1, 0.12, 7.0], "at": [-1.0, -0.1, -9.5], "colour": "#b99b5a", "metal": true},
+     {"box": [1.1, 0.12, 7.0], "at": [1.0, -0.1, -9.5], "colour": "#b99b5a", "metal": true},
+     {"box": [1.1, 0.12, 7.0], "at": [3.5, -0.1, -9.5], "colour": "#b99b5a", "metal": true},
+     {"box": [1.5, 0.15, 3.0], "at": [-3.0, 2.4, -4.0], "colour": "#a99a80", "metal": true},
+     {"box": [1.5, 0.15, 3.0], "at": [3.0, 2.4, -4.0], "colour": "#a99a80", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell, white contact block",
+   "colour": "#cfcdc8",
+   "finish": "bright metal, white plastic",
+   "detail": [
+    "Shell with four lips bent outward; the lower one has the seam of the folded sheet in its middle. The opening of the case round it is black with slanted corners.",
+    "The white contact block is in the upper half (A side up), its four contacts look down."
+   ],
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_FR.jpg",
+     "shows": "straight close view",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "opening, shell, contacts", "pdf_page": 1},
+    {
+     "source": "W_USB",
+     "url": "https://djworx.com/wp-content/uploads/2013/05/reloop-tape_11.jpg",
+     "shows": "close-up of a real unit",
+     "found_on": "https://djworx.com/review-reloop-tape-audio-recorder/"
+    },
+    {
+     "source": "T_STICK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_13-2048x1205.jpg",
+     "shows": "with a stick in it",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": [
+    "Cut the opening through the wall across the parting line, corners slanted.",
+    "Metal tube with four lips, open to the front.",
+    "White contact block in the upper half with four contacts on its lower side."
+   ],
+   "standard_part": "usb_a_receptacle",
+   "used_for": ["front.usb"]
+  },
+  {
+   "id": "gnd_plate",
+   "name": "Ground terminal plate",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.48, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "512.2 to 625.8 px"},
+    "hgt": {"v": 7.03, "c": "drw", "src": "RIGHT_D", "tol": 0.1, "how": "68.7 to 162.8 px"},
+    "protrude": {"v": 0.47, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "stands out of the wall in the view from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.05, "c": "drw", "src": "RIGHT_D", "tol": 0.15, "how": "dark frame round the plate"},
+    "opening_h": {"v": 7.5, "c": "drw", "src": "RIGHT_D", "tol": 0.2, "how": "dark frame round the plate"},
+    "bend_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "round left and right edge in the photos"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RIGHT_D+TOP_D",
+    "tol": 0.2,
+    "base": "the wall",
+    "solids": [
+     {
+      "pts": [[-4.24, -2.5], [4.24, -2.5], [4.24, -0.15], [4.05, 0.28], [3.6, 0.47], [-3.6, 0.47], [-4.05, 0.28], [-4.24, -0.15]],
+      "d": 7.03,
+      "colour": "#c2c1bc",
+      "metal": true
+     }
+    ]
+   },
+   "material": "steel sheet, nickel-plated",
+   "colour": "#c2c1bc",
+   "finish": "metal, brushed from top to bottom",
+   "detail": ["A sheet metal clip whose front and rear edges are bent back into the case."],
+   "references": [
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "size and place", "pdf_page": 1},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_BA.jpg",
+     "shows": "from the end",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB1.jpg",
+     "shows": "bent edges",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_GND",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_10-2048x1205.jpg",
+     "shows": "with the cable lug under the screw",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Square plate with rounded left and right edge, let into its opening with a dark gap of about 0.3 mm."],
+   "unknown": ["how it is held inside"],
+   "used_for": ["gnd_plate"]
+  },
+  {
+   "id": "gnd_screw",
+   "name": "Ground screw GND",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.9, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "522.6 to 615.3 px in two views"},
+    "h": {"v": 3.03, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "plate to the top of the dome: 1399.4 to 1440 px"}
+   },
+   "dims": {
+    "rim_h": {"v": 1.6, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "straight knurled rim"},
+    "dome_h": {"v": 1.43, "c": "drw", "src": "TOP_D", "tol": 0.15, "how": "dome above the rim"},
+    "slot_w": {"v": 1.7, "c": "photo", "src": "BA", "tol": 0.3, "how": "between its two bright edges"},
+    "slot_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "the slot reaches down to about the rim in the view from above"},
+    "teeth": {"v": 40.0, "c": "est", "src": null, "tol": 4, "how": "counted on the visible half in the close photo: about 20"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP_D+BA",
+    "tol": 0.2,
+    "base": "the plate",
+    "solids": [
+     {"cyl": [3.6, 3.0], "at": [0, 0, -2.9], "colour": "#a9a8a3", "metal": true},
+     {
+      "xy": [
+       [3.18, 0.0], [3.439, 0.271], [3.141, 0.497], [3.355, 0.805], [3.024, 0.983], [3.187, 1.32], [2.833, 1.444], [2.942, 1.803], [2.573, 1.869], [2.623, 2.241],
+       [2.249, 2.249], [2.241, 2.623], [1.869, 2.573], [1.803, 2.942], [1.444, 2.833], [1.32, 3.187], [0.983, 3.024], [0.805, 3.355], [0.497, 3.141], [0.271, 3.439],
+       [0.0, 3.18], [-0.271, 3.439], [-0.497, 3.141], [-0.805, 3.355], [-0.983, 3.024], [-1.32, 3.187], [-1.444, 2.833], [-1.803, 2.942], [-1.869, 2.573], [-2.241, 2.623],
+       [-2.249, 2.249], [-2.623, 2.241], [-2.573, 1.869], [-2.942, 1.803], [-2.833, 1.444], [-3.187, 1.32], [-3.024, 0.983], [-3.355, 0.805], [-3.141, 0.497],
+       [-3.439, 0.271], [-3.18, 0.0], [-3.439, -0.271], [-3.141, -0.497], [-3.355, -0.805], [-3.024, -0.983], [-3.187, -1.32], [-2.833, -1.444], [-2.942, -1.803],
+       [-2.573, -1.869], [-2.623, -2.241], [-2.249, -2.249], [-2.241, -2.623], [-1.869, -2.573], [-1.803, -2.942], [-1.444, -2.833], [-1.32, -3.187], [-0.983, -3.024],
+       [-0.805, -3.355], [-0.497, -3.141], [-0.271, -3.439], [-0.0, -3.18], [0.271, -3.439], [0.497, -3.141], [0.805, -3.355], [0.983, -3.024], [1.32, -3.187],
+       [1.444, -2.833], [1.803, -2.942], [1.869, -2.573], [2.241, -2.623], [2.249, -2.249], [2.623, -2.241], [2.573, -1.869], [2.942, -1.803], [2.833, -1.444],
+       [3.187, -1.32], [3.024, -0.983], [3.355, -0.805], [3.141, -0.497], [3.439, -0.271]
+      ],
+      "h": 1.45,
+      "at": [0, 0, 0.1],
+      "metal": true
+     },
+     {"rz": [[0, 0.05], [3.0, 0.05], [3.0, 1.5], [3.22, 1.6], [3.05, 1.95], [2.65, 2.35], [2.0, 2.72], [1.1, 2.96], [0, 3.03]], "metal": true},
+     {"box": [1.7, 9, 3], "at": [0, 0, 1.55], "cut": true}
+    ]
+   },
+   "material": "steel, nickel-plated",
+   "colour": "#d2d1cd",
+   "finish": "polished, mirror-like dome",
+   "motion": {"kind": "rotate", "axis": "x", "note": "turned by hand or with a coin"},
+   "references": [
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "side outline", "pdf_page": 1},
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "round head and slot", "pdf_page": 1},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_BA.jpg",
+     "shows": "close view, slot and teeth",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_GND",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_10-2048x1205.jpg",
+     "shows": "in use",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": [
+    "Knurled disc 6.9 mm, 1.6 mm high, with a dome of 1.4 mm.",
+    "One straight slot across it, 1.7 mm wide, down to the rim.",
+    "Its angle differs from photo to photo; in the studio photo it leans about 30 degrees from upright."
+   ],
+   "unknown": ["thread"],
+   "used_for": ["gnd_screw"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm stereo socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.0, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "797.1 to 864.1 px"},
+    "h": {"v": 0.5, "c": "drw", "src": "TOP_D", "tol": 0.1, "how": "ring stands out of the front wall"}
+   },
+   "dims": {
+    "ring_inner": {"v": 4.0, "c": "drw", "src": "FRONT_D", "tol": 0.15, "how": "inner edge of the bevel"},
+    "bore": {"v": 3.5, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "807.1 to 853.8 px"},
+    "opening_dia": {"v": 5.25, "c": "drw", "src": "FRONT_D", "tol": 0.2, "how": "dark line round the ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "FRONT_D+TOP_D",
+    "tol": 0.15,
+    "base": "the wall; the tube reaches 10 mm into the case",
+    "solids": [{"rz": [[1.75, -10], [2.5, -10], [2.5, 0.4], [2.35, 0.5], [2.0, 0.5], [1.75, 0.3], [1.75, -10]]}, {"cyl": [3.6, 0.5], "at": [0, 0, -10.5], "colour": "#020202"}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic nose",
+   "colour": "#1c1c1e",
+   "finish": "satin",
+   "references": [
+    {"source": "FRONT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "ring and bore", "pdf_page": 1},
+    {"source": "TOP_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "stands 0.5 out", "pdf_page": 1},
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_FR.jpg",
+     "shows": "straight photo",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_09a_korr-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "T_PLUG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_12-2048x1205.jpg",
+     "shows": "with the plug in",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Ring 5.0 mm outside, 3.5 mm bore, front edge bevelled.", "Bore dark, contacts deep inside."],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["front.thru", "front.input"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC IN socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.15, "c": "drw", "src": "RIGHT_D", "tol": 0.2, "how": "black ring: 112.4 to 169.5 px, less its dark gap"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.15, "how": "about level with the wall in the angled photos"}
+   },
+   "dims": {
+    "bore": {"v": 2.9, "c": "photo", "src": "BA", "tol": 0.3, "how": "70 px at 23.7 px per mm; the manual's view shows 2.5 white"},
+    "pin_dia": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "thin bright pin in the bore"},
+    "opening_dia": {"v": 4.25, "c": "drw", "src": "RIGHT_D", "tol": 0.2, "how": "outer edge of the dark ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RIGHT_D+BA",
+    "tol": 0.25,
+    "base": "the wall; the socket reaches 9 mm into the case",
+    "solids": [
+     {"rz": [[1.45, -9], [2.07, -9], [2.07, 0.02], [1.98, 0.1], [1.6, 0.1], [1.45, -0.05], [1.45, -9]]},
+     {"cyl": [3.0, 0.5], "at": [0, 0, -9.4], "colour": "#040405"},
+     {"cyl": [0.7, 7.5], "bevel": 0.2, "at": [0, 0, -9.0], "colour": "#b9b7b0", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc_barrel"},
+   "material": "black plastic, metal pin",
+   "colour": "#202022",
+   "finish": "satin",
+   "references": [
+    {"source": "RIGHT_D", "url": "https://www.fullcompass.com/common/files/18245-TAPEInstructionManual.pdf", "shows": "place and ring", "pdf_page": 1},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/7/227739_Reloop_BA.jpg",
+     "shows": "bore and pin",
+     "found_on": "https://www.reloop.com/reloop-tape"
+    },
+    {
+     "source": "T_END",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_07_korr-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "T_GND",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_10-2048x1205.jpg",
+     "shows": "with the plug in",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    }
+   ],
+   "build": ["Black ring in a round hole across the parting line, bore 2.9 mm, bright pin about 1.5 mm behind the wall."],
+   "unknown": ["exact plug size: the manual only says DC 5 V, 1 A"],
+   "standard_part": "dc_barrel",
+   "used_for": ["right.dc_in"]
+  },
+  {
+   "id": "rec_cable",
+   "name": "Recording cable, RCA to 3.5 mm stereo plug with ground wire",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 3.0, "c": "est", "src": null, "tol": 0.7, "how": "usual twin audio cable"}},
+   "dims": {"length": {"v": 1500.0, "c": "est", "src": null, "tol": 500, "how": "coil in the picture of the box contents"}},
+   "profile": {"kind": "path", "path": [[0, -40, 1.5], [0, 0, 1.5], [0, 40, 1.5]], "dia": 3.0, "c": "est", "src": "T_BOX", "tol": 1.0},
+   "material": "black cable, moulded plugs",
+   "colour": "#141416",
+   "finish": "matt",
+   "detail": ["Two phono plugs, red and white, and a thin black wire with a bright fork lug at one end; one 3.5 mm stereo plug and the same ground wire with lug at the other."],
+   "references": [
+    {
+     "source": "T_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_02-2048x1205.jpg",
+     "shows": "box contents",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "T_GND",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_10-2048x1205.jpg",
+     "shows": "plug and lug close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "supplied"}
+   ],
+   "build": ["Twin cable with two phono plugs and one 3.5 mm plug, ground wire beside it with a fork lug."],
+   "used_for": ["rec_cable"]
+  },
+  {
+   "id": "mains_adapter",
+   "name": "Mains adapter 5 V 1 A with three plug heads",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 60.0, "c": "est", "src": null, "tol": 8, "how": "beside the 103 mm unit in the picture of the box contents"},
+    "d": {"v": 45.0, "c": "est", "src": null, "tol": 8, "how": "as above"},
+    "h": {"v": 35.0, "c": "est", "src": null, "tol": 10, "how": "as above"}
+   },
+   "profile": {"kind": "solids", "c": "est", "src": "T_BOX", "tol": 8.0, "base": "the desk", "solids": [{"inset": [[1.5, 0], [0, 3], [0, 32], [1.5, 35]], "w": 60, "d": 45, "r": 4}]},
+   "material": "black plastic, printed type plate",
+   "colour": "#18181a",
+   "finish": "satin",
+   "detail": [
+    "Block with a sliding seat for a European, a British or an American plug head and a thin cable with a small round DC plug. No name plate is described: keep it blank."
+   ],
+   "references": [
+    {
+     "source": "T_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_02-2048x1205.jpg",
+     "shows": "adapter and three plug heads",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {
+     "source": "T_GND",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/03/Reloop_Tape_10-2048x1205.jpg",
+     "shows": "its plug in the unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-tape-test/"
+    },
+    {"source": "PAGE", "url": "https://www.reloop.com/reloop-tape", "shows": "supplied"}
+   ],
+   "build": ["Rounded block, seat for the plug head at one end, cable with DC plug. Only a rough stand-in: it was never photographed on its own."],
+   "unknown": ["true size of the adapter and its plug heads"],
+   "used_for": ["mains_adapter"]
+  }
+ ]
+}

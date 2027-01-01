@@ -1,0 +1,3033 @@
+{
+ "schema": "parts/2.0",
+ "id": "stanton-scs-4dj",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_case",
+   "name": "Upper case: raised lip round the whole unit",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 442.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 278.5, "c": "photo", "src": "TOP", "tol": 0.25, "how": "with the bulge"},
+    "h": {"v": 30.5, "c": "photo", "src": "M19", "tol": 0.4, "how": "seam to the top face"}
+   },
+   "dims": {
+    "wall": {"v": 3.2, "c": "est", "src": null, "tol": 1.0, "how": "usual for a moulded case; the inside cannot be seen"},
+    "side_chamfer": [{"v": 5.7, "c": "photo", "src": "M19", "tol": 0.3, "how": "run"}, {"v": 5.9, "c": "photo", "src": "M19", "tol": 0.3, "how": "drop"}],
+    "front_and_rear_bevel": [{"v": 4.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "run"}, {"v": 2.7, "c": "photo", "src": "M19", "tol": 0.3, "how": "drop"}],
+    "corner_cut": {"v": 4.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "plan, all four corners"},
+    "bulge_x": [{"v": 146.0, "c": "photo", "src": "TOP", "tol": 1.0}, {"v": 296.0, "c": "photo", "src": "TOP", "tol": 1.0}],
+    "front_opening_z": {"v": 37.2, "c": "photo", "src": "M19", "tol": 0.25},
+    "rear_opening_z": {"v": 40.9, "c": "photo", "src": "M19", "tol": 0.25}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "shell, heights from the seam 23.6 above the desk",
+    "c": "photo",
+    "src": "M19+TOP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "xy": [[-217.0, -136.15], [217.0, -136.15], [221.0, -132.15], [221.0, 132.15], [217.0, 136.15], [-217.0, 136.15], [-221.0, 132.15], [-221.0, -132.15]],
+      "h": 30.5,
+      "within": [
+       {"pts": [[-221.0, 0], [-219.7, 24.6], [-214.0, 30.5], [214.0, 30.5], [219.7, 24.6], [221.0, 0]], "d": 700},
+       {"pts": [[-136.15, 0], [-136.15, 27.8], [-131.65, 30.5], [131.55, 30.5], [136.15, 27.8], [136.15, 0]], "d": 700, "turn": 90}
+      ]
+     },
+     {
+      "xy": [
+       [-75.0, 118.85], [-75.0, 136.15], [-71.0, 136.65], [-68.0, 138.05], [-65.0, 140.05], [-62.0, 141.55], [-59.0, 142.15], [-55.0, 142.35], [55.0, 142.35], [59.0, 142.15],
+       [62.0, 141.55], [65.0, 140.05], [68.0, 138.05], [71.0, 136.65], [75.0, 136.15], [75.0, 118.85]
+      ],
+      "h": 30.5,
+      "within": [{"pts": [[63.85, 0], [63.85, 30.5], [137.65, 30.5], [142.35, 27.8], [142.35, 0]], "d": 700, "turn": 90}]
+     },
+     {"box": [435.6, 253.3, 23], "r": 0, "at": [0.0, 0.7, -1], "cut": true},
+     {"box": [424.8, 253.3, 29.4], "r": 0, "at": [0.0, 0.7, -1], "cut": true},
+     {"box": [424, 8.4, 2.5], "r": 0, "at": [0.0, -129.95, 17.3]},
+     {"box": [424, 7.9, 11.1], "r": 0, "at": [0.0, -129.7, 17.3]},
+     {
+      "pts": [[-208.8, 17.3], [208.9, 17.3], [208.9, -0.6], [204.4, -0.6], [203.9, -11.3], [-203.9, -11.3], [-204.4, -0.6], [-208.8, -0.6]],
+      "d": 13,
+      "at": [0, -131.65, 0],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-75.0, 121.85], [-75.0, 133.25], [-71.0, 133.91], [-68.0, 135.76], [-65.0, 138.41], [-62.0, 140.39], [-59.0, 141.19], [-55.0, 141.45], [55.0, 141.45], [59.0, 141.19],
+       [62.0, 140.39], [65.0, 138.41], [68.0, 135.76], [71.0, 133.91], [75.0, 133.25], [75.0, 121.85]
+      ],
+      "h": 13.6,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-208.1, 13.6], [208.1, 13.6], [208.1, 0.0], [205.0, 0.0], [204.2, -12.7], [91.0, -12.7], [82.0, -12.1], [73.0, -9.7], [66.0, -6.6], [61.0, -5.4], [56.0, -5.2],
+       [-56.0, -5.2], [-61.0, -5.4], [-66.0, -6.6], [-73.0, -9.7], [-82.0, -12.1], [-91.0, -12.7], [-204.2, -12.7], [-205.0, 0.0], [-208.1, 0.0]
+      ],
+      "d": 23,
+      "at": [0, 137.35, 0],
+      "cut": true
+     },
+     {"box": [147.2, 67, 22.7], "r": 0, "at": [0.0, -105.65, 17.3], "cut": true},
+     {"box": [140.3, 263.0, 11.6], "r": 0, "at": [-143.85, -0.05, 28.4], "cut": true},
+     {"box": [140.3, 263.0, 11.6], "r": 0, "at": [143.85, -0.05, 28.4], "cut": true},
+     {"box": [145.6, 204.6, 11.6], "r": 0, "at": [0.0, 29.15, 28.4], "cut": true},
+     {
+      "xy": [
+       [-75.0, 118.85], [-75.0, 131.35], [-71.0, 131.85], [-68.0, 133.25], [-65.0, 135.25], [-62.0, 136.75], [-59.0, 137.35], [-55.0, 137.55], [55.0, 137.55], [59.0, 137.35],
+       [62.0, 136.75], [65.0, 135.25], [68.0, 133.25], [71.0, 131.85], [75.0, 131.35], [75.0, 118.85]
+      ],
+      "h": 12,
+      "at": [0, 0, 28.4],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS plastic (est)",
+   "colour": "#1b1b1c",
+   "finish": "matt, fine grain",
+   "detail": [
+    "The end walls lean in a little toward the top (1.3 mm), then a chamfer of 5.7 x 5.9 mm runs to the top face.",
+    "Front and rear edges have a flat bevel of 4.6 x 2.7 mm.",
+    "The mixer part swells out by 6.2 mm at the front in a soft S-curve on both sides; the bevel follows it.",
+    "Front and rear walls end above the socket panels: the panels lie behind the lip, 2.9 mm deep in front (0.9 on the bulge) and 7.6 mm deep at the rear.",
+    "At both ends of each panel the lip runs down as a cheek 12 to 13 mm wide."
+   ],
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight front and rear",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "bulge, bevel and left end",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "rear edge and right end wall",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": [
+    "Pull the plan outline up and cut it to the front and the end outline.",
+    "Add the bulge with its S-curves.",
+    "Hollow it from below.",
+    "Cut the openings for the front and rear panels, the gap for the screen block and the three fields of the top."
+   ],
+   "unknown": ["wall thickness", "inner ribs and screw posts"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Lower case with the stepped foot",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 442.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 278.0, "c": "photo", "src": "HERO+SIDE+M01+M19", "tol": 1.0, "how": "with the strip under the bulge: its lower edge read level from the front and from above"},
+    "h": {"v": 21.5, "c": "photo", "src": "M19", "tol": 0.4, "how": "floor to the seam"}
+   },
+   "dims": {
+    "wall": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "usual for a moulded case"},
+    "lip_bottom_z": {"v": 17.5, "c": "photo", "src": "M19", "tol": 0.3},
+    "foot_step_in": {"v": 12.7, "c": "photo", "src": "M19", "tol": 0.4, "how": "the part below the lip stands back by this much at both ends"},
+    "floor_z": {"v": 2.1, "c": "photo", "src": "M19", "tol": 0.3},
+    "strip_h": {"v": 4.3, "c": "photo", "src": "M19", "tol": 0.4, "how": "upright strip under the front panel"},
+    "bay_opening": [
+     {"v": 237.0, "c": "photo", "src": "UNDER", "tol": 8, "how": "left edge measured at 89.5 from the end of the floor; the right edge taken as its mirror image"},
+     {"v": 130.0, "c": "est", "src": null, "tol": 15, "how": "only 120 mm of the depth can be seen"}
+    ],
+    "screw_hole_dia": {"v": 7.0, "c": "photo", "src": "UNDER", "tol": 1.0}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "tray, heights from its floor 2.1 above the desk",
+    "c": "photo",
+    "src": "M19+UNDER",
+    "tol": 1.0,
+    "solids": [
+     {
+      "xy": [[-217.0, -136.15], [217.0, -136.15], [221.0, -132.15], [221.0, 132.15], [217.0, 136.15], [-217.0, 136.15], [-221.0, 132.15], [-221.0, -132.15]],
+      "h": 6.1,
+      "at": [0, 0, 15.4],
+      "within": [{"pts": [[-217.6, 15.4], [-219.8, 18.2], [-221.0, 21.5], [221.0, 21.5], [219.8, 18.2], [217.6, 15.4]], "d": 700}]
+     },
+     {"box": [416.6, 285, 16], "r": 0, "at": [0.0, 1.35, 14], "cut": true},
+     {
+      "side": [[-127.55, 0], [-129.05, 1.6], [-129.05, 10.2], [-126.55, 10.2], [-126.55, 21.5], [131.15, 21.5], [131.15, 8.8], [133.45, 8.8], [133.45, 4.5], [128.65, 0]],
+      "w": 416.4
+     },
+     {"side": [[118.85, -1], [123.85, -1], [132.85, 9.0], [132.85, 16.3], [142.25, 16.3], [142.25, -1]], "w": 182, "cut": true},
+     {
+      "xy": [
+       [-75.0, 113.85], [-75.0, 133.25], [-71.0, 133.94], [-68.0, 135.89], [-65.0, 138.66], [-62.0, 140.74], [-59.0, 141.57], [-55.0, 141.85], [55.0, 141.85], [59.0, 141.57],
+       [62.0, 140.74], [65.0, 138.66], [68.0, 135.89], [71.0, 133.94], [75.0, 133.25], [75.0, 113.85]
+      ],
+      "h": 30,
+      "at": [0, 0, -2],
+      "within": [
+       {
+        "pts": [
+         [-101.0, 8.8], [-91.0, 8.8], [-82.0, 9.4], [-73.0, 11.8], [-66.0, 14.9], [-61.0, 16.1], [-56.0, 16.3], [56.0, 16.3], [61.0, 16.1], [66.0, 14.9], [73.0, 11.8],
+         [82.0, 9.4], [91.0, 8.8], [101.0, 8.8], [91.0, 4.5], [82.0, 5.1], [73.0, 7.5], [66.0, 10.5], [61.0, 11.7], [56.0, 11.9], [-56.0, 11.9], [-61.0, 11.7], [-66.0, 10.5],
+         [-73.0, 7.5], [-82.0, 5.1], [-91.0, 4.5], [-101.0, 4.5]
+        ],
+        "d": 700
+       }
+      ]
+     },
+     {
+      "xy": [[-101.0, 113.85], [-74.5, 113.85], [-74.5, 133.25], [-101.0, 133.25]],
+      "h": 30,
+      "at": [0, 0, -2],
+      "within": [
+       {
+        "pts": [
+         [-101.0, 8.8], [-91.0, 8.8], [-82.0, 9.4], [-73.0, 11.8], [-66.0, 14.9], [-61.0, 16.1], [-56.0, 16.3], [56.0, 16.3], [61.0, 16.1], [66.0, 14.9], [73.0, 11.8],
+         [82.0, 9.4], [91.0, 8.8], [101.0, 8.8], [91.0, 4.5], [82.0, 5.1], [73.0, 7.5], [66.0, 10.5], [61.0, 11.7], [56.0, 11.9], [-56.0, 11.9], [-61.0, 11.7], [-66.0, 10.5],
+         [-73.0, 7.5], [-82.0, 5.1], [-91.0, 4.5], [-101.0, 4.5]
+        ],
+        "d": 700
+       }
+      ]
+     },
+     {
+      "xy": [[74.5, 113.85], [101.0, 113.85], [101.0, 133.25], [74.5, 133.25]],
+      "h": 30,
+      "at": [0, 0, -2],
+      "within": [
+       {
+        "pts": [
+         [-101.0, 8.8], [-91.0, 8.8], [-82.0, 9.4], [-73.0, 11.8], [-66.0, 14.9], [-61.0, 16.1], [-56.0, 16.3], [56.0, 16.3], [61.0, 16.1], [66.0, 14.9], [73.0, 11.8],
+         [82.0, 9.4], [91.0, 8.8], [101.0, 8.8], [91.0, 4.5], [82.0, 5.1], [73.0, 7.5], [66.0, 10.5], [61.0, 11.7], [56.0, 11.9], [-56.0, 11.9], [-61.0, 11.7], [-66.0, 10.5],
+         [-73.0, 7.5], [-82.0, 5.1], [-91.0, 4.5], [-101.0, 4.5]
+        ],
+        "d": 700
+       }
+      ]
+     },
+     {"side": [[113.85, 1.4], [125.85, 1.4], [138.35, 12.2], [138.15, 13.6], [113.85, 15.1]], "w": 118, "at": [0.0, 0, 0]},
+     {"side": [[113.85, 1.4], [126.25, 1.4], [135.85, 11.2], [135.65, 12.6], [113.85, 14.1]], "w": 7.5, "at": [-62.5, 0, 0]},
+     {"side": [[113.85, 1.4], [126.25, 1.4], [135.85, 11.2], [135.65, 12.6], [113.85, 14.1]], "w": 7.5, "at": [62.5, 0, 0]},
+     {"side": [[113.85, 1.4], [126.85, 1.4], [133.05, 8.2], [132.85, 9.6], [113.85, 11.1]], "w": 8, "at": [-70.0, 0, 0]},
+     {"side": [[113.85, 1.4], [126.85, 1.4], [133.05, 8.2], [132.85, 9.6], [113.85, 11.1]], "w": 8, "at": [70.0, 0, 0]},
+     {"side": [[113.85, 1.4], [127.85, 1.4], [132.75, 6.2], [132.55, 7.6], [113.85, 9.1]], "w": 9.5, "at": [-78.5, 0, 0]},
+     {"side": [[113.85, 1.4], [127.85, 1.4], [132.75, 6.2], [132.55, 7.6], [113.85, 9.1]], "w": 9.5, "at": [78.5, 0, 0]},
+     {"side": [[113.85, 1.4], [128.45, 1.4], [132.75, 5.1], [132.55, 6.5], [113.85, 8.0]], "w": 9, "at": [-87.0, 0, 0]},
+     {"side": [[113.85, 1.4], [128.45, 1.4], [132.75, 5.1], [132.55, 6.5], [113.85, 8.0]], "w": 9, "at": [87.0, 0, 0]},
+     {"box": [411.0, 247.5, 37.5], "r": 0, "at": [0.0, -1.9, 2.5], "cut": true},
+     {"box": [237.0, 130.0, 42], "r": 6, "at": [0.0, 7.85, -2], "cut": true},
+     {"cyl": [7.0, 12], "at": [50.5, -96.65, -1], "cut": true},
+     {"cyl": [7.0, 12], "at": [-50.5, -96.65, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS plastic (est)",
+   "colour": "#171718",
+   "finish": "matt, fine grain",
+   "detail": [
+    "Under the lip the case steps in by 12.7 mm at both ends, so the unit seems to float.",
+    "Below the front panel runs an upright strip 4.3 mm high, then the edge falls back at about 45 degrees to the floor.",
+    "Under the mixer this strip rises by 7.5 mm in an S-curve and comes forward with the bulge, 0.5 mm behind the lip there.",
+    "In the floor: a large storage bay with a removable cover, sunk screw holes of 7 mm, four rubber pads, a printed name plate."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.mos.cms.futurecdn.net/696689b82be4c7941d9f62d3dac9598e.jpg",
+     "shows": "floor, bay, screw hole and pad",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "front and rear outline",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "strip under the front panel",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "rear lower edge",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Pull the stepped end outline along the width.", "Add the lip parts at both ends.", "Raise the strip under the mixer.", "Hollow it from above and cut the bay."],
+   "unknown": ["true number and places of all screw holes: only one is on a picture, its mirror image is assumed", "front half of the underside"],
+   "used_for": ["body.lower"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front panel for sockets and knobs",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 416.2, "c": "photo", "src": "M19", "tol": 0.25},
+    "d": {"v": 10.2, "c": "photo", "src": "TOP+HERO+M19", "tol": 1.0, "how": "with the bulge"},
+    "h": {"v": 26.3, "c": "photo", "src": "M19", "tol": 0.25, "how": "z 10.9 to 37.2"}
+   },
+   "dims": {
+    "set_back": {"v": 2.9, "c": "photo", "src": "TOP+FP", "tol": 0.5, "how": "behind the lip beside the mixer"},
+    "set_back_on_bulge": {"v": 0.9, "c": "photo", "src": "HERO+SIDE+M01+M19", "tol": 0.7, "how": "its lower edge seen level gives z 18.4, seen from above 17.3: so it stands further forward"},
+    "thickness": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "the edge at the left slit looks about this thick"},
+    "middle_h": {"v": 18.8, "c": "photo", "src": "M19+FP", "tol": 0.5, "how": "over the mixer the panel is lower: z 18.4 to 37.2"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "curved plate cut to the outline seen from the front; heights from its lower edge 10.9 above the desk",
+    "c": "photo",
+    "src": "M19+TOP",
+    "tol": 0.6,
+    "solids": [
+     {
+      "xy": [
+       [-208.1, 131.25], [-208.1, 133.25], [-75.0, 133.25], [-71.0, 133.91], [-68.0, 135.76], [-65.0, 138.41], [-62.0, 140.39], [-59.0, 141.19], [-55.0, 141.45],
+       [55.0, 141.45], [59.0, 141.19], [62.0, 140.39], [65.0, 138.41], [68.0, 135.76], [71.0, 133.91], [75.0, 133.25], [208.1, 133.25], [208.1, 131.25], [75.0, 131.25],
+       [71.0, 131.91], [68.0, 133.76], [65.0, 136.41], [62.0, 138.39], [59.0, 139.19], [55.0, 139.45], [-55.0, 139.45], [-59.0, 139.19], [-62.0, 138.39], [-65.0, 136.41],
+       [-68.0, 133.76], [-71.0, 131.91], [-75.0, 131.25]
+      ],
+      "h": 26.3,
+      "within": [
+       {
+        "pts": [
+         [-208.1, 26.3], [208.1, 26.3], [208.1, 12.7], [205.0, 12.7], [204.2, 0.0], [91.0, 0.0], [82.0, 0.6], [73.0, 3.0], [66.0, 6.1], [61.0, 7.3], [56.0, 7.5],
+         [-56.0, 7.5], [-61.0, 7.3], [-66.0, 6.1], [-73.0, 3.0], [-82.0, 0.6], [-91.0, 0.0], [-204.2, 0.0], [-205.0, 12.7], [-208.1, 12.7]
+        ],
+        "d": 700
+       }
+      ]
+     },
+     {"cyl": [11.0, 12], "at": [-191.6, 137.85, 11.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 12], "at": [191.6, 137.85, 11.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [5.6, 12], "at": [174.3, 137.85, 7.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.0, 12], "at": [-147.0, 137.85, 14.1], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.0, 12], "at": [-112.0, 137.85, 14.1], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.0, 12], "at": [112.0, 137.85, 14.1], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.0, 12], "at": [147.0, 137.85, 14.1], "axis": [0, -1, 0], "cut": true}
+    ]
+   },
+   "material": "ABS plastic (est)",
+   "colour": "#30302f",
+   "finish": "matt, smoother than the lip and plainly lighter: 1.6 times as bright in HERO, SIDE and M01; no printing on it",
+   "detail": [
+    "Follows the bulge of the mixer.",
+    "Its lower outer corners are notched 3 to 4 mm where the lower case comes up.",
+    "The words for these controls are printed on the top face above them."
+   ],
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight front",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "FP",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_front-1.jpg",
+     "shows": "straight front photo",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "panel, slit at the left end and notch",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "right half",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Bend the plate along the wall line, 2.9 mm behind it.", "Cut it to the front outline.", "Drill the holes for sockets and shafts."],
+   "used_for": ["body.front_panel"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel for the sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 417.7, "c": "photo", "src": "M19", "tol": 0.25},
+    "d": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "thickness, hidden"},
+    "h": {"v": 28.6, "c": "photo", "src": "M19", "tol": 0.25, "how": "z 12.3 to 40.9"}
+   },
+   "dims": {"set_back": {"v": 7.6, "c": "photo", "src": "REARA+RP", "tol": 0.8, "how": "behind the rear edge of the lip"}},
+   "profile": {
+    "kind": "solids",
+    "what": "plate, heights from its lower edge 12.3 above the desk",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.5,
+    "solids": [
+     {"pts": [[-208.8, 28.6], [208.9, 28.6], [208.9, 10.7], [204.4, 10.7], [203.9, 0.0], [-203.9, 0.0], [-204.4, 10.7], [-208.8, 10.7]], "d": 2.0},
+     {"box": [12.2, 11.0, 12], "at": [67.8, 6, 15.0], "axis": [0, -1, 0], "cut": true},
+     {"box": [13.6, 6.2, 12], "at": [50.5, 6, 16.9], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.2, 11.2, 12], "at": [104.6, 6, 15.6], "axis": [0, -1, 0], "cut": true},
+     {"box": [11.2, 5.4, 12], "at": [190.5, 6, 23.0], "axis": [0, -1, 0], "cut": true},
+     {"box": [7.2, 3.0, 12], "at": [-189.3, 6, 13.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 12], "at": [-91.2, 6, 14.1], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 12], "at": [-71.2, 6, 14.1], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [8.4, 12], "at": [-50.1, 6, 13.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [8.4, 12], "at": [-30.1, 6, 13.0], "axis": [0, -1, 0], "cut": true}
+    ]
+   },
+   "material": "ABS plastic (est)",
+   "colour": "#1c1c1d",
+   "finish": "matt, white and light blue printing",
+   "detail": ["Lies deep under the lip, so its upper part is in shadow; the screen block hangs over its middle.", "Lower outer corners notched like the front panel."],
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight rear",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "straight rear photo",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "depth behind the lip",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "CONN",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152243/stanton-scs.4dj-review-connections.jpg",
+     "shows": "sockets on a real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    }
+   ],
+   "build": ["Plate cut to the rear outline.", "Cut the openings for the sockets."],
+   "used_for": ["body.rear_panel"]
+  },
+  {
+   "id": "face_deck_left",
+   "name": "Face of the left deck",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 140.3, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge lines"},
+    "d": {"v": 263.0, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge lines"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet; hidden"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic (est)",
+   "colour": "#3e3e3f",
+   "finish": "fine leather-like grain, matt",
+   "detail": [
+    "Given as a sheet so that openings and printing can lie on it; it runs into the bevels without a gap.",
+    "Two smooth darker fields lie in it, behind the effect knobs and behind the lower half of the jog, and a lighter raised-looking strip under the pitch fader."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152241/stanton-scs.4dj-review-deck.jpg",
+     "shows": "grain on a real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    },
+    {
+     "source": "A09",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165509.jpeg",
+     "shows": "left deck close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Flat sheet, every opening cut through.", "Print on it."],
+   "used_for": ["top.face_deck_left"]
+  },
+  {
+   "id": "face_deck_right",
+   "name": "Face of the right deck",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 140.3, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge lines"},
+    "d": {"v": 263.0, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge lines"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet; hidden"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic (est)",
+   "colour": "#3e3e3f",
+   "finish": "fine leather-like grain, matt",
+   "detail": [
+    "As the left deck, moved by 263 mm; the pitch strip is at the far right and the printed fields are mirrored.",
+    "Rear left corner: opening of the USB socket under its rubber flap."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A11",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165511.jpeg",
+     "shows": "right deck close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "grain and fields",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Flat sheet, every opening cut through.", "Print on it."],
+   "used_for": ["top.face_deck_right"]
+  },
+  {
+   "id": "face_mixer",
+   "name": "Face of the mixer",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 145.6, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge lines"},
+    "d": {"v": 204.2, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge lines"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet; hidden"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic (est)",
+   "colour": "#212122",
+   "finish": "fine grain, matt, darker than the decks",
+   "detail": ["Begins at the lower edge of the screen block.", "A V-shaped groove 0.9 wide separates it from both decks."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "real unit close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "LOGO",
+     "url": "https://djworx.com/images/Stanton/scs4dj/scs4dj_24.jpg",
+     "shows": "grain very close",
+     "found_on": "https://djworx.com/review-stanton-scs-4dj/"
+    }
+   ],
+   "build": ["Flat sheet, every opening cut through.", "Print on it."],
+   "used_for": ["top.face_mixer"]
+  },
+  {
+   "id": "mixer_tongue",
+   "name": "Front end of the mixer face on the bulge",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 140.0, "c": "photo", "src": "TOP", "tol": 0.25},
+    "d": {"v": 6.2, "c": "photo", "src": "TOP", "tol": 0.25, "how": "y 267.6 to 273.8"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 0.8, "how": "as the face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "flat tongue",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "xy": [[-72.6, 0.0], [-70.5, 1.0], [-67, 3.2], [-63.5, 5.0], [-60, 6.0], [-56, 6.2], [56, 6.2], [60, 6.0], [63.5, 5.0], [67, 3.2], [70.5, 1.0], [72.6, 0.0]],
+      "h": 2.1,
+      "at": [0, -3.1, 0]
+     }
+    ]
+   },
+   "material": "one piece with the mixer face",
+   "colour": "#212122",
+   "finish": "as the mixer face",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "curved front end",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "line between face and bevel",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Join it to the mixer face."],
+   "used_for": ["top.mixer_tongue"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 58.6, "c": "photo", "src": "RP", "tol": 1.5, "how": "x 22 to 80 and 360 to 420"},
+    "d": {"v": 45.8, "c": "photo", "src": "UNDER", "tol": 2.5, "how": "laid flat from its own right angles, width as in RP"},
+    "h": {"v": 2.1, "c": "photo", "src": "M19", "tol": 0.3, "how": "front and rear views"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "from_floor_end": {"v": 10.0, "c": "photo", "src": "UNDER", "tol": 1.5},
+    "from_floor_edge": {"v": 7.6, "c": "photo", "src": "UNDER", "tol": 1.5}
+   },
+   "profile": {"kind": "solids", "what": "pad", "c": "photo", "src": "UNDER", "tol": 0.6, "solids": [{"inset": [[0.6, 0], [0, 0.6], [0, 2.1]], "w": 58.6, "d": 45.8, "r": 5.0}]},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#262627",
+   "finish": "matt, finely rough",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.mos.cms.futurecdn.net/696689b82be4c7941d9f62d3dac9598e.jpg",
+     "shows": "pad at the rear right corner",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "height and width; drawn 47 wide there, the photos show 58.6",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "pads from the rear",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Rounded pad, lower edge softened."],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "storage_bay",
+   "name": "Storage bay for a disk with two USB sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 243.0, "c": "photo", "src": "UNDER", "tol": 8},
+    "d": {"v": 136.0, "c": "est", "src": null, "tol": 15, "how": "see the case"},
+    "h": {"v": 25.0, "c": "est", "src": null, "tol": 5, "how": "room for a 2.5 inch disk with its plug; walls look about this deep"}
+   },
+   "dims": {
+    "wall": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "moulded"},
+    "cover_ledge": {"v": 3.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "stepped rim round the opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "tub open downward, heights from its rim",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 4,
+    "solids": [
+     {"box": [243.0, 136.0, 25], "r": 8},
+     {"box": [237.0, 130.0, 24], "r": 6, "at": [0, 0, -1.0], "cut": true},
+     {"box": [13.2, 1.2, 5.8], "at": [60, -64.5, 17.0], "colour": "#b9b9bb", "metal": true},
+     {"box": [13.2, 1.2, 5.8], "at": [31.6, -64.5, 17.0], "colour": "#b9b9bb", "metal": true},
+     {"box": [120, 24, 9], "r": 4, "at": [-50, -53.0, 14]},
+     {"box": [20, 26, 6], "at": [2, -29.0, 17.5], "colour": "#2f2f30"}
+    ]
+   },
+   "material": "ABS plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin",
+   "detail": [
+    "Two USB type A sockets lie flat in its rear wall, 28.4 mm apart.",
+    "A raised rounded block stands beside them, a foam pad next to it.",
+    "Two hooks at the end take the tongues of the cover.",
+    "Small Phillips screws in the roof."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.mos.cms.futurecdn.net/696689b82be4c7941d9f62d3dac9598e.jpg",
+     "shows": "the open bay",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "M61",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "two of the four USB sockets are in a compartment",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 61
+    },
+    {
+     "source": "M10",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "compartment large enough for hard disks",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Tub with a stepped rim.", "Two sockets in the rear wall.", "Block and foam pad."],
+   "unknown": ["depth", "front half", "exact width: right edge not on any picture"],
+   "used_for": ["body.bay"]
+  },
+  {
+   "id": "bay_cover",
+   "name": "Cover of the storage bay with round vents",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 236.0, "c": "photo", "src": "UNDER", "tol": 8},
+    "d": {"v": 129.0, "c": "est", "src": null, "tol": 15, "how": "as the bay"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 0.7, "how": "thickness at the edge on the picture"}
+   },
+   "dims": {
+    "vent_dia": {"v": 6.4, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "vent_pitch": {"v": 10.9, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "in the row; 9.2 to the next row"},
+    "lock_recess_dia": {"v": 26.0, "c": "photo", "src": "UNDER", "tol": 3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "plate, heights from its outer face",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 3,
+    "solids": [
+     {"inset": [[0.6, 0], [0, 0.6], [0, 2.6]], "w": 236.0, "d": 129.0, "r": 5.5},
+     {"box": [187.0, 38, 1.2], "r": 4, "at": [4, -36.0, -0.1], "cut": true},
+     {"cyl": [6.4, 8], "at": [-87.5, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-77.3, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-67.1, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-56.9, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-46.7, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-36.5, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-26.3, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-16.1, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-5.9, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [4.3, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [14.5, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [24.7, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [34.9, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [45.1, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [55.3, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [65.5, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [75.7, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [85.9, -49.0, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-82.4, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-72.2, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-62.0, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-51.8, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-41.6, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-31.4, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-21.2, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-11.0, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-0.8, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [9.4, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [19.6, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [29.8, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [40.0, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [50.2, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [60.4, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [70.6, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [80.8, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [91.0, -40.2, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-87.5, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-77.3, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-67.1, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-56.9, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-46.7, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-36.5, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-26.3, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-16.1, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-5.9, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [4.3, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [14.5, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [24.7, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [34.9, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [45.1, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [55.3, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [65.5, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [75.7, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [85.9, -31.4, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-82.4, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-72.2, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-62.0, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-51.8, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-41.6, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-31.4, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-21.2, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-11.0, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [-0.8, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [9.4, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [19.6, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [29.8, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [40.0, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [50.2, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [60.4, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [70.6, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [80.8, -22.6, -2], "cut": true},
+     {"cyl": [6.4, 8], "at": [91.0, -22.6, -2], "cut": true},
+     {"cyl": [26, 1.6], "at": [-92.5, 14, -0.1], "cut": true},
+     {"cyl": [20, 1.0], "at": [-92.5, 14, 0.6]},
+     {"box": [19, 3.2, 1.6], "at": [-92.5, 14, 0]},
+     {"cyl": [26, 1.6], "at": [92.5, 14, -0.1], "cut": true},
+     {"cyl": [20, 1.0], "at": [92.5, 14, 0.6]},
+     {"box": [19, 3.2, 1.6], "at": [92.5, 14, 0]}
+    ]
+   },
+   "material": "ABS plastic",
+   "colour": "#1d1d1e",
+   "finish": "matt",
+   "detail": [
+    "A sunk field with rows of round vents in a staggered pattern.",
+    "Round sunk locking tabs that are turned with a finger or a coin; the manual says they are hard to turn.",
+    "A second sunk field without vents beside it."
+   ],
+   "motion": {"kind": "remove", "axis": "z", "note": "turn the round locking tabs, lift the cover off"},
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.mos.cms.futurecdn.net/696689b82be4c7941d9f62d3dac9598e.jpg",
+     "shows": "the cover lies loose over the open bay",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "M10",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "removable cover",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Plate with rounded corners.", "Sink the vent field and drill the staggered vents.", "Two sunk locks."],
+   "unknown": ["number of vents: 18 x 4 is an estimate, about a third of the field is on the picture", "second lock: assumed as a mirror image"],
+   "used_for": ["body.bay_cover"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, sunk in the floor",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.6, "c": "est", "src": null, "tol": 0.6, "how": "fits the 7 mm hole"}, "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": "UNDER",
+    "tol": 0.6,
+    "solids": [{"cyl": [5.6, 2.0], "bevel": 0.6}, {"box": [3.4, 0.8, 1.2], "at": [0, 0, 1.1], "cut": true}, {"box": [0.8, 3.4, 1.2], "at": [0, 0, 1.1], "cut": true}]
+   },
+   "material": "steel",
+   "colour": "#1a1a1a",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.mos.cms.futurecdn.net/696689b82be4c7941d9f62d3dac9598e.jpg",
+     "shows": "dark hole in the floor; the head itself is not visible",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "A13",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165513.jpeg",
+     "shows": "same maker screw at the cable clamp",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Pan head with a Phillips cross."],
+   "unknown": ["head form"],
+   "used_for": ["body.screw_a", "body.screw_b"]
+  },
+  {
+   "id": "screen_block",
+   "name": "Leaning screen block",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 146.4, "c": "photo", "src": "RP+M19", "tol": 0.6, "how": "lower edge; 145.2 at the top"},
+    "d": {"v": 75.3, "c": "photo", "src": "TOP", "tol": 1.0, "how": "rear lower edge to the front line"},
+    "h": {"v": 26.0, "c": "photo", "src": "RP", "tol": 0.8, "how": "lowest point under the deck edge to the rear upper edge"}
+   },
+   "dims": {
+    "lean_deg": {"v": 10.0, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.5, "how": "side keys matched between four pictures: 10.0, 9.9, 9.8 degrees"},
+    "rear_upper_edge": [{"v": -8.3, "c": "photo", "src": "TOP", "tol": 0.6, "how": "y"}, {"v": 67.2, "c": "photo", "src": "RP+M19", "tol": 0.5, "how": "z"}],
+    "rear_lower_edge": [{"v": -11.9, "c": "est", "src": null, "tol": 1.0, "how": "y; from the lean"}, {"v": 45.3, "c": "photo", "src": "RP+M19", "tol": 0.5, "how": "z"}],
+    "rear_corner_r": {"v": 15.0, "c": "photo", "src": "TOP", "tol": 1.5},
+    "rim_w": {"v": 1.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "edge round the black cover"},
+    "front_edge_y": {"v": 63.4, "c": "photo", "src": "TOP", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "slab seen from its end, corners rounded in plan; heights from its lowest point 41.2 above the desk",
+    "c": "photo",
+    "src": "RP+M19+TOP",
+    "tol": 0.7,
+    "solids": [
+     {
+      "side": [[-37.65, 4.1], [-34.05, 25.2], [-33.15, 26.0], [-31.75, 25.26], [37.65, 12.72], [37.65, 8.8], [-16.25, 0]],
+      "w": 160,
+      "within": [
+       {
+        "xy": [
+         [-73.2, 38.25], [-73.2, -22.65], [-72.91, -25.58], [-72.06, -28.39], [-70.67, -30.98], [-68.81, -33.26], [-66.53, -35.12], [-63.94, -36.51], [-61.13, -37.36],
+         [-58.2, -37.65], [58.2, -37.65], [61.13, -37.36], [63.94, -36.51], [66.53, -35.12], [68.81, -33.26], [70.67, -30.98], [72.06, -28.39], [72.91, -25.58],
+         [73.2, -22.65], [73.2, 38.25]
+        ],
+        "h": 60,
+        "at": [0, 0, -10]
+       }
+      ]
+     },
+     {"box": [142.8, 69.25, 6], "r": 11.5, "at": [0, 2.09, 17.468], "axis": [0, 0.174, 0.985], "cut": true},
+     {"box": [142.8, 30, 6], "at": [0, 22.39, 13.888], "axis": [0, 0.174, 0.985], "cut": true},
+     {"box": [104, 62, 12], "at": [-0.1, 3.887, 9.535], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [8.0, 4], "at": [-40.8, -30.75, 1.3], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [8.0, 4], "at": [41.0, -30.75, 1.3], "axis": [0, 0.174, 0.985], "cut": true}
+    ]
+   },
+   "material": "ABS plastic (est)",
+   "colour": "#1d1d1e",
+   "finish": "matt, fine grain; the round rear corners catch the light",
+   "detail": [
+    "A slab about 22 mm thick, tilted toward the player by 10 degrees: at the front it runs level into the mixer face, at the rear it stands 13.1 mm over the top face and hangs 8 to 12 mm behind the rear wall.",
+    "Its underside is seen above the sockets and has two sunk screws.",
+    "A narrow rim 1.8 mm wide frames the black cover at the rear and at both ends."
+   ],
+   "references": [
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "rear face, round corners and underside",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "side wedge above the right deck",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "D4",
+     "url": "https://djworx.com/wp-content/uploads/2013/03/scs4dj_4.jpg",
+     "shows": "right end on a real unit",
+     "found_on": "https://djworx.com/review-update-stanton-sc-ix-v4-for-scs-4dj-controller/"
+    },
+    {
+     "source": "A12",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165512.jpeg",
+     "shows": "front edge",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Pull the end outline along the width.", "Round the two rear corners with 15 mm.", "Sink the bed for the cover 1.5 mm, cut the opening for the display."],
+   "unknown": ["how far the rear wall leans: seen only from above and from behind"],
+   "used_for": ["screen.block"]
+  },
+  {
+   "id": "screen_cover",
+   "name": "Black cover plate with the clear screen window",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 142.4, "c": "photo", "src": "TOP", "tol": 0.25},
+    "d": {"v": 69.0, "c": "photo", "src": "TOP", "tol": 0.6, "how": "along the slope"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual acrylic plate"}
+   },
+   "dims": {
+    "window_w": {"v": 98.4, "c": "photo", "src": "A12", "tol": 1.0, "how": "clear field round the picture"},
+    "window_d": {"v": 57.6, "c": "photo", "src": "A12", "tol": 1.0, "how": "clear field"},
+    "key_opening_w": {"v": 11.8, "c": "photo", "src": "TOP", "tol": 0.25},
+    "key_opening_d": {"v": 9.5, "c": "photo", "src": "TOP", "tol": 0.25},
+    "corner_r": {"v": 11.5, "c": "photo", "src": "TOP", "tol": 1.5, "how": "rear corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "plate, height from its underside",
+    "c": "photo",
+    "src": "TOP+A12",
+    "tol": 0.4,
+    "solids": [
+     {"box": [142.4, 69.0, 1.5], "r": 11},
+     {"box": [142.4, 30, 1.5], "at": [0, 19.5, 0]},
+     {"box": [98.4, 57.6, 4], "at": [-0.1, 3.75, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [-60.35, -16.66, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [-60.35, -2.75, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [-60.35, 11.47, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [-60.35, 25.33, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [60.35, -16.66, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [60.35, -2.75, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [60.35, 11.47, -1], "cut": true},
+     {"box": [11.8, 9.5, 4], "r": 1.6, "at": [60.35, 25.33, -1], "cut": true},
+     {"box": [98.4, 57.6, 1.4], "at": [-0.1, 3.75, 0], "colour": "#0b0c0e", "alpha": 0.15}
+    ]
+   },
+   "material": "acrylic plate (est)",
+   "colour": "#0d0d0e",
+   "finish": "smooth, semi-gloss black; the window is clear and shiny",
+   "detail": [
+    "One flat sheet: the window of the screen lies level in it, without a frame of its own.",
+    "The switched-off screen looks dark grey behind a thin lighter margin.",
+    "Eight white dashes point from the keys to the screen."
+   ],
+   "references": [
+    {
+     "source": "A12",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165512.jpeg",
+     "shows": "window and margin on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "outline",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "D4",
+     "url": "https://djworx.com/wp-content/uploads/2013/03/scs4dj_4.jpg",
+     "shows": "surface and dust on a real unit",
+     "found_on": "https://djworx.com/review-update-stanton-sc-ix-v4-for-scs-4dj-controller/"
+    },
+    {
+     "source": "D2",
+     "url": "https://djworx.com/wp-content/uploads/2013/03/scs4dj_5.jpg",
+     "shows": "screen switched on",
+     "found_on": "https://djworx.com/review-update-stanton-sc-ix-v4-for-scs-4dj-controller/"
+    }
+   ],
+   "build": ["Plate with two round corners at the rear.", "Openings for eight keys.", "Clear window."],
+   "used_for": ["screen.cover"]
+  },
+  {
+   "id": "display",
+   "name": "Colour screen, 4.3 inch",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 95.04, "c": "est", "src": null, "tol": 0.5, "how": "standard picture of a 4.3 inch 480 x 272 panel; measured 95.4"},
+    "d": {"v": 53.86, "c": "est", "src": null, "tol": 0.7, "how": "standard picture; measured 54.6"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "hidden"}
+   },
+   "dims": {"diagonal_in": {"v": 4.3, "c": "pub", "src": "SPEC"}},
+   "look": {"type": "display", "style": "lcd", "accent": "#e8501e"},
+   "material": "TFT LCD",
+   "colour": "#26272a",
+   "finish": "glossy behind the window",
+   "detail": [
+    "Picture while playing: at both side edges four soft key fields 5.5 mm wide with upright words (Keylock, Zoom or Snap, Edit BPM, Next), the active one orange; at the top two title fields with time, tempo and BPM; in the middle two waveforms with beat lines; A and B with a position bar."
+   ],
+   "light": {"colour": "#ffffff", "where": "whole picture"},
+   "references": [
+    {
+     "source": "SPEC",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "4.3 inch LCD",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 62
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "picture as switched on",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A12",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165512.jpeg",
+     "shows": "real unit, start picture",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "D2",
+     "url": "https://djworx.com/wp-content/uploads/2013/03/scs4dj_5.jpg",
+     "shows": "real unit, two waveforms",
+     "found_on": "https://djworx.com/review-update-stanton-sc-ix-v4-for-scs-4dj-controller/"
+    }
+   ],
+   "build": ["Flat glowing panel 1.5 mm under the cover."],
+   "unknown": ["depth under the window"],
+   "used_for": ["screen.display"]
+  },
+  {
+   "id": "key_screen",
+   "name": "Soft key beside the screen",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 10.35, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "d": {"v": 8.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "along the slope"},
+    "h": {"v": 2.0, "c": "photo", "src": "HERO+SIDE", "tol": 0.6, "how": "plane of the key tops over the plane of the dashes"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.8, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 9.5, "c": "photo", "src": "TOP", "tol": 0.25},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "D4", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -1.5], [0, 1.5], [0.23, 1.85], [0.6, 2.0]], "w": 10.35, "d": 8.1, "r": 1.2}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber",
+   "colour": "#232324",
+   "finish": "matt",
+   "detail": ["Plain, no lettering, no light; flat top with softly rounded edges."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://djworx.com/wp-content/uploads/2013/03/scs4dj_4.jpg",
+     "shows": "close up on a real unit",
+     "found_on": "https://djworx.com/review-update-stanton-sc-ix-v4-for-scs-4dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A12",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165512.jpeg",
+     "shows": "both rows",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "height",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Rounded block with softened edges."],
+   "used_for": [
+    "screen.key_left_1",
+    "screen.key_left_2",
+    "screen.key_left_3",
+    "screen.key_left_4",
+    "screen.key_right_1",
+    "screen.key_right_2",
+    "screen.key_right_3",
+    "screen.key_right_4"
+   ]
+  },
+  {
+   "id": "key_fx",
+   "name": "Effect and loop key",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 17.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 10.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.48, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 11.65, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 1.0], [0.23, 1.35], [0.6, 1.5]], "w": 17.1, "d": 10.1, "r": 0.9}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A09",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165509.jpeg",
+     "shows": "close up on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "height and edges",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "A13",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165513.jpeg",
+     "shows": "from behind",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": [
+    "deck_left.filter",
+    "deck_left.flange",
+    "deck_left.slice",
+    "deck_left.delay",
+    "deck_left.loop",
+    "deck_left.div",
+    "deck_left.x",
+    "deck_left.reloop",
+    "deck_right.filter",
+    "deck_right.flange",
+    "deck_right.slice",
+    "deck_right.delay",
+    "deck_right.loop",
+    "deck_right.div",
+    "deck_right.x",
+    "deck_right.reloop"
+   ]
+  },
+  {
+   "id": "key_small",
+   "name": "TOUCH and SCRATCH key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 17.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 9.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.3, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.48, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 10.67, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 0.8], [0.23, 1.15], [0.6, 1.3]], "w": 17.1, "d": 9.15, "r": 0.9}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A11",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165511.jpeg",
+     "shows": "close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "height",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["deck_left.touch", "deck_left.scratch", "deck_right.touch", "deck_right.scratch"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 22.6, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 13.7, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.3, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 24.0, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 15.3, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 0.8], [0.23, 1.15], [0.6, 1.3]], "w": 22.6, "d": 13.7, "r": 1.0}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not.", "Taller than its neighbours, 1.9 mm more to the rear."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152241/stanton-scs.4dj-review-deck.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "lit",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_transport",
+   "name": "CUE, SYNC and TAP key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 22.6, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 11.75, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.3, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 24.0, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 13.3, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 0.8], [0.23, 1.15], [0.6, 1.3]], "w": 22.6, "d": 11.75, "r": 1.0}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "DECK",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152241/stanton-scs.4dj-review-deck.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "height",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["deck_left.cue", "deck_left.sync", "deck_left.tap", "deck_right.cue", "deck_right.sync", "deck_right.tap"]
+  },
+  {
+   "id": "key_menu",
+   "name": "HOME, BROWSE, PLAYLISTS and SYSTEM key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 21.8, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 10.2, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.9, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 11.6, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 1.0], [0.23, 1.35], [0.6, 1.5]], "w": 21.8, "d": 10.2, "r": 0.9}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "A12",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165512.jpeg",
+     "shows": "close up on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "M01",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "height",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["mixer.home", "mixer.browse", "mixer.playlists", "mixer.system"]
+  },
+  {
+   "id": "key_phones",
+   "name": "Headphone cue key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.0, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.35, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.27, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 10.45, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 0.85], [0.23, 1.2], [0.6, 1.35]], "w": 13.0, "d": 9.1, "r": 0.9}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "height",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["mixer.cue_a", "mixer.cue_b"]
+  },
+  {
+   "id": "key_rec",
+   "name": "REC key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.4, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 7.5, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.4, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.74, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 8.76, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "key cap, height from the top face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.35,
+    "solids": [{"inset": [[0, -2.5], [0, 0.9], [0.23, 1.25], [0.6, 1.4]], "w": 11.4, "d": 7.5, "r": 0.9}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": ["Black gap of 0.7 mm all round.", "Lettering shines red when active, light grey when not."],
+   "light": {"colour": "#ff4a50", "where": "lettering", "off": "light grey lettering #a5a6a6"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "MIX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152242/stanton-scs.4dj-review-mixer.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "height",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["mixer.rec"]
+  },
+  {
+   "id": "key_bend",
+   "name": "PITCH BEND rocker",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.0, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge on the snapped picture"},
+    "d": {"v": 8.3, "c": "photo", "src": "TOP", "tol": 0.25, "how": "edge to edge"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched between the pictures"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.46, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 9.7, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "TOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "rocker with two soft humps, height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [
+       [-10.5, -2.5], [-10.5, 1.0], [-9.0, 1.45], [-7.0, 1.6], [-4.5, 1.4], [-1.5, 1.05], [0, 1.0], [1.5, 1.05], [4.5, 1.4], [7.0, 1.6], [9.0, 1.45], [10.5, 1.0],
+       [10.5, -2.5]
+      ],
+      "d": 8.3,
+      "within": [{"box": [21.0, 8.3, 8], "r": 1.0, "at": [0, 0, -3]}]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt; the top falls off softly toward the front edge",
+   "detail": [
+    "Black gap of 0.7 mm all round.",
+    "Lettering shines red when active, light grey when not.",
+    "One piece for minus and plus with a printed line in the middle; each half rises toward its outer third and dips in the middle."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A09",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165509.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "height",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Rounded block, edges softened.", "Lettering level in the top."],
+   "used_for": ["deck_left.pitch_bend", "deck_right.pitch_bend"]
+  },
+  {
+   "id": "key_round",
+   "name": "BACK and ENTER key",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 11.5, "c": "photo", "src": "TOP", "tol": 0.25}, "h": {"v": 1.35, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.4, "how": "lettering matched"}},
+   "dims": {"opening_dia": {"v": 12.7, "c": "photo", "src": "TOP", "tol": 0.25}},
+   "profile": {
+    "kind": "solids",
+    "what": "round key, height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO",
+    "tol": 0.4,
+    "solids": [{"rz": [[0, -2.5], [5.75, -2.5], [5.75, 0.85], [5.5, 1.15], [4.9, 1.3], [0, 1.35]]}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "rubber with a clear core (est)",
+   "colour": "#29292a",
+   "finish": "matt",
+   "light": {"colour": "#d8d8d8", "where": "lettering", "off": "light grey"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "A08",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165508.jpeg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Turn the outline.", "Lettering level in the top."],
+   "used_for": ["mixer.back", "mixer.enter"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 10,
+   "size": {
+    "dia": {"v": 14.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "skirt"},
+    "h": {"v": 18.2, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.5, "how": "white disc matched between pictures: 17.5 to 18.4"}
+   },
+   "dims": {
+    "top_dia": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "silhouette of the front knobs"},
+    "disc_dia": {"v": 6.6, "c": "photo", "src": "TOP", "tol": 0.25},
+    "pointer_w": {"v": 0.9, "c": "photo", "src": "A10", "tol": 0.2},
+    "slot_count": {"v": 11.0, "c": "est", "src": null, "tol": 2, "how": "about five can be seen on a third of the way round, none at the line"},
+    "opening_dia": {"v": 15.4, "c": "photo", "src": "TOP", "tol": 0.25}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "knob turned on a lathe, with slots, white line and white disc; height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO+SIDE",
+    "tol": 0.4,
+    "solids": [
+     {
+      "rz": [
+       [6.9, -1.6], [7.45, -0.6], [7.4, 1.0], [7.25, 3.6], [6.8, 6.4], [6.32, 8.7], [6.0, 9.9], [5.75, 11.1], [5.35, 13.5], [5.03, 15.9], [4.87, 17.1], [4.55, 17.7],
+       [3.9, 18.0], [3.3, 18.05], [3.3, 18.2], [0, 18.2]
+      ]
+     },
+     {"box": [0.55, 1.6, 5.2], "at": [2.8, -4.85, 11.4], "turn": 30, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [4.85, -2.8, 11.4], "turn": 60, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [5.6, -0.0, 11.4], "turn": 90, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [4.85, 2.8, 11.4], "turn": 120, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [2.8, 4.85, 11.4], "turn": 150, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [0.0, 5.6, 11.4], "turn": 180, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-2.8, 4.85, 11.4], "turn": 210, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-4.85, 2.8, 11.4], "turn": 240, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-5.6, 0.0, 11.4], "turn": 270, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-4.85, -2.8, 11.4], "turn": 300, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-2.8, -4.85, 11.4], "turn": 330, "cut": true},
+     {"rz": [[0, 17.9], [3.3, 17.9], [3.3, 18.25], [0, 18.25]], "colour": "#e4e4e2"},
+     {"box": [0.9, 1.0, 6.2], "at": [0, -6.46, 2.5], "axis": [0, 0.156, 0.988], "colour": "#e4e4e2"},
+     {"box": [0.9, 1.0, 4.8], "at": [0, -5.49, 8.7], "axis": [0, 0.198, 0.98], "colour": "#e4e4e2"},
+     {"box": [0.9, 1.0, 3.9], "at": [0, -4.75, 13.5], "axis": [0, 0.127, 0.992], "colour": "#e4e4e2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#e4e4e2", "body_color": "#0f0f10"},
+   "material": "rubber-coated plastic",
+   "colour": "#0f0f10",
+   "finish": "satin to matt black; white disc and white line",
+   "detail": [
+    "Flared cone: 14.9 mm at the foot, 9.1 mm at the top, slightly hollow sides.",
+    "Short slots 5 mm long run round the upper half.",
+    "A white disc of 6.6 mm fills the top; a white line runs from it down to the foot.",
+    "The foot stands in a round hole 15.4 mm wide."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 2, "how": "printed scales: end marks at +-150 degrees"}},
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "slots, line and disc on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan; the front knobs show the side outline",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "front knobs close up",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "cone from the rear",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut the short slots.", "Set in the white disc and the line."],
+   "unknown": ["shaft bore", "exact number of slots"],
+   "used_for": ["mixer.high_a", "mixer.mid_a", "mixer.low_a", "mixer.high_b", "mixer.mid_b", "mixer.low_b", "deck_left.time", "deck_left.freq", "deck_right.time", "deck_right.freq"]
+  },
+  {
+   "id": "knob_front",
+   "name": "Rotary knob on the front",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "skirt"},
+    "protrude": {"v": 15.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "tip 288.1, wall 272.3"}
+   },
+   "dims": {
+    "top_dia": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "silhouette of the front knobs"},
+    "disc_dia": {"v": 6.6, "c": "photo", "src": "TOP", "tol": 0.25},
+    "pointer_w": {"v": 0.9, "c": "photo", "src": "A10", "tol": 0.2},
+    "slot_count": {"v": 11.0, "c": "est", "src": null, "tol": 2, "how": "about five can be seen on a third of the way round, none at the line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "the same knob; height from the wall line of the lip, the panel lies 2.9 behind it",
+    "c": "photo",
+    "src": "TOP+HERO+SIDE",
+    "tol": 0.4,
+    "solids": [
+     {
+      "rz": [
+       [6.9, -1.6], [7.45, -0.6], [7.4, 1.0], [7.25, 3.6], [6.8, 6.4], [6.32, 8.7], [6.0, 9.9], [5.75, 11.1], [5.35, 13.5], [5.03, 15.9], [4.87, 17.1], [4.55, 17.7],
+       [3.9, 18.0], [3.3, 18.05], [3.3, 18.2], [0, 18.2]
+      ],
+      "at": [0, 0, -2.4]
+     },
+     {"box": [0.55, 1.6, 5.2], "at": [2.8, -4.85, 9.0], "turn": 30, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [4.85, -2.8, 9.0], "turn": 60, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [5.6, -0.0, 9.0], "turn": 90, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [4.85, 2.8, 9.0], "turn": 120, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [2.8, 4.85, 9.0], "turn": 150, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [0.0, 5.6, 9.0], "turn": 180, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-2.8, 4.85, 9.0], "turn": 210, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-4.85, 2.8, 9.0], "turn": 240, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-5.6, 0.0, 9.0], "turn": 270, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-4.85, -2.8, 9.0], "turn": 300, "cut": true},
+     {"box": [0.55, 1.6, 5.2], "at": [-2.8, -4.85, 9.0], "turn": 330, "cut": true},
+     {"rz": [[0, 17.9], [3.3, 17.9], [3.3, 18.25], [0, 18.25]], "colour": "#e4e4e2", "at": [0, 0, -2.4]},
+     {"box": [0.9, 1.0, 6.2], "at": [0, -6.46, 0.1], "axis": [0, 0.156, 0.988], "colour": "#e4e4e2"},
+     {"box": [0.9, 1.0, 4.8], "at": [0, -5.49, 6.3], "axis": [0, 0.198, 0.98], "colour": "#e4e4e2"},
+     {"box": [0.9, 1.0, 3.9], "at": [0, -4.75, 11.1], "axis": [0, 0.127, 0.992], "colour": "#e4e4e2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#e4e4e2", "body_color": "#0f0f10"},
+   "material": "rubber-coated plastic",
+   "colour": "#0f0f10",
+   "finish": "satin to matt black; white disc and white line",
+   "detail": [
+    "Flared cone: 14.9 mm at the foot, 9.1 mm at the top, slightly hollow sides.",
+    "Short slots 5 mm long run round the upper half.",
+    "A white disc of 6.6 mm fills the top; a white line runs from it down to the foot.",
+    "The foot stands in a round hole 15.4 mm wide.",
+    "The same knob as on the top, 18.7 mm out of the front panel."
+   ],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 2, "how": "printed scales: end marks at +-150 degrees"}},
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "slots, line and disc on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan; the front knobs show the side outline",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "front knobs close up",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "cone from the rear",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut the short slots.", "Set in the white disc and the line."],
+   "unknown": ["shaft bore", "exact number of slots"],
+   "used_for": ["front.mic_volume", "front.master_volume", "front.phones_mix", "front.phones_volume"]
+  },
+  {
+   "id": "browse_wheel",
+   "name": "Large browse wheel, turn and press",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 54.8, "c": "photo", "src": "TOP", "tol": 0.25, "how": "foot"},
+    "h": {"v": 8.5, "c": "photo", "src": "HERO+A08+D2+M01", "tol": 0.5, "how": "edge of the flat top: 8.5, 9.0, 8.2, 8.2"}
+   },
+   "dims": {
+    "opening_dia": {"v": 56.0, "c": "photo", "src": "TOP", "tol": 0.25},
+    "flat_dia": {"v": 44.4, "c": "photo", "src": "TOP", "tol": 0.25},
+    "grooves": {"v": 26.0, "c": "photo", "src": "TOP", "tol": 0, "how": "unrolled picture: 13 wide and 13 narrow in turn"},
+    "groove_w": [{"v": 1.7, "c": "photo", "src": "TOP", "tol": 0.25}, {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.25}]
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "wheel with grooves, height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO+A08",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[27.4, -1.5], [27.4, 0.8], [26.9, 1.6], [22.6, 8.1], [21.9, 8.5], [0, 8.5]]},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-0.223, -21.299, 7.6], "turn": -0.6, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-0.275, -26.249, 1.2], "axis": [0.006, 0.551, 0.835], "turn": -0.6, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [4.974, -21.122, 7.95], "turn": 13.25, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [6.097, -25.892, 1.2], "axis": [-0.126, 0.536, 0.835], "turn": 13.25, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [9.7, -18.963, 7.6], "turn": 27.09, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [11.954, -23.37, 1.2], "axis": [-0.251, 0.491, 0.835], "turn": 27.09, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [14.219, -16.392, 7.95], "turn": 40.94, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [17.43, -20.094, 1.2], "axis": [-0.361, 0.416, 0.835], "turn": 40.94, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [17.401, -12.284, 7.6], "turn": 54.78, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [21.445, -15.139, 1.2], "axis": [-0.45, 0.318, 0.835], "turn": 54.78, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [20.208, -7.907, 7.95], "turn": 68.63, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [24.771, -9.693, 1.2], "axis": [-0.513, 0.201, 0.835], "turn": 68.63, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [21.117, -2.788, 7.6], "turn": 82.48, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [26.024, -3.435, 1.2], "axis": [-0.546, 0.072, 0.835], "turn": 82.48, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [21.568, 2.389, 7.95], "turn": 96.32, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [26.438, 2.928, 1.2], "axis": [-0.548, -0.061, 0.835], "turn": 96.32, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [19.994, 7.344, 7.6], "turn": 110.17, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [24.64, 9.051, 1.2], "axis": [-0.517, -0.19, 0.835], "turn": 110.17, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [17.986, 12.141, 7.95], "turn": 124.02, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [22.047, 14.882, 1.2], "axis": [-0.457, -0.308, 0.835], "turn": 124.02, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [14.291, 15.794, 7.6], "turn": 137.86, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [17.612, 19.465, 1.2], "axis": [-0.37, -0.409, 0.835], "turn": 137.86, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [10.284, 19.108, 7.95], "turn": 151.71, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [12.607, 23.423, 1.2], "axis": [-0.261, -0.485, 0.835], "turn": 151.71, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [5.315, 20.626, 7.6], "turn": 165.55, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [6.55, 25.42, 1.2], "axis": [-0.138, -0.534, 0.835], "turn": 165.55, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [0.227, 21.699, 7.95], "turn": 179.4, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [0.279, 26.599, 1.2], "axis": [-0.006, -0.551, 0.835], "turn": 179.4, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-4.882, 20.733, 7.6], "turn": 193.25, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-6.017, 25.551, 1.2], "axis": [0.126, -0.536, 0.835], "turn": 193.25, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [-9.882, 19.319, 7.95], "turn": 207.09, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [-12.113, 23.682, 1.2], "axis": [0.251, -0.491, 0.835], "turn": 207.09, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-13.957, 16.09, 7.6], "turn": 220.94, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-17.201, 19.829, 1.2], "axis": [0.361, -0.416, 0.835], "turn": 220.94, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [-17.728, 12.515, 7.95], "turn": 234.78, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [-21.731, 15.341, 1.2], "axis": [0.45, -0.318, 0.835], "turn": 234.78, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-19.836, 7.761, 7.6], "turn": 248.63, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-24.445, 9.565, 1.2], "axis": [0.513, -0.201, 0.835], "turn": 248.63, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [-21.513, 2.84, 7.95], "turn": 262.48, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [-26.371, 3.481, 1.2], "axis": [0.546, -0.072, 0.835], "turn": 262.48, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-21.171, -2.345, 7.6], "turn": 276.32, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-26.09, -2.89, 1.2], "axis": [0.548, 0.061, 0.835], "turn": 276.32, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [-20.369, -7.482, 7.95], "turn": 290.17, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [-24.969, -9.172, 1.2], "axis": [0.517, 0.19, 0.835], "turn": 290.17, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-17.654, -11.917, 7.6], "turn": 304.02, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-21.757, -14.686, 1.2], "axis": [0.457, 0.308, 0.835], "turn": 304.02, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [-14.559, -16.091, 7.95], "turn": 317.86, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [-17.847, -19.724, 1.2], "axis": [0.37, 0.409, 0.835], "turn": 317.86, "cut": true},
+     {"box": [1.7, 3.2, 2], "r": 0.84, "at": [-10.095, -18.756, 7.6], "turn": 331.71, "cut": true},
+     {"box": [1.7, 1.6, 8.6], "at": [-12.441, -23.115, 1.2], "axis": [0.261, 0.485, 0.835], "turn": 331.71, "cut": true},
+     {"box": [1.1, 3.2, 2], "r": 0.54, "at": [-5.415, -21.014, 7.95], "turn": 345.55, "cut": true},
+     {"box": [1.1, 1.6, 8.6], "at": [-6.638, -25.759, 1.2], "axis": [0.138, 0.534, 0.835], "turn": 345.55, "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "wheel", "body_color": "#2b2b2c"},
+   "material": "rubber-coated plastic",
+   "colour": "#2b2b2c",
+   "finish": "matt, soft",
+   "detail": [
+    "Flat top 44.4 mm wide, then a sloping side down to 54.8 mm.",
+    "13 wide and 13 narrow grooves in turn run from the edge of the flat top down the side; their inner ends are round."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true, "press_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "manual says it can be pushed"}},
+   "references": [
+    {
+     "source": "A08",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165508.jpeg",
+     "shows": "grooves on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "side",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "DARK",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/stanton-scs4dj_6012832512_o-scaled.jpg",
+     "shows": "edge in low light",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-stanton-scs-4dj/"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 26 grooves, 13.85 degrees apart, wide and narrow in turn."],
+   "used_for": ["mixer.wheel"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, volume and pitch",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "photo", "src": "TOP+RP", "tol": 0.3, "how": "foot"},
+     "d": {"v": 11.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "foot"},
+     "h": {"v": 15.9, "c": "photo", "src": "HERO+SIDE+RP", "tol": 0.6, "how": "white line matched in two pictures 14.9 to 15.9; rear view 15.9"},
+     "color": "#121213",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 19.2, "c": "photo", "src": "TOP", "tol": 0.25},
+    "top_d": {"v": 5.2, "c": "photo", "src": "TOP", "tol": 0.25},
+    "line_w": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.15},
+    "gap_under": {"v": 1.4, "c": "photo", "src": "RP", "tol": 0.3},
+    "stem_w": {"v": 2.4, "c": "est", "src": null, "tol": 0.4, "how": "fits the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "cap seen from the front and from its end, stem and white line; height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO+SIDE+RP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.9, 1.4], [-9.6, 15.9], [9.6, 15.9], [9.9, 1.4]],
+      "d": 12,
+      "within": [{"pts": [[-5.6, 1.4], [-2.85, 15.3], [-2.55, 15.9], [2.55, 15.9], [2.85, 15.3], [5.6, 1.4]], "d": 30, "turn": 90}]
+     },
+     {"box": [2.4, 0.9, 6.5], "at": [0, 0, -5.0]},
+     {"box": [19.2, 1.1, 0.12], "at": [0, 0, 15.85], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, white inlaid line",
+   "detail": [
+    "Tall wedge with a flat top 5.2 mm wide; front and rear sides fall away evenly to 11.2 mm at the foot.",
+    "The white line lies in the middle of the top over its whole length.",
+    "The small end faces have a faint upright ridge in the middle.",
+    "All five faders carry the same cap."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.6, "c": "photo", "src": "TOP+A08", "tol": 0.5, "how": "volume; 60.0 on the pitch fader"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "crossfader cap from its end",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A08",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165508.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "D5",
+     "url": "https://djworx.com/wp-content/uploads/2013/02/scs4dj.jpg",
+     "shows": "real unit from the front",
+     "found_on": "https://djworx.com/update-stanton-sc-ix-system-4-0-for-scs-4dj/"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "pitch cap from the rear",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Body that the front and the end outline share.", "Set in the white line.", "Stem down into the slot."],
+   "used_for": ["mixer.volume_a", "mixer.volume_b", "deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "photo", "src": "TOP+RP", "tol": 0.3, "how": "foot"},
+     "d": {"v": 11.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "foot"},
+     "h": {"v": 15.9, "c": "photo", "src": "HERO+SIDE+RP", "tol": 0.6, "how": "white line matched in two pictures 14.9 to 15.9; rear view 15.9"},
+     "color": "#121213",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 19.2, "c": "photo", "src": "TOP", "tol": 0.25},
+    "top_d": {"v": 5.2, "c": "photo", "src": "TOP", "tol": 0.25},
+    "line_w": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.15},
+    "gap_under": {"v": 1.4, "c": "photo", "src": "RP", "tol": 0.3},
+    "stem_w": {"v": 2.4, "c": "est", "src": null, "tol": 0.4, "how": "fits the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "cap seen from the front and from its end, stem and white line; height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO+SIDE+RP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.9, 1.4], [-9.6, 15.9], [9.6, 15.9], [9.9, 1.4]],
+      "d": 12,
+      "within": [{"pts": [[-5.6, 1.4], [-2.85, 15.3], [-2.55, 15.9], [2.55, 15.9], [2.85, 15.3], [5.6, 1.4]], "d": 30, "turn": 90}]
+     },
+     {"box": [2.4, 0.9, 6.5], "at": [0, 0, -5.0]},
+     {"box": [19.2, 1.1, 0.12], "at": [0, 0, 15.85], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, white inlaid line",
+   "detail": [
+    "Tall wedge with a flat top 5.2 mm wide; front and rear sides fall away evenly to 11.2 mm at the foot.",
+    "The white line lies in the middle of the top over its whole length.",
+    "The small end faces have a faint upright ridge in the middle.",
+    "All five faders carry the same cap."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.9, "c": "photo", "src": "TOP", "tol": 0.25, "how": "scale of 13 marks"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "crossfader cap from its end",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A08",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165508.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "D5",
+     "url": "https://djworx.com/wp-content/uploads/2013/02/scs4dj.jpg",
+     "shows": "real unit from the front",
+     "found_on": "https://djworx.com/update-stanton-sc-ix-system-4-0-for-scs-4dj/"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "pitch cap from the rear",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Body that the front and the end outline share.", "Set in the white line.", "Stem down into the slot."],
+   "same_as": "fader_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Jog wheel: rim with raised dots",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 122.6, "c": "photo", "src": "TOP+HERO", "tol": 0.5, "how": "upright side, gap of 0.7 to the hole"},
+    "h": {"v": 8.8, "c": "photo", "src": "HERO+A08+SIDE+M01", "tol": 0.4, "how": "edge of the plate 8.5 to 8.8; front view 8.7"}
+   },
+   "dims": {
+    "opening_dia": {"v": 124.0, "c": "photo", "src": "TOP", "tol": 0.25},
+    "plate_dia": {"v": 94.6, "c": "photo", "src": "TOP", "tol": 0.25},
+    "dot_rows": 5,
+    "dots_per_row": {"v": 88.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted by its period on the unrolled picture of both jogs"},
+    "upright_side_h": {"v": 4.8, "c": "photo", "src": "HERO+SIDE+M01", "tol": 0.7, "how": "edge of side and slope: 4.5 to 6.1"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "wheel turned on a lathe with five rows of dots, height from the top face",
+    "c": "photo",
+    "src": "TOP+HERO+M19",
+    "tol": 0.5,
+    "solids": [
+     {
+      "rz": [
+       [61.0, -4], [61.3, 4.4], [60.8, 5.0], [52.0, 8.6], [51.2, 8.8], [49.6, 8.8], [49.4, 8.6], [49.2, 8.6], [49.0, 8.8], [47.8, 8.8], [47.5, 8.5], [47.5, 7.4], [0, 7.4],
+       [0, -4]
+      ]
+     }
+    ],
+    "dots": [
+     {"r": 52.75, "count": 88, "dia": 1.6, "top_dia": 0.9, "z": 8.35, "lean_deg": 23, "rise": 0.45, "first_deg": 0},
+     {"r": 54.2, "count": 88, "dia": 1.6, "top_dia": 0.9, "z": 7.73, "lean_deg": 23, "rise": 0.45, "first_deg": 2.045},
+     {"r": 55.65, "count": 88, "dia": 1.6, "top_dia": 0.9, "z": 7.1, "lean_deg": 23, "rise": 0.45, "first_deg": 0},
+     {"r": 57.1, "count": 88, "dia": 1.6, "top_dia": 0.9, "z": 6.48, "lean_deg": 23, "rise": 0.45, "first_deg": 2.045},
+     {"r": 58.55, "count": 88, "dia": 1.6, "top_dia": 0.9, "z": 5.86, "lean_deg": 23, "rise": 0.45, "first_deg": 0}
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "dotted rim", "body_color": "#2e2e2f", "dot_color": "#363637"},
+   "material": "ABS plastic",
+   "colour": "#2e2e2f",
+   "finish": "matt; upright side darker and smooth",
+   "detail": [
+    "Upright side 4.8 mm high, then a slope of about 22 degrees with five rows of raised dots, 88 in each row, every second row moved by half a step.",
+    "Above the slope a flat ring 3.7 mm wide with one fine groove.",
+    "A fine dark line parts it from the touch plate."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true},
+   "references": [
+    {
+     "source": "A08",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165508.jpeg",
+     "shows": "dots and side on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "edge",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    },
+    {
+     "source": "DARK",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/stanton-scs4dj_6012832512_o-scaled.jpg",
+     "shows": "dots in low light",
+     "found_on": "https://djworx.com/dj-gear-from-yesteryear-the-stanton-scs-4dj/"
+    },
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "side outline",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Turn the outline.", "Set the dots on the slope.", "Cut the fine groove."],
+   "unknown": ["how it runs inside"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Touch plate of the jog",
+   "kind": "jog",
+   "count": 2,
+   "size": {"dia": {"v": 94.6, "c": "photo", "src": "TOP", "tol": 0.25}, "h": {"v": 1.2, "c": "photo", "src": "HERO+A08", "tol": 0.3, "how": "level with the ring"}},
+   "profile": {"kind": "revolve", "rz": [[47.3, 0], [47.3, 0.9], [47.0, 1.2], [0, 1.2]], "c": "photo", "src": "TOP+HERO", "tol": 0.3, "base": "bed in the wheel"},
+   "look": {"type": "jog_wheel", "style": "plate"},
+   "material": "painted metal or plastic (not known)",
+   "colour": "#444445",
+   "finish": "coarse leather-like grain, satin",
+   "detail": ["Flat, no print, no display.", "Senses the hand."],
+   "references": [
+    {
+     "source": "DECK",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152241/stanton-scs.4dj-review-deck.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "grain",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A09",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165509.jpeg",
+     "shows": "close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Flat disc with a small edge round."],
+   "unknown": ["material"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "led_level",
+   "name": "Level light, upright oval",
+   "kind": "led",
+   "count": 18,
+   "size": {
+    "w": {"v": 2.4, "c": "photo", "src": "TOP", "tol": 0.3},
+    "d": {"v": 3.3, "c": "photo", "src": "TOP", "tol": 0.3},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "looks almost level with the face"}
+   },
+   "dims": {"opening_w": {"v": 2.5, "c": "photo", "src": "TOP", "tol": 0.3}, "opening_d": {"v": 3.4, "c": "photo", "src": "TOP", "tol": 0.3}, "opening_corner_r": 1.2},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TOP+A10",
+    "tol": 0.3,
+    "base": "top face",
+    "solids": [{"box": [2.4, 3.3, 2.0], "r": 1.18, "bevel": 0.25, "at": [0, 0, -1.8], "colour": "#3b3c3a"}]
+   },
+   "look": {"type": "led", "style": "oval"},
+   "material": "clear light guide",
+   "colour": "#3b3c3a",
+   "light": {"colour": "#c8f000", "where": "whole face", "off": "dark glassy grey, as dark as the face, with a lighter glint on its rim (A08, A10, A889)"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A10",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165510.jpeg",
+     "shows": "on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/126cd1e7-77bd-4d10-ab27-2c9cd013f781?rule=ecg_mp_eps$_87.jpg",
+     "shows": "in the dark",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2465914804-stanton-scs-4dj-oud-maar-goud-standalone-dj-controller"
+    }
+   ],
+   "build": ["Oval light guide, level with the face."],
+   "used_for": [
+    "mixer.level_l7",
+    "mixer.level_l6",
+    "mixer.level_l5",
+    "mixer.level_l4",
+    "mixer.level_l3",
+    "mixer.level_l2",
+    "mixer.level_l1",
+    "mixer.level_r7",
+    "mixer.level_r6",
+    "mixer.level_r5",
+    "mixer.level_r4",
+    "mixer.level_r3",
+    "mixer.level_r2",
+    "mixer.level_r1",
+    "mixer.a_level",
+    "mixer.b_level",
+    "mixer.auto_dj_a",
+    "mixer.auto_dj_b"
+   ]
+  },
+  {
+   "id": "led_status",
+   "name": "Status light, flat oval",
+   "kind": "led",
+   "count": 5,
+   "size": {
+    "w": {"v": 3.5, "c": "photo", "src": "TOP", "tol": 0.3},
+    "d": {"v": 2.3, "c": "photo", "src": "TOP", "tol": 0.3},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "looks almost level with the face"}
+   },
+   "dims": {"opening_w": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.3}, "opening_d": {"v": 2.4, "c": "photo", "src": "TOP", "tol": 0.3}, "opening_corner_r": 1.15},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TOP+A10",
+    "tol": 0.3,
+    "base": "top face",
+    "solids": [{"box": [3.5, 2.3, 2.0], "r": 1.13, "bevel": 0.25, "at": [0, 0, -1.8], "colour": "#3b3c3a"}]
+   },
+   "look": {"type": "led", "style": "oval"},
+   "material": "clear light guide",
+   "colour": "#3b3c3a",
+   "light": {"colour": "#ff9a1e", "where": "whole face", "off": "dark glassy grey, as dark as the face, with a lighter glint on its rim (A08, A10, A889)"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "KEYLOCK off, AUTO lit",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "beside KEYLOCK and MIC IN",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "A09",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165509.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Oval light guide, level with the face."],
+   "used_for": ["deck_left.keylock_light", "deck_left.auto_light", "deck_right.keylock_light", "deck_right.auto_light", "deck_left.mic_light"]
+  },
+  {
+   "id": "usb_flap",
+   "name": "Rubber flap over the upper USB socket",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "TOP", "tol": 0.25},
+    "d": {"v": 19.0, "c": "photo", "src": "TOP", "tol": 0.25, "how": "rear edge to its front line"},
+    "h": {"v": 0.2, "c": "photo", "src": "D4", "tol": 0.3, "how": "lies almost level with the deck"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.9, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_d": {"v": 17.7, "c": "photo", "src": "TOP", "tol": 0.25},
+    "opening_corner_r": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.4},
+    "flap_h": {"v": 1.8, "c": "est", "src": null, "tol": 0.6, "how": "rubber"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "flap, height from the top face",
+    "c": "photo",
+    "src": "TOP+D4",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.8], [0, 0], [0.2, 0.2]], "w": 20.4, "d": 17.2, "r": 1.4},
+     {"box": [20.4, 5.0, 1.6], "at": [0, -8.6, -2.6], "axis": [0, -0.5, 0.866]},
+     {"box": [11.5, 0.5, 0.4], "at": [0, 0.4, 0.05], "cut": true},
+     {"cyl": [2.2, 0.4], "at": [-5.8, 0.4, 0.05], "cut": true},
+     {"box": [5, 0.5, 0.4], "at": [-2.4, -1.2, 0.05], "turn": -40, "cut": true},
+     {"box": [5, 0.5, 0.4], "at": [1.6, 1.8, 0.05], "turn": 40, "cut": true}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber flap"},
+   "material": "soft rubber",
+   "colour": "#303031",
+   "finish": "matt, a plain fork-shaped USB sign is pressed into it",
+   "detail": ["Runs over the rear bevel down to the edge.", "Under it a USB type A socket points straight up; on the used unit the flap is missing and the socket is open."],
+   "motion": {"kind": "hinge", "axis": "x", "range_deg": {"v": 180.0, "c": "est", "src": null, "tol": 40, "how": "pulls out and folds away"}},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://djworx.com/wp-content/uploads/2013/03/scs4dj_4.jpg",
+     "shows": "close up on a real unit",
+     "found_on": "https://djworx.com/review-update-stanton-sc-ix-v4-for-scs-4dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/09/scs4dj_front.jpg",
+     "shows": "plan",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-4dj"
+    },
+    {
+     "source": "A11",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165511.jpeg",
+     "shows": "socket without the flap",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "rear edge",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Thin rounded rubber plate with a bent rear lip.", "Press in the USB sign as simple lines."],
+   "used_for": ["deck_right.usb_flap"]
+  },
+  {
+   "id": "usb_a_top",
+   "name": "USB type A socket pointing up",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.5, "c": "est", "src": null, "tol": 0.5, "how": "usual shell of an upright socket"},
+    "d": {"v": 7.0, "c": "est", "src": null, "tol": 0.5, "how": "usual shell"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "hidden under the flap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": "A11",
+    "tol": 0.6,
+    "solids": [{"box": [14.5, 7.0, 1.0]}, {"box": [12.5, 5.1, 2], "at": [0, 0, 0.1], "cut": true}, {"box": [11.2, 1.9, 0.8], "at": [0, -1.0, 0.1], "colour": "#e8e8e8"}]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell, white tongue",
+   "colour": "#b9b9bb",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "A11",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165511.jpeg",
+     "shows": "open socket on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "A13",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165513.jpeg",
+     "shows": "from behind",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Shell with tongue, 3 mm under the top face."],
+   "standard_part": "USB type A",
+   "used_for": ["deck_right.usb_socket"]
+  },
+  {
+   "id": "jack_rear",
+   "name": "6.35 mm socket with hexagon nut, rear",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.0, "c": "photo", "src": "M19+RP", "tol": 0.4, "how": "nut over its corners 16.8 to 17.3"},
+    "protrude": {"v": -3.4, "c": "photo", "src": "REARA", "tol": 0.6, "how": "end of the bush, from the wall line; it stays inside the recess"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 15.2, "c": "photo", "src": "RP", "tol": 0.6},
+    "bush_dia": {"v": 11.0, "c": "photo", "src": "RP", "tol": 0.4},
+    "hole_dia": {"v": 6.6, "c": "est", "src": null, "tol": 0.15, "how": "standard plug"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"xy": [[7.6, 4.39], [0.0, 8.78], [-7.6, 4.39], [-7.6, -4.39], [-0.0, -8.78], [7.6, -4.39]], "h": 2.4, "at": [0, 0, -7.6]},
+     {"cyl": [17.0, 0.8], "at": [0, 0, -7.6]},
+     {"cyl": [11.0, 4.2], "at": [0, 0, -7.6], "bevel": 0.4},
+     {"cyl": [8.8, 0.5], "at": [0, 0, -3.8], "colour": "#3a3a3b"},
+     {"cyl": [6.6, 20], "at": [0, 0, -7.3], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic nut, metal inside",
+   "colour": "#17171a",
+   "finish": "black nut, dark bush",
+   "detail": ["Black plastic hexagon nut on a thin washer; the bush ends a little before the nut."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "nut and bush at the front",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "the two at the rear",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight views",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "CONN",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152243/stanton-scs.4dj-review-connections.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    }
+   ],
+   "build": ["Washer, hexagon nut, bush, hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.master_jack_l", "rear.master_jack_r"]
+  },
+  {
+   "id": "jack_front",
+   "name": "6.35 mm socket with hexagon nut, front",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.0, "c": "photo", "src": "M19+RP", "tol": 0.4, "how": "nut over its corners 16.8 to 17.3"},
+    "protrude": {"v": 3.3, "c": "photo", "src": "TOP", "tol": 0.6, "how": "end of the bush, from the wall line"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 15.2, "c": "photo", "src": "HERO", "tol": 0.6},
+    "bush_dia": {"v": 11.0, "c": "photo", "src": "HERO", "tol": 0.4},
+    "hole_dia": {"v": 6.6, "c": "est", "src": null, "tol": 0.15, "how": "standard plug"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"xy": [[7.6, 4.39], [0.0, 8.78], [-7.6, 4.39], [-7.6, -4.39], [-0.0, -8.78], [7.6, -4.39]], "h": 2.4, "at": [0, 0, -2.9]},
+     {"cyl": [17.0, 0.8], "at": [0, 0, -2.9]},
+     {"cyl": [11.0, 6.2], "at": [0, 0, -2.9], "bevel": 0.4},
+     {"cyl": [8.8, 0.5], "at": [0, 0, 2.9], "colour": "#3a3a3b"},
+     {"cyl": [6.6, 20], "at": [0, 0, -2.6], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic nut, metal inside",
+   "colour": "#17171a",
+   "finish": "black nut, dark bush",
+   "detail": ["Black plastic hexagon nut on a thin washer; the bush ends a little before the nut."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn.mos.cms.futurecdn.net/501e8c06f3d56152ef2d1fbb744fb7bd.jpg",
+     "shows": "nut and bush at the front",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "the two at the rear",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight views",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "CONN",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152243/stanton-scs.4dj-review-connections.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    }
+   ],
+   "build": ["Washer, hexagon nut, bush, hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.mic", "front.phones"]
+  },
+  {
+   "id": "jack_mini",
+   "name": "3.5 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 6.3, "c": "photo", "src": "M19", "tol": 0.3}, "protrude": {"v": -2.0, "c": "est", "src": null, "tol": 0.5, "how": "ring just before the panel"}},
+   "dims": {"hole_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.1, "how": "standard plug"}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [{"cyl": [6.3, 0.9], "at": [0, 0, -2.9], "colour": "#c9c9cb", "metal": true}, {"cyl": [3.6, 8], "at": [0, 0, -4], "cut": true}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel ring",
+   "colour": "#c9c9cb",
+   "finish": "bright metal ring",
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "front render",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "SIDE",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_side-1.jpg",
+     "shows": "front right corner",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    },
+    {
+     "source": "FP",
+     "url": "https://crossfadr.com/wp-content/uploads/2018/10/scs4dj_front-1.jpg",
+     "shows": "front",
+     "found_on": "https://crossfadr.com/2012/03/26/stanton-scs-4dj-review/"
+    }
+   ],
+   "build": ["Ring with a hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_mini"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "protrude": {"v": 1.4, "c": "est", "src": null, "tol": 1.0, "how": "usual length 9 mm from a panel 7.6 mm deep; seen at an angle in REARA"}
+   },
+   "dims": {"ring_dia": {"v": 8.3, "c": "photo", "src": "M19", "tol": 0.25}, "pin_hole_dia": {"v": 2.6, "c": "photo", "src": "M19", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"cyl": [8.3, 9.0], "at": [0, 0, -7.6], "bevel": 0.4},
+     {"cyl": [3.2, 12], "at": [0, 0, -6], "cut": true},
+     {"cyl": [10.2, 0.8], "at": [0, 0, -7.6], "colour": "#8f8f92", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "coloured plastic on metal",
+   "colour": "#e6e6e6",
+   "finish": "coloured plastic: red right, white left",
+   "detail": ["The left one is white, the right one red (#c0202c)."],
+   "references": [
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "red and white socket",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "straight",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "CONN",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/08/09152243/stanton-scs.4dj-review-connections.jpg",
+     "shows": "with plugs",
+     "found_on": "https://www.digitaldjtips.com/stanton-scs-4dj-controller-review/"
+    }
+   ],
+   "build": ["Round body with a pin hole.", "Right one red, left one white."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master_rca_l", "rear.master_rca_r"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.8, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "hgt": {"v": 9.6, "c": "photo", "src": "M19+RP", "tol": 0.5},
+    "protrude": {"v": -7.0, "c": "est", "src": null, "tol": 0.5, "how": "level with the panel"}
+   },
+   "dims": {"shell_w": {"v": 11.8, "c": "photo", "src": "M19", "tol": 0.25}, "hole_w": {"v": 8.6, "c": "photo", "src": "M19", "tol": 0.5}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"box": [11.8, 10.6, 0.6], "at": [0, 0, -7.6], "colour": "#dcdcdc"},
+     {"xy": [[-4.2, 3.9], [-4.2, -2.4], [-2.6, -3.9], [2.6, -3.9], [4.2, -2.4], [4.2, 3.9]], "h": 4, "at": [0, 0, -8.0], "cut": true},
+     {"box": [5.4, 3.2, 1.0], "at": [0, 0, -8.2], "colour": "#2a2a2b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "white plastic, steel",
+   "colour": "#dcdcdc",
+   "finish": "white frame, dark tongue",
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "photo",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "angle",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["White frame with the two cut corners inside."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb_b"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket, rear",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.0, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "hgt": {"v": 5.8, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "protrude": {"v": -7.0, "c": "est", "src": null, "tol": 0.5, "how": "level with the panel"}
+   },
+   "dims": {"shell_w": {"v": 13.0, "c": "photo", "src": "M19", "tol": 0.25}, "shell_h": {"v": 5.8, "c": "photo", "src": "M19", "tol": 0.25}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"box": [13.2, 5.8, 0.7], "at": [0, 0, -7.6], "colour": "#b9b9bb", "metal": true},
+     {"box": [12.4, 5.0, 4], "at": [0, 0, -8.4], "cut": true},
+     {"box": [11.2, 1.8, 1.2], "at": [0, -0.9, -8.4], "colour": "#e6e6e6"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell",
+   "colour": "#b9b9bb",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "photo",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "angle",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Steel frame with a white tongue."],
+   "standard_part": "USB type A",
+   "used_for": ["rear.usb_a"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC socket 12 V",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "hgt": {"v": 11.2, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "protrude": {"v": -6.8, "c": "est", "src": null, "tol": 0.6, "how": "a little before the panel"}
+   },
+   "dims": {"hole_dia": {"v": 5.8, "c": "photo", "src": "RP", "tol": 0.5}, "pin_dia": {"v": 2.0, "c": "est", "src": null, "tol": 0.2, "how": "usual plug"}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"box": [9.0, 11.2, 0.8], "at": [0, 0, -7.6]},
+     {"cyl": [5.8, 6], "at": [0, 0.5, -8.6], "cut": true},
+     {"cyl": [2.0, 1.6], "at": [0, 0.5, -8.6], "colour": "#c8c8ca", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "black plastic",
+   "references": [
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "square black socket",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "photo",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "A13",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165513.jpeg",
+     "shows": "with its plug",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Square body with a round hole and a pin."],
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Clamp for the power cable with its screw",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.2, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "hgt": {"v": 18.8, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "protrude": {"v": -1.1, "c": "photo", "src": "REARA+A13", "tol": 0.8, "how": "front face just behind the lip"}
+   },
+   "dims": {"screw_dia": {"v": 4.8, "c": "photo", "src": "RP", "tol": 0.4}, "screw_below_middle": {"v": 0.2, "c": "photo", "src": "M19", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [
+     {"box": [9.2, 18.8, 6.0], "r": 4.55, "at": [0, 0, -7.1], "bevel": 0.8},
+     {"cyl": [5.6, 3], "at": [0, 0.2, -2.3], "cut": true},
+     {"cyl": [4.8, 1.0], "at": [0, 0.2, -2.3], "colour": "#3a3a3b", "metal": true},
+     {"box": [3.2, 0.8, 2], "at": [0, 0.2, -1.7], "cut": true},
+     {"box": [0.8, 3.2, 2], "at": [0, 0.2, -1.7], "cut": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "clamp"},
+   "material": "black plastic",
+   "colour": "#1d1d1e",
+   "finish": "black plastic, dark screw",
+   "detail": ["The screw is loosened, the cable laid under the clamp and the screw tightened again."],
+   "references": [
+    {
+     "source": "A13",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165513.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "angle",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "straight",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "M10",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "security clamp in words",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Oval block with a sunk Phillips screw."],
+   "used_for": ["rear.clamp"]
+  },
+  {
+   "id": "power_key",
+   "name": "POWER key",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.4, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "hgt": {"v": 5.0, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "protrude": {"v": -5.6, "c": "est", "src": null, "tol": 0.8, "how": "stands about 2 mm before the panel"}
+   },
+   "dims": {"opening_w": {"v": 11.2, "c": "photo", "src": "M19", "tol": 0.25}, "opening_h": {"v": 5.4, "c": "photo", "src": "M19", "tol": 0.25}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [{"box": [10.4, 5.0, 3.5], "r": 0.4, "at": [0, 0, -9.1], "bevel": 0.4}]
+   },
+   "look": {"type": "switch", "style": "power"},
+   "material": "plastic",
+   "colour": "#242425",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "latching switch"}},
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "photo",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "A13",
+     "url": "https://medias.audiofanzine.com/images/normal/stanton-magnetics-scs-4dj-6165513.jpeg",
+     "shows": "in the shadow of the lip",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/stanton-magnetics/scs-4dj/"
+    }
+   ],
+   "build": ["Small oblong key in an opening right under the lip."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.2, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "hgt": {"v": 3.0, "c": "photo", "src": "M19+RP", "tol": 0.25},
+    "protrude": {"v": -7.5, "c": "est", "src": null, "tol": 0.3, "how": "slot in the panel"}
+   },
+   "dims": {"depth": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}},
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the wall line of the lip; the panel lies behind it",
+    "c": "photo",
+    "src": "M19+RP",
+    "tol": 0.6,
+    "solids": [{"box": [7.4, 3.2, 0.1], "r": 1.0, "at": [0, 0, -7.6], "colour": "#050505"}]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the panel",
+   "colour": "#050505",
+   "finish": "dark opening",
+   "references": [
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "straight",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "photo",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    }
+   ],
+   "build": ["Rounded slot cut into the panel."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "block_screw",
+   "name": "Screw in the underside of the screen block",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.0, "c": "photo", "src": "RP", "tol": 0.8}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "usual pan head"}},
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": "RP",
+    "tol": 0.6,
+    "solids": [{"cyl": [5.0, 1.6], "bevel": 0.5}, {"box": [3.0, 0.7, 1], "at": [0, 0, 0.9], "cut": true}, {"box": [0.7, 3.0, 1], "at": [0, 0, 0.9], "cut": true}]
+   },
+   "material": "steel",
+   "colour": "#222223",
+   "finish": "black",
+   "references": [
+    {
+     "source": "RP",
+     "url": "https://cdn.long-mcquade.com/files/15393/xl_scs4dj-back-lg.webp?alt=SCS.4DJ",
+     "shows": "two under the block",
+     "found_on": "https://www.long-mcquade.com/15393/Pro-Audio-Recording/DJ/Stanton/SCS-4DJ-DJ-Media-Station.htm"
+    },
+    {
+     "source": "M19",
+     "url": "https://archive.org/download/manualsbase-id-119591/119591.pdf",
+     "shows": "two ovals",
+     "found_on": "https://archive.org/details/manualsbase-id-119591",
+     "pdf_page": 19
+    },
+    {
+     "source": "REARA",
+     "url": "https://cdn.mos.cms.futurecdn.net/295497b27ad3ab9f611700706a121596.jpg",
+     "shows": "left one",
+     "found_on": "https://musicradar.com/reviews/tech/stanton-scs-4dj-503888"
+    }
+   ],
+   "build": ["Pan head with a cross."],
+   "used_for": ["screen.screw_a", "screen.screw_b"]
+  }
+ ]
+}

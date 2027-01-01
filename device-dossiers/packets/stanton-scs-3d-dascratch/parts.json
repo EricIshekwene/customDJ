@@ -1,0 +1,1231 @@
+{
+ "schema": "parts/2.0",
+ "id": "stanton-scs-3d-dascratch",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Metal shell: rear bar, front bar, key channel, front lip, front, rear and lower walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {"w": {"v": 112.2, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4, "how": "between the two end frames"}, "d": {"v": 216.5, "c": "pub", "src": "SPEC"}, "h": 25.55},
+   "dims": {
+    "corner_r": {"v": 4.0, "c": "photo", "src": "ANGLE+CORNER", "tol": 0.6, "how": "upper long edges at the front and rear"},
+    "lower_corner_r": {"v": 2.8, "c": "photo", "src": "ANGLE", "tol": 0.8, "how": "lower long edges"},
+    "rear_bar_d": {"v": 3.5, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.5, "how": "rear bar to gloss panel"},
+    "front_bar_y0": {"v": 188.6, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3, "how": "gloss panel to front bar"},
+    "front_bar_y1": {"v": 193.2, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4, "how": "front bar to key channel"},
+    "channel_y1": {"v": 207.7, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5, "how": "key channel to front lip"},
+    "channel_depth": 2.2,
+    "key_well_depth": {"v": 4.2, "c": "est", "src": null, "tol": 1.5, "how": "black and lit from below; at least 3 mm on the corner photo"},
+    "front_joint_z": {"v": 15.0, "c": "photo", "src": "FRONTLOW", "tol": 0.7, "how": "thin joint line 5 mm above the lower edge of the front wall"},
+    "joint_w": {"v": 0.3, "c": "est", "src": null, "tol": 0.15, "how": "hair line"}
+   },
+   "profile": {
+    "what": "one outline seen from the end, pulled along the width; heights from the desk",
+    "c": "photo",
+    "src": "TOP+ANGLE+CORNER",
+    "tol": 0.6,
+    "solids": [
+     {
+      "side": [
+       [-108.25, 31.25], [-108.15, 32.14], [-107.854, 32.986], [-107.377, 33.744], [-106.744, 34.377], [-105.986, 34.854], [-105.14, 35.15], [-104.25, 35.25],
+       [-104.95, 35.25], [-104.95, 32.0], [80.55, 32.0], [80.55, 35.25], [83.35, 35.25], [83.706, 35.21], [84.044, 35.092], [84.348, 34.901], [84.601, 34.648],
+       [84.792, 34.344], [84.91, 34.006], [84.95, 33.65], [84.95, 33.05], [99.45, 33.05], [99.45, 34.05], [99.48, 34.317], [99.569, 34.571], [99.712, 34.798],
+       [99.902, 34.988], [100.129, 35.131], [100.383, 35.22], [100.65, 35.25], [104.25, 35.25], [105.14, 35.15], [105.986, 34.854], [106.744, 34.377], [107.377, 33.744],
+       [107.854, 32.986], [108.15, 32.14], [108.25, 31.25], [108.25, 12.5], [108.18, 11.877], [107.973, 11.285], [107.639, 10.754], [107.196, 10.311], [106.665, 9.977],
+       [106.073, 9.77], [105.45, 9.7], [-105.45, 9.7], [-106.073, 9.77], [-106.665, 9.977], [-107.196, 10.311], [-107.639, 10.754], [-107.973, 11.285], [-108.18, 11.877],
+       [-108.25, 12.5]
+      ],
+      "w": 112.2
+     },
+     {"box": [22.7, 12.0, 8], "r": 2.4, "at": [-40.25, 92.15, 28.85], "cut": true},
+     {"box": [22.7, 12.0, 8], "r": 2.4, "at": [-13.4, 92.15, 28.85], "cut": true},
+     {"box": [22.7, 12.0, 8], "r": 2.4, "at": [13.4, 92.15, 28.85], "cut": true},
+     {"box": [22.7, 12.0, 8], "r": 2.4, "at": [40.25, 92.15, 28.85], "cut": true},
+     {"box": [113.2, 0.6, 0.3], "at": [0, 108.25, 14.85], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "metal (est)",
+   "colour": "#6b6866",
+   "finish": "satin gunmetal paint",
+   "detail": [
+    "Rear bar, front bar and front lip run across the whole width between the end frames; all have rounded long edges.",
+    "The four keys stand in a sunk channel between front bar and front lip.",
+    "A thin joint line crosses the front wall 5 mm above its lower edge.",
+    "The front wall stands upright."
+   ],
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "front bar, channel, lip and front wall",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "front left corner",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    },
+    {
+     "source": "FRONTLOW",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch.jpg",
+     "shows": "front wall and joint line",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "all bars",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "M_TOP",
+     "url": "https://cdn.mos.cms.futurecdn.net/11504aff307cd869cff6def50324731c.jpg",
+     "shows": "same case, straight on",
+     "found_on": "https://musicradar.com/futuremusic/stanton-get-a-bit-touchy-246466"
+    }
+   ],
+   "build": ["Extrude the end outline.", "Cut the four key wells.", "Cut the joint line."],
+   "unknown": ["wall thickness", "joint line on the rear wall"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "end_frame_left",
+   "name": "End frame, left, with a sunk field",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.7, "c": "photo", "src": "TOP+ANGLE+M_TOP", "tol": 0.2, "how": "3.6 at both ends here, 3.7 on the sister"},
+    "d": {"v": 216.5, "c": "pub", "src": "SPEC"},
+    "h": 25.55
+   },
+   "dims": {
+    "corner_r": {"v": 4.0, "c": "photo", "src": "ANGLE", "tol": 0.6, "how": "outer corners of the frame"},
+    "field_y0": {"v": 6.0, "c": "photo", "src": "ANGLE+PAIR", "tol": 0.6, "how": "frame is 6 mm wide at the rear"},
+    "field_y1": {"v": 210.5, "c": "photo", "src": "ANGLE+PAIR", "tol": 0.6, "how": "and 6 mm at the front"},
+    "field_z0": {"v": 15.4, "c": "photo", "src": "ANGLE", "tol": 0.7, "how": "frame is 5.2 mm wide below"},
+    "field_z1": {"v": 30.0, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "and 5.3 mm above"},
+    "field_depth": {"v": 3.0, "c": "photo", "src": "ANGLE", "tol": 0.6, "how": "the rear wall of the field is 4 mm wide on the solved picture"},
+    "field_corner_r": {"v": 1.6, "c": "photo", "src": "ANGLE", "tol": 0.4}
+   },
+   "profile": {
+    "what": "frame seen from the end, heights from the desk; the field is cut 3 mm deep from outside",
+    "c": "photo",
+    "src": "ANGLE+PAIR",
+    "tol": 0.6,
+    "solids": [
+     {
+      "pts": [
+       [104.25, 35.25], [105.14, 35.15], [105.986, 34.854], [106.744, 34.377], [107.377, 33.744], [107.854, 32.986], [108.15, 32.14], [108.25, 31.25], [108.25, 12.5],
+       [108.18, 11.877], [107.973, 11.285], [107.639, 10.754], [107.196, 10.311], [106.665, 9.977], [106.073, 9.77], [105.45, 9.7], [-105.45, 9.7], [-106.073, 9.77],
+       [-106.665, 9.977], [-107.196, 10.311], [-107.639, 10.754], [-107.973, 11.285], [-108.18, 11.877], [-108.25, 12.5], [-108.25, 31.25], [-108.15, 32.14],
+       [-107.854, 32.986], [-107.377, 33.744], [-106.744, 34.377], [-105.986, 34.854], [-105.14, 35.15], [-104.25, 35.25]
+      ],
+      "d": 3.7,
+      "turn": 90
+     },
+     {
+      "pts": [
+       [100.65, 30.0], [101.006, 29.96], [101.344, 29.842], [101.648, 29.651], [101.901, 29.398], [102.092, 29.094], [102.21, 28.756], [102.25, 28.4], [102.25, 17.0],
+       [102.21, 16.644], [102.092, 16.306], [101.901, 16.002], [101.648, 15.749], [101.344, 15.558], [101.006, 15.44], [100.65, 15.4], [-100.65, 15.4], [-101.006, 15.44],
+       [-101.344, 15.558], [-101.648, 15.749], [-101.901, 16.002], [-102.092, 16.306], [-102.21, 16.644], [-102.25, 17.0], [-102.25, 28.4], [-102.21, 28.756],
+       [-102.092, 29.094], [-101.901, 29.398], [-101.648, 29.651], [-101.344, 29.842], [-101.006, 29.96], [-100.65, 30.0]
+      ],
+      "d": 4.0,
+      "at": [-0.85, 0, 0],
+      "turn": 90,
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "metal (est)",
+   "colour": "#6b6866",
+   "finish": "satin gunmetal paint",
+   "detail": ["Flat outside, separated from the shell by a dark line 0.2 to 0.3 mm wide."],
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "left end complete",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "PAIR",
+     "url": "https://cdn.mos.cms.futurecdn.net/a794ed98a8970f334e7791fba8a751a2.jpg",
+     "shows": "right end",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "corner of the left end",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    },
+    {
+     "source": "M_END",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Frontshots.jpg",
+     "shows": "same frame on the sister",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    }
+   ],
+   "build": ["Extrude the rounded frame outline.", "Cut the field."],
+   "used_for": ["end_left"]
+  },
+  {
+   "id": "end_frame_right",
+   "name": "End frame, right, holds the magnetic strip",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.7, "c": "photo", "src": "TOP+ANGLE+M_TOP", "tol": 0.2, "how": "3.6 at both ends here, 3.7 on the sister"},
+    "d": {"v": 216.5, "c": "pub", "src": "SPEC"},
+    "h": 25.55
+   },
+   "dims": {
+    "corner_r": {"v": 4.0, "c": "photo", "src": "ANGLE", "tol": 0.6, "how": "outer corners of the frame"},
+    "field_y0": {"v": 6.0, "c": "photo", "src": "ANGLE+PAIR", "tol": 0.6, "how": "frame is 6 mm wide at the rear"},
+    "field_y1": {"v": 210.5, "c": "photo", "src": "ANGLE+PAIR", "tol": 0.6, "how": "and 6 mm at the front"},
+    "field_z0": {"v": 15.4, "c": "photo", "src": "ANGLE", "tol": 0.7, "how": "frame is 5.2 mm wide below"},
+    "field_z1": {"v": 30.0, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "and 5.3 mm above"},
+    "field_depth": {"v": 3.0, "c": "photo", "src": "ANGLE", "tol": 0.6, "how": "the rear wall of the field is 4 mm wide on the solved picture"},
+    "field_corner_r": {"v": 1.6, "c": "photo", "src": "ANGLE", "tol": 0.4}
+   },
+   "profile": {
+    "what": "frame seen from the end, heights from the desk; the field is cut 3 mm deep from outside",
+    "c": "photo",
+    "src": "ANGLE+PAIR",
+    "tol": 0.6,
+    "solids": [
+     {
+      "pts": [
+       [104.25, 35.25], [105.14, 35.15], [105.986, 34.854], [106.744, 34.377], [107.377, 33.744], [107.854, 32.986], [108.15, 32.14], [108.25, 31.25], [108.25, 12.5],
+       [108.18, 11.877], [107.973, 11.285], [107.639, 10.754], [107.196, 10.311], [106.665, 9.977], [106.073, 9.77], [105.45, 9.7], [-105.45, 9.7], [-106.073, 9.77],
+       [-106.665, 9.977], [-107.196, 10.311], [-107.639, 10.754], [-107.973, 11.285], [-108.18, 11.877], [-108.25, 12.5], [-108.25, 31.25], [-108.15, 32.14],
+       [-107.854, 32.986], [-107.377, 33.744], [-106.744, 34.377], [-105.986, 34.854], [-105.14, 35.15], [-104.25, 35.25]
+      ],
+      "d": 3.7,
+      "turn": 90
+     },
+     {
+      "pts": [
+       [100.65, 30.0], [101.006, 29.96], [101.344, 29.842], [101.648, 29.651], [101.901, 29.398], [102.092, 29.094], [102.21, 28.756], [102.25, 28.4], [102.25, 17.0],
+       [102.21, 16.644], [102.092, 16.306], [101.901, 16.002], [101.648, 15.749], [101.344, 15.558], [101.006, 15.44], [100.65, 15.4], [-100.65, 15.4], [-101.006, 15.44],
+       [-101.344, 15.558], [-101.648, 15.749], [-101.901, 16.002], [-102.092, 16.306], [-102.21, 16.644], [-102.25, 17.0], [-102.25, 28.4], [-102.21, 28.756],
+       [-102.092, 29.094], [-101.901, 29.398], [-101.648, 29.651], [-101.344, 29.842], [-101.006, 29.96], [-100.65, 30.0]
+      ],
+      "d": 4.0,
+      "at": [0.85, 0, 0],
+      "turn": 90,
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "metal (est)",
+   "colour": "#6b6866",
+   "finish": "satin gunmetal paint",
+   "detail": ["Flat outside, separated from the shell by a dark line 0.2 to 0.3 mm wide."],
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "left end complete",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "PAIR",
+     "url": "https://cdn.mos.cms.futurecdn.net/a794ed98a8970f334e7791fba8a751a2.jpg",
+     "shows": "right end",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "corner of the left end",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    },
+    {
+     "source": "M_END",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Frontshots.jpg",
+     "shows": "same frame on the sister",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    }
+   ],
+   "build": ["Extrude the rounded frame outline.", "Cut the field."],
+   "used_for": ["end_right"]
+  },
+  {
+   "id": "side_field",
+   "name": "Black floor of the left field (takes the strip of the next unit)",
+   "kind": "panel",
+   "count": 1,
+   "size": {"w": 204.2, "d": 14.3, "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "only its face is seen"}},
+   "profile": {"kind": "inset", "inset": [[0, 0], [0, 0.4]], "r": 1.5, "base": "floor of the field", "c": "photo", "src": "ANGLE", "tol": 0.6},
+   "look": {"type": "label"},
+   "material": "plastic over a steel or magnet strip (est)",
+   "colour": "#1c1c1f",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "whole field",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "front end of the field",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    },
+    {
+     "source": "M_END",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Frontshots.jpg",
+     "shows": "same field",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    }
+   ],
+   "build": ["Thin plate on the floor of the field."],
+   "unknown": ["what lies behind it"],
+   "used_for": ["field_left"]
+  },
+  {
+   "id": "magnet_strip",
+   "name": "Magnetic strip on the right end, joins the next unit",
+   "kind": "strip",
+   "count": 1,
+   "size": {"w": 204.2, "d": 14.3, "h": {"v": 4.5, "c": "photo", "src": "TOP+PAIR", "tol": 0.6, "how": "3.0 in the field and 1.5 outside"}},
+   "dims": {
+    "outside_end_wall": {"v": 1.5, "c": "photo", "src": "TOP+PAIR", "tol": 0.4, "how": "outer edge of the strip in both pictures"},
+    "outer_face_w": {"v": 201.5, "c": "photo", "src": "TOP+PAIR", "tol": 1.5},
+    "outer_face_h": {"v": 12.4, "c": "photo", "src": "PAIR", "tol": 0.8},
+    "slope": {"v": 1.5, "c": "photo", "src": "PAIR", "tol": 0.5, "how": "leaning sides all round"}
+   },
+   "profile": {"kind": "inset", "inset": [[0, 0], [0, 2.6], [1.5, 4.5]], "r": 1.6, "base": "floor of the field", "c": "photo", "src": "TOP+PAIR", "tol": 0.6},
+   "look": {"type": "label"},
+   "material": "black plastic with magnets inside (est)",
+   "colour": "#232326",
+   "finish": "satin black",
+   "detail": [
+    "Fills the field of the right frame and stands 1.5 mm out; its four sides lean in. It drops into the sunk field on the left end of the next unit, so two joined units sit 120 mm apart.",
+    "One picture of three units shows them joined only by this strip: no clip and no pin."
+   ],
+   "references": [
+    {
+     "source": "PAIR",
+     "url": "https://cdn.mos.cms.futurecdn.net/a794ed98a8970f334e7791fba8a751a2.jpg",
+     "shows": "right end of both units",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "strip beside the right frame",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "M_INSIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_USB-Port.jpg",
+     "shows": "the same strip on the sister",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {"source": "REVIEW_M", "url": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510", "shows": "magnetic sides"}
+   ],
+   "build": ["Rounded block with leaning sides."],
+   "unknown": ["number and place of the magnets"],
+   "used_for": ["strip_right"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate, taken off to reach the USB socket",
+   "kind": "panel",
+   "count": 1,
+   "size": {"w": {"v": 111.0, "c": "photo", "src": "M_UNDER", "tol": 1.5}, "d": {"v": 206.5, "c": "photo", "src": "M_UNDER", "tol": 1.5}, "h": 7.6},
+   "dims": {
+    "cable_openings": 3,
+    "cable_opening_w": {"v": 5.2, "c": "photo", "src": "FRONTLOW", "tol": 0.6, "how": "three black openings in the front edge"},
+    "cable_opening_h": {"v": 4.0, "c": "photo", "src": "FRONTLOW", "tol": 0.6},
+    "cable_opening_pitch": {"v": 20.6, "c": "photo", "src": "FRONTLOW", "tol": 0.8},
+    "knob_recess_dia": {"v": 25.0, "c": "photo", "src": "M_UNDER", "tol": 1.0},
+    "knob_hole_dia": {"v": 20.8, "c": "photo", "src": "M_UNDER", "tol": 1.0}
+   },
+   "profile": {
+    "what": "flat plate with walls; heights from its flat underside",
+    "c": "photo",
+    "src": "FRONTLOW+M_UNDER",
+    "tol": 1.0,
+    "solids": [
+     {"inset": [[0.8, 0], [0, 0.8], [0, 7.6]], "w": 111.0, "d": 206.5, "r": 2.0},
+     {"box": [5.2, 6, 4.0], "at": [-20.6, 103.25, 4.3], "cut": true},
+     {"box": [5.2, 6, 4.0], "at": [0.0, 103.25, 4.3], "cut": true},
+     {"box": [5.2, 6, 4.0], "at": [20.6, 103.25, 4.3], "cut": true},
+     {"rz": [[0, -1], [12.9, -1], [12.6, 0], [10.4, 3.0], [10.4, 7.0], [0, 7.0]], "at": [-38.4, 37.25, 0], "cut": true},
+     {"rz": [[0, -1], [12.9, -1], [12.6, 0], [10.4, 3.0], [10.4, 7.0], [0, 7.0]], "at": [38.4, 37.25, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic with a rubber-like coat (est)",
+   "colour": "#1b1b1c",
+   "finish": "matt black",
+   "detail": [
+    "Three cable openings between the two front feet.",
+    "Two round recesses with turn knobs hold it; no tool is needed.",
+    "Label field 51 x 64 mm behind the middle, its two rear corners cut."
+   ],
+   "references": [
+    {
+     "source": "FRONTLOW",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch.jpg",
+     "shows": "this model: front edge, openings, feet, recesses, label",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    },
+    {
+     "source": "M_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Bodenplatte.jpg",
+     "shows": "same case, whole underside",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "base under the frame",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    },
+    {"source": "REVIEW_M", "url": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510", "shows": "two finger screws"}
+   ],
+   "build": ["Rounded plate.", "Cut three openings into the front edge.", "Cut the two recesses."],
+   "unknown": ["cable openings at the other three edges of this model", "clamps inside"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "turn_knob",
+   "name": "Turn knob of the bottom plate",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.0, "c": "photo", "src": "M_UNDER", "tol": 1.0, "how": "round plate"},
+    "h": {"v": 5.5, "c": "photo", "src": "M_UNDER", "tol": 1.5, "how": "stays inside the recess"}
+   },
+   "dims": {
+    "wing_len": {"v": 18.0, "c": "photo", "src": "M_UNDER", "tol": 1.0},
+    "wing_w": {"v": 4.5, "c": "photo", "src": "M_UNDER", "tol": 0.7},
+    "boss_dia": {"v": 9.5, "c": "photo", "src": "M_UNDER", "tol": 1.0}
+   },
+   "profile": {
+    "what": "round plate with a wing",
+    "c": "photo",
+    "src": "M_UNDER",
+    "tol": 1.2,
+    "solids": [{"cyl": [20.0, 1.2]}, {"cyl": [9.5, 3.0], "bevel": 0.4}, {"box": [18.0, 4.5, 5.5], "r": 1.4, "bevel": 0.6}]
+   },
+   "look": {"type": "screw"},
+   "material": "grey plastic",
+   "colour": "#6d6c6c",
+   "finish": "satin",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 90.0, "c": "est", "src": null, "tol": 60, "how": "bayonet style, not stated"}},
+   "references": [
+    {
+     "source": "M_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Bodenplatte.jpg",
+     "shows": "both knobs",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {
+     "source": "M_INSIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_USB-Port.jpg",
+     "shows": "their posts",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {
+     "source": "FRONTLOW",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch.jpg",
+     "shows": "the recesses on this model",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Disc, boss and wing."],
+   "unknown": ["lock underneath"],
+   "used_for": ["turn_knob_1", "turn_knob_2"]
+  },
+  {
+   "id": "foot",
+   "name": "Corner foot, rear left; the others are its mirror images",
+   "kind": "foot",
+   "count": 4,
+   "size": {"w": {"v": 30.0, "c": "photo", "src": "M_UNDER+FRONTLOW", "tol": 1.0}, "d": {"v": 30.5, "c": "photo", "src": "M_UNDER", "tol": 1.0}, "h": 9.7},
+   "dims": {
+    "cut_corner_x": {"v": 12.5, "c": "photo", "src": "M_UNDER", "tol": 1.0},
+    "cut_corner_y": {"v": 14.5, "c": "photo", "src": "M_UNDER", "tol": 1.0},
+    "sole_h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a thin rim is seen round the sole"},
+    "lower_edge_r": {"v": 3.0, "c": "photo", "src": "ANGLE+PAIR", "tol": 1.0, "how": "the visible lower edge ends 4 mm above the desk and 4 mm behind the front wall"},
+    "corner_r": {"v": 5.0, "c": "photo", "src": "PAIR", "tol": 1.5, "how": "outer corner"}
+   },
+   "profile": {
+    "what": "block with a cut inner corner and a rubber sole, heights from the desk",
+    "c": "photo",
+    "src": "M_UNDER+FRONTLOW",
+    "tol": 1.0,
+    "solids": [
+     {"xy": [[-15, -10.25], [-13.5, -13.8], [-10, -15.25], [15, -15.25], [15, 0.75], [2.5, 15.25], [-15, 15.25]], "h": 6.7, "at": [0, 0, 3.0]},
+     {"xy": [[-14.6, -9.85], [-13.1, -13.4], [-9.6, -14.85], [14.6, -14.85], [14.6, 0.35], [2.1, 14.85], [-14.6, 14.85]], "h": 1.6, "at": [0, 0, 1.4]},
+     {"xy": [[-13.7, -8.95], [-12.2, -12.5], [-8.7, -13.95], [13.7, -13.95], [13.7, -0.55], [1.2, 13.95], [-13.7, 13.95]], "h": 1.0, "at": [0, 0, 0.4]},
+     {"xy": [[-12.6, -7.85], [-11.1, -11.4], [-7.6, -12.85], [12.6, -12.85], [12.6, -1.65], [0.1, 12.85], [-12.6, 12.85]], "h": 0.4, "colour": "#101010"}
+    ]
+   },
+   "look": {"type": "foot"},
+   "material": "plastic with a rubber sole",
+   "colour": "#1a1a1b",
+   "finish": "matt",
+   "detail": ["The four feet are the corners of the base: they reach from the desk to the metal frame."],
+   "references": [
+    {
+     "source": "M_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Bodenplatte.jpg",
+     "shows": "four feet",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {
+     "source": "FRONTLOW",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch.jpg",
+     "shows": "two front feet of this model",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "feet under the front wall",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "front left foot",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    }
+   ],
+   "build": ["Block with one corner cut at 49 degrees.", "Round the lower edge by about 3 mm.", "Sole inset 2.4 mm."],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "underside_label",
+   "name": "Type label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 51.0, "c": "photo", "src": "M_UNDER", "tol": 1.0},
+    "d": {"v": 64.0, "c": "photo", "src": "M_UNDER", "tol": 1.5},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed film"}
+   },
+   "profile": {
+    "kind": "xy",
+    "xy": [[-25.5, 32], [25.5, 32], [25.5, -27.5], [21, -32], [-21, -32], [-25.5, -27.5]],
+    "h": 0.2,
+    "base": "bottom plate",
+    "c": "photo",
+    "src": "M_UNDER",
+    "tol": 1.0
+   },
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#151516",
+   "finish": "gloss",
+   "detail": ["Leave blank: only the sister's label could be read."],
+   "references": [
+    {
+     "source": "M_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_Bodenplatte.jpg",
+     "shows": "sister's label",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {
+     "source": "FRONTLOW",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch.jpg",
+     "shows": "label on this model, not readable",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Thin plate."],
+   "unknown": ["text on this model"],
+   "used_for": ["label_bottom"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket in the cable bay",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "est", "src": null, "tol": 0.3, "how": "shared part usb-b-receptacle"},
+    "hgt": {"v": 11.0, "c": "est", "src": null, "tol": 0.3, "how": "shared part usb-b-receptacle"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "nearly flush in the wall of the bay"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "metal shell, white insert",
+   "colour": "#c9c9c6",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "M_INSIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3m_DaMix_USB-Port.jpg",
+     "shows": "same bay, sister with more sockets",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs3m/"
+    },
+    {"source": "REVIEW_B", "url": "https://www.bonedo.de/artikel/stanton-scs-3d", "shows": "one USB socket under the plate"}
+   ],
+   "build": ["Use the shared part."],
+   "unknown": ["exact place on this model"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["usb_b"]
+  },
+  {
+   "id": "board",
+   "name": "Dark layer under the gloss panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 112.2, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5, "how": "between the end frames"},
+    "d": {"v": 185.1, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "hidden"}
+   },
+   "profile": {"kind": "inset", "inset": [[0, 0], [0, 1.0]], "r": 0.4, "base": "pocket of the shell", "c": "est", "src": "ANGLE", "tol": 0.5},
+   "look": {"type": "plate"},
+   "material": "film on a carrier (est)",
+   "colour": "#141417",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "floor of the pockets",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "DISC",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/stanton_dascratch_2.jpg",
+     "shows": "film",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Flat plate; the films lie on it."],
+   "unknown": ["real build"],
+   "used_for": ["board"]
+  },
+  {
+   "id": "face_panel",
+   "name": "Gloss face panel (top cover) with 13 pockets",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 112.2, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4, "how": "between the end frames"},
+    "d": {"v": 185.1, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5},
+    "h": 2.1
+   },
+   "dims": {"corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "square corners"}},
+   "look": {"type": "plate"},
+   "material": "clear plastic, printed black from behind (est)",
+   "colour": "#0b0b0d",
+   "finish": "high gloss, mirrors the room",
+   "detail": [
+    "13 pockets: one disc, two sliders, six oblong keys, four round keys; their edges are rounded over about 0.5 mm.",
+    "Words and lamps shine through from about 0.8 mm under the surface: they are invisible or dark grey when off."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "all pockets",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "pockets and edges",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "TWO",
+     "url": "https://cdn.mos.cms.futurecdn.net/4b13f5ffeb49f067575a9ff437b2c934.jpg",
+     "shows": "off and on",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3d_Buttons_DaScratch.jpg",
+     "shows": "edges close up",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-3d"
+    }
+   ],
+   "build": ["Plate with 13 openings.", "Round the opening edges by 0.5 mm."],
+   "unknown": ["thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "disc_film",
+   "name": "Touch disc",
+   "kind": "panel",
+   "count": 1,
+   "size": {"dia": {"v": 104.4, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5, "how": "edge circle fitted in both pictures, 103.6 to 105.0"}, "h": 0.25},
+   "dims": {
+    "opening_dia": {"v": 104.6, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5},
+    "depth": {"v": 1.85, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3},
+    "dot_dia": {"v": 0.8, "c": "photo", "src": "TOP+ANGLE", "tol": 0.1},
+    "dot_pitch_x": {"v": 1.66, "c": "photo", "src": "TOP+ANGLE", "tol": 0.01, "how": "24 columns"},
+    "dot_pitch_y": {"v": 1.64, "c": "photo", "src": "TOP+ANGLE", "tol": 0.02},
+    "dot_rise": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "felt as a texture in the reviews"}
+   },
+   "profile": {"what": "flat disc", "c": "photo", "src": "TOP+ANGLE", "tol": 0.5, "solids": [{"cyl": [104.4, 0.25], "colour": "#17171a"}]},
+   "look": {"type": "touch_strip", "style": "sunk round touch disc", "light": "#ff2a1f"},
+   "material": "plastic film",
+   "colour": "#17171a",
+   "finish": "satin black",
+   "detail": [
+    "Printed zones: a middle block 24 columns wide, four blocks at each side, and one curved band of six dot rows at the rear and one at the front.",
+    "The dark gaps between the zones are 3.3 to 7 mm wide.",
+    "Vinyl mode: one round platter. FX, EQ, LOOP and TRIG mode: three vertical sliders and up to nine keys round the edge."
+   ],
+   "light": {"colour": "#ff2a1f", "where": "21 lamps in three columns", "count": 21},
+   "motion": {"kind": "touch", "axis": "xy"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "disc",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "disc",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "DISC",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/stanton_dascratch_2.jpg",
+     "shows": "close up",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    },
+    {
+     "source": "ZVINYL",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2009/04/vinylmode.jpg",
+     "shows": "zones",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-3d"
+    },
+    {
+     "source": "ZFX",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2009/04/fxmode_01.jpg",
+     "shows": "zones",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-3d"
+    },
+    {"source": "VDJ", "url": "https://virtualdj.com/manuals/hardware/stanton/scs3d/controls.html", "shows": "names"}
+   ],
+   "build": ["Flat disc.", "Print the dots, slightly raised."],
+   "used_for": ["deck.disc"]
+  },
+  {
+   "id": "slider_film",
+   "name": "Touch slider",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.7, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4},
+    "d": {"v": 52.8, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.6},
+    "h": 0.25,
+    "corner_r": {"v": 4.5, "c": "photo", "src": "TWO", "tol": 0.8}
+   },
+   "dims": {
+    "opening_w": {"v": 13.9, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4},
+    "opening_d": {"v": 53.0, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.6},
+    "opening_corner_r": {"v": 4.6, "c": "photo", "src": "TWO", "tol": 0.8},
+    "depth": {"v": 1.85, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3},
+    "dot_pitch": {"v": 1.66, "c": "photo", "src": "TOP+ANGLE", "tol": 0.02, "how": "8 columns, 32 rows"}
+   },
+   "profile": {
+    "what": "flat film",
+    "base": "board",
+    "c": "photo",
+    "src": "TOP+ANGLE",
+    "tol": 0.5,
+    "solids": [{"inset": [[0, 0], [0, 0.25]], "w": 13.7, "d": 52.8, "r": 4.5, "colour": "#17171a"}]
+   },
+   "look": {"type": "touch_strip", "style": "sunk touch slider", "light": "#ff2a1f", "leds": {"count": 9}},
+   "material": "plastic film",
+   "colour": "#17171a",
+   "finish": "satin black",
+   "light": {"colour": "#ff2a1f", "where": "nine lamps beside it", "count": 9},
+   "motion": {"kind": "touch", "axis": "y"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "both",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "both",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "TWO",
+     "url": "https://cdn.mos.cms.futurecdn.net/4b13f5ffeb49f067575a9ff437b2c934.jpg",
+     "shows": "outline",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    }
+   ],
+   "build": ["Flat film with dots.", "The rear and front ends are slightly bowed."],
+   "used_for": ["deck.gain", "deck.pitch"]
+  },
+  {
+   "id": "mode_key",
+   "name": "Oblong touch key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 22.4, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4},
+    "d": {"v": 10.9, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4},
+    "h": 1.15,
+    "corner_r": {"v": 2.5, "c": "photo", "src": "TWO", "tol": 0.5}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4},
+    "opening_d": {"v": 11.1, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4},
+    "opening_corner_r": {"v": 2.6, "c": "photo", "src": "TWO", "tol": 0.5},
+    "depth": {"v": 0.95, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3},
+    "pitch_y": {"v": 16.8, "c": "photo", "src": "TOP+ANGLE", "tol": 0.1}
+   },
+   "profile": {
+    "what": "flat block",
+    "base": "board",
+    "c": "photo",
+    "src": "TOP+ANGLE",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, 0], [0, 1.15]], "w": 22.4, "d": 10.9, "r": 2.5, "colour": "#0f0f12"}]
+   },
+   "look": {"type": "button", "style": "sunk touch key", "light": "#4a7dff"},
+   "material": "plastic",
+   "colour": "#0f0f12",
+   "finish": "gloss",
+   "light": {"colour": "#4a7dff", "where": "oblong window with the dark word on it; blue, red or purple, off = black"},
+   "motion": {"kind": "touch", "axis": "z"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "six keys",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "six keys",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "TWO",
+     "url": "https://cdn.mos.cms.futurecdn.net/4b13f5ffeb49f067575a9ff437b2c934.jpg",
+     "shows": "outline, off and on",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3d_Buttons_DaScratch.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-3d"
+    }
+   ],
+   "build": ["Floor of the pocket, gloss black."],
+   "used_for": ["deck.fx", "deck.loop", "deck.vinyl", "deck.eq", "deck.trig", "deck.deck"]
+  },
+  {
+   "id": "round_key",
+   "name": "Round touch key",
+   "kind": "button",
+   "count": 4,
+   "size": {"dia": {"v": 14.3, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4}, "h": 1.15},
+   "dims": {"opening_dia": {"v": 14.5, "c": "photo", "src": "TOP+ANGLE+TWO", "tol": 0.4}, "depth": {"v": 0.95, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4}},
+   "profile": {"what": "flat disc", "c": "photo", "src": "TOP+ANGLE", "tol": 0.4, "solids": [{"cyl": [14.3, 1.15], "colour": "#0f0f12"}]},
+   "look": {"type": "button", "style": "sunk touch key", "light": "#4a7dff"},
+   "material": "plastic",
+   "colour": "#0f0f12",
+   "finish": "gloss",
+   "light": {"colour": "#4a7dff", "where": "curved window at its rear edge; blue, red or purple"},
+   "motion": {"kind": "touch", "axis": "z"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "four keys",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "four keys",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "TWO",
+     "url": "https://cdn.mos.cms.futurecdn.net/4b13f5ffeb49f067575a9ff437b2c934.jpg",
+     "shows": "outline",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/02/Stanton_SCS3d_Buttons_DaScratch.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/stanton-scs-3d"
+    }
+   ],
+   "build": ["Floor of the pocket, gloss black."],
+   "used_for": ["deck.round_rear_left", "deck.round_rear_right", "deck.round_front_left", "deck.round_front_right"]
+  },
+  {
+   "id": "lamp_disc",
+   "name": "Lamp of the disc, red",
+   "kind": "led",
+   "count": 21,
+   "size": {"dia": {"v": 2.0, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4, "how": "lit spot"}, "h": 0.1},
+   "profile": {"what": "flat", "c": "photo", "src": "TOP", "tol": 0.4, "solids": [{"cyl": [2.0, 0.1], "colour": "#ff2a1f", "glow": 1.0}]},
+   "look": {"type": "led", "light": "#ff2a1f"},
+   "material": "light window under the clear panel",
+   "colour": "#ff2a1f",
+   "finish": "gloss, dark when off",
+   "light": {"colour": "#ff2a1f", "where": "whole spot", "count": 21},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "3 x 7",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "3 x 7",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "RENDER",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch-1.jpg",
+     "shows": "3 x 7",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Round spot in the film."],
+   "unknown": ["size of the lamp behind the film"],
+   "used_for": [
+    "lamp_disc_a1",
+    "lamp_disc_a2",
+    "lamp_disc_a3",
+    "lamp_disc_a4",
+    "lamp_disc_a5",
+    "lamp_disc_a6",
+    "lamp_disc_a7",
+    "lamp_disc_b1",
+    "lamp_disc_b2",
+    "lamp_disc_b3",
+    "lamp_disc_b4",
+    "lamp_disc_b5",
+    "lamp_disc_b6",
+    "lamp_disc_b7",
+    "lamp_disc_c1",
+    "lamp_disc_c2",
+    "lamp_disc_c3",
+    "lamp_disc_c4",
+    "lamp_disc_c5",
+    "lamp_disc_c6",
+    "lamp_disc_c7"
+   ]
+  },
+  {
+   "id": "lamp_ring",
+   "name": "Lamp of the ring, blue",
+   "kind": "led",
+   "count": 16,
+   "size": {"dia": {"v": 2.1, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3}, "h": 0.6},
+   "dims": {
+    "ring_radius": {"v": 53.8, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3, "how": "circle through 16 lamps, 53.4 across and 53.9 along"},
+    "first_deg": {"v": 11.25, "c": "photo", "src": "TOP+ANGLE", "tol": 0.2, "how": "then every 22.5 degrees"}
+   },
+   "profile": {"what": "flat", "c": "photo", "src": "TOP", "tol": 0.4, "solids": [{"cyl": [2.1, 0.6], "colour": "#5b86ff", "glow": 1.0}]},
+   "look": {"type": "led", "light": "#5b86ff"},
+   "material": "light window under the clear panel",
+   "colour": "#5b86ff",
+   "finish": "gloss, dark when off",
+   "detail": ["Sits just outside the edge of the disc pocket; the light also colours the edge."],
+   "light": {"colour": "#5b86ff", "where": "whole spot", "count": 16},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "16 lamps",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "16 lamps",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "RENDER",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch-1.jpg",
+     "shows": "16 lamps",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Round window beside the edge."],
+   "used_for": [
+    "lamp_ring_01",
+    "lamp_ring_02",
+    "lamp_ring_03",
+    "lamp_ring_04",
+    "lamp_ring_05",
+    "lamp_ring_06",
+    "lamp_ring_07",
+    "lamp_ring_08",
+    "lamp_ring_09",
+    "lamp_ring_10",
+    "lamp_ring_11",
+    "lamp_ring_12",
+    "lamp_ring_13",
+    "lamp_ring_14",
+    "lamp_ring_15",
+    "lamp_ring_16"
+   ]
+  },
+  {
+   "id": "lamp_slider",
+   "name": "Lamp of a slider, red",
+   "kind": "led",
+   "count": 18,
+   "size": {"w": {"v": 3.1, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3}, "d": {"v": 2.5, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3}, "h": 0.6},
+   "dims": {"pitch": {"v": 5.71, "c": "photo", "src": "TOP+ANGLE", "tol": 0.03, "how": "nine lamps"}},
+   "profile": {
+    "what": "flat window",
+    "base": "face",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, 0], [0, 0.6]], "w": 3.1, "d": 2.5, "r": 1.1, "colour": "#ff3a30", "glow": 1.0}]
+   },
+   "look": {"type": "led", "light": "#ff3a30"},
+   "material": "light window under the clear panel",
+   "colour": "#ff3a30",
+   "finish": "gloss, dark when off",
+   "detail": ["The side toward the slider ends flat at the pocket edge."],
+   "light": {"colour": "#ff3a30", "where": "whole window", "count": 18},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "2 x 9",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "2 x 9",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "RENDER",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/dascratch-1.jpg",
+     "shows": "2 x 9",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Rounded window."],
+   "used_for": [
+    "lamp_gain_1",
+    "lamp_gain_2",
+    "lamp_gain_3",
+    "lamp_gain_4",
+    "lamp_gain_5",
+    "lamp_gain_6",
+    "lamp_gain_7",
+    "lamp_gain_8",
+    "lamp_gain_9",
+    "lamp_pitch_1",
+    "lamp_pitch_2",
+    "lamp_pitch_3",
+    "lamp_pitch_4",
+    "lamp_pitch_5",
+    "lamp_pitch_6",
+    "lamp_pitch_7",
+    "lamp_pitch_8",
+    "lamp_pitch_9"
+   ]
+  },
+  {
+   "id": "window_mode",
+   "name": "Window of a mode key",
+   "kind": "light",
+   "count": 6,
+   "size": {"w": {"v": 15.8, "c": "photo", "src": "TOP+ANGLE", "tol": 0.2}, "d": {"v": 3.4, "c": "photo", "src": "TOP+ANGLE", "tol": 0.15}, "h": 0.1},
+   "dims": {"corner_r": {"v": 1.6, "c": "photo", "src": "TOP+ANGLE", "tol": 0.2}},
+   "profile": {
+    "what": "flat window",
+    "c": "photo",
+    "src": "TOP+ANGLE",
+    "tol": 0.2,
+    "solids": [{"inset": [[0, 0], [0, 0.1]], "w": 15.8, "d": 3.4, "r": 1.6, "colour": "#6f9bff", "glow": 1.0}]
+   },
+   "look": {"type": "led", "light": "#6f9bff"},
+   "material": "light window under the clear panel",
+   "colour": "#6f9bff",
+   "finish": "gloss, dark when off",
+   "light": {"colour": "#6f9bff", "where": "window glows, word stays dark; red and purple too"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "six windows",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "six windows",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "TWO",
+     "url": "https://cdn.mos.cms.futurecdn.net/4b13f5ffeb49f067575a9ff437b2c934.jpg",
+     "shows": "off and on",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    }
+   ],
+   "build": ["Rounded window, dark word on it."],
+   "used_for": ["window_fx", "window_loop", "window_vinyl", "window_eq", "window_trig", "window_deck"]
+  },
+  {
+   "id": "window_arc",
+   "name": "Curved window of a round key",
+   "kind": "light",
+   "count": 4,
+   "size": {"w": {"v": 8.3, "c": "photo", "src": "TOP+ANGLE", "tol": 0.2}, "d": 2.64, "h": 0.97},
+   "dims": {
+    "r_outer": {"v": 7.9, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4},
+    "r_inner": {"v": 6.2, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4},
+    "half_angle": {"v": 32.0, "c": "photo", "src": "TOP+ANGLE", "tol": 3}
+   },
+   "profile": {
+    "what": "ring segment",
+    "c": "photo",
+    "src": "TOP+ANGLE",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-4.186, -0.121], [-3.709, -0.396], [-3.213, -0.638], [-2.702, -0.845], [-2.178, -1.015], [-1.643, -1.148], [-1.099, -1.244], [-0.551, -1.302], [0.0, -1.321],
+       [0.551, -1.302], [1.099, -1.244], [1.643, -1.148], [2.178, -1.015], [2.702, -0.845], [3.213, -0.638], [3.709, -0.396], [4.186, -0.121], [3.285, 1.321], [2.911, 1.105],
+       [2.522, 0.915], [2.121, 0.753], [1.709, 0.619], [1.289, 0.514], [0.863, 0.439], [0.432, 0.394], [0.0, 0.379], [-0.432, 0.394], [-0.863, 0.439], [-1.289, 0.514],
+       [-1.709, 0.619], [-2.121, 0.753], [-2.522, 0.915], [-2.911, 1.105], [-3.285, 1.321]
+      ],
+      "h": 0.15,
+      "colour": "#6f9bff",
+      "glow": 1.0
+     }
+    ]
+   },
+   "look": {"type": "led", "light": "#6f9bff"},
+   "material": "light window under the clear panel",
+   "colour": "#6f9bff",
+   "finish": "gloss, dark when off",
+   "light": {"colour": "#6f9bff", "where": "whole window; red and purple too"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "four windows",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "four windows",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "TWO",
+     "url": "https://cdn.mos.cms.futurecdn.net/4b13f5ffeb49f067575a9ff437b2c934.jpg",
+     "shows": "four windows",
+     "found_on": "https://www.musicradar.com/reviews/tech/stanton-dascratch-scs-3d-190510"
+    }
+   ],
+   "build": ["Ring segment at the rear edge of the round pocket."],
+   "used_for": ["window_rear_left", "window_rear_right", "window_front_left", "window_front_right"]
+  },
+  {
+   "id": "deck_key",
+   "name": "Deck key (PLAY, CUE, SYNC, TAP)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 21.6, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3},
+    "d": {"v": 10.9, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4},
+    "h": 5.65,
+    "corner_r": {"v": 1.6, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4}
+   },
+   "dims": {
+    "opening_w": {"v": 22.7, "c": "photo", "src": "TOP+ANGLE", "tol": 0.3, "how": "opening round a key"},
+    "opening_d": {"v": 12.0, "c": "photo", "src": "TOP+ANGLE", "tol": 0.5, "how": "opening, front edge seen through both cameras"},
+    "opening_corner_r": {"v": 2.4, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4},
+    "top_above_channel": {"v": 1.65, "c": "photo", "src": "TOP+ANGLE", "tol": 0.4}
+   },
+   "profile": {
+    "what": "black cap on a clear body that lights the gap",
+    "c": "photo",
+    "src": "TOP+ANGLE+CORNER",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0, 0], [0, 4.05]], "w": 21.6, "d": 10.9, "r": 1.6, "colour": "#3a5cff", "glow": 0.8},
+     {"inset": [[0, 0], [0, 1.3], [0.3, 1.6]], "w": 21.6, "d": 10.9, "r": 1.6, "at": [0, 0, 4.05], "colour": "#141418"}
+    ]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#4a7dff", "cap_color": "#141418"},
+   "material": "black cap, clear body (est)",
+   "colour": "#141418",
+   "finish": "satin black",
+   "detail": ["The word and the gap round the key glow blue.", "The key stands 1.6 mm out of the channel and ends 0.5 mm under the bars."],
+   "light": {"colour": "#4a7dff", "where": "word and gap round the key"},
+   "motion": {"kind": "touch or press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "one review calls them buttons; travel not stated"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.djresource.eu/images/gear/stanton-scs-3d.jpg",
+     "shows": "four keys",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.djresource.eu/images/dump/gearbase/c4d004-stantonscs3d_angle.jpg",
+     "shows": "four keys and the lit gap",
+     "found_on": "https://www.djresource.eu/Gearbase/gear/1872/Stanton-SCS-3D-DASCRATCH/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://www.synthtopia.com/wp-content/uploads/2008/09/stanton-dascratch.jpg",
+     "shows": "PLAY and CUE from the side",
+     "found_on": "https://www.synthtopia.com/content/2008/09/19/stantons-awesome-new-dascratch-dj-controller/"
+    },
+    {
+     "source": "HALF",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2009/07/stanton_dascratch_1.jpg",
+     "shows": "keys on a real unit",
+     "found_on": "https://djtechtools.com/2009/07/11/scs-3d-dascratch-reviewed/"
+    }
+   ],
+   "build": ["Rounded cap with a 0.3 mm bevel.", "Clear body under it that glows."],
+   "unknown": ["whether the cap moves"],
+   "used_for": ["deck.play", "deck.cue", "deck.sync", "deck.tap"]
+  }
+ ]
+}
