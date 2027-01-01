@@ -1,0 +1,3078 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-mixon-4",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case shell: front, rear and end walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 657.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 374.8, "c": "drw", "src": "M5", "tol": 0.8, "how": "case without the parts that stick out"},
+    "h": {"v": 45.15, "c": "drw", "src": "M5", "tol": 0.4, "how": "front view, desk to top face - front view, foot"}
+   },
+   "dims": {
+    "pocket_w": 643.4,
+    "pocket_d": 369.6,
+    "pocket_depth": {"v": 1.6, "c": "est", "src": null, "tol": 0.7, "how": "as deep as the plate is thick"},
+    "end_slope_run": {"v": 24.1, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view"},
+    "end_slope_rise": {"v": 18.05, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view"},
+    "top_chamfer": {"v": 5.3, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view, 45 degrees"},
+    "underside_recess_h": {"v": 2.9, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view, middle third"},
+    "rim_w": {"v": 2.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "front and rear strip"},
+    "rim_side_w": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "side strip beside the plate"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "front elevation, heights from the desk, pulled along the depth",
+    "pts": [
+     [24.1, 2.65], [0.0, 20.7], [0.6, 42.5], [5.67, 47.8], [651.33, 47.8], [656.4, 42.5], [657.0, 20.7], [632.9, 2.65], [426.0, 2.65], [419.1, 5.56], [237.9, 5.56],
+     [231.0, 2.65]
+    ],
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "metal and plastic",
+   "colour": "#1c1c1e",
+   "finish": "matt black, smooth",
+   "detail": [
+    "Both lower ends are cut away: from the flat underside at 24.1 mm in to the widest line 20.7 mm above the desk.",
+    "The upper long edges at the ends are bevelled 45 degrees, 5.3 mm.",
+    "Front and rear walls carry a flat field that lies a little deeper and follows the outline; a fine line shows its edge.",
+    "The underside is 2.9 mm higher in the middle third."
+   ],
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view", "pdf_page": 5},
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "COVER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/11481439.jpg",
+     "shows": "real unit, straight front",
+     "found_on": "https://www.thomann.ie/decksaver_reloop_mixon4.htm"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "left end",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": [
+    "Extrude the front outline along the depth.",
+    "Bevel the upright corners 1.2 mm.",
+    "Cut the pocket for the top plate.",
+    "Press the wall field 0.4 mm in, front and rear."
+   ],
+   "unknown": ["joints of the case under the desk side", "depth of the wall field"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate, sheet metal",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 642.4, "c": "photo", "src": "SPEC+TOP", "tol": 0.4},
+    "d": {
+     "v": 368.8,
+     "c": "photo",
+     "src": "M5+TOP",
+     "tol": 0.8,
+     "how": "case without the parts that stick out - from the rear edge to the plate - from the front edge to the plate"
+    },
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "sheet steel or aluminium of this size"}
+   },
+   "dims": {"gap_w": {"v": 0.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark gap between the rim and the plate"}},
+   "look": {"type": "plate"},
+   "material": "sheet metal, painted",
+   "colour": "#1a1a1c",
+   "finish": "matt black, fine grain, white print",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "outline, openings and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/01_Reloop_Mixon_4_Totale_3.jpg",
+     "shows": "finish",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Flat plate let into the case.", "Cut one opening for every control.", "24 countersunk screws hold it."],
+   "unknown": ["true thickness"],
+   "used_for": ["plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 30.05, "c": "drw", "src": "M5", "tol": 0.4, "how": "front view"}, "h": {"v": 2.65, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view, foot"}},
+   "profile": {"kind": "revolve", "rz": [[14.4, 0], [15.0, 0.6], [15.0, 2.65]], "base": "desk", "c": "drw", "src": "M5", "tol": 0.4},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view, two feet", "pdf_page": 5},
+    {"source": "M3", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view, two feet", "pdf_page": 3}
+   ],
+   "build": ["Low cylinder with a small bevel."],
+   "unknown": ["round or square seen from below", "how many"],
+   "used_for": ["foot_lr", "foot_rr", "foot_lf", "foot_rf"]
+  },
+  {
+   "id": "top_screw",
+   "name": "Countersunk screw with a six-lobe recess",
+   "kind": "screw",
+   "count": 24,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "head"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "countersunk head of a 3 mm screw"}
+   },
+   "dims": {
+    "recess_dia": {"v": 2.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "over the lobes"},
+    "opening_dia": {"v": 6.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark ring round the head"}
+   },
+   "profile": {
+    "what": "flat head level with the plate, six-lobe recess",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[1.5, 0], [3.0, 1.35], [3.0, 1.6]]},
+     {
+      "xy": [
+       [1.3, 0.0], [0.797, 0.46], [0.65, 1.126], [0.0, 0.92], [-0.65, 1.126], [-0.797, 0.46], [-1.3, 0.0], [-0.797, -0.46], [-0.65, -1.126], [-0.0, -0.92], [0.65, -1.126],
+       [0.797, -0.46]
+      ],
+      "h": 2,
+      "at": [0, 0, 0.6],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#19191b",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "24 heads from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "two heads close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "three heads close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Countersunk head level with the plate.", "Six-lobe recess 2.6 mm wide."],
+   "used_for": [
+    "top_screw_1",
+    "top_screw_2",
+    "top_screw_3",
+    "top_screw_4",
+    "top_screw_5",
+    "top_screw_6",
+    "top_screw_7",
+    "top_screw_8",
+    "top_screw_9",
+    "top_screw_10",
+    "top_screw_11",
+    "top_screw_12",
+    "top_screw_13",
+    "top_screw_14",
+    "top_screw_15",
+    "top_screw_16",
+    "top_screw_17",
+    "top_screw_18",
+    "top_screw_19",
+    "top_screw_20",
+    "top_screw_21",
+    "top_screw_22",
+    "top_screw_23",
+    "top_screw_24"
+   ]
+  },
+  {
+   "id": "dock",
+   "name": "Tablet dock: rubber-lined trough",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 326.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edge"},
+    "d": {"v": 17.6, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 11.5, "c": "est", "src": null, "tol": 4, "how": "trough and lip"}
+   },
+   "dims": {
+    "opening_w": 325.8,
+    "opening_d": 16.6,
+    "slot_w": {"v": 320.0, "c": "pub", "src": "SPEC"},
+    "slot_d": {"v": 9.0, "c": "pub", "src": "SPEC"},
+    "lip_h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "lip stands a little above the plate on the review photo"},
+    "slot_depth": {"v": 9.5, "c": "est", "src": null, "tol": 4, "how": "a tablet leans in it up to its frame; no picture shows the floor"},
+    "corner_r": {"v": 4.7, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer corners"}
+   },
+   "profile": {
+    "what": "rounded frame with a long trough; heights from the underside of the trough",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[1.0, 0], [1.0, 10.7], [0, 10.7], [0, 11.1], [0.5, 11.5]], "w": 326.8, "d": 17.6, "r": 4.7},
+     {"inset": [[0.6, 0], [0, 9.0], [0, 10.4], [-0.9, 12]], "w": 318.6, "d": 9.6, "r": 1.0, "at": [0, 0.0, 1.6], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "rubber (est)",
+   "colour": "#141416",
+   "finish": "soft matt, a little glossier than the plate",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "right end close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "rear lip",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5}
+   ],
+   "build": ["Rounded frame, 0.8 mm proud of the plate.", "Trough with leaning walls."],
+   "unknown": ["depth of the trough"],
+   "used_for": ["dock"]
+  },
+  {
+   "id": "knob_fx",
+   "name": "Effect knob (1 to 3), blue pointer",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 19.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 18.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "solved picture"},
+    "skirt_dia": {"v": 19.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"}
+   },
+   "profile": {
+    "what": "skirt, fluted body, flat top; heights from the top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[8.7, 0.6], [9.3, 1.2], [9.3, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1.0], "colour": "#060607"},
+     {"cyl": [1.4, 14.4], "at": [1.439, -8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [8.284, -0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-8.284, 0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, -8.158, 5.6], "cut": true},
+     {"box": [1.2, 3.2, 0.12], "at": [0, -5.7, 17.98], "colour": "#49a7e8"},
+     {"side": [[-7.77, 17.4], [-7.42, 18.0], [-6.7, 18.0], [-7.05, 17.4]], "w": 1.2, "colour": "#49a7e8"}
+    ],
+    "rz": [[8.7, 0.6], [9.3, 1.2], [9.3, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#17171a", "body_color": "#0f0f11", "pointer_color": "#49a7e8", "ribs": 18},
+   "material": "plastic, soft touch (est)",
+   "colour": "#121214",
+   "finish": "matt grainy top, satin fluted side",
+   "detail": [
+    "18 fine flutes (counted on the review photo, about); they end on the skirt.",
+    "The blue line runs from the rim of the top down the side to the skirt (seen on the maker rear picture and the review photo of the sockets).",
+    "A dark gap of about 0.6 mm stays under the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 4, "how": "first and last dot"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the flutes.", "Lay the pointer into the top and down the side."],
+   "unknown": ["shaft"],
+   "used_for": ["deck_left.fx_knob1", "deck_left.fx_knob2", "deck_left.fx_knob3", "deck_right.fx_knob1", "deck_right.fx_knob2", "deck_right.fx_knob3"]
+  },
+  {
+   "id": "knob_beats",
+   "name": "Beats / parameter encoder",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 19.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 18.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "solved picture"},
+    "skirt_dia": {"v": 19.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"}
+   },
+   "profile": {
+    "what": "skirt, fluted body, flat top; heights from the top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[8.7, 0.6], [9.3, 1.2], [9.3, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1.0], "colour": "#060607"},
+     {"cyl": [1.4, 14.4], "at": [1.439, -8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [8.284, -0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-8.284, 0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, -8.158, 5.6], "cut": true}
+    ],
+    "rz": [[8.7, 0.6], [9.3, 1.2], [9.3, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]
+   },
+   "look": {"type": "encoder", "style": "encoder_large fluted no_pointer", "cap_color": "#17171a", "body_color": "#0f0f11", "pointer_color": null, "ribs": 18},
+   "material": "plastic, soft touch (est)",
+   "colour": "#121214",
+   "finish": "matt grainy top, satin fluted side",
+   "detail": ["The same cap as the effect knobs with a small notch in place of the pointer."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact travel"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan, 16 dots all round", "pdf_page": 5},
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["As knob_fx without the pointer."],
+   "unknown": ["shaft"],
+   "used_for": ["deck_left.fx_knob4", "deck_right.fx_knob4"]
+  },
+  {
+   "id": "knob_loop",
+   "name": "Loop encoder",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 18.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 18.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "solved picture"},
+    "skirt_dia": {"v": 18.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "outer edge"}
+   },
+   "profile": {
+    "what": "skirt, fluted body, flat top; heights from the top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[8.7, 0.6], [9.3, 1.2], [9.3, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1.0], "colour": "#060607"},
+     {"cyl": [1.4, 14.4], "at": [1.439, -8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [8.284, -0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-8.284, 0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, -8.158, 5.6], "cut": true}
+    ],
+    "rz": [[8.7, 0.6], [9.3, 1.2], [9.3, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]
+   },
+   "look": {"type": "encoder", "style": "encoder_large fluted no_pointer", "cap_color": "#17171a", "body_color": "#0f0f11", "pointer_color": null, "ribs": 18},
+   "material": "plastic, soft touch (est)",
+   "colour": "#121214",
+   "finish": "matt grainy top, satin fluted side",
+   "detail": ["The same cap as BEATS / PARAM."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact travel"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/06_Reloop_Mixon_4_Loop_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "DLOOP",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_slip_loop.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["As knob_fx without the pointer."],
+   "unknown": ["shaft"],
+   "used_for": ["deck_left.loop", "deck_right.loop"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Mixer knob (gain, EQ, master section), white pointer",
+   "kind": "knob",
+   "count": 20,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 20.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "solved picture"},
+    "skirt_dia": {"v": 15.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"}
+   },
+   "profile": {
+    "what": "skirt, fluted body, flat top; heights from the top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[6.8, 0.6], [7.25, 1.2], [7.25, 2.8], [6.2, 4.9], [6.0, 5.4], [5.3, 19.8], [4.9, 20.4]]},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1.0], "colour": "#060607"},
+     {"cyl": [1.4, 16.8], "at": [1.601, -5.973, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [4.373, -4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [5.973, -1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [5.973, 1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [4.373, 4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [1.601, 5.973, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-1.601, 5.973, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-4.373, 4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-5.973, 1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-5.973, -1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-4.373, -4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-1.601, -5.973, 5.6], "cut": true},
+     {"box": [0.9, 4.0, 0.12], "at": [0, -2.9, 20.38], "colour": "#e4e4e4"},
+     {"side": [[-5.42, 19.8], [-5.02, 20.4], [-4.3, 20.4], [-4.7, 19.8]], "w": 0.9, "colour": "#e4e4e4"}
+    ],
+    "rz": [[6.8, 0.6], [7.25, 1.2], [7.25, 2.8], [6.2, 4.9], [6.0, 5.4], [5.3, 19.8], [4.9, 20.4]]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#17171a", "body_color": "#0f0f11", "pointer_color": "#e4e4e4", "ribs": 12},
+   "material": "plastic, soft touch (est)",
+   "colour": "#121214",
+   "finish": "matt top, satin fluted side",
+   "detail": ["The white line runs over the top and all the way down the side to the skirt."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 4, "how": "first and last dot"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/02_Reloop_Mixon_4_Mixing_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "pointer side of 20 knobs",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the flutes.", "Pointer over top and side."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "mixer.gain_3",
+    "mixer.high_3",
+    "mixer.mid_3",
+    "mixer.low_3",
+    "mixer.gain_1",
+    "mixer.high_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.gain_2",
+    "mixer.high_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.gain_4",
+    "mixer.high_4",
+    "mixer.mid_4",
+    "mixer.low_4",
+    "mixer.master",
+    "mixer.booth",
+    "mixer.cue_vol",
+    "mixer.cue_mix"
+   ]
+  },
+  {
+   "id": "knob_sampler",
+   "name": "SAMPLER knob, blue pointer",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 20.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "solved picture"},
+    "skirt_dia": {"v": 15.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"}
+   },
+   "profile": {
+    "what": "skirt, fluted body, flat top; heights from the top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[6.8, 0.6], [7.25, 1.2], [7.25, 2.8], [6.2, 4.9], [6.0, 5.4], [5.3, 19.8], [4.9, 20.4]]},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1.0], "colour": "#060607"},
+     {"cyl": [1.4, 16.8], "at": [1.601, -5.973, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [4.373, -4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [5.973, -1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [5.973, 1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [4.373, 4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [1.601, 5.973, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-1.601, 5.973, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-4.373, 4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-5.973, 1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-5.973, -1.601, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-4.373, -4.373, 5.6], "cut": true},
+     {"cyl": [1.4, 16.8], "at": [-1.601, -5.973, 5.6], "cut": true},
+     {"box": [0.9, 4.0, 0.12], "at": [0, -2.9, 20.38], "colour": "#49a7e8"},
+     {"side": [[-5.42, 19.8], [-5.02, 20.4], [-4.3, 20.4], [-4.7, 19.8]], "w": 0.9, "colour": "#49a7e8"}
+    ],
+    "rz": [[6.8, 0.6], [7.25, 1.2], [7.25, 2.8], [6.2, 4.9], [6.0, 5.4], [5.3, 19.8], [4.9, 20.4]]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#17171a", "body_color": "#0f0f11", "pointer_color": "#49a7e8", "ribs": 12},
+   "material": "plastic, soft touch (est)",
+   "colour": "#121214",
+   "finish": "as the mixer knob",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 4, "how": "first and last dot"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/02_Reloop_Mixon_4_Mixing_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "colour",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["As knob_small with a blue line."],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.sampler"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "FILTER / FX knob, blue pointer",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 18.83, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 18.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "solved picture"},
+    "skirt_dia": {"v": 18.83, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"}
+   },
+   "profile": {
+    "what": "skirt, fluted body, flat top; heights from the top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[8.6, 0.6], [9.2, 1.2], [9.2, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1.0], "colour": "#060607"},
+     {"cyl": [1.4, 14.4], "at": [1.439, -8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [8.284, -0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, 8.158, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, 7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, 5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, 2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-8.284, 0.0, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-7.784, -2.833, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-6.346, -5.325, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-4.142, -7.174, 5.6], "cut": true},
+     {"cyl": [1.4, 14.4], "at": [-1.439, -8.158, 5.6], "cut": true},
+     {"box": [1.2, 4.0, 0.12], "at": [0, -5.3, 17.98], "colour": "#49a7e8"},
+     {"side": [[-7.77, 17.4], [-7.42, 18.0], [-6.7, 18.0], [-7.05, 17.4]], "w": 1.2, "colour": "#49a7e8"}
+    ],
+    "rz": [[8.6, 0.6], [9.2, 1.2], [9.2, 2.9], [8.05, 5.2], [7.85, 5.6], [7.65, 17.4], [7.3, 18.0]]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#17171a", "body_color": "#0f0f11", "pointer_color": "#49a7e8", "ribs": 18},
+   "material": "plastic, soft touch (est)",
+   "colour": "#121214",
+   "finish": "matt grainy top, satin fluted side",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M5", "tol": 4, "how": "first and last dot"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_fx.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["As knob_fx, longer pointer."],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.filter_3", "mixer.filter_1", "mixer.filter_2", "mixer.filter_4"]
+  },
+  {
+   "id": "browse_knob",
+   "name": "Browse encoder",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.6, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "solved picture"},
+    "h": {"v": 9.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "solved picture"},
+    "ring_dia": {"v": 28.7, "c": "drw", "src": "M5", "tol": 0.4, "how": "dark recess round the knob"}
+   },
+   "dims": {
+    "opening_dia": {"v": 28.7, "c": "drw", "src": "M5", "tol": 0.4, "how": "dark recess"},
+    "top_dish_dia": {"v": 21.6, "c": "photo", "src": "TOP", "tol": 0.6, "how": "bright edge of the spun top"}
+   },
+   "profile": {
+    "what": "plain cylinder with a shallow turned dish on top",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.6,
+    "solids": [{"rz": [[11.8, -1.2], [11.8, 8.2], [11.0, 9.0], [10.8, 9.0], [0.2, 8.3]]}, {"rz": [[14.35, -1.6], [14.35, -1.2], [0.2, -1.2]], "colour": "#08080a"}],
+    "rz": [[11.8, 0], [11.8, 8.2], [11.0, 9.0]]
+   },
+   "look": {"type": "encoder", "style": "encoder_large smooth metal_top", "cap_color": "#1b1b1e", "body_color": "#0c0c0e"},
+   "material": "plastic",
+   "colour": "#121214",
+   "finish": "gloss side, spun top with fan highlights",
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact travel"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "spun top",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Cylinder in a round recess.", "Shallow turned dish on top."],
+   "unknown": ["depth of the recess"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "key_side",
+   "name": "Side key (SLIP, LOCK, key SYNC)",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 16.02, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 12.1, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 16.52,
+    "opening_d": 12.6,
+    "top_w": {"v": 15.02, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 11.1, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 13.02, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.55]], "w": 16.02, "d": 12.1, "r": 0.8, "colour": "#ff9a2e", "glow": 0.35},
+     {"box": [13.02, 9.1, 0.05], "r": 0.2, "at": [0, 0, 1.55], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708", "hole": {"w": 16.52, "d": 12.6}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ff9a2e", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "DLOOP",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_slip_loop.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/06_Reloop_Mixon_4_Loop_Section-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.slip", "deck_left.lock", "deck_left.key_sync", "deck_right.slip", "deck_right.lock", "deck_right.key_sync"]
+  },
+  {
+   "id": "key_param",
+   "name": "PARAM - and PARAM + key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 15.95, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 12.1, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.7, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 16.45,
+    "opening_d": 12.6,
+    "top_w": {"v": 14.95, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 11.1, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 12.95, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.65]], "w": 15.95, "d": 12.1, "r": 0.8, "colour": "#ff9a2e", "glow": 0.35},
+     {"box": [12.95, 9.1, 0.05], "r": 0.2, "at": [0, 0, 1.65], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708", "hole": {"w": 16.45, "d": 12.6}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ff9a2e", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/06_Reloop_Mixon_4_Loop_Section-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.param_minus", "deck_left.param_plus", "deck_right.param_minus", "deck_right.param_plus"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 16.02, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 12.1, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.8, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 16.52,
+    "opening_d": 12.6,
+    "top_w": {"v": 15.02, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 11.1, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 13.02, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -3.0], [0, 0.3], [0.5, 1.75]], "w": 16.02, "d": 12.1, "r": 0.8, "colour": "#fff4ee", "glow": 0.35},
+     {"box": [13.02, 9.1, 0.05], "r": 0.2, "at": [0, 0, 1.75], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fff4ee", "cap_color": "#070708", "hole": {"w": 16.52, "d": 12.6}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#fff4ee",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey.", "It stands in a shallow sunk field, so its white side shows about 3.5 mm high."],
+   "light": {"colour": "#fff4ee", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B4",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/04_Reloop_Mixon_4_Deck_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "shift_well",
+   "name": "Sunk field round the SHIFT key",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edge"},
+    "d": {"v": 15.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 2.7, "c": "est", "src": null, "tol": 0.8, "how": "floor under the plate"}
+   },
+   "dims": {
+    "opening_w": 19.5,
+    "opening_d": 15.9,
+    "sunk": {"v": 1.7, "c": "photo", "src": "ANGLE", "tol": 0.6, "how": "foot of the key against the plate on the solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "read by eye"}
+   },
+   "profile": {"what": "flat floor under a rectangular opening of the plate", "c": "photo", "src": "ANGLE", "tol": 0.6, "solids": [{"box": [19.5, 15.9, 1.0], "colour": "#141416"}]},
+   "look": {"type": "panel"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "edge of the field",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "foot of the key and the dark field",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B4",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/04_Reloop_Mixon_4_Deck_2-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Opening in the plate, floor 1.7 mm lower.", "The key stands in it."],
+   "unknown": ["true depth"],
+   "used_for": ["deck_left.shift_well", "deck_right.shift_well"]
+  },
+  {
+   "id": "key_autoloop",
+   "name": "AUTO LOOP key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 31.23, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 10.14, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 31.73,
+    "opening_d": 10.64,
+    "top_w": {"v": 30.23, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 9.14, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 28.23, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 7.14, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.55]], "w": 31.23, "d": 10.14, "r": 0.8, "colour": "#ff9a2e", "glow": 0.35},
+     {"box": [28.23, 7.14, 0.05], "r": 0.2, "at": [0, 0, 1.55], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708", "hole": {"w": 31.73, "d": 10.64}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ff9a2e", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "DLOOP",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_slip_loop.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/06_Reloop_Mixon_4_Loop_Section-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.auto_loop", "deck_right.auto_loop"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 37.93, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 14.6, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 38.43,
+    "opening_d": 15.1,
+    "top_w": {"v": 36.93, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 13.6, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 34.93, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 11.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.55]], "w": 37.93, "d": 14.6, "r": 0.8, "colour": "#ffe24a", "glow": 0.35},
+     {"box": [34.93, 11.6, 0.05], "r": 0.2, "at": [0, 0, 1.55], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffe24a", "cap_color": "#070708", "hole": {"w": 38.43, "d": 15.1}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ffe24a",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ffe24a", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/01_Reloop_Mixon_4_Totale_3.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 38.04, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 30.68, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.8, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 38.54,
+    "opening_d": 31.18,
+    "top_w": {"v": 37.04, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 29.68, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 35.04, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 27.68, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.75]], "w": 38.04, "d": 30.68, "r": 0.8, "colour": "#ff9a2e", "glow": 0.35},
+     {"box": [35.04, 27.68, 0.05], "r": 0.2, "at": [0, 0, 1.75], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708", "hole": {"w": 38.54, "d": 31.18}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ff9a2e", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/01_Reloop_Mixon_4_Totale_3.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY / PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 38.04, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 30.68, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.8, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 38.54,
+    "opening_d": 31.18,
+    "top_w": {"v": 37.04, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 29.68, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 35.04, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 27.68, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.75]], "w": 38.04, "d": 30.68, "r": 0.8, "colour": "#5fe070", "glow": 0.35},
+     {"box": [35.04, 27.68, 0.05], "r": 0.2, "at": [0, 0, 1.75], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#5fe070", "cap_color": "#070708", "hole": {"w": 38.54, "d": 31.18}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#5fe070",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#5fe070", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/01_Reloop_Mixon_4_Totale_3.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Effect key (ON, TAP)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 31.19, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 10.15, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.4, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 31.69,
+    "opening_d": 10.65,
+    "top_w": {"v": 30.19, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 9.15, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 28.19, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 7.15, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.35]], "w": 31.19, "d": 10.15, "r": 0.8, "colour": "#4a78ff", "glow": 0.35},
+     {"box": [28.19, 7.15, 0.05], "r": 0.2, "at": [0, 0, 1.35], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#4a78ff", "cap_color": "#070708", "hole": {"w": 31.69, "d": 10.65}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#4a78ff",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#4a78ff", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "half lit, close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": [
+    "deck_left.fx_key1",
+    "deck_left.fx_key2",
+    "deck_left.fx_key3",
+    "deck_left.fx_key4",
+    "deck_right.fx_key1",
+    "deck_right.fx_key2",
+    "deck_right.fx_key3",
+    "deck_right.fx_key4"
+   ]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 30.46, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 9.49, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.9, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 1.6, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 30.96,
+    "opening_d": 9.99,
+    "top_w": {"v": 29.46, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 8.49, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 26.76, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 5.79, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.85]], "w": 30.46, "d": 9.49, "r": 1.6, "colour": "#ff9a2e", "glow": 0.35},
+     {"box": [26.76, 5.79, 0.05], "r": 0.2, "at": [0, 0, 1.85], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708", "hole": {"w": 30.96, "d": 9.99}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ff9a2e", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DPADS",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_pads.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/07_Reloop_Mixon_4_Performance_Pads-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_loop_roll",
+    "deck_left.mode_sampler",
+    "deck_left.mode_slicer",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_loop_roll",
+    "deck_right.mode_sampler",
+    "deck_right.mode_slicer"
+   ]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 37.03, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.51, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.3, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 37.53,
+    "opening_d": 8.01,
+    "top_w": {"v": 36.03, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 6.51, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 34.03, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 4.51, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.25]], "w": 37.03, "d": 7.51, "r": 0.8, "colour": "#fff4ee", "glow": 0.35},
+     {"box": [34.03, 4.51, 0.05], "r": 0.2, "at": [0, 0, 1.25], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fff4ee", "cap_color": "#070708", "hole": {"w": 37.53, "d": 8.01}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#fff4ee",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#fff4ee", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_fx.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["mixer.load_3", "mixer.load_1", "mixer.load_2", "mixer.load_4"]
+  },
+  {
+   "id": "key_pfl",
+   "name": "CUE key (headphones)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 26.24, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 10.6, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.2, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 26.74,
+    "opening_d": 11.1,
+    "top_w": {"v": 25.24, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 9.6, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 23.24, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 7.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 1.15]], "w": 26.24, "d": 10.6, "r": 0.8, "colour": "#ff9a2e", "glow": 0.35},
+     {"box": [23.24, 7.6, 0.05], "r": 0.2, "at": [0, 0, 1.15], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708", "hole": {"w": 26.74, "d": 11.1}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#ff9a2e", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_fx.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["mixer.pfl_3", "mixer.pfl_1", "mixer.pfl_2", "mixer.pfl_4"]
+  },
+  {
+   "id": "key_back",
+   "name": "Back key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.53, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 8.03, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.0, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "read by eye on the close-ups"}
+   },
+   "dims": {
+    "opening_w": 14.03,
+    "opening_d": 8.53,
+    "top_w": {"v": 12.53, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "top_d": {"v": 7.03, "c": "drw", "src": "M5", "tol": 0.25, "how": "upper edge"},
+    "print_w": {"v": 10.53, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"},
+    "print_d": {"v": 5.03, "c": "photo", "src": "TOP", "tol": 0.3, "how": "black field"}
+   },
+   "profile": {
+    "what": "rounded block that leans in a little, black print on top",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.3], [0.5, 0.95]], "w": 13.53, "d": 8.03, "r": 0.8, "colour": "#fff4ee", "glow": 0.35},
+     {"box": [10.53, 5.03, 0.05], "r": 0.2, "at": [0, 0, 0.95], "colour": "#070708"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fff4ee", "cap_color": "#070708", "hole": {"w": 14.03, "d": 8.53}},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#fff4ee",
+   "finish": "satin body, smooth black print",
+   "detail": ["Unlit the body is milky blue-grey (about #7f8791) and the lettering dark grey."],
+   "light": {"colour": "#fff4ee", "where": "body and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "body and print",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides.", "Black print on top, lit frame round it.", "Lettering lights through the print."],
+   "used_for": ["mixer.back"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 31.0, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the pad"},
+    "d": {"v": 31.0, "c": "drw", "src": "M5+TOP", "tol": 0.3, "how": "foot of the pad"},
+    "h": {"v": 2.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "solved picture"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corners"}
+   },
+   "dims": {"opening_w": 31.6, "opening_d": 31.6, "top_w": {"v": 30.0, "c": "pub", "src": "SPEC"}, "top_d": {"v": 30.0, "c": "pub", "src": "SPEC"}},
+   "profile": {
+    "what": "rounded block with soft upper edges",
+    "c": "photo",
+    "src": "ANGLE",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.5], [0, 1.1], [0.25, 1.8], [0.9, 2.3]], "w": 31, "d": 31, "r": 2.0}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#d9d6cf", "cap_color": "#d9d6cf"},
+   "material": "translucent silicone rubber",
+   "colour": "#d9d6cf",
+   "finish": "soft matt, milky white when unlit",
+   "detail": ["No lettering on the pad.", "Maker pictures light them blue, cyan, green, yellow on the left and orange, red, magenta, purple on the right."],
+   "light": {"colour": "RGB, any colour", "where": "whole pad"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber pad on a pressure sensor"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DPADS",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_pads.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B7",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/07_Reloop_Mixon_4_Performance_Pads-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Rounded block with a soft upper edge.", "Glow from inside, a little darker toward the rim."],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad5",
+    "deck_left.pad2",
+    "deck_left.pad6",
+    "deck_left.pad3",
+    "deck_left.pad7",
+    "deck_left.pad4",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad5",
+    "deck_right.pad2",
+    "deck_right.pad6",
+    "deck_right.pad3",
+    "deck_right.pad7",
+    "deck_right.pad4",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_deck3",
+   "name": "Deck switch key 3",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 28.9, "c": "drw", "src": "M5", "tol": 0.4, "how": "outline"},
+    "d": {"v": 28.7, "c": "drw", "src": "M5", "tol": 0.4, "how": "outline"},
+    "h": {"v": 1.7, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "the opening follows the outline; only a small box inside it is given here so that no hole shows beside the arc"},
+    "opening_d": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "as above"}
+   },
+   "profile": {
+    "what": "outline that follows the jog on one side",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[11.6, -14.3], [14.5, -11.3], [14.5, 3.0], [3.6, 14.4], [-11.4, 14.4], [-14.4, 11.2], [-13.9, 8.7], [-5.4, 2.8], [1.6, -3.8], [8.1, -12.5]],
+      "h": 1.65,
+      "colour": "#ff9a2e",
+      "glow": 0.35
+     },
+     {
+      "xy": [[11.34, -12.7], [13.2, -10.77], [13.2, 2.48], [3.04, 13.1], [-10.84, 13.1], [-12.99, 10.8], [-12.73, 9.47], [-4.58, 3.81], [2.57, -2.93], [8.96, -11.48]],
+      "h": 0.05,
+      "at": [0, 0, 1.65],
+      "colour": "#070708"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708"},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Its inner side is an arc round the jog wheel."],
+   "light": {"colour": "#ff9a2e", "where": "body and figure"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "colour",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Extrude the outline.", "Black print on top with a lit frame."],
+   "used_for": ["deck_left.deck_switch"]
+  },
+  {
+   "id": "key_deck4",
+   "name": "Deck switch key 4",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 28.9, "c": "drw", "src": "M5", "tol": 0.4, "how": "outline"},
+    "d": {"v": 28.7, "c": "drw", "src": "M5", "tol": 0.4, "how": "outline"},
+    "h": {"v": 1.7, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "solved picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "the opening follows the outline; only a small box inside it is given here so that no hole shows beside the arc"},
+    "opening_d": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "as above"}
+   },
+   "profile": {
+    "what": "outline that follows the jog on one side",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[-11.6, -14.3], [-14.5, -11.3], [-14.5, 3.0], [-3.6, 14.4], [11.4, 14.4], [14.4, 11.2], [13.9, 8.7], [5.4, 2.8], [-1.6, -3.8], [-8.1, -12.5]],
+      "h": 1.65,
+      "colour": "#ff9a2e",
+      "glow": 0.35
+     },
+     {
+      "xy": [[-11.34, -12.7], [-13.2, -10.77], [-13.2, 2.48], [-3.04, 13.1], [10.84, 13.1], [12.99, 10.8], [12.73, 9.47], [4.58, 3.81], [-2.57, -2.93], [-8.96, -11.48]],
+      "h": 0.05,
+      "at": [0, 0, 1.65],
+      "colour": "#070708"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a2e", "cap_color": "#070708"},
+   "material": "translucent plastic with a printed black top",
+   "colour": "#ff9a2e",
+   "finish": "satin body, smooth black print",
+   "detail": ["Its inner side is an arc round the jog wheel."],
+   "light": {"colour": "#ff9a2e", "where": "body and figure"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "colour",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Extrude the outline.", "Black print on top with a lit frame."],
+   "used_for": ["deck_right.deck_switch"]
+  },
+  {
+   "id": "key_m",
+   "name": "Round macro key M1 / M2",
+   "kind": "button",
+   "count": 4,
+   "size": {"dia": {"v": 6.9, "c": "drw", "src": "M5", "tol": 0.3, "how": "outer edge"}, "h": {"v": 1.6, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "solved picture"}},
+   "dims": {"opening_dia": 7.3, "core_dia": {"v": 5.6, "c": "drw", "src": "M5", "tol": 0.3, "how": "inner circle"}},
+   "profile": {"what": "low round key", "c": "photo", "src": "ANGLE", "tol": 0.5, "solids": [{"rz": [[3.45, -1.5], [3.45, 1.1], [2.9, 1.6]], "colour": "#4a78ff", "glow": 0.5}]},
+   "look": {"type": "button", "style": "round_icon", "light": "#4a78ff", "hole_dia": 7.3},
+   "material": "translucent plastic",
+   "colour": "#4a78ff",
+   "finish": "satin",
+   "light": {"colour": "#4a78ff", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_fx.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/02_Reloop_Mixon_4_Mixing_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Low cylinder with a rounded edge."],
+   "used_for": ["mixer.macro_3", "mixer.macro_1", "mixer.macro_2", "mixer.macro_4"]
+  },
+  {
+   "id": "led_filter",
+   "name": "Filter LED",
+   "kind": "led",
+   "count": 4,
+   "size": {"dia": {"v": 2.8, "c": "drw", "src": "M5", "tol": 0.3, "how": "circle"}, "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "low lens"}},
+   "dims": {"opening_dia": 3.0},
+   "profile": {"what": "round lens", "c": "est", "src": "B2", "tol": 0.3, "solids": [{"rz": [[1.4, -1], [1.4, 0.2], [0.9, 0.5]], "colour": "#4a78ff", "glow": 0.8}]},
+   "look": {"type": "led", "light": "#4a78ff"},
+   "material": "clear plastic",
+   "colour": "#4a78ff",
+   "light": {"colour": "#4a78ff", "where": "lens"},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_fx.jpg",
+     "shows": "lit",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/02_Reloop_Mixon_4_Mixing_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Small lens."],
+   "used_for": ["mixer.filter_led_3", "mixer.filter_led_1", "mixer.filter_led_2", "mixer.filter_led_4"]
+  },
+  {
+   "id": "led_zero",
+   "name": "Zero mark LED of the pitch fader",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "orange bar"},
+    "d": {"v": 2.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "orange bar"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "level lens"}
+   },
+   "profile": {"what": "flat bar", "c": "photo", "src": "TOP", "tol": 0.3, "solids": [{"box": [5.4, 2.6, 0.3], "colour": "#ff9a2e", "glow": 0.8}]},
+   "look": {"type": "led", "light": "#ff9a2e"},
+   "material": "clear plastic",
+   "colour": "#ff9a2e",
+   "light": {"colour": "#ff9a2e", "where": "bar"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "lit",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "unlit, reddish grey",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Flat bar level with the plate."],
+   "used_for": ["deck_left.pitch_led", "deck_right.pitch_led"]
+  },
+  {
+   "id": "meter_channel",
+   "name": "Channel level meter, 5 LEDs",
+   "kind": "lens",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.2, "c": "drw", "src": "M5", "tol": 0.3, "how": "dark panel"},
+    "d": {"v": 36.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "dark panel"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "nearly level with the plate"}
+   },
+   "dims": {"led_w": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "one LED"}, "led_d": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "one LED"}},
+   "profile": {
+    "what": "dark panel with LED windows",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"box": [5.2, 36.0, 0.3], "r": 0.4, "colour": "#1f2022"},
+     {"box": [2.0, 5.0, 0.05], "at": [0, -13.9, 0.3], "colour": "#ff4a5a", "glow": 0.8},
+     {"box": [2.0, 5.0, 0.05], "at": [0, -6.92, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [2.0, 5.0, 0.05], "at": [0, 0.06, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.0, 5.0, 0.05], "at": [0, 7.04, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.0, 5.0, 0.05], "at": [0, 14.02, 0.3], "colour": "#b8e02a", "glow": 0.8}
+    ]
+   },
+   "look": {"type": "led_meter", "cap_color": "#1f2022"},
+   "material": "plastic",
+   "colour": "#1f2022",
+   "finish": "satin, unlit windows pale grey-pink and grey-green",
+   "light": {"colour": "see profile", "where": "windows"},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "panel", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "LEDs",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/02_Reloop_Mixon_4_Mixing_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Flat dark bar.", "One window for each LED."],
+   "used_for": ["mixer.meter_3", "mixer.meter_1", "mixer.meter_2", "mixer.meter_4"]
+  },
+  {
+   "id": "meter_master",
+   "name": "Master level meter, 10 LEDs",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.2, "c": "drw", "src": "M5", "tol": 0.3, "how": "dark panel"},
+    "d": {"v": 70.9, "c": "drw", "src": "M5", "tol": 0.3, "how": "dark panel"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "nearly level with the plate"}
+   },
+   "dims": {"led_w": {"v": 2.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "one LED"}, "led_d": {"v": 5.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "one LED"}},
+   "profile": {
+    "what": "dark panel with LED windows",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"box": [5.2, 70.9, 0.3], "r": 0.4, "colour": "#1f2022"},
+     {"box": [2.1, 5.2, 0.05], "at": [0, -31.5, 0.3], "colour": "#ff4a5a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, -24.5, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, -17.5, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, -10.5, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, -3.5, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, 3.5, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, 10.5, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, 17.5, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, 24.5, 0.3], "colour": "#b8e02a", "glow": 0.8},
+     {"box": [2.1, 5.2, 0.05], "at": [0, 31.5, 0.3], "colour": "#b8e02a", "glow": 0.8}
+    ]
+   },
+   "look": {"type": "led_meter", "cap_color": "#1f2022"},
+   "material": "plastic",
+   "colour": "#1f2022",
+   "finish": "satin, unlit windows pale grey-pink and grey-green",
+   "light": {"colour": "see profile", "where": "windows"},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "panel", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "LEDs",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Flat dark bar.", "One window for each LED."],
+   "used_for": ["mixer.master_meter_l", "mixer.master_meter_r"]
+  },
+  {
+   "id": "loop_leds",
+   "name": "Loop length LEDs, 5 in a row",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 37.2, "c": "drw", "src": "M5", "tol": 0.3, "how": "dark panel"},
+    "d": {"v": 5.3, "c": "drw", "src": "M5", "tol": 0.3, "how": "dark panel"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "nearly level with the plate"}
+   },
+   "dims": {"led_w": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "one LED"}, "led_d": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "one LED"}},
+   "profile": {
+    "what": "dark panel with LED windows",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"box": [37.2, 5.3, 0.3], "r": 0.4, "colour": "#1f2022"},
+     {"box": [5.0, 2.0, 0.05], "at": [-14, 0, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [5.0, 2.0, 0.05], "at": [-7, 0, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [5.0, 2.0, 0.05], "at": [0, 0, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [5.0, 2.0, 0.05], "at": [7, 0, 0.3], "colour": "#ff9c2a", "glow": 0.8},
+     {"box": [5.0, 2.0, 0.05], "at": [14, 0, 0.3], "colour": "#ff9c2a", "glow": 0.8}
+    ]
+   },
+   "look": {"type": "led_meter", "cap_color": "#1f2022"},
+   "material": "plastic",
+   "colour": "#1f2022",
+   "finish": "satin, unlit windows pale grey-pink and grey-green",
+   "light": {"colour": "see profile", "where": "windows"},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "panel", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "LEDs",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "DLOOP",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_slip_loop.jpg",
+     "shows": "lit",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B6",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/06_Reloop_Mixon_4_Loop_Section-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Flat dark bar.", "One window for each LED."],
+   "used_for": ["deck_left.loop_leds", "deck_right.loop_leds"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 22.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view, lower edge"},
+     "d": {"v": 9.4, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view of the crossfader cap"},
+     "h": {"v": 17.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "front view, top above the plate"},
+     "color": "#1d1d20",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eeeeee"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.74, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view"},
+    "top_w": {"v": 21.1, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view"},
+    "top_d": {"v": 6.7, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view of the crossfader cap"},
+    "line_w": {"v": 0.9, "c": "photo", "src": "B3", "tol": 0.3, "how": "white line"},
+    "stem_w": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "thin metal tongue in the slot"}
+   },
+   "profile": {
+    "what": "slab with two leaning faces; the white line runs over the top and down both narrow ends",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[-11.0, 1.74], [11.0, 1.74], [10.55, 17.0], [10.1, 17.5], [-10.1, 17.5], [-10.55, 17.0]],
+      "d": 9.4,
+      "within": {"side": [[-4.7, 1.74], [4.7, 1.74], [3.35, 17.0], [2.9, 17.5], [-2.9, 17.5], [-3.35, 17.0]], "w": 22.0},
+      "round": 0.5
+     },
+     {"box": [4.0, 1.4, 8], "at": [0, 0, -4], "colour": "#2a2a2c"},
+     {"pts": [[-11.132, 1.74], [11.132, 1.74], [10.7, 17.05], [10.2, 17.6], [-10.2, 17.6], [-10.7, 17.05]], "d": 0.9, "colour": "#eeeeee"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic, soft touch (est)",
+   "colour": "#1d1d20",
+   "finish": "satin black, white line",
+   "detail": ["The big face toward the player carries a sunk maker emblem: leave it blank."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "drw", "src": "M5", "tol": 1.5, "how": "scale from 0 to 10"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view and plan", "pdf_page": 5},
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "straight front",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Slab from the two outlines.", "Lay the white line over the top and both ends.", "Thin tongue into the slot."],
+   "used_for": ["mixer.fader_3", "mixer.fader_1", "mixer.fader_2", "mixer.fader_4"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 22.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view, lower edge"},
+     "d": {"v": 9.4, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view of the crossfader cap"},
+     "h": {"v": 17.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "front view, top above the plate"},
+     "color": "#1d1d20",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eeeeee"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.74, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view"},
+    "top_w": {"v": 21.1, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view"},
+    "top_d": {"v": 6.7, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view of the crossfader cap"},
+    "line_w": {"v": 0.9, "c": "photo", "src": "B3", "tol": 0.3, "how": "white line"},
+    "stem_w": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "thin metal tongue in the slot"}
+   },
+   "profile": {
+    "what": "slab with two leaning faces; the white line runs over the top and down both narrow ends",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[-11.0, 1.74], [11.0, 1.74], [10.55, 17.0], [10.1, 17.5], [-10.1, 17.5], [-10.55, 17.0]],
+      "d": 9.4,
+      "within": {"side": [[-4.7, 1.74], [4.7, 1.74], [3.35, 17.0], [2.9, 17.5], [-2.9, 17.5], [-3.35, 17.0]], "w": 22.0},
+      "round": 0.5
+     },
+     {"box": [4.0, 1.4, 8], "at": [0, 0, -4], "colour": "#2a2a2c"},
+     {"pts": [[-11.132, 1.74], [11.132, 1.74], [10.7, 17.05], [10.2, 17.6], [-10.2, 17.6], [-10.7, 17.05]], "d": 0.9, "colour": "#eeeeee"}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic, soft touch (est)",
+   "colour": "#1d1d20",
+   "finish": "satin black, white line",
+   "detail": ["The same cap turned by 90 degrees, plain faces."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 42.0, "c": "drw", "src": "M5", "tol": 1.5, "how": "end marks"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view and plan", "pdf_page": 5},
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "straight front",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.fullcompass.com/prod/544345-reloop-238868-crossover-for-mixon-4",
+     "found_on": "https://www.fullcompass.com/prod/544345-reloop-238868-crossover-for-mixon-4",
+     "shows": "spare part 238868: sold as Crossover for Mixon 4: the crossfader; the shop page refused us, so whether the cap is part of it was not seen"
+    }
+   ],
+   "build": ["Slab from the two outlines.", "Lay the white line over the top and both ends.", "Thin tongue into the slot."],
+   "maker_part_no": "238868",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "plan"},
+     "d": {"v": 19.3, "c": "drw", "src": "M5", "tol": 0.4, "how": "plan"},
+     "h": {"v": 9.6, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "solved picture"},
+     "color": "#1d1d20",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eeeeee"
+    }
+   },
+   "dims": {
+    "ridge_d": {"v": 6.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "raised bar in the middle"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "what": "saddle with a raised bar across the middle, seen from its end",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.6,
+    "solids": [
+     {
+      "side": [[-9.65, 0.6], [-9.65, 3.0], [-9.2, 4.2], [-6.2, 5.0], [-4.2, 7.4], [-3.2, 9.6], [3.2, 9.6], [4.2, 7.4], [6.2, 5.0], [9.2, 4.2], [9.65, 3.0], [9.65, 0.6]],
+      "w": 17.5,
+      "round": 0.3
+     },
+     {"box": [16.8, 1.0, 0.1], "at": [0, 0, 9.6], "colour": "#eeeeee"},
+     {"box": [1.6, 8, 5], "at": [0, 0, -4], "colour": "#2a2a2c"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic, soft touch (est)",
+   "colour": "#1d1d20",
+   "finish": "satin",
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "drw", "src": "M5", "tol": 1.0, "how": "scale from - to +"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Saddle outline pulled along the width.", "White line on the bar."],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "pitch_well",
+   "name": "Sunk panel of the pitch fader",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.5, "c": "drw", "src": "M5", "tol": 0.3, "how": "plan"},
+    "d": {"v": 81.4, "c": "drw", "src": "M5", "tol": 0.3, "how": "plan"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 1, "how": "panel under the plate"}
+   },
+   "dims": {
+    "opening_w": 19.5,
+    "opening_d": 81.4,
+    "sunk": {"v": 1.6, "c": "est", "src": null, "tol": 0.7, "how": "shadow at its edges on the review photo"},
+    "slot_w": {"v": 2.35, "c": "drw", "src": "M5", "tol": 0.2, "how": "slot"},
+    "slot_len": {"v": 69.6, "c": "drw", "src": "M5", "tol": 0.3, "how": "slot"}
+   },
+   "profile": {
+    "what": "flat panel with a slot, lower than the plate",
+    "c": "est",
+    "src": "B5",
+    "tol": 1,
+    "solids": [
+     {
+      "xy": [[-9.75, -40.7], [9.75, -40.7], [9.75, 40.7], [-9.75, 40.7]],
+      "holes": [[[-1.18, -34.8], [1.18, -34.8], [1.18, 34.8], [-1.18, 34.8]]],
+      "h": 1.0,
+      "at": [0, 0, 0.6]
+     },
+     {"box": [19.5, 81.4, 0.6], "colour": "#050506"}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "matt",
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B5",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/05_Reloop_Mixon_4_FX_Section-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Flat panel 1.6 mm under the plate with one slot."],
+   "unknown": ["true depth"],
+   "used_for": ["deck_left.pitch_well", "deck_right.pitch_well"]
+  },
+  {
+   "id": "switch_assign",
+   "name": "Crossfader assign switch",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "w": {"v": 17.74, "c": "drw", "src": "M5", "tol": 0.3, "how": "frame"},
+    "d": {"v": 11.71, "c": "drw", "src": "M5", "tol": 0.3, "how": "frame"},
+    "h": {"v": 1.0, "c": "photo", "src": "B3", "tol": 0.4, "how": "low frame"}
+   },
+   "dims": {
+    "opening_w": 16.6,
+    "opening_d": 10.6,
+    "window_w": {"v": 11.6, "c": "photo", "src": "B3", "tol": 0.5, "how": "window in the frame"},
+    "window_d": {"v": 6.6, "c": "photo", "src": "B3", "tol": 0.5, "how": "window in the frame"},
+    "lever_w": {"v": 3.4, "c": "photo", "src": "B3", "tol": 0.4, "how": "lever"},
+    "lever_d": {"v": 5.6, "c": "photo", "src": "B3", "tol": 0.4, "how": "lever"}
+   },
+   "profile": {
+    "what": "low frame, stepped window, short lever with a white line",
+    "c": "photo",
+    "src": "B3",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0.5, -3.0], [0.5, 0], [0, 0], [0, 0.6], [0.4, 1.0]], "w": 17.74, "d": 11.71, "r": 0.8},
+     {"box": [13.6, 8.4, 3], "r": 0.4, "at": [0, 0, 0.1], "cut": true},
+     {"box": [11.6, 6.6, 4], "r": 0.3, "at": [0, 0, -2.2], "cut": true},
+     {"inset": [[0, 0], [0, 2.6], [0.4, 3.0]], "w": 3.4, "d": 5.6, "r": 0.3, "at": [0, 0, -2.2], "colour": "#202023"},
+     {"box": [0.8, 3.6, 0.06], "at": [0, 0, 0.8], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide three positions", "shape": "slide", "position": 1},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "positions": 3, "travel_mm": {"v": 14.0, "c": "drw", "src": "M5", "tol": 1, "how": "marks under the switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Frame with a stepped window.", "Short lever with a white line in the middle place."],
+   "unknown": ["travel of the lever itself: the marks are 7 mm apart, the window is only 11.6 mm wide"],
+   "used_for": ["mixer.assign_3", "mixer.assign_1", "mixer.assign_2", "mixer.assign_4"]
+  },
+  {
+   "id": "switch_curve",
+   "name": "Crossfader curve switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.74, "c": "drw", "src": "M5", "tol": 0.3, "how": "frame"},
+    "d": {"v": 11.71, "c": "drw", "src": "M5", "tol": 0.3, "how": "frame"},
+    "h": {"v": 1.0, "c": "photo", "src": "B3", "tol": 0.4, "how": "low frame"}
+   },
+   "dims": {
+    "opening_w": 16.6,
+    "opening_d": 10.6,
+    "window_w": {"v": 11.6, "c": "photo", "src": "B3", "tol": 0.5, "how": "window in the frame"},
+    "window_d": {"v": 6.6, "c": "photo", "src": "B3", "tol": 0.5, "how": "window in the frame"},
+    "lever_w": {"v": 3.4, "c": "photo", "src": "B3", "tol": 0.4, "how": "lever"},
+    "lever_d": {"v": 5.6, "c": "photo", "src": "B3", "tol": 0.4, "how": "lever"}
+   },
+   "profile": {
+    "what": "low frame, stepped window, short lever with a white line",
+    "c": "photo",
+    "src": "B3",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0.5, -3.0], [0.5, 0], [0, 0], [0, 0.6], [0.4, 1.0]], "w": 17.74, "d": 11.71, "r": 0.8},
+     {"box": [13.6, 8.4, 3], "r": 0.4, "at": [0, 0, 0.1], "cut": true},
+     {"box": [11.6, 6.6, 4], "r": 0.3, "at": [0, 0, -2.2], "cut": true},
+     {"inset": [[0, 0], [0, 2.6], [0.4, 3.0]], "w": 3.4, "d": 5.6, "r": 0.3, "at": [0, 0, -2.2], "colour": "#202023"},
+     {"box": [0.8, 3.6, 0.06], "at": [0, 0, 0.8], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide three positions", "shape": "slide", "position": 1},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "positions": 3, "travel_mm": {"v": 14.0, "c": "drw", "src": "M5", "tol": 1, "how": "marks under the switch"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "B3",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/03_Reloop_Mixon_4_Mixing_Section_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Frame with a stepped window.", "Short lever with a white line in the middle place."],
+   "unknown": ["travel of the lever itself: the marks are 7 mm apart, the window is only 11.6 mm wide"],
+   "used_for": ["mixer.cf_curve"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, rim with finger scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 154.6, "c": "drw", "src": "M5", "tol": 0.4, "how": "plan and front view"},
+    "top_dia": {"v": 144.3, "c": "drw", "src": "M5", "tol": 0.4, "how": "front view"},
+    "h": {"v": 6.73, "c": "drw", "src": "M5", "tol": 0.3, "how": "front view, above the plate"},
+    "recess_dia": {"v": 160.17, "c": "drw", "src": "M5", "tol": 0.4, "how": "ring edge in the plate"}
+   },
+   "dims": {
+    "opening_dia": {"v": 157.9, "c": "drw", "src": "M5", "tol": 0.4, "how": "inner edge of the ring"},
+    "scallop_count": {"v": 28.0, "c": "drw", "src": "M5", "tol": 0, "how": "counted on the plan laid out round the axis, both wheels"},
+    "scallop_pitch_deg": {"v": 12.86, "c": "drw", "src": "M5", "tol": 0.05, "how": "360 / 28"},
+    "scallop_width": {"v": 11.5, "c": "drw", "src": "M5", "tol": 0.5, "how": "at its lower edge"},
+    "scallop_inner_radius": {"v": 72.9, "c": "drw", "src": "M5", "tol": 0.4, "how": "tip of the arch"},
+    "scallop_depth": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "square to the slope at the lower edge, read by eye on the close-ups"},
+    "scallop_outer_radius": {"v": 76.3, "c": "drw", "src": "M5", "tol": 0.4, "how": "lower edge"},
+    "led_ring_outer": {"v": 140.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "ring"},
+    "led_ring_inner": {"v": 136.15, "c": "drw", "src": "M5", "tol": 0.4, "how": "ring"}
+   },
+   "profile": {
+    "what": "low rim: upright 1.8 mm, then about 45 degrees to the top edge; 28 scoops in the slope",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[76.9, 0.4], [77.3, 0.6], [77.3, 1.8], [72.6, 6.3], [72.15, 6.73], [70.25, 6.73], [70.25, 5.5], [0.3, 5.5], [0.3, 0.4]]},
+     {"cyl": [15.72, 30], "at": [16.547, -85.127, -6.43], "axis": [-0.075, 0.384, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [35.075, -79.31, -6.43], "axis": [-0.158, 0.358, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [51.843, -69.517, -6.43], "axis": [-0.234, 0.313, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [66.013, -56.238, -6.43], "axis": [-0.298, 0.254, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [76.872, -40.139, -6.43], "axis": [-0.347, 0.181, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [83.876, -22.027, -6.43], "axis": [-0.378, 0.099, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [86.674, -2.81, -6.43], "axis": [-0.391, 0.013, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [85.127, 16.547, -6.43], "axis": [-0.384, -0.075, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [79.31, 35.075, -6.43], "axis": [-0.358, -0.158, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [69.517, 51.843, -6.43], "axis": [-0.313, -0.234, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [56.238, 66.013, -6.43], "axis": [-0.254, -0.298, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [40.139, 76.872, -6.43], "axis": [-0.181, -0.347, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [22.027, 83.876, -6.43], "axis": [-0.099, -0.378, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [2.81, 86.674, -6.43], "axis": [-0.013, -0.391, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-16.547, 85.127, -6.43], "axis": [0.075, -0.384, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-35.075, 79.31, -6.43], "axis": [0.158, -0.358, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-51.843, 69.517, -6.43], "axis": [0.234, -0.313, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-66.013, 56.238, -6.43], "axis": [0.298, -0.254, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-76.872, 40.139, -6.43], "axis": [0.347, -0.181, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-83.876, 22.027, -6.43], "axis": [0.378, -0.099, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-86.674, 2.81, -6.43], "axis": [0.391, -0.013, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-85.127, -16.547, -6.43], "axis": [0.384, 0.075, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-79.31, -35.075, -6.43], "axis": [0.358, 0.158, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-69.517, -51.843, -6.43], "axis": [0.313, 0.234, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-56.238, -66.013, -6.43], "axis": [0.254, 0.298, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-40.139, -76.872, -6.43], "axis": [0.181, 0.347, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-22.027, -83.876, -6.43], "axis": [0.099, 0.378, 0.92], "cut": true},
+     {"cyl": [15.72, 30], "at": [-2.81, -86.674, -6.43], "axis": [0.013, 0.391, 0.92], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "scalloped metal",
+    "scallops": 28,
+    "scallop_len_mm": 11.5,
+    "top_finish": "metal",
+    "top_color": "#b9bbbd",
+    "rim_color": "#2a2a2d",
+    "hub_dia": 64.6,
+    "hub_color": "#8e9093",
+    "led_ring": {"inner_dia": 136.15, "outer_dia": 140.5, "color": "#5aa5ff"}
+   },
+   "material": "plastic, metallic black paint",
+   "colour": "#2a2a2d",
+   "finish": "satin black, silvery in the light",
+   "detail": ["28 finger scoops, each a pointed arch: wide below, narrow above.", "A dark gap runs round it; the plate has a fine raised edge ring of 160.2 mm."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch_press_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "touch plate, capacitive"}},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan and front view", "pdf_page": 5},
+    {
+     "source": "DJOG",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_jog.jpg",
+     "shows": "scoops from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "rim from the front",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B4",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/04_Reloop_Mixon_4_Deck_2-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB2.jpg",
+     "shows": "rim at an angle",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 28 scoops into the slope.", "Set the LED ring and the plate into the top."],
+   "unknown": ["depth of the scoops"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_led_ring",
+   "name": "Jog wheel, light ring",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 140.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "thin ring let into the rim"}
+   },
+   "dims": {"inner_dia": {"v": 136.15, "c": "drw", "src": "M5", "tol": 0.4, "how": "inner edge"}},
+   "profile": {
+    "what": "flat ring",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [{"rz": [[68.1, 0], [70.25, 0], [70.25, 1.15], [68.1, 1.2], [68.1, 0]], "colour": "#5aa5ff", "glow": 0.6}]
+   },
+   "look": {"type": "ring", "light": "#5aa5ff"},
+   "material": "translucent plastic",
+   "colour": "#5aa5ff",
+   "finish": "satin, pale grey when unlit",
+   "light": {"colour": "#3f8bff", "where": "whole ring"},
+   "references": [
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "DJOG",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_jog.jpg",
+     "shows": "lit",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B4",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/04_Reloop_Mixon_4_Deck_2-2048x1239.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Flat ring round the plate."],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, aluminium plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {"dia": {"v": 136.15, "c": "drw", "src": "M5", "tol": 0.4, "how": "plan"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "sheet let into the rim"}},
+   "dims": {
+    "hub_print_dia": {"v": 64.64, "c": "drw", "src": "M5", "tol": 0.4, "how": "grey ring, outer edge"},
+    "hub_print_inner": {"v": 41.75, "c": "drw", "src": "M5", "tol": 0.4, "how": "grey ring, inner edge"}
+   },
+   "profile": {
+    "what": "flat disc with a printed grey ring in the middle",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4,
+    "solids": [{"cyl": [136.1, 1.0], "metal": true, "colour": "#b9bbbd"}, {"rz": [[20.9, 1.0], [32.3, 1.0], [32.3, 1.03], [20.9, 1.03], [20.9, 1.0]], "colour": "#8a8d91"}]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "aluminium",
+   "colour": "#b9bbbd",
+   "finish": "spun, bright fan highlights",
+   "detail": ["A grey printed ring 41.8 to 64.6 mm; inside it a maker sign, black on metal: leave it blank."],
+   "references": [
+    {
+     "source": "DJOG",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixon4/detail_jog.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B4",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/02/04_Reloop_Mixon_4_Deck_2-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "plan", "pdf_page": 5}
+   ],
+   "build": ["Flat disc, anisotropic round the axis.", "Grey ring print."],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jack_35",
+   "name": "Headphone socket 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "black collar"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "collar just proud of the wall"}
+   },
+   "dims": {"bore_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.1, "how": "standard 3.5 mm plug"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "plastic",
+   "colour": "#131315",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "close up",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view", "pdf_page": 5},
+    {
+     "source": "COVER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/11481439.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.thomann.ie/decksaver_reloop_mixon4.htm"
+    }
+   ],
+   "build": ["Black collar with a 3.6 mm bore."],
+   "standard_part": "jack-3-5",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "jack_63",
+   "name": "Jack socket 6.35 mm with a bright ring",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 9.3, "c": "photo", "src": "FRONT+REAR", "tol": 0.4, "how": "bright ring, outer edge"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "ring just proud of the wall"}
+   },
+   "dims": {
+    "bore_dia": {"v": 6.5, "c": "est", "src": null, "tol": 0.1, "how": "standard 6.35 mm plug"},
+    "recess_dia": {"v": 10.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "dark hole in the wall"}
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "metal ring, black plastic inside",
+   "colour": "#cfcdc8",
+   "finish": "polished ring",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "close up",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B9",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/09_Reloop_Mixon_4_Anschluesse_2-2048x1239.jpg",
+     "shows": "booth sockets",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view", "pdf_page": 5}
+   ],
+   "build": ["Bright ring with a 6.5 mm bore."],
+   "standard_part": "jack-6-35",
+   "used_for": ["front.phones_63", "front.mic", "rear.booth_r", "rear.booth_l"]
+  },
+  {
+   "id": "knob_mic",
+   "name": "Microphone volume knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "foot"},
+    "protrude": {"v": 10.0, "c": "drw", "src": "M5", "tol": 0.5, "how": "plan, sticks out of the front edge"}
+   },
+   "profile": {
+    "what": "fluted knob on the front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.8,
+    "solids": [{"rz": [[5.8, 0], [5.8, 1.0], [5.4, 1.8], [5.2, 9.5], [4.8, 10.0]]}, {"box": [0.9, 4.2, 0.12], "at": [0, -2.6, 9.95], "colour": "#e4e4e4"}]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#141416", "body_color": "#101012", "pointer_color": "#e4e4e4"},
+   "material": "plastic",
+   "colour": "#121214",
+   "finish": "satin",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "as the mixer knobs"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "front",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "COVER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/11481439.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.thomann.ie/decksaver_reloop_mixon4.htm"
+    },
+    {
+     "source": "ANGLE3",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_AB3.jpg",
+     "shows": "side",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    }
+   ],
+   "build": ["Small fluted knob with a white line."],
+   "used_for": ["front.mic_vol"]
+  },
+  {
+   "id": "wall_screw",
+   "name": "Black cross screw beside the XLR sockets",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "head"}, "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "low round head"}},
+   "profile": {
+    "what": "low round head with a cross",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[3.0, 0], [2.9, 0.7], [1.9, 1.25], [0.2, 1.4]]},
+     {"box": [2.8, 0.7, 2], "at": [0, 0, 0.7], "cut": true},
+     {"box": [0.7, 2.8, 2], "at": [0, 0, 0.7], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#161618",
+   "finish": "black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "beside the XLR sockets",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B9",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/09_Reloop_Mixon_4_Anschluesse_2-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Low round head, cross recess."],
+   "used_for": ["rear.xlr_screw_r1", "rear.xlr_screw_r2", "rear.xlr_screw_l1", "rear.xlr_screw_l2"]
+  },
+  {
+   "id": "front_screw",
+   "name": "Screw with a six-lobe recess beside the microphone socket",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.9, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "head"}, "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "low round head"}},
+   "dims": {"recess_dia": {"v": 2.6, "c": "est", "src": null, "tol": 0.3, "how": "as the screws of the plate"}},
+   "profile": {
+    "what": "low round head, six-lobe recess",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[2.95, 0], [2.85, 0.7], [1.9, 1.25], [0.2, 1.4]]},
+     {
+      "xy": [
+       [1.3, 0.0], [0.797, 0.46], [0.65, 1.126], [0.0, 0.92], [-0.65, 1.126], [-0.797, 0.46], [-1.3, 0.0], [-0.797, -0.46], [-0.65, -1.126], [-0.0, -0.92], [0.65, -1.126],
+       [0.797, -0.46]
+      ],
+      "h": 2,
+      "at": [0, 0, 0.5],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#161618",
+   "finish": "black",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_FR.jpg",
+     "shows": "both sides of the microphone socket",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "front view", "pdf_page": 5}
+   ],
+   "build": ["Low round head, six-lobe recess."],
+   "used_for": ["front.screw_1", "front.screw_2"]
+  },
+  {
+   "id": "xlr",
+   "name": "XLR socket, male, 3 pins",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.1, "c": "photo", "src": "REAR", "tol": 0.4, "how": "ring of the flange"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "dims": {
+    "cup_dia": {"v": 16.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "opening of the cup"},
+    "pins": 3,
+    "pin_circle_dia": {"v": 9.0, "c": "est", "src": null, "tol": 0.5, "how": "standard 3-pin XLR"}
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, metal pins",
+   "colour": "#121214",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "two sockets",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B9",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/09_Reloop_Mixon_4_Anschluesse_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "rear view", "pdf_page": 5}
+   ],
+   "build": ["Round cup with three pins and a key slot."],
+   "standard_part": "xlr-male",
+   "used_for": ["rear.master1_r", "rear.master1_l"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "bright sleeve, outer edge"},
+    "protrude": {
+     "v": 0.8,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 1.0,
+     "how": "the sleeve stands in a round recess and ends about level with the wall: its rim is not shifted on the solved picture"
+    }
+   },
+   "dims": {
+    "bore_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "centre hole"},
+    "insert_dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured insert"},
+    "recess_dia": {"v": 13.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark round field in the wall"}
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "metal ring, coloured insert",
+   "colour": "#c23b36",
+   "finish": "polished ring",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "red R, white L",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B9",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/09_Reloop_Mixon_4_Anschluesse_2-2048x1239.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "rear view", "pdf_page": 5}
+   ],
+   "build": ["Round recess 13 mm wide in the wall.", "Metal sleeve with a coloured insert inside it."],
+   "unknown": ["depth of the recess"],
+   "standard_part": "rca-socket",
+   "used_for": ["rear.master2_r", "rear.master2_l"]
+  },
+  {
+   "id": "mini_din",
+   "name": "iOS socket, mini-DIN",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "square black body"},
+    "hgt": {"v": 13.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "square black body"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "nearly level with the wall"}
+   },
+   "dims": {
+    "ring_dia": {"v": 10.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "bright ring"},
+    "pins": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 1, "how": "holes counted"}
+   },
+   "look": {"type": "socket", "style": "din"},
+   "material": "black plastic, metal ring",
+   "colour": "#141416",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "close up",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B8",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/08_Reloop_Mixon_4_Anschluesse_1-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Square body with a round bright ring and small holes."],
+   "standard_part": "mini-din-8",
+   "used_for": ["rear.ios"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "metal frame"},
+    "hgt": {"v": 11.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "metal frame"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "dims": {"insert_colour": "orange"},
+   "look": {"type": "socket", "style": "usb_b orange"},
+   "material": "metal, orange insert",
+   "colour": "#c9c9c9",
+   "finish": "bright metal",
+   "detail": ["The insert is orange."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "close up",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B8",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/08_Reloop_Mixon_4_Anschluesse_1-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Square metal frame with two bevelled upper corners and an orange tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "power_switch",
+   "name": "Power push switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "frame with its side guards"},
+    "hgt": {"v": 14.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "frame"},
+    "protrude": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "key stands proud of its frame"}
+   },
+   "dims": {
+    "key_w": {"v": 12.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "key"},
+    "key_h": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "key"},
+    "guard_w": {"v": 2.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "raised bar at each side"}
+   },
+   "profile": {
+    "what": "frame with a raised guard left and right of a square key",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.6,
+    "solids": [
+     {"box": [17.4, 14.9, 0.8], "r": 0.6, "bevel": 0.3},
+     {"box": [2.2, 14.9, 2.4], "r": 0.4, "bevel": 0.3, "at": [-7.6, 0, 0]},
+     {"box": [2.2, 14.9, 2.4], "r": 0.4, "bevel": 0.3, "at": [7.6, 0, 0]},
+     {"box": [12.3, 10.6, 2.0], "r": 0.6, "bevel": 0.4}
+    ]
+   },
+   "look": {"type": "switch", "style": "push framed_icon", "cap_icon": "power", "cap_color": "#151517"},
+   "material": "plastic",
+   "colour": "#151517",
+   "finish": "satin",
+   "detail": ["White power sign on the key."],
+   "motion": {"kind": "push", "axis": "y", "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "latching switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "close up",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B8",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/08_Reloop_Mixon_4_Anschluesse_1-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "rear view", "pdf_page": 5}
+   ],
+   "build": ["Frame with two raised side bars, key between them."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "Power supply socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.45, "c": "photo", "src": "REAR", "tol": 0.4, "how": "black body"},
+    "hgt": {"v": 11.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "black body"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "level with the wall"}
+   },
+   "dims": {
+    "bore_dia": {"v": 6.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "round hole, its middle 1.2 mm above the middle of the body"},
+    "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "usual pin; not printed anywhere"}
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "plastic",
+   "colour": "#131315",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "close up",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B8",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/08_Reloop_Mixon_4_Anschluesse_1-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "rear view", "pdf_page": 5}
+   ],
+   "build": ["Black body with a round bore and a pin."],
+   "standard_part": "dc-barrel",
+   "used_for": ["rear.psu"]
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.65, "c": "photo", "src": "REAR", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 7.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "slot"},
+    "protrude": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "a hole in the wall"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "hole in the wall",
+   "colour": "#050506",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "slot",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B9",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/09_Reloop_Mixon_4_Anschluesse_2-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "rear view", "pdf_page": 5}
+   ],
+   "build": ["Upright slot."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "cable_clip",
+   "name": "Cable clip (strain relief)",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "strap"},
+    "d": {"v": 17.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "strap, 11 to 28.4 mm above the desk"},
+    "h": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 2, "how": "how far the loop stands off the wall"}
+   },
+   "profile": {
+    "what": "nylon strap bent to a loop, held by one screw",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 1,
+    "solids": [
+     {"box": [10.5, 13.2, 1.2], "r": 1.2, "at": [0, -2.1, 0]},
+     {"box": [10.5, 13.2, 1.2], "r": 1.2, "at": [0, -2.1, 1.2]},
+     {"rz": [[2.9, 0], [4.3, 0], [4.3, 10.5], [2.9, 10.5], [2.9, 0]], "at": [-5.25, 4.4, 4.5], "axis": [1, 0, 0]}
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "nylon",
+   "colour": "#d8d6d0",
+   "finish": "milky white",
+   "detail": ["Maker picture: loop at the lower end. The reviewed unit has it at the upper end: the screw lets it turn."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B8",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/08_Reloop_Mixon_4_Anschluesse_1-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    },
+    {"source": "M5", "url": "https://manuals.coolblue.de/4c/reloop-mixon-4.pdf", "shows": "rear view: the loop stands out of the rear edge in the plan", "pdf_page": 5}
+   ],
+   "build": ["Flat strap, a loop at one end, one cross screw."],
+   "unknown": ["inner width of the loop"],
+   "used_for": ["rear.cable_clip"]
+  },
+  {
+   "id": "clip_screw",
+   "name": "Screw of the cable clip",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 7.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "head"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "round head"}},
+   "profile": {
+    "what": "round head with a cross",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[3.85, 0], [3.7, 0.8], [2.6, 1.6], [0.2, 1.8]], "metal": true, "colour": "#c4c4c2"},
+     {"box": [2.8, 0.7, 2], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.7, 2.8, 2], "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#c4c4c2",
+   "finish": "bright zinc",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/6/236534_Reloop_BA.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.reloop.com/reloop-mixon-4"
+    },
+    {
+     "source": "B8",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2017/02/08_Reloop_Mixon_4_Anschluesse_1-2048x1239.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixon-4-test/"
+    }
+   ],
+   "build": ["Round head, cross recess."],
+   "used_for": ["rear.clip_screw"]
+  }
+ ]
+}

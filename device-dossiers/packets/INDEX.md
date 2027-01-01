@@ -1,6 +1,6 @@
 # Packets
 
-142 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
+165 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
 Camera check: the largest error of the packet drawn over the maker's own angled pictures.
 First factory build: what `bash factory/build.sh <id>` does with the untouched packet (step 5 in `README.md`).
 
@@ -41,10 +41,16 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [gemini-slate](gemini-slate/MODEL-BRIEF.md) | Gemini Slate | 17 / 76 | 68 | 98 / 16 | 66 (30) | 3 pictures, 0.52 mm | 13 | GLB, then the label check stops at Machined record |
 | [headliner-r2-mark2](headliner-r2-mark2/MODEL-BRIEF.md) | Headliner R2 Mark2 | 33 / 137 | 88 | 164 / 23 | 93 (21) | 3 pictures, 0.37 mm | 11 | GLB, all checks pass |
 | [headliner-r4-mark2](headliner-r4-mark2/MODEL-BRIEF.md) | Headliner R4 Mark2 | 33 / 176 | 121 | 173 / 23 | 72 (23) | 7 pictures, 0.43 mm | 10 | GLB, all checks pass |
+| [hercules-djcontrol-inpulse-200](hercules-djcontrol-inpulse-200/MODEL-BRIEF.md) | Hercules DJControl Inpulse 200 | 53 / 118 | 66 | 325 / 47 | 61 (25) | 12 pictures, 0.31 mm | 11 | GLB, then the label check stops at Machined record |
 | [hercules-djcontrol-inpulse-200-mk3](hercules-djcontrol-inpulse-200-mk3/MODEL-BRIEF.md) | Hercules DJControl Inpulse 200 MK3 | 51 / 119 | 66 | 329 / 40 | 206 (77) | 12 pictures, 0.67 mm | 9 | GLB, then the label check stops at Machined record |
 | [hercules-djcontrol-inpulse-300](hercules-djcontrol-inpulse-300/MODEL-BRIEF.md) | Hercules DJControl Inpulse 300 (first version) | 42 / 105 | 93 | 338 / 66 | 188 (155) | 4 pictures, 0.34 mm | 9 | GLB, then a check stops: the generic master meter has no lamp for the third column |
+| [hercules-djcontrol-inpulse-t7-premium](hercules-djcontrol-inpulse-t7-premium/MODEL-BRIEF.md) | Hercules DJControl Inpulse T7 Premium Edition | 74 / 206 | 132 | 345 / 106 | 122 (48) | 6 pictures, 1.16 mm | 19 | GLB, then the label check stops at Machined record |
+| [hercules-djcontrol-jogvision](hercules-djcontrol-jogvision/MODEL-BRIEF.md) | Hercules DJControl Jogvision | 53 / 147 | 110 | 269 / 49 | 35 (15) | 8 pictures, 0.49 mm | 13 | GLB, then the label check stops at Machined record |
 | [hercules-djcontrol-mix](hercules-djcontrol-mix/MODEL-BRIEF.md) | Hercules DJControl Mix | 37 / 76 | 35 | 251 / 22 | 209 (71) | 13 pictures, 0.25 mm | 13 | GLB, then the label check stops at Machined record |
+| [hercules-djcontrol-mix-ultra](hercules-djcontrol-mix-ultra/MODEL-BRIEF.md) | Hercules DJControl Mix Ultra | 43 / 98 | 58 | 213 / 43 | 92 (35) | 4 pictures, 0.40 mm | 13 | GLB, then the label check stops at Machined record |
+| [hercules-djcontrol-starlight](hercules-djcontrol-starlight/MODEL-BRIEF.md) | Hercules DJControl Starlight | 36 / 86 | 37 | 216 / 35 | 58 (29) | 11 pictures, 0.35 mm | 14 | GLB, then the label check stops at Machined record |
 | [hercules-djcontrol-t10](hercules-djcontrol-t10/MODEL-BRIEF.md) | Hercules DJControl T10 | 85 / 308 | 208 | 482 / 123 | 206 (80) | 4 pictures, 0.57 mm | 16 | GLB, then a check stops: the generic master meter has no lamp for the third column |
+| [hercules-p32-dj](hercules-p32-dj/MODEL-BRIEF.md) | Hercules P32 DJ | 27 / 107 | 92 | 169 / 16 | 69 (39) | 8 pictures, 0.19 mm | 9 | GLB, all checks pass |
 | [intech-studio-grid](intech-studio-grid/MODEL-BRIEF.md) | Intech Studio Grid modules PO16, BU16, EN16, PBF4, EF44 (Series 3) | 34 / 643 | 126 | 168 / 60 | 157 (92) | none | 5 | GLB, all checks pass |
 | [jesse-dean-jddx2rs](jesse-dean-jddx2rs/MODEL-BRIEF.md) | Jesse Dean Designs JDDX2RS-A | 36 / 106 | 1 | 137 / 29 | 132 (113) | none | 5 | GLB, all checks pass |
 | [korg-kaoss-dj](korg-kaoss-dj/MODEL-BRIEF.md) | KORG KAOSS DJ | 40 / 115 | 68 | 281 / 24 | 137 (132) | 10 pictures, 0.44 mm | 11 | GLB, then the label check stops at Round actuator |
@@ -129,17 +135,34 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [rane-ttm57mkii](rane-ttm57mkii/MODEL-BRIEF.md) | RANE TTM57mkII | 41 / 211 | 107 | 307 / 26 | 186 (144) | 7 pictures, 0.28 mm | 8 | GLB, all checks pass |
 | [rane-ttm57sl](rane-ttm57sl/MODEL-BRIEF.md) | RANE TTM 57SL | 38 / 199 | 114 | 233 / 20 | 241 (199) | 8 pictures, 0.25 mm | 9 | GLB, all checks pass |
 | [rane-twelve](rane-twelve/MODEL-BRIEF.md) | RANE TWELVE | 50 / 91 | 32 | 354 / 63 | 154 (115) | 7 pictures, 0.20 mm | 11 | GLB, then the label check stops at Machined record |
+| [reloop-beatmix-2-mk2](reloop-beatmix-2-mk2/MODEL-BRIEF.md) | Reloop Beatmix 2 MK2 | 23 / 84 | 76 | 142 / 10 | 55 (15) | 3 pictures, 0.30 mm | 10 | GLB, then the label check stops at Machined record |
+| [reloop-beatmix-4-mk2](reloop-beatmix-4-mk2/MODEL-BRIEF.md) | Reloop Beatmix 4 MK2 | 28 / 102 | 92 | 171 / 5 | 87 (87) | 5 pictures, 0.21 mm | 11 | GLB, then the label check stops at Machined record |
+| [reloop-beatpad-2](reloop-beatpad-2/MODEL-BRIEF.md) | Reloop Beatpad 2 | 55 / 216 | 86 | 246 / 68 | 76 (26) | 4 pictures, 0.59 mm | 9 | GLB, then the label check stops at Machined record |
 | [reloop-flux](reloop-flux/MODEL-BRIEF.md) | Reloop Flux | 27 / 74 | 39 | 121 / 17 | 141 (55) | 10 pictures, 0.05 mm | 3 | GLB, all checks pass |
+| [reloop-kut](reloop-kut/MODEL-BRIEF.md) | Reloop KUT | 42 / 135 | 69 | 286 / 33 | 60 (53) | 4 pictures, 0.49 mm | 9 | GLB, all checks pass |
+| [reloop-mixon-4](reloop-mixon-4/MODEL-BRIEF.md) | Reloop Mixon 4 | 57 / 193 | 132 | 250 / 52 | 77 (32) | 4 pictures, 0.51 mm | 12 | GLB, then the label check stops at Machined record |
+| [reloop-mixtour](reloop-mixtour/MODEL-BRIEF.md) | Reloop Mixtour | 30 / 69 | 48 | 165 / 20 | 65 (19) | 7 pictures, 0.28 mm | 6 | GLB, then the print check stops: pads whose lettering is not on the cap |
 | [reloop-neon](reloop-neon/MODEL-BRIEF.md) | Reloop Neon | 15 / 75 | 65 | 107 / 5 | 162 (157) | 11 pictures, 0.09 mm | 10 | GLB, all checks pass |
+| [reloop-ptb-2](reloop-ptb-2/MODEL-BRIEF.md) | Reloop PTB-2 | 30 / 83 | 34 | 160 / 17 | 55 (28) | 8 pictures, 0.07 mm | 12 | GLB, all checks pass |
 | [reloop-rmx-10-bt](reloop-rmx-10-bt/MODEL-BRIEF.md) | Reloop RMX-10 BT | 27 / 99 | 38 | 196 / 17 | 37 (1) | 6 pictures, 0.03 mm | 10 | GLB, all checks pass |
 | [reloop-rmx-22i](reloop-rmx-22i/MODEL-BRIEF.md) | Reloop RMX-22i | 43 / 133 | 68 | 302 / 25 | 81 (72) | 8 pictures, 0.32 mm | 4 | GLB, all checks pass |
+| [reloop-rmx-33i](reloop-rmx-33i/MODEL-BRIEF.md) | Reloop RMX-33i | 43 / 150 | 83 | 302 / 25 | 68 (60) | 3 pictures, 0.18 mm | 8 | GLB, all checks pass |
 | [reloop-rmx-44-bt](reloop-rmx-44-bt/MODEL-BRIEF.md) | Reloop RMX-44 BT | 41 / 157 | 86 | 305 / 26 | 95 (23) | 12 pictures, 0.16 mm | 4 | GLB, all checks pass |
 | [reloop-rmx-60-digital](reloop-rmx-60-digital/MODEL-BRIEF.md) | Reloop RMX-60 Digital | 47 / 185 | 119 | 263 / 48 | 131 (87) | 23 pictures, 0.17 mm | 3 | GLB, all checks pass |
 | [reloop-rmx-90-dvs](reloop-rmx-90-dvs/MODEL-BRIEF.md) | Reloop RMX-90 DVS | 52 / 197 | 123 | 346 / 49 | 108 (73) | 5 pictures, 0.14 mm | 6 | GLB, all checks pass |
 | [reloop-rmx-95](reloop-rmx-95/MODEL-BRIEF.md) | Reloop RMX-95 | 60 / 218 | 118 | 392 / 67 | 171 (79) | 7 pictures, 0.18 mm | 8 | GLB, all checks pass |
+| [reloop-tape](reloop-tape/MODEL-BRIEF.md) | Reloop Tape | 20 / 33 | 11 | 136 / 29 | 58 (55) | 6 pictures, 0.27 mm | 13 | GLB, all checks pass |
 | [reloop-tape-2](reloop-tape-2/MODEL-BRIEF.md) | Reloop Tape 2 | 25 / 37 | 15 | 141 / 32 | 51 (28) | none | 7 | GLB, all checks pass |
+| [reloop-terminal-mix-8](reloop-terminal-mix-8/MODEL-BRIEF.md) | Reloop Terminal Mix 8 | 42 / 180 | 140 | 230 / 40 | 81 (36) | 6 pictures, 0.87 mm | 8 | GLB, then the label check stops at Machined record |
+| [reloop-touch](reloop-touch/MODEL-BRIEF.md) | Reloop Touch | 48 / 137 | 110 | 262 / 34 | 68 (23) | 6 pictures, 0.55 mm | 15 | GLB, then the label check stops at Machined record |
 | [rodec-mx-modular](rodec-mx-modular/MODEL-BRIEF.md) | Rodec MX Modular (Hybrid Performance) | 73 / 720 | 309 | 399 / 65 | 150 (97) | 3 pictures, 0.28 mm | 18 | GLB, all checks pass |
 | [soundswitch-control-one](soundswitch-control-one/MODEL-BRIEF.md) | SoundSwitch Control One | 27 / 110 | 83 | 230 / 19 | 127 (75) | 15 pictures, 0.25 mm | 7 | GLB, all checks pass |
+| [stanton-djc-4](stanton-djc-4/MODEL-BRIEF.md) | Stanton DJC.4 | 49 / 200 | 140 | 271 / 38 | 81 (46) | 6 pictures, 0.62 mm | 7 | GLB, then the label check stops at Machined record |
+| [stanton-scs-1d](stanton-scs-1d/MODEL-BRIEF.md) | Stanton SCS.1d | 41 / 106 | 71 | 251 / 36 | 40 (20) | 4 pictures, 0.58 mm | 14 | GLB, then the label check stops at Machined record |
+| [stanton-scs-3d-dascratch](stanton-scs-3d-dascratch/MODEL-BRIEF.md) | Stanton SCS.3d DaScratch | 22 / 98 | 17 | 102 / 11 | 48 (25) | 4 pictures, 0.17 mm | 13 | GLB, all checks pass |
+| [stanton-scs-3m-damix](stanton-scs-3m-damix/MODEL-BRIEF.md) | Stanton SCS.3m DaMix | 32 / 152 | 32 | 181 / 40 | 43 (34) | 8 pictures, 0.56 mm | 12 | GLB, all checks pass |
+| [stanton-scs-4dj](stanton-scs-4dj/MODEL-BRIEF.md) | Stanton SCS.4DJ | 47 / 130 | 107 | 214 / 44 | 62 (32) | 4 pictures, 0.38 mm | 13 | GLB, then the label check stops at Machined record |
+| [stanton-stx](stanton-stx/MODEL-BRIEF.md) | Stanton STX | 65 / 100 | 29 | 337 / 46 | 84 (24) | 6 pictures, 1.14 mm | 13 | no GLB: arms.py looks for a counterweight, and this unit has none |
 | [teenage-engineering-tx-6](teenage-engineering-tx-6/MODEL-BRIEF.md) | Teenage Engineering TX-6 | 32 / 116 | 85 | 180 / 31 | 122 (61) | none | 3 | GLB, all checks pass |
 | [urei-1620](urei-1620/MODEL-BRIEF.md) | UREI 1620 | 34 / 129 | 65 | 202 / 37 | 125 (116) | 6 pictures, 0.40 mm | 14 | GLB, all checks pass |
 | [varia-instruments-rdm20](varia-instruments-rdm20/MODEL-BRIEF.md) | Varia Instruments RDM20 (Revision B) | 26 / 84 | 42 | 117 / 34 | 108 (96) | 9 pictures, 0.62 mm | 5 | GLB, all checks pass |

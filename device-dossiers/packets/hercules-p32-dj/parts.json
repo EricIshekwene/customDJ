@@ -1,0 +1,2106 @@
+{
+ "schema": "parts/2.0",
+ "id": "hercules-p32-dj",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Case: walls and bottom",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 355.0, "c": "pub", "src": "M4", "how": "35.5 cm; edge to edge of the top"},
+    "d": {"v": 238.0, "c": "pub", "src": "M4", "how": "23.8 cm; edge to edge of the top"},
+    "h": {
+     "v": 26.3,
+     "c": "photo",
+     "src": "LEVEL",
+     "tol": 0.4,
+     "how": "desk to the top face, right end; the same wall on two solved photos - desk to the bottom of the case, right end and rear"
+    }
+   },
+   "dims": {
+    "upper_wall_h": {"v": 14.4, "c": "photo", "src": "LEVEL+B14+B12", "tol": 0.3, "how": "nearly upright part of the wall, from the top down"},
+    "upper_wall_lean": {"v": 0.8, "c": "photo", "src": "LEVEL", "tol": 0.2, "how": "the wall leans in by this toward its lower edge"},
+    "lower_slope_run": {"v": 12.6, "c": "photo", "src": "LEVEL", "tol": 0.5, "how": "below that all four sides slope in by this until the bottom"},
+    "lower_slope_deg": {"v": 47.0, "c": "photo", "src": "LEVEL", "tol": 2, "how": "from the desk"},
+    "bottom_edge_r": {"v": 1.5, "c": "photo", "src": "LEVEL", "tol": 0.6, "how": "soft edge between slope and bottom"},
+    "wall_thickness": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"},
+    "well_dia": {"v": 5.6, "c": "photo", "src": "LEVEL+B12+B14", "tol": 0.5, "how": "round upright wells in the front and rear, open where the slope meets the bottom"},
+    "well_dia_ends": {"v": 6.2, "c": "photo", "src": "LEVEL", "tol": 0.5, "how": "the same at both ends"},
+    "bottom_corner_r": {"v": 11.0, "c": "photo", "src": "B12+B14", "tol": 3, "how": "the corners stay round down to the bottom"},
+    "seam_y": {"v": 207.0, "c": "photo", "src": "B09+B10+LEVEL", "tol": 0.3, "how": "black line across the top and down both end walls"},
+    "rear_recess_x0": {"v": 214.6, "c": "photo", "src": "B12+LEVEL", "tol": 0.5},
+    "rear_recess_x1": {"v": 291.4, "c": "photo", "src": "B12+LEVEL", "tol": 0.7},
+    "end_recess_y0": {"v": 13.7, "c": "photo", "src": "LEVEL", "tol": 0.5},
+    "end_recess_y1": {"v": 57.1, "c": "photo", "src": "LEVEL", "tol": 0.5},
+    "recess_top_below_face": {"v": 4.8, "c": "photo", "src": "LEVEL", "tol": 0.3, "how": "both socket fields"},
+    "recess_bottom_below_face": {"v": 20.9, "c": "photo", "src": "LEVEL", "tol": 0.3, "how": "here the field meets the slope"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "bottom of the case; x from the middle, y toward the player",
+    "c": "photo",
+    "src": "LEVEL+B12+B14",
+    "tol": 0.4,
+    "solids": [
+     {
+      "inset": [[16.0, 0], [14.6, 0.12], [13.4, 0.42], [12.2, 1.0], [2.28, 10.9], [1.66, 11.64], [1.2, 12.45], [0.9, 13.34], [0.76, 14.3], [0.05, 25.9], [0.35, 26.3]],
+      "w": 355,
+      "d": 238,
+      "r": 10.5,
+      "within": {
+       "inset": [[16.42, 0], [14.44, 0.12], [12.75, 0.42], [11.05, 1.0], [-2.98, 10.9], [-3.85, 11.64], [-4.5, 12.45], [-4.93, 13.34], [-5.13, 14.3], [-6.13, 25.9], [-5.71, 26.3]],
+       "w": 355,
+       "d": 238,
+       "r": 25
+      }
+     },
+     {"box": [351.2, 234.2, 40], "r": 8.6, "at": [0, 0, 19.8], "cut": true},
+     {"pts": [[37.1, 21.6], [113.9, 21.6], [113.0, 5.3], [38.4, 5.3]], "d": 16.6, "at": [0, -119, 0], "cut": true},
+     {"side": [[-105.3, 21.3], [-61.9, 21.3], [-63.8, 5.3], [-103.1, 5.3]], "w": 16.6, "at": [177.5, 0, 0], "cut": true},
+     {"cyl": [5.6, 9], "at": [-51.5, -105.7, -1], "cut": true},
+     {"cyl": [5.6, 9], "at": [29.9, -105.7, -1], "cut": true},
+     {"cyl": [5.6, 9], "at": [-146.5, -105.7, -1], "cut": true},
+     {"cyl": [5.6, 9], "at": [148.1, -105.7, -1], "cut": true},
+     {"cyl": [5.6, 9], "at": [-51.6, 105.7, -1], "cut": true},
+     {"cyl": [5.6, 9], "at": [51.8, 105.7, -1], "cut": true},
+     {"cyl": [6.2, 9], "at": [167.3, 4.9, -1], "cut": true},
+     {"cyl": [6.2, 9], "at": [167.3, 90.9, -1], "cut": true},
+     {"cyl": [6.2, 9], "at": [-167.3, 4.9, -1], "cut": true},
+     {"cyl": [6.2, 9], "at": [-167.3, 90.9, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#242526",
+   "finish": "matt satin black",
+   "detail": [
+    "The upper half of every wall is nearly upright; the lower half slopes in at about 47 degrees, so the case seems to float.",
+    "The front strip (from y 207 to the front edge, with its part of both end walls) is a separate moulding: a fine black seam runs across the top and down both ends.",
+    "Socket fields: at the rear (USB and speakers) and at the right end (headphones) a slanted-side opening is cut into the wall; a glossy black plate stands upright in it and meets the lower slope at its bottom edge.",
+    "Round upright wells (for screws, est) open into the lower slope just above the bottom edge: two in the front, four in the rear, and at each end one in the middle and one beside the seam. The two of the left end are taken over from the right end.",
+    "Maker and software lettering in white on all four walls: leave these zones blank.",
+    "There is no socket on the left end and none in the front."
+   ],
+   "references": [
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "level end and rear: outline of the walls, feet",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "rear",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_13.jpg",
+     "shows": "right end",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "front",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "HERO",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ.jpg",
+     "shows": "left end and front",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "OREAR",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_12.jpg",
+     "shows": "rear, second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    },
+    {
+     "source": "OEND",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_10.jpg",
+     "shows": "right end, second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    }
+   ],
+   "build": [
+    "Rounded box 355 x 238, corner radius 10.5.",
+    "Upper wall 14.4 mm, then a 47 degree slope to a bottom that is 12.6 to 14 mm smaller on each side.",
+    "Cut the two socket openings and the round holes.",
+    "Cut the seam 0.3 mm wide at y 207."
+   ],
+   "unknown": ["the whole underside: screws, vents, label", "wall thickness", "depth of the holes"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: printed top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 350.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.4, "how": "inside the groove that runs round the edge"},
+    "d": {"v": 233.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.4, "how": "inside the groove"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {
+    "edge_groove_from_edge": {"v": 2.3, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "fine black line all round, 0.4 mm wide"},
+    "corner_r": {"v": 8.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5},
+    "field_groove_w": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "line round each field"},
+    "field_corner_r": {"v": 4.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.4},
+    "field_depth": {"v": -0.1, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "the print and grain of the fields lie level with the face"},
+    "front_strip_y0": {"v": 207.02, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3, "how": "seam"},
+    "front_strip_height": {"v": 0.19, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "the front strip stands this much higher than the rest"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#2a2b2d",
+   "finish": "matt with a very fine grain; the fields have a coarser grain with bright specks",
+   "detail": [
+    "The face lies inside a narrow rim: 2.3 mm from the edge a fine black groove runs all round, also round the corners.",
+    "Round every knob, the display and the faders lies a flush field with rounded corners and a fine dark line round it; its grain is coarser.",
+    "Fields under the effect knobs end at the ON keys in a straight line."
+   ],
+   "references": [
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "fields, grain and lettering close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B10",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_10.jpg",
+     "shows": "fader fields",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "whole top from above",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    }
+   ],
+   "build": [
+    "Flat plate with one opening for each knob well, key and pad and three fader slots.",
+    "Fine groove 0.4 mm wide round the edge.",
+    "Fields from the printing list: groove 0.35 mm, coarser grain inside.",
+    "Seam at y 207, front strip 0.2 mm higher."
+   ],
+   "unknown": ["whether the fields are separate plates", "true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot_cone",
+   "name": "Foot, round cone under the case",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 28.3, "c": "photo", "src": "LEVEL", "tol": 0.6, "how": "at the case"},
+    "h": {"v": 3.0, "c": "photo", "src": "LEVEL", "tol": 0.4, "how": "bottom of the case to the rubber"}
+   },
+   "dims": {"low_dia": {"v": 22.4, "c": "photo", "src": "LEVEL", "tol": 0.6}},
+   "profile": {"rz": [[0, 0], [10.8, 0], [11.2, 0.3], [14.15, 3.0], [0, 3.0]], "c": "photo", "src": "LEVEL", "tol": 0.4, "base": "lower side, on the rubber"},
+   "look": {"type": "foot"},
+   "material": "ABS (est)",
+   "colour": "#1c1d1e",
+   "finish": "matt",
+   "detail": ["A flat round cone under each corner, with the rubber disc in its middle."],
+   "references": [
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "both feet at the right end and at the rear",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "feet from behind",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "feet from the front",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_13.jpg",
+     "shows": "feet at the right end",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Flat cone, 28.3 mm wide at the case and 22.4 mm below, sides at about 45 degrees.", "Rubber disc below."],
+   "unknown": ["whether it is one piece with the case", "what it looks like from below"],
+   "used_for": ["foot_cone_rear_left", "foot_cone_front_left", "foot_cone_rear_right", "foot_cone_front_right"]
+  },
+  {
+   "id": "foot_rubber",
+   "name": "Rubber disc of the foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.6, "c": "photo", "src": "LEVEL+B12+B14", "tol": 0.4, "how": "level picture; the two shop photos give 19.4 and 20.0"},
+    "h": {"v": 2.2, "c": "photo", "src": "LEVEL", "tol": 0.3}
+   },
+   "profile": {"rz": [[0, 0], [9.4, 0], [9.8, 0.4], [9.8, 2.2], [0, 2.2]], "c": "photo", "src": "LEVEL", "tol": 0.3, "base": "desk"},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101011",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "width and height",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "black disc under the front",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "black disc under the rear",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Disc with a small bevel."],
+   "unknown": ["whether it has a pattern below"],
+   "used_for": ["foot_rear_left", "foot_front_left", "foot_rear_right", "foot_front_right"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Glossy socket plate, rear",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 76.5, "c": "photo", "src": "B12+LEVEL", "tol": 0.6, "how": "at half height"},
+    "hgt": {"v": 16.2, "c": "photo", "src": "LEVEL", "tol": 0.4},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "thin glossy plate"}
+   },
+   "dims": {
+    "set_back": {"v": 7.0, "c": "photo", "src": "B12+LEVEL", "tol": 1.0, "how": "the lower edge lies in the 47 degree slope, both pictures agree with this depth"},
+    "width_top": {"v": 77.6, "c": "photo", "src": "LEVEL", "tol": 0.5},
+    "width_bottom": {"v": 74.8, "c": "photo", "src": "LEVEL", "tol": 0.5}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12",
+    "tol": 0.4,
+    "base": "its back; x right, y down as you look at that wall",
+    "solids": [
+     {"xy": [[-38.8, -8.1], [38.8, -8.1], [37.4, 8.1], [-37.4, 8.1]], "h": 1.2},
+     {"xy": [[3.5, 3.1], [0.3, 3.1], [0.3, -2.2], [3.5, -2.2]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"xy": [[-0.65, 3.1], [-3.85, 3.1], [-3.85, -2.2], [-0.65, -2.2]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [0.5, 0], [0.5, 0.08], [0, 0.08]], "at": [1.9, -1.1, 1.2], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [0.3, 0], [0.3, 0.1], [0, 0.1]], "at": [1.9, -1.1, 1.2], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [1.05, 0], [1.05, 0.08], [0, 0.08]], "at": [1.9, 1.2, 1.2], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [0.82, 0], [0.82, 0.1], [0, 0.1]], "at": [1.9, 1.2, 1.2], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [0.25, 0], [0.25, 0.12], [0, 0.12]], "at": [1.9, 1.2, 1.2], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [0.5, 0], [0.5, 0.08], [0, 0.08]], "at": [-2.25, -1.1, 1.2], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [0.3, 0], [0.3, 0.1], [0, 0.1]], "at": [-2.25, -1.1, 1.2], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [1.05, 0], [1.05, 0.08], [0, 0.08]], "at": [-2.25, 1.2, 1.2], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [0.82, 0], [0.82, 0.1], [0, 0.1]], "at": [-2.25, 1.2, 1.2], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [0.25, 0], [0.25, 0.12], [0, 0.12]], "at": [-2.25, 1.2, 1.2], "colour": "#0b0b0c"},
+     {"xy": [[15.8, 1.77], [10.7, 1.77], [10.7, 1.43], [15.8, 1.43]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"xy": [[15.6, 2.1], [15.6, 1.1], [16.6, 1.6]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"xy": [[12.1, 1.6], [13.1, 0.5], [14.1, 0.5], [14.1, 0.8], [13.25, 0.8], [12.5, 1.6]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"xy": [[12.6, 1.6], [13.6, 2.7], [14.5, 2.7], [14.5, 2.4], [13.75, 2.4], [13.0, 1.6]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"xy": [[15.05, 3.0], [14.15, 3.0], [14.15, 2.1], [15.05, 2.1]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [0.5, 0], [0.5, 0.06], [0, 0.06]], "at": [10.9, 1.6, 1.2], "colour": "#e7e3e0"},
+     {"rz": [[0, 0], [0.48, 0], [0.48, 0.06], [0, 0.06]], "at": [14.1, 0.65, 1.2], "colour": "#e7e3e0"}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "gloss plastic",
+   "colour": "#0b0b0c",
+   "finish": "high gloss black; the shop unit has a clear protective film on it",
+   "detail": [
+    "The opening gets narrower toward the bottom.",
+    "White symbols, printed: two speakers and the USB sign. They are thin raised shapes here only because the plate stands 7 mm behind the wall."
+   ],
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "plate with its sockets",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "OREAR",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_12.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    }
+   ],
+   "build": ["Upright plate set back in the slanted opening, sockets and white symbols on it."],
+   "unknown": ["how deep it stands: judged from the slope it meets"],
+   "used_for": ["rear.panel"]
+  },
+  {
+   "id": "end_panel",
+   "name": "Glossy socket plate, right end",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 41.6, "c": "photo", "src": "LEVEL", "tol": 0.6, "how": "at half height"},
+    "hgt": {"v": 16.0, "c": "photo", "src": "LEVEL", "tol": 0.4},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "thin glossy plate"}
+   },
+   "dims": {
+    "set_back": {"v": 7.0, "c": "est", "src": null, "tol": 1.5, "how": "as at the rear"},
+    "width_top": {"v": 43.4, "c": "photo", "src": "LEVEL", "tol": 0.5},
+    "width_bottom": {"v": 39.3, "c": "photo", "src": "LEVEL", "tol": 0.5}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12",
+    "tol": 0.4,
+    "base": "its back; x right, y down as you look at that wall",
+    "solids": [
+     {"xy": [[-21.7, -8.0], [21.7, -8.0], [19.7, 8.0], [-19.7, 8.0]], "h": 1.2},
+     {
+      "xy": [
+       [5.0, 0.8], [4.94, 0.16], [4.78, -0.47], [4.5, -1.05], [4.13, -1.58], [3.68, -2.03], [3.15, -2.4], [2.57, -2.68], [1.94, -2.84], [1.3, -2.9], [0.66, -2.84],
+       [0.03, -2.68], [-0.55, -2.4], [-1.08, -2.03], [-1.53, -1.58], [-1.9, -1.05], [-2.18, -0.47], [-2.34, 0.16], [-2.4, 0.8], [-1.7, 0.8], [-1.65, 0.28], [-1.52, -0.23],
+       [-1.3, -0.7], [-1.0, -1.13], [-0.63, -1.5], [-0.2, -1.8], [0.27, -2.02], [0.78, -2.15], [1.3, -2.2], [1.82, -2.15], [2.33, -2.02], [2.8, -1.8], [3.23, -1.5],
+       [3.6, -1.13], [3.9, -0.7], [4.12, -0.23], [4.25, 0.28], [4.3, 0.8]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 1.19],
+      "colour": "#e7e3e0"
+     },
+     {"xy": [[-2.4, 0.8], [-2.4, 3.7], [-0.6, 5.4], [-0.2, 5.4], [-0.2, 0.9]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"},
+     {"xy": [[5.0, 0.8], [5.0, 3.7], [3.2, 5.4], [2.8, 5.4], [2.8, 0.9]], "h": 0.06, "at": [0, 0, 1.19], "colour": "#e7e3e0"}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "gloss plastic",
+   "colour": "#0b0b0c",
+   "finish": "high gloss black; the shop unit has a clear protective film on it",
+   "detail": ["One gold socket and a white headphones symbol."],
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_13.jpg",
+     "shows": "plate with the socket",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "OEND",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_10.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    }
+   ],
+   "build": ["Upright plate set back in the slanted opening, sockets and white symbols on it."],
+   "unknown": ["how deep it stands: judged from the slope it meets"],
+   "used_for": ["right.panel"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob, white cap and pointer",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 12.0, "c": "photo", "src": "B12+B14+LEVEL", "tol": 0.3, "how": "foot of the body above the skirt"},
+    "skirt_dia": {"v": 15.0, "c": "photo", "src": "B11+B12", "tol": 0.4},
+    "h": {"v": 16.0, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3, "how": "top of the white cap of all 19 knobs: mean of five photos"}
+   },
+   "dims": {
+    "opening_dia": {"v": 17.4, "c": "photo", "src": "B11+B12", "tol": 0.2, "how": "round well in the face"},
+    "top_dia": {"v": 10.1, "c": "photo", "src": "B12+LEVEL", "tol": 0.3, "how": "black body at the top"},
+    "cap_dia": {"v": 8.05, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "white disc"},
+    "cap_rise": {"v": 0.9, "c": "photo", "src": "B12+B14", "tol": 0.2, "how": "the disc stands above the black body"},
+    "pointer_w": {"v": 2.1, "c": "photo", "src": "B11+B12", "tol": 0.2, "how": "white bar"},
+    "pointer_foot_above_face": {"v": 1.9, "c": "photo", "src": "B12+B14", "tol": 0.4},
+    "pointer_proud": {"v": 0.9, "c": "photo", "src": "B11+B12", "tol": 0.25, "how": "stands out from the side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; it goes down into the well",
+    "c": "photo",
+    "src": "B11+B12+B14+LEVEL",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.6], [7.5, -1.6], [7.5, -0.1], [7.25, 0.7], [6.7, 1.4], [6.2, 2.0], [6.0, 2.8], [5.1, 14.2], [4.9, 14.8], [4.5, 15.05], [0, 15.05]]},
+     {"rz": [[0, 14.9], [4.02, 14.9], [4.02, 15.6], [3.8, 15.9], [0, 16.0]], "colour": "#f2f1ef"},
+     {"pts": [[3.0, 14.9], [3.0, 15.9], [5.75, 15.9], [6.05, 15.5], [6.95, 1.9], [5.6, 1.9], [4.9, 14.9]], "d": 2.1, "turn": -90, "colour": "#f2f1ef"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer smooth", "cap_color": "#f2f1ef", "body_color": "#1c1d1e", "pointer_color": "#f2f1ef"},
+   "material": "soft-touch plastic, white plastic insert (est)",
+   "colour": "#1c1d1e",
+   "finish": "matt black, white cap and pointer in one piece",
+   "detail": [
+    "Smooth, slightly conical body on a wide soft skirt that sits in the round well.",
+    "The white insert is one piece: a disc on top, a bar out to the edge and down the whole side to the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 30, "how": "usual for a pot; no scale is printed"}},
+   "mount": "push fit on a pot shaft (est)",
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "close up from above",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "side outline from behind",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "side outline from the front",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "level side outline",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "TMIX",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/p32-mixing-section.jpg",
+     "shows": "knobs of the mixer",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    }
+   ],
+   "build": [
+    "Revolve the outline.",
+    "White disc 8 mm wide, 0.9 mm high.",
+    "White bar 2.1 mm wide from the disc over the edge and down the side.",
+    "Round well 17.4 mm wide in the face, dark inside."
+   ],
+   "unknown": ["shaft bore", "depth of the well"],
+   "used_for": [
+    "deck_left.fx1",
+    "deck_left.fx2",
+    "deck_left.fx3",
+    "deck_left.dry_wet",
+    "deck_right.fx1",
+    "deck_right.fx2",
+    "deck_right.fx3",
+    "deck_right.dry_wet",
+    "mixer.high_a",
+    "mixer.mid_a",
+    "mixer.low_a",
+    "mixer.high_b",
+    "mixer.mid_b",
+    "mixer.low_b"
+   ]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Push encoder knob, ribbed, white cap",
+   "kind": "encoder",
+   "count": 5,
+   "size": {
+    "dia": {"v": 17.5, "c": "photo", "src": "LEVEL+B12", "tol": 0.3, "how": "flange at the foot"},
+    "h": {"v": 16.0, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3, "how": "top of the white cap of all 19 knobs: mean of five photos"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.6, "c": "photo", "src": "B11+B12", "tol": 0.4, "how": "round well, just inside the printed ring"},
+    "body_foot_dia": {"v": 15.6, "c": "photo", "src": "LEVEL+B12", "tol": 0.3},
+    "top_dia": {"v": 13.4, "c": "photo", "src": "LEVEL+B12", "tol": 0.3, "how": "black body at the top"},
+    "cap_dia": {"v": 10.1, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "white disc"},
+    "cap_rise": {"v": 0.9, "c": "photo", "src": "B12", "tol": 0.2},
+    "rib_count": {"v": 6.0, "c": "photo", "src": "B11+B12+LEVEL", "tol": 0, "how": "counted, one every 60 degrees"},
+    "rib_w": {"v": 1.2, "c": "photo", "src": "LEVEL+B12", "tol": 0.3},
+    "rib_proud": {"v": 0.45, "c": "photo", "src": "B12+LEVEL", "tol": 0.2},
+    "rib_top_below_body_top": {"v": 1.6, "c": "photo", "src": "B12+LEVEL", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "B11+B12+LEVEL",
+    "tol": 0.35,
+    "solids": [
+     {"rz": [[0, -1.6], [8.75, -1.6], [8.75, 0.3], [8.5, 0.8], [8.0, 1.1], [7.75, 1.7], [6.75, 14.3], [6.45, 14.85], [6.1, 15.05], [0, 15.05]]},
+     {"rz": [[0, 14.9], [5.05, 14.9], [5.05, 15.6], [4.8, 15.9], [0, 16.0]], "colour": "#f2f1ef"},
+     {"pts": [[5.0, 1.2], [8.05, 1.2], [7.2, 13.0], [6.9, 13.4], [5.0, 13.4]], "d": 1.2, "turn": 30.0, "round": 0.3},
+     {"pts": [[5.0, 1.2], [8.05, 1.2], [7.2, 13.0], [6.9, 13.4], [5.0, 13.4]], "d": 1.2, "turn": 90.0, "round": 0.3},
+     {"pts": [[5.0, 1.2], [8.05, 1.2], [7.2, 13.0], [6.9, 13.4], [5.0, 13.4]], "d": 1.2, "turn": 150.0, "round": 0.3},
+     {"pts": [[5.0, 1.2], [8.05, 1.2], [7.2, 13.0], [6.9, 13.4], [5.0, 13.4]], "d": 1.2, "turn": 210.0, "round": 0.3},
+     {"pts": [[5.0, 1.2], [8.05, 1.2], [7.2, 13.0], [6.9, 13.4], [5.0, 13.4]], "d": 1.2, "turn": 270.0, "round": 0.3},
+     {"pts": [[5.0, 1.2], [8.05, 1.2], [7.2, 13.0], [6.9, 13.4], [5.0, 13.4]], "d": 1.2, "turn": 330.0, "round": 0.3}
+    ]
+   },
+   "look": {"type": "encoder", "style": "ribbed no_pointer", "cap_color": "#f2f1ef", "body_color": "#1c1d1e", "ribs": 6},
+   "material": "soft-touch plastic, white plastic insert (est)",
+   "colour": "#1c1d1e",
+   "finish": "matt black, white cap",
+   "detail": ["Six slim upright ribs with round upper ends divide the side into six wide, almost flat fields; the fields run out in soft arcs on the flange.", "No pointer."],
+   "motion": {"kind": "rotate+press", "axis": "z", "endless": true, "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push encoder"}},
+   "mount": "push fit on an encoder shaft (est)",
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "close up from above",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "side outline from behind",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "side outline from the front",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "level side outline",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "TLOOP",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/looping-section.jpg",
+     "shows": "loop knob close up",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Add six ribs with round ends, 0.45 mm proud.", "White disc 10.1 mm wide, 0.9 mm high."],
+   "unknown": ["shaft bore", "steps per turn"],
+   "used_for": ["deck_left.loop", "deck_left.filter", "deck_right.loop", "deck_right.filter", "mixer.browse"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 32,
+   "size": {
+    "w": {"v": 24.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "at the foot; the fit gives 24.37"},
+    "d": {"v": 24.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.25},
+    "h": 3.2
+   },
+   "dims": {
+    "opening_w": 25.05,
+    "opening_d": 25.05,
+    "opening_corner_r": 4.95,
+    "corner_r": {"v": 4.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.2], [0, 2.4], [0.12, 2.85], [0.4, 3.12], [0.75, 3.2]], "w": 24.35, "d": 24.35, "r": 4.6}]
+   },
+   "look": {"type": "performance_pad", "style": "plain pad_rgb", "print_color": "#212223", "light": "#f62c28"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#e4e9ee",
+   "finish": "satin",
+   "detail": [
+    "All milky white, no print; lit red, blue or purple from below; the light is strongest in the middle and fades toward the edge.",
+    "The upper edge is soft: 0.1 mm in at 2.5 mm height, then a round edge of about 0.7 mm. The level picture shows the pads a little higher than the ON keys."
+   ],
+   "light": {"colour": "#f62c28", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_09.jpg",
+     "shows": "16 pads close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "side of the front row",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "front row",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "TPADS",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/p32-pads-close.jpg",
+     "shows": "pads close up, lit",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    },
+    {
+     "source": "B33",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_33.jpg",
+     "shows": "red and blue pads lit",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "OLIT",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_24.jpg",
+     "shows": "all pads lit red",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/5/"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge."],
+   "unknown": ["travel", "depth below the face"],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad5",
+    "deck_left.pad9",
+    "deck_left.pad13",
+    "deck_left.pad2",
+    "deck_left.pad6",
+    "deck_left.pad10",
+    "deck_left.pad14",
+    "deck_left.pad3",
+    "deck_left.pad7",
+    "deck_left.pad11",
+    "deck_left.pad15",
+    "deck_left.pad4",
+    "deck_left.pad8",
+    "deck_left.pad12",
+    "deck_left.pad16",
+    "deck_right.pad1",
+    "deck_right.pad5",
+    "deck_right.pad9",
+    "deck_right.pad13",
+    "deck_right.pad2",
+    "deck_right.pad6",
+    "deck_right.pad10",
+    "deck_right.pad14",
+    "deck_right.pad3",
+    "deck_right.pad7",
+    "deck_right.pad11",
+    "deck_right.pad15",
+    "deck_right.pad4",
+    "deck_right.pad8",
+    "deck_right.pad12",
+    "deck_right.pad16"
+   ]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 10.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 23.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 3.0, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 11.3,
+    "opening_d": 24.6,
+    "opening_corner_r": 4.55,
+    "corner_r": {"v": 4.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 7.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 20.8, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 2.2], [0.12, 2.65], [0.4, 2.92], [0.75, 3.0]], "w": 10.6, "d": 23.9, "r": 4.2},
+     {
+      "xy": [
+       [-3.7, -7.8], [-3.611, -8.473], [-3.352, -9.1], [-2.938, -9.638], [-2.4, -10.052], [-1.773, -10.311], [-1.1, -10.4], [1.1, -10.4], [1.773, -10.311], [2.4, -10.052],
+       [2.938, -9.638], [3.352, -9.1], [3.611, -8.473], [3.7, -7.8], [3.7, 7.8], [3.611, 8.473], [3.352, 9.1], [2.938, 9.638], [2.4, 10.052], [1.773, 10.311], [1.1, 10.4],
+       [-1.1, 10.4], [-1.773, 10.311], [-2.4, 10.052], [-2.938, 9.638], [-3.352, 9.1], [-3.611, 8.473], [-3.7, 7.8]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 3.0],
+      "colour": "#212223"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#212223", "light": "#3b6cff"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "detail": ["Letters stand on top of each other."],
+   "light": {"colour": "#3b6cff", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_09.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "B10",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_10.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "HERO",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ.jpg",
+     "shows": "two keys lit blue",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "OLIT",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_24.jpg",
+     "shows": "SAMPLER lit blue",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/5/"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_loop",
+    "deck_left.mode_slicer",
+    "deck_left.mode_sampler",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_loop",
+    "deck_right.mode_slicer",
+    "deck_right.mode_sampler"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "Transport key, dark field (play / pause)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.25},
+    "d": {"v": 15.3, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 24.9,
+    "opening_d": 16.0,
+    "opening_corner_r": 4.75,
+    "corner_r": {"v": 4.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 21.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 11.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 1.8], [0.12, 2.25], [0.4, 2.52], [0.75, 2.6]], "w": 24.2, "d": 15.3, "r": 4.4},
+     {
+      "xy": [
+       [-10.6, -3.35], [-10.511, -4.023], [-10.252, -4.65], [-9.838, -5.188], [-9.3, -5.602], [-8.673, -5.861], [-8.0, -5.95], [8.0, -5.95], [8.673, -5.861], [9.3, -5.602],
+       [9.838, -5.188], [10.252, -4.65], [10.511, -4.023], [10.6, -3.35], [10.6, 3.35], [10.511, 4.023], [10.252, 4.65], [9.838, 5.188], [9.3, 5.602], [8.673, 5.861],
+       [8.0, 5.95], [-8.0, 5.95], [-8.673, 5.861], [-9.3, 5.602], [-9.838, 5.188], [-10.252, 4.65], [-10.511, 4.023], [-10.6, 3.35]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 2.6],
+      "colour": "#212223"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#212223", "light": "#ff4a22"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "light": {"colour": "#ff4a22", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_09.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "front side",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "HERO",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ.jpg",
+     "shows": "lit",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "OLIT",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_24.jpg",
+     "shows": "CUE lit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/5/"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_transport_two",
+   "name": "Transport key, red upper part (SYNC, CUE)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 24.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.25},
+    "d": {"v": 15.3, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 24.9,
+    "opening_d": 16.0,
+    "opening_corner_r": 4.75,
+    "corner_r": {"v": 4.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 21.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 11.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 1.8], [0.12, 2.25], [0.4, 2.52], [0.75, 2.6]], "w": 24.2, "d": 15.3, "r": 4.4},
+     {
+      "xy": [
+       [-10.6, -3.35], [-10.511, -4.023], [-10.252, -4.65], [-9.838, -5.188], [-9.3, -5.602], [-8.673, -5.861], [-8.0, -5.95], [8.0, -5.95], [8.673, -5.861], [9.3, -5.602],
+       [9.838, -5.188], [10.252, -4.65], [10.511, -4.023], [10.6, -3.35], [10.6, 3.35], [10.511, 4.023], [10.252, 4.65], [9.838, 5.188], [9.3, 5.602], [8.673, 5.861],
+       [8.0, 5.95], [-8.0, 5.95], [-8.673, 5.861], [-9.3, 5.602], [-9.838, 5.188], [-10.252, 4.65], [-10.511, 4.023], [-10.6, 3.35]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 2.6],
+      "colour": "#212223"
+     },
+     {
+      "xy": [
+       [-10.6, 0.7], [-10.511, 0.027], [-10.252, -0.6], [-9.838, -1.138], [-9.3, -1.552], [-8.673, -1.811], [-8.0, -1.9], [8.0, -1.9], [8.673, -1.811], [9.3, -1.552],
+       [9.838, -1.138], [10.252, -0.6], [10.511, 0.027], [10.6, 0.7], [10.6, 1.89], [10.6, 1.893], [10.599, 1.895], [10.597, 1.897], [10.595, 1.899], [10.593, 1.9],
+       [10.59, 1.9], [-10.59, 1.9], [-10.593, 1.9], [-10.595, 1.899], [-10.597, 1.897], [-10.599, 1.895], [-10.6, 1.893], [-10.6, 1.89]
+      ],
+      "h": 0.03,
+      "at": [0, -4.05, 2.645],
+      "colour": "#f62c28"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#212223", "light": "#3b6cff"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "detail": ["The rear third of the printed field is red and carries the second use."],
+   "light": {"colour": "#3b6cff", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_09.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "front side",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "same_as": "key_transport",
+   "used_for": ["deck_left.sync", "deck_left.cue", "deck_right.sync", "deck_right.cue"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key, all red",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.25},
+    "d": {"v": 15.3, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 24.9,
+    "opening_d": 16.0,
+    "opening_corner_r": 4.75,
+    "corner_r": {"v": 4.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 21.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 11.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 1.8], [0.12, 2.25], [0.4, 2.52], [0.75, 2.6]], "w": 24.2, "d": 15.3, "r": 4.4},
+     {
+      "xy": [
+       [-10.6, -3.35], [-10.511, -4.023], [-10.252, -4.65], [-9.838, -5.188], [-9.3, -5.602], [-8.673, -5.861], [-8.0, -5.95], [8.0, -5.95], [8.673, -5.861], [9.3, -5.602],
+       [9.838, -5.188], [10.252, -4.65], [10.511, -4.023], [10.6, -3.35], [10.6, 3.35], [10.511, 4.023], [10.252, 4.65], [9.838, 5.188], [9.3, 5.602], [8.673, 5.861],
+       [8.0, 5.95], [-8.0, 5.95], [-8.673, 5.861], [-9.3, 5.602], [-9.838, 5.188], [-10.252, 4.65], [-10.511, 4.023], [-10.6, 3.35]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 2.6],
+      "colour": "#f62c28"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#f62c28", "light": "#f62c28"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "light": {"colour": "#f62c28", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_09.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "front side",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "same_as": "key_transport",
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "key_cue",
+   "name": "Headphone cue key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.0, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.25},
+    "d": {"v": 10.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.25},
+    "h": {"v": 3.05, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 24.7,
+    "opening_d": 11.05,
+    "opening_corner_r": 4.35,
+    "corner_r": {"v": 4.0, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 20.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 7.5, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 2.25], [0.12, 2.7], [0.4, 2.97], [0.75, 3.05]], "w": 24.0, "d": 10.35, "r": 4.0},
+     {
+      "xy": [
+       [-10.45, -1.25], [-10.365, -1.897], [-10.115, -2.5], [-9.718, -3.018], [-9.2, -3.415], [-8.597, -3.665], [-7.95, -3.75], [7.95, -3.75], [8.597, -3.665], [9.2, -3.415],
+       [9.718, -3.018], [10.115, -2.5], [10.365, -1.897], [10.45, -1.25], [10.45, 1.25], [10.365, 1.897], [10.115, 2.5], [9.718, 3.018], [9.2, 3.415], [8.597, 3.665],
+       [7.95, 3.75], [-7.95, 3.75], [-8.597, 3.665], [-9.2, 3.415], [-9.718, 3.018], [-10.115, 2.5], [-10.365, 1.897], [-10.45, 1.25]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 3.05],
+      "colour": "#212223"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#212223", "light": "#ff3a24"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "light": {"colour": "#ff3a24", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B10",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_10.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "TMIX",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/p32-mixing-section.jpg",
+     "shows": "mixer",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    },
+    {
+     "source": "OLIT",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_24.jpg",
+     "shows": "both keys lit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/5/"
+    },
+    {
+     "source": "B33",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_33.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "used_for": ["mixer.cue_a", "mixer.cue_b"]
+  },
+  {
+   "id": "key_volume",
+   "name": "Headphone volume key, black",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.0, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "d": {"v": 10.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.95, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 24.7,
+    "opening_d": 11.1,
+    "opening_corner_r": 4.55,
+    "corner_r": {"v": 4.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.2], [0, 2.15], [0.12, 2.6], [0.4, 2.87], [0.75, 2.95]], "w": 24.0, "d": 10.4, "r": 4.2}]
+   },
+   "look": {"type": "button", "style": "plain", "print_color": "#212223"},
+   "material": "plastic",
+   "colour": "#1f2021",
+   "finish": "satin",
+   "detail": ["Solid black, white letters, no light."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B10",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_10.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "mixer",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge."],
+   "unknown": ["travel", "depth below the face"],
+   "used_for": ["mixer.phones_down", "mixer.phones_up"]
+  },
+  {
+   "id": "key_rec",
+   "name": "REC key, red",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 23.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.95, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 16.6,
+    "opening_d": 24.6,
+    "opening_corner_r": 4.55,
+    "corner_r": {"v": 4.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 12.7, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 20.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 2.15], [0.12, 2.6], [0.4, 2.87], [0.75, 2.95]], "w": 15.9, "d": 23.9, "r": 4.2},
+     {
+      "xy": [
+       [-6.35, -7.7], [-6.261, -8.373], [-6.002, -9.0], [-5.588, -9.538], [-5.05, -9.952], [-4.423, -10.211], [-3.75, -10.3], [3.75, -10.3], [4.423, -10.211], [5.05, -9.952],
+       [5.588, -9.538], [6.002, -9.0], [6.261, -8.373], [6.35, -7.7], [6.35, 7.7], [6.261, 8.373], [6.002, 9.0], [5.588, 9.538], [5.05, 9.952], [4.423, 10.211], [3.75, 10.3],
+       [-3.75, 10.3], [-4.423, 10.211], [-5.05, 9.952], [-5.588, 9.538], [-6.002, 9.0], [-6.261, 8.373], [-6.35, 7.7]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 2.95],
+      "colour": "#f62c28"
+     },
+     {"rz": [[3.85, 2.98], [5.75, 2.98], [5.75, 3.03], [3.85, 3.03], [3.85, 2.98]], "at": [0, 0, 0], "colour": "#cfc4c9"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#f62c28", "light": "#f62c28"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "detail": ["An open ring in the red print shows the milky body: outer 11.4, inner 7.7 mm; REC stands inside it."],
+   "light": {"colour": "#f62c28", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "TMIX",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/p32-mixing-section.jpg",
+     "shows": "mixer",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "used_for": ["mixer.rec"]
+  },
+  {
+   "id": "key_slip",
+   "name": "SLIP key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 23.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.95, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "the letters printed on it, on all photos that show them"}
+   },
+   "dims": {
+    "opening_w": 16.6,
+    "opening_d": 24.6,
+    "opening_corner_r": 4.55,
+    "corner_r": {"v": 4.2, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "corner seen from above"},
+    "gap": {"v": 0.35, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "dark gap round it"},
+    "print_w": {"v": 12.7, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 20.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the body goes on below",
+    "c": "photo",
+    "src": "B07+B08+B09+B10+B11",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.2], [0, 2.15], [0.12, 2.6], [0.4, 2.87], [0.75, 2.95]], "w": 15.9, "d": 23.9, "r": 4.2},
+     {
+      "xy": [
+       [-6.35, -7.7], [-6.261, -8.373], [-6.002, -9.0], [-5.588, -9.538], [-5.05, -9.952], [-4.423, -10.211], [-3.75, -10.3], [3.75, -10.3], [4.423, -10.211], [5.05, -9.952],
+       [5.588, -9.538], [6.002, -9.0], [6.261, -8.373], [6.35, -7.7], [6.35, 7.7], [6.261, 8.373], [6.002, 9.0], [5.588, 9.538], [5.05, 9.952], [4.423, 10.211], [3.75, 10.3],
+       [-3.75, 10.3], [-4.423, 10.211], [-5.05, 9.952], [-5.588, 9.538], [-6.002, 9.0], [-6.261, 8.373], [-6.35, 7.7]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 2.95],
+      "colour": "#212223"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#212223", "light": "#3b6cff"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "light": {"colour": "#3b6cff", "where": "the milky rim and the letters shine through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "TMIX",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/p32-mixing-section.jpg",
+     "shows": "mixer",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    }
+   ],
+   "build": ["Block with rounded corners and a soft top edge.", "Printed field on the top, letters left open."],
+   "unknown": ["travel", "depth below the face"],
+   "same_as": "key_rec",
+   "used_for": ["mixer.slip"]
+  },
+  {
+   "id": "key_on",
+   "name": "Effect ON / MACRO key with its light strip",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 24.3, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 12.2, "c": "photo", "src": "B11+FLAT", "tol": 0.3, "how": "key 8.6 plus strip 3.6"},
+    "h": {"v": 2.85, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "letters on all photos"}
+   },
+   "dims": {
+    "opening_w": 25.0,
+    "opening_d": 12.8,
+    "opening_corner_r": 4.7,
+    "key_d": {"v": 8.6, "c": "photo", "src": "B11+FLAT", "tol": 0.3},
+    "strip_d": {"v": 3.6, "c": "photo", "src": "B11+FLAT", "tol": 0.3},
+    "strip_h": {"v": 1.6, "c": "est", "src": null, "tol": 0.7, "how": "clearly lower than the key on the close-up"},
+    "front_corner_r": {"v": 4.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5},
+    "rear_corner_r": {"v": 0.5, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3, "how": "nearly sharp"},
+    "print_w": {"v": 20.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "print_d": {"v": 5.15, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "B11+B07+B08",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-11.95, -1.55], [-11.94, -1.628], [-11.91, -1.7], [-11.862, -1.762], [-11.8, -1.81], [-11.728, -1.84], [-11.65, -1.85], [11.65, -1.85], [11.728, -1.84],
+       [11.8, -1.81], [11.862, -1.762], [11.91, -1.7], [11.94, -1.628], [11.95, -1.55], [11.95, 1.55], [11.94, 1.628], [11.91, 1.7], [11.862, 1.762], [11.8, 1.81],
+       [11.728, 1.84], [11.65, 1.85], [-11.65, 1.85], [-11.728, 1.84], [-11.8, 1.81], [-11.862, 1.762], [-11.91, 1.7], [-11.94, 1.628], [-11.95, 1.55]
+      ],
+      "h": 2.8,
+      "at": [0, -4.25, -1.2]
+     },
+     {
+      "xy": [
+       [-12.15, -3.8], [-12.133, -3.929], [-12.083, -4.05], [-12.004, -4.154], [-11.9, -4.233], [-11.779, -4.283], [-11.65, -4.3], [11.65, -4.3], [11.779, -4.283],
+       [11.9, -4.233], [12.004, -4.154], [12.083, -4.05], [12.133, -3.929], [12.15, -3.8], [12.15, -0.1], [12.0, 1.039], [11.561, 2.1], [10.861, 3.011], [9.95, 3.711],
+       [8.889, 4.15], [7.75, 4.3], [-7.75, 4.3], [-8.889, 4.15], [-9.95, 3.711], [-10.861, 3.011], [-11.561, 2.1], [-12.0, 1.039], [-12.15, -0.1]
+      ],
+      "h": 3.6,
+      "at": [0, 1.8, -1.2]
+     },
+     {
+      "xy": [
+       [-11.75, -3.5], [-11.736, -3.604], [-11.696, -3.7], [-11.633, -3.783], [-11.55, -3.846], [-11.454, -3.886], [-11.35, -3.9], [11.35, -3.9], [11.454, -3.886],
+       [11.55, -3.846], [11.633, -3.783], [11.696, -3.7], [11.736, -3.604], [11.75, -3.5], [11.75, -0.1], [11.614, 0.935], [11.214, 1.9], [10.578, 2.728], [9.75, 3.364],
+       [8.785, 3.764], [7.75, 3.9], [-7.75, 3.9], [-8.785, 3.764], [-9.75, 3.364], [-10.578, 2.728], [-11.214, 1.9], [-11.614, 0.935], [-11.75, -0.1]
+      ],
+      "h": 0.45,
+      "at": [0, 1.8, 2.4]
+     },
+     {
+      "xy": [
+       [-10.3, -2.375], [-10.293, -2.427], [-10.273, -2.475], [-10.241, -2.516], [-10.2, -2.548], [-10.152, -2.568], [-10.1, -2.575], [10.1, -2.575], [10.152, -2.568],
+       [10.2, -2.548], [10.241, -2.516], [10.273, -2.475], [10.293, -2.427], [10.3, -2.375], [10.3, 0.175], [10.218, 0.796], [9.978, 1.375], [9.597, 1.872], [9.1, 2.253],
+       [8.521, 2.493], [7.9, 2.575], [-7.9, 2.575], [-8.521, 2.493], [-9.1, 2.253], [-9.597, 1.872], [-9.978, 1.375], [-10.218, 0.796], [-10.3, 0.175]
+      ],
+      "h": 0.05,
+      "at": [0, 1.75, 2.85],
+      "colour": "#212223"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "print_color": "#212223", "light": "#ff5a1e"},
+   "material": "milky plastic with a printed top (est)",
+   "colour": "#bcc6ce",
+   "finish": "satin",
+   "detail": [
+    "Behind the key, lower than it, a flat milky strip joins the knob field; on the three ON keys it carries a small red triangle that points to the key, on MACRO it is empty.",
+    "The rear corners are square, the front corners round."
+   ],
+   "light": {"colour": "#ff5a1e", "where": "rim, letters and the strip behind the key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "four keys close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_09.jpg",
+     "shows": "front sides",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "from above",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    }
+   ],
+   "build": ["Key with square rear and round front corners.", "Lower strip 3.6 mm deep behind it.", "Dark print with the letters open."],
+   "unknown": ["whether strip and key are one piece", "travel"],
+   "used_for": ["deck_left.fx_on1", "deck_left.fx_on2", "deck_left.fx_on3", "deck_left.macro", "deck_right.fx_on1", "deck_right.fx_on2", "deck_right.fx_on3", "deck_right.macro"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key, black",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.7, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 12.9, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 2.95, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2, "how": "letters on all photos"}
+   },
+   "dims": {
+    "opening_w": 25.3,
+    "opening_d": 13.3,
+    "opening_corner_r": 4.7,
+    "front_corner_r": {"v": 4.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5},
+    "front_bevel": {"v": 1.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.5, "how": "soft slope along the front edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "B11+B12",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-12.35, -6.05], [-12.336, -6.154], [-12.296, -6.25], [-12.233, -6.333], [-12.15, -6.396], [-12.054, -6.436], [-11.95, -6.45], [11.95, -6.45], [12.054, -6.436],
+       [12.15, -6.396], [12.233, -6.333], [12.296, -6.25], [12.336, -6.154], [12.35, -6.05], [12.35, 2.05], [12.2, 3.189], [11.761, 4.25], [11.061, 5.161], [10.15, 5.861],
+       [9.089, 6.3], [7.95, 6.45], [-7.95, 6.45], [-9.089, 6.3], [-10.15, 5.861], [-11.061, 5.161], [-11.761, 4.25], [-12.2, 3.189], [-12.35, 2.05]
+      ],
+      "h": 3.5,
+      "at": [0, 0, -1.2]
+     },
+     {
+      "xy": [
+       [-12.05, -5.6], [-12.036, -5.704], [-11.996, -5.8], [-11.933, -5.883], [-11.85, -5.946], [-11.754, -5.986], [-11.65, -6.0], [11.65, -6.0], [11.754, -5.986],
+       [11.85, -5.946], [11.933, -5.883], [11.996, -5.8], [12.036, -5.704], [12.05, -5.6], [12.05, 1.8], [11.907, 2.887], [11.487, 3.9], [10.82, 4.77], [9.95, 5.437],
+       [8.937, 5.857], [7.85, 6.0], [-7.85, 6.0], [-8.937, 5.857], [-9.95, 5.437], [-10.82, 4.77], [-11.487, 3.9], [-11.907, 2.887], [-12.05, 1.8]
+      ],
+      "h": 0.65,
+      "at": [0, -0.2, 2.3]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "plain", "print_color": "#1f2021"},
+   "material": "plastic",
+   "colour": "#1f2021",
+   "finish": "matt",
+   "detail": ["It fills the front half of a rounded square; the rear half is a flush field with the letter A or B. Toward it the key ends in a sharp upright step."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "step seen from behind",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Half of a rounded square, sharp at the rear, round in front.", "Soft slope along the front edge."],
+   "unknown": ["travel"],
+   "used_for": ["mixer.load_a", "mixer.load_b"]
+  },
+  {
+   "id": "loop_window",
+   "name": "Display window LOOP SIZE",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 36.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.3},
+    "h": {"v": 0.15, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.15, "how": "its letters lie level with the face; the edge catches the light"}
+   },
+   "dims": {
+    "corner_r": {"v": 4.6, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.4, "how": "only the two corners away from the knob are round"},
+    "opening_w": 24.7,
+    "opening_d": 36.9,
+    "opening_corner_r": 0.3,
+    "digit_h": {"v": 9.3, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seven-segment digit"},
+    "digit_w": {"v": 6.5, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "with its slant"},
+    "digit_pitch": {"v": 8.7, "c": "est", "src": null, "tol": 1.0, "how": "only one digit is lit on every picture"},
+    "digit_slant_deg": {"v": 8.0, "c": "photo", "src": "FLAT", "tol": 2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "face",
+    "c": "photo",
+    "src": "B11+FLAT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-12.2, -13.7], [-12.043, -14.891], [-11.584, -16.0], [-10.853, -16.953], [-9.9, -17.684], [-8.791, -18.143], [-7.6, -18.3], [11.9, -18.3], [11.978, -18.29],
+       [12.05, -18.26], [12.112, -18.212], [12.16, -18.15], [12.19, -18.078], [12.2, -18.0], [12.2, 18.0], [12.19, 18.078], [12.16, 18.15], [12.112, 18.212], [12.05, 18.26],
+       [11.978, 18.29], [11.9, 18.3], [-7.6, 18.3], [-8.791, 18.143], [-9.9, 17.684], [-10.853, 16.953], [-11.584, 16.0], [-12.043, 14.891], [-12.2, 13.7]
+      ],
+      "h": 1.35,
+      "at": [0, 0, -1.2]
+     }
+    ]
+   },
+   "look": {"type": "display", "style": "seven_segment gloss", "light": "#ff8a1e"},
+   "material": "clear plastic, black behind",
+   "colour": "#0b0b0c",
+   "finish": "high gloss",
+   "detail": ["Two digits. They show the loop size, the firmware number at the start.", "Drawn as on the right deck; on the left deck it is turned by 180 degrees."],
+   "light": {"colour": "#ff8a1e", "where": "two seven-segment digits behind the dark window"},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "right window close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "gloss, seen from behind",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "left window with a lit 4",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "TLOOP",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/06/looping-section.jpg",
+     "shows": "window close up",
+     "found_on": "https://djtechtools.com/2016/06/22/can-pads-replace-jogs-hercules-p32-dj-controller/"
+    },
+    {
+     "source": "B33",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_33.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Flat glass with two round and two sharp corners.", "Two orange seven-segment digits behind it."],
+   "unknown": ["exact place of the left digit"],
+   "used_for": ["deck_left.display", "deck_right.display"]
+  },
+  {
+   "id": "window_ledge",
+   "name": "Ledge between display and knob field",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.2},
+    "d": {"v": 36.4, "c": "photo", "src": "B07+B08+B09+B10+B11", "tol": 0.4},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "glossy narrow strip, almost level"}
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin, one bright edge",
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_11.jpg",
+     "shows": "narrow strip beside the window",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2016/01/P32DJ_top.jpg",
+     "shows": "same on the left deck",
+     "found_on": "https://djtechtools.com/2016/01/21/namm-2016-hercules-p32-dj-controller-unveiled/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "seen from behind",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Narrow strip along the straight side of the window."],
+   "unknown": ["whether it belongs to the window"],
+   "used_for": ["deck_left.window_ledge", "deck_right.window_ledge"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, black with a white band",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 17.2, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.2, "how": "at the foot; 16.4 at the top"},
+     "d": {"v": 13.2, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.2, "how": "at the foot"},
+     "h": {"v": 14.6, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.2, "how": "top edge, met by two photos"},
+     "color": "#1c1d1e",
+     "finish": "matt",
+     "line": true,
+     "line_color": "#f2f1ef"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 16.4, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.2},
+    "top_d": {"v": 6.5, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.2},
+    "band_w": {"v": 4.2, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.15, "how": "white band"},
+    "foot_above_face": {"v": 1.0, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.2, "how": "gap below the cap"},
+    "foot_edge_h": {"v": 1.4, "c": "photo", "src": "B07+B08+B10+B14", "tol": 0.3, "how": "upright edge of the foot"},
+    "top_hollow": {"v": 0.4, "c": "photo", "src": "B10+B14", "tol": 0.2, "how": "the band is slightly hollow across"},
+    "stem_w": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "fits the 2.3 mm slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "B07+B08+B10+B14",
+    "tol": 0.25,
+    "solids": [
+     {
+      "side": [
+       [-6.6, 1.0], [6.6, 1.0], [6.6, 2.4], [6.1, 3.1], [5.2, 4.1], [4.5, 5.2], [4.1, 6.4], [3.9, 7.6], [3.28, 14.2], [2.9, 14.6], [-2.9, 14.6], [-3.28, 14.2], [-3.9, 7.6],
+       [-4.1, 6.4], [-4.5, 5.2], [-5.2, 4.1], [-6.1, 3.1], [-6.6, 2.4]
+      ],
+      "w": 20,
+      "within": {"pts": [[-8.6, 1.0], [8.6, 1.0], [8.22, 13.7], [7.4, 14.6], [-7.4, 14.6], [-8.22, 13.7]], "d": 20}
+     },
+     {"pts": [[-8.66, 1.0], [8.66, 1.0], [8.28, 13.75], [7.45, 14.66], [-7.45, 14.66], [-8.28, 13.75]], "d": 4.2, "colour": "#f2f1ef"},
+     {"box": [2.0, 5, 5], "at": [0, 0, -3.5]}
+    ]
+   },
+   "look": {"type": "channel_fader", "cap_shape": "fin"},
+   "material": "ABS (est)",
+   "colour": "#1c1d1e",
+   "finish": "matt black, glossy white band",
+   "detail": [
+    "Tall fin with a wide foot: from the foot the sides swing up in a hollow curve and then rise almost upright.",
+    "The white band is an insert that runs over the top and down both ends. It is slightly hollow across, so its ends show two small horns.",
+    "The crossfader has the same cap, turned by 90 degrees."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 41.8, "c": "photo", "src": "B10+FLAT", "tol": 0.3, "how": "length of the scale"}},
+   "mount": "push fit on a fader lever (est)",
+   "references": [
+    {
+     "source": "B10",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_10.jpg",
+     "shows": "channel cap and crossfader cap close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_07.jpg",
+     "shows": "three caps",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B08",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_08.jpg",
+     "shows": "three caps",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_14.jpg",
+     "shows": "crossfader cap from the front",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "side outlines",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "long side",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    }
+   ],
+   "build": ["Pull the side outline along the length, taper both ends by 0.4 mm.", "White band 4.2 mm wide over the top and both ends.", "Black stem into the slot."],
+   "unknown": ["shape of the lever"],
+   "used_for": ["mixer.fader_a", "mixer.fader_b", "mixer.crossfader"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.5, "c": "photo", "src": "LEVEL+B12", "tol": 0.3, "how": "outer ring"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 1.0, "how": "the barrels end about level with the wall: they do not show on the photos from above"}
+   },
+   "dims": {
+    "barrel_len": {"v": 6.8, "c": "est", "src": null, "tol": 1.5, "how": "from the glossy plate to about the wall"},
+    "insert_dia": {"v": 5.8, "c": "photo", "src": "LEVEL", "tol": 0.3},
+    "bore_dia": {"v": 3.2, "c": "photo", "src": "LEVEL", "tol": 0.3, "how": "standard 3.2 mm pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12+B13",
+    "tol": 0.4,
+    "base": "outer plane of the wall; the glossy plate lies at -7",
+    "solids": [
+     {"rz": [[1.6, 0], [3.0, 0], [3.0, 6.5], [1.6, 6.5], [1.6, 0]], "colour": "#d3324a", "at": [0, 0, -7.0]},
+     {"rz": [[3.0, 0], [4.25, 0], [4.25, 6.5], [4.0, 6.8], [3.0, 6.8], [3.0, 0]], "colour": "#d9dadb", "metal": true, "at": [0, 0, -7.0]},
+     {"cyl": [3.2, 1.0], "colour": "#8a7430", "at": [0, 0, -7.0]}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "metal barrel, plastic insert",
+   "colour": "#d9dadb",
+   "finish": "bright barrel, glossy coloured insert",
+   "detail": ["Speaker output 1-2. Black collar at the foot of each barrel, one screw between the two."],
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "both sockets with the screw",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "OREAR",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_12.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    },
+    {"source": "M9", "url": "https://www.allfordj.ru/upload/iblock/75e/rukovodstvo_polzovatelya_hercules_p32_dj.pdf", "shows": "number 8", "pdf_page": 9}
+   ],
+   "build": ["Barrel 8.7 mm wide with a coloured insert, bore 3.2 mm."],
+   "unknown": ["how far the barrel stands out"],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.speakers_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.5, "c": "photo", "src": "LEVEL+B12", "tol": 0.3, "how": "outer ring"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 1.0, "how": "the barrels end about level with the wall: they do not show on the photos from above"}
+   },
+   "dims": {
+    "barrel_len": {"v": 6.8, "c": "est", "src": null, "tol": 1.5, "how": "from the glossy plate to about the wall"},
+    "insert_dia": {"v": 5.8, "c": "photo", "src": "LEVEL", "tol": 0.3},
+    "bore_dia": {"v": 3.2, "c": "photo", "src": "LEVEL", "tol": 0.3, "how": "standard 3.2 mm pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12+B13",
+    "tol": 0.4,
+    "base": "outer plane of the wall; the glossy plate lies at -7",
+    "solids": [
+     {"rz": [[1.6, 0], [3.0, 0], [3.0, 6.5], [1.6, 6.5], [1.6, 0]], "colour": "#f1f1ef", "at": [0, 0, -7.0]},
+     {"rz": [[3.0, 0], [4.25, 0], [4.25, 6.5], [4.0, 6.8], [3.0, 6.8], [3.0, 0]], "colour": "#d9dadb", "metal": true, "at": [0, 0, -7.0]},
+     {"cyl": [3.2, 1.0], "colour": "#8a7430", "at": [0, 0, -7.0]}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "metal barrel, plastic insert",
+   "colour": "#d9dadb",
+   "finish": "bright barrel, glossy coloured insert",
+   "detail": ["Speaker output 1-2. Black collar at the foot of each barrel, one screw between the two."],
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "both sockets with the screw",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "OREAR",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_12.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    },
+    {"source": "M9", "url": "https://www.allfordj.ru/upload/iblock/75e/rukovodstvo_polzovatelya_hercules_p32_dj.pdf", "shows": "number 8", "pdf_page": 9}
+   ],
+   "build": ["Barrel 8.7 mm wide with a coloured insert, bore 3.2 mm."],
+   "unknown": ["how far the barrel stands out"],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.speakers_l"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw between the RCA sockets",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 5.0, "c": "photo", "src": "LEVEL", "tol": 0.4}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "round head"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12+B13",
+    "tol": 0.4,
+    "base": "outer plane of the wall; the glossy plate lies at -7",
+    "solids": [
+     {"rz": [[0, 0], [2.5, 0], [2.4, 0.7], [1.6, 1.4], [0, 1.6]]},
+     {"box": [2.8, 0.6, 2], "at": [0, 0, 0.8], "turn": 20, "cut": true},
+     {"box": [0.6, 2.8, 2], "at": [0, 0, 0.8], "turn": 20, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "black steel",
+   "colour": "#1a1a1b",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "cross-head screw",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    }
+   ],
+   "build": ["Round head with a cross."],
+   "used_for": ["rear.rca_screw"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.2, "c": "photo", "src": "B12+LEVEL", "tol": 0.3, "how": "bright frame"},
+    "hgt": {"v": 10.9, "c": "photo", "src": "B12+LEVEL", "tol": 0.3, "how": "bright frame"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "it lies 7 mm behind the wall, about level with the glossy plate"}
+   },
+   "dims": {
+    "opening_inside_w": {"v": 8.5, "c": "photo", "src": "LEVEL", "tol": 0.4, "how": "dark opening"},
+    "opening_inside_h": {"v": 7.8, "c": "photo", "src": "LEVEL", "tol": 0.4, "how": "dark opening"},
+    "corner_cut": {"v": 1.7, "c": "photo", "src": "LEVEL", "tol": 0.3, "how": "both upper corners"},
+    "tongue_w": {"v": 5.6, "c": "photo", "src": "LEVEL", "tol": 0.4},
+    "tongue_h": {"v": 3.2, "c": "photo", "src": "LEVEL", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12+B13",
+    "tol": 0.4,
+    "base": "outer plane of the wall; the glossy plate lies at -7",
+    "solids": [
+     {"box": [12.2, 10.9, 0.4], "r": 0.3, "at": [0, 0, -7.0]},
+     {"xy": [[-4.25, 3.9], [4.25, 3.9], [4.25, -2.2], [2.55, -3.9], [-2.55, -3.9], [-4.25, -2.2]], "h": 0.04, "at": [0, 0, -6.6], "colour": "#111112"},
+     {"box": [5.6, 3.2, 0.05], "at": [0, 0.2, -6.58], "colour": "#2a2a2b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#c9c6bf",
+   "finish": "bright shell, dark inside",
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_12.jpg",
+     "shows": "socket close up",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "OREAR",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_12.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    },
+    {"source": "M9", "url": "https://www.allfordj.ru/upload/iblock/75e/rukovodstvo_polzovatelya_hercules_p32_dj.pdf", "shows": "number 9", "pdf_page": 9}
+   ],
+   "build": ["Shared USB-B socket with a bright frame, cut corners up."],
+   "unknown": ["depth"],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket 6.35 mm, gold",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.4, "c": "photo", "src": "LEVEL+B13", "tol": 0.4, "how": "gold ring"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "a ring 1 mm high on the glossy plate, 7 mm behind the wall"}
+   },
+   "dims": {"bore_dia": {"v": 6.2, "c": "photo", "src": "LEVEL", "tol": 0.3, "how": "6.35 mm plug"}, "black_collar_dia": {"v": 10.9, "c": "photo", "src": "LEVEL", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LEVEL+B12+B13",
+    "tol": 0.4,
+    "base": "outer plane of the wall; the glossy plate lies at -7",
+    "solids": [
+     {"rz": [[4.6, 0], [5.45, 0], [5.45, 0.3], [4.6, 0.3], [4.6, 0]], "colour": "#050506", "at": [0, 0, -7.0]},
+     {"rz": [[3.15, 0], [4.6, 0], [4.6, 0.7], [4.2, 1.0], [3.4, 1.0], [3.15, 0.7], [3.15, 0]], "at": [0, 0, -7.0]},
+     {"cyl": [6.3, 0.05], "colour": "#0a0806", "at": [0, 0, -7.0]}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "brass, gold plated (est)",
+   "colour": "#d8b46a",
+   "finish": "polished gold",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/04/Hercules_P32-DJ_13.jpg",
+     "shows": "socket on the right end",
+     "found_on": "https://www.bonedo.de/?p=506686"
+    },
+    {
+     "source": "LEVEL",
+     "url": "https://www.delamar.de/wp-content/uploads/2016/06/hercules_p32_dj_testbericht_side.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.delamar.de/test/hercules-p32-dj-testbericht/"
+    },
+    {
+     "source": "OEND",
+     "url": "https://www.ocinside.de/media/uploads/hercules_p32_dj_hercules_dj_control_instinct_p8_10.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.ocinside.de/review/hercules_p32_dj_hercules_dj_control_instinct_p8/3/"
+    },
+    {"source": "M10", "url": "https://www.allfordj.ru/upload/iblock/75e/rukovodstvo_polzovatelya_hercules_p32_dj.pdf", "shows": "headphones, output 3-4", "pdf_page": 10}
+   ],
+   "build": ["Gold ring, bore 6.35 mm, narrow black collar."],
+   "unknown": ["depth"],
+   "standard_part": "jack_6_35",
+   "used_for": ["right.headphones"]
+  }
+ ]
+}

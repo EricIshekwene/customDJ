@@ -1,0 +1,3164 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-beatpad-2",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case shell: both end walls and the frame round the top",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 460.0, "c": "pub", "src": "SITE"},
+    "d": {"v": 325.0, "c": "pub", "src": "SITE"},
+    "h": {"v": 41.3, "c": "photo", "src": "SITE+HERO+RFRONT+RREAR+MHERO", "tol": 0.5}
+   },
+   "dims": {
+    "end_wall_lean": {
+     "v": 1.3,
+     "c": "photo",
+     "src": "RFRONT+RREAR",
+     "tol": 0.6,
+     "how": "outline of the end walls read every 4 mm: 1.3 mm in at the front, 0.6 mm at the rear; front and rear lip taken alike"
+    },
+    "end_wall_w": {"v": 5.6, "c": "photo", "src": "RFRONT", "tol": 0.4, "how": "seen from the front"},
+    "top_edge_radius": {"v": 9.0, "c": "photo", "src": "RFRONT", "tol": 1, "how": "both long upper edges of the ends are rounded"},
+    "lip_h": {"v": 4.4, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "bright lip above the front wall"},
+    "inner_corner_r": {"v": 3.5, "c": "photo", "src": "RFRONT", "tol": 0.8, "how": "inner corner of the lip"},
+    "pocket_w": {"v": 439.31, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "pocket_d": {"v": 313.72, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "as deep as the cover is thick"},
+    "end_wall_bottom_r": {"v": 1.0, "c": "photo", "src": "RFRONT+MHERO", "tol": 0.5, "how": "corners of the lower edge"},
+    "wall_thickness": {"v": 2.4, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "light edge of the end wall seen from below"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "a bridge: front outline pulled along the depth, front and rear lip lean like the ends; hollow from front to rear; pocket for the top cover. Heights from its own lower edge, 0.7 mm above the desk",
+    "c": "photo",
+    "src": "RFRONT",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [
+       [-230, 0], [-228.7, 33.4], [-228.4, 35.3], [-227.9, 37.1], [-226.7, 38.7], [-225.2, 40.0], [-223.0, 40.9], [-219.7, 41.3], [219.7, 41.3], [223.0, 40.9], [225.2, 40.0],
+       [226.7, 38.7], [227.9, 37.1], [228.4, 35.3], [228.7, 33.4], [230, 0]
+      ],
+      "d": 325,
+      "within": {"side": [[-162.5, 0], [-161.3, 40.3], [-160.5, 41.3], [160.5, 41.3], [161.3, 40.3], [162.5, 0]], "w": 470}
+     },
+     {"pts": [[-224.4, -5], [-223.1, 33.0], [-222.2, 35.4], [-219.8, 36.9], [219.8, 36.9], [222.2, 35.4], [223.1, 33.0], [224.4, -5]], "d": 400, "cut": true},
+     {"box": [439.3, 313.7, 9], "r": 2.9, "at": [-0.36, -0.76, 39.3], "cut": true},
+     {"box": [425, 300, 20], "r": 3, "at": [-0.36, -0.76, 30], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#161617",
+   "finish": "satin black, smooth",
+   "detail": [
+    "Seen from the front it is a bridge: two end walls 5.6 mm wide and a 4.4 mm lip joined by round corners; the front and rear wall sit 2.5 to 3 mm behind it.",
+    "The end walls reach 1.6 mm lower than the front and rear wall.",
+    "The sides lean in by about 1.3 mm from foot to top, hardly to be seen.",
+    "Long upper edge of both ends rounded, radius about 9 mm.",
+    "Each end carries raised maker lettering in a frame: blank zone, see side_badge."
+   ],
+   "references": [
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "front of the end walls, lip and round corners",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "front right corner and right end wall",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MHERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2015/04/Reloop_Beatpad_2_1.jpg",
+     "shows": "step between end wall and front wall at the foot",
+     "found_on": "https://www.bonedo.de/?p=721146"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "the same from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5902.webp",
+     "shows": "thickness of the end walls, bent in at the corners",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB6.jpg",
+     "shows": "left end wall, its front edge and its foot",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "UANGLE",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5899.webp",
+     "shows": "left end",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    }
+   ],
+   "build": [
+    "Front outline pulled along the depth, sides leaning 1.3 mm.",
+    "Hollow it from front to rear with the inner outline.",
+    "Cut the pocket for the top cover.",
+    "Round the lower corners of the end walls 1 mm."
+   ],
+   "unknown": ["inner ribs", "how the shell is fixed to the tray"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 437.64, "c": "photo", "src": "TOP", "tol": 0.5, "how": "width on the straight-on picture"},
+    "d": {"v": 312.15, "c": "photo", "src": "TOP", "tol": 0.5, "how": "width on the straight-on picture"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "usual sheet of a moulded cover"},
+    "corner_r": {"v": 2.5, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "corner of the thin gap"}
+   },
+   "dims": {
+    "gap_w": {"v": 0.8, "c": "photo", "src": "RTOP", "tol": 0.2, "how": "dark gap round it"},
+    "frame_left": {"v": 10.4, "c": "photo", "src": "TOP+HERO", "tol": 0.5, "how": "from the foot of the end wall to the cover"},
+    "frame_front": {"v": 7.2, "c": "photo", "src": "TOP", "tol": 0.5, "how": "from the foot of the front lip to the cover"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic or painted metal, not told apart",
+   "colour": "#242427",
+   "finish": "matt black, fine texture with a slight sparkle",
+   "detail": ["One plate from end to end; the fields are only printed lines.", "Every key opening has a black bevelled rim about 1.3 mm wide."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_TP.jpg",
+     "shows": "outline and every opening",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "texture and gap at the front edge",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "gap and frame at the corner",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Flat plate, corners 2.5 mm.", "Cut one opening for every control from assembly.json."],
+   "unknown": ["true thickness", "material"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "slot_panel",
+   "name": "Gloss panel round the tablet slot",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 371.74, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 27.19, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "thin insert, level with the cover"},
+    "corner_r": {"v": 4.43, "c": "photo", "src": "TOP", "tol": 0.5, "how": "width on the straight-on picture"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#0c0c10",
+   "finish": "gloss black",
+   "detail": [
+    "It lies level with the cover; only a fine line shows its edge.",
+    "Eight short white dashes at both ends of the slot.",
+    "Maker mark on the left, software partner mark on the right: blank zones."
+   ],
+   "references": [
+    {
+     "source": "KORN",
+     "url": "https://cdn.korn.eu/pictures/product/1500/246441.jpg",
+     "shows": "panel without a tablet",
+     "found_on": "https://www.musikhaus-korn.de/en/reloop-beatpad-2-dj-controller/pd/124689"
+    },
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "gloss field on the real unit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "fine edge line",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Flat gloss plate, round corners.", "Cut the slot."],
+   "unknown": ["whether it is a piece of its own or gloss paint"],
+   "used_for": ["slot_panel"]
+  },
+  {
+   "id": "slot_tray",
+   "name": "Tablet slot",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 244.97, "c": "photo", "src": "KORN", "tol": 0.5, "how": "width on the straight-on picture"},
+    "d": {"v": 14.68, "c": "photo", "src": "KORN", "tol": 0.5, "how": "width on the straight-on picture"},
+    "h": {"v": 16.0, "c": "est", "src": null, "tol": 5, "how": "the floor is hidden in every picture; more than 10 mm deep on the three-quarter picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 244.97, "c": "photo", "src": "KORN", "tol": 0.5, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 14.68, "c": "photo", "src": "KORN", "tol": 0.5, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 7.0, "c": "photo", "src": "HERO", "tol": 2, "how": "rear corners are quarter circles, front corners nearly sharp"},
+    "clear_w": {"v": 243.0, "c": "pub", "src": "SITE"},
+    "clear_d": {"v": 13.0, "c": "pub", "src": "SITE"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "open trough, heights from its floor",
+    "c": "est",
+    "src": "HERO",
+    "tol": 5,
+    "solids": [{"box": [247.97, 17.68, 15.2], "r": 7.5}, {"box": [244.97, 14.68, 20], "r": 7.0, "at": [0, 0, 1.5], "cut": true}]
+   },
+   "look": {"type": "recess"},
+   "material": "black plastic",
+   "colour": "#08080a",
+   "finish": "gloss, inner end walls curved",
+   "detail": ["Holds a tablet upright; clear space 243 x 13 mm.", "Two rubber pads on the rear wall."],
+   "references": [
+    {
+     "source": "KORN",
+     "url": "https://cdn.korn.eu/pictures/product/1500/246441.jpg",
+     "shows": "slot from above",
+     "found_on": "https://www.musikhaus-korn.de/en/reloop-beatpad-2-dj-controller/pd/124689"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "rear wall, curved ends and rubber pads",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {"source": "SITE", "url": "https://www.reloop.com/reloop-beatpad-2", "shows": "published clear size"}
+   ],
+   "build": ["Trough with round rear corners.", "Rubber pads on the rear wall."],
+   "unknown": ["depth of the floor"],
+   "used_for": ["tablet_slot"]
+  },
+  {
+   "id": "slot_rubber",
+   "name": "Rubber pad in the tablet slot",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 27.78, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "width on the straight-on picture"},
+    "d": {"v": 1.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "step at its end"},
+    "h": {"v": 13.0, "c": "est", "src": null, "tol": 5, "how": "runs down out of sight"}
+   },
+   "look": {"type": "rubber_pad"},
+   "material": "rubber",
+   "colour": "#3a3a3c",
+   "finish": "matt dark grey",
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "two grey pads",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "pads on the rear wall",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Thin block on the rear wall of the slot."],
+   "unknown": ["lower end"],
+   "used_for": ["slot_rubber_l", "slot_rubber_r"]
+  },
+  {
+   "id": "cover_screw",
+   "name": "Top cover screw",
+   "kind": "screw",
+   "count": 23,
+   "size": {"dia": {"v": 5.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "head inside its hole"}, "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "low head"}},
+   "dims": {
+    "opening_dia": {"v": 6.4, "c": "photo", "src": "RMIX", "tol": 0.3, "how": "width on the straight-on picture"},
+    "socket_dia": {"v": 2.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "star-shaped socket"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "low domed head with a star socket",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, 0], [2.8, 0], [2.8, 0.8], [2.3, 1.2], [1.6, 1.4], [0, 1.4]]}, {"cyl": [2.6, 1.2], "at": [0, 0, 0.6], "cut": true}]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1c",
+   "finish": "black, glossy",
+   "detail": ["23 of them; each sits in a round hole 6.4 mm wide, its top about 0.4 mm below the cover."],
+   "references": [
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "two screws close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "23 screws",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_7-2048x1204.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Low domed head, star socket.", "Hole 6.4 mm in the cover."],
+   "unknown": ["thread"],
+   "used_for": [
+    "cover_screw_1",
+    "cover_screw_2",
+    "cover_screw_3",
+    "cover_screw_4",
+    "cover_screw_5",
+    "cover_screw_6",
+    "cover_screw_7",
+    "cover_screw_8",
+    "cover_screw_9",
+    "cover_screw_10",
+    "cover_screw_11",
+    "cover_screw_12",
+    "cover_screw_13",
+    "cover_screw_14",
+    "cover_screw_15",
+    "cover_screw_16",
+    "cover_screw_17",
+    "cover_screw_18",
+    "cover_screw_19",
+    "cover_screw_20",
+    "cover_screw_21",
+    "cover_screw_22",
+    "cover_screw_23"
+   ]
+  },
+  {
+   "id": "bottom_tray",
+   "name": "Bottom tray with front and rear wall",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 446.0, "c": "photo", "src": "RFRONT", "tol": 0.8, "how": "between the end walls"},
+    "d": {
+     "v": 318.0,
+     "c": "photo",
+     "src": "RFRONT+HERO+RREAR",
+     "tol": 0.8,
+     "how": "front wall, the same marks met in two solved pictures - rear wall, as deep behind the lip as the front wall"
+    },
+    "h": {"v": 35.2, "c": "photo", "src": "RFRONT", "tol": 0.5, "how": "from its lower edge up to the lip"}
+   },
+   "dims": {
+    "sheet": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "usual steel sheet"},
+    "well_dia": {"v": 14.5, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "outer edge of the dished screw places"},
+    "well_floor_dia": {"v": 9.0, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "flat floor"},
+    "well_depth": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "deep shade in the photo"},
+    "rib_w_y": {"v": 15.4, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "bands along the depth, width"},
+    "rib_w_x": {"v": 12.3, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "bands along the width, width"},
+    "rib_step": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "fine shade line"},
+    "hole_dia": {"v": 2.8, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "small plain holes"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "open box without ends: floor with 22 dished screw places, pressed bands and 15 small holes, front and rear wall. Heights from its own lower face",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.8,
+    "solids": [
+     {"xy": [[-223, -159.0], [223, -159.0], [223, 159.0], [-223, 159.0]], "h": 1.0},
+     {"cyl": [11.6, 2], "at": [-217, -137.9, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-51.7, -149.1, -0.5], "cut": true},
+     {"cyl": [11.6, 2], "at": [-216.9, 12.3, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-154.4, 21.3, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-58.8, -6.2, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-83.7, 50.1, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-154.4, 79.4, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-95.6, 79.2, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-62.5, 114.5, -0.5], "cut": true},
+     {"cyl": [11.6, 2], "at": [-217.2, 149.1, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [-51.7, 148.5, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [91.5, -140.9, -0.5], "cut": true},
+     {"cyl": [11.6, 2], "at": [217.9, -137.8, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [61, -6.2, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [97.7, 21.3, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [156.3, 21.3, -0.5], "cut": true},
+     {"cyl": [11.6, 2], "at": [217.9, 12.3, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [97.7, 79.3, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [156.3, 79.5, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [64, 114.5, -0.5], "cut": true},
+     {"cyl": [14.5, 2], "at": [54.3, 148.6, -0.5], "cut": true},
+     {"cyl": [11.6, 2], "at": [217.9, 149.0, -0.5], "cut": true},
+     {"rz": [[0, 3.0], [4.5, 3.0], [5.7, 0], [5.9, 0], [5.9, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-217, -137.9, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-51.7, -149.1, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [5.7, 0], [5.9, 0], [5.9, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-216.9, 12.3, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-154.4, 21.3, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-58.8, -6.2, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-83.7, 50.1, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-154.4, 79.4, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-95.6, 79.2, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-62.5, 114.5, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [5.7, 0], [5.9, 0], [5.9, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-217.2, 149.1, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [-51.7, 148.5, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [91.5, -140.9, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [5.7, 0], [5.9, 0], [5.9, 1.0], [5.4, 4.0], [0, 4.0]], "at": [217.9, -137.8, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [61, -6.2, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [97.7, 21.3, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [156.3, 21.3, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [5.7, 0], [5.9, 0], [5.9, 1.0], [5.4, 4.0], [0, 4.0]], "at": [217.9, 12.3, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [97.7, 79.3, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [156.3, 79.5, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [64, 114.5, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [7.15, 0], [7.35, 0], [7.35, 1.0], [5.4, 4.0], [0, 4.0]], "at": [54.3, 148.6, 0]},
+     {"rz": [[0, 3.0], [4.5, 3.0], [5.7, 0], [5.9, 0], [5.9, 1.0], [5.4, 4.0], [0, 4.0]], "at": [217.9, 149.0, 0]},
+     {"cyl": [2.8, 3], "at": [-172.6, -141.1, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [-128.3, -138.7, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [-203.4, -106.9, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [-201.4, 118.8, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [-154, 118.8, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [-170.3, 147.9, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [-2.9, -140.4, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [111, -140.8, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [185.2, -146.1, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [109, -56.8, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [205, -57.1, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [155.2, 118.7, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [202.8, 118.7, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [173.8, 147.9, -0.5], "cut": true},
+     {"cyl": [2.8, 3], "at": [187.4, 147.1, -0.5], "cut": true},
+     {
+      "xy": [
+       [-137.4, -124.5], [-137.23, -125.79], [-136.73, -127.0], [-135.94, -128.04], [-134.9, -128.83], [-133.69, -129.33], [-132.4, -129.5], [-126.8, -129.5],
+       [-125.51, -129.33], [-124.3, -128.83], [-123.26, -128.04], [-122.47, -127.0], [-121.97, -125.79], [-121.8, -124.5], [-121.8, -48.0], [-137.4, -48.0]
+      ],
+      "h": 0.35,
+      "at": [0, 0, -0.3]
+     },
+     {
+      "xy": [
+       [-6.2, -124.5], [-6.03, -125.79], [-5.53, -127.0], [-4.74, -128.04], [-3.7, -128.83], [-2.49, -129.33], [-1.2, -129.5], [3.6, -129.5], [4.89, -129.33], [6.1, -128.83],
+       [7.14, -128.04], [7.93, -127.0], [8.43, -125.79], [8.6, -124.5], [8.6, -48.0], [-6.2, -48.0]
+      ],
+      "h": 0.35,
+      "at": [0, 0, -0.3]
+     },
+     {
+      "xy": [
+       [123.8, -124.5], [123.97, -125.79], [124.47, -127.0], [125.26, -128.04], [126.3, -128.83], [127.51, -129.33], [128.8, -129.5], [134.2, -129.5], [135.49, -129.33],
+       [136.7, -128.83], [137.74, -128.04], [138.53, -127.0], [139.03, -125.79], [139.2, -124.5], [139.2, -48.0], [123.8, -48.0]
+      ],
+      "h": 0.35,
+      "at": [0, 0, -0.3]
+     },
+     {
+      "xy": [
+       [-177.4, -43.0], [-177.23, -44.29], [-176.73, -45.5], [-175.94, -46.54], [-174.9, -47.33], [-173.69, -47.83], [-172.4, -48.0], [174.6, -48.0], [175.89, -47.83],
+       [177.1, -47.33], [178.14, -46.54], [178.93, -45.5], [179.43, -44.29], [179.6, -43.0], [179.6, -40.6], [179.43, -39.31], [178.93, -38.1], [178.14, -37.06],
+       [177.1, -36.27], [175.89, -35.77], [174.6, -35.6], [-172.4, -35.6], [-173.69, -35.77], [-174.9, -36.27], [-175.94, -37.06], [-176.73, -38.1], [-177.23, -39.31],
+       [-177.4, -40.6]
+      ],
+      "h": 0.35,
+      "at": [0, 0, -0.3]
+     },
+     {"xy": [[-137.4, -35.6], [-121.8, -35.6], [-121.8, 126.1], [-137.4, 126.1]], "h": 0.35, "at": [0, 0, -0.3]},
+     {"xy": [[-6.2, -35.6], [8.6, -35.6], [8.6, 126.1], [-6.2, 126.1]], "h": 0.35, "at": [0, 0, -0.3]},
+     {"xy": [[123.8, -35.6], [139.2, -35.6], [139.2, 126.1], [123.8, 126.1]], "h": 0.35, "at": [0, 0, -0.3]},
+     {
+      "xy": [
+       [-177.6, 131.1], [-177.43, 129.81], [-176.93, 128.6], [-176.14, 127.56], [-175.1, 126.77], [-173.89, 126.27], [-172.6, 126.1], [174.4, 126.1], [175.69, 126.27],
+       [176.9, 126.77], [177.94, 127.56], [178.73, 128.6], [179.23, 129.81], [179.4, 131.1], [179.4, 133.0], [179.23, 134.29], [178.73, 135.5], [177.94, 136.54],
+       [176.9, 137.33], [175.69, 137.83], [174.4, 138.0], [-172.6, 138.0], [-173.89, 137.83], [-175.1, 137.33], [-176.14, 136.54], [-176.93, 135.5], [-177.43, 134.29],
+       [-177.6, 133.0]
+      ],
+      "h": 0.35,
+      "at": [0, 0, -0.3]
+     },
+     {"box": [446, 1.0, 35.2], "r": 0.1, "at": [0, 158.5, 0]},
+     {"box": [446, 1.0, 35.2], "r": 0.1, "at": [0, -158.5, 0]}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "sheet steel, painted (est)",
+   "colour": "#1c1c1d",
+   "finish": "satin black",
+   "detail": [
+    "Front and rear wall are upright and carry all sockets.",
+    "22 dished screw places, each with a cross-head screw.",
+    "Three pressed bands along the depth and two along the width, ends rounded; their step is very low.",
+    "White rating plate and white caution plate behind the middle line.",
+    "Vents: none."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5902.webp",
+     "shows": "whole underside",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/38e3739b-73d9-424f-8468-5853f7029374?rule=ecg_mp_eps$_87.jpg",
+     "shows": "pressed bands, dished screw places and edges",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479286217-reloop-beatpad-2-dj-controller"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Floor with the dished screw places and small holes.", "Bands 0.3 mm lower.", "Front and rear wall 1 mm sheet."],
+   "unknown": ["whether the walls and the floor are one sheet or two", "depth of the screw places"],
+   "used_for": ["tray"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, round",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.8, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "sole, mean of four"},
+    "h": {"v": 2.3, "c": "photo", "src": "HERO+MHERO", "tol": 0.6, "how": "lower edge of the front wall"}
+   },
+   "dims": {"height_from_photo": {"v": 3.8, "c": "photo", "src": "UNDER", "tol": 1.2, "how": "the sole is shifted 1.1 mm against its base"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [9.6, 0], [9.9, 0.3], [9.9, 2.3], [0, 2.3]], "base": "desk", "c": "photo", "src": "UNDER", "tol": 0.6},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#111112",
+   "finish": "matt",
+   "detail": ["Flat round disc, no screw and no hollow."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5902.webp",
+     "shows": "four feet",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/38e3739b-73d9-424f-8468-5853f7029374?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four feet; one has slipped and shows that they are only glued on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479286217-reloop-beatpad-2-dj-controller"
+    }
+   ],
+   "build": ["Flat disc with a small edge."],
+   "unknown": ["exact height: 2.3 mm from the published height, 3.8 +- 1.2 mm from the photo"],
+   "used_for": ["foot_lr", "foot_rr", "foot_lf", "foot_rf"]
+  },
+  {
+   "id": "tray_screw",
+   "name": "Bottom screw",
+   "kind": "screw",
+   "count": 22,
+   "size": {"dia": {"v": 6.0, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "head"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 3.0, "c": "est", "src": null, "tol": 0.5, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1c",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5902.webp",
+     "shows": "22 cross-head screws",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/38e3739b-73d9-424f-8468-5853f7029374?rule=ecg_mp_eps$_87.jpg",
+     "shows": "the same 22 screws",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479286217-reloop-beatpad-2-dj-controller"
+    }
+   ],
+   "build": ["Pan head with a cross recess, on the floor of the dished place."],
+   "unknown": ["thread"],
+   "used_for": [
+    "tray_screw_1",
+    "tray_screw_2",
+    "tray_screw_3",
+    "tray_screw_4",
+    "tray_screw_5",
+    "tray_screw_6",
+    "tray_screw_7",
+    "tray_screw_8",
+    "tray_screw_9",
+    "tray_screw_10",
+    "tray_screw_11",
+    "tray_screw_12",
+    "tray_screw_13",
+    "tray_screw_14",
+    "tray_screw_15",
+    "tray_screw_16",
+    "tray_screw_17",
+    "tray_screw_18",
+    "tray_screw_19",
+    "tray_screw_20",
+    "tray_screw_21",
+    "tray_screw_22"
+   ]
+  },
+  {
+   "id": "label_rating",
+   "name": "Rating plate",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 72.6, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "read on the straight photo of the underside, laid flat on the feet of the end walls"},
+    "d": {"v": 42.6, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "read on the straight photo of the underside, laid flat on the feet of the end walls"},
+    "h": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "sticker"},
+    "corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "small"}
+   },
+   "look": {"type": "label"},
+   "material": "sticker",
+   "colour": "#dcdcda",
+   "finish": "white, grey print",
+   "detail": [
+    "Reads: company address, name, article number, DC IN 12V / 1.5A, serial number with bar code, FCC, CE and bin marks. Draw grey lines instead of the address and leave the maker mark blank."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5902.webp",
+     "shows": "sticker near the middle",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/38e3739b-73d9-424f-8468-5853f7029374?rule=ecg_mp_eps$_87.jpg",
+     "shows": "the same sticker",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479286217-reloop-beatpad-2-dj-controller"
+    }
+   ],
+   "build": ["Thin sticker."],
+   "used_for": ["label_rating"]
+  },
+  {
+   "id": "label_caution",
+   "name": "Caution plate",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 81.2, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "read on the straight photo of the underside, laid flat on the feet of the end walls"},
+    "d": {"v": 70.9, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "read on the straight photo of the underside, laid flat on the feet of the end walls"},
+    "h": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "sticker"},
+    "corner_r": {"v": 3.0, "c": "photo", "src": "UNDER", "tol": 1, "how": "round corners"}
+   },
+   "look": {"type": "label"},
+   "material": "sticker",
+   "colour": "#dcdcda",
+   "finish": "white, black print",
+   "detail": ["FCC text in eight lines, a framed CAUTION box with two triangles, CE, bin and FCC marks, MADE IN CHINA."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5902.webp",
+     "shows": "sticker",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/38e3739b-73d9-424f-8468-5853f7029374?rule=ecg_mp_eps$_87.jpg",
+     "shows": "the same sticker",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479286217-reloop-beatpad-2-dj-controller"
+    }
+   ],
+   "build": ["Thin sticker."],
+   "used_for": ["label_caution"]
+  },
+  {
+   "id": "side_badge",
+   "name": "Raised lettering in a frame, each end",
+   "kind": "label",
+   "count": 2,
+   "size": {
+    "w": {"v": 115.8, "c": "photo", "src": "HERO+MHERO", "tol": 0.8, "how": "right end laid flat, the same in both pictures"},
+    "hgt": {"v": 18.4, "c": "photo", "src": "HERO+MHERO", "tol": 0.5, "how": "right end laid flat"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "height of the raised lines"}
+   },
+   "look": {"type": "label"},
+   "material": "moulded into the shell",
+   "colour": "#161617",
+   "finish": "as the shell",
+   "detail": ["Lines and letters about 1.5 mm wide stand out of the wall; frame corners about 4 mm."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "right end",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MHERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2015/04/Reloop_Beatpad_2_1.jpg",
+     "shows": "right end of the render",
+     "found_on": "https://www.bonedo.de/?p=721146"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB6.jpg",
+     "shows": "left end, the same lettering",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Leave as a blank zone: it is maker lettering."],
+   "used_for": ["right.badge", "left.badge"]
+  },
+  {
+   "id": "knob",
+   "name": "Mixer knob, white line",
+   "kind": "knob",
+   "count": 10,
+   "size": {
+    "dia": {"v": 13.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top"},
+    "skirt_dia": {"v": 14.2, "c": "photo", "src": "HERO", "tol": 0.3, "how": "foot of the knob"},
+    "h": {"v": 15.0, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top edge matched at this height on the solved three-quarter picture"}
+   },
+   "dims": {
+    "pointer_w": {"v": 1.23, "c": "photo", "src": "RMIX", "tol": 0.15, "how": "width on the straight-on picture"},
+    "pointer_len": {"v": 6.5, "c": "photo", "src": "RMIX", "tol": 0.3, "how": "width on the straight-on picture"},
+    "pointer_rises_above_cap": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "printed or flush"},
+    "flute_count": {"v": 16.0, "c": "photo", "src": "HERO+RREAR", "tol": 1, "how": "light spots at their lower ends, 22.5 to 23 degrees apart on six knobs"},
+    "flute_bottom_h": {"v": 2.8, "c": "photo", "src": "HERO", "tol": 0.4, "how": "light spots"},
+    "base_ring_dia": {"v": 21.08, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "base_ring_inner": {"v": 17.34, "c": "photo", "src": "RMIX", "tol": 0.4, "how": "width on the straight-on picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with 16 flutes, the line over the top and down the side",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [6.6, 0], [7.1, 0.3], [7.1, 2.7], [6.95, 3.0], [6.65, 13.6], [6.3, 14.5], [5.9, 14.8], [0, 15.0]]},
+     {"cyl": [1.3, 30], "at": [1.453, -7.307, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [4.139, -6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [6.194, -4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [7.307, -1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [7.307, 1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [6.194, 4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [4.139, 6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [1.453, 7.307, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-1.453, 7.307, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-4.139, 6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-6.194, 4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-7.307, 1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-7.307, -1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-6.194, -4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-4.139, -6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-1.453, -7.307, 2.8], "cut": true},
+     {"box": [1.25, 6.5, 0.12], "r": 0.2, "at": [0, -3.35, 14.93], "colour": "#ececec"},
+     {"box": [1.2, 0.35, 11.6], "r": 0.1, "at": [0, -6.75, 2.8], "colour": "#ececec"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#2a2a2c", "body_color": "#0a0a0b", "pointer_color": "#ececec", "ribs": 16},
+   "material": "plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black sides, matt dark grey top",
+   "detail": [
+    "16 narrow flutes from 2.8 mm up to the top edge.",
+    "The line runs from the middle over the edge and down the side.",
+    "A black ring 21 mm wide lies in the cover round it.",
+    "White line: all but the two filter knobs."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "photo", "src": "RMIX", "tol": 3, "how": "scale dots from -150 to 150 degrees"},
+    "range_from_deg": -150,
+    "range_to_deg": 150
+   },
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "nine knobs at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RMIX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_6-2048x1204.jpg",
+     "shows": "twelve knobs from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "line down the side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "front of the knobs",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Turn the body.", "Cut 16 flutes.", "Add the line over top and side.", "Set knob_ring under it."],
+   "unknown": ["shaft", "gap under the knob"],
+   "used_for": ["mixer.gain_1", "mixer.high_1", "mixer.low_1", "mixer.gain_2", "mixer.high_2", "mixer.low_2", "mixer.master", "mixer.phones", "mixer.cue_mix", "mixer.aux"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "Filter knob, blue line",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top"},
+    "skirt_dia": {"v": 14.2, "c": "photo", "src": "HERO", "tol": 0.3, "how": "foot of the knob"},
+    "h": {"v": 15.0, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top edge matched at this height on the solved three-quarter picture"}
+   },
+   "dims": {
+    "pointer_w": {"v": 1.23, "c": "photo", "src": "RMIX", "tol": 0.15, "how": "width on the straight-on picture"},
+    "pointer_len": {"v": 6.5, "c": "photo", "src": "RMIX", "tol": 0.3, "how": "width on the straight-on picture"},
+    "pointer_rises_above_cap": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "printed or flush"},
+    "flute_count": {"v": 16.0, "c": "photo", "src": "HERO+RREAR", "tol": 1, "how": "light spots at their lower ends, 22.5 to 23 degrees apart on six knobs"},
+    "flute_bottom_h": {"v": 2.8, "c": "photo", "src": "HERO", "tol": 0.4, "how": "light spots"},
+    "base_ring_dia": {"v": 21.08, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "base_ring_inner": {"v": 17.34, "c": "photo", "src": "RMIX", "tol": 0.4, "how": "width on the straight-on picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with 16 flutes, the line over the top and down the side",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [6.6, 0], [7.1, 0.3], [7.1, 2.7], [6.95, 3.0], [6.65, 13.6], [6.3, 14.5], [5.9, 14.8], [0, 15.0]]},
+     {"cyl": [1.3, 30], "at": [1.453, -7.307, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [4.139, -6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [6.194, -4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [7.307, -1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [7.307, 1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [6.194, 4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [4.139, 6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [1.453, 7.307, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-1.453, 7.307, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-4.139, 6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-6.194, 4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-7.307, 1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-7.307, -1.453, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-6.194, -4.139, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-4.139, -6.194, 2.8], "cut": true},
+     {"cyl": [1.3, 30], "at": [-1.453, -7.307, 2.8], "cut": true},
+     {"box": [1.25, 6.5, 0.12], "r": 0.2, "at": [0, -3.35, 14.93], "colour": "#25a3cf"},
+     {"box": [1.2, 0.35, 11.6], "r": 0.1, "at": [0, -6.75, 2.8], "colour": "#25a3cf"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#2a2a2c", "body_color": "#0a0a0b", "pointer_color": "#25a3cf", "ribs": 16},
+   "material": "plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black sides, matt dark grey top",
+   "detail": [
+    "16 narrow flutes from 2.8 mm up to the top edge.",
+    "The line runs from the middle over the edge and down the side.",
+    "A black ring 21 mm wide lies in the cover round it.",
+    "Blue line: only the two filter knobs."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "photo", "src": "RMIX", "tol": 3, "how": "scale dots from -150 to 150 degrees"},
+    "range_from_deg": -150,
+    "range_to_deg": 150
+   },
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "nine knobs at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RMIX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_6-2048x1204.jpg",
+     "shows": "twelve knobs from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "line down the side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "front of the knobs",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Turn the body.", "Cut 16 flutes.", "Add the line over top and side.", "Set knob_ring under it."],
+   "unknown": ["shaft", "gap under the knob"],
+   "used_for": ["mixer.filter_1", "mixer.filter_2"]
+  },
+  {
+   "id": "knob_ring",
+   "name": "Black ring under a knob",
+   "kind": "ring",
+   "count": 12,
+   "size": {
+    "dia": {"v": 21.08, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "low step with a bright edge"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.6, 0], [10.53, 0], [10.53, 0.15], [10.2, 0.5], [9.2, 0.5], [8.7, 0.1], [7.6, 0.1], [7.6, 0]],
+    "base": "top face",
+    "c": "photo",
+    "src": "RMIX",
+    "tol": 0.4
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "RMIX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_6-2048x1204.jpg",
+     "shows": "two black rings round each knob",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "ring at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Flat ring with a raised outer edge."],
+   "unknown": ["true height"],
+   "used_for": [
+    "mixer.gain_1_ring",
+    "mixer.high_1_ring",
+    "mixer.low_1_ring",
+    "mixer.filter_1_ring",
+    "mixer.gain_2_ring",
+    "mixer.high_2_ring",
+    "mixer.low_2_ring",
+    "mixer.filter_2_ring",
+    "mixer.master_ring",
+    "mixer.phones_ring",
+    "mixer.cue_mix_ring",
+    "mixer.aux_ring"
+   ]
+  },
+  {
+   "id": "encoder",
+   "name": "Track encoder, push",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge"},
+    "h": {"v": 11.2, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "ring_dia": {"v": 27.73, "c": "photo", "src": "TOP", "tol": 0.3, "how": "width on the straight-on picture"}
+   },
+   "dims": {
+    "well_dia": {"v": 27.73, "c": "photo", "src": "TOP", "tol": 0.3, "how": "width on the straight-on picture"},
+    "top_edge": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "fine edge"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [11.75, 0], [11.75, 10.7], [11.3, 11.2], [0, 10.9]], "base": "top face", "c": "photo", "src": "HERO", "tol": 0.4},
+   "look": {"type": "encoder", "style": "encoder smooth", "cap_color": "#6a6a6c", "body_color": "#0a0a0b", "top_finish": "spun metal look"},
+   "material": "plastic with a spun metal-look top",
+   "colour": "#0d0d0e",
+   "finish": "gloss black side without flutes, top spun with a fan of light",
+   "detail": ["Smooth side, no line.", "It stands in a round well 27.7 mm wide with a black edge."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "knob at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "KORN",
+     "url": "https://cdn.korn.eu/pictures/product/1500/246441.jpg",
+     "shows": "spun top from above",
+     "found_on": "https://www.musikhaus-korn.de/en/reloop-beatpad-2-dj-controller/pd/124689"
+    }
+   ],
+   "build": ["Plain cylinder with a fine edge.", "Radial anisotropic top.", "Ring well round it."],
+   "unknown": ["depth of the well", "detents per turn"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "encoder_ring",
+   "name": "Well edge round the encoder",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 27.73, "c": "photo", "src": "TOP", "tol": 0.3, "how": "width on the straight-on picture"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "low step"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[12.2, 0], [13.85, 0], [13.85, 0.15], [13.6, 0.4], [12.9, 0.4], [12.6, 0.1], [12.2, 0.1], [12.2, 0]],
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.4
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "black edge round the encoder",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_7-2048x1204.jpg",
+     "shows": "front half from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Low black ring."],
+   "used_for": ["mixer.browse_ring"]
+  },
+  {
+   "id": "key_mode_rim",
+   "name": "Black rim in the opening of performance mode key",
+   "kind": "ring",
+   "count": 8,
+   "size": {
+    "w": {"v": 28.96, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 11.82, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 0.93, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RTOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 28.959, "d": 11.82, "r": 2.0}, {"box": [27.095, 9.956, 6], "r": 1.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": [
+    "left.mode_hot_cue_rim",
+    "left.mode_auto_loop_rim",
+    "left.mode_touch_fx_rim",
+    "left.mode_slicer_rim",
+    "right.mode_hot_cue_rim",
+    "right.mode_auto_loop_rim",
+    "right.mode_touch_fx_rim",
+    "right.mode_slicer_rim"
+   ]
+  },
+  {
+   "id": "key_mode",
+   "name": "Performance mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 26.59, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 9.46, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "small round corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 28.96, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 11.82, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "black rim round the key"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_print_w": {"v": 23.7, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"},
+    "top_print_d": {"v": 6.76, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pale frame with a dark printed plate",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.3], [0.35, 1.8]], "w": 26.595, "d": 9.456, "r": 0.9}, {"box": [23.695, 6.756, 0.06], "r": 0.3, "at": [0, 0, 1.78], "colour": "#4b4e52"}]
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#4b4e52", "frame_color": "#c3cdd6", "light": "#2f6bff", "hole": {"w": 28.96, "d": 11.82}},
+   "material": "translucent plastic with a printed top",
+   "colour": "#c3cdd6",
+   "finish": "satin translucent frame, printed top",
+   "detail": [
+    "Colours when lit: HOT CUE blue, AUTO LOOP magenta, TOUCH FX violet, SLICER orange.",
+    "Off, the frame is pale blue-grey (about #c3cdd6) and the top a dark grey print with light letters; on, frame and letters glow."
+   ],
+   "light": {"colour": "#2f6bff", "where": "frame and letters glow, the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "from above, lights off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side and top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit keys close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "all lights on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded box with a soft edge.", "Dark plate on top.", "Black bevelled rim in the opening."],
+   "unknown": ["depth of the key below the cover"],
+   "used_for": [
+    "left.mode_hot_cue",
+    "left.mode_auto_loop",
+    "left.mode_touch_fx",
+    "left.mode_slicer",
+    "right.mode_hot_cue",
+    "right.mode_auto_loop",
+    "right.mode_touch_fx",
+    "right.mode_slicer"
+   ]
+  },
+  {
+   "id": "key_transport_rim",
+   "name": "Black rim in the opening of transport key",
+   "kind": "ring",
+   "count": 8,
+   "size": {
+    "w": {"v": 26.2, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 16.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 1.08, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RFAD",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 26.201, "d": 16.154, "r": 2.0}, {"box": [24.041, 14.093, 6], "r": 1.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": ["left.sync_rim", "left.set_rim", "left.jump_rim", "left.play_rim", "right.sync_rim", "right.set_rim", "right.jump_rim", "right.play_rim"]
+  },
+  {
+   "id": "key_transport",
+   "name": "Transport key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 23.54, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 13.59, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.0, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "small round corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.2, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 16.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "RFAD", "tol": 0.5, "how": "black rim round the key"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_print_w": {"v": 20.84, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "dark print on the top"},
+    "top_print_d": {"v": 11.09, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "dark print on the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pale frame with a dark printed plate",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.5], [0.35, 2.0]], "w": 23.541, "d": 13.593, "r": 0.9}, {"box": [20.841, 11.093, 0.06], "r": 0.3, "at": [0, 0, 1.98], "colour": "#4b4e52"}]
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#4b4e52", "frame_color": "#c3cdd6", "light": "#4d7dff", "hole": {"w": 26.2, "d": 16.15}},
+   "material": "translucent plastic with a printed top",
+   "colour": "#c3cdd6",
+   "finish": "satin translucent frame, printed top",
+   "detail": ["Lit blue.", "Off, the frame is pale blue-grey (about #c3cdd6) and the top a dark grey print with light letters; on, frame and letters glow."],
+   "light": {"colour": "#4d7dff", "where": "frame and letters glow, the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "from above, lights off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side and top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit keys close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "all lights on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded box with a soft edge.", "Dark plate on top.", "Black bevelled rim in the opening."],
+   "unknown": ["depth of the key below the cover"],
+   "used_for": ["left.sync", "left.set", "left.jump", "left.play", "right.sync", "right.set", "right.jump", "right.play"]
+  },
+  {
+   "id": "key_mixer_rim",
+   "name": "Black rim in the opening of CUE and LOAD key",
+   "kind": "ring",
+   "count": 4,
+   "size": {
+    "w": {"v": 18.03, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 11.03, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 1.01, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RTOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 18.026, "d": 11.032, "r": 2.0}, {"box": [16.014, 9.069, 6], "r": 1.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": ["mixer.cue_1_rim", "mixer.load_1_rim", "mixer.cue_2_rim", "mixer.load_2_rim"]
+  },
+  {
+   "id": "key_mixer",
+   "name": "CUE and LOAD key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 15.51, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 8.57, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "small round corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.03, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 11.03, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "black rim round the key"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_print_w": {"v": 12.81, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"},
+    "top_print_d": {"v": 6.07, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pale frame with a dark printed plate",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.1], [0.35, 1.6]], "w": 15.514, "d": 8.569, "r": 0.9}, {"box": [12.814, 6.069, 0.06], "r": 0.3, "at": [0, 0, 1.58], "colour": "#4b4e52"}]
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#4b4e52", "frame_color": "#c3cdd6", "light": "#4d7dff", "hole": {"w": 18.03, "d": 11.03}},
+   "material": "translucent plastic with a printed top",
+   "colour": "#c3cdd6",
+   "finish": "satin translucent frame, printed top",
+   "detail": ["Lit blue.", "Off, the frame is pale blue-grey (about #c3cdd6) and the top a dark grey print with light letters; on, frame and letters glow."],
+   "light": {"colour": "#4d7dff", "where": "frame and letters glow, the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "from above, lights off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side and top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit keys close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "all lights on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded box with a soft edge.", "Dark plate on top.", "Black bevelled rim in the opening."],
+   "unknown": ["depth of the key below the cover"],
+   "used_for": ["mixer.cue_1", "mixer.load_1", "mixer.cue_2", "mixer.load_2"]
+  },
+  {
+   "id": "key_rec_rim",
+   "name": "Black rim in the opening of REC key",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.83, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 10.64, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 0.93, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RTOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 10.835, "d": 10.638, "r": 2.0}, {"box": [8.971, 8.774, 6], "r": 1.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": ["mixer.rec_rim"]
+  },
+  {
+   "id": "key_rec",
+   "name": "REC key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.47, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 8.27, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "small round corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.83, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 10.64, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "black rim round the key"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_print_w": {"v": 6.27, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"},
+    "top_print_d": {"v": 6.07, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pale frame with a dark printed plate",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.0], [0.35, 1.5]], "w": 8.471, "d": 8.274, "r": 0.9}, {"box": [6.271, 6.074, 0.06], "r": 0.3, "at": [0, 0, 1.48], "colour": "#4b4e52"}]
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#4b4e52", "frame_color": "#c3cdd6", "light": "#4d7dff", "hole": {"w": 10.83, "d": 10.64}},
+   "material": "translucent plastic with a printed top",
+   "colour": "#c3cdd6",
+   "finish": "satin translucent frame, printed top",
+   "detail": [
+    "A music note on its top, lit blue.",
+    "Off, the frame is pale blue-grey (about #c3cdd6) and the top a dark grey print with light letters; on, frame and letters glow."
+   ],
+   "light": {"colour": "#4d7dff", "where": "frame and letters glow, the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "from above, lights off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side and top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit keys close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "all lights on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded box with a soft edge.", "Dark plate on top.", "Black bevelled rim in the opening."],
+   "unknown": ["depth of the key below the cover"],
+   "used_for": ["mixer.rec"]
+  },
+  {
+   "id": "key_pitch_rim",
+   "name": "Black rim in the opening of pitch bend key",
+   "kind": "ring",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.23, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 11.03, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 0.93, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RTOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 11.229, "d": 11.032, "r": 2.0}, {"box": [9.365, 9.267, 6], "r": 1.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": ["left.pitch_minus_rim", "left.pitch_plus_rim", "right.pitch_minus_rim", "right.pitch_plus_rim"]
+  },
+  {
+   "id": "key_pitch",
+   "name": "Pitch bend key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 8.87, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 8.77, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "small round corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.23, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 11.03, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "black rim round the key"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_print_w": {"v": 5.46, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"},
+    "top_print_d": {"v": 5.37, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pale frame with a dark printed plate",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.0], [0.35, 1.5]], "w": 8.865, "d": 8.767, "r": 0.9}, {"box": [5.465, 5.367, 0.06], "r": 0.3, "at": [0, 0, 1.48], "colour": "#4b4e52"}]
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#4b4e52", "frame_color": "#c3cdd6", "light": "#4d7dff", "hole": {"w": 11.23, "d": 11.03}},
+   "material": "translucent plastic with a printed top",
+   "colour": "#c3cdd6",
+   "finish": "satin translucent frame, printed top",
+   "detail": ["Lit blue.", "Off, the frame is pale blue-grey (about #c3cdd6) and the top a dark grey print with light letters; on, frame and letters glow."],
+   "light": {"colour": "#4d7dff", "where": "frame and letters glow, the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "from above, lights off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side and top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit keys close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "all lights on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded box with a soft edge.", "Dark plate on top.", "Black bevelled rim in the opening."],
+   "unknown": ["depth of the key below the cover"],
+   "used_for": ["left.pitch_minus", "left.pitch_plus", "right.pitch_minus", "right.pitch_plus"]
+  },
+  {
+   "id": "key_shift_rim",
+   "name": "Black rim in the opening of SHIFT key",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.34, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 11.13, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 1.08, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RTOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 17.336, "d": 11.131, "r": 2.0}, {"box": [15.177, 8.971, 6], "r": 1.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": ["left.shift_rim", "right.shift_rim"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.68, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 8.47, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "small round corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.34, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 11.13, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "RTOP", "tol": 0.5, "how": "black rim round the key"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_print_w": {"v": 11.98, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"},
+    "top_print_d": {"v": 5.97, "c": "photo", "src": "RTOP", "tol": 0.3, "how": "dark print on the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pale frame with a dark printed plate",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.1], [0.35, 1.6]], "w": 14.677, "d": 8.471, "r": 0.9}, {"box": [11.977, 5.971, 0.06], "r": 0.3, "at": [0, 0, 1.58], "colour": "#4b4e52"}]
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#4b4e52", "frame_color": "#c3cdd6", "light": "#ffffff", "hole": {"w": 17.34, "d": 11.13}},
+   "material": "translucent plastic with a printed top",
+   "colour": "#c3cdd6",
+   "finish": "satin translucent frame, printed top",
+   "detail": ["Lit white.", "Off, the frame is pale blue-grey (about #c3cdd6) and the top a dark grey print with light letters; on, frame and letters glow."],
+   "light": {"colour": "#ffffff", "where": "frame and letters glow, the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "from above, lights off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side and top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit keys close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "all lights on",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded box with a soft edge.", "Dark plate on top.", "Black bevelled rim in the opening."],
+   "unknown": ["depth of the key below the cover"],
+   "used_for": ["left.shift", "right.shift"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 25.41, "c": "photo", "src": "RPAD", "tol": 0.3, "how": "width on the straight-on picture"},
+    "d": {"v": 24.33, "c": "photo", "src": "RPAD", "tol": 0.3, "how": "width on the straight-on picture"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "RPAD", "tol": 0.5, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 28.57, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 27.78, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "opening_corner_r": {"v": 3.0, "c": "photo", "src": "RPAD", "tol": 0.5, "how": "black rim"},
+    "top_bevel": {"v": 0.7, "c": "photo", "src": "RPAD", "tol": 0.3, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "soft-edged rubber block",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 0.8], [0.25, 1.2], [0.7, 1.5]], "w": 25.413, "d": 24.329, "r": 2.0}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "cap_color": "#e9edf0", "photo_color": "#e9edf0", "light": "#58b6ff", "hole": {"w": 28.57, "d": 27.78}},
+   "material": "translucent silicone rubber",
+   "colour": "#e4e9ec",
+   "finish": "matt milky white when off",
+   "detail": ["Nothing is printed on the pads.", "Black bevelled rim 1.5 mm wide round each pad."],
+   "light": {"colour": "any colour (RGB)", "where": "the whole pad glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "rubber pad"}, "velocity": true},
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "pads off, close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "side of the pads",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RLIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_12-2048x1204.jpg",
+     "shows": "pads lit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Rounded block with a soft edge.", "Emissive body in any colour."],
+   "unknown": ["depth below the cover"],
+   "used_for": [
+    "left.pad1",
+    "left.pad2",
+    "left.pad3",
+    "left.pad4",
+    "left.pad5",
+    "left.pad6",
+    "left.pad7",
+    "left.pad8",
+    "right.pad1",
+    "right.pad2",
+    "right.pad3",
+    "right.pad4",
+    "right.pad5",
+    "right.pad6",
+    "right.pad7",
+    "right.pad8"
+   ]
+  },
+  {
+   "id": "pad_rim",
+   "name": "Black rim in the opening of a pad",
+   "kind": "ring",
+   "count": 16,
+   "size": {
+    "w": {"v": 28.57, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "d": {"v": 27.78, "c": "photo", "src": "TOP", "tol": 0.25, "how": "width on the straight-on picture"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 1, "how": "goes down into the opening"}
+   },
+   "dims": {
+    "rim_w": {"v": 1.33, "c": "photo", "src": "RPAD", "tol": 0.3, "how": "black edge between cover and key"},
+    "stands_above_cover": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a thin bright edge line in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "frame that fills the opening round the key",
+    "c": "photo",
+    "src": "RPAD",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.95], [0.2, 2.1]], "w": 28.565, "d": 27.777, "r": 3.0}, {"box": [25.913, 24.829, 6], "r": 2.0, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0a0a0b",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "RPAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_9-2048x1204.jpg",
+     "shows": "rims close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rims round the keys",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    }
+   ],
+   "build": ["Thin frame in the opening, 0.15 mm above the cover, inner edge sloping."],
+   "unknown": ["whether it is a loose frame or part of the key sheet"],
+   "used_for": [
+    "left.pad1_rim",
+    "left.pad2_rim",
+    "left.pad3_rim",
+    "left.pad4_rim",
+    "left.pad5_rim",
+    "left.pad6_rim",
+    "left.pad7_rim",
+    "left.pad8_rim",
+    "right.pad1_rim",
+    "right.pad2_rim",
+    "right.pad3_rim",
+    "right.pad4_rim",
+    "right.pad5_rim",
+    "right.pad6_rim",
+    "right.pad7_rim",
+    "right.pad8_rim"
+   ]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, translucent rim",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 153.6, "c": "photo", "src": "HERO", "tol": 1.0, "how": "largest width of the rim; the review says 155 mm"},
+    "top_dia": {"v": 145.0, "c": "photo", "src": "HERO", "tol": 0.5, "how": "upper edge of the slope"},
+    "h": {"v": 8.5, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top edge matched at this height on the solved three-quarter picture"}
+   },
+   "dims": {
+    "opening_dia": {"v": 163.02, "c": "photo", "src": "TOP", "tol": 0.5, "how": "width on the straight-on picture"},
+    "scallop_count": {"v": 28.0, "c": "photo", "src": "HERO+RFRONT", "tol": 0, "how": "12.86 degrees apart on both wheels in two pictures"},
+    "scallop_w": {"v": 11.5, "c": "photo", "src": "HERO", "tol": 0.6, "how": "width at the lower edge"},
+    "scallop_z0": {"v": 2.0, "c": "photo", "src": "HERO", "tol": 0.4, "how": "lower edge"},
+    "scallop_z1": {"v": 7.4, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top of the arch"},
+    "scallop_depth": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "soft shade in every picture"},
+    "led_ring_outer": {"v": 139.48, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width on the straight-on picture"},
+    "led_ring_inner": {"v": 135.54, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width on the straight-on picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "sloping rim with 28 round finger scoops",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[60, 0.3], [75.6, 0.3], [76.4, 1.2], [76.8, 2.0], [76.5, 2.6], [72.9, 7.9], [72.3, 8.4], [71.4, 8.5], [69.7, 8.5], [69.7, 7.5], [60, 7.5], [60, 0.3]]},
+     {"ball": 28.8, "at": [0.0, -87.0, -4.4], "cut": true},
+     {"ball": 28.8, "at": [19.359, -84.819, -4.4], "cut": true},
+     {"ball": 28.8, "at": [37.748, -78.384, -4.4], "cut": true},
+     {"ball": 28.8, "at": [54.244, -68.019, -4.4], "cut": true},
+     {"ball": 28.8, "at": [68.019, -54.244, -4.4], "cut": true},
+     {"ball": 28.8, "at": [78.384, -37.748, -4.4], "cut": true},
+     {"ball": 28.8, "at": [84.819, -19.359, -4.4], "cut": true},
+     {"ball": 28.8, "at": [87.0, -0.0, -4.4], "cut": true},
+     {"ball": 28.8, "at": [84.819, 19.359, -4.4], "cut": true},
+     {"ball": 28.8, "at": [78.384, 37.748, -4.4], "cut": true},
+     {"ball": 28.8, "at": [68.019, 54.244, -4.4], "cut": true},
+     {"ball": 28.8, "at": [54.244, 68.019, -4.4], "cut": true},
+     {"ball": 28.8, "at": [37.748, 78.384, -4.4], "cut": true},
+     {"ball": 28.8, "at": [19.359, 84.819, -4.4], "cut": true},
+     {"ball": 28.8, "at": [0.0, 87.0, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-19.359, 84.819, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-37.748, 78.384, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-54.244, 68.019, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-68.019, 54.244, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-78.384, 37.748, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-84.819, 19.359, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-87.0, 0.0, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-84.819, -19.359, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-78.384, -37.748, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-68.019, -54.244, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-54.244, -68.019, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-37.748, -78.384, -4.4], "cut": true},
+     {"ball": 28.8, "at": [-19.359, -84.819, -4.4], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact scalloped",
+    "top_finish": "grooved",
+    "top_color": "#1d1d1f",
+    "rim_color": "#4a4b4e",
+    "hub_color": "#c9c9c9",
+    "scallops": 28,
+    "scallop_len_mm": 11.5
+   },
+   "material": "translucent plastic, smoke grey",
+   "colour": "#4a4b4e",
+   "finish": "satin; the lower edge is wavy where the scoops end",
+   "detail": [
+    "The side leans from 76.8 mm radius at the bottom to 72.5 mm at the top.",
+    "28 finger scoops, wide at the bottom, round arch at the top.",
+    "It turns in a black round well 163 mm wide with a bright inner lip.",
+    "Unlit it looks dark metallic grey."
+   ],
+   "light": {"colour": "RGB, turns with the record", "where": "the whole rim glows from inside"},
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": true},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "rim unlit at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "rim lit, close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "rim from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RDECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_8-2048x1204.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Turn the rim.", "Cut 28 scoops with a ball.", "Set light ring, grooved top and hub into it."],
+   "unknown": ["depth of a scoop", "gap below the rim"],
+   "used_for": ["left.jog", "right.jog"]
+  },
+  {
+   "id": "jog_light",
+   "name": "Jog wheel, light ring",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "dia": {"v": 139.48, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width on the straight-on picture"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "level with the top"}
+   },
+   "dims": {"inner_dia": {"v": 135.54, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width on the straight-on picture"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[67.7, 0], [69.66, 0], [69.66, 0.95], [69.5, 1.0], [67.9, 1.0], [67.7, 0.95], [67.7, 0]],
+    "base": "own foot",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.4
+   },
+   "look": {"type": "lens"},
+   "material": "milky plastic",
+   "colour": "#cfd8e2",
+   "finish": "satin; pale when off",
+   "light": {"colour": "RGB", "where": "the whole ring"},
+   "references": [
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "lit ring",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "ring unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Flat ring, emissive."],
+   "used_for": ["left.jog_light", "right.jog_light"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, grooved top",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 135.54, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width on the straight-on picture"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "plate let into the rim"}
+   },
+   "dims": {
+    "groove_pitch": {"v": 1.46, "c": "photo", "src": "HERO", "tol": 0.02, "how": "mean of 85 lines from the middle outward"},
+    "groove_count": {"v": 31.0, "c": "photo", "src": "HERO", "tol": 1, "how": "width of the field over the pitch"},
+    "groove_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "fine lines"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0], [67.6, 0], [67.6, 0.95], [67.08, 0.95], [66.83, 0.65], [66.58, 0.65], [66.33, 0.95], [65.62, 0.95], [65.37, 0.65], [65.12, 0.65], [64.87, 0.95], [64.16, 0.95],
+     [63.91, 0.65], [63.66, 0.65], [63.41, 0.95], [62.71, 0.95], [62.46, 0.65], [62.21, 0.65], [61.96, 0.95], [61.25, 0.95], [61.0, 0.65], [60.75, 0.65], [60.5, 0.95],
+     [59.79, 0.95], [59.54, 0.65], [59.29, 0.65], [59.04, 0.95], [58.33, 0.95], [58.08, 0.65], [57.83, 0.65], [57.58, 0.95], [56.87, 0.95], [56.62, 0.65], [56.37, 0.65],
+     [56.12, 0.95], [55.42, 0.95], [55.17, 0.65], [54.92, 0.65], [54.67, 0.95], [53.96, 0.95], [53.71, 0.65], [53.46, 0.65], [53.21, 0.95], [52.5, 0.95], [52.25, 0.65],
+     [52.0, 0.65], [51.75, 0.95], [51.04, 0.95], [50.79, 0.65], [50.54, 0.65], [50.29, 0.95], [49.59, 0.95], [49.34, 0.65], [49.09, 0.65], [48.84, 0.95], [48.13, 0.95],
+     [47.88, 0.65], [47.63, 0.65], [47.38, 0.95], [46.67, 0.95], [46.42, 0.65], [46.17, 0.65], [45.92, 0.95], [45.21, 0.95], [44.96, 0.65], [44.71, 0.65], [44.46, 0.95],
+     [43.76, 0.95], [43.51, 0.65], [43.26, 0.65], [43.01, 0.95], [42.3, 0.95], [42.05, 0.65], [41.8, 0.65], [41.55, 0.95], [40.84, 0.95], [40.59, 0.65], [40.34, 0.65],
+     [40.09, 0.95], [39.38, 0.95], [39.13, 0.65], [38.88, 0.65], [38.63, 0.95], [37.93, 0.95], [37.68, 0.65], [37.43, 0.65], [37.18, 0.95], [36.47, 0.95], [36.22, 0.65],
+     [35.97, 0.65], [35.72, 0.95], [35.01, 0.95], [34.76, 0.65], [34.51, 0.65], [34.26, 0.95], [33.55, 0.95], [33.3, 0.65], [33.05, 0.65], [32.8, 0.95], [32.1, 0.95],
+     [31.85, 0.65], [31.6, 0.65], [31.35, 0.95], [30.64, 0.95], [30.39, 0.65], [30.14, 0.65], [29.89, 0.95], [29.18, 0.95], [28.93, 0.65], [28.68, 0.65], [28.43, 0.95],
+     [27.72, 0.95], [27.47, 0.65], [27.22, 0.65], [26.97, 0.95], [26.27, 0.95], [26.02, 0.65], [25.77, 0.65], [25.52, 0.95], [24.81, 0.95], [24.56, 0.65], [24.31, 0.65],
+     [24.06, 0.95], [23.35, 0.95], [23.1, 0.65], [22.85, 0.65], [22.6, 0.95], [21.0, 0.95], [20.6, 0.5], [0, 0.5]
+    ],
+    "base": "own foot",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "jog_plate"},
+   "material": "rubberised plastic (est)",
+   "colour": "#1d1d1f",
+   "finish": "matt black with fine round grooves",
+   "references": [
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "grooves close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "top at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RDECK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_8-2048x1204.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Turn the plate with its grooves."],
+   "unknown": ["depth of the grooves"],
+   "used_for": ["left.jog_plate", "right.jog_plate"]
+  },
+  {
+   "id": "jog_hub",
+   "name": "Jog wheel, metal disc in the middle",
+   "kind": "plate",
+   "count": 2,
+   "size": {
+    "dia": {"v": 41.12, "c": "photo", "src": "TOP", "tol": 0.3, "how": "width on the straight-on picture"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "thin disc in a shallow dish"}
+   },
+   "look": {"type": "jog_hub"},
+   "material": "aluminium, spun",
+   "colour": "#c9c9c9",
+   "finish": "bright, spun, fan of light",
+   "detail": ["A maker mark in black fills the disc: leave it blank."],
+   "references": [
+    {
+     "source": "CLOSE",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234963_Reloop_AB10.jpg",
+     "shows": "disc close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2"
+    },
+    {
+     "source": "KORN",
+     "url": "https://cdn.korn.eu/pictures/product/1500/246441.jpg",
+     "shows": "disc from above",
+     "found_on": "https://www.musikhaus-korn.de/en/reloop-beatpad-2-dj-controller/pd/124689"
+    }
+   ],
+   "build": ["Thin spun disc."],
+   "unknown": ["thickness"],
+   "used_for": ["left.jog_hub", "right.jog_hub"]
+  },
+  {
+   "id": "jog_well",
+   "name": "Well round the jog wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 164.5, "c": "photo", "src": "TOP", "tol": 0.5, "how": "width on the straight-on picture"},
+    "h": {"v": 6.0, "c": "est", "src": null, "tol": 3, "how": "black gap, floor out of sight"}
+   },
+   "dims": {"lip_r_inner": {"v": 78.5, "c": "photo", "src": "HERO", "tol": 0.5, "how": "bright round lip"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[60, 0], [81.3, 0], [81.3, 5.75], [82.2, 5.8], [82.2, 6.05], [81.4, 6.2], [80.2, 6.0], [79.3, 5.2], [78.6, 3.6], [78.4, 0.8], [60, 0.8], [60, 0]],
+    "base": "own foot, 6 mm below the top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.8
+   },
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss; its round lip catches the light",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "bright lip and black gap",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "lip from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Turn the well with its round lip."],
+   "unknown": ["depth"],
+   "used_for": ["left.jog_well", "right.jog_well"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 22.0, "c": "photo", "src": "HERO", "tol": 0.4, "how": "foot, on the cap of channel 2"},
+     "d": {"v": 8.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "foot"},
+     "h": {"v": 17.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "top edge matched at this height on the solved three-quarter picture"},
+     "color": "#141416",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.8, "c": "photo", "src": "HERO", "tol": 0.5, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "top_w": {"v": 19.7, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top"},
+    "top_d": {"v": 4.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "top"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "RFAD", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "wedge with a white line over the top and down both ends, on a flat metal stem",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-11, 1.8], [-10.1, 15.9], [-9.4, 16.9], [9.4, 16.9], [10.1, 15.9], [11, 1.8]],
+      "d": 12,
+      "within": {"side": [[-4.1, 1.8], [-2.2, 16.2], [-1.5, 16.9], [1.5, 16.9], [2.2, 16.2], [4.1, 1.8]], "w": 40}
+     },
+     {"pts": [[-11.15, 1.8], [-10.25, 16.0], [-9.4, 17.15], [9.4, 17.15], [10.25, 16.0], [11.15, 1.8]], "d": 1.2, "colour": "#f2f2f2"},
+     {"box": [1.2, 4, 3], "at": [0, 0, -1], "r": 0.2, "colour": "#8a8a8a", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black, white line",
+   "detail": ["A maker mark is pressed into the front face: leave it smooth.", "The crossfader cap is the same piece turned by 90 degrees."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.7, "c": "photo", "src": "RFAD", "tol": 0.4, "how": "length of the printed scale"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "two caps at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "three caps from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_7-2048x1204.jpg",
+     "shows": "caps from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.fullcompass.com/prod/519641-reloop-236827-crossfader-knob-for-beatpad-2",
+     "found_on": "https://www.fullcompass.com/prod/519641-reloop-236827-crossfader-knob-for-beatpad-2",
+     "shows": "spare part 236827: crossfader knob for the Beatpad 2; the shop turned the tool away, link only"
+    }
+   ],
+   "build": ["Wedge from the two outlines.", "White line 1.2 mm over the top and both ends.", "Stem below."],
+   "unknown": ["stem"],
+   "maker_part_no": "236827",
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.4, "c": "photo", "src": "HERO+RTOP", "tol": 0.5, "how": "width of the lips"},
+     "d": {"v": 20.4, "c": "photo", "src": "HERO", "tol": 0.6, "how": "from lip to lip"},
+     "h": {"v": 13.8, "c": "photo", "src": "HERO", "tol": 0.4, "how": "top edge matched at this height on the solved three-quarter picture"},
+     "color": "#1a1a1c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.2, "c": "photo", "src": "HERO", "tol": 0.5, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "ridge_w": {"v": 16.6, "c": "photo", "src": "HERO", "tol": 0.3, "how": "ridge"},
+    "ridge_d": {"v": 4.0, "c": "photo", "src": "HERO", "tol": 0.4, "how": "ridge"},
+    "lip_h": {"v": 3.5, "c": "photo", "src": "HERO", "tol": 0.5, "how": "top edge matched at this height on the solved three-quarter picture"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "RTOP", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "saddle: narrow ridge in the middle, both sides scooped down to thin lips",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.5,
+    "solids": [
+     {
+      "side": [
+       [-10.2, 2.2], [-10.2, 3.4], [-9.4, 3.8], [-7.6, 4.2], [-5.2, 6.0], [-3.4, 9.0], [-2.7, 12.0], [-2.0, 13.3], [2.0, 13.3], [2.7, 12.0], [3.4, 9.0], [5.2, 6.0],
+       [7.6, 4.2], [9.4, 3.8], [10.2, 3.4], [10.2, 2.2]
+      ],
+      "w": 17.0
+     },
+     {"box": [16.6, 1.2, 0.5], "r": 0.15, "at": [0, 0, 13.3], "colour": "#f2f2f2"},
+     {"box": [1.2, 4, 3.4], "r": 0.2, "at": [0, 0, -1], "colour": "#8a8a8a", "metal": true}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#1a1a1c",
+   "finish": "satin black, white line",
+   "detail": ["The white line is a raised rib on the ridge."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "pub", "src": "REVIEW"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "cap of the right deck",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_3-2048x1204.jpg",
+     "shows": "both caps from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "caps from behind",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Pull the saddle outline along the width.", "White rib on the ridge."],
+   "unknown": ["whether the lower lip is hollow"],
+   "used_for": ["left.pitch", "right.pitch"]
+  },
+  {
+   "id": "led_window",
+   "name": "Status light in a black frame",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 8.08, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "width on the straight-on picture"},
+    "d": {"v": 5.32, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "width on the straight-on picture"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "low frame"}
+   },
+   "dims": {
+    "opening_w": {"v": 7.49, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "width on the straight-on picture"},
+    "opening_d": {"v": 4.73, "c": "photo", "src": "RFAD", "tol": 0.3, "how": "width on the straight-on picture"},
+    "lens_w": {"v": 4.83, "c": "photo", "src": "RFAD", "tol": 0.2, "how": "width on the straight-on picture"},
+    "lens_d": {"v": 1.97, "c": "photo", "src": "RFAD", "tol": 0.2, "how": "width on the straight-on picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black frame with a pale lens",
+    "c": "photo",
+    "src": "RFAD",
+    "tol": 0.3,
+    "solids": [{"box": [8.077, 5.319, 0.35], "r": 0.5}, {"box": [4.827, 1.97, 0.1], "r": 0.2, "at": [0, 0, 0.33], "colour": "#a9b9cc", "glow": 0.4}]
+   },
+   "look": {"type": "led", "style": "rect"},
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss frame, milky lens",
+   "light": {"colour": "#7fb4ff", "where": "lens"},
+   "references": [
+    {
+     "source": "RFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_7-2048x1204.jpg",
+     "shows": "both windows from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "both windows at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Black frame, pale lens in it."],
+   "used_for": ["mixer.led_ios", "mixer.led_cntrl"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.9, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 1.5, "c": "photo", "src": "RFRONT+HERO", "tol": 0.4, "how": "shift of its end between two pictures"}
+   },
+   "dims": {
+    "ring_dia": {"v": 9.1, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hole_dia": {"v": 6.3, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "collar, bush, hole",
+    "c": "photo",
+    "src": "RFRONT",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [9.9, 0.5], "colour": "#0d0d0e"},
+     {"cyl": [9.1, 1.5], "bevel": 0.3},
+     {"cyl": [6.3, 20], "at": [0, 0, 0.3], "cut": true},
+     {"cyl": [6.3, 0.2], "colour": "#030303", "at": [0, 0, 0.25]}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack-6.35-panel"},
+   "material": "metal bush",
+   "colour": "#cfcfcc",
+   "finish": "bright nickel",
+   "detail": ["Bright metal ring in a thin black collar."],
+   "references": [
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "MIC and PHONES jacks",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "PHONES jack",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "both jacks",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Collar, bush and dark hole."],
+   "unknown": ["depth"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.mic", "front.phones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.2, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 0.7, "c": "photo", "src": "RFRONT+HERO", "tol": 0.4, "how": "shift of its end between two pictures"}
+   },
+   "dims": {
+    "ring_dia": {"v": 6.8, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "collar, bush, hole",
+    "c": "photo",
+    "src": "RFRONT",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [7.2, 0.5], "colour": "#0d0d0e"},
+     {"cyl": [6.8, 0.7], "bevel": 0.3},
+     {"cyl": [3.6, 20], "at": [0, 0, 0.3], "cut": true},
+     {"cyl": [3.6, 0.2], "colour": "#030303", "at": [0, 0, 0.25]}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack-3.5-panel"},
+   "material": "black plastic",
+   "colour": "#2a2a2b",
+   "finish": "satin black",
+   "detail": ["Black ring with a flat face."],
+   "references": [
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "small PHONES jack",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "the same at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Collar, bush and dark hole."],
+   "unknown": ["depth"],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "MIC LEVEL knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 6.8, "c": "photo", "src": "RFRONT", "tol": 0.8, "how": "its face is shifted against the printed line above it"}
+   },
+   "dims": {
+    "dot_dia": {"v": 1.7, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "dot_r": {"v": 3.6, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "smooth cylinder with a bright edge and a white dot",
+    "c": "photo",
+    "src": "RFRONT",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [10.4, 6.8], "bevel": 0.3},
+     {"cyl": [9.7, 0.06], "at": [0, 0, 6.76], "colour": "#5c5c5e", "metal": true},
+     {"cyl": [1.7, 0.1], "at": [2.2, 2.9, 6.8], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "smooth dot", "cap_color": "#5c5c5e", "body_color": "#0d0d0e", "dot_color": "#f0f0f0"},
+   "material": "plastic with a spun metal-look face",
+   "colour": "#0d0d0e",
+   "finish": "gloss black side, spun dark face, fine bright edge",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 15, "how": "marks 0 and 10 at the lower left and right"}},
+   "references": [
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "knob from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_5_n.jpg",
+     "shows": "knob from the side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "knob from the front",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Cylinder, spun face, white dot."],
+   "unknown": ["shaft"],
+   "used_for": ["front.mic_level"]
+  },
+  {
+   "id": "wall_screw",
+   "name": "Black cross-head screw",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.4, "c": "photo", "src": "RFRONT", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "round head"}
+   },
+   "dims": {"cross_w": {"v": 2.8, "c": "est", "src": null, "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "what": "round head with a cross recess",
+    "c": "photo",
+    "src": "RFRONT",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [2.7, 0], [2.6, 0.8], [1.9, 1.6], [0, 2.0]]},
+     {"box": [2.8, 0.7, 2], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.7, 2.8, 2], "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#161617",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "RFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_10-2048x1204.jpg",
+     "shows": "two screws beside the MIC group",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "two screws at each XLR socket",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    }
+   ],
+   "build": ["Round head with a cross recess."],
+   "unknown": ["thread"],
+   "used_for": ["front_screw_1", "front_screw_2", "xlr_screw_1", "xlr_screw_2", "xlr_screw_3", "xlr_screw_4"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 9.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 7.3, "c": "photo", "src": "RREAR", "tol": 0.8, "how": "its end is shifted against its foot"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "insert_dia": {"v": 6.6, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "pin_hole_dia": {"v": 2.9, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "pitch": {"v": 14.9, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "foot ring, gold barrel, coloured insert, pin hole",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [9.4, 0.8]},
+     {"cyl": [8.3, 7.3], "bevel": 0.3},
+     {"cyl": [6.7, 3], "at": [0, 0, 5.9], "cut": true},
+     {"cyl": [6.6, 1.0], "at": [0, 0, 5.8], "colour": "#e8e8e4"},
+     {"cyl": [2.9, 0.2], "at": [0, 0, 6.75], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#c8ab62",
+   "finish": "gold",
+   "detail": ["Red insert for R, white for L."],
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "four sockets",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "four sockets from behind",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    },
+    {
+     "source": "UREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5901.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    }
+   ],
+   "build": ["Shared RCA socket, gold."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.aux_r", "rear.aux_l", "rear.master_rca_r", "rear.master_rca_l"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.8, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 11.0, "c": "photo", "src": "RREAR", "tol": 1.5, "how": "its face is shifted against its foot"}
+   },
+   "dims": {"slot_w": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "cross slot in the face"}},
+   "profile": {
+    "kind": "solids",
+    "what": "thumb screw with a knurled side and a slotted face",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.8,
+    "solids": [
+     {"cyl": [6.0, 3.5]},
+     {"cyl": [7.8, 8.0], "at": [0, 0, 3.0], "bevel": 0.5},
+     {"box": [0.5, 0.8, 7], "at": [0.0, 3.95, 3.2], "turn": 0, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [1.35, 3.71, 3.2], "turn": 20, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [2.54, 3.03, 3.2], "turn": 40, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [3.42, 1.98, 3.2], "turn": 60, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [3.89, 0.69, 3.2], "turn": 80, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [3.89, -0.69, 3.2], "turn": 100, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [3.42, -1.97, 3.2], "turn": 120, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [2.54, -3.03, 3.2], "turn": 140, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [1.35, -3.71, 3.2], "turn": 160, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [0.0, -3.95, 3.2], "turn": 180, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-1.35, -3.71, 3.2], "turn": 200, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-2.54, -3.03, 3.2], "turn": 220, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-3.42, -1.98, 3.2], "turn": 240, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-3.89, -0.69, 3.2], "turn": 260, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-3.89, 0.69, 3.2], "turn": 280, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-3.42, 1.98, 3.2], "turn": 300, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-2.54, 3.03, 3.2], "turn": 320, "cut": true},
+     {"box": [0.5, 0.8, 7], "at": [-1.35, 3.71, 3.2], "turn": 340, "cut": true},
+     {"box": [9, 1.2, 2], "at": [0, 0, 9.8], "cut": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "ground_post"},
+   "material": "nickel-plated metal",
+   "colour": "#c9c9c6",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "bright thumb screw",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Thumb screw: knurl the side, slot the face."],
+   "standard_part": "ground-post",
+   "used_for": ["rear.ground"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.8, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hgt": {"v": 6.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 2.8, "c": "est", "src": null, "tol": 1, "how": "the grip stands out"}
+   },
+   "dims": {
+    "grip_w": {"v": 5.8, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "travel": {"v": 3.6, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black opening with a ribbed grip, shown at the right",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [9.8, 6.4, 0.15], "r": 0.4, "colour": "#050506"},
+     {"box": [5.8, 5.6, 2.8], "r": 0.3, "at": [1.8, 0, 0]},
+     {"box": [0.45, 7, 1], "at": [0.0, 0, 2.3], "cut": true},
+     {"box": [0.45, 7, 1], "at": [0.9, 0, 2.3], "cut": true},
+     {"box": [0.45, 7, 1], "at": [1.8, 0, 2.3], "cut": true},
+     {"box": [0.45, 7, 1], "at": [2.7, 0, 2.3], "cut": true},
+     {"box": [0.45, 7, 1], "at": [3.6, 0, 2.3], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#19191a",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 3.6, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}, "positions": 2},
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "PH/LN and EQ PRESET switches",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "both switches",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Dark opening with a ribbed grip."],
+   "used_for": ["rear.aux_switch", "rear.eq_preset"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR socket, male",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.2, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 2.5, "c": "photo", "src": "RREAR", "tol": 0.7, "how": "width of the rim on the far side"}
+   },
+   "dims": {
+    "inner_dia": {"v": 17.0, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "pin_dia": {"v": 2.4, "c": "est", "src": null, "tol": 0.1, "how": "standard pin"},
+    "pin_circle_r": {"v": 4.3, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "round flange, deep cup, three pins",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [22.2, 2.5], "bevel": 0.8},
+     {"cyl": [17.0, 6], "at": [0, 0, 0.2], "cut": true},
+     {"cyl": [16.9, 0.1], "at": [0, 0, 0.1], "colour": "#040404"},
+     {"cyl": [2.4, 1.8], "bevel": 0.5, "at": [-3.75, -0.8, 0.2], "colour": "#d9bd70", "metal": true},
+     {"cyl": [2.4, 1.8], "bevel": 0.5, "at": [3.75, -0.8, 0.2], "colour": "#d9bd70", "metal": true},
+     {"cyl": [2.4, 1.8], "bevel": 0.5, "at": [0, 3.2, 0.2], "colour": "#d9bd70", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold pins",
+   "colour": "#1d1d1f",
+   "finish": "satin black",
+   "detail": ["No square plate: a round flange and two screws, one at the upper left and one at the lower right."],
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "both sockets",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "both sockets from behind",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    },
+    {
+     "source": "UREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_1_b2a402cda24cfcf95ce9130e38669b2b_IMG_5901.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/557786/Reloop-BEATPAD2.htm"
+    }
+   ],
+   "build": ["Shared male XLR insert with a round flange."],
+   "unknown": ["depth"],
+   "standard_part": "xlr-3-male-panel",
+   "used_for": ["rear.master_xlr_r", "rear.master_xlr_l"]
+  },
+  {
+   "id": "dimmer_knob",
+   "name": "LED DIMMER knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.6, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 6.4, "c": "photo", "src": "RREAR", "tol": 0.8, "how": "its face is shifted against its foot"}
+   },
+   "dims": {
+    "face_dia": {"v": 5.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "notch": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "small mark at its edge"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [3.3, 0], [3.2, 1.5], [2.75, 6.1], [2.5, 6.4], [0, 6.4]], "base": "rear wall", "c": "photo", "src": "RREAR", "tol": 0.4},
+   "look": {"type": "knob", "style": "smooth", "body_color": "#101011"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 280.0, "c": "est", "src": null, "tol": 20, "how": "marks 0 and 10"}},
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "small knob under the white label",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Small tapered knob."],
+   "used_for": ["rear.led_dimmer"]
+  },
+  {
+   "id": "mini_din",
+   "name": "iOS connection, 9-pin mini DIN",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.1, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hgt": {"v": 13.3, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.6, "how": "face of the block near the wall"}
+   },
+   "dims": {
+    "ring_dia": {"v": 10.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "inner_dia": {"v": 9.0, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "pin_holes": {"v": 9.0, "c": "photo", "src": "RREAR", "tol": 1, "how": "counted: rows of 3, 4 and 2"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black block, bright ring, nine pin holes",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [14.1, 13.3, 0.6], "r": 0.3},
+     {"cyl": [10.4, 0.2], "at": [0, 0.3, 0.55], "colour": "#c9c9c6", "metal": true},
+     {"cyl": [9.0, 0.1], "at": [0, 0.3, 0.72], "colour": "#0c0c0d"},
+     {"cyl": [7.9, 0.06], "at": [0, 0.3, 0.8], "colour": "#2b2b2d"},
+     {"cyl": [0.8, 0.06], "at": [-2, -1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [0, -1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [2, -1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [-2.6, 1.1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [-0.9, 1.1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [0.9, 1.1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [2.6, 1.1, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [-0.9, 3, 0.85], "colour": "#030303"},
+     {"cyl": [0.8, 0.06], "at": [0.9, 3, 0.85], "colour": "#030303"}
+    ]
+   },
+   "look": {"type": "socket", "style": "mini_din"},
+   "material": "black plastic, metal ring",
+   "colour": "#19191a",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "socket marked iOS Connection",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "socket close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Block, ring, dark insert with nine holes."],
+   "unknown": ["depth"],
+   "standard_part": "mini-din-9",
+   "used_for": ["rear.ios"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.3, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hgt": {"v": 11.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "shell just in front of the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "opening_h": {"v": 7.8, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "white block with the usual opening and tongue",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [12.3, 11.4, 0.5], "r": 0.5},
+     {"xy": [[-4.2, 3.9], [-4.2, -2.2], [-2.6, -3.9], [2.6, -3.9], [4.2, -2.2], [4.2, 3.9]], "h": 0.06, "at": [0, 0, 0.48], "colour": "#8c8c86"},
+     {"box": [5.6, 3.2, 0.3], "r": 0.2, "at": [0, 0, 0.5], "colour": "#eeeeea"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "white plastic in a metal shell",
+   "colour": "#e4e3dc",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "socket",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "socket close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Shared USB-B socket, white."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Cable clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.3, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hgt": {"v": 17.0, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "the lower half bends away from the wall"}
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "sheet"},
+    "upper_end_r": {"v": 5.0, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "metal strap: flat upper half with a round end, lower half bent out",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.8,
+    "solids": [
+     {
+      "xy": [
+       [-5.0, 1.0], [-5.0, -3.5], [-4.83, -4.79], [-4.33, -6.0], [-3.54, -7.04], [-2.5, -7.83], [-1.29, -8.33], [-0.0, -8.5], [1.29, -8.33], [2.5, -7.83], [3.54, -7.04],
+       [4.33, -6.0], [4.83, -4.79], [5.0, -3.5], [5.0, 1.0]
+      ],
+      "h": 1.2
+     },
+     {"side": [[0.8, 0], [0.8, 1.2], [2.6, 4.6], [8.5, 4.6], [8.5, 3.4], [3.4, 3.4], [2.0, 0]], "w": 10.3}
+    ]
+   },
+   "look": {"type": "clip"},
+   "material": "steel, zinc-plated",
+   "colour": "#c4c4c2",
+   "finish": "bright grey",
+   "detail": ["Holds the plugged cables; one cross-head screw."],
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "clamp between USB and DC",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "clamp and screw close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Strap with a round upper end, bent out below."],
+   "unknown": ["true bend"],
+   "used_for": ["cable_clamp"]
+  },
+  {
+   "id": "clamp_screw",
+   "name": "Screw of the cable clamp",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.2, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "pan head"}
+   },
+   "dims": {"cross_w": {"v": 2.8, "c": "est", "src": null, "tol": 0.4, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#c9c4b4",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "bright screw",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "used_for": ["clamp_screw"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hgt": {"v": 11.4, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "block near the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.2, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "pin_dia": {"v": 2.1, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black block with a round hole and a pin",
+    "c": "photo",
+    "src": "RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [9.4, 11.4, 0.5], "r": 0.3},
+     {"cyl": [6.2, 0.06], "at": [0, -0.3, 0.48], "colour": "#040404"},
+     {"cyl": [2.1, 0.3], "at": [0, -0.3, 0.5], "colour": "#d4c9a8", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "socket marked DC IN",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "socket close up",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Block with hole and pin."],
+   "standard_part": "dc-barrel",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "power_button",
+   "name": "POWER push switch",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.8, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "RREAR", "tol": 1, "how": "its face is shifted against its foot; drawn in the off position"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.6, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "edge": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "round edge"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [4.9, 0], [4.9, 4.5], [4.4, 5.0], [0, 5.0]], "base": "rear wall", "c": "photo", "src": "RREAR", "tol": 0.5},
+   "look": {"type": "button", "style": "round"},
+   "material": "black plastic",
+   "colour": "#131314",
+   "finish": "satin",
+   "motion": {"kind": "push on, push off", "axis": "y", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "latching switch"}},
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "round button",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Round cap with a soft edge."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.0, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "hgt": {"v": 3.5, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "laid flat through the solved camera"},
+    "recess": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "dark opening"}
+   },
+   "profile": {"kind": "solids", "what": "dark rounded slot", "c": "photo", "src": "RREAR", "tol": 0.3, "solids": [{"box": [7.0, 3.5, 0.05], "r": 0.8}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the rear wall",
+   "colour": "#030303",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "RREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/11/Reloop_Beatpad2_2-2048x1204.jpg",
+     "shows": "slot under the lock mark",
+     "found_on": "https://www.bonedo.de/artikel/reloop-beatpad-2-test/"
+    },
+    {
+     "source": "MAN7",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-234963_Reloop_IM.pdf",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-beatpad-2",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Rounded slot cut into the wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  }
+ ]
+}

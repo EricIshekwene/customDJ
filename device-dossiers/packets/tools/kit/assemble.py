@@ -7,6 +7,7 @@
 Writes <id>.blend with one object for each placed piece, named by its id and sharing one mesh for each part, and a picture. With
 --camera the picture is taken with the solved camera of that source in references.json (auto: the best one), so it can be laid over
 the maker's own picture; --raw and --overlay do that: our unit on top, the maker's picture below it, both mixed at the bottom.
+--picture <file> takes that file instead of the original, for a camera that was solved on a lens-corrected copy.
 Every size, outline, hole and place comes from the packet; a piece that cannot be made from it is reported. This is the test that a
 packet is complete and right, and a starting scene with the right sizes. The fine shapes are still to be modelled.
 """
@@ -18,6 +19,7 @@ import re
 import struct
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -468,7 +470,9 @@ class Artwork:
         (x0, y0), (x1, y1) = self.at(r[0], r[1]), self.at(r[2], r[3])
         return [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]
 
-    def text(self, words, r, color):
+    def text(self, words, r, color, turn=0.0):
+        """turn: degrees clockwise as you read the face. r is then the box round the turned word, or the box of the straight word
+        that is turned round its middle: the letters' own shape tells which"""
         words, (x0, y0, x1, y1) = str(words), self.rect(r)
         path = next((f for f in (FONTS if words.isascii() else SYMBOLS) if Path(f).exists()), None)
         if not path or not words.strip() or x1 - x0 < 1 or y1 - y0 < 1:
@@ -477,7 +481,17 @@ class Artwork:
         a, b, c, e = font.getbbox(words)
         mask = Image.new("L", (c - a, e - b))
         ImageDraw.Draw(mask).text((-a, -b), words, 255, font=font)
-        mask = mask.resize((max(1, round(x1 - x0)), max(1, round(y1 - y0))), Image.LANCZOS)
+        if turn:
+            s, k, w, h = abs(math.sin(math.radians(turn))), abs(math.cos(math.radians(turn))), x1 - x0, y1 - y0
+            shape, (tw, th) = math.log(w / h), (mask.width * k + mask.height * s, mask.width * s + mask.height * k)
+            if abs(shape - math.log(tw / th)) < abs(shape - math.log(mask.width / mask.height)):
+                size = min(w / tw, h / th)
+                w, h = (h, w) if k < 0.02 else (mask.width * size, mask.height * size)
+            mask = mask.resize((max(1, round(w)), max(1, round(h))), Image.LANCZOS)
+            mask = mask.rotate(-turn, expand=True, resample=Image.BICUBIC)
+            x0, y0 = (x0 + x1 - mask.width) / 2, (y0 + y1 - mask.height) / 2
+        else:
+            mask = mask.resize((max(1, round(x1 - x0)), max(1, round(y1 - y0))), Image.LANCZOS)
         mask = mask.transpose(Image.FLIP_LEFT_RIGHT) if self.back else mask
         self.image.paste(Image.new("RGBA", mask.size, color), (round(x0), round(y0)), mask)
 
@@ -533,7 +547,7 @@ class Artwork:
                 [r[0], r[1] + (i + 0.1) * step, r[2], r[1] + (i + 0.9) * step] for i in range(len(lines))
             ]
             for word, place in zip(lines, rows if len(lines) > 1 else [r]):
-                self.text(word, place, color)
+                self.text(word, place, color, number(f.get("rot_deg") or f.get("rot")) or 0.0 if len(lines) == 1 else 0.0)
         elif kind in ("printed_box", "printed_fill"):
             radius = (f.get("corner_r") or 0.2) * PX
             self.draw.rounded_rectangle(self.rect(r), radius, fill=color)
@@ -799,7 +813,7 @@ def cover(item, p, holes, dossier, art, W, D):
     whole = wide * deep > 0.8 * W * D
     corner = number((p.get("size") or {}).get("corner_r")) or number((p.get("dims") or {}).get("corner_r"))
     if whole:
-        corner = number((dossier["body"].get("silhouette_top") or {}).get("corner_radius_mm")) or 1.0
+        corner = corner or number((dossier["body"].get("silhouette_top") or {}).get("corner_radius_mm")) or 1.0
     cx, cy = item["x"] - W / 2, D / 2 - item["y"]
     room = lambda x, y: (
         min(max(x, cx - wide / 2 + 0.05), cx + wide / 2 - 0.05),
@@ -964,7 +978,7 @@ def camera(rows, key, size):
         o.matrix_world = m
         data.sensor_fit, data.sensor_width = "HORIZONTAL", 36
         data.lens = row["focal_px"] * 36 / wide
-        cx, cy = row["centre_px"]
+        cx, cy = row.get("centre_px") or (wide / 2, high / 2)
         data.shift_x, data.shift_y = -(cx - wide / 2) / wide, (cy - high / 2) / wide
         k = min(1, 1600 / wide)
         scene.render.resolution_x, scene.render.resolution_y = round(wide * k), round(high * k)
@@ -975,8 +989,49 @@ def camera(rows, key, size):
     scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
 
 
+def wall_levels(face, prints, W, D):
+    """how far the wall stands in front of (+) or behind (-) the outline of the unit at each print that names no level, and the
+    level that most of them share: looked up on the finished pieces, all round the print, so that a knob in its middle or one hole
+    does not count"""
+    bpy.context.view_layer.update()
+    graph, found = bpy.context.evaluated_depsgraph_get(), []
+    for f in prints:
+        points = [tuple(p) for p in f.get("points") or f.get("outline") or [q for o in f.get("outlines") or [] for q in o]]
+        if f.get("rect"):
+            x0, y0, x1, y1 = f["rect"]
+        elif points:
+            x0, x1, y0, y1 = *[g(p[0] for p in points) for g in (min, max)], *[g(p[1] for p in points) for g in (min, max)]
+        elif f.get("centre"):
+            r = number(f.get("r1")) or number(f.get("r_mm")) or number(f.get("r")) or 1.0
+            x, y = f["centre"]
+            x0, y0, x1, y1 = x - r, y - r, x + r, y + r
+        else:
+            found.append(None)
+            continue
+        hits = Counter()
+        for i in range(5):
+            for u, v in ((i / 4, -0.0), (i / 4, 1.0), (0.0, i / 4), (1.0, i / 4)):
+                a, z = x0 + (x1 - x0) * u, y0 + (y1 - y0) * v
+                side = 1 if face in ("rear", "right") else -1
+                if face in ("rear", "front"):
+                    start, way = Vector((a - W / 2, side * (D / 2 + 60), z)), Vector((0, -side, 0))
+                else:
+                    start, way = Vector((side * (W / 2 + 60), D / 2 - a, z)), Vector((-side, 0, 0))
+                hit, place, *_ = bpy.context.scene.ray_cast(graph, start, way)
+                far = 60 - (place - start).length if hit else None
+                if hit and far > -120:
+                    hits[round(far, 1)] += 1
+        best, many = hits.most_common(1)[0] if hits else (None, 0)
+        found.append(best if many >= 6 else None)
+    known = Counter(x for x in found if x is not None)
+    found = [x if known[x] > 1 else None for x in found]  # one print alone: more likely a foot or a knob beside it
+    base = known.most_common(1)[0][0] if known else 0.0
+    base = 0.0 if abs(base) < 0.15 else base
+    return [base if x is None or abs(x - base) < 0.3 else x for x in found], base
+
+
 # ---- the maker's picture under it ------------------------------------------------------------------------------------------------
-def best_camera(rows, width):
+def best_camera(rows, width, folder=None):
     """a solved picture of the whole unit that is not taken from straight above: the largest one, then the one with the smaller error"""
     rows = [r for r in rows if r.get("rotation")]
     straight = lambda r: abs(r["camera_position_mm"][0]) + abs(r["camera_position_mm"][1]) < 200
@@ -985,7 +1040,8 @@ def best_camera(rows, width):
     rows.sort(
         key=lambda r: (below(r), part(r), straight(r), -min(r["frame"][0], 1600), r.get("test_mm") or r.get("solve_mm") or 9)
     )
-    return rows[0]["source"] if rows else None
+    found = next((r for r in rows if private_picture(folder, r)), None) if folder else None  # one with a photo to compare with
+    return (found or rows[0])["source"] if rows else None
 
 
 def unstamped(raw):
@@ -1021,9 +1077,9 @@ def private_picture(folder, row):
     return next((f for f in files if len(name) > 5 and name in f.name), None)
 
 
-def overlay(render, row, folder, target):
+def overlay(render, row, folder, target, chosen=None):
     white = lambda im: Image.alpha_composite(Image.new("RGBA", im.size, "white"), im.convert("RGBA")).convert("RGB")
-    ours, picture = white(Image.open(render)), private_picture(folder, row)
+    ours, picture = white(Image.open(render)), chosen or private_picture(folder, row)
     if not picture:
         ours.save(target, quality=88)
         return f"the picture of {row['source']} is not in {folder}, only our side is saved"
@@ -1061,7 +1117,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.scale_length = 0.001
     ground = hexes(((dossier["body"].get("engine") or {}).get("top_color")) or "#1b1b1d")[0]
-    art, raised, planes, sunk = {}, {}, {}, {}
+    art, raised, planes, sunk, loose = {}, {}, {}, {}, {}
     for key, plane in (items.get("faces") or {}).items():
         if isinstance(plane, dict) and plane.get("size_uv_mm") and plane.get("origin_mm"):
             planes[key] = dict(plane, sheet=Artwork(*plane["size_uv_mm"], None, False))
@@ -1088,8 +1144,13 @@ def main():
             elif face != "top" and abs(number(f.get("level")) or 0) >= 0.05:  # on a plate in front of the wall or sunk in it
                 level = round(number(f["level"]), 2)
                 sunk.setdefault((face, level), Artwork(*across, None, True, face in ("rear", "right"))).add(f)
+            elif face != "top" and f.get("level") is None:  # on the wall itself, found once the pieces stand
+                loose.setdefault(face, []).append(f)
             else:
                 sheet.add(f)
+        if face != "top":
+            art[face] = (sheet, across, panel.get("controls") or [])
+            continue
         for c in panel.get("controls") or []:
             sheet.scale(c)
         art[face] = out / f"{name}-print-{face}.png"
@@ -1176,7 +1237,7 @@ def main():
         if c.get("cap_icon") == "play_pause":
             c["cap_text"] = ">/II"
         printed = any(
-            f.get("text")
+            (f.get("text") or f["kind"] == "printed_icon")
             and abs(f["rect"][0] + f["rect"][2] - 2 * item["x"]) < 12
             and abs(f["rect"][1] + f["rect"][3] - 2 * item["y"]) < 12
             for f in on_pieces
@@ -1199,7 +1260,31 @@ def main():
         ("left", ((-W / 2 - 0.06, D / 2), (-W / 2 - 0.06, -D / 2))),
         ("right", ((W / 2 + 0.06, D / 2), (W / 2 + 0.06, -D / 2))),
     ):
-        pictures = [(0.0, art[face])] if (dossier.get(face + "_panel") or {}).get("prints") else []
+        pictures = []
+        if face in art:
+            (sheet, across, wall_controls), prints = art[face], loose.get(face) or []
+            depths, base = wall_levels(face, prints, W, D)
+            if base:
+                blank, sheet = sheet, Artwork(*across, None, True, face in ("rear", "right"))
+                fixed = [
+                    f
+                    for f in (dossier[face + "_panel"].get("panels_and_prints") or dossier[face + "_panel"].get("prints") or [])
+                    if f.get("level") is not None and abs(number(f["level"]) or 0) < 0.05
+                ]
+                if fixed:
+                    for f in fixed:
+                        blank.add(f)
+                    sunk[(face, 0.0)] = blank
+            for f, level in zip(prints, depths):
+                if level == base:
+                    sheet.add(f)
+                else:
+                    sunk.setdefault((face, level), Artwork(*across, None, True, face in ("rear", "right"))).add(f)
+            for c in wall_controls:
+                sheet.scale(c)
+            art[face] = out / f"{name}-print-{face}.png"
+            sheet.image.save(art[face])
+            pictures = [(base, art[face])]
         for (wall, level), sheet in sunk.items():
             if wall == face:
                 pictures.append((level, out / f"{name}-print-{face}-level-{level:g}.png"))
@@ -1253,7 +1338,7 @@ def main():
     size = max(W, D)
     lights(size)
     view = option("--camera")
-    view = best_camera(cameras, W) if view == "auto" else view
+    view = best_camera(cameras, W, option("--raw") if option("--overlay") else None) if view == "auto" else view
     camera(cameras, view, size)
     scene = bpy.context.scene
     scene.render.engine, scene.cycles.samples, scene.cycles.use_denoising = "CYCLES", int(option("--samples", 24)), True
@@ -1279,7 +1364,7 @@ def main():
         )
     row = next((r for r in cameras if r["source"] == view), None)
     if option("--overlay") and row:
-        print("  " + overlay(scene.render.filepath, row, option("--raw", folder), option("--overlay")))
+        print("  " + overlay(scene.render.filepath, row, option("--raw", folder), option("--overlay"), option("--picture")))
 
 
 main()

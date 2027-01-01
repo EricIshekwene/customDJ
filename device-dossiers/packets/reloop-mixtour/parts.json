@@ -1,0 +1,1865 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-mixtour",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_shell",
+   "name": "Lower shell: bottom, front wall, rear wall and both ends in one moulding",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 128.5, "c": "photo", "src": "BA", "tol": 0.3, "how": "at the seam"},
+    "d": {"v": 309.0, "c": "photo", "src": "PP+AB1", "tol": 0.6, "how": "rear wall to the front wall at the seam"},
+    "h": {"v": 22.35, "c": "photo", "src": "BA", "tol": 0.3, "how": "seam to case bottom"}
+   },
+   "dims": {
+    "end_wall_in_mm": {"v": 4.1, "c": "photo", "src": "BA", "tol": 0.3, "how": "each end stands this much further in at the lower edge"},
+    "front_wall_in_mm": {"v": 4.3, "c": "photo", "src": "PP+AB1", "tol": 0.4, "how": "the front wall at the lower edge against the seam"},
+    "lower_edge_r": {"v": 2.0, "c": "photo", "src": "BA", "tol": 0.5, "how": "rounding at the lower edge"},
+    "corner_r": {"v": 3.2, "c": "photo", "src": "TP", "tol": 0.5, "how": "upright corners"},
+    "wall": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "usual for a moulded case of this size; no cut edge is seen"},
+    "front_recess_floor_y": {"v": 305.6, "c": "photo", "src": "PP+AB1", "tol": 0.6, "how": "upright floor of both front recesses: it meets the leaning wall at the lower edge"},
+    "rear_wall_y": {"v": 0.9, "c": "photo", "src": "PP+AB1", "tol": 0.4, "how": "the upper shell stands out over the rear wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "desk; x and y from the middle of the unit",
+    "c": "photo",
+    "src": "BA+FR+PP+AB1",
+    "tol": 0.4,
+    "solids": [
+     {
+      "inset": [[6.3, 1.0], [5.2, 1.35], [4.5, 2.1], [4.1, 3.0], [0.0, 23.35]],
+      "w": 128.5,
+      "d": 332.0,
+      "r": 3.2,
+      "at": [-0.15, -10.9, 0],
+      "colour": "#212020",
+      "within": {"box": [128.5, 330.0, 40.0], "r": 3.2, "at": [-0.15, 10.9, 0]}
+     },
+     {"box": [122.0, 304.0, 2.3], "r": 2.4, "at": [-0.15, 0, 21.35], "colour": "#0a0a0a"},
+     {"box": [113.0, 298.0, 40.0], "r": 2.0, "at": [-0.15, -2.5, 3.5], "cut": true},
+     {"xy": [[-57.2, 157.0], [-38.4, 157.0], [-38.4, 154.9], [-39.6, 150.6], [-53.7, 150.6], [-57.2, 154.9]], "h": 22.0, "at": [0, 0, 0.0], "cut": true},
+     {"xy": [[38.0, 157.0], [55.3, 157.0], [55.3, 154.9], [53.4, 150.6], [39.8, 150.6], [38.0, 154.9]], "h": 20.2, "at": [0, 0, 2.2], "cut": true},
+     {"box": [14.2, 7.0, 12.65], "r": 0.3, "at": [-44.0, -154.6, 9.8], "cut": true},
+     {"box": [12.5, 7.0, 10.95], "r": 0.8, "at": [-21.55, -154.6, 9.8], "cut": true},
+     {"box": [9.65, 7.0, 11.35], "r": 0.8, "at": [32.625, -154.6, 9.75], "cut": true},
+     {"cyl": [12.9, 7.0], "at": [-1.1, -157.1, 16.15], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [12.9, 7.0], "at": [13.8, -157.1, 16.15], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.8, 7.0], "at": [48.9, -157.1, 15.75], "axis": [0, 1, 0], "cut": true},
+     {
+      "path": [[-51.1, -154.12, 23.5], [-60.55, -154.12, 23.5], [-56.5, -154.12, 3.0], [55.8, -154.12, 2.95], [59.7, -154.12, 23.45], [-36.9, -154.12, 23.45]],
+      "dia": 0.35,
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded plastic",
+   "colour": "#212020",
+   "finish": "black, fine even grain, satin",
+   "detail": [
+    "Both ends and the front wall lean inward toward the desk; the rear wall is upright.",
+    "Two finger recesses in the front wall: left for the LED METER switch, right for the headphone socket. Their floors are upright, so they get shallower downward; the left one runs out at the lower edge, the right one ends just above it.",
+    "A fine groove, 0.3 mm, frames the field with the sockets on the rear wall.",
+    "A dark seam, 0.3 mm, lies between the two shells all round; a lip behind it closes it (seen only as a dark line, so the shape of the lip is a guess)."
+   ],
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "front wall, recesses, both leaning ends",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "rear wall, openings, groove",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "left end, front corner",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB2.jpg",
+     "shows": "right end, corners",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB3",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB3.jpg",
+     "shows": "rear wall upright, left end",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": [
+    "Tapered box with 3.2 mm corners, cut off upright at the rear.",
+    "Hollow it, 2.5 mm walls.",
+    "Cut the two recesses with sloping sides.",
+    "Cut the six openings and the fine groove in the rear wall."
+   ],
+   "unknown": ["whole underside: spindle cavity, screws, label", "inside", "thickness of the walls"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Upper shell, flat top",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 126.6, "c": "photo", "src": "TP", "tol": 0.4, "how": "flat part between the rounded edges"},
+    "d": {"v": 307.6, "c": "photo", "src": "TP", "tol": 0.4, "how": "flat part between the rounded edges"},
+    "h": {"v": 2.35, "c": "photo", "src": "BA", "tol": 0.15, "how": "upper shell, top face to the seam"}
+   },
+   "dims": {"edge_round": {"v": 1.2, "c": "photo", "src": "BA", "tol": 0.3, "how": "the edge is rounded: see the piece cover_rim"}},
+   "look": {"type": "plate"},
+   "material": "moulded plastic",
+   "colour": "#212020",
+   "finish": "black, fine even grain, printed",
+   "detail": ["One moulding with the rounded rim; it is given as two pieces only so that the openings and the print lie on a flat plate."],
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "openings and printing",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "grain and rounded edge",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/11d2aaf1-37c3-4994-a7ae-080e041fa94d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real look, switched off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2457791247-reloop-mixtour-dj-controller-zo-goed-als-nieuw"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "gaps round the keys",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    }
+   ],
+   "build": ["Plate with one opening for every control.", "Print the artwork."],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "cover_rim",
+   "name": "Upper shell, rounded rim",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 129.0, "c": "pub", "src": "SPEC", "how": "width"},
+    "d": {"v": 310.0, "c": "pub", "src": "SPEC", "how": "depth"},
+    "h": {"v": 2.35, "c": "photo", "src": "BA", "tol": 0.15, "how": "upper shell, top face to the seam"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.2, "c": "photo", "src": "TP", "tol": 0.4, "how": "corner"},
+    "flat_edge": {"v": 1.0, "c": "photo", "src": "BA", "tol": 0.2, "how": "upright part of the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "seam",
+    "c": "photo",
+    "src": "BA+FR+TP",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0.45, 0], [0.05, 0.6], [0.0, 0.75], [0.0, 1.15], [0.15, 1.65], [0.5, 2.05], [1.2, 2.35]], "w": 129.0, "d": 310.0, "r": 3.4, "colour": "#212020"},
+     {"box": [126.6, 307.6, 6.0], "r": 3.2, "at": [0, 0, -2.0], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "moulded plastic",
+   "colour": "#212020",
+   "finish": "black, fine even grain; a bright line runs along the rounding",
+   "detail": ["Stands out about 0.9 mm over the rear wall; flush with the ends and the front wall."],
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "outline at both ends",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "outline at both ends",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "corner and width of the rounding",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB2.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Ring with the given outline, joined to the flat top without a seam."],
+   "used_for": ["cover_edge"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot block",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 28.2, "c": "photo", "src": "BA", "tol": 0.7, "how": "27.7 left and 28.65 right, on the front and the rear picture"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 10, "how": "no picture shows the underside"},
+    "h": {"v": 1.0, "c": "photo", "src": "BA", "tol": 0.3, "how": "case bottom to the lowest edge seen, 25.0 to 26.1 below the top face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "desk",
+    "c": "photo",
+    "src": "FR+BA",
+    "tol": 0.5,
+    "solids": [{"pts": [[-14.1, 0], [12.9, 0], [14.1, 1.05], [-14.1, 1.05]], "d": 12.0, "colour": "#101010"}]
+   },
+   "look": {"type": "foot"},
+   "material": "black, plastic or rubber",
+   "colour": "#101010",
+   "finish": "matt",
+   "detail": ["Outer end upright, inner end slopes at about 45 degrees."],
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "two blocks under the front, their ends",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "the same two blocks seen from behind",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Extrude the outline."],
+   "unknown": ["length from front to rear: four short blocks or two long rails", "material"],
+   "used_for": ["foot_left_rear", "foot_left_front", "foot_right_rear", "foot_right_front"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob, white pointer",
+   "kind": "knob",
+   "count": 9,
+   "size": {
+    "dia": {"v": 12.4, "c": "photo", "src": "BA", "tol": 0.2, "how": "body at the foot"},
+    "skirt_dia": {"v": 15.3, "c": "photo", "src": "PP+AB1", "tol": 0.4, "how": "glossy skirt at the panel"},
+    "h": {"v": 16.82, "c": "photo", "src": "PP+AB1", "tol": 0.1, "how": "flat top above the panel: 8 knobs, spread 0.06"}
+   },
+   "dims": {
+    "top_dia": {"v": 10.7, "c": "photo", "src": "BA", "tol": 0.2, "how": "at the upper edge"},
+    "skirt_h": {"v": 1.6, "c": "photo", "src": "BA", "tol": 0.2, "how": "upper edge of the skirt"},
+    "flute_count": 12,
+    "flute_from": {"v": 2.65, "c": "photo", "src": "BA", "tol": 0.2, "how": "round lower end of the grooves"},
+    "pointer_w": {"v": 1.16, "c": "photo", "src": "BA", "tol": 0.2, "how": "white line"},
+    "pointer_from_r": {"v": 2.15, "c": "photo", "src": "PP+AB1", "tol": 0.2, "how": "inner end on the top"},
+    "opening_dia": {"v": 16.5, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark hole in the cover"},
+    "edge_r": {"v": 0.5, "c": "photo", "src": "BA", "tol": 0.2, "how": "upper edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "BA+PP+AB1",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 1.4], [6.2, 1.4], [6.2, 1.6], [5.35, 16.22], [5.17, 16.64], [4.75, 16.82], [0, 16.82]], "colour": "#1a1a1a"},
+     {"cyl": [1.557, 16.22], "at": [3.289, -5.697, 2.6], "axis": [-0.028, 0.049, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [5.697, -3.289, 2.6], "axis": [-0.049, 0.028, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [6.579, -0.0, 2.6], "axis": [-0.056, 0.0, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [5.697, 3.289, 2.6], "axis": [-0.049, -0.028, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [3.289, 5.697, 2.6], "axis": [-0.028, -0.049, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [0.0, 6.579, 2.6], "axis": [-0.0, -0.056, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [-3.289, 5.697, 2.6], "axis": [0.028, -0.049, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [-5.697, 3.289, 2.6], "axis": [0.049, -0.028, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [-6.579, 0.0, 2.6], "axis": [0.056, -0.0, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [-5.697, -3.289, 2.6], "axis": [0.049, 0.028, 1.0], "cut": true},
+     {"cyl": [1.557, 16.22], "at": [-3.289, -5.697, 2.6], "axis": [0.028, 0.049, 1.0], "cut": true},
+     {"rz": [[0, -0.8], [7.65, -0.8], [7.65, 0.0], [6.65, 1.25], [6.2, 1.6], [0, 1.6]], "colour": "#0c0c0c"},
+     {
+      "pts": [[-6.25, 1.6], [-5.4, 16.22], [-5.23, 16.72], [-4.75, 16.87], [-2.15, 16.87], [-2.15, 16.42], [-4.35, 16.42], [-5.2, 1.6]],
+      "d": 1.16,
+      "turn": 90,
+      "colour": "#f2f2f0"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted skirt", "body_color": "#1a1a1a", "cap_color": "#232222", "pointer_color": "#f2f2f0"},
+   "material": "plastic with a soft matt coat, glossy skirt, white line moulded in",
+   "colour": "#1a1a1a",
+   "finish": "body and top matt, skirt glossy",
+   "detail": [
+    "12 fine round grooves, 30 degrees apart; the white line stands in the place of one.",
+    "Each groove ends in a small round hollow that catches the light.",
+    "The line runs from the top over the edge down to the skirt.",
+    "On the maker's unit the knobs lean by up to 0.4 mm at the top: play on the shaft."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TP", "tol": 4, "how": "outer dots of the scale at -150 and +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "side outline, straight on",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "from above, 12 grooves",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "skirt, grooves, line",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    }
+   ],
+   "build": ["Revolve body and skirt.", "Cut 11 leaning grooves with round lower ends.", "Lay in the white line."],
+   "unknown": ["shaft"],
+   "used_for": ["deck_1.gain", "deck_1.high", "deck_1.mid", "deck_1.low", "deck_2.gain", "deck_2.high", "deck_2.mid", "deck_2.low", "master.level"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "FILTER knob, light blue pointer",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 16.4, "c": "photo", "src": "PP+AB1", "tol": 0.4, "how": "body at the foot"},
+    "skirt_dia": {"v": 19.8, "c": "photo", "src": "PP+AB1", "tol": 0.5, "how": "glossy skirt at the panel"},
+    "h": {"v": 13.75, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "flat top above the panel"}
+   },
+   "dims": {
+    "top_dia": {"v": 14.8, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "at the upper edge"},
+    "skirt_h": {"v": 1.7, "c": "photo", "src": "PP+AB1", "tol": 0.4, "how": "upper edge of the skirt"},
+    "flute_count": 16,
+    "flute_from": {"v": 2.6, "c": "est", "src": null, "tol": 0.4, "how": "as on the small knob; the light dots at the lower ends stand alike"},
+    "pointer_w": {"v": 1.25, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "light blue line"},
+    "pointer_from_r": {"v": 4.0, "c": "photo", "src": "PP+AB1", "tol": 0.2, "how": "inner end on the top"},
+    "opening_dia": {"v": 20.58, "c": "photo", "src": "TP", "tol": 0.2, "how": "hole_filter1.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PP+AB1+TP",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 1.5], [8.2, 1.5], [8.2, 1.7], [7.4, 13.15], [7.22, 13.57], [6.8, 13.75], [0, 13.75]], "colour": "#1a1a1a"},
+     {"cyl": [1.557, 13.15], "at": [3.283, -7.926, 2.6], "axis": [-0.026, 0.062, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [6.066, -6.066, 2.6], "axis": [-0.048, 0.048, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [7.926, -3.283, 2.6], "axis": [-0.062, 0.026, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [8.579, -0.0, 2.6], "axis": [-0.067, 0.0, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [7.926, 3.283, 2.6], "axis": [-0.062, -0.026, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [6.066, 6.066, 2.6], "axis": [-0.048, -0.048, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [3.283, 7.926, 2.6], "axis": [-0.026, -0.062, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [0.0, 8.579, 2.6], "axis": [-0.0, -0.067, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-3.283, 7.926, 2.6], "axis": [0.026, -0.062, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-6.066, 6.066, 2.6], "axis": [0.048, -0.048, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-7.926, 3.283, 2.6], "axis": [0.062, -0.026, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-8.579, 0.0, 2.6], "axis": [0.067, -0.0, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-7.926, -3.283, 2.6], "axis": [0.062, 0.026, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-6.066, -6.066, 2.6], "axis": [0.048, 0.048, 1.0], "cut": true},
+     {"cyl": [1.557, 13.15], "at": [-3.283, -7.926, 2.6], "axis": [0.026, 0.062, 1.0], "cut": true},
+     {"rz": [[0, -0.8], [9.9, -0.8], [9.9, 0.0], [8.65, 1.35], [8.2, 1.7], [0, 1.7]], "colour": "#0c0c0c"},
+     {
+      "pts": [[-8.25, 1.7], [-7.45, 13.15], [-7.28, 13.65], [-6.8, 13.8], [-4.0, 13.8], [-4.0, 13.35], [-6.4, 13.35], [-7.2, 1.7]],
+      "d": 1.25,
+      "turn": 90,
+      "colour": "#8fd0ea"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted skirt", "body_color": "#1a1a1a", "cap_color": "#232222", "pointer_color": "#8fd0ea"},
+   "material": "plastic with a soft matt coat, glossy skirt, light blue line",
+   "colour": "#1a1a1a",
+   "finish": "body and top matt, skirt glossy",
+   "detail": ["16 fine round grooves, 22.5 degrees apart; the line stands in the place of one."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TP", "tol": 4, "how": "ends of the printed arc at -150 and +150 degrees"}},
+   "references": [
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "side, skirt, grooves",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "DETFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixtour/detail_fx.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    }
+   ],
+   "build": ["As the small knob, larger and lower."],
+   "unknown": ["shaft"],
+   "used_for": ["deck_1.filter", "deck_2.filter"]
+  },
+  {
+   "id": "knob_cue",
+   "name": "CUE VOL and CUE MIX knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.7, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "over the fine ribs"},
+    "h": {"v": 10.6, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "rear picture 10.8, front picture 10.4"}
+   },
+   "dims": {
+    "top_dia": {"v": 7.5, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "flat top inside the bevel"},
+    "bevel_w": {"v": 1.1, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "bevel seen from above"},
+    "bevel_h": {"v": 1.05, "c": "photo", "src": "FR", "tol": 0.25, "how": "bevel, front picture"},
+    "rib_count": {"v": 90.0, "c": "est", "src": null, "tol": 25, "how": "fine upright ribs; too fine to count"},
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "white bar"},
+    "pointer_len": {"v": 3.5, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "from the edge inward"},
+    "opening_dia": {"v": 12.53, "c": "photo", "src": "TP", "tol": 0.2, "how": "hole_cuevol.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FR+BA+PP+AB1",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.0], [4.95, -1.0], [4.85, 9.55], [0, 9.55]], "colour": "#161616"},
+     {"rz": [[0, 9.5], [4.8, 9.5], [3.75, 10.55], [0, 10.6]], "colour": "#3a3a3b", "metal": true},
+     {"cyl": [7.5, 0.05], "at": [0, 0, 10.58], "colour": "#232222"},
+     {"pts": [[-4.75, 9.35], [-4.75, 9.65], [-3.7, 10.68], [-1.3, 10.68], [-1.3, 10.4], [-3.6, 10.4], [-4.4, 9.35]], "d": 1.3, "turn": 90, "colour": "#f4f4f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted smooth", "body_color": "#1a1a1a", "cap_color": "#232222", "pointer_color": "#f4f4f2"},
+   "material": "plastic",
+   "colour": "#1a1a1a",
+   "finish": "body matt with fine upright ribs, bevel glossy like polished metal, top matt",
+   "detail": ["The bevel mirrors light in bright and dark sectors.", "The white bar runs from the top down over the bevel."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 290.0, "c": "est", "src": null, "tol": 15, "how": "both stand at the left end in the maker's pictures, about 145 degrees from the rear"}
+   },
+   "references": [
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "bevel, ribs, white bar",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Revolve body and bevel.", "Fine upright ribs on the body.", "Lay the white bar over top and bevel."],
+   "unknown": ["number of ribs"],
+   "used_for": ["headphones.volume", "headphones.mix"]
+  },
+  {
+   "id": "knob_browse",
+   "name": "TRACK SELECT encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.0, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "side outline, front and rear picture"},
+    "h": {"v": 11.8, "c": "photo", "src": "PP+AB1", "tol": 0.4, "how": "11.3 from three-quarter views, 11.8 front, 12.1 rear"}
+   },
+   "dims": {
+    "top_dia": {"v": 22.3, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "turned face"},
+    "edge_bevel": {"v": 0.4, "c": "photo", "src": "FR", "tol": 0.15, "how": "bright bevel round the face"},
+    "opening_dia": {"v": 25.93, "c": "photo", "src": "TP", "tol": 0.2, "how": "hole_browse.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FR+BA+PP+AB1",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, -1.5], [11.6, -1.5], [11.5, 11.3], [0, 11.3]], "colour": "#131313"},
+     {"rz": [[0, 11.2], [11.5, 11.2], [11.15, 11.8], [0, 11.8]], "colour": "#57544f", "metal": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "metal_top no_pointer", "body_color": "#131313", "cap_color": "#4a4846"},
+   "material": "black plastic body, aluminium face (est)",
+   "colour": "#131313",
+   "finish": "body smooth satin black; face turned, light runs from the middle in sectors",
+   "detail": ["No pointer: turns without end.", "Smooth side, no ribs.", "Thin bright bevel between face and side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "face, bevel, side",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "DETNAV",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixtour/detail_track_navigation.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Give the face a circular brushed (anisotropic) metal look."],
+   "unknown": ["whether it can be pressed: the quick start guide names turning only"],
+   "used_for": ["browse.track"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 22.2, "c": "photo", "src": "FR", "tol": 0.25, "how": "long side at the foot, 18.44 px/mm at the caps"},
+     "d": {"v": 9.9, "c": "photo", "src": "FR", "tol": 0.25, "how": "short side at the foot, crossfader seen end on"},
+     "h": {"v": 17.35, "c": "photo", "src": "FR", "tol": 0.3, "how": "17.26 crossfader, 17.6 channel caps"},
+     "color": "#1a1a1a",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f4f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.2, "c": "photo", "src": "FR", "tol": 0.3, "how": "free gap under the cap"},
+    "top_w": {"v": 18.4, "c": "photo", "src": "FR", "tol": 0.4, "how": "flat top, long side"},
+    "top_d": {"v": 4.2, "c": "photo", "src": "FR", "tol": 0.4, "how": "flat top, short side"},
+    "upper_width": {"v": 6.6, "c": "photo", "src": "FR", "tol": 0.25, "how": "short side just under the rounding"},
+    "line_w": {"v": 1.05, "c": "photo", "src": "FR", "tol": 0.25, "how": "white line"},
+    "lever_w": {"v": 3.7, "c": "photo", "src": "FR", "tol": 0.25, "how": "steel lever along the travel"},
+    "lever_t": {"v": 1.0, "c": "photo", "src": "FR", "tol": 0.25, "how": "steel lever across"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FR",
+    "tol": 0.25,
+    "solids": [
+     {
+      "pts": [[11.1, 2.2], [10.35, 16.2], [10.0, 16.95], [9.2, 17.35], [-9.2, 17.35], [-10.0, 16.95], [-10.35, 16.2], [-11.1, 2.2]],
+      "d": 10.0,
+      "within": {"pts": [[4.95, 2.2], [3.3, 15.4], [2.9, 16.6], [2.1, 17.35], [-2.1, 17.35], [-2.9, 16.6], [-3.3, 15.4], [-4.95, 2.2]], "d": 22.4, "turn": 90},
+      "colour": "#1a1a1a"
+     },
+     {"box": [30, 1.05, 2.0], "at": [0, 0, 17.2], "cut": true},
+     {"pts": [[11.12, 2.2], [10.37, 16.2], [10.02, 16.95], [9.22, 17.25], [-9.22, 17.25], [-10.02, 16.95], [-10.37, 16.2], [-11.12, 2.2]], "d": 1.05, "colour": "#f4f4f2"},
+     {"box": [1.0, 3.7, 9.0], "at": [0, 0, -5.0], "colour": "#8d8c8a", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a soft matt coat, white insert, steel lever",
+   "colour": "#1a1a1a",
+   "finish": "satin black, fine grain",
+   "detail": [
+    "The white line runs over the top and down both narrow ends.",
+    "Both broad faces carry the maker's emblem, sunk by a few tenths of a millimetre, 45 degrees askew: leave them plain.",
+    "A bright steel lever shows in the gap under the cap."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.0, "c": "pub", "src": "SPEC", "how": "45 mm faders"}},
+   "mount": "push fit on the lever",
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "both outlines: channel caps from the broad side, crossfader from the narrow side",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "top, line, grain",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Take the body that both outlines share.", "Round the edges by 0.8 mm.", "Cut the groove and lay in the white strip.", "Add the lever."],
+   "used_for": ["deck_1.fader", "deck_2.fader"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 22.2, "c": "photo", "src": "FR", "tol": 0.25, "how": "long side at the foot, 18.44 px/mm at the caps"},
+     "d": {"v": 9.9, "c": "photo", "src": "FR", "tol": 0.25, "how": "short side at the foot, crossfader seen end on"},
+     "h": {"v": 17.35, "c": "photo", "src": "FR", "tol": 0.3, "how": "17.26 crossfader, 17.6 channel caps"},
+     "color": "#1a1a1a",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f4f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.2, "c": "photo", "src": "FR", "tol": 0.3, "how": "free gap under the cap"},
+    "top_w": {"v": 18.4, "c": "photo", "src": "FR", "tol": 0.4, "how": "flat top, long side"},
+    "top_d": {"v": 4.2, "c": "photo", "src": "FR", "tol": 0.4, "how": "flat top, short side"},
+    "upper_width": {"v": 6.6, "c": "photo", "src": "FR", "tol": 0.25, "how": "short side just under the rounding"},
+    "line_w": {"v": 1.05, "c": "photo", "src": "FR", "tol": 0.25, "how": "white line"},
+    "lever_w": {"v": 3.7, "c": "photo", "src": "FR", "tol": 0.25, "how": "steel lever along the travel"},
+    "lever_t": {"v": 1.0, "c": "photo", "src": "FR", "tol": 0.25, "how": "steel lever across"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FR",
+    "tol": 0.25,
+    "solids": [
+     {
+      "pts": [[11.1, 2.2], [10.35, 16.2], [10.0, 16.95], [9.2, 17.35], [-9.2, 17.35], [-10.0, 16.95], [-10.35, 16.2], [-11.1, 2.2]],
+      "d": 10.0,
+      "within": {"pts": [[4.95, 2.2], [3.3, 15.4], [2.9, 16.6], [2.1, 17.35], [-2.1, 17.35], [-2.9, 16.6], [-3.3, 15.4], [-4.95, 2.2]], "d": 22.4, "turn": 90},
+      "colour": "#1a1a1a"
+     },
+     {"box": [30, 1.05, 2.0], "at": [0, 0, 17.2], "cut": true},
+     {"pts": [[11.12, 2.2], [10.37, 16.2], [10.02, 16.95], [9.22, 17.25], [-9.22, 17.25], [-10.02, 16.95], [-10.37, 16.2], [-11.12, 2.2]], "d": 1.05, "colour": "#f4f4f2"},
+     {"box": [1.0, 3.7, 9.0], "at": [0, 0, -5.0], "colour": "#8d8c8a", "metal": true}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic with a soft matt coat, white insert, steel lever",
+   "colour": "#1a1a1a",
+   "finish": "satin black, fine grain",
+   "detail": [
+    "The white line runs over the top and down both narrow ends.",
+    "Both broad faces carry the maker's emblem, sunk by a few tenths of a millimetre, 45 degrees askew: leave them plain.",
+    "A bright steel lever shows in the gap under the cap."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 45.0, "c": "pub", "src": "SPEC", "how": "45 mm faders"}},
+   "mount": "push fit on the lever",
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "both outlines: channel caps from the broad side, crossfader from the narrow side",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "top, line, grain",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "the same from the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "real look",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Take the body that both outlines share.", "Round the edges by 0.8 mm.", "Cut the groove and lay in the white strip.", "Add the lever."],
+   "same_as": "fader_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "pad",
+   "name": "Trigger key (LOOP, SYNC, CUE, PLAY)",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 19.78, "c": "photo", "src": "TP", "tol": 0.2, "how": "pad1_0.w"},
+    "d": {"v": 10.83, "c": "photo", "src": "TP", "tol": 0.2, "how": "pad1_0.h"},
+    "h": {"v": 2.75, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.6, "c": "photo", "src": "TP", "tol": 0.3, "how": "corner"},
+    "top_print_w": {"v": 17.3, "c": "photo", "src": "TP", "tol": 0.2, "how": "black field"},
+    "top_print_d": {"v": 8.5, "c": "photo", "src": "TP", "tol": 0.2, "how": "black field"},
+    "opening_w": {"v": 20.78, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_d": {"v": 11.83, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_corner_r": {"v": 0.9, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 2.3], [0.15, 2.63], [0.5, 2.75]], "w": 19.781, "d": 10.826, "r": 0.6, "colour": "#b0d43f", "glow": 0.35},
+     {"box": [17.3, 8.5, 0.06], "r": 0.4, "bevel": 0.02, "at": [0, 0, 2.73], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "light": "#b0d43f", "photo_color": "#b0d43f"},
+   "material": "milky clear rubber, black print on top",
+   "colour": "#b0d43f",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#b0d43f", "where": "sides, frame round the black field and the clear words", "off": "white-grey, smoky (TEA, USED)"},
+   "printed": "a word at the upper left, a clear box with C1 to C4 at the lower right",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for this kind of key"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit, gaps",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/11d2aaf1-37c3-4994-a7ae-080e041fa94d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2457791247-reloop-mixtour-dj-controller-zo-goed-als-nieuw"
+    }
+   ],
+   "build": ["Box with nearly upright sides.", "Black field on top with the words left clear.", "Light it from inside."],
+   "used_for": ["deck_1.loop", "deck_1.sync", "deck_1.cue", "deck_1.play", "deck_2.loop", "deck_2.sync", "deck_2.cue", "deck_2.play"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 36.52, "c": "photo", "src": "TP", "tol": 0.2, "how": "load1.w"},
+    "d": {"v": 7.07, "c": "photo", "src": "TP", "tol": 0.2, "how": "load1.h"},
+    "h": {"v": 1.55, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TP", "tol": 0.3, "how": "corner"},
+    "top_print_w": {"v": 34.04, "c": "photo", "src": "TP", "tol": 0.2, "how": "load1t.w"},
+    "top_print_d": {"v": 4.83, "c": "photo", "src": "TP", "tol": 0.2, "how": "load1t.h"},
+    "opening_w": {"v": 37.52, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_d": {"v": 8.07, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_corner_r": {"v": 0.8, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.1], [0.15, 1.43], [0.5, 1.55]], "w": 36.524, "d": 7.066, "r": 0.5, "colour": "#fdfaf4", "glow": 0.35},
+     {"box": [34.04, 4.835, 0.06], "r": 0.3, "bevel": 0.02, "at": [0, 0, 1.53], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fdfaf4", "photo_color": "#fdfaf4"},
+   "material": "milky clear plastic, black print on top",
+   "colour": "#fdfaf4",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#fdfaf4", "where": "sides, frame round the black field and the clear words", "off": "grey-lilac sides, grey word"},
+   "printed": "LOAD",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for this kind of key"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit, gaps",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "DETNAV",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixtour/detail_track_navigation.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Box with nearly upright sides.", "Black field on top with the words left clear.", "Light it from inside."],
+   "used_for": ["deck_1.load", "deck_2.load"]
+  },
+  {
+   "id": "key_cue",
+   "name": "Headphone CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 25.5, "c": "photo", "src": "TP", "tol": 0.2, "how": "cue1.w"},
+    "d": {"v": 10.09, "c": "photo", "src": "TP", "tol": 0.2, "how": "cue1.h"},
+    "h": {"v": 1.4, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TP", "tol": 0.3, "how": "corner"},
+    "top_print_w": {"v": 23.03, "c": "photo", "src": "TP", "tol": 0.2, "how": "cue1t.w"},
+    "top_print_d": {"v": 7.8, "c": "photo", "src": "TP", "tol": 0.2, "how": "cue1t.h"},
+    "opening_w": {"v": 26.5, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_d": {"v": 11.09, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_corner_r": {"v": 0.8, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 0.95], [0.15, 1.28], [0.5, 1.4]], "w": 25.505, "d": 10.087, "r": 0.5, "colour": "#e08a2c", "glow": 0.35},
+     {"box": [23.032, 7.805, 0.06], "r": 0.3, "bevel": 0.02, "at": [0, 0, 1.38], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#e08a2c", "photo_color": "#e08a2c"},
+   "material": "milky clear plastic, black print on top",
+   "colour": "#e08a2c",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#e08a2c", "where": "sides, frame round the black field and the clear words", "off": "pale grey sides and sign (USED)"},
+   "printed": "headphone sign",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for this kind of key"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit, gaps",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "DETNAV",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixtour/detail_track_navigation.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Box with nearly upright sides.", "Black field on top with the words left clear.", "Light it from inside."],
+   "used_for": ["deck_1.monitor", "deck_2.monitor"]
+  },
+  {
+   "id": "key_small",
+   "name": "SHIFT and BACK key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.05, "c": "photo", "src": "TP", "tol": 0.2, "how": "shift.w"},
+    "d": {"v": 7.63, "c": "photo", "src": "TP", "tol": 0.2, "how": "shift.h"},
+    "h": {"v": 1.55, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TP", "tol": 0.3, "how": "corner"},
+    "top_print_w": {"v": 10.56, "c": "photo", "src": "TP", "tol": 0.2, "how": "shiftt.w"},
+    "top_print_d": {"v": 5.12, "c": "photo", "src": "TP", "tol": 0.2, "how": "shiftt.h"},
+    "opening_w": {"v": 14.05, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_d": {"v": 8.63, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"},
+    "opening_corner_r": {"v": 0.8, "c": "photo", "src": "TP", "tol": 0.3, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.1], [0.15, 1.43], [0.5, 1.55]], "w": 13.054, "d": 7.628, "r": 0.5, "colour": "#fdfaf4", "glow": 0.35},
+     {"box": [10.557, 5.12, 0.06], "r": 0.3, "bevel": 0.02, "at": [0, 0, 1.53], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fdfaf4", "photo_color": "#fdfaf4"},
+   "material": "milky clear plastic, black print on top",
+   "colour": "#fdfaf4",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#fdfaf4", "where": "sides, frame round the black field and the clear words", "off": "grey-lilac sides, grey word"},
+   "printed": "SHIFT; BACK with an arrow",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for this kind of key"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit, gaps",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "DETNAV",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixtour/detail_track_navigation.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Box with nearly upright sides.", "Black field on top with the words left clear.", "Light it from inside."],
+   "used_for": ["browse.shift", "browse.back"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Round mode key T",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.82, "c": "photo", "src": "TP", "tol": 0.2, "how": "t1.dia"},
+    "h": {"v": 2.75, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "top_print_dia": {"v": 6.0, "c": "photo", "src": "TP", "tol": 0.2, "how": "black field"},
+    "opening_dia": {"v": 8.71, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, -2.0], [3.908, -2.0], [3.908, 2.25], [3.758, 2.6], [3.358, 2.75], [0, 2.75]], "colour": "#b0d43f", "glow": 0.4},
+     {"cyl": [6.0, 0.06], "at": [0, 0, 2.73], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#b0d43f"},
+   "material": "milky clear plastic, black print on top",
+   "colour": "#b0d43f",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#b0d43f", "where": "ring, sides and letters", "off": "white (TEA)"},
+   "printed": "T",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Short cylinder with a rounded upper edge.", "Black disc on top with the letters left clear."],
+   "used_for": ["deck_1.mode_t", "deck_2.mode_t"]
+  },
+  {
+   "id": "key_mode_c",
+   "name": "Round mode key C",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.82, "c": "photo", "src": "TP", "tol": 0.2, "how": "c1.dia"},
+    "h": {"v": 2.75, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "top_print_dia": {"v": 6.0, "c": "photo", "src": "TP", "tol": 0.2, "how": "black field"},
+    "opening_dia": {"v": 8.71, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, -2.0], [3.908, -2.0], [3.908, 2.25], [3.758, 2.6], [3.358, 2.75], [0, 2.75]], "colour": "#e08a2c", "glow": 0.4},
+     {"cyl": [6.0, 0.06], "at": [0, 0, 2.73], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#e08a2c"},
+   "material": "milky clear plastic, black print on top",
+   "colour": "#e08a2c",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#e08a2c", "where": "ring, sides and letters", "off": "white (TEA)"},
+   "printed": "C, dark in a clear box",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Short cylinder with a rounded upper edge.", "Black disc on top with the letters left clear."],
+   "same_as": "key_mode",
+   "used_for": ["deck_1.mode_c", "deck_2.mode_c"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Round FX key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.75, "c": "photo", "src": "TP", "tol": 0.2, "how": "fx1.dia"},
+    "h": {"v": 1.55, "c": "photo", "src": "PP+AB1", "tol": 0.25, "how": "the height at which three pictures agree"}
+   },
+   "dims": {
+    "top_print_dia": {"v": 5.62, "c": "photo", "src": "TP", "tol": 0.2, "how": "fx1t.dia"},
+    "opening_dia": {"v": 8.65, "c": "photo", "src": "TP", "tol": 0.4, "how": "dark gap round the key in TEA and PP"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP+PP+AB1",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, -2.0], [3.877, -2.0], [3.877, 1.05], [3.727, 1.4], [3.327, 1.55], [0, 1.55]], "colour": "#6f9cf0", "glow": 0.4},
+     {"cyl": [5.621, 0.06], "at": [0, 0, 1.53], "colour": "#111110"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#6f9cf0"},
+   "material": "milky clear plastic, black print on top",
+   "colour": "#6f9cf0",
+   "finish": "sides satin, print matt",
+   "light": {"colour": "#6f9cf0", "where": "ring, sides and letters", "off": "grey-lilac (USED)"},
+   "printed": "FX",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual for a tact switch"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "lit and unlit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "sides and height",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Short cylinder with a rounded upper edge.", "Black disc on top with the letters left clear."],
+   "used_for": ["deck_1.fx", "deck_2.fx"]
+  },
+  {
+   "id": "led_filter",
+   "name": "Filter lamp",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 2.35, "c": "photo", "src": "TP", "tol": 0.2, "how": "filterled1.dia"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "flat dome, flush with the panel in all pictures"}
+   },
+   "dims": {"opening_dia": {"v": 2.5, "c": "photo", "src": "TP", "tol": 0.2, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP",
+    "tol": 0.2,
+    "solids": [{"rz": [[0, -1.5], [1.15, -1.5], [1.15, 0.05], [0.7, 0.2], [0, 0.25]], "colour": "#7fc6e4", "glow": 0.9}]
+   },
+   "look": {"type": "lamp", "style": "led", "light": "#5eafcd"},
+   "material": "clear plastic",
+   "colour": "#7fc6e4",
+   "light": {"colour": "#3f8cff", "where": "whole lamp, when the filter knob is off its middle", "off": "dark, smoky (USED)"},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "DETFX",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/mixtour/detail_fx.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/11d2aaf1-37c3-4994-a7ae-080e041fa94d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2457791247-reloop-mixtour-dj-controller-zo-goed-als-nieuw"
+    }
+   ],
+   "build": ["Small dome set into the panel."],
+   "used_for": ["deck_1.filter_lamp", "deck_2.filter_lamp"]
+  },
+  {
+   "id": "led_segment",
+   "name": "Window of a level lamp",
+   "kind": "lens",
+   "count": 10,
+   "size": {
+    "w": {"v": 2.19, "c": "photo", "src": "TP", "tol": 0.2, "how": "led1_1.w"},
+    "d": {"v": 5.04, "c": "photo", "src": "TP", "tol": 0.2, "how": "led1_1.h"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush; a fine edge shows round each window"}
+   },
+   "dims": {
+    "opening_w": {"v": 2.3, "c": "photo", "src": "TP", "tol": 0.15, "how": "window"},
+    "opening_d": {"v": 5.15, "c": "photo", "src": "TP", "tol": 0.15, "how": "window"},
+    "opening_corner_r": {"v": 0.15, "c": "photo", "src": "TP", "tol": 0.1, "how": "window"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TP",
+    "tol": 0.15,
+    "solids": [{"box": [2.19, 5.04, 1.5], "r": 0.12, "at": [0, 0, -1.45], "colour": "#8c919c"}]
+   },
+   "look": {"type": "lamp", "style": "led_rect", "light": "#c8de55"},
+   "material": "smoky clear plastic",
+   "colour": "#8c919c",
+   "finish": "satin",
+   "light": {"colour": "#c8de55", "where": "whole window: three green, one amber, OVR at the rear", "off": "smoky grey (TEA)"},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "plan, four of five lit",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "TEA",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/02/reloop_mixtour_teaser.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-mixtour-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "from the front right",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Bar set flush into its window."],
+   "unknown": ["colour of OVR when lit: off in every picture"],
+   "used_for": [
+    "meter.left_over",
+    "meter.left_4",
+    "meter.left_0",
+    "meter.left_minus_6",
+    "meter.left_minus_24",
+    "meter.right_over",
+    "meter.right_4",
+    "meter.right_0",
+    "meter.right_minus_6",
+    "meter.right_minus_24"
+   ]
+  },
+  {
+   "id": "slot_floor",
+   "name": "Black floor under a fader slot",
+   "kind": "bezel",
+   "count": 3,
+   "size": {
+    "w": {"v": 6.0, "c": "est", "src": null, "tol": 3, "how": "wider than the slot"},
+    "d": {"v": 60.0, "c": "est", "src": null, "tol": 4, "how": "longer than the slot"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "black film"}
+   },
+   "profile": {"kind": "solids", "base": "its own underside", "c": "est", "src": "TP", "tol": 2, "solids": [{"box": [6.0, 60.0, 0.6], "r": 0.3, "colour": "#050505"}]},
+   "look": {"type": "bezel"},
+   "material": "black film or fader body (est)",
+   "colour": "#050505",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_TP.jpg",
+     "shows": "dark slot, a brass contact strip shows at the left end of the crossfader slot",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_PP.jpg",
+     "shows": "nothing is seen in the slot",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Put it 4 mm below the panel."],
+   "unknown": ["what really lies under the slots"],
+   "used_for": ["deck_1.fader_floor", "deck_2.fader_floor", "mixer.crossfader_floor"]
+  },
+  {
+   "id": "meter_switch_frame",
+   "name": "LED METER switch, window",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.8, "c": "photo", "src": "FR", "tol": 0.25, "how": "window"},
+    "hgt": {"v": 5.4, "c": "photo", "src": "FR", "tol": 0.25, "how": "window"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "metal plate of the switch behind the window"}
+   },
+   "profile": {"kind": "solids", "base": "floor of the window", "c": "photo", "src": "FR", "tol": 0.3, "solids": [{"box": [8.8, 5.4, 0.3], "r": 0.1, "colour": "#0a0a0a"}]},
+   "look": {"type": "bezel"},
+   "material": "dark metal",
+   "colour": "#0a0a0a",
+   "finish": "satin, scratched",
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "window with the bare plate at the left",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "recess",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Dark floor behind the window."],
+   "used_for": ["front.meter_window"]
+  },
+  {
+   "id": "meter_switch_knob",
+   "name": "LED METER switch, slider",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.0, "c": "photo", "src": "FR", "tol": 0.6, "how": "slider with ribs; right end lies in the dark"},
+    "hgt": {"v": 3.8, "c": "photo", "src": "FR", "tol": 0.25, "how": "slider"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "stays inside the recess"}
+   },
+   "dims": {
+    "rib_count": 5,
+    "rib_pitch": {"v": 1.05, "c": "photo", "src": "FR", "tol": 0.25, "how": "upright ribs"},
+    "rib_w": {"v": 0.35, "c": "photo", "src": "FR", "tol": 0.25, "how": "ribs"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "floor of the window",
+    "c": "photo",
+    "src": "FR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [6.0, 3.8, 0.7], "r": 0.1, "colour": "#161616"},
+     {"box": [0.4, 3.8, 0.35], "at": [-2.45, 0, 0.65], "colour": "#343433"},
+     {"box": [0.4, 3.8, 0.35], "at": [-1.4, 0, 0.65], "colour": "#343433"},
+     {"box": [0.4, 3.8, 0.35], "at": [-0.35, 0, 0.65], "colour": "#343433"},
+     {"box": [0.4, 3.8, 0.35], "at": [0.7, 0, 0.65], "colour": "#343433"},
+     {"box": [0.4, 3.8, 0.35], "at": [1.75, 0, 0.65], "colour": "#343433"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#1b1b1b"},
+   "material": "plastic",
+   "colour": "#1b1b1b",
+   "finish": "satin, ribbed",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.6, "c": "photo", "src": "FR", "tol": 0.7, "how": "free length of the window"}},
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "ribs, window",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "NAMES",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Mixtour_Quickstart_Guide.pdf",
+     "shows": "19: VU meter switch",
+     "found_on": "https://www.reloop.com/reloop-mixtour",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Small block with five upright ribs."],
+   "used_for": ["front.meter_slider"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.9, "c": "photo", "src": "FR", "tol": 0.25, "how": "collar"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "collar stands a little out of the recess floor"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "FR", "tol": 0.2, "how": "plug hole"},
+    "inner_dia": {"v": 4.9, "c": "photo", "src": "FR", "tol": 0.3, "how": "inner edge of the collar"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "floor of the recess",
+    "c": "photo",
+    "src": "FR",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[1.8, -3.0], [3.45, -3.0], [3.45, 0.25], [3.2, 0.4], [2.5, 0.4], [2.25, 0.1], [1.8, 0.1], [1.8, -3.0]], "colour": "#121212"},
+     {"cyl": [3.6, 0.4], "at": [0, 0, -3.0], "colour": "#020202"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic collar",
+   "colour": "#121212",
+   "finish": "glossy",
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_FR.jpg",
+     "shows": "collar and hole",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USE",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Mixtour_Quickstart_Guide.pdf",
+     "shows": "3.5 mm headphones",
+     "found_on": "https://www.reloop.com/reloop-mixtour",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Ring with a dark hole."],
+   "standard_part": "3.5 mm TRS jack",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "power_button",
+   "name": "POWER push button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "button"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "stands out of its hole, length not measured"},
+    "hgt": {"v": 9.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "button"}
+   },
+   "dims": {
+    "hole_dia": {"v": 10.8, "c": "photo", "src": "BA", "tol": 0.2, "how": "hole in the wall"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "seen from above in the used unit's photo; not measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.6,
+    "solids": [{"rz": [[0, -3.0], [4.95, -3.0], [4.95, 2.3], [4.6, 2.75], [3.0, 3.0], [0, 3.1]], "colour": "#1c1c1c"}]
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "plastic",
+   "colour": "#1c1c1c",
+   "finish": "satin black, slightly domed",
+   "motion": {"kind": "push push", "axis": "y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "the two signs on the wall show it in and out"}},
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "circle, dome",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB3",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB3.jpg",
+     "shows": "stands out of the wall",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/11d2aaf1-37c3-4994-a7ae-080e041fa94d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "seen from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2457791247-reloop-mixtour-dj-controller-zo-goed-als-nieuw"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC IN socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.8, "c": "photo", "src": "BA", "tol": 0.2, "how": "black block"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "BA", "tol": 0.2, "how": "black block"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "flush with the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.3, "c": "photo", "src": "BA", "tol": 0.2, "how": "plug hole"},
+    "pin_dia": {"v": 2.4, "c": "photo", "src": "BA", "tol": 0.4, "how": "steel pin, seen at the end of the hole"},
+    "hole_above_middle": {"v": 0.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "plug hole against the block"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.3,
+    "solids": [
+     {"box": [8.8, 11.0, 6.0], "r": 0.3, "at": [0, 0, -6.0], "colour": "#191919"},
+     {"cyl": [6.3, 8.0], "at": [0.1, -0.9, -5.0], "cut": true},
+     {"cyl": [2.4, 4.0], "at": [0.1, -0.9, -5.0], "bevel": 0.8, "colour": "#b9b5ae", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, steel pin",
+   "colour": "#191919",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "block, hole, pin",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USE",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Mixtour_Quickstart_Guide.pdf",
+     "shows": "power supply 12 V",
+     "found_on": "https://www.reloop.com/reloop-mixtour",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Block with a round hole and a pin."],
+   "unknown": ["plug size"],
+   "standard_part": "DC barrel socket",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "rca_white",
+   "name": "MASTER OUT, left (white)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.7, "c": "photo", "src": "BA", "tol": 0.2, "how": "gold sleeve"},
+    "protrude": {"v": -0.5, "c": "est", "src": null, "tol": 1.0, "how": "sits in a round hole of the wall; its end is about flush"}
+   },
+   "dims": {
+    "hole_in_wall": {"v": 12.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "round hole of the wall"},
+    "inset_dia": {"v": 6.2, "c": "photo", "src": "BA", "tol": 0.2, "how": "coloured insert"},
+    "pin_hole": {"v": 3.4, "c": "photo", "src": "BA", "tol": 0.2, "how": "hole for the pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.4,
+    "solids": [
+     {"box": [10.2, 11.8, 0.8], "r": 0.3, "at": [0, 0, -4.0], "colour": "#a9a69d"},
+     {"rz": [[3.1, -4.0], [3.85, -4.0], [3.85, -0.75], [3.6, -0.5], [3.1, -0.5], [3.1, -4.0]], "colour": "#c9a45a", "metal": true},
+     {"rz": [[1.7, -4.0], [3.1, -4.0], [3.1, -0.6], [1.7, -0.9], [1.7, -4.0]], "colour": "#e6e4de"},
+     {"cyl": [3.42, 0.3], "at": [0, 0, -3.2], "colour": "#050505"},
+     {"box": [3.9, 1.5, 0.3], "at": [0, 5.05, -3.2], "colour": "#6e5a34", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated sleeve, coloured insert, coloured plate behind",
+   "colour": "#e6e4de",
+   "finish": "plated",
+   "detail": ["The square plate behind the sleeve has the colour of the insert and lies in deep shade.", "A small brass tab shows below the sleeve, 3.9 mm wide."],
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "sleeve, insert, hole",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB3",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB3.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Set the socket in the round hole."],
+   "standard_part": "RCA phono socket",
+   "used_for": ["rear.master_left"]
+  },
+  {
+   "id": "rca_red",
+   "name": "MASTER OUT, right (red)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.7, "c": "photo", "src": "BA", "tol": 0.2, "how": "gold sleeve"},
+    "protrude": {"v": -0.5, "c": "est", "src": null, "tol": 1.0, "how": "sits in a round hole of the wall; its end is about flush"}
+   },
+   "dims": {
+    "hole_in_wall": {"v": 12.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "round hole of the wall"},
+    "inset_dia": {"v": 6.2, "c": "photo", "src": "BA", "tol": 0.2, "how": "coloured insert"},
+    "pin_hole": {"v": 3.4, "c": "photo", "src": "BA", "tol": 0.2, "how": "hole for the pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.4,
+    "solids": [
+     {"box": [10.2, 11.8, 0.8], "r": 0.3, "at": [0, 0, -4.0], "colour": "#7d2233"},
+     {"rz": [[3.1, -4.0], [3.85, -4.0], [3.85, -0.75], [3.6, -0.5], [3.1, -0.5], [3.1, -4.0]], "colour": "#c9a45a", "metal": true},
+     {"rz": [[1.7, -4.0], [3.1, -4.0], [3.1, -0.6], [1.7, -0.9], [1.7, -4.0]], "colour": "#c5304f"},
+     {"cyl": [3.42, 0.3], "at": [0, 0, -3.2], "colour": "#050505"},
+     {"box": [3.9, 1.5, 0.3], "at": [0, 5.05, -3.2], "colour": "#6e5a34", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated sleeve, coloured insert, coloured plate behind",
+   "colour": "#c5304f",
+   "finish": "plated",
+   "detail": ["The square plate behind the sleeve has the colour of the insert and lies in deep shade.", "A small brass tab shows below the sleeve, 3.9 mm wide."],
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "sleeve, insert, hole",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB3",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB3.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    }
+   ],
+   "build": ["Set the socket in the round hole."],
+   "standard_part": "RCA phono socket",
+   "same_as": "rca_white",
+   "used_for": ["rear.master_right"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "steel shell"},
+    "hgt": {"v": 10.6, "c": "photo", "src": "BA", "tol": 0.2, "how": "steel shell"},
+    "protrude": {"v": 0.2, "c": "est", "src": null, "tol": 0.4, "how": "about flush with the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.8, "c": "photo", "src": "BA", "tol": 0.2, "how": "plug opening"},
+    "opening_h": {"v": 8.5, "c": "photo", "src": "BA", "tol": 0.2, "how": "plug opening"},
+    "tongue_w": {"v": 5.5, "c": "photo", "src": "BA", "tol": 0.2, "how": "white tongue"},
+    "tongue_h": {"v": 3.2, "c": "photo", "src": "BA", "tol": 0.2, "how": "white tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.3,
+    "solids": [
+     {"box": [11.9, 10.6, 7.0], "r": 0.5, "at": [0, 0, -6.8], "colour": "#a5a39f", "metal": true},
+     {"xy": [[-4.9, 4.25], [4.9, 4.25], [4.9, -2.2], [2.9, -4.25], [-2.9, -4.25], [-4.9, -2.2]], "h": 9.0, "at": [0, 0, -6.0], "cut": true},
+     {"box": [9.7, 8.4, 0.4], "at": [0, 0, -6.4], "colour": "#d8d6d0"},
+     {"box": [5.5, 3.2, 5.0], "r": 0.3, "at": [0, 0.05, -6.0], "colour": "#f1f0ec"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, white insulator",
+   "colour": "#a5a39f",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "shell, opening, tongue",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USE",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Mixtour_Quickstart_Guide.pdf",
+     "shows": "USB",
+     "found_on": "https://www.reloop.com/reloop-mixtour",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Steel frame with the usual six-cornered opening and a white tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "ios_din",
+   "name": "iOS Connection, round 8-pin socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.6, "c": "photo", "src": "BA", "tol": 0.2, "how": "square black plate"},
+    "hgt": {"v": 12.5, "c": "photo", "src": "BA", "tol": 0.2, "how": "square black plate"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "flush with the wall"}
+   },
+   "dims": {
+    "ring_dia": {"v": 10.3, "c": "photo", "src": "BA", "tol": 0.2, "how": "metal ring, inner edge"},
+    "insert_dia": {"v": 7.7, "c": "photo", "src": "BA", "tol": 0.2, "how": "black insert"},
+    "pin_hole_dia": {"v": 1.2, "c": "photo", "src": "BA", "tol": 0.2, "how": "pin holes"},
+    "pin_count": 8,
+    "key_w": {"v": 1.9, "c": "photo", "src": "BA", "tol": 0.2, "how": "slot in the insert, at the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA",
+    "tol": 0.3,
+    "solids": [
+     {"box": [13.6, 12.5, 6.0], "r": 0.2, "at": [0, 0, -6.0], "colour": "#191919"},
+     {"cyl": [10.3, 9.0], "at": [0, 0, -5.0], "cut": true},
+     {"rz": [[4.95, -5.0], [5.15, -5.0], [5.15, -0.1], [4.95, -0.1], [4.95, -5.0]], "colour": "#8f8d88", "metal": true},
+     {"cyl": [7.7, 4.4], "at": [0, 0, -5.0], "colour": "#101010"},
+     {"cyl": [1.2, 3.0], "at": [2.05, -1.4, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [-0.05, -1.4, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [-2.05, -1.4, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [2.55, 0.6, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [0.55, 0.6, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [-2.45, 0.6, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [1.05, 2.6, -1.8], "cut": true},
+     {"cyl": [1.2, 3.0], "at": [-1.05, 2.6, -1.8], "cut": true},
+     {"box": [1.9, 1.3, 5.0], "at": [0, -3.4, -4.0], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "mini_din"},
+   "material": "black plastic, metal ring",
+   "colour": "#191919",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_BA.jpg",
+     "shows": "plate, ring, eight holes, key slot",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/11d2aaf1-37c3-4994-a7ae-080e041fa94d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "the cable with the round plug",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2457791247-reloop-mixtour-dj-controller-zo-goed-als-nieuw"
+    },
+    {
+     "source": "USE",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Mixtour_Quickstart_Guide.pdf",
+     "shows": "iOS connection",
+     "found_on": "https://www.reloop.com/reloop-mixtour",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Square block with a round opening, metal ring, insert with eight holes."],
+   "standard_part": "8-pin mini-DIN",
+   "used_for": ["rear.ios"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.8, "c": "photo", "src": "AB3", "tol": 0.5, "how": "along the end"},
+    "hgt": {"v": 2.7, "c": "photo", "src": "AB3", "tol": 0.4, "how": "height"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "a hole"}
+   },
+   "profile": {"kind": "solids", "base": "left end", "c": "photo", "src": "AB3", "tol": 0.5, "solids": [{"box": [6.8, 2.7, 0.06], "r": 1.0, "at": [0, 0, 0.0], "colour": "#030303"}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "hole in the case",
+   "colour": "#030303",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "AB3",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB3.jpg",
+     "shows": "slot below the lock sign",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/5/235385_Reloop_AB1.jpg",
+     "shows": "lock sign, slot in the shade",
+     "found_on": "https://www.reloop.com/reloop-mixtour"
+    },
+    {"source": "SPEC", "url": "https://www.reloop.com/reloop-mixtour", "shows": "Kensington lock port"}
+   ],
+   "build": ["Cut a slot with rounded corners."],
+   "standard_part": "Kensington security slot, 7 x 3 mm",
+   "used_for": ["left.lock"]
+  }
+ ]
+}
