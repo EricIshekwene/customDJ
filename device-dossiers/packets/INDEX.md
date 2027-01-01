@@ -1,6 +1,6 @@
 # Packets
 
-285 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
+286 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
 Camera check: the largest error of the packet drawn over the maker's own angled pictures.
 First factory build: what `bash factory/build.sh <id>` does with the untouched packet (step 5 in `README.md`).
 
@@ -255,6 +255,7 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [reloop-terminal-mix-8](reloop-terminal-mix-8/MODEL-BRIEF.md) | Reloop Terminal Mix 8 | 42 / 180 | 140 | 230 / 40 | 81 (36) | 6 pictures, 0.87 mm | 8 | GLB, then the label check stops at Machined record |
 | [reloop-touch](reloop-touch/MODEL-BRIEF.md) | Reloop Touch | 48 / 137 | 110 | 262 / 34 | 68 (23) | 6 pictures, 0.55 mm | 15 | GLB, then the label check stops at Machined record |
 | [rodec-mx-modular](rodec-mx-modular/MODEL-BRIEF.md) | Rodec MX Modular (Hybrid Performance) | 73 / 720 | 309 | 399 / 65 | 150 (97) | 3 pictures, 0.28 mm | 18 | GLB, all checks pass |
+| [roland-dj-202](roland-dj-202/MODEL-BRIEF.md) | Roland DJ-202 | 30 / 121 | 90 | 201 / 29 | 109 (63) | 3 pictures, 1.50 mm | 10 | GLB, then the label check stops at Machined record |
 | [roland-dj-505](roland-dj-505/MODEL-BRIEF.md) | Roland DJ-505 | 67 / 192 | 162 | 413 / 64 | 70 (15) | 5 pictures, 0.45 mm | 8 | GLB, then a check stops: the generic master meter has no lamp for the third column |
 | [roland-dj-707m](roland-dj-707m/MODEL-BRIEF.md) | Roland DJ-707M | 46 / 222 | 169 | 281 / 31 | 106 (101) | 9 pictures, 0.14 mm | 7 | GLB, then the label check stops at Machined record |
 | [roland-dj-99](roland-dj-99/MODEL-BRIEF.md) | Roland DJ-99 | 26 / 105 | 59 | 150 / 35 | 66 (51) | 3 pictures, 0.42 mm | 13 | GLB, all checks pass |
