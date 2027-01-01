@@ -1,0 +1,678 @@
+{
+ "schema_version": "1.2",
+ "id": "vestax-handy-trax",
+ "generated": "2027-01-01",
+ "identity": {
+  "brand": "Vestax",
+  "model": "Handy Trax",
+  "maker": "Vestax Corporation",
+  "category": "turntable",
+  "decks": 1,
+  "mixer_channels": 0,
+  "year_released": {"v": 2006.0, "c": "pub", "src": "GZ", "how": "in the news in December 2006; it may have been sold earlier"},
+  "status": "discontinued",
+  "naming": "Show as \"in the style of a portable scratch turntable\"; never as the maker's product.",
+  "colours": ["cream and brown grey"]
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "h is above the top face; z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 370.0, "c": "pub", "src": "AVW", "how": "width"},
+   "depth_mm": {"v": 260.0, "c": "pub", "src": "AVW", "how": "with the latches on the front"},
+   "height_mm": {"v": 97.0, "c": "pub", "src": "AVW", "how": "closed"},
+   "weight_kg": {"v": 2.5, "c": "pub", "src": "ZZ", "how": "the later USB version is given as 2 kg"}
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 370.0, "c": "pub", "src": "AVW", "how": "width"},
+   "top_face_depth_mm": {"v": 256.8, "c": "photo", "src": "K+O+S+R", "tol": 1, "how": "outline of the case; published 260 with the latches"},
+   "top_face_above_desk_mm": {"v": 56.7, "c": "photo", "src": "E+AVW", "tol": 1.2, "how": "end photo 52.7 from the lowest face to the line under the lid, plus the pins"}
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 0.5, "c": "photo", "src": "K", "tol": 0.5, "how": "the corners are cut off at 45 degrees, 9.3 mm"}},
+  "feet": {
+   "height_mm": {
+    "v": 4.0,
+    "c": "photo",
+    "src": "E+AVW",
+    "tol": 1.2,
+    "how": "at most this: the pins do not show over the edge on the end photo; 4.9 would give exactly the published 97"
+   },
+   "count": 4,
+   "dia_mm": 8.0,
+   "how": "moulded pins"
+  },
+  "engine": {"body_color": "#837b76", "face_color": "#e6e3d6", "top_color": "#e6e3d6", "legend_color": "#6a6c70", "top_roughness": 0.5, "top_metalness": 0.05}
+ },
+ "materials": [
+  {"part": "top, lid", "material": "ABS", "finish": "cream with a slight pearl, fine grain; yellows with age", "color": "#e6e3d6", "src": "K+QR"},
+  {"part": "lower case", "material": "ABS", "finish": "brown grey, fine grain", "color": "#837b76", "src": "QL+U"},
+  {"part": "platter", "material": "steel or aluminium rim", "finish": "bright edge", "color": "#c6c8ca", "src": "O"},
+  {"part": "mat", "material": "rubber", "finish": "matt black", "color": "#18181a", "src": "O+USBP"}
+ ],
+ "specs": {"speeds": "33 1/3, 45 and 78", "drive": "belt", "speaker": "77 mm, built in", "power": "six D cells or AC 12 V adapter", "weight_kg": 2.5},
+ "io": [
+  {"panel": "right", "what": "HEADPHONE 3.5 mm", "count": 1},
+  {"panel": "right", "what": "LINE OUT RCA", "count": 2},
+  {"panel": "right", "what": "LINE IN 3.5 mm", "count": 1},
+  {"panel": "right", "what": "AC 12V", "count": 1},
+  {"panel": "right", "what": "POWER switch", "count": 1}
+ ],
+ "top_panel": {
+  "size_mm": [370.0, 256.8],
+  "controls": [
+   {
+    "id": "deck.platter",
+    "part": "platter",
+    "section": "deck",
+    "surface": "top",
+    "type": "turntable_platter",
+    "name": "Platter",
+    "x": 110.2,
+    "y": 123.5,
+    "dia": 184.2,
+    "h": 5.3,
+    "style": "plain",
+    "rim_color": "#c6c8ca",
+    "z_base": 53.1,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.7, "size": 0.6, "h": 1}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "deck.spindle",
+    "part": "spindle",
+    "section": "deck",
+    "surface": "top",
+    "type": "spindle",
+    "name": "Centre spindle",
+    "x": 110.2,
+    "y": 123.5,
+    "dia": 7.1,
+    "h": 15.2,
+    "z_base": 58.6,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.7, "size": 0.2, "h": 0.8}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "tonearm.lift",
+    "part": "lift",
+    "section": "tonearm",
+    "surface": "top",
+    "type": "lever",
+    "name": "Arm lift",
+    "x": 271.3,
+    "y": 96.7,
+    "dia": 13.4,
+    "h": 21.4,
+    "style": "post",
+    "h_seat": -1.4,
+    "z_base": 55.3,
+    "base_z": -1.4,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.7, "size": 0.7, "h": 0.8}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "panel.speed",
+    "part": "speed_lever",
+    "section": "panel",
+    "surface": "top",
+    "type": "switch",
+    "name": "Platter speed",
+    "x": 281.8,
+    "y": 187.4,
+    "dia": 5.4,
+    "h": 17.0,
+    "style": "toggle",
+    "positions": ["33 1/3", "45", "78"],
+    "h_seat": -5.9,
+    "label": "SPEED (RPM)",
+    "orientation": "slides left and right",
+    "z_base": 50.8,
+    "base_z": -5.9,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.7, "size": 0.4, "h": 0.8}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "panel.pitch",
+    "part": "knob",
+    "section": "panel",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pitch",
+    "x": 309.6,
+    "y": 187.0,
+    "dia": 12.8,
+    "h": 12.2,
+    "top_dia": 9.6,
+    "style": "wedge",
+    "cap_color": "#111113",
+    "body_color": "#111113",
+    "pointer_color": "#3b3b3e",
+    "h_seat": -2.2,
+    "label": "PITCH",
+    "z_base": 54.5,
+    "base_z": -2.2,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.7, "size": 0.5, "h": 0.9}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "panel.tone",
+    "part": "knob",
+    "section": "panel",
+    "surface": "top",
+    "type": "knob",
+    "name": "Tone",
+    "x": 334.9,
+    "y": 187.0,
+    "dia": 12.8,
+    "h": 12.2,
+    "top_dia": 9.6,
+    "style": "wedge",
+    "cap_color": "#111113",
+    "body_color": "#111113",
+    "pointer_color": "#3b3b3e",
+    "h_seat": -2.2,
+    "label": "TONE",
+    "z_base": 54.5,
+    "base_z": -2.2,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.7, "size": 0.5, "h": 0.9}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "panel.level",
+    "part": "level_cap",
+    "section": "panel",
+    "surface": "top",
+    "type": "channel_fader",
+    "name": "Level",
+    "x": 324.0,
+    "y": 218.1,
+    "cap": {"w": 22.4, "d": 12.0, "h": 13.8, "color": "#111113", "finish": "satin black", "line": true, "line_color": "#e8e8e4"},
+    "style": "block",
+    "cap_color": "#111113",
+    "h_seat": 1.0,
+    "label": "LEVEL",
+    "orientation": "horizontal",
+    "slot": {"y": 218.1, "x0": 299.2, "x1": 350.6, "w": 2.3},
+    "scale": {"x0": 302.6, "x1": 347.4, "y0": 208.4, "y1": 227.6, "ticks": 11, "major_every": 10},
+    "z_base": 57.7,
+    "base_z": 1.0,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.7, "size": 0.7, "h": 0.6}},
+    "src": "K+O+S"
+   },
+   {
+    "id": "tonearm.arm",
+    "section": "tonearm",
+    "type": "tonearm",
+    "name": "Tone arm",
+    "x": 271.6,
+    "y": 56.2,
+    "dia": 27.8,
+    "h": 26.0,
+    "tonearm": {
+     "kind": "straight tube, fixed head turned by 28 degrees, no weight and nothing to set",
+     "pivot": {"x": 271.6, "y": 56.2},
+     "effective_length_mm": 180.9,
+     "offset_angle_deg": 28.0,
+     "pivot_to_spindle_mm": {"measured": 174.9},
+     "rest_stylus": {"x": 172.21, "y": 207.35},
+     "arm_axis_h_mm": 18.0,
+     "top_h_mm": 26.0,
+     "tube_dia_mm": 7.6,
+     "tube_path_rest_xy": {"points": [[271.6, 56.2], [252.27, 91.22], [232.94, 126.24], [213.61, 161.26], [202.97, 180.52]]},
+     "headshell_axis_deg": -56.9,
+     "headshell": {
+      "root_xy": [185.36, 198.78],
+      "plate_len_mm": 36.4,
+      "plate_w_mm": 27.8,
+      "plate_t_mm": 2.0,
+      "nut_dia_mm": 10.0,
+      "nut_len_mm": 6.0,
+      "finger_lift_len_mm": 0,
+      "color": "#1b1b1c"
+     },
+     "arm_rest": null,
+     "arm_lift": {"x": 271.3, "y": 96.7}
+    },
+    "made_of": ["tonearm.drum", "tonearm.tube", "tonearm.sleeve"],
+    "conf": {"pos": "photo", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.7}},
+    "src": "K+O+S",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.headshell",
+    "section": "tonearm",
+    "type": "headshell",
+    "name": "Head with cartridge",
+    "x": 185.36,
+    "y": 198.78,
+    "w": 27.8,
+    "d": 36.4,
+    "h": 22.5,
+    "rotation_deg": 56.9,
+    "part_of": "tonearm.arm",
+    "made_of": ["tonearm.head", "tonearm.cartridge", "tonearm.stylus"],
+    "conf": {"pos": "photo", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.7}},
+    "src": "O+S",
+    "surface": "top"
+   }
+  ],
+  "panels_and_prints": [
+   {"kind": "brand_mark", "rect": [300.8, 23.8, 349.8, 34.0], "what": "maker logo and name, red", "note": "leave blank: never draw a maker logo", "src": "K"},
+   {
+    "kind": "printed_text",
+    "text": "handy trax",
+    "rect": [302.6, 36.6, 350.0, 42.6],
+    "size_mm": 6.0,
+    "text_size": 8.38,
+    "src": "K",
+    "color": "#6a6c70",
+    "note": "fat rounded slanted letters, the second word thin"
+   },
+   {"kind": "printed_text", "text": "portable turntable", "rect": [311.3, 44.9, 341.6, 48.6], "size_mm": 3.7, "text_size": 5.17, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "SPEED (RPM)", "rect": [271.5, 172.8, 292.0, 175.4], "size_mm": 2.6, "text_size": 3.63, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "33", "rect": [269.2, 178.1, 272.6, 180.2], "size_mm": 2.1, "text_size": 2.93, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "1/3", "rect": [273.1, 178.6, 276.1, 180.2], "size_mm": 1.6, "text_size": 2.23, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "45", "rect": [280.0, 178.1, 283.1, 180.2], "size_mm": 2.1, "text_size": 2.93, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "78", "rect": [289.2, 178.1, 292.6, 180.2], "size_mm": 2.1, "text_size": 2.93, "src": "K", "color": "#6a6c70"},
+   {
+    "kind": "printed_dots",
+    "rect": [272.3, 181.4, 291.3, 182.4],
+    "src": "K",
+    "points": [[272.7, 181.8], [281.8, 181.9], [290.8, 182.0]],
+    "dot_mm": 0.8,
+    "color": "#6a6c70"
+   },
+   {"kind": "printed_text", "text": "PITCH", "rect": [304.8, 173.1, 314.0, 175.5], "size_mm": 2.4, "text_size": 3.35, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "TONE", "rect": [330.6, 173.1, 338.9, 175.6], "size_mm": 2.5, "text_size": 3.49, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "-", "rect": [302.0, 196.8, 303.8, 198.0], "size_mm": 1.2, "text_size": 1.68, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "+", "rect": [316.2, 196.6, 318.0, 198.4], "size_mm": 1.8, "text_size": 2.51, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "LOW", "rect": [323.0, 196.7, 328.5, 198.7], "size_mm": 2.0, "text_size": 2.79, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "HI", "rect": [341.7, 196.8, 344.4, 198.7], "size_mm": 1.9, "text_size": 2.65, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "LEVEL", "rect": [319.8, 202.8, 329.8, 205.2], "size_mm": 2.4, "text_size": 3.35, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "MAX", "rect": [299.5, 229.7, 305.6, 232.0], "size_mm": 2.3, "text_size": 3.21, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "MIN", "rect": [344.9, 229.7, 350.0, 232.0], "size_mm": 2.3, "text_size": 3.21, "src": "K", "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [302.5, 208.4, 302.5, 215.0], "src": "K", "points": [[302.5, 208.4], [302.5, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [302.5, 220.9, 302.5, 227.6], "src": "K", "points": [[302.5, 220.9], [302.5, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [306.99, 208.4, 306.99, 215.0], "src": "K", "points": [[306.99, 208.4], [306.99, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [306.99, 220.9, 306.99, 227.6], "src": "K", "points": [[306.99, 220.9], [306.99, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [311.48, 208.4, 311.48, 215.0], "src": "K", "points": [[311.48, 208.4], [311.48, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [311.48, 220.9, 311.48, 227.6], "src": "K", "points": [[311.48, 220.9], [311.48, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [315.97, 208.4, 315.97, 215.0], "src": "K", "points": [[315.97, 208.4], [315.97, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [315.97, 220.9, 315.97, 227.6], "src": "K", "points": [[315.97, 220.9], [315.97, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [320.46, 208.4, 320.46, 215.0], "src": "K", "points": [[320.46, 208.4], [320.46, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [320.46, 220.9, 320.46, 227.6], "src": "K", "points": [[320.46, 220.9], [320.46, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [324.95, 208.4, 324.95, 215.0], "src": "K", "points": [[324.95, 208.4], [324.95, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [324.95, 220.9, 324.95, 227.6], "src": "K", "points": [[324.95, 220.9], [324.95, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [329.44, 208.4, 329.44, 215.0], "src": "K", "points": [[329.44, 208.4], [329.44, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [329.44, 220.9, 329.44, 227.6], "src": "K", "points": [[329.44, 220.9], [329.44, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [333.93, 208.4, 333.93, 215.0], "src": "K", "points": [[333.93, 208.4], [333.93, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [333.93, 220.9, 333.93, 227.6], "src": "K", "points": [[333.93, 220.9], [333.93, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [338.42, 208.4, 338.42, 215.0], "src": "K", "points": [[338.42, 208.4], [338.42, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [338.42, 220.9, 338.42, 227.6], "src": "K", "points": [[338.42, 220.9], [338.42, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [342.91, 208.4, 342.91, 215.0], "src": "K", "points": [[342.91, 208.4], [342.91, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [342.91, 220.9, 342.91, 227.6], "src": "K", "points": [[342.91, 220.9], [342.91, 227.6]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [347.4, 208.4, 347.4, 215.0], "src": "K", "points": [[347.4, 208.4], [347.4, 215.0]], "line_mm": 0.3, "color": "#6a6c70"},
+   {"kind": "printed_line", "rect": [347.4, 220.9, 347.4, 227.6], "src": "K", "points": [[347.4, 220.9], [347.4, 227.6]], "line_mm": 0.3, "color": "#6a6c70"}
+  ]
+ },
+ "right_panel": {
+  "controls": [
+   {
+    "id": "end.headphone",
+    "part": "jack_35",
+    "section": "right",
+    "surface": "right",
+    "type": "jack",
+    "name": "Headphones",
+    "y": 86.0,
+    "z": 37.4,
+    "dia": 7.8,
+    "protrude": 1.2,
+    "style": "3.5",
+    "face_x": 356.4,
+    "label": "HEADPHONE",
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 1.0, "size": 0.8, "h": 0.6}},
+    "src": "E"
+   },
+   {
+    "id": "end.line_out_l",
+    "part": "rca_white",
+    "section": "right",
+    "surface": "right",
+    "type": "rca",
+    "name": "Line out, left",
+    "y": 69.8,
+    "z": 37.2,
+    "dia": 8.6,
+    "protrude": 5.0,
+    "color": "#e6e3da",
+    "face_x": 356.4,
+    "label": "LINE OUT",
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 1.0, "size": 1.0, "h": 1.5}},
+    "src": "E"
+   },
+   {
+    "id": "end.line_out_r",
+    "part": "rca_red",
+    "section": "right",
+    "surface": "right",
+    "type": "rca",
+    "name": "Line out, right",
+    "y": 54.3,
+    "z": 37.2,
+    "dia": 8.6,
+    "protrude": 5.0,
+    "color": "#b01a20",
+    "face_x": 356.4,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 1.0, "size": 1.0, "h": 1.5}},
+    "src": "E"
+   },
+   {
+    "id": "end.line_in",
+    "part": "jack_35",
+    "section": "right",
+    "surface": "right",
+    "type": "jack",
+    "name": "Line in",
+    "y": 41.0,
+    "z": 37.4,
+    "dia": 7.8,
+    "protrude": 1.2,
+    "style": "3.5",
+    "face_x": 356.4,
+    "label": "LINE IN",
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 1.0, "size": 0.8, "h": 0.6}},
+    "src": "E"
+   },
+   {
+    "id": "end.ac12v",
+    "part": "ac_jack",
+    "section": "right",
+    "surface": "right",
+    "type": "jack",
+    "name": "AC 12 V power",
+    "y": 27.5,
+    "z": 37.9,
+    "w": 8.6,
+    "hgt": 9.5,
+    "protrude": 0.6,
+    "style": "dc",
+    "face_x": 356.4,
+    "label": "AC12V",
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 1.0, "size": 1, "h": 0.4}},
+    "src": "E"
+   },
+   {
+    "id": "end.power",
+    "part": "power_switch",
+    "section": "right",
+    "surface": "right",
+    "type": "switch",
+    "name": "Power",
+    "y": 198.9,
+    "z": 40.2,
+    "w": 9.4,
+    "hgt": 5.0,
+    "protrude": 3.0,
+    "style": "slide",
+    "positions": 2,
+    "face_x": 367.2,
+    "label": "POWER",
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 1.0, "size": 1.0, "h": 1}},
+    "src": "E"
+   }
+  ],
+  "prints": [
+   {"kind": "printed_text", "text": "HEADPHONE", "rect": [75.0, 49.4, 92.4, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "LINE OUT", "rect": [55.05, 49.4, 67.75, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "LINE IN", "rect": [33.3, 49.4, 43.3, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "AC12V", "rect": [19.5, 49.4, 28.3, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "POWER", "rect": [208.0, 49.4, 220.4, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "OFF", "rect": [199.4, 49.4, 205.0, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {"kind": "printed_text", "text": "ON", "rect": [192.9, 49.4, 197.3, 51.7], "size_mm": 2.3, "text_size": 3.21, "src": "E", "color": "#6a6c70"},
+   {
+    "kind": "printed_icon",
+    "rect": [83.0, 47.0, 84.8, 48.4],
+    "src": "E",
+    "icon": "small triangle that points down",
+    "outlines": [[[83.0, 48.4], [84.8, 48.4], [83.9, 47.0]]],
+    "color": "#6a6c70"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [60.4, 47.0, 62.2, 48.4],
+    "src": "E",
+    "icon": "small triangle that points down",
+    "outlines": [[[60.4, 48.4], [62.2, 48.4], [61.3, 47.0]]],
+    "color": "#6a6c70"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [37.6, 47.0, 39.4, 48.4],
+    "src": "E",
+    "icon": "small triangle that points down",
+    "outlines": [[[37.6, 48.4], [39.4, 48.4], [38.5, 47.0]]],
+    "color": "#6a6c70"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [23.2, 47.0, 25.0, 48.4],
+    "src": "E",
+    "icon": "small triangle that points down",
+    "outlines": [[[23.2, 48.4], [25.0, 48.4], [24.1, 47.0]]],
+    "color": "#6a6c70"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [201.1, 47.0, 202.9, 48.4],
+    "src": "E",
+    "icon": "small triangle that points down",
+    "outlines": [[[201.1, 48.4], [202.9, 48.4], [202.0, 47.0]]],
+    "color": "#6a6c70"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [194.4, 47.0, 196.2, 48.4],
+    "src": "E",
+    "icon": "small triangle that points down",
+    "outlines": [[[194.4, 48.4], [196.2, 48.4], [195.3, 47.0]]],
+    "color": "#6a6c70"
+   }
+  ]
+ },
+ "checks": [
+  {"what": "depth of the case when its width is 370, with the latches about 3", "measured": 259.8, "published": 260.0, "off_pct": -0.08, "ok": true, "src": "AVW"},
+  {"what": "height of case and lid without feet on the end photo, plus 4 mm pins", "measured": 96.1, "published": 97.0, "off_pct": -0.93, "ok": true, "src": "AVW"},
+  {"what": "hand opening, width: top photo against the maker's straight picture", "measured": 101.2, "published": 100.5, "off_pct": 0.7, "ok": true, "src": "R"},
+  {"what": "middle between the four pins against the middle of the case", "measured": 184.8, "published": 185.0, "off_pct": -0.11, "ok": true, "src": "AVW"},
+  {"what": "diameter of the mat: sister unit Korg handytraxx play 176.7", "measured": 178.0, "published": 176.7, "off_pct": 0.74, "ok": true, "src": "KAB"}
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "AVW",
+   "url": "https://av.watch.impress.co.jp/docs/news/167824.html",
+   "title": "News of 28 April 2009: the USB version in the same case, 370 x 260 x 97 mm, 77 mm speaker",
+   "kind": "page"
+  },
+  {
+   "key": "ZZ",
+   "url": "https://www.zzounds.com/pagearea--61/item--VESHANDYTRAX",
+   "title": "Shop page of the first version: 370 (W) x 97 (H) x 260 (D) mm, 2.5 kg, 33 1/3, 45 and 78, AC 12 V",
+   "kind": "page"
+  },
+  {"key": "GZ", "url": "https://www.gizmodo.jp/article/satomivestax_1/", "title": "News of 18 December 2006", "kind": "page"},
+  {"key": "KAB", "url": "https://www.kabusa.com/handytrax.htm", "title": "Shop page: 14.5 x 10.2 x 3.8 inch, 5.5 lb", "kind": "page"},
+  {
+   "key": "K",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec4520cb-ba9f-4639-883f-57f3440ed010?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, top, nearly straight, a 7 inch record on it",
+   "kind": "photo"
+  },
+  {
+   "key": "O",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-17984435544395woicuv34223.jpg",
+   "title": "Real unit, top at an angle",
+   "kind": "photo"
+  },
+  {
+   "key": "S",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-17984435544395w5xqhk87051.jpg",
+   "title": "Real unit, open, lid behind it",
+   "kind": "photo"
+  },
+  {
+   "key": "E",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/2a755f75-eee9-41ed-973b-8e5f101f59d9?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, closed, right end straight",
+   "kind": "photo"
+  },
+  {
+   "key": "U",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/98c3f736-2720-4def-9b21-d59364e5245c?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, underside straight",
+   "kind": "photo"
+  },
+  {
+   "key": "QL",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-1798443554385233fnly36.jpg",
+   "title": "Real unit, closed, rear and left end",
+   "kind": "photo"
+  },
+  {
+   "key": "QR",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-179844355440149lg47o53667.jpg",
+   "title": "Real unit, closed, front and right end",
+   "kind": "photo"
+  },
+  {
+   "key": "LID",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-179844355441221oomay24041.jpg",
+   "title": "Real unit, closed, from above",
+   "kind": "photo"
+  },
+  {
+   "key": "SOCK",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3d6b5f91-58ed-4ab1-b2c5-831aabe3d93c?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, rear right corner with plugs in",
+   "kind": "photo"
+  },
+  {
+   "key": "CORN",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/416dcee8-7bb2-4985-8160-39d71183aa75?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, rear right corner from above",
+   "kind": "photo"
+  },
+  {
+   "key": "BOTH",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/764b8438-3692-4ede-97a9-a8c4f1c998e5?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, lid taken off",
+   "kind": "photo"
+  },
+  {
+   "key": "HEAD",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/74ee207b-6fde-44c5-8e1f-f8acfdcde31e?rule=ecg_mp_eps$_87.jpg",
+   "title": "Real unit, head from the side",
+   "kind": "photo"
+  },
+  {
+   "key": "GUARD",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-17984435544442ajetxi58514.jpg",
+   "title": "Real unit, head with needle guard and handle opening",
+   "kind": "photo"
+  },
+  {
+   "key": "BATT",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-17984435543213loamai82052.jpg",
+   "title": "Real unit, battery box open",
+   "kind": "photo"
+  },
+  {
+   "key": "LABEL",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-17984435544848juqep254297.jpg",
+   "title": "Real unit, type plate",
+   "kind": "photo"
+  },
+  {
+   "key": "BOT2",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/ad001375b1afdd129f80267d71833a69927b5e562449b45ecbec7d5e89ef2248/i-img1200x900-17984435542016tfwagm546.jpg",
+   "title": "Real unit, underside at an angle",
+   "kind": "photo"
+  },
+  {"key": "AF", "url": "https://img.audiofanzine.com/images/u/product/normal/vestax-handy-trax-16371.jpg", "title": "Maker's picture at an angle", "kind": "photo"},
+  {
+   "key": "R",
+   "url": "https://img.audiofanzine.com/images/u/product/normal/vestax-handy-trax-usb-blk-135099.jpeg",
+   "title": "Maker's straight top of the USB version in black: same case, other print",
+   "kind": "photo"
+  },
+  {
+   "key": "USBU",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101112/2026_12_22_14_42_15.jpg",
+   "title": "USB version, underside",
+   "kind": "photo"
+  },
+  {
+   "key": "USBB",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101112/2026_12_22_14_42_54.jpg",
+   "title": "USB version, battery box",
+   "kind": "photo"
+  },
+  {
+   "key": "USBO",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101112/2026_12_22_14_43_07.jpg",
+   "title": "USB version, open, inside of the lid",
+   "kind": "photo"
+  },
+  {
+   "key": "USBA",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101112/2026_12_22_14_43_15.jpg",
+   "title": "USB version, arm and controls close",
+   "kind": "photo"
+  },
+  {
+   "key": "USBP",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101112/2026_12_22_14_43_21.jpg",
+   "title": "USB version, platter close",
+   "kind": "photo"
+  },
+  {"key": "D01", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-01.jpg", "title": "Real unit, whole", "kind": "photo"},
+  {"key": "D03", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-03.jpg", "title": "Real unit, whole", "kind": "photo"},
+  {"key": "D04", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-04.jpg", "title": "Real unit, whole at an angle", "kind": "photo"},
+  {"key": "D05", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-05.jpg", "title": "Real unit, latch close", "kind": "photo"},
+  {"key": "D06", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-06.jpg", "title": "Real unit, head and needle close", "kind": "photo"},
+  {
+   "key": "D07",
+   "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-07.jpg",
+   "title": "Real unit, speed lever, knobs and fader close",
+   "kind": "photo"
+  },
+  {"key": "D08", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-08.jpg", "title": "Real unit, sockets close", "kind": "photo"},
+  {"key": "D15", "url": "https://djworx.com/wp-content/uploads/2006/07/review-vestax-handytrax-15.jpg", "title": "Real unit, spindle close", "kind": "photo"}
+ ],
+ "gaps": [
+  "No drawing, manual or service paper of the maker was found for this version: every size is read from photos on the published 370 mm.",
+  "Front, straight: looked for, none found; the front is read from angled photos (QR, O, S).",
+  "Left end, straight: looked for, none found; on photo QL it is the plain mirror image of the right end, without sockets.",
+  "Published depth 260 mm; the case itself measures 256.8 and the latches stand out at the front.",
+  "The height of the four pins (4.0) is the most that fits the end photo; the published 97 mm would want 4.9.",
+  "Inside: only the battery box is seen on photos. Motor, belt and speaker are not drawn.",
+  "The maker's straight top picture shows the later USB version: same case, other print and sockets; it was used for places of the case only.",
+  "The unit is cream when new; most photos show yellowed plastic. The colours here follow the less yellowed unit.",
+  "The year 2006 is the first news found, not a proven start of sale."
+ ]
+}

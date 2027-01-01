@@ -278,8 +278,24 @@ P.part(
         base="lower edge of the case",
         solids=[
             dict(pts=FRONTP, d=308.06),
-            dict(cut=True, pts=inner(3.0, 42.0), d=303.0),
+            dict(
+                cut=True,
+                pts=[
+                    [-336, -1],
+                    [-336.7, 11],
+                    [-333.5, 16.2],
+                    [-325.3, 28.2],
+                    [-320, 36],
+                    [320, 36],
+                    [325.3, 28.2],
+                    [333.5, 16.2],
+                    [336.7, 11],
+                    [336, -1],
+                ],
+                d=303.0,
+            ),
             dict(cut=True, box=[PW + 0.02, 306.72, 10], at=[0, 0, 40.0 - PT]),
+            dict(cut=True, box=[630, 300, 10], at=[0, 0, 32]),
             dict(
                 cut=True,
                 xy=[

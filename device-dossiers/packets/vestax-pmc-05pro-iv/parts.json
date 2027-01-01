@@ -1,0 +1,2462 @@
+{
+ "schema": "parts/2.0",
+ "id": "vestax-pmc-05pro-iv",
+ "units": "mm",
+ "generated": "2027-01-01",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "silver_top",
+   "name": "Silver top with bent ends",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 263.0, "c": "pub", "src": "DF"},
+    "d": {"v": 342.4, "c": "drw", "src": "M5", "tol": 0.2, "how": "silver top when its width is 263"},
+    "h": {"v": 4.72, "c": "drw", "src": "M6", "tol": 0.2, "how": "from the bent edge to the upper face"}
+   },
+   "dims": {"sheet": {"v": 1.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "sheet"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [125.0, 4.72], [125.9, 4.66], [128.0, 4.17], [130.0, 2.97], [131.1, 1.82], [131.5, 1.37], [129.95, 0.0], [128.6, 1.62], [126.9, 2.67], [125.0, 3.17], [-125.0, 3.17],
+       [-126.9, 2.67], [-128.6, 1.62], [-129.95, 0.0], [-131.5, 1.37], [-131.1, 1.82], [-130.0, 2.97], [-128.0, 4.17], [-125.9, 4.66], [-125.0, 4.72]
+      ],
+      "d": 342.4
+     },
+     {"box": [236, 326, 30], "at": [0, -0.5, -12], "cut": true}
+    ],
+    "base": "lower edge of the bent ends",
+    "c": "drw",
+    "src": "M6",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "steel or aluminium (est)",
+   "colour": "#b4b6b9",
+   "finish": "silver paint, fine grain",
+   "detail": [
+    "Stands 5.6 mm over both ends of the case and about 6 mm over the front and the rear.",
+    "The left and right edges bend down in a soft curve; front and rear edge are cut straight."
+   ],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "end, enlarged",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704934622_o-scaled.jpg",
+     "shows": "finish",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "EDGE",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704933202_o-scaled.jpg",
+     "shows": "bent edge",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "from the rear",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Sheet 1.5 mm, both long edges bent down 4.7 mm."],
+   "used_for": ["silver_top"]
+  },
+  {
+   "id": "case",
+   "name": "Case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 251.8, "c": "drw", "src": "M6", "tol": 0.2, "how": "outside"},
+    "d": {"v": 330.0, "c": "pub", "src": "DF"},
+    "h": {"v": 81.1, "c": "drw", "src": "M6", "tol": 0.2, "how": "without the top"}
+   },
+   "dims": {"wall": {"v": 1.3, "c": "drw", "src": "M6", "tol": 0.3, "how": "sheet"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [251.8, 330, 81.1]},
+     {"box": [249.2, 327.4, 80], "at": [0, 0, 1.3], "cut": true},
+     {"box": [0.1, 329.6, 80.9], "at": [-125.92, 0, 0.1], "colour": "#47474a"},
+     {"box": [0.1, 329.6, 80.9], "at": [125.92, 0, 0.1], "colour": "#47474a"},
+     {"cyl": [3.2, 0.1], "at": [-125.95, 101.1, 73.0], "axis": [-1, 0, 0], "colour": "#050505"},
+     {"cyl": [3.2, 0.1], "at": [-125.95, -99.0, 73.0], "axis": [-1, 0, 0], "colour": "#050505"},
+     {"cyl": [3.2, 0.1], "at": [125.95, 101.1, 73.0], "axis": [1, 0, 0], "colour": "#050505"},
+     {"cyl": [3.2, 0.1], "at": [125.95, -99.0, 73.0], "axis": [1, 0, 0], "colour": "#050505"}
+    ],
+    "base": "lower edge",
+    "c": "drw",
+    "src": "M6",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel",
+   "colour": "#141416",
+   "finish": "satin black; the ends look dark grey",
+   "detail": [
+    "Two small holes near the upper edge of the left end, 70 and 270 mm from the rear, half hidden by the top; the right end is drawn the same (est, not seen from that low)."
+   ],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "B_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Produktfoto__2_.jpg",
+     "shows": "left end, plain",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "ANG",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704924926_o-scaled.jpg",
+     "shows": "right end, plain",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Plain box, open at the top."],
+   "used_for": ["body"]
+  },
+  {
+   "id": "front_sheet",
+   "name": "Front sheet",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 249.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "outline"},
+    "hgt": {"v": 78.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "outline"},
+    "d": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "sheet"}
+   },
+   "profile": {"kind": "solids", "solids": [{"pts": [[-124.6, 0], [124.6, 0], [124.6, 78.2], [-124.6, 78.2]], "d": 1.2}], "base": "middle", "c": "drw", "src": "M6", "tol": 0.3},
+   "look": {"type": "panel"},
+   "material": "sheet steel",
+   "colour": "#111113",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "finish",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat sheet in the front wall."],
+   "used_for": ["front_sheet"]
+  },
+  {
+   "id": "rear_sheet",
+   "name": "Rear sheet",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 249.2, "c": "drw", "src": "M7", "tol": 0.2, "how": "outline"},
+    "hgt": {"v": 78.2, "c": "drw", "src": "M7", "tol": 0.2, "how": "outline"},
+    "d": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "sheet"}
+   },
+   "profile": {"kind": "solids", "solids": [{"pts": [[-124.6, 0], [124.6, 0], [124.6, 78.2], [-124.6, 78.2]], "d": 1.2}], "base": "middle", "c": "drw", "src": "M7", "tol": 0.3},
+   "look": {"type": "panel"},
+   "material": "sheet steel",
+   "colour": "#111113",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "finish",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat sheet in the rear wall."],
+   "used_for": ["rear_sheet"]
+  },
+  {
+   "id": "plate_top",
+   "name": "Black knob plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 244.14, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "d": {"v": 109.15, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "seen from the front as a thin line"}
+   },
+   "look": {"type": "plate"},
+   "material": "printed plate",
+   "colour": "#0c0c0d",
+   "finish": "mirror gloss black with a fine pattern of dark dots",
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "finish",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Vestax_PMC_05_Equalizer-2048x1362.jpg",
+     "shows": "pattern of dots",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    }
+   ],
+   "build": ["Flat plate; openings from assembly.json."],
+   "used_for": ["plate_top"]
+  },
+  {
+   "id": "plate_low",
+   "name": "Black fader plate, can be taken off",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 244.14, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "d": {"v": 225.25, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "seen from the front as a thin line"}
+   },
+   "look": {"type": "plate"},
+   "material": "printed plate",
+   "colour": "#0c0c0d",
+   "finish": "mirror gloss black; the pattern of dots fades out toward the front",
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "finish",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "M13",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "how it comes off",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 13
+    },
+    {
+     "source": "B_TR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/transformers-2048x1205.jpg",
+     "shows": "mirror gloss",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    }
+   ],
+   "build": ["Flat plate; openings from assembly.json."],
+   "used_for": ["plate_low"]
+  },
+  {
+   "id": "midi_field",
+   "name": "Sunk field of the MIDI keys",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 173.3, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "d": {"v": 33.8, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "h": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "printed sheet with a fine edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [85.15, -16.92], [85.15, -17.09], [-85.15, -17.09], [-86.82, -17.09], [-86.82, 12.64], [-85.15, 12.64], [-85.15, 12.46], [-85.18, 12.63], [-79.49, 13.35],
+       [-73.43, 14.0], [-67.03, 14.59], [-60.34, 15.11], [-53.38, 15.58], [-46.19, 15.98], [-38.8, 16.33], [-31.24, 16.6], [-23.55, 16.82], [-15.75, 16.98], [-7.89, 17.07],
+       [0.0, 17.1], [7.89, 17.07], [15.75, 16.98], [23.55, 16.82], [31.24, 16.6], [38.8, 16.33], [46.19, 15.98], [53.38, 15.58], [60.34, 15.11], [67.03, 14.59],
+       [73.43, 14.0], [79.48, 13.35], [85.18, 12.63], [85.15, 12.46], [85.15, 12.64], [86.82, 12.64], [86.82, -17.09], [85.15, -17.09], [85.15, -16.92], [85.15, -16.74],
+       [86.47, -16.74], [86.47, 12.28], [85.14, 12.28], [85.13, 12.29], [79.44, 13.0], [73.39, 13.65], [67.0, 14.24], [60.32, 14.77], [53.36, 15.23], [46.17, 15.63],
+       [38.78, 15.98], [31.23, 16.25], [23.54, 16.47], [15.75, 16.63], [7.89, 16.72], [0.0, 16.75], [-7.89, 16.72], [-15.75, 16.63], [-23.54, 16.47], [-31.23, 16.25],
+       [-38.78, 15.98], [-46.17, 15.63], [-53.36, 15.23], [-60.32, 14.77], [-67.0, 14.24], [-73.39, 13.65], [-79.44, 13.0], [-85.13, 12.29], [-85.14, 12.28], [-86.47, 12.28],
+       [-86.47, -16.74], [-85.15, -16.74], [85.15, -16.74], [85.15, -16.92]
+      ],
+      "h": 0.12
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.3
+   },
+   "look": {"type": "panel"},
+   "material": "printed sheet",
+   "colour": "#101012",
+   "finish": "gloss black, no pattern, thin bright edge at the front",
+   "detail": ["The front edge is a flat curve."],
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "finish",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "RED",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704938602_o-scaled.jpg",
+     "shows": "edge",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Thin flat sheet."],
+   "used_for": ["midi_field"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.0, "c": "photo", "src": "FRONT", "tol": 1.5, "how": "corrected for distance"},
+    "h": {"v": 2.9, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "gap under the case"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0e",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "two front feet",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "two rear feet",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat cylinder."],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "screw_bottom",
+   "name": "Screw under the case",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.2, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "head"}, "h": {"v": 1.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "head"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1d",
+   "finish": "black",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "in the middle under the front edge",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "in the middle under the rear edge",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Pan head."],
+   "used_for": ["screw_bottom_1", "screw_bottom_2"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Screw of the black plates",
+   "kind": "screw",
+   "count": 8,
+   "size": {"dia": {"v": 5.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "head"}, "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "low pan head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.5, 0], [2.5, 0.36], [1.65, 0.81], [0, 0.9]]},
+     {"box": [2.75, 0.9, 0.06], "at": [0, 0, 0.9], "colour": "#0a0a0a"},
+     {"box": [0.9, 2.75, 0.06], "at": [0, 0, 0.9], "colour": "#0a0a0a"}
+    ],
+    "base": "panel",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2b2b2e",
+   "finish": "black zinc",
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "ten places",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "look",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "HANDLE",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/DSC02036.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Pan head with a cross."],
+   "used_for": ["screw_top_1", "screw_top_2", "screw_top_3", "screw_top_4", "screw_top_5", "screw_top_6", "screw_top_7", "screw_top_8"]
+  },
+  {
+   "id": "screw_big",
+   "name": "Screw of the front and rear sheet",
+   "kind": "screw",
+   "count": 10,
+   "size": {"dia": {"v": 5.96, "c": "drw", "src": "M7", "tol": 0.3, "how": "head"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "pan head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.98, 0], [2.98, 0.64], [1.97, 1.44], [0, 1.6]]},
+     {"box": [3.28, 0.9, 0.06], "at": [0, 0, 1.6], "colour": "#0a0a0a"},
+     {"box": [0.9, 3.28, 0.06], "at": [0, 0, 1.6], "colour": "#0a0a0a"}
+    ],
+    "base": "panel",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2b2b2e",
+   "finish": "black zinc",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "places",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "look",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "look",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Pan head with a cross."],
+   "used_for": ["front_screw_1", "front_screw_2", "front_screw_3", "front_screw_4", "front_screw_5", "front_screw_6", "rear_screw_1", "rear_screw_2", "rear_screw_3", "rear_screw_4"]
+  },
+  {
+   "id": "screw_sock",
+   "name": "Screw of the sockets",
+   "kind": "screw",
+   "count": 15,
+   "size": {"dia": {"v": 5.25, "c": "drw", "src": "M7", "tol": 0.3, "how": "head"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "pan head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.62, 0], [2.62, 0.64], [1.73, 1.44], [0, 1.6]]},
+     {"box": [2.89, 0.9, 0.06], "at": [0, 0, 1.6], "colour": "#0a0a0a"},
+     {"box": [0.9, 2.89, 0.06], "at": [0, 0, 1.6], "colour": "#0a0a0a"}
+    ],
+    "base": "panel",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2b2b2e",
+   "finish": "black zinc",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "places",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "look",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Pan head with a cross."],
+   "used_for": [
+    "socket_screw_1",
+    "socket_screw_2",
+    "socket_screw_3",
+    "socket_screw_4",
+    "socket_screw_5",
+    "socket_screw_6",
+    "socket_screw_7",
+    "socket_screw_8",
+    "socket_screw_9",
+    "socket_screw_10",
+    "socket_screw_11",
+    "socket_screw_12",
+    "socket_screw_13",
+    "socket_screw_14",
+    "socket_screw_15"
+   ]
+  },
+  {
+   "id": "screw_mic",
+   "name": "Small screw of the MIC socket",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 3.85, "c": "drw", "src": "M7", "tol": 0.3, "how": "head"}, "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "pan head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [1.93, 0], [1.93, 0.48], [1.27, 1.08], [0, 1.2]]},
+     {"box": [2.12, 0.9, 0.06], "at": [0, 0, 1.2], "colour": "#0a0a0a"},
+     {"box": [0.9, 2.12, 0.06], "at": [0, 0, 1.2], "colour": "#0a0a0a"}
+    ],
+    "base": "panel",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2b2b2e",
+   "finish": "black zinc",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "places",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "look",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Pan head with a cross."],
+   "used_for": ["mic_screw_1", "mic_screw_2"]
+  },
+  {
+   "id": "knob",
+   "name": "Knob with a white foot ring",
+   "kind": "knob",
+   "count": 21,
+   "size": {
+    "dia": {"v": 13.9, "c": "drw", "src": "M5", "tol": 0.2, "how": "foot ring"},
+    "h": {"v": 19.0, "c": "photo", "src": "REAR", "tol": 0.7, "how": "over the black plate; 105 published over all"},
+    "top_dia": {"v": 8.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.88, "c": "drw", "src": "M5", "tol": 0.2, "how": "hole in the plate"},
+    "body_dia": {"v": 10.83, "c": "drw", "src": "M5", "tol": 0.2, "how": "below the top"},
+    "ring_h": {"v": 3.2, "c": "photo", "src": "B_EQ", "tol": 0.5, "how": "white ring"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M5", "tol": 0.2, "how": "line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0.9], [6.95, 0.9], [6.95, 3.9], [6.6, 4.2], [0, 4.2]], "colour": "#e9e9ea"},
+     {"rz": [[0, 4.1], [6.35, 4.1], [6.2, 5.2], [5.7, 8.5], [5.25, 13.0], [4.95, 17.3], [4.6, 18.4], [3.9, 18.95], [0, 19.0]]},
+     {"path": [[0, -0.3, 18.75], [0, -3.7, 18.72], [0, -4.5, 18.25], [0, -4.85, 17.3], [0, -5.15, 13.0], [0, -5.55, 8.8]], "dia": 1.0, "colour": "#f5f5f5"},
+     {"cyl": [7, 3], "at": [0, 0, -1.5], "colour": "#0a0a0a"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "smooth", "cap_color": "#1b1b1d", "body_color": "#141416", "pointer_color": "#f5f5f5"},
+   "material": "soft rubber on plastic",
+   "colour": "#151517",
+   "finish": "satin black body, white ring at the foot, white line",
+   "detail": [
+    "Bell shape: wide at the foot, then nearly straight.",
+    "The white line runs over half the top and down the whole side.",
+    "The hole in the plate is 1 mm wider all round than the ring."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": 300},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "four circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Vestax_PMC_05_Equalizer-2048x1362.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_TR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/transformers-2048x1205.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    }
+   ],
+   "build": ["White ring.", "Turned body, smooth, no flutes.", "White line."],
+   "used_for": [
+    "sub.level",
+    "sub.hi",
+    "sub.mid",
+    "sub.low",
+    "pgm1.level",
+    "pgm1.hi",
+    "pgm1.mid",
+    "pgm1.low",
+    "pgm2.level",
+    "pgm2.hi",
+    "pgm2.mid",
+    "pgm2.low",
+    "master.level",
+    "master.booth",
+    "master.aux",
+    "master.phones_select",
+    "effect.send",
+    "effect.return",
+    "front.if1_curve",
+    "front.cf_curve",
+    "front.if2_curve"
+   ]
+  },
+  {
+   "id": "scroll_knob",
+   "name": "Scroll knob, turns without end and can be pushed",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.7, "c": "drw", "src": "M5", "tol": 0.2, "how": "body"},
+    "h": {"v": 15.0, "c": "photo", "src": "RED", "tol": 1.2, "how": "against the keys and knobs beside it"},
+    "top_dia": {"v": 13.87, "c": "drw", "src": "M5", "tol": 0.2, "how": "top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 16.87, "c": "drw", "src": "M5", "tol": 0.2, "how": "hole in the plate"},
+    "pointer_w": {"v": 0.9, "c": "drw", "src": "M5", "tol": 0.2, "how": "line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0.5], [7.2, 0.5], [6.95, 14.0], [6.5, 14.8], [0, 15.0]]},
+     {"path": [[7.15, 0.0, 0.6], [6.95, 0.0, 13.6]], "dia": 0.5},
+     {"path": [[6.99, 1.49, 0.6], [6.8, 1.44, 13.6]], "dia": 0.5},
+     {"path": [[6.53, 2.91, 0.6], [6.35, 2.83, 13.6]], "dia": 0.5},
+     {"path": [[5.78, 4.2, 0.6], [5.62, 4.09, 13.6]], "dia": 0.5},
+     {"path": [[4.78, 5.31, 0.6], [4.65, 5.16, 13.6]], "dia": 0.5},
+     {"path": [[3.58, 6.19, 0.6], [3.48, 6.02, 13.6]], "dia": 0.5},
+     {"path": [[2.21, 6.8, 0.6], [2.15, 6.61, 13.6]], "dia": 0.5},
+     {"path": [[0.75, 7.11, 0.6], [0.73, 6.91, 13.6]], "dia": 0.5},
+     {"path": [[-0.75, 7.11, 0.6], [-0.73, 6.91, 13.6]], "dia": 0.5},
+     {"path": [[-2.21, 6.8, 0.6], [-2.15, 6.61, 13.6]], "dia": 0.5},
+     {"path": [[-3.57, 6.19, 0.6], [-3.47, 6.02, 13.6]], "dia": 0.5},
+     {"path": [[-4.78, 5.31, 0.6], [-4.65, 5.16, 13.6]], "dia": 0.5},
+     {"path": [[-5.78, 4.2, 0.6], [-5.62, 4.09, 13.6]], "dia": 0.5},
+     {"path": [[-6.53, 2.91, 0.6], [-6.35, 2.83, 13.6]], "dia": 0.5},
+     {"path": [[-6.99, 1.49, 0.6], [-6.8, 1.44, 13.6]], "dia": 0.5},
+     {"path": [[-7.15, 0.0, 0.6], [-6.95, 0.0, 13.6]], "dia": 0.5},
+     {"path": [[-6.99, -1.49, 0.6], [-6.8, -1.44, 13.6]], "dia": 0.5},
+     {"path": [[-6.53, -2.91, 0.6], [-6.35, -2.83, 13.6]], "dia": 0.5},
+     {"path": [[-5.78, -4.2, 0.6], [-5.62, -4.09, 13.6]], "dia": 0.5},
+     {"path": [[-4.78, -5.31, 0.6], [-4.65, -5.16, 13.6]], "dia": 0.5},
+     {"path": [[-3.58, -6.19, 0.6], [-3.48, -6.02, 13.6]], "dia": 0.5},
+     {"path": [[-2.21, -6.8, 0.6], [-2.15, -6.61, 13.6]], "dia": 0.5},
+     {"path": [[-0.75, -7.11, 0.6], [-0.73, -6.91, 13.6]], "dia": 0.5},
+     {"path": [[0.75, -7.11, 0.6], [0.73, -6.91, 13.6]], "dia": 0.5},
+     {"path": [[2.21, -6.8, 0.6], [2.15, -6.61, 13.6]], "dia": 0.5},
+     {"path": [[3.58, -6.19, 0.6], [3.48, -6.02, 13.6]], "dia": 0.5},
+     {"path": [[4.78, -5.31, 0.6], [4.65, -5.16, 13.6]], "dia": 0.5},
+     {"path": [[5.78, -4.2, 0.6], [5.62, -4.09, 13.6]], "dia": 0.5},
+     {"path": [[6.53, -2.91, 0.6], [6.35, -2.83, 13.6]], "dia": 0.5},
+     {"path": [[6.99, -1.49, 0.6], [6.8, -1.44, 13.6]], "dia": 0.5},
+     {"box": [0.9, 4.2, 0.06], "at": [0, -4.4, 14.95], "colour": "#e02a2a"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.6
+   },
+   "look": {"type": "knob", "style": "ribbed", "cap_color": "#151517", "body_color": "#111113", "pointer_color": "#e02a2a"},
+   "material": "plastic",
+   "colour": "#121214",
+   "finish": "satin black, fine ribs, red line",
+   "motion": {"kind": "rotate and press", "axis": "z"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B_MIDI",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/MIDI_closeup-2048x1205.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "RED",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704938602_o-scaled.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Cylinder with fine upright ribs, rounded top edge, short red line."],
+   "used_for": ["midi.scroll_left", "midi.scroll_right"]
+  },
+  {
+   "id": "key_midi",
+   "name": "Lit rubber key",
+   "kind": "button",
+   "count": 12,
+   "size": {
+    "w": {"v": 14.89, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "d": {"v": 7.94, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "h": {"v": 2.6, "c": "photo", "src": "B_MIDI", "tol": 0.6, "how": "against the knob ring"}
+   },
+   "dims": {"opening_w": {"v": 16.28, "c": "drw", "src": "M5", "tol": 0.2, "how": "hole"}, "opening_d": {"v": 9.33, "c": "drw", "src": "M5", "tol": 0.2, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -2], [0, 1.6], [0.35, 2.2], [1.0, 2.55], [1.6, 2.6]], "w": 14.89, "d": 7.94, "r": 1.1}],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "rubber", "light": "#3a5bff", "hole": {"w": 16.28, "d": 9.33}},
+   "material": "milky silicone",
+   "colour": "#eef1f6",
+   "finish": "satin, milky white",
+   "light": {"colour": "#3a5bff", "where": "whole key, evenly; brighter over its two lamps", "other": ["#ff5a5a: second layer, red"], "off": "milky white"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B_MIDI",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/MIDI_closeup-2048x1205.jpg",
+     "shows": "not lit, close",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "BLUE",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704940896_o-scaled.jpg",
+     "shows": "lit blue",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "RED",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704938602_o-scaled.jpg",
+     "shows": "lit red",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Rounded block with a wide bevel round the top."],
+   "used_for": [
+    "midi.left_cue1",
+    "midi.left_cue2",
+    "midi.left_cue3",
+    "midi.left_loop_in",
+    "midi.left_loop_out",
+    "midi.left_loop_act",
+    "midi.right_cue1",
+    "midi.right_cue2",
+    "midi.right_cue3",
+    "midi.right_loop_in",
+    "midi.right_loop_out",
+    "midi.right_loop_act"
+   ]
+  },
+  {
+   "id": "key_round",
+   "name": "Round metal key",
+   "kind": "button",
+   "count": 5,
+   "size": {"dia": {"v": 9.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "circle"}, "h": {"v": 3.6, "c": "photo", "src": "B_TR", "tol": 0.7, "how": "against the knob ring"}},
+   "dims": {"opening_dia": {"v": 10.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "hole"}},
+   "profile": {"kind": "solids", "solids": [{"rz": [[0, -2], [4.96, -2], [4.96, 3.0], [4.6, 3.45], [0, 3.6]]}], "base": "top face", "c": "drw", "src": "M5", "tol": 0.3},
+   "look": {"type": "button", "style": "round metal", "hole_dia": 10.92},
+   "material": "plastic, silver",
+   "colour": "#c6c8cb",
+   "finish": "satin silver",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "push key"}},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "EFF",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_38.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Vestax_PMC_05_Equalizer-2048x1362.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    }
+   ],
+   "build": ["Short cylinder, top edge rounded."],
+   "used_for": ["sub.mute", "effect.to_pgm1", "effect.to_pgm2", "effect.to_sub", "midi.shift"]
+  },
+  {
+   "id": "switch_slide",
+   "name": "Three-way slide switch",
+   "kind": "switch",
+   "count": 3,
+   "size": {
+    "w": {"v": 4.96, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "d": {"v": 15.88, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "h": {"v": 3.2, "c": "photo", "src": "B_MIC", "tol": 0.8, "how": "slide over the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 4.96, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "opening_d": {"v": 15.88, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "knob_w": {"v": 3.97, "c": "drw", "src": "M5", "tol": 0.2, "how": "slide"},
+    "knob_d": {"v": 6.95, "c": "drw", "src": "M5", "tol": 0.2, "how": "slide"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [4.9, 15.8, 0.3], "at": [0, 0, -4], "colour": "#050506"},
+     {"box": [3.97, 6.95, 6.3], "at": [0, 0, -3.8]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, -2.96, 2.5]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, -1.97, 2.5]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, -0.99, 2.5]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, 0.0, 2.5]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, 0.99, 2.5]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, 1.97, 2.5]},
+     {"box": [3.97, 0.45, 0.7], "at": [0, 2.96, 2.5]}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide", "positions": 3},
+   "material": "plastic",
+   "colour": "#151517",
+   "finish": "satin black, ribs across",
+   "motion": {"kind": "slide", "axis": "y", "positions": 3},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Mikrofonsektion-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "from above",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Dark slot, ribbed block."],
+   "used_for": ["sub.source", "pgm1.input", "pgm2.input"]
+  },
+  {
+   "id": "switch_meter",
+   "name": "Meter switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "d": {"v": 4.96, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "h": {"v": 2.6, "c": "photo", "src": "B_TR", "tol": 0.8, "how": "slide over the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.92, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "opening_d": {"v": 4.96, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "knob_w": {"v": 4.96, "c": "drw", "src": "M5", "tol": 0.3, "how": "slide"},
+    "knob_d": {"v": 3.97, "c": "drw", "src": "M5", "tol": 0.2, "how": "slide"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [10.8, 4.9, 0.3], "at": [0, 0, -4], "colour": "#050506"},
+     {"box": [5.0, 3.97, 5.8], "at": [2.5, 0, -3.8]},
+     {"box": [0.45, 3.97, 0.6], "at": [0.5, 0, 2.0]},
+     {"box": [0.45, 3.97, 0.6], "at": [1.45, 0, 2.0]},
+     {"box": [0.45, 3.97, 0.6], "at": [2.4, 0, 2.0]},
+     {"box": [0.45, 3.97, 0.6], "at": [3.35, 0, 2.0]},
+     {"box": [0.45, 3.97, 0.6], "at": [4.3, 0, 2.0]}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide", "positions": 2},
+   "material": "plastic",
+   "colour": "#151517",
+   "finish": "satin black, ribs",
+   "motion": {"kind": "slide", "axis": "x", "positions": 2},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B_TR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/transformers-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "RED",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704938602_o-scaled.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Dark slot, ribbed block."],
+   "used_for": ["meter.select"]
+  },
+  {
+   "id": "trans_ring",
+   "name": "Dished ring of the transform switch",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 22.83, "c": "drw", "src": "M5", "tol": 0.2, "how": "circle"}, "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "nearly level with the plate"}},
+   "dims": {
+    "opening_dia": {"v": 23.82, "c": "drw", "src": "M5", "tol": 0.2, "how": "hole in the plate"},
+    "inner_dia": {"v": 14.9, "c": "drw", "src": "M5", "tol": 0.2, "how": "circle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[7.7, -4.5], [11.4, -4.5], [11.4, -0.6], [10.9, -0.2], [9.6, -0.6], [7.7, -1.6], [7.7, -4.5]]}],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.5
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#1b1b1d",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TRANS",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_29.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Ring that falls toward the middle."],
+   "used_for": ["pgm1_trans_ring", "pgm2_trans_ring"]
+  },
+  {
+   "id": "trans_lever",
+   "name": "Transform switch: ball with a wedge-shaped lever",
+   "kind": "lever",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.9, "c": "drw", "src": "M5", "tol": 0.3, "how": "ball"},
+    "h": {"v": 15.5, "c": "photo", "src": "B_TR", "tol": 1.2, "how": "against the knobs behind it"}
+   },
+   "dims": {
+    "blade_w": {"v": 12.5, "c": "drw", "src": "M5", "tol": 0.4, "how": "wide side at the foot"},
+    "blade_d": {"v": 5.9, "c": "drw", "src": "M5", "tol": 0.4, "how": "thick side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"ball": 14.9, "at": [0, 0, -10.9]},
+     {
+      "pts": [[-5.9, 0], [5.9, 0], [4.9, 14.6], [4.6, 15.2], [-4.6, 15.2], [-4.9, 14.6]],
+      "d": 30,
+      "round": 0.35,
+      "within": {"side": [[-5.6, 0], [1.6, 0], [-1.2, 15.2], [-3.6, 15.2]], "w": 30}
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TRANS",
+    "tol": 0.9
+   },
+   "look": {"type": "switch", "style": "toggle"},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "satin black, fine grain",
+   "detail": ["Three positions: front, middle, rear. The photos show it pushed to the rear."],
+   "motion": {"kind": "tilt", "axis": "y", "positions": 3},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TRANS",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_29.jpg",
+     "shows": "real unit, close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_TR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/transformers-2048x1205.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "RED",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704938602_o-scaled.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Ball, two thirds of it in the ring.", "Flat wedge that gets thinner toward the top."],
+   "used_for": ["pgm1.transform", "pgm2.transform"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 19.85, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+     "d": {"v": 9.93, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+     "h": {"v": 11.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "crossfader cap over the black plate"},
+     "color": "#141416",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f5f5f5"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-9.92, 1.8], [9.92, 1.8], [9.1, 11.0], [8.4, 11.6], [-8.4, 11.6], [-9.1, 11.0]],
+      "d": 30,
+      "within": {"side": [[-4.96, 1.8], [4.96, 1.8], [3.4, 11.3], [3.0, 11.6], [-3.0, 11.6], [-3.4, 11.3]], "w": 30}
+     },
+     {"pts": [[-9.97, 1.8], [9.97, 1.8], [9.14, 11.0], [8.45, 11.65], [-8.45, 11.65], [-9.14, 11.0]], "d": 1.5, "colour": "#f5f5f5"},
+     {"box": [1.2, 4.0, 6], "at": [0, 0, -3.5], "colour": "#b08a3a"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.5
+   },
+   "look": {"type": "channel_fader", "style": "tall", "cap_color": "#141416"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black, white middle line over the top and both narrow ends",
+   "motion": {"kind": "slide", "axis": "y"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "CF",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_23.jpg",
+     "shows": "crossfader, close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_TR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/transformers-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Block that gets narrower toward the top.", "White line over the top and down both narrow ends."],
+   "used_for": ["pgm1.fader", "pgm2.fader", "master.crossfader", "master.phones_level", "master.phones_mix"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Meter window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 39.3, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "d": {"v": 100.8, "c": "drw", "src": "M5", "tol": 0.2, "how": "outline"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.1, "how": "level with the plate"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [39.3, 100.83, 0.1]}], "base": "top face", "c": "drw", "src": "M5", "tol": 0.3},
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "clear sheet, black behind",
+   "colour": "#080809",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "METER",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704936888_o-scaled.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat sheet."],
+   "used_for": ["meter.window"]
+  },
+  {
+   "id": "led_green",
+   "name": "Meter lamp, green",
+   "kind": "led",
+   "count": 14,
+   "size": {
+    "w": {"v": 1.5, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "d": {"v": 3.5, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "h": {"v": 0.03, "c": "est", "src": null, "tol": 0.02, "how": "behind the window"}
+   },
+   "look": {"type": "led", "style": "rect", "light": "#a6e02a"},
+   "material": "lamp behind the window",
+   "colour": "#a6e02a",
+   "finish": "gloss",
+   "light": {"colour": "#a6e02a", "where": "whole window"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "METER",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704936888_o-scaled.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat bar."],
+   "used_for": [
+    "meter.left_6",
+    "meter.left_7",
+    "meter.left_8",
+    "meter.left_9",
+    "meter.left_10",
+    "meter.left_11",
+    "meter.left_12",
+    "meter.right_6",
+    "meter.right_7",
+    "meter.right_8",
+    "meter.right_9",
+    "meter.right_10",
+    "meter.right_11",
+    "meter.right_12"
+   ]
+  },
+  {
+   "id": "led_amber",
+   "name": "Meter lamp, yellow",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 1.5, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "d": {"v": 3.5, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "h": {"v": 0.03, "c": "est", "src": null, "tol": 0.02, "how": "behind the window"}
+   },
+   "look": {"type": "led", "style": "rect", "light": "#ffb62a"},
+   "material": "lamp behind the window",
+   "colour": "#ffb62a",
+   "finish": "gloss",
+   "light": {"colour": "#ffb62a", "where": "whole window"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "METER",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704936888_o-scaled.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat bar."],
+   "used_for": ["meter.left_4", "meter.left_5", "meter.right_4", "meter.right_5"]
+  },
+  {
+   "id": "led_red",
+   "name": "Meter lamp, red",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "w": {"v": 1.5, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "d": {"v": 3.5, "c": "drw", "src": "M5", "tol": 0.2, "how": "window"},
+    "h": {"v": 0.03, "c": "est", "src": null, "tol": 0.02, "how": "behind the window"}
+   },
+   "look": {"type": "led", "style": "rect", "light": "#ff4236"},
+   "material": "lamp behind the window",
+   "colour": "#ff4236",
+   "finish": "gloss",
+   "light": {"colour": "#ff4236", "where": "whole window"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "METER",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704936888_o-scaled.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat bar."],
+   "used_for": ["meter.left_1", "meter.left_2", "meter.left_3", "meter.right_1", "meter.right_2", "meter.right_3"]
+  },
+  {
+   "id": "lamp_red",
+   "name": "Red lamp, 3 mm",
+   "kind": "led",
+   "count": 5,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "circle"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "round head just over the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1], [1.5, -1], [1.5, 0], [1.1, 0.45], [0, 0.6]], "colour": "#ff3a30", "glow": 0.8}],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.3
+   },
+   "look": {"type": "led", "style": "round", "light": "#ff3a30"},
+   "material": "clear plastic",
+   "colour": "#ff3a30",
+   "finish": "gloss",
+   "light": {"colour": "#ff3a30", "where": "whole lamp", "off": "#7a1a16"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "EFF",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_38.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Small dome."],
+   "used_for": ["sub.led_clip", "sub.led_mute", "effect.led_clip", "pgm1.led_mute", "pgm2.led_mute"]
+  },
+  {
+   "id": "lamp_yellow",
+   "name": "Yellow lamp, 3 mm",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "circle"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "round head just over the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1], [1.5, -1], [1.5, 0], [1.1, 0.45], [0, 0.6]], "colour": "#f0d32a", "glow": 0.8}],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.3
+   },
+   "look": {"type": "led", "style": "round", "light": "#f0d32a"},
+   "material": "clear plastic",
+   "colour": "#f0d32a",
+   "finish": "gloss",
+   "light": {"colour": "#f0d32a", "where": "whole lamp", "off": "#8a7a20"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "EFF",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_38.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Small dome."],
+   "used_for": ["sub.led_mid", "effect.led_mid"]
+  },
+  {
+   "id": "lamp_green",
+   "name": "Green lamp, 3 mm",
+   "kind": "led",
+   "count": 5,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "M5", "tol": 0.3, "how": "circle"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "round head just over the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1], [1.5, -1], [1.5, 0], [1.1, 0.45], [0, 0.6]], "colour": "#9be02a", "glow": 0.8}],
+    "base": "top face",
+    "c": "drw",
+    "src": "M5",
+    "tol": 0.3
+   },
+   "look": {"type": "led", "style": "round", "light": "#9be02a"},
+   "material": "clear plastic",
+   "colour": "#9be02a",
+   "finish": "gloss",
+   "light": {"colour": "#9be02a", "where": "whole lamp", "off": "#5f6a55"},
+   "references": [
+    {
+     "source": "M5",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "EFF",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_38.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704935536_o-scaled.jpg",
+     "shows": "not lit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Small dome."],
+   "used_for": ["sub.led_low", "effect.led_pgm1", "effect.led_pgm2", "effect.led_sub", "effect.led_low"]
+  },
+  {
+   "id": "handle",
+   "name": "Handle",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "bar"},
+    "hgt": {"v": 62.4, "c": "drw", "src": "M6", "tol": 0.4, "how": "foot to foot and the bar"},
+    "protrude": {"v": 24.5, "c": "photo", "src": "B_LEFT", "tol": 1.5, "how": "solved camera; the straight photo agrees after correction for depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "path": [[0, -29.8, 0], [0, -29.8, 15.5], [0, -28.6, 19.5], [0, -25.8, 21.5], [0, 25.8, 21.5], [0, 28.6, 19.5], [0, 29.8, 15.5], [0, 29.8, 0]],
+      "dia": 6.0,
+      "metal": true
+     },
+     {"cyl": [9.6, 1.6], "at": [0, -29.8, 0], "metal": true},
+     {"cyl": [9.6, 1.6], "at": [0, 29.8, 0], "metal": true}
+    ],
+    "base": "front sheet",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "other", "style": "handle"},
+   "material": "steel, chrome plated",
+   "colour": "#cfd0d2",
+   "finish": "mirror chrome",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_FR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Curve_Controls-2048x1205.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "HANDLE",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/DSC02036.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "places of the feet",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Round bar bent twice.", "Flat ring under each foot."],
+   "used_for": ["handle_1", "handle_2"]
+  },
+  {
+   "id": "rev_lever",
+   "name": "Reverse lever",
+   "kind": "lever",
+   "count": 3,
+   "size": {"dia": {"v": 5.46, "c": "drw", "src": "M6", "tol": 0.2, "how": "tip"}, "h": {"v": 12.5, "c": "photo", "src": "B_FR", "tol": 1.5, "how": "against the knob"}},
+   "dims": {"slot_w": {"v": 6.45, "c": "drw", "src": "M6", "tol": 0.2, "how": "slot"}, "slot_h": {"v": 9.92, "c": "drw", "src": "M6", "tol": 0.2, "how": "slot"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [3.22, 1.74], [3.03, 2.84], [2.47, 3.81], [1.61, 4.53], [0.56, 4.91], [-0.56, 4.91], [-1.61, 4.53], [-2.47, 3.81], [-3.03, 2.84], [-3.22, 1.74], [-3.22, -1.74],
+       [-3.03, -2.84], [-2.47, -3.81], [-1.61, -4.53], [-0.56, -4.91], [0.56, -4.91], [1.61, -4.53], [2.47, -3.81], [3.03, -2.84], [3.22, -1.74]
+      ],
+      "h": 0.05,
+      "colour": "#040405"
+     },
+     {"rz": [[0, -2], [1.6, -2], [1.8, 3], [2.5, 7], [2.73, 10.5], [2.5, 12], [1.6, 12.5], [0, 12.6]], "at": [0, -0.9, 0], "axis": [0, -0.18, 0.98], "metal": true}
+    ],
+    "base": "front sheet",
+    "c": "drw",
+    "src": "M6",
+    "tol": 0.6
+   },
+   "look": {"type": "switch", "style": "toggle", "positions": 2},
+   "material": "metal",
+   "colour": "#c3c5c8",
+   "finish": "satin chrome",
+   "motion": {"kind": "tilt", "axis": "x", "positions": 2},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "slot and tip",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "B_FR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/02/Curve_Controls-2048x1205.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/?p=438606"
+    },
+    {
+     "source": "FR27",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_27.jpg",
+     "shows": "from above",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Dark slot.", "Round lever, thicker toward its tip."],
+   "used_for": ["front.if1_rev", "front.cf_rev", "front.if2_rev"]
+  },
+  {
+   "id": "trim_pot",
+   "name": "Sunk trim knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.95, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "level with the sheet"},
+    "top_dia": {"v": 4.96, "c": "drw", "src": "M6", "tol": 0.2, "how": "top"}
+   },
+   "dims": {"opening_dia": {"v": 7.14, "c": "drw", "src": "M6", "tol": 0.2, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [7.14, 0.05], "colour": "#030303"},
+     {"rz": [[0, 0], [2.97, 0], [2.97, 0.3], [2.5, 0.5], [0, 0.5]]},
+     {"box": [0.8, 4.4, 0.06], "at": [0, 0, 0.5], "colour": "#050505"}
+    ],
+    "base": "front sheet",
+    "c": "drw",
+    "src": "M6",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "plain", "cap_color": "#19191b", "body_color": "#111113"},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "satin black, slot across",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": 300},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "FR27",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/05_pro_IV_27.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Dark hole with a small slotted knob."],
+   "used_for": ["front.cut_left", "front.cut_right"]
+  },
+  {
+   "id": "front_cover",
+   "name": "Cover plate on the front",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "outline"},
+    "hgt": {"v": 54.0, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "outline"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "sheet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[-9.3, -22.8], [-5.1, -27.0], [5.1, -27.0], [9.3, -22.8], [9.3, 22.8], [5.1, 27.0], [-5.1, 27.0], [-9.3, 22.8]], "h": 0.8}],
+    "base": "front sheet",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "sheet steel",
+   "colour": "#101012",
+   "finish": "satin black",
+   "detail": ["Not in the manual's drawing; found on the real unit."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "outline",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "ANG",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704924926_o-scaled.jpg",
+     "shows": "real unit",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Plate with cut corners."],
+   "used_for": ["front_cover"]
+  },
+  {
+   "id": "jack_phones",
+   "name": "Headphone socket 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.88, "c": "drw", "src": "M6", "tol": 0.2, "how": "washer"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "HANDLE", "tol": 1, "how": "thread over the nut"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.4, "c": "est", "src": null, "tol": 0.2, "how": "plug size"},
+    "nut_flats": {"v": 13.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "nut"},
+    "bush_dia": {"v": 9.5, "c": "drw", "src": "M6", "tol": 0.4, "how": "bush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [15.88, 0.6], "metal": true},
+     {"xy": [[6.75, 3.9], [0.0, 7.8], [-6.75, 3.9], [-6.75, -3.9], [-0.0, -7.8], [6.75, -3.9]], "h": 2.4, "at": [0, 0, 0.6], "metal": true},
+     {"rz": [[3.2, 0], [4.75, 0], [4.75, 4.8], [4.5, 5.0], [3.6, 5.0], [3.2, 4.5], [3.2, 0]], "metal": true},
+     {"cyl": [6.4, 3.1], "colour": "#030303"}
+    ],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M6",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_6_35 metal"},
+   "material": "nickel plated",
+   "colour": "#cbc8c0",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles and nut",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "HANDLE",
+     "url": "https://djworx.com/wp-content/uploads/2012/07/DSC02036.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Washer, hexagon nut, threaded bush, dark hole."],
+   "used_for": ["front.phones_635"]
+  },
+  {
+   "id": "jack_booth",
+   "name": "BOOTH socket 6.35 mm",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.89, "c": "drw", "src": "M7", "tol": 0.2, "how": "washer"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "REARR", "tol": 1, "how": "thread over the nut"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.4, "c": "est", "src": null, "tol": 0.2, "how": "plug size"},
+    "nut_flats": {"v": 13.1, "c": "drw", "src": "M7", "tol": 0.3, "how": "nut"},
+    "bush_dia": {"v": 9.5, "c": "drw", "src": "M7", "tol": 0.5, "how": "bush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.89, 0.6], "metal": true},
+     {"xy": [[6.41, 3.7], [0.0, 7.4], [-6.41, 3.7], [-6.41, -3.7], [-0.0, -7.4], [6.41, -3.7]], "h": 2.4, "at": [0, 0, 0.6], "metal": true},
+     {"rz": [[3.2, 0], [4.75, 0], [4.75, 4.8], [4.5, 5.0], [3.6, 5.0], [3.2, 4.5], [3.2, 0]], "metal": true},
+     {"cyl": [6.4, 3.1], "colour": "#030303"}
+    ],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_6_35 metal"},
+   "material": "nickel plated",
+   "colour": "#cbc8c0",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles and nut",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "from the side",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Washer, hexagon nut, threaded bush, dark hole."],
+   "used_for": ["rear.booth_r", "rear.booth_l"]
+  },
+  {
+   "id": "jack_mini",
+   "name": "Headphone socket 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 6.95, "c": "drw", "src": "M6", "tol": 0.2, "how": "ring"}, "protrude": {"v": 1.5, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "ring"}},
+   "dims": {"hole_dia": {"v": 3.57, "c": "drw", "src": "M6", "tol": 0.2, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[1.8, 0], [3.47, 0], [3.47, 1.0], [2.9, 1.5], [1.8, 1.5], [1.8, 0]], "metal": true}, {"cyl": [3.6, 0.1], "colour": "#030303"}],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M6",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel plated",
+   "colour": "#cbc8c0",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704927718_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Ring with a dark hole."],
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 12,
+   "size": {"dia": {"v": 8.44, "c": "drw", "src": "M7", "tol": 0.2, "how": "barrel"}, "protrude": {"v": 9.0, "c": "photo", "src": "REARA", "tol": 1, "how": "usual gold socket"}},
+   "dims": {
+    "base_dia": {"v": 11.41, "c": "drw", "src": "M7", "tol": 0.2, "how": "black base"},
+    "flange_dia": {"v": 9.92, "c": "drw", "src": "M7", "tol": 0.2, "how": "gold foot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [11.41, 0.6], "colour": "#0e0e10"},
+     {"rz": [[3.6, 0.6], [4.96, 0.6], [4.96, 1.6], [4.22, 1.9], [4.22, 8.8], [4.0, 9.0], [3.6, 9.0], [3.6, 0.6]], "metal": true},
+     {"rz": [[1.7, 0.5], [3.6, 0.5], [3.6, 8.2], [1.7, 8.2], [1.7, 0.5]], "colour": "#ece9e0"},
+     {"cyl": [3.4, 4.0], "colour": "#0a0a0a"}
+    ],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold plated",
+   "colour": "#d6ac52",
+   "finish": "bright gold, white inside",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Black base, gold foot and barrel, coloured insert, dark hole."],
+   "used_for": [
+    "rear.box2_l",
+    "rear.line6_l",
+    "rear.line4_l",
+    "rear.phono2_l",
+    "rear.box1_l",
+    "rear.line5_l",
+    "rear.line3_l",
+    "rear.phono1_l",
+    "rear.line7_l",
+    "rear.aux_l",
+    "rear.send_l",
+    "rear.return_l"
+   ]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 12,
+   "size": {"dia": {"v": 8.44, "c": "drw", "src": "M7", "tol": 0.2, "how": "barrel"}, "protrude": {"v": 9.0, "c": "photo", "src": "REARA", "tol": 1, "how": "usual gold socket"}},
+   "dims": {
+    "base_dia": {"v": 11.41, "c": "drw", "src": "M7", "tol": 0.2, "how": "black base"},
+    "flange_dia": {"v": 9.92, "c": "drw", "src": "M7", "tol": 0.2, "how": "gold foot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [11.41, 0.6], "colour": "#0e0e10"},
+     {"rz": [[3.6, 0.6], [4.96, 0.6], [4.96, 1.6], [4.22, 1.9], [4.22, 8.8], [4.0, 9.0], [3.6, 9.0], [3.6, 0.6]], "metal": true},
+     {"rz": [[1.7, 0.5], [3.6, 0.5], [3.6, 8.2], [1.7, 8.2], [1.7, 0.5]], "colour": "#a31d22"},
+     {"cyl": [3.4, 4.0], "colour": "#0a0a0a"}
+    ],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold plated",
+   "colour": "#d6ac52",
+   "finish": "bright gold, red inside",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Black base, gold foot and barrel, coloured insert, dark hole."],
+   "used_for": [
+    "rear.box2_r",
+    "rear.line6_r",
+    "rear.line4_r",
+    "rear.phono2_r",
+    "rear.box1_r",
+    "rear.line5_r",
+    "rear.line3_r",
+    "rear.phono1_r",
+    "rear.line7_r",
+    "rear.aux_r",
+    "rear.send_r",
+    "rear.return_r"
+   ]
+  },
+  {
+   "id": "xlr_out",
+   "name": "MASTER XLR socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 22.03, "c": "drw", "src": "M7", "tol": 0.2, "how": "flange"}, "protrude": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "flange"}},
+   "dims": {"ring_dia": {"v": 20.35, "c": "drw", "src": "M7", "tol": 0.2, "how": "rim"}, "inner_dia": {"v": 16.96, "c": "drw", "src": "M7", "tol": 0.2, "how": "bowl"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.48, 0], [11.0, 0], [11.0, 0.8], [10.2, 1.6], [8.9, 1.6], [8.48, 1.2], [8.48, 0]]},
+     {"cyl": [16.96, 0.1], "colour": "#050506"},
+     {"rz": [[0, 0], [1.2, 0], [1.2, 1.0], [0, 1.4]], "at": [-3.3, 0, 0], "colour": "#d9b45a", "metal": true},
+     {"rz": [[0, 0], [1.2, 0], [1.2, 1.0], [0, 1.4]], "at": [2.0, -3.3, 0], "colour": "#d9b45a", "metal": true},
+     {"rz": [[0, 0], [1.2, 0], [1.2, 1.0], [0, 1.4]], "at": [2.0, 3.3, 0], "colour": "#d9b45a", "metal": true}
+    ],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "plastic, gold pins",
+   "colour": "#131315",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARL",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704942880_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Round flange, dark bowl, three gold pins."],
+   "used_for": ["rear.master_r", "rear.master_l"]
+  },
+  {
+   "id": "combo",
+   "name": "MIC combo socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 21.84, "c": "drw", "src": "M7", "tol": 0.2, "how": "flange"}, "protrude": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "flange"}},
+   "dims": {"core_dia": {"v": 16.02, "c": "drw", "src": "M7", "tol": 0.2, "how": "bowl"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.0, 0], [10.92, 0], [10.92, 0.8], [10.2, 1.6], [8.4, 1.6], [8.0, 1.2], [8.0, 0]]},
+     {"cyl": [16.0, 0.9], "colour": "#19191b"},
+     {"cyl": [6.4, 0.95], "colour": "#020202"},
+     {"cyl": [2.8, 0.95], "at": [-5.0, 0, 0], "colour": "#020202"},
+     {"cyl": [2.8, 0.95], "at": [5.0, 0, 0], "colour": "#020202"},
+     {"cyl": [2.8, 0.95], "at": [0, 5.2, 0], "colour": "#020202"},
+     {"box": [9.6, 5.4, 2.4], "r": 2.4, "at": [0, -12.3, 0], "metal": true, "colour": "#c4c2bd"}
+    ],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "plastic, metal latch",
+   "colour": "#131315",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "circles",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "latch",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Round flange, bowl with a large and three small holes.", "Metal latch marked PUSH above it."],
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post, a hollow socket with a knurled nut",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.9, "c": "photo", "src": "REARR", "tol": 0.8, "how": "corrected for its length"},
+    "protrude": {"v": 17.0, "c": "photo", "src": "REARA", "tol": 2, "how": "against the RCA sockets"}
+   },
+   "dims": {"hole_dia": {"v": 4.0, "c": "photo", "src": "REARR", "tol": 0.6, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [8.9, 2], "metal": true},
+     {"rz": [[2.0, 2], [4.95, 2], [4.95, 12.5], [4.6, 13], [4.3, 13.2], [4.3, 16.6], [4.0, 17], [2.0, 17], [2.0, 2]], "metal": true},
+     {"cyl": [4.0, 8], "colour": "#040404"},
+     {"path": [[4.9, 0.0, 2.4], [4.44, 2.07, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[4.6, 1.68, 2.4], [3.46, 3.46, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[3.75, 3.15, 2.4], [2.07, 4.44, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[2.45, 4.24, 2.4], [0.43, 4.88, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[0.85, 4.83, 2.4], [-1.27, 4.73, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-0.85, 4.83, 2.4], [-2.81, 4.01, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-2.45, 4.24, 2.4], [-4.01, 2.81, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-3.75, 3.15, 2.4], [-4.73, 1.27, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-4.6, 1.68, 2.4], [-4.88, -0.43, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-4.9, 0.0, 2.4], [-4.44, -2.07, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-4.6, -1.68, 2.4], [-3.46, -3.46, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-3.75, -3.15, 2.4], [-2.07, -4.44, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-2.45, -4.24, 2.4], [-0.43, -4.88, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[-0.85, -4.83, 2.4], [1.27, -4.73, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[0.85, -4.83, 2.4], [2.81, -4.01, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[2.45, -4.24, 2.4], [4.01, -2.81, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[3.75, -3.15, 2.4], [4.73, -1.27, 12.4]], "dia": 0.45, "metal": true},
+     {"path": [[4.6, -1.68, 2.4], [4.88, 0.43, 12.4]], "dia": 0.45, "metal": true}
+    ],
+    "base": "sheet",
+    "c": "photo",
+    "src": "REARR",
+    "tol": 1.0
+   },
+   "look": {"type": "terminal", "style": "post"},
+   "material": "nickel plated brass",
+   "colour": "#b9b5aa",
+   "finish": "bright, knurled",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "places",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REARA",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704929528_o-scaled.jpg",
+     "shows": "from above",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Hollow cylinder, knurled over two thirds."],
+   "used_for": ["rear.gnd_2", "rear.gnd_1"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.5, "c": "drw", "src": "M7", "tol": 0.2, "how": "shell"},
+    "hgt": {"v": 11.51, "c": "drw", "src": "M7", "tol": 0.2, "how": "shell"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "shell edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [13.5, 11.51, 0.4], "metal": true},
+     {"xy": [[-4.225, 3.89], [-4.225, -1.99], [-2.325, -3.89], [2.325, -3.89], [4.225, -1.99], [4.225, 3.89]], "h": 0.45, "colour": "#060607"},
+     {"box": [5.6, 3.2, 0.5], "at": [0, -0.25, 0], "colour": "#d8d6cf"},
+     {"box": [1.1, 0.7, 0.55], "at": [-1.3, -1.3, 0], "colour": "#c9b25a", "metal": true},
+     {"box": [1.1, 0.7, 0.55], "at": [-1.3, 0.8, 0], "colour": "#c9b25a", "metal": true},
+     {"box": [1.1, 0.7, 0.55], "at": [1.3, -1.3, 0], "colour": "#c9b25a", "metal": true},
+     {"box": [1.1, 0.7, 0.55], "at": [1.3, 0.8, 0], "colour": "#c9b25a", "metal": true}
+    ],
+    "base": "panel",
+    "c": "est",
+    "tol": 0.6,
+    "how": "shell from the drawing, opening as in the USB standard"
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel",
+   "colour": "#b9bbbe",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "straight",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Shell with the usual six-sided opening."],
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_in",
+   "name": "AC INPUT socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.53, "c": "drw", "src": "M7", "tol": 0.2, "how": "block"},
+    "hgt": {"v": 11.51, "c": "drw", "src": "M7", "tol": 0.2, "how": "block"},
+    "protrude": {"v": 1.2, "c": "photo", "src": "REARL", "tol": 0.6, "how": "block"}
+   },
+   "dims": {"hole_dia": {"v": 5.6, "c": "photo", "src": "REARL", "tol": 0.5, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [9.53, 11.51, 1.2], "r": 0.4}, {"cyl": [5.6, 1.24], "colour": "#020202"}, {"cyl": [2.0, 1.3], "colour": "#c0c1c4", "metal": true}],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "plastic",
+   "colour": "#0e0e10",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARL",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704942880_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Small block, dark hole, pin."],
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "power_switch",
+   "name": "POWER switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.94, "c": "drw", "src": "M7", "tol": 0.2, "how": "opening"},
+    "hgt": {"v": 7.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "opening; the drawing shows a taller one (13.1)"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "REARA", "tol": 1.2, "how": "key out"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [7.94, 7.9, 0.1], "colour": "#050506"}, {"box": [6.5, 6.5, 5.0], "r": 0.2}],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.5
+   },
+   "look": {"type": "switch", "style": "push", "positions": 2},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "y", "positions": 2},
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARL",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704942880_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Square key in a dark opening."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "select_key",
+   "name": "PHONO / LINE push key",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.96, "c": "drw", "src": "M7", "tol": 0.2, "how": "opening"},
+    "hgt": {"v": 5.96, "c": "drw", "src": "M7", "tol": 0.2, "how": "opening"},
+    "protrude": {"v": 2.0, "c": "photo", "src": "REARA", "tol": 1, "how": "key out"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [5.96, 5.96, 0.2], "colour": "#050506"}, {"box": [4.9, 4.9, 0.6]}, {"cyl": [3.4, 2.0]}],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.5
+   },
+   "look": {"type": "switch", "style": "push", "positions": 2},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "y", "positions": 2},
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Small round key in a square opening."],
+   "used_for": ["rear.phono_line_2", "rear.phono_line_1"]
+  },
+  {
+   "id": "switch_ctr",
+   "name": "CTR SELECT slide switch",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.7, "c": "drw", "src": "M7", "tol": 0.3, "how": "window"},
+    "hgt": {"v": 3.0, "c": "drw", "src": "M7", "tol": 0.3, "how": "window"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "slide"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [6.7, 3.0, 0.05], "colour": "#030303"}, {"box": [2.5, 2.4, 0.5], "at": [1.6, 0, 0]}],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.5
+   },
+   "look": {"type": "switch", "style": "slide", "positions": 3},
+   "material": "plastic",
+   "colour": "#2a2a2c",
+   "finish": "satin black",
+   "motion": {"kind": "slide", "axis": "x", "positions": 3},
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Dark window with a small slide."],
+   "used_for": ["rear.ctr_2", "rear.ctr_1"]
+  },
+  {
+   "id": "strip",
+   "name": "Light strip between the sockets",
+   "kind": "label",
+   "count": 4,
+   "size": {
+    "w": {"v": 2.6, "c": "drw", "src": "M7", "tol": 0.2, "how": "outline"},
+    "hgt": {"v": 25.9, "c": "drw", "src": "M7", "tol": 0.3, "how": "outline"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "printed"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [2.6, 25.9, 0.05]}], "base": "sheet", "c": "drw", "src": "M7", "tol": 0.3},
+   "look": {"type": "label"},
+   "material": "print",
+   "colour": "#b9b8ac",
+   "finish": "matt light grey",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "colour",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat strip."],
+   "used_for": ["strip_1", "strip_2", "strip_3", "strip_4"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Silver label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 35.55, "c": "drw", "src": "M7", "tol": 0.2, "how": "outline"},
+    "hgt": {"v": 7.93, "c": "drw", "src": "M7", "tol": 0.2, "how": "outline"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "foil"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [35.55, 7.93, 0.05]}, {"box": [24.6, 6.0, 0.08], "at": [-1.0, 0, 0], "colour": "#f4f4f2"}],
+    "base": "sheet",
+    "c": "drw",
+    "src": "M7",
+    "tol": 0.4
+   },
+   "look": {"type": "label"},
+   "material": "foil",
+   "colour": "#a9aaac",
+   "finish": "satin",
+   "detail": ["Leave the white field empty: it holds the serial number."],
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://www.vestax.parts/file/ve-pmc-05pro-iv-manual-pdf/",
+     "shows": "outline",
+     "found_on": "https://www.vestax.parts/folder/manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "look",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat label."],
+   "used_for": ["serial_label"]
+  },
+  {
+   "id": "yellow_dot",
+   "name": "Yellow sticker",
+   "kind": "label",
+   "count": 1,
+   "size": {"dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "circle"}, "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "paper"}},
+   "look": {"type": "label"},
+   "material": "paper",
+   "colour": "#f2e613",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704926024_o-scaled.jpg",
+     "shows": "beside USB",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    },
+    {
+     "source": "REARR",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/vestax-pmc-05-pro-iv-mixer_7704945044_o-scaled.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-pmc-05-pro-iv-mixer/"
+    }
+   ],
+   "build": ["Flat disc."],
+   "used_for": ["yellow_dot"]
+  }
+ ]
+}

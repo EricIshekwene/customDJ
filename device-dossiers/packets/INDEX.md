@@ -1,6 +1,6 @@
 # Packets
 
-286 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
+298 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
 Camera check: the largest error of the packet drawn over the maker's own angled pictures.
 First factory build: what `bash factory/build.sh <id>` does with the untouched packet (step 5 in `README.md`).
 
@@ -167,6 +167,7 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [numark-party-mix-iii](numark-party-mix-iii/MODEL-BRIEF.md) | Numark Party Mix III | 32 / 95 | 73 | 192 / 26 | 34 (31) | 5 pictures, 0.24 mm | 9 | GLB, then the label check stops at Machined record |
 | [numark-party-mix-live](numark-party-mix-live/MODEL-BRIEF.md) | Numark Party Mix Live | 34 / 94 | 58 | 321 / 27 | 126 (53) | 12 pictures, 0.46 mm | 16 | GLB, then the label check stops at Machined record |
 | [numark-pt01-scratch](numark-pt01-scratch/MODEL-BRIEF.md) | Numark PT01 Scratch | 67 / 89 | 23 | 410 / 40 | 215 (167) | 8 pictures, 0.11 mm | 8 | GLB, all checks pass |
+| [numark-tt250usb](numark-tt250usb/MODEL-BRIEF.md) | Numark TT250USB | 64 / 79 | 28 | 270 / 43 | 48 (13) | 4 pictures, 0.36 mm | 8 | GLB, all checks pass |
 | [numark-ttx-usb](numark-ttx-usb/MODEL-BRIEF.md) | Numark TTX USB | 74 / 118 | 30 | 319 / 57 | 56 (46) | 7 pictures, 0.36 mm | 9 | GLB, all checks pass |
 | [omnitronic-trm-202-mk3](omnitronic-trm-202-mk3/MODEL-BRIEF.md) | Omnitronic TRM-202 MK3 | 27 / 117 | 78 | 150 / 13 | 151 (10) | none | 1 | GLB, all checks pass |
 | [omnitronic-trm-402](omnitronic-trm-402/MODEL-BRIEF.md) | Omnitronic TRM-402 | 30 / 158 | 110 | 151 / 18 | 118 (115) | 10 pictures, 0.08 mm | 6 | GLB, all checks pass |
@@ -176,8 +177,10 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [pioneer-ddj-ergo](pioneer-ddj-ergo/MODEL-BRIEF.md) | Pioneer DDJ-ERGO-V | 44 / 132 | 105 | 220 / 28 | 48 (26) | 3 pictures, 0.38 mm | 11 | GLB, then the label check stops at Machined record and Round actuator |
 | [pioneer-ddj-s1](pioneer-ddj-s1/MODEL-BRIEF.md) | Pioneer DDJ-S1 | 71 / 184 | 118 | 390 / 51 | 54 (22) | 3 pictures, 0.50 mm | 12 | GLB, then the label check stops at Machined record |
 | [pioneer-ddj-sp1](pioneer-ddj-sp1/MODEL-BRIEF.md) | Pioneer DDJ-SP1 | 32 / 108 | 72 | 195 / 19 | 41 (20) | 3 pictures, 0.26 mm | 7 | GLB, all checks pass |
+| [pioneer-ddj-t1](pioneer-ddj-t1/MODEL-BRIEF.md) | Pioneer DDJ-T1 | 61 / 210 | 141 | 296 / 49 | 81 (57) | 3 pictures, 0.55 mm | 7 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-cdj-2000](pioneer-dj-cdj-2000/MODEL-BRIEF.md) | Pioneer CDJ-2000 | 75 / 110 | 66 | 196 / 46 | 35 (23) | 3 pictures, 0.68 mm | 13 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-cdj-2000nxs](pioneer-dj-cdj-2000nxs/MODEL-BRIEF.md) | Pioneer CDJ-2000NXS | 81 / 116 | 70 | 203 / 52 | 79 (49) | 2 pictures, 0.26 mm | 11 | GLB, then the label check stops at Machined record |
+| [pioneer-dj-cdj-350](pioneer-dj-cdj-350/MODEL-BRIEF.md) | Pioneer DJ CDJ-350 | 42 / 80 | 52 | 105 / 30 | 56 (39) | 2 pictures, 0.40 mm | 3 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-cdj-850](pioneer-dj-cdj-850/MODEL-BRIEF.md) | Pioneer CDJ-850 | 76 / 106 | 51 | 199 / 45 | 46 (23) | 1 pictures, 0.28 mm | 10 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-cdj-900nxs](pioneer-dj-cdj-900nxs/MODEL-BRIEF.md) | Pioneer DJ CDJ-900NXS | 68 / 105 | 60 | 174 / 41 | 54 (11) | 1 pictures, 0.45 mm | 12 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-cdj-tour1](pioneer-dj-cdj-tour1/MODEL-BRIEF.md) | Pioneer DJ CDJ-TOUR1 | 96 / 164 | 71 | 224 / 59 | 51 (7) | 1 pictures, 0.40 mm | 10 | GLB, then the label check stops at Machined record |
@@ -188,6 +191,8 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [pioneer-dj-ddj-rb](pioneer-dj-ddj-rb/MODEL-BRIEF.md) | Pioneer DJ DDJ-RB | 31 / 104 | 77 | 337 / 17 | 81 (67) | 3 pictures, 0.34 mm | 9 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-ddj-rr](pioneer-dj-ddj-rr/MODEL-BRIEF.md) | Pioneer DJ DDJ-RR | 76 / 212 | 140 | 604 / 60 | 181 (134) | none | 6 | GLB, then a check stops: the generic master meter has no lamp for the third column |
 | [pioneer-dj-ddj-rx](pioneer-dj-ddj-rx/MODEL-BRIEF.md) | Pioneer DJ DDJ-RX | 89 / 324 | 193 | 609 / 51 | 157 (113) | none | 4 | GLB, then the label check stops at Machined record |
+| [pioneer-dj-ddj-rz](pioneer-dj-ddj-rz/MODEL-BRIEF.md) | Pioneer DJ DDJ-RZ | 75 / 335 | 224 | 550 / 76 | 54 (32) | 2 pictures, 0.39 mm | 5 | GLB, then the label check stops at Round actuator |
+| [pioneer-dj-ddj-rzx](pioneer-dj-ddj-rzx/MODEL-BRIEF.md) | Pioneer DJ DDJ-RZX | 91 / 327 | 280 | 525 / 80 | 106 (45) | 2 pictures, 0.31 mm | 5 | GLB, then the label check stops at Machined record and Round actuator |
 | [pioneer-dj-ddj-sb](pioneer-dj-ddj-sb/MODEL-BRIEF.md) | Pioneer DJ DDJ-SB | 29 / 94 | 69 | 341 / 15 | 128 (74) | 3 pictures, 0.46 mm | 8 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-ddj-sb2](pioneer-dj-ddj-sb2/MODEL-BRIEF.md) | Pioneer DJ DDJ-SB2 | 33 / 102 | 75 | 394 / 16 | 226 (173) | 5 pictures, 0.38 mm | 6 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-ddj-sb3](pioneer-dj-ddj-sb3/MODEL-BRIEF.md) | Pioneer DJ DDJ-SB3 | 34 / 114 | 87 | 269 / 19 | 137 (72) | 5 pictures, 0.42 mm | 3 | GLB, then the label check stops at Machined record |
@@ -196,6 +201,7 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [pioneer-dj-ddj-sx](pioneer-dj-ddj-sx/MODEL-BRIEF.md) | Pioneer DDJ-SX | 76 / 301 | 181 | 535 / 64 | 359 (283) | 7 pictures, 0.41 mm | 6 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-ddj-sx2](pioneer-dj-ddj-sx2/MODEL-BRIEF.md) | Pioneer DDJ-SX2 | 78 / 302 | 181 | 564 / 69 | 89 (37) | 3 pictures, 0.40 mm | 8 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-ddj-sx3](pioneer-dj-ddj-sx3/MODEL-BRIEF.md) | Pioneer DJ DDJ-SX3 | 93 / 344 | 187 | 669 / 70 | 199 (147) | 3 pictures, 0.39 mm | 7 | GLB, then the label check stops at Machined record |
+| [pioneer-dj-ddj-sz](pioneer-dj-ddj-sz/MODEL-BRIEF.md) | Pioneer DDJ-SZ | 68 / 323 | 212 | 504 / 68 | 113 (79) | 2 pictures, 0.49 mm | 4 | GLB, all checks pass |
 | [pioneer-dj-ddj-sz2](pioneer-dj-ddj-sz2/MODEL-BRIEF.md) | Pioneer DJ DDJ-SZ2 | 70 / 331 | 220 | 515 / 70 | 324 (201) | none | 2 | GLB, then the label check stops at Round actuator |
 | [pioneer-dj-ddj-wego4](pioneer-dj-ddj-wego4/MODEL-BRIEF.md) | Pioneer DJ DDJ-WeGO4 | 32 / 88 | 67 | 157 / 16 | 54 (44) | 3 pictures, 0.12 mm | 10 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-ddj-xp1](pioneer-dj-ddj-xp1/MODEL-BRIEF.md) | Pioneer DJ DDJ-XP1 | 35 / 122 | 82 | 194 / 19 | 44 (13) | 2 pictures, 0.10 mm | 8 | GLB, all checks pass |
@@ -208,6 +214,7 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [pioneer-dj-toraiz-sp-16](pioneer-dj-toraiz-sp-16/MODEL-BRIEF.md) | Pioneer DJ TORAIZ SP-16 | 62 / 186 | 92 | 421 / 49 | 494 (443) | none | 10 | GLB, all checks pass |
 | [pioneer-dj-toraiz-squid](pioneer-dj-toraiz-squid/MODEL-BRIEF.md) | Pioneer DJ TORAIZ SQUID | 45 / 159 | 95 | 387 / 34 | 296 (209) | 5 pictures, 0.03 mm | 11 | GLB, all checks pass |
 | [pioneer-dj-xdj-1000](pioneer-dj-xdj-1000/MODEL-BRIEF.md) | Pioneer XDJ-1000 | 51 / 69 | 31 | 231 / 46 | 83 (44) | 2 pictures, 1.18 mm | 10 | GLB, then the label check stops at Key lens |
+| [pioneer-dj-xdj-aero](pioneer-dj-xdj-aero/MODEL-BRIEF.md) | Pioneer XDJ-AERO | 71 / 179 | 123 | 227 / 58 | 113 (50) | 2 pictures, 0.54 mm | 4 | GLB, then the label check stops at Machined record |
 | [pioneer-dj-xdj-r1](pioneer-dj-xdj-r1/MODEL-BRIEF.md) | Pioneer DJ XDJ-R1 | 68 / 178 | 137 | 327 / 40 | 62 (26) | 3 pictures, 0.40 mm | 14 | GLB, then a check stops: the generic master meter has no lamp for the third column |
 | [pioneer-dj-xdj-rr](pioneer-dj-xdj-rr/MODEL-BRIEF.md) | Pioneer DJ XDJ-RR | 68 / 166 | 120 | 531 / 65 | 129 (18) | none | 0 | GLB, then the label check stops at Key lens and Machined record |
 | [pioneer-dj-xdj-rx](pioneer-dj-xdj-rx/MODEL-BRIEF.md) | Pioneer DJ XDJ-RX | 90 / 205 | 147 | 836 / 109 | 213 (182) | 3 pictures, 0.33 mm | 1 | GLB, then a check stops: the generic master meter has no lamp for the third column |
@@ -281,12 +288,17 @@ First factory build: what `bash factory/build.sh <id>` does with the untouched p
 | [urei-1620](urei-1620/MODEL-BRIEF.md) | UREI 1620 | 34 / 129 | 65 | 202 / 37 | 125 (116) | 6 pictures, 0.40 mm | 14 | GLB, all checks pass |
 | [varia-instruments-rdm20](varia-instruments-rdm20/MODEL-BRIEF.md) | Varia Instruments RDM20 (Revision B) | 26 / 84 | 42 | 117 / 34 | 108 (96) | 9 pictures, 0.62 mm | 5 | GLB, all checks pass |
 | [varia-instruments-rdm40](varia-instruments-rdm40/MODEL-BRIEF.md) | Varia Instruments RDM40 | 47 / 316 | 78 | 135 / 44 | 84 (76) | 11 pictures, 0.11 mm | 3 | GLB, all checks pass |
+| [vestax-controller-one](vestax-controller-one/MODEL-BRIEF.md) | Vestax Controller One | 64 / 140 | 76 | 179 / 35 | 37 (21) | 4 pictures, 0.29 mm | 9 | GLB, all checks pass |
+| [vestax-handy-trax](vestax-handy-trax/MODEL-BRIEF.md) | Vestax Handy Trax | 36 / 49 | 15 | 96 / 18 | 35 (31) | 4 pictures, 0.59 mm | 9 | GLB, all checks pass |
 | [vestax-pdx-2000](vestax-pdx-2000/MODEL-BRIEF.md) | Vestax PDX-2000 | 63 / 104 | 31 | 258 / 48 | 58 (51) | 5 pictures, 1.26 mm | 12 | GLB, then a check stops: no spare head shell sleeve in this packet |
+| [vestax-pdx-3000](vestax-pdx-3000/MODEL-BRIEF.md) | Vestax PDX-3000 | 65 / 109 | 31 | 249 / 48 | 51 (40) | 2 pictures, 0.69 mm | 8 | GLB, then a check stops: no spare head shell sleeve in this packet |
 | [vestax-pmc-05pro-iii](vestax-pmc-05pro-iii/MODEL-BRIEF.md) | Vestax PMC-05Pro III | 31 / 112 | 54 | 146 / 21 | 113 (92) | 7 pictures, 0.68 mm | 13 | GLB, all checks pass |
+| [vestax-pmc-05pro-iv](vestax-pmc-05pro-iv/MODEL-BRIEF.md) | Vestax PMC-05Pro IV | 49 / 192 | 133 | 139 / 28 | 83 (78) | 2 pictures, 0.63 mm | 5 | GLB, all checks pass |
 | [vestax-pmc-07pro](vestax-pmc-07pro/MODEL-BRIEF.md) | Vestax PMC-07 Pro | 27 / 105 | 55 | 141 / 19 | 110 (91) | 6 pictures, 0.23 mm | 13 | GLB, all checks pass |
 | [vestax-qfo](vestax-qfo/MODEL-BRIEF.md) | Vestax QFO | 49 / 102 | 55 | 219 / 57 | 108 (88) | 6 pictures, 0.96 mm | 11 | GLB, all checks pass |
 | [vestax-spin](vestax-spin/MODEL-BRIEF.md) | Vestax Spin | 37 / 115 | 83 | 302 / 26 | 110 (74) | 5 pictures, 0.39 mm | 13 | GLB, then the label check stops at Machined record |
 | [vestax-typhoon](vestax-typhoon/MODEL-BRIEF.md) | Vestax Typhoon | 34 / 101 | 83 | 269 / 26 | 45 (45) | 1 pictures, 0.34 mm | 7 | GLB, then the label check stops at Machined record |
+| [vestax-vci-100](vestax-vci-100/MODEL-BRIEF.md) | Vestax VCI-100 | 29 / 128 | 87 | 75 / 7 | 50 (35) | 3 pictures, 0.65 mm | 8 | GLB, then the label check stops at Machined record |
 | [vestax-vci-300](vestax-vci-300/MODEL-BRIEF.md) | Vestax VCI-300 | 38 / 138 | 93 | 178 / 36 | 101 (89) | 7 pictures, 0.61 mm | 8 | GLB, then the label check stops at Machined record |
 | [vestax-vci-380](vestax-vci-380/MODEL-BRIEF.md) | Vestax VCI-380 | 51 / 177 | 108 | 282 / 62 | 20 (10) | none | 8 | GLB, then the label check stops at Machined record |
 | [vestax-vci-400](vestax-vci-400/MODEL-BRIEF.md) | Vestax VCI-400 | 50 / 240 | 164 | 268 / 52 | 100 (91) | 6 pictures, 0.48 mm | 10 | GLB, then the label check stops at Machined record |
@@ -462,44 +474,55 @@ The maker's part number is the same, so model the piece once.
 | AJ7305 | Large knob | allen-heath-xone-23 (`knob_large`), allen-heath-xone-43c (`knob_large`) |
 | AK-MPC-PWRINPT | Power input 19 V | akai-force (`dc`), akai-mpc-live-ii (`dc_in`) |
 | AK8830 | Large round rubber foot, dished underneath, with a screw hole | allen-heath-xone-43 (`foot`), allen-heath-xone-43c (`foot`) |
-| AKB7181 | RCA socket, left channel | pioneer-dj-ddj-sb (`rca_white`), pioneer-dj-ddj-sb (`rca_red`), pioneer-dj-ddj-sb2 (`rca_white`), pioneer-dj-ddj-sb2 (`rca_red`), pioneer-dj-ddj-sb3 (`rca_pair`), pioneer-dj-ddj-sz2 (`rca`), pioneer-dj-ddj-wego4 (`rca_white`), pioneer-dj-ddj-wego4 (`rca_red`), pioneer-rmx-1000 (`rca_red`), pioneer-rmx-1000 (`rca_white`) |
+| AKB7181 | RCA socket, white | pioneer-dj-ddj-rz (`rca`), pioneer-dj-ddj-rz (`rca_red`), pioneer-dj-ddj-rzx (`rca`), pioneer-dj-ddj-rzx (`rca_red`), pioneer-dj-ddj-sb (`rca_white`), pioneer-dj-ddj-sb (`rca_red`), pioneer-dj-ddj-sb2 (`rca_white`), pioneer-dj-ddj-sb2 (`rca_red`), pioneer-dj-ddj-sb3 (`rca_pair`), pioneer-dj-ddj-sz (`rca`), pioneer-dj-ddj-sz (`rca_red`), pioneer-dj-ddj-sz2 (`rca`), pioneer-dj-ddj-wego4 (`rca_white`), pioneer-dj-ddj-wego4 (`rca_red`), pioneer-dj-xdj-aero (`rca`), pioneer-dj-xdj-aero (`rca_red`), pioneer-rmx-1000 (`rca_red`), pioneer-rmx-1000 (`rca_white`) |
 | AKB7181 (the pair) | RCA socket, left channel | pioneer-dj-ddj-rb (`rca_white`), pioneer-dj-ddj-rb (`rca_red`), pioneer-dj-ddj-sb (`rca_white`), pioneer-dj-ddj-sb (`rca_red`), pioneer-dj-ddj-sb2 (`rca_white`), pioneer-dj-ddj-sb2 (`rca_red`), pioneer-dj-ddj-wego4 (`rca_white`), pioneer-dj-ddj-wego4 (`rca_red`) |
 | BART-K00701 | Record volume knob at the rear | akai-mpc-live-ii (`volume_knob`), numark-ns6ii (`knob_mic`), numark-nv (`front_knob`), numark-nv-ii (`front_knob`) |
-| BBZ30P060FTB | Black screw beside the sockets | pioneer-dj-cdj-2000nxs (`screw_socket`), pioneer-dj-cdj-850 (`screw_rear`), pioneer-dj-cdj-900nxs (`screw_plate`), pioneer-dj-ddj-sz2 (`screw_rear`), pioneer-dj-djm-s9 (`rear_screw`), pioneer-dj-toraiz-sp-16 (`screw_b6`), pioneer-dj-toraiz-squid (`screw_rear`), pioneer-dj-xdj-1000 (`screw_rear`) |
+| BBZ30P060FTB | Black screw beside the sockets | pioneer-dj-cdj-2000nxs (`screw_socket`), pioneer-dj-cdj-350 (`screw_rear`), pioneer-dj-cdj-850 (`screw_rear`), pioneer-dj-cdj-900nxs (`screw_plate`), pioneer-dj-ddj-rz (`screw_rear`), pioneer-dj-ddj-rzx (`screw_rear`), pioneer-dj-ddj-sz (`screw_rear`), pioneer-dj-ddj-sz2 (`screw_rear`), pioneer-dj-djm-s9 (`rear_screw`), pioneer-dj-toraiz-sp-16 (`screw_b6`), pioneer-dj-toraiz-squid (`screw_rear`), pioneer-dj-xdj-1000 (`screw_rear`), pioneer-dj-xdj-aero (`screw_rear`) |
+| BBZ30P060FTC (est: number 22) | Screw of the bottom plate, M3 x 6 | pioneer-ddj-s1 (`screw_bottom`), pioneer-ddj-t1 (`screw_bottom`) |
 | BBZ30P080FTB | Grey screw of the rear wall | pioneer-dj-ddj-800 (`screw_wall`), pioneer-dj-ddj-rr (`case_screw`), pioneer-dj-ddj-sr2 (`screw_3x8`), pioneer-dj-toraiz-sp-16 (`screw_b8`), pioneer-dj-toraiz-squid (`screw_hook`), pioneer-rmx-1000 (`screw_rear`) |
 | BBZ30P080FTB (2) | Screw of the bottom case | pioneer-dj-ddj-1000 (`bottom_screw`), pioneer-dj-ddj-1000srt (`bottom_screw`) |
 | BPZ30P080FNI | Rear screw | pioneer-dj-cdj-2000nxs (`screw_rear`), pioneer-dj-cdj-850 (`screw_shell`), pioneer-dj-ddj-rr (`screw_usb`), pioneer-dj-ddj-sr2 (`screw_socket`) |
-| BPZ30P080FTB | Screw of a socket | pioneer-dj-cdj-850 (`screw_socket`), pioneer-dj-ddj-1000 (`rear_screw`), pioneer-dj-ddj-1000srt (`rear_screw`), pioneer-dj-ddj-800 (`screw_socket`), pioneer-dj-djm-s9 (`rear_screw`), pioneer-rmx-500 (`screw_bottom`) |
+| BPZ30P080FNI or ABZ30P060FTC | Screw at the sockets, M3 | pioneer-ddj-s1 (`screw_socket`), pioneer-ddj-t1 (`screw_socket`) |
+| BPZ30P080FTB | Screw of a socket | pioneer-dj-cdj-350 (`screw_socket`), pioneer-dj-cdj-850 (`screw_socket`), pioneer-dj-ddj-1000 (`rear_screw`), pioneer-dj-ddj-1000srt (`rear_screw`), pioneer-dj-ddj-800 (`screw_socket`), pioneer-dj-djm-s9 (`rear_screw`), pioneer-rmx-500 (`screw_bottom`) |
 | BPZ30P100FTB | Foot screw | pioneer-dj-cdj-2000 (`foot_screw`), pioneer-dj-cdj-2000nxs (`foot_screw`), pioneer-dj-ddj-rr (`case_screw`), pioneer-dj-ddj-sb (`case_screw`), pioneer-dj-ddj-sb2 (`case_screw`), pioneer-dj-ddj-sr2 (`screw_3x10`), pioneer-dj-toraiz-sp-16 (`screw_p10`) |
 | BPZ30P120FTB | Screw from below, 3 x 12 mm | pioneer-dj-ddj-800 (`bottom_screw`), pioneer-dj-ddj-rb (`case_screw`), pioneer-dj-ddj-xp1 (`screw_bottom`), pioneer-dj-toraiz-squid (`screw_bottom`), pioneer-rmx-1000 (`screw_rear`), pioneer-rmx-1000 (`screw_bottom`) |
 | BPZ30P120FTB (18) | Screw of the bottom case | pioneer-dj-ddj-1000 (`bottom_screw`), pioneer-dj-ddj-1000srt (`bottom_screw`) |
+| CPZ26P080FTB | Black countersunk screw, 2.6 x 8 | pioneer-dj-ddj-rz (`screw_top`), pioneer-dj-ddj-sz (`screw_top`), pioneer-dj-ddj-sz2 (`screw_top`) |
 | CWX4352 | Display window with the colour LCD | pioneer-dj-cdj-900nxs (`lcd`), pioneer-dj-toraiz-sp-16 (`display`), pioneer-dj-xdj-1000 (`lcd`), pioneer-dj-xdj-rr (`display`) |
 | DAA1194 | VINYL SPEED ADJUST knob | pioneer-dj-cdj-2000 (`knob_vinyl`), pioneer-dj-cdj-850 (`browse_dial`) |
+| DAA1204 | TRIM knob | pioneer-dj-ddj-rzx (`knob_gain`), pioneer-dj-djm-s9 (`knob_trim`) |
 | DAA1205 | BEAT FX select switch | pioneer-dj-ddj-1000 (`knob_fx_select`), pioneer-dj-ddj-1000srt (`knob_fx_select`), pioneer-dj-ddj-800 (`knob_fx_select`) |
+| DAA1210 | MIC level knob | pioneer-dj-ddj-rz (`knob_mic`), pioneer-dj-ddj-sz (`knob_mic`), pioneer-dj-ddj-sz2 (`knob_mic`) |
+| DAA1212 | Headphones knob | pioneer-dj-ddj-rz (`knob_phones`), pioneer-dj-ddj-sz (`knob_phones`), pioneer-dj-ddj-sz2 (`knob_phones`) |
 | DAA1213 | BEAT FX channel select switch | pioneer-dj-ddj-1000 (`knob_ch_select`), pioneer-dj-ddj-1000srt (`knob_ch_select`), pioneer-dj-ddj-800 (`knob_ch_select`) |
 | DAA1246 | Browse dial (rotary selector) | pioneer-dj-cdj-2000 (`browse_dial`), pioneer-dj-cdj-2000nxs (`browse_dial`), pioneer-dj-ddj-1000 (`browse_knob`), pioneer-dj-ddj-800 (`browse_dial`), pioneer-dj-ddj-rr (`browse_knob`), pioneer-dj-ddj-sr2 (`browse_knob`), pioneer-dj-xdj-rr (`browse_knob`) |
-| DAA1259 | BROWSE knob, turns and pushes | pioneer-ddj-ergo (`browse_knob`), pioneer-ddj-s1 (`browse_knob`), pioneer-dj-cdj-850 (`knob_vinyl`), pioneer-dj-cdj-900nxs (`browse_dial`) |
-| DAA1262 | Knob with pointer, small | pioneer-ddj-ergo (`knob_s`), pioneer-ddj-s1 (`knob_s`) |
-| DAA1273 | AUTO LOOP and SAMPLE VOL knob without pointer | pioneer-ddj-ergo (`knob_enc`), pioneer-ddj-s1 (`knob_auto`), pioneer-dj-ddj-rb (`browse_knob`), pioneer-dj-ddj-sb (`browse_knob`), pioneer-dj-ddj-sb2 (`browse_knob`), pioneer-dj-ddj-sb3 (`browse_knob`) |
-| DAA1284 | Knob with pointer, large | pioneer-ddj-ergo (`knob_l`), pioneer-ddj-s1 (`knob_l`), pioneer-dj-xdj-rr (`knob_mic`), pioneer-dj-xdj-rx2 (`knob_small`) |
+| DAA1259 | BROWSE knob, turns and pushes | pioneer-ddj-ergo (`browse_knob`), pioneer-ddj-s1 (`browse_knob`), pioneer-ddj-t1 (`browse_knob`), pioneer-dj-cdj-850 (`knob_vinyl`), pioneer-dj-cdj-900nxs (`browse_dial`) |
+| DAA1262 | Knob with pointer, small | pioneer-ddj-ergo (`knob_s`), pioneer-ddj-s1 (`knob_s`), pioneer-ddj-t1 (`knob_s`) |
+| DAA1273 | AUTO LOOP and SAMPLE VOL knob without pointer | pioneer-ddj-ergo (`knob_enc`), pioneer-ddj-s1 (`knob_auto`), pioneer-ddj-t1 (`knob_auto`), pioneer-dj-ddj-rb (`browse_knob`), pioneer-dj-ddj-sb (`browse_knob`), pioneer-dj-ddj-sb2 (`browse_knob`), pioneer-dj-ddj-sb3 (`browse_knob`) |
+| DAA1284 | Knob with pointer, large | pioneer-ddj-ergo (`knob_l`), pioneer-ddj-s1 (`knob_l`), pioneer-ddj-t1 (`knob_l`), pioneer-ddj-t1 (`knob_l_grey`), pioneer-dj-xdj-rr (`knob_mic`), pioneer-dj-xdj-rx2 (`knob_small`) |
 | DAA1303 | VINYL SPEED ADJUST knob | pioneer-dj-cdj-2000nxs (`knob_vinyl`), pioneer-dj-cdj-900nxs (`knob_vinyl`), pioneer-dj-cdj-tour1 (`knob_vinyl`), pioneer-dj-xdj-1000 (`knob_vinyl`) |
-| DAA1305 | EQ knob with white skirt | pioneer-dj-ddj-sz2 (`knob_eq`), pioneer-dj-djm-s9 (`knob_eq`) |
+| DAA1305 | EQ knob with white skirt | pioneer-dj-ddj-rz (`knob_eq`), pioneer-dj-ddj-rzx (`knob_eq`), pioneer-dj-ddj-sz (`knob_eq`), pioneer-dj-ddj-sz2 (`knob_eq`), pioneer-dj-djm-s9 (`knob_eq`) |
+| DAA1309 | SOUND COLOR FX knob, silver | pioneer-dj-ddj-rz (`knob_color`), pioneer-dj-ddj-rzx (`knob_color`), pioneer-dj-ddj-sz (`knob_color`), pioneer-dj-ddj-sz2 (`knob_color`) |
 | DAA1324 | Rotary knob | pioneer-dj-ddj-rb (`knob`), pioneer-dj-ddj-sb (`knob`), pioneer-dj-ddj-sb2 (`knob`), pioneer-dj-ddj-sb3 (`knob`) |
-| DAA1326 | JOG ADJUST knob | pioneer-dj-ddj-800 (`knob_jog_adjust`), pioneer-dj-ddj-sz2 (`knob_small`) |
+| DAA1326 | JOG ADJUST knob | pioneer-dj-ddj-800 (`knob_jog_adjust`), pioneer-dj-ddj-rz (`knob_small`), pioneer-dj-ddj-rzx (`knob_small`), pioneer-dj-ddj-sz (`knob_small`), pioneer-dj-ddj-sz2 (`knob_small`) |
+| DAA1333 | Gloss knob (TRIM, levels, mic EQ) | pioneer-dj-ddj-rz (`knob_trim`), pioneer-dj-ddj-rzx (`knob_trim`), pioneer-dj-ddj-sz (`knob_trim`), pioneer-dj-ddj-sz2 (`knob_trim`) |
 | DAA1342 | Large rotary selector in a round dish, turn and press | pioneer-dj-toraiz-sp-16 (`knob_rotary`), pioneer-dj-xdj-1000 (`knob_browse`) |
-| DAA1344 | BEATS dial, turn and push | pioneer-dj-ddj-sz2 (`knob_beats`), pioneer-dj-djm-s9 (`knob_browse`) |
+| DAA1344 | BEATS dial, turn and push | pioneer-dj-ddj-rz (`knob_beats`), pioneer-dj-ddj-sz (`knob_beats`), pioneer-dj-ddj-sz2 (`knob_beats`), pioneer-dj-djm-s9 (`knob_browse`) |
+| DAA1345 | BALANCE and colour effect PARAMETER knob | pioneer-dj-ddj-rzx (`knob_center`), pioneer-dj-djm-s9 (`knob_select`) |
+| DAA1346 | MIC EQ knob | pioneer-dj-ddj-rzx (`knob_mic`), pioneer-dj-ddj-rzx (`knob_miclevel`), pioneer-dj-djm-s9 (`knob_small`) |
 | DAA1359 | Knob with skirt, slim (TRIM) | pioneer-dj-ddj-rr (`knob_trim`), pioneer-dj-ddj-sr2 (`knob_trim`) |
 | DAA1360 | Knob, 16 mm high (TRIM, MIC, MASTER, BOOTH, SAMPLER, HEADPHONES) | pioneer-dj-ddj-1000 (`knob_small`), pioneer-dj-ddj-800 (`knob_std`), pioneer-dj-ddj-rr (`knob_level`), pioneer-dj-ddj-sr2 (`knob_level`), pioneer-dj-xdj-rr (`knob_level`) |
 | DAA1361 | Knob, 20 mm high (HI, MID, LOW) | pioneer-dj-ddj-1000 (`knob_eq`), pioneer-dj-ddj-800 (`knob_eq`), pioneer-dj-ddj-rr (`knob`), pioneer-dj-ddj-sr2 (`knob`), pioneer-dj-xdj-rr (`knob_eq`) |
 | DAA1362 | Knob with skirt, no pointer (RELEASE FX) | pioneer-dj-ddj-rr (`knob_release`), pioneer-dj-ddj-sr2 (`beats_knob`) |
 | DAA1366 | SOUND COLOR FX knob, sides lit | pioneer-dj-ddj-800 (`knob_color`), pioneer-dj-ddj-rr (`knob_filter`), pioneer-dj-ddj-sr2 (`knob_filter`), pioneer-dj-xdj-rr (`knob_color`) |
-| DAA1368 | BEAT FX LEVEL/DEPTH knob | pioneer-dj-ddj-1000 (`knob_level_depth`), pioneer-dj-ddj-800 (`knob_depth`), pioneer-dj-ddj-sz2 (`knob_fx`) |
+| DAA1368 | BEAT FX LEVEL/DEPTH knob | pioneer-dj-ddj-1000 (`knob_level_depth`), pioneer-dj-ddj-800 (`knob_depth`), pioneer-dj-ddj-rz (`knob_fx`), pioneer-dj-ddj-rzx (`knob_fx`), pioneer-dj-ddj-sz (`knob_fx`), pioneer-dj-ddj-sz2 (`knob_fx`) |
+| DAA1371 | Browse dial, turn and push | pioneer-dj-ddj-rz (`knob_browse`), pioneer-dj-ddj-rzx (`knob_browse`), pioneer-dj-ddj-sz (`knob_browse`), pioneer-dj-ddj-sz2 (`knob_browse`) |
 | DAA1376 | Knob without pointer | pioneer-dj-toraiz-as-1 (`knob_plain`), pioneer-dj-toraiz-squid (`knob_plain`) |
 | DAA1377 | Knob with nose and white line | pioneer-dj-toraiz-as-1 (`knob_pointer`), pioneer-dj-toraiz-as-1 (`disc_silver`), pioneer-dj-toraiz-squid (`knob_depth`) |
 | DAA1386 | COLOR knob | pioneer-dj-ddj-1000 (`knob_color`), pioneer-dj-ddj-1000srt (`knob_color`) |
 | DAA1433 | Knob, 20 mm high (HI, MID, LOW) | pioneer-dj-ddj-1000srt (`knob_eq`), pioneer-dj-ddj-800 (`knob_eq`) |
-| DAC2306 | Power key | pioneer-dj-cdj-850 (`power_key`), pioneer-dj-cdj-900nxs (`power_key`), pioneer-dj-cdj-tour1 (`power_key`), pioneer-dj-ddj-1000 (`power_key`), pioneer-dj-ddj-1000srt (`power_key`), pioneer-dj-ddj-800 (`power_key`), pioneer-dj-ddj-rr (`power_switch`), pioneer-dj-ddj-sr2 (`power_switch`), pioneer-dj-ddj-sz2 (`power_switch`), pioneer-dj-djm-s9 (`power_button`), pioneer-dj-toraiz-as-1 (`power`), pioneer-dj-xdj-1000 (`key_power`) |
-| DAC2401 | Crossfader assign switch cap | pioneer-dj-ddj-1000 (`assign_switch`), pioneer-dj-ddj-1000srt (`assign_switch`), pioneer-dj-ddj-sz2 (`switch_assign`) |
+| DAC2306 | Power key | pioneer-dj-cdj-850 (`power_key`), pioneer-dj-cdj-900nxs (`power_key`), pioneer-dj-cdj-tour1 (`power_key`), pioneer-dj-ddj-1000 (`power_key`), pioneer-dj-ddj-1000srt (`power_key`), pioneer-dj-ddj-800 (`power_key`), pioneer-dj-ddj-rr (`power_switch`), pioneer-dj-ddj-rz (`power_switch`), pioneer-dj-ddj-rzx (`power_switch`), pioneer-dj-ddj-sr2 (`power_switch`), pioneer-dj-ddj-sz (`power_switch`), pioneer-dj-ddj-sz2 (`power_switch`), pioneer-dj-djm-s9 (`power_button`), pioneer-dj-toraiz-as-1 (`power`), pioneer-dj-xdj-1000 (`key_power`) |
+| DAC2401 | Crossfader assign switch cap | pioneer-dj-ddj-1000 (`assign_switch`), pioneer-dj-ddj-1000srt (`assign_switch`), pioneer-dj-ddj-rz (`switch_assign`), pioneer-dj-ddj-rzx (`switch_assign`), pioneer-dj-ddj-sz (`switch_assign`), pioneer-dj-ddj-sz2 (`switch_assign`) |
 | DAC2466 | REC / CALL mode key | pioneer-dj-cdj-2000 (`key_rec`), pioneer-dj-cdj-2000nxs (`key_rec`) |
 | DAC2467 (est) | DELETE key | pioneer-dj-cdj-2000 (`key_delete`), pioneer-dj-cdj-2000nxs (`key_delete`), pioneer-dj-cdj-900nxs (`key_delete`), pioneer-dj-cdj-tour1 (`key_delete`) |
 | DAC2468 | Search key | pioneer-dj-cdj-2000 (`key_search`), pioneer-dj-cdj-2000nxs (`key_search`) |
@@ -517,28 +540,50 @@ The maker's part number is the same, so model the piece once.
 | DAC2483 | TIME MODE / AUTO CUE key | pioneer-dj-cdj-2000 (`key_time`), pioneer-dj-cdj-900nxs (`key_display`) |
 | DAC2484 | Power key | pioneer-dj-cdj-2000 (`power_key`), pioneer-dj-cdj-2000nxs (`power_key`) |
 | DAC2528 | JOG ADJUST knob | pioneer-dj-cdj-2000 (`knob_jog_adjust`), pioneer-dj-cdj-2000nxs (`knob_jog_adjust`), pioneer-dj-cdj-tour1 (`knob_jog_adjust`), pioneer-dj-ddj-1000 (`jog_adjust_knob`) |
-| DAC2662 | Key 6.4 mm square, yellow light | pioneer-ddj-s1 (`key_small_amber`), pioneer-ddj-s1 (`key_rec`), pioneer-ddj-s1 (`key_small_red`), pioneer-dj-ddj-sb2 (`key_cue_small`) |
-| DAC2663 | LOAD key | pioneer-ddj-ergo (`key_load`), pioneer-ddj-s1 (`key_small_black`), pioneer-dj-ddj-rb (`key_shift`) |
+| DAC2657 | Key 11.4 x 6.4 mm, yellow light (HOT CUE, RELOOP, SYNC, CUE) | pioneer-ddj-s1 (`key_wide_amber`), pioneer-ddj-s1 (`key_area`), pioneer-ddj-t1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_green`) |
+| DAC2662 | Key 6.4 mm square, yellow light | pioneer-ddj-s1 (`key_small_amber`), pioneer-ddj-s1 (`key_rec`), pioneer-ddj-s1 (`key_small_red`), pioneer-ddj-t1 (`key_small_amber`), pioneer-ddj-t1 (`key_small_red`), pioneer-dj-ddj-sb2 (`key_cue_small`) |
+| DAC2663 | LOAD key | pioneer-ddj-ergo (`key_load`), pioneer-ddj-s1 (`key_small_black`), pioneer-ddj-t1 (`key_small_black`), pioneer-ddj-t1 (`key_small_grey`), pioneer-dj-ddj-rb (`key_shift`) |
+| DAC2671 | IN, OUT and ON/OFF key | pioneer-ddj-s1 (`key_loop`), pioneer-ddj-t1 (`key_loop`) |
+| DAC2682 | PLAY/PAUSE key | pioneer-ddj-s1 (`key_play`), pioneer-ddj-t1 (`key_play`) |
 | DAC2684 | Channel fader cap | pioneer-dj-ddj-1000 (`channel_cap`), pioneer-dj-ddj-800 (`channel_cap`), pioneer-dj-ddj-rb (`fader_cap`), pioneer-dj-ddj-sb (`fader_cap`), pioneer-dj-ddj-sb2 (`fader_cap`), pioneer-dj-ddj-sb3 (`fader_cap`), pioneer-dj-ddj-sr2 (`fader_cap`), pioneer-dj-ddj-sr2 (`crossfader_cap`), pioneer-dj-xdj-rr (`fader_cap`), pioneer-dj-xdj-rr (`crossfader_cap`) |
-| DAC2684 with DAC2685 (white plate) | Channel fader cap | pioneer-ddj-ergo (`fader_cap`), pioneer-ddj-ergo (`crossfader_cap`), pioneer-ddj-s1 (`fader_cap`), pioneer-ddj-s1 (`crossfader_cap`) |
-| DAC2685 | Channel fader cap | pioneer-dj-ddj-1000 (`channel_cap`), pioneer-dj-ddj-1000 (`crossfader_cap`), pioneer-dj-ddj-1000srt (`channel_cap`), pioneer-dj-ddj-1000srt (`crossfader_cap`), pioneer-dj-ddj-800 (`channel_cap`), pioneer-dj-ddj-800 (`crossfader_cap`), pioneer-dj-ddj-rb (`fader_cap`), pioneer-dj-ddj-rr (`fader_cap`), pioneer-dj-ddj-rr (`crossfader_cap`), pioneer-dj-ddj-sb (`fader_cap`), pioneer-dj-ddj-sb2 (`fader_cap`), pioneer-dj-ddj-sb3 (`fader_cap`), pioneer-dj-ddj-sr2 (`fader_cap`), pioneer-dj-ddj-sr2 (`crossfader_cap`), pioneer-dj-ddj-sz2 (`fader_cap`), pioneer-dj-xdj-rr (`fader_cap`), pioneer-dj-xdj-rr (`crossfader_cap`) |
+| DAC2684 with DAC2685 (white plate) | Channel fader cap | pioneer-ddj-ergo (`fader_cap`), pioneer-ddj-ergo (`crossfader_cap`), pioneer-ddj-s1 (`fader_cap`), pioneer-ddj-s1 (`crossfader_cap`), pioneer-ddj-t1 (`fader_cap`), pioneer-ddj-t1 (`crossfader_cap`) |
+| DAC2685 | Channel fader cap | pioneer-dj-ddj-1000 (`channel_cap`), pioneer-dj-ddj-1000 (`crossfader_cap`), pioneer-dj-ddj-1000srt (`channel_cap`), pioneer-dj-ddj-1000srt (`crossfader_cap`), pioneer-dj-ddj-800 (`channel_cap`), pioneer-dj-ddj-800 (`crossfader_cap`), pioneer-dj-ddj-rb (`fader_cap`), pioneer-dj-ddj-rr (`fader_cap`), pioneer-dj-ddj-rr (`crossfader_cap`), pioneer-dj-ddj-rz (`fader_cap`), pioneer-dj-ddj-rzx (`fader_cap`), pioneer-dj-ddj-sb (`fader_cap`), pioneer-dj-ddj-sb2 (`fader_cap`), pioneer-dj-ddj-sb3 (`fader_cap`), pioneer-dj-ddj-sr2 (`fader_cap`), pioneer-dj-ddj-sr2 (`crossfader_cap`), pioneer-dj-ddj-sz (`fader_cap`), pioneer-dj-ddj-sz2 (`fader_cap`), pioneer-dj-xdj-aero (`fader_cap`), pioneer-dj-xdj-rr (`fader_cap`), pioneer-dj-xdj-rr (`crossfader_cap`) |
+| DAC2738 | Key 11.4 x 6.4 mm, black (BACK, LOAD PREPARE) | pioneer-ddj-s1 (`key_wide_black`), pioneer-ddj-t1 (`key_wide_black`) |
+| DAC2740 | SHIFT key | pioneer-ddj-s1 (`key_shift`), pioneer-ddj-t1 (`key_shift`) |
+| DAC2742 | Key 11.4 x 6.4 mm, yellow light (HOT CUE, RELOOP, SYNC, CUE) | pioneer-ddj-s1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_green`) |
+| DAC2744 to DAC2748 | Key 11.4 x 6.4 mm, yellow light (HOT CUE, RELOOP, SYNC, CUE) | pioneer-ddj-s1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_green`) |
+| DAC2750 | Key 11.4 x 6.4 mm, yellow light (HOT CUE, RELOOP, SYNC, CUE) | pioneer-ddj-s1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_amber`), pioneer-ddj-t1 (`key_wide_green`) |
 | DAC2753 | OFF / ON / TALK OVER switch | pioneer-ddj-s1 (`switch_talk`), pioneer-ddj-s1 (`switch_input`), pioneer-dj-ddj-1000 (`input_switch`), pioneer-dj-ddj-1000srt (`input_switch`), pioneer-dj-ddj-800 (`switch_cap`), pioneer-dj-ddj-sr2 (`input_switch`), pioneer-dj-xdj-rr (`slide_switch`) |
+| DAC2754 | Key 6.4 mm square, yellow light | pioneer-ddj-s1 (`key_small_amber`), pioneer-ddj-t1 (`key_small_amber`) |
+| DAC2755 | Key 6.4 mm square, black (SELECT, TEMPO RANGE) | pioneer-ddj-s1 (`key_small_black`), pioneer-ddj-t1 (`key_small_black`), pioneer-ddj-t1 (`key_small_grey`) |
+| DAC2757 | CUE key | pioneer-ddj-s1 (`key_cue`), pioneer-ddj-t1 (`key_cue`) |
 | DAC2773 | AUX input selector, two positions | pioneer-dj-djm-s3 (`selector_2pos`), pioneer-dj-djm-s3 (`selector_3pos`), pioneer-rmx-1000 (`cap_release`) |
 | DAC2796 | Headphones CUE 1 / 2 key | pioneer-dj-ddj-rb (`key_cue_small`), pioneer-dj-ddj-sb3 (`key_cue_small`) |
 | DAC2807 | Browse mode key | pioneer-dj-cdj-2000nxs (`key_mode`), pioneer-dj-cdj-tour1 (`key_mode`) |
 | DAC2810 | BEAT SYNC key | pioneer-dj-cdj-2000nxs (`key_sync`), pioneer-dj-cdj-2000nxs (`key_master`), pioneer-dj-cdj-tour1 (`key_sync`), pioneer-dj-cdj-tour1 (`key_master`) |
 | DAC2845 | MEMORY key | pioneer-dj-ddj-800 (`key_memory`), pioneer-dj-xdj-rr (`key_memory`) |
 | DAC2875 | RELOOP/EXIT key | pioneer-dj-ddj-800 (`key_reloop`), pioneer-dj-ddj-rr (`key_slip`), pioneer-dj-ddj-sr2 (`key_slip`) |
-| DAC2935 | Channel fader and crossfader cap | pioneer-dj-ddj-sz2 (`fader_cap`), pioneer-dj-djm-s3 (`fader_cap`) |
+| DAC2935 | Channel fader and crossfader cap | pioneer-dj-ddj-rz (`fader_cap`), pioneer-dj-ddj-rzx (`fader_cap`), pioneer-dj-ddj-sz (`fader_cap`), pioneer-dj-ddj-sz2 (`fader_cap`), pioneer-dj-djm-s3 (`fader_cap`), pioneer-dj-xdj-aero (`fader_cap`) |
 | DAC2938 | DIRECTION REV key | pioneer-dj-cdj-900nxs (`key_rev`), pioneer-dj-xdj-1000 (`key_rev`) |
 | DAC2939 | JOG MODE VINYL key | pioneer-dj-cdj-900nxs (`key_vinyl`), pioneer-dj-xdj-1000 (`key_vinyl`) |
 | DAC2951 | FILTER FADE key | pioneer-dj-ddj-sb (`key_fade`), pioneer-dj-ddj-sb2 (`key_trans`), pioneer-dj-ddj-sb2 (`key_fade`) |
 | DAC2952 | FX key 1, 2, 3 | pioneer-dj-ddj-sb (`key_fx`), pioneer-dj-ddj-sb (`key_dash`), pioneer-dj-ddj-sb (`key_cue_small`), pioneer-dj-ddj-sb2 (`key_fx`) |
+| DAC2982 | CUE and PLAY/PAUSE key | pioneer-dj-ddj-rz (`key_transport`), pioneer-dj-ddj-rz (`key_sync`), pioneer-dj-ddj-rzx (`key_transport`), pioneer-dj-ddj-rzx (`key_sync`), pioneer-dj-ddj-sz (`key_transport`), pioneer-dj-ddj-sz (`key_sync`), pioneer-dj-ddj-sz2 (`key_transport`), pioneer-dj-ddj-sz2 (`key_sync`) |
+| DAC2983 | SOUND COLOR FX key | pioneer-dj-ddj-rz (`key_colorfx`), pioneer-dj-ddj-rzx (`key_colorfx`), pioneer-dj-ddj-rzx (`key_micfx`), pioneer-dj-ddj-sz (`key_colorfx`), pioneer-dj-ddj-sz2 (`key_colorfx`) |
+| DAC2991 | FX ON and TAP key | pioneer-dj-ddj-rz (`key_on`), pioneer-dj-ddj-rzx (`key_on`), pioneer-dj-ddj-rzx (`key_load`), pioneer-dj-ddj-sz (`key_on`), pioneer-dj-ddj-sz2 (`key_on`) |
+| DAC2992 | FX ON and TAP key | pioneer-dj-ddj-rz (`key_on`), pioneer-dj-ddj-rzx (`key_on`), pioneer-dj-ddj-rzx (`key_load`), pioneer-dj-ddj-sz (`key_on`), pioneer-dj-ddj-sz2 (`key_on`) |
+| DAC2993 | Headphones CUE key (four channels and MASTER) | pioneer-dj-ddj-rz (`key_cue_mix`), pioneer-dj-ddj-rzx (`key_cue_mix`), pioneer-dj-ddj-sz (`key_cue_mix`), pioneer-dj-ddj-sz2 (`key_cue_mix`) |
+| DAC2994 | USB A and USB B key | pioneer-dj-ddj-rz (`key_usb`), pioneer-dj-ddj-rzx (`key_usb`), pioneer-dj-ddj-rzx (`key_samplerusb`), pioneer-dj-ddj-sz (`key_usb`), pioneer-dj-ddj-sz2 (`key_usb`) |
+| DAC2995 | FX 1 and FX 2 key | pioneer-dj-ddj-rz (`key_assign`), pioneer-dj-ddj-rzx (`key_assign`), pioneer-dj-ddj-sz (`key_assign`), pioneer-dj-ddj-sz2 (`key_assign`) |
+| DAC2996 | Pad mode key | pioneer-dj-ddj-rz (`key_mode`), pioneer-dj-ddj-rzx (`key_mode`), pioneer-dj-ddj-sz (`key_mode`), pioneer-dj-ddj-sz2 (`key_mode`) |
+| DAC2997 | Pad mode key | pioneer-dj-ddj-rz (`key_mode`), pioneer-dj-ddj-rzx (`key_mode`), pioneer-dj-ddj-sz (`key_mode`), pioneer-dj-ddj-sz2 (`key_mode`) |
+| DAC2998 | AUTO LOOP key | pioneer-dj-ddj-rz (`key_autoloop`), pioneer-dj-ddj-rz (`key_loop`), pioneer-dj-ddj-rz (`key_param`), pioneer-dj-ddj-rzx (`key_autoloop`), pioneer-dj-ddj-rzx (`key_loop`), pioneer-dj-ddj-rzx (`key_param`), pioneer-dj-ddj-sz (`key_autoloop`), pioneer-dj-ddj-sz (`key_loop`), pioneer-dj-ddj-sz2 (`key_autoloop`), pioneer-dj-ddj-sz2 (`key_loop`) |
 | DAC3017 | BACK button | pioneer-dj-toraiz-sp-16 (`key_back`), pioneer-dj-toraiz-sp-16 (`key_home`), pioneer-dj-xdj-1000 (`key_back`) |
 | DAC3020 | CUE/LOOP CALL key | pioneer-dj-ddj-800 (`key_call`), pioneer-dj-xdj-rr (`key_call`) |
 | DAC3021 | DELETE key | pioneer-dj-ddj-800 (`key_delete`), pioneer-dj-xdj-rr (`key_delete`) |
 | DAC3030 | Round ACTIVE button with a red lamp in the middle | pioneer-dj-toraiz-sp-16 (`key_active`), pioneer-dj-toraiz-sp-16 (`key_usbstop`), pioneer-dj-xdj-rr (`key_reloop`) |
 | DAC3074 | LOOP IN and LOOP OUT key | pioneer-dj-ddj-1000 (`key_loop`), pioneer-dj-ddj-1000srt (`key_loop`), pioneer-dj-ddj-800 (`key_loop`), pioneer-dj-xdj-rr (`key_loop`), pioneer-dj-xdj-rr (`key_onoff`) |
+| DAC3097 (lever) | DIRECTION lever SLIP REV / FWD / REV | pioneer-dj-cdj-tour1 (`lever_direction`), pioneer-dj-ddj-rzx (`lever_direction`) |
 | DAC3098 | DECK 3 / DECK 4 key | pioneer-dj-ddj-sb2 (`key_deck`), pioneer-dj-ddj-sb3 (`key_deck`) |
 | DAC3141 | BEAT FX ON/OFF key | pioneer-dj-ddj-1000 (`key_fx_on`), pioneer-dj-ddj-1000srt (`key_fx_on`), pioneer-dj-ddj-800 (`key_fx_on`) |
 | DAC3151 | LOAD key | pioneer-dj-ddj-rb (`key_load`), pioneer-dj-ddj-sb2 (`key_load`), pioneer-dj-ddj-sb3 (`key_load`) |
@@ -571,11 +616,21 @@ The maker's part number is the same, so model the piece once.
 | DAC3371 | SOUND COLOR FX key | pioneer-dj-ddj-1000 (`key_color_fx`), pioneer-dj-xdj-rr (`key_colorfx`) |
 | DAC3372 | BEAT arrow key | pioneer-dj-ddj-1000 (`key_beat`), pioneer-dj-ddj-1000srt (`key_beat`), pioneer-dj-ddj-800 (`key_beat`), pioneer-dj-xdj-rr (`key_beat`) |
 | DAH2404 | Slide sheet of the tempo slider | pioneer-dj-cdj-2000 (`tempo_sheet`), pioneer-dj-cdj-2000nxs (`tempo_sheet`), pioneer-dj-cdj-850 (`tempo_sheet`), pioneer-dj-cdj-900nxs (`tempo_sheet`), pioneer-dj-cdj-tour1 (`tempo_sheet`), pioneer-dj-ddj-1000 (`tempo_panel`), pioneer-dj-ddj-800 (`slide_sheet`), pioneer-dj-xdj-1000 (`tempo_sheet`) |
-| DAH2609 | Jog display window | pioneer-dj-cdj-2000 (`jog_display`), pioneer-dj-cdj-2000nxs (`jog_display`), pioneer-dj-cdj-850 (`jog_display`), pioneer-dj-cdj-900nxs (`jog_display`), pioneer-dj-cdj-tour1 (`jog_display`), pioneer-dj-ddj-sz2 (`jog_window`), pioneer-dj-xdj-1000 (`jog_window`) |
+| DAH2609 | Jog display window | pioneer-dj-cdj-2000 (`jog_display`), pioneer-dj-cdj-2000nxs (`jog_display`), pioneer-dj-cdj-850 (`jog_display`), pioneer-dj-cdj-900nxs (`jog_display`), pioneer-dj-cdj-tour1 (`jog_display`), pioneer-dj-ddj-rz (`jog_window`), pioneer-dj-ddj-sz (`jog_window`), pioneer-dj-ddj-sz2 (`jog_window`), pioneer-dj-xdj-1000 (`jog_window`) |
+| DAH2609 (panel) | Jog plate | pioneer-dj-cdj-tour1 (`jog_plate`), pioneer-dj-ddj-rzx (`jog_light`) |
 | DAH2679 | Jog plate | pioneer-dj-cdj-2000 (`jog_plate`), pioneer-dj-ddj-1000 (`jog_plate`), pioneer-dj-ddj-1000srt (`jog_plate`) |
 | DAH2839 | Jog plate | pioneer-dj-cdj-850 (`jog_plate`), pioneer-dj-cdj-900nxs (`jog_plate`), pioneer-dj-xdj-1000 (`jog_plate`) |
+| DAH2858 | Jog wheel plate | pioneer-ddj-s1 (`jog_plate`), pioneer-ddj-t1 (`jog_plate`) |
+| DAH2915 | Jog wheel top plate | pioneer-dj-ddj-rz (`jog_plate`), pioneer-dj-ddj-sz (`jog_plate`), pioneer-dj-ddj-sz2 (`jog_plate`) |
 | DAH3036 | Channel level window | pioneer-dj-ddj-rb (`meter_lens`), pioneer-dj-ddj-sb2 (`meter_lens`) |
 | DAH3103 | Window of the level display | pioneer-dj-ddj-rr (`meter_lens`), pioneer-dj-ddj-sr2 (`meter_lens`) |
+| DAH3138 | Mixer plate | pioneer-dj-ddj-rz (`plate_mixer`), pioneer-dj-ddj-sz (`plate_mixer`), pioneer-dj-ddj-sz2 (`plate_mixer`) |
+| DAH3139 | Left deck plate | pioneer-dj-ddj-rz (`plate_left`), pioneer-dj-ddj-sz (`plate_left`), pioneer-dj-ddj-sz2 (`plate_left`) |
+| DAH3140 | Right deck plate | pioneer-dj-ddj-rz (`plate_right`), pioneer-dj-ddj-sz (`plate_right`), pioneer-dj-ddj-sz2 (`plate_right`) |
+| DAH3141 | Front sheet | pioneer-dj-ddj-rz (`front_sheet`), pioneer-dj-ddj-sz (`front_sheet`), pioneer-dj-ddj-sz2 (`front_sheet`) |
+| DAH3142 | Rear sheet | pioneer-dj-ddj-rz (`rear_sheet`), pioneer-dj-ddj-sz (`rear_sheet`), pioneer-dj-ddj-sz2 (`rear_sheet`) |
+| DAH3143 | Rear sheet | pioneer-dj-ddj-rz (`rear_sheet`), pioneer-dj-ddj-sz (`rear_sheet`), pioneer-dj-ddj-sz2 (`rear_sheet`) |
+| DAH3145 | Rear sheet | pioneer-dj-ddj-rz (`rear_sheet`), pioneer-dj-ddj-sz (`rear_sheet`), pioneer-dj-ddj-sz2 (`rear_sheet`) |
 | DAH3189 | Jog display window | pioneer-dj-ddj-1000 (`jog_window`), pioneer-dj-ddj-1000srt (`jog_window`) |
 | DBA1290 | Flat black screw of the front slope and lip | pioneer-dj-toraiz-as-1 (`screw_flat`), pioneer-dj-toraiz-sp-16 (`screw_lip`), pioneer-rmx-500 (`screw_end`) |
 | DBA1340 | Screw of the rear panel, small | pioneer-dj-djm-s9 (`rear_screw_small`), pioneer-dj-toraiz-as-1 (`screw_usb`), pioneer-dj-toraiz-sp-16 (`screw_usb`), pioneer-dj-toraiz-squid (`screw_usb`), pioneer-rmx-1000 (`screw_usb`) |
@@ -586,29 +641,35 @@ The maker's part number is the same, so model the piece once.
 | DCV1024 | Cap of the channel faders and the crossfader | pioneer-dj-ddj-rb (`fader_cap`), pioneer-dj-ddj-rr (`fader_cap`), pioneer-dj-ddj-sb (`fader_cap`), pioneer-dj-ddj-sb2 (`fader_cap`), pioneer-dj-ddj-sr2 (`fader_cap`), pioneer-dj-ddj-wego4 (`fader_cap`) |
 | DCV1034 | TEMPO slider cap | pioneer-dj-ddj-rb (`tempo_cap`), pioneer-dj-ddj-sb (`tempo_cap`), pioneer-dj-ddj-sb2 (`tempo_cap`), pioneer-dj-ddj-sb3 (`tempo_cap`), pioneer-dj-ddj-wego4 (`tempo_cap`) |
 | DEA1084 | BEAT FX display | pioneer-dj-ddj-1000 (`fx_display`), pioneer-dj-ddj-1000srt (`fx_display`), pioneer-dj-ddj-800 (`fx_display`) |
+| DEB2005 | Performance pad | pioneer-dj-ddj-rz (`pad`), pioneer-dj-ddj-rzx (`pad`), pioneer-dj-ddj-sz (`pad`), pioneer-dj-ddj-sz2 (`pad`) |
 | DEB2035 | Performance pad | pioneer-dj-ddj-800 (`pad`), pioneer-dj-ddj-rr (`pad`), pioneer-dj-ddj-sr2 (`pad`) |
 | DEB2059 | Performance pad | pioneer-dj-ddj-1000 (`pad`), pioneer-dj-ddj-1000srt (`pad`) |
 | DEC2920 | Black washer under the nut | pioneer-dj-toraiz-as-1 (`jack_washer`), pioneer-rmx-1000 (`jack_washer`) |
 | DEC3177 | Pad under the foot (cushion) | pioneer-dj-cdj-850 (`foot_pad`), pioneer-dj-djm-s9 (`foot_cushion`), pioneer-dj-toraiz-sp-16 (`foot`) |
 | DEC3534 | Foot pad | pioneer-dj-ddj-1000 (`foot`), pioneer-dj-ddj-1000srt (`foot`) |
+| DEC3557 | Foot, oblong rubber pad | pioneer-dj-ddj-rz (`foot`), pioneer-dj-ddj-sz (`foot`), pioneer-dj-ddj-sz2 (`foot`) |
 | DEC3662 | Touch slider film with eight lit windows | pioneer-dj-toraiz-as-1 (`slider_film`), pioneer-dj-toraiz-sp-16 (`strip_film`) |
 | DEC3674 | NEEDLE SEARCH touch strip | pioneer-dj-ddj-rr (`needle_strip`), pioneer-dj-ddj-sr2 (`needle_strip`) |
 | DEH1042 | Jog wheel: metal plate | pioneer-dj-ddj-rb (`jog_plate`), pioneer-dj-ddj-sb (`jog_plate`), pioneer-dj-ddj-sb2 (`jog_plate`) |
-| DKB1093 | XLR output (MASTER 1) | pioneer-dj-ddj-1000 (`xlr_male`), pioneer-dj-ddj-1000srt (`xlr_male`), pioneer-dj-ddj-800 (`xlr_male`), pioneer-dj-ddj-rr (`xlr_out`), pioneer-dj-ddj-sz2 (`xlr_out`), pioneer-dj-djm-s3 (`xlr`), pioneer-dj-djm-s9 (`xlr_out`) |
+| DKB1093 | XLR output (MASTER 1) | pioneer-dj-ddj-1000 (`xlr_male`), pioneer-dj-ddj-1000srt (`xlr_male`), pioneer-dj-ddj-800 (`xlr_male`), pioneer-dj-ddj-rr (`xlr_out`), pioneer-dj-ddj-rz (`xlr_out`), pioneer-dj-ddj-rzx (`xlr_out`), pioneer-dj-ddj-sz (`xlr_out`), pioneer-dj-ddj-sz2 (`xlr_out`), pioneer-dj-djm-s3 (`xlr`), pioneer-dj-djm-s9 (`xlr_out`) |
 | DKB1102 | Phono socket, right | pioneer-dj-cdj-2000 (`rca_red`), pioneer-dj-cdj-2000 (`rca_white`), pioneer-dj-cdj-2000nxs (`rca_red`), pioneer-dj-cdj-2000nxs (`rca_white`) |
-| DKB1108 | Combo socket XLR / 6.35 mm | pioneer-dj-ddj-sz2 (`combo`), pioneer-dj-djm-s9 (`combo_in`) |
-| DKB1112 | RCA socket | pioneer-dj-ddj-sz2 (`rca`), pioneer-dj-djm-s9 (`rca_white`), pioneer-dj-djm-s9 (`rca_red`) |
+| DKB1108 | Combo socket XLR / 6.35 mm | pioneer-dj-ddj-rz (`combo`), pioneer-dj-ddj-rzx (`combo`), pioneer-dj-ddj-sz (`combo`), pioneer-dj-ddj-sz2 (`combo`), pioneer-dj-djm-s9 (`combo_in`) |
+| DKB1112 | RCA socket, white | pioneer-dj-ddj-rz (`rca`), pioneer-dj-ddj-rz (`rca_red`), pioneer-dj-ddj-rzx (`rca`), pioneer-dj-ddj-rzx (`rca_red`), pioneer-dj-ddj-sz (`rca`), pioneer-dj-ddj-sz (`rca_red`), pioneer-dj-ddj-sz2 (`rca`), pioneer-dj-djm-s9 (`rca_white`), pioneer-dj-djm-s9 (`rca_red`), pioneer-dj-xdj-aero (`rca`), pioneer-dj-xdj-aero (`rca_red`) |
+| DKB1119 | RCA socket, white | pioneer-dj-ddj-rz (`rca`), pioneer-dj-ddj-rz (`rca_red`), pioneer-dj-ddj-rzx (`rca`), pioneer-dj-ddj-rzx (`rca_red`), pioneer-dj-ddj-sz (`rca`), pioneer-dj-ddj-sz (`rca_red`), pioneer-dj-ddj-sz2 (`rca`), pioneer-dj-xdj-aero (`rca`), pioneer-dj-xdj-aero (`rca_red`) |
 | DKB1120 | RCA socket, left (white) | pioneer-dj-ddj-rr (`rca_white`), pioneer-dj-ddj-rr (`rca_red`), pioneer-dj-djm-s9 (`rca_white`), pioneer-dj-djm-s9 (`rca_red`) |
 | DKE1015 | SIGNAL GND screw | pioneer-dj-ddj-1000 (`ground_terminal`), pioneer-dj-ddj-1000srt (`ground_terminal`), pioneer-dj-ddj-800 (`ground_terminal`), pioneer-dj-ddj-rr (`gnd_terminal`), pioneer-dj-ddj-sr2 (`earth_terminal`) |
-| DKN1237 | USB type B socket | pioneer-dj-ddj-1000 (`usb_b`), pioneer-dj-ddj-1000srt (`usb_b`), pioneer-dj-ddj-800 (`usb_b`), pioneer-dj-ddj-rb (`usb_b`), pioneer-dj-ddj-rr (`usb_b`), pioneer-dj-ddj-sb (`usb_b`), pioneer-dj-ddj-sb2 (`usb_b`), pioneer-dj-ddj-sb3 (`usb_b`), pioneer-dj-ddj-sz2 (`usb_b`), pioneer-dj-ddj-wego4 (`usb_b`), pioneer-dj-djm-s3 (`usb_b`), pioneer-dj-djm-s9 (`usb_b`), pioneer-dj-toraiz-as-1 (`usb_b`), pioneer-dj-toraiz-sp-16 (`usb_b`), pioneer-rmx-1000 (`usb_b`), pioneer-rmx-500 (`usb_b`) |
+| DKN1237 | USB type B socket | pioneer-dj-ddj-1000 (`usb_b`), pioneer-dj-ddj-1000srt (`usb_b`), pioneer-dj-ddj-800 (`usb_b`), pioneer-dj-ddj-rb (`usb_b`), pioneer-dj-ddj-rr (`usb_b`), pioneer-dj-ddj-rz (`usb_b`), pioneer-dj-ddj-rzx (`usb_b`), pioneer-dj-ddj-sb (`usb_b`), pioneer-dj-ddj-sb2 (`usb_b`), pioneer-dj-ddj-sb3 (`usb_b`), pioneer-dj-ddj-sz (`usb_b`), pioneer-dj-ddj-sz2 (`usb_b`), pioneer-dj-ddj-wego4 (`usb_b`), pioneer-dj-djm-s3 (`usb_b`), pioneer-dj-djm-s9 (`usb_b`), pioneer-dj-toraiz-as-1 (`usb_b`), pioneer-dj-toraiz-sp-16 (`usb_b`), pioneer-dj-xdj-aero (`usb_b`), pioneer-rmx-1000 (`usb_b`), pioneer-rmx-500 (`usb_b`) |
 | DKN1523 | DC input socket | pioneer-dj-toraiz-as-1 (`dc_in`), pioneer-rmx-1000 (`dc_jack`), pioneer-rmx-500 (`dc_in`) |
-| DKN1622 | 6.35 mm headphone jack | pioneer-dj-ddj-1000 (`phones_63`), pioneer-dj-ddj-1000srt (`phones_63`), pioneer-dj-ddj-rr (`phones_635`), pioneer-dj-ddj-sz2 (`jack_phones`), pioneer-dj-ddj-wego4 (`jack_635`), pioneer-dj-djm-s9 (`jack_phones_635`), pioneer-dj-djm-s9 (`jack_booth`), pioneer-dj-toraiz-sp-16 (`jack`), pioneer-rmx-500 (`phones`) |
+| DKN1622 | 6.35 mm headphone jack | pioneer-dj-ddj-1000 (`phones_63`), pioneer-dj-ddj-1000srt (`phones_63`), pioneer-dj-ddj-rr (`phones_635`), pioneer-dj-ddj-rz (`jack_phones`), pioneer-dj-ddj-rzx (`jack_phones`), pioneer-dj-ddj-sz (`jack_phones`), pioneer-dj-ddj-sz2 (`jack_phones`), pioneer-dj-ddj-wego4 (`jack_635`), pioneer-dj-djm-s9 (`jack_phones_635`), pioneer-dj-djm-s9 (`jack_booth`), pioneer-dj-toraiz-sp-16 (`jack`), pioneer-rmx-500 (`phones`) |
 | DKN1649 | DC IN socket | pioneer-dj-ddj-1000 (`dc_in`), pioneer-dj-ddj-800 (`dc_in`), pioneer-dj-ddj-rr (`dc_jack`), pioneer-dj-ddj-wego4 (`dc_in`), pioneer-dj-djm-s3 (`dc_in`), pioneer-dj-toraiz-sp-16 (`dc_in`) |
-| DKN1653 | 6.35 mm jack with hexagon nut (MIC, BOOTH) | pioneer-dj-ddj-rr (`jack_635`), pioneer-dj-ddj-sz2 (`jack_635`), pioneer-dj-djm-s3 (`mic_jack`), pioneer-dj-djm-s3 (`phones_635`), pioneer-dj-toraiz-as-1 (`jack`) |
+| DKN1653 | 6.35 mm jack with hexagon nut (MIC, BOOTH) | pioneer-dj-ddj-rr (`jack_635`), pioneer-dj-ddj-rz (`jack_635`), pioneer-dj-ddj-rzx (`jack_635`), pioneer-dj-ddj-sz (`jack_635`), pioneer-dj-ddj-sz2 (`jack_635`), pioneer-dj-djm-s3 (`mic_jack`), pioneer-dj-djm-s3 (`phones_635`), pioneer-dj-toraiz-as-1 (`jack`), pioneer-dj-xdj-aero (`jack_635`) |
+| DKP3985 | Mains inlet | pioneer-dj-ddj-rz (`iec`), pioneer-dj-ddj-rzx (`iec`), pioneer-dj-ddj-sz (`iec`), pioneer-dj-ddj-sz2 (`iec`) |
+| DNA1425 | Bottom plate, steel | pioneer-ddj-s1 (`bottom_plate`), pioneer-ddj-t1 (`bottom_plate`) |
 | DNH3137 | Jog wheel: rim | pioneer-dj-ddj-rb (`jog_rim`), pioneer-dj-ddj-sb (`jog_rim`), pioneer-dj-ddj-sb2 (`jog_rim`) |
 | DNK3958 | Guard ring of the eject key | pioneer-dj-cdj-2000 (`eject_guard`), pioneer-dj-cdj-2000nxs (`eject_guard`) |
 | DNK3958 (est) | Guard ring of the eject key | pioneer-dj-cdj-900nxs (`eject_guard`), pioneer-dj-cdj-tour1 (`eject_guard`) |
 | DNK4068 | Jog dial ring with finger dimples | pioneer-dj-cdj-2000 (`jog_ring`), pioneer-dj-ddj-1000 (`jog_rim`), pioneer-dj-ddj-1000srt (`jog_rim`), pioneer-dj-xdj-1000 (`jog_ring`) |
+| DNK4068 (Jog B) | Jog dial ring with finger dimples | pioneer-dj-cdj-tour1 (`jog_ring`), pioneer-dj-ddj-rzx (`jog_ring`) |
 | DNK4068 (jog B) | Jog dial ring with finger dimples | pioneer-dj-cdj-850 (`jog_ring`), pioneer-dj-cdj-900nxs (`jog_ring`) |
 | DNK4534 | Guard round the power button | pioneer-dj-djm-s9 (`power_guard`), pioneer-dj-toraiz-as-1 (`guard`) |
 | DNK4999 | Cover of the top USB socket | pioneer-dj-cdj-2000 (`usb_cover`), pioneer-dj-cdj-850 (`usb_cover`) |
@@ -622,19 +683,30 @@ The maker's part number is the same, so model the piece once.
 | DNK5318 | Media lamp | pioneer-dj-cdj-2000 (`led_media`), pioneer-dj-cdj-2000 (`led_media_sd`), pioneer-dj-cdj-2000nxs (`led_media`), pioneer-dj-cdj-2000nxs (`led_media_sd`), pioneer-dj-cdj-900nxs (`led_usb`), pioneer-dj-cdj-900nxs (`led_slip`) |
 | DNK5322 | Lens ring round the browse dial | pioneer-dj-cdj-2000 (`browse_ring`), pioneer-dj-cdj-2000nxs (`browse_ring`) |
 | DNK5328 | Lamp over the disc slot | pioneer-dj-cdj-2000 (`lens_front`), pioneer-dj-cdj-2000nxs (`lens_front`) |
-| DNK5344 (cap) | DIRECTION FWD / REV lever | pioneer-dj-cdj-2000 (`lever_direction`), pioneer-dj-cdj-2000nxs (`lever_direction`), pioneer-dj-cdj-tour1 (`lever_direction`) |
+| DNK5344 (cap) | DIRECTION FWD / REV lever | pioneer-dj-cdj-2000 (`lever_direction`), pioneer-dj-cdj-2000nxs (`lever_direction`), pioneer-dj-cdj-tour1 (`lever_direction`), pioneer-dj-ddj-rzx (`lever_direction`) |
 | DNK5357 (jog dial A) | Jog dial ring with finger dimples | pioneer-dj-cdj-850 (`jog_ring`), pioneer-dj-cdj-900nxs (`jog_ring`) |
+| DNK5860 | Jog wheel dial with 20 finger dents and light ring | pioneer-ddj-s1 (`jog_dial`), pioneer-ddj-t1 (`jog_dial`) |
+| DNK5861 (dial A and B) | Jog wheel dial with 20 finger dents and light ring | pioneer-ddj-s1 (`jog_dial`), pioneer-ddj-t1 (`jog_dial`) |
+| DNK5864 | Foot, left | pioneer-ddj-s1 (`foot_left`), pioneer-ddj-s1 (`foot_right`), pioneer-ddj-t1 (`foot_left`), pioneer-ddj-t1 (`foot_right`) |
+| DNK5876 | TEMPO slider cap, metal | pioneer-ddj-s1 (`tempo_cap`), pioneer-ddj-t1 (`tempo_cap`) |
+| DNK5928 | Cord hook | pioneer-ddj-s1 (`cord_hook`), pioneer-ddj-t1 (`cord_hook`) |
+| DNK5930 | Upper shell: end cheeks and the upper half of the walls; one piece with the control panel at the maker | pioneer-ddj-s1 (`upper_shell`), pioneer-ddj-s1 (`top_cover`), pioneer-ddj-s1 (`key_frame`), pioneer-ddj-s1 (`shift_frame`), pioneer-ddj-t1 (`shift_frame`) |
+| DNK5945 (ring lens) | Jog wheel dial with 20 finger dents and light ring | pioneer-ddj-s1 (`jog_dial`), pioneer-ddj-t1 (`jog_dial`) |
 | DNK5981 | Tempo slider cap | pioneer-dj-cdj-2000nxs (`tempo_cap`), pioneer-dj-cdj-900nxs (`tempo_cap`), pioneer-dj-ddj-1000 (`tempo_cap`), pioneer-dj-ddj-800 (`tempo_cap`), pioneer-dj-xdj-1000 (`tempo_cap`) |
 | DNK6009 | Channel fader cap | pioneer-dj-ddj-1000 (`channel_cap`), pioneer-dj-ddj-1000srt (`channel_cap`), pioneer-dj-ddj-800 (`channel_cap`), pioneer-dj-ddj-rb (`fader_cap`), pioneer-dj-ddj-rr (`fader_cap`), pioneer-dj-ddj-rr (`crossfader_cap`), pioneer-dj-ddj-sb (`fader_cap`), pioneer-dj-ddj-sb2 (`fader_cap`), pioneer-dj-ddj-sb3 (`fader_cap`), pioneer-dj-ddj-sr2 (`fader_cap`), pioneer-dj-ddj-sr2 (`crossfader_cap`) |
 | DNK6041 | Cover of the top USB socket | pioneer-dj-cdj-2000nxs (`usb_cover`), pioneer-dj-cdj-900nxs (`usb_cover`) |
 | DNK6084 | Cord hook | pioneer-dj-ddj-rr (`cord_hook`), pioneer-dj-ddj-sr2 (`cord_hook`) |
+| DNK6272 | Jog wheel rim with 24 finger hollows | pioneer-dj-ddj-rz (`jog_rim`), pioneer-dj-ddj-sz (`jog_rim`), pioneer-dj-ddj-sz2 (`jog_rim`) |
+| DNK6312 | Dished ring round the browse dial | pioneer-dj-ddj-rz (`browse_ring`), pioneer-dj-ddj-rzx (`browse_ring`), pioneer-dj-ddj-sz (`browse_ring`), pioneer-dj-ddj-sz2 (`browse_ring`) |
 | DNK6440 | Crossfader cap | pioneer-dj-ddj-1000 (`crossfader_cap`), pioneer-dj-ddj-1000srt (`crossfader_cap`), pioneer-dj-ddj-800 (`crossfader_cap`) |
+| DNK6475 | Bottom chassis (lower tray) | pioneer-dj-ddj-rz (`bottom_tray`), pioneer-dj-ddj-sz (`bottom_tray`), pioneer-dj-ddj-sz2 (`bottom_tray`) |
 | DNK6497 | Door over the USB socket | pioneer-dj-toraiz-sp-16 (`usb_door`), pioneer-dj-xdj-rr (`usb_door`) |
 | DNK6530 | TEMPO slider cap | pioneer-dj-ddj-rb (`tempo_cap`), pioneer-dj-ddj-sb2 (`tempo_cap`) |
 | DNK6616 | Jog wheel, dark dish and light ring | pioneer-dj-ddj-rr (`jog_hub`), pioneer-dj-ddj-sr2 (`jog_hub`) |
 | DNK6619 | Bright ring round the jog wheel | pioneer-dj-ddj-rr (`jog_ring`), pioneer-dj-ddj-sr2 (`jog_ring`) |
 | DNK6629 | Tempo slider cap | pioneer-dj-ddj-rr (`tempo_cap`), pioneer-dj-ddj-sr2 (`tempo_cap`) |
-| DNK6682 | Tempo slider cap | pioneer-dj-ddj-1000srt (`tempo_cap`), pioneer-dj-ddj-sz2 (`tempo_cap`) |
+| DNK6681 | Upper case (control panel moulding) | pioneer-dj-ddj-rz (`upper_case`), pioneer-dj-ddj-sz (`upper_case`), pioneer-dj-ddj-sz2 (`upper_case`) |
+| DNK6682 | Tempo slider cap | pioneer-dj-ddj-1000srt (`tempo_cap`), pioneer-dj-ddj-rz (`tempo_cap`), pioneer-dj-ddj-rzx (`tempo_cap`), pioneer-dj-ddj-sz (`tempo_cap`), pioneer-dj-ddj-sz2 (`tempo_cap`) |
 | DNK6747 | Bottom case | pioneer-dj-ddj-1000 (`bottom_case`), pioneer-dj-ddj-1000srt (`bottom_case`) |
 | DNK6755 | Cable hook | pioneer-dj-ddj-1000 (`cord_hook`), pioneer-dj-ddj-1000srt (`cord_hook`), pioneer-dj-ddj-800 (`cable_hook`) |
 | DSG1079 | HOT CUE mode key | pioneer-dj-ddj-rr (`key_mode_hot_cue`), pioneer-dj-djm-s3 (`key_cue`), pioneer-dj-djm-s3 (`key_filter`) |
@@ -643,6 +715,7 @@ The maker's part number is the same, so model the piece once.
 | DWX3569 | RCA socket, left channel | pioneer-dj-ddj-sb (`rca_white`), pioneer-dj-ddj-sb (`rca_red`), pioneer-dj-ddj-sb (`usb_b`), pioneer-dj-ddj-sb2 (`rca_white`), pioneer-dj-ddj-sb2 (`rca_red`), pioneer-dj-ddj-sb2 (`usb_b`) |
 | DWX4141 | Jog display | pioneer-dj-ddj-1000 (`jog_display`), pioneer-dj-ddj-1000srt (`jog_display`) |
 | DXA2159 | Jog wheel, clear edge ring | pioneer-dj-ddj-1000 (`jog_body`), pioneer-dj-ddj-1000srt (`jog_body`) |
+| DXA2159 (dial A) | Jog plate | pioneer-dj-cdj-tour1 (`jog_plate`), pioneer-dj-ddj-rzx (`jog_light`) |
 | DXB2057 | Rubber foot (insulator) | pioneer-dj-cdj-2000 (`foot`), pioneer-dj-cdj-2000nxs (`foot`) |
 | E6509078 | Medium knob (channel LEVEL, MASTER) | omnitronic-trm-202-mk3 (`knob_medium`), omnitronic-trm-402 (`knob_medium`), omnitronic-trm-422 (`knob_medium`) |
 | E6509488 | Small knob (HIGH, LOW, MIC, BOOTH, MIX, LEVEL) | omnitronic-trm-202-mk3 (`knob_small`), omnitronic-trm-402 (`knob_small`), omnitronic-trm-422 (`knob_small`) |
@@ -656,7 +729,7 @@ The maker's part number is the same, so model the piece once.
 | OTFSR5K | Touch surface of the strip search | numark-ns6 (`strip_pad`), numark-ns7 (`strip_sensor`), numark-ns7ii (`touch_strip`) |
 | OTUMOH9522MD-T | Touch screen glass | denon-dj-prime-go (`screen_glass`), denon-dj-prime-go (`lcd`), denon-dj-sc5000m-prime (`glass`), denon-dj-sc5000m-prime (`lcd`), numark-mixstream-pro-go (`screen_glass`), numark-mixstream-pro-go (`screen`) |
 | OTUMOH9522MD-T (touch and display assembly) | Touch glass with black border | numark-mixstream-pro (`screen_glass`), numark-mixstream-pro-go (`screen_glass`) |
-| PMB30P080FTB | Screw of a leg, M3 x 8 | pioneer-ddj-ergo (`leg_screw`), pioneer-ddj-s1 (`foot_screw`) |
+| PMB30P080FTB | Screw of a leg, M3 x 8 | pioneer-ddj-ergo (`leg_screw`), pioneer-ddj-s1 (`foot_screw`), pioneer-ddj-t1 (`foot_screw`) |
 | PMH30P100FTB | Screw beside the MIDI sockets | pioneer-dj-toraiz-as-1 (`screw_din`), pioneer-dj-toraiz-sp-16 (`screw_midi`) |
 | PPZ30P080FTB | Black screw of the RCA, XLR, combo and USB sockets | pioneer-dj-ddj-800 (`screw_socket`), pioneer-dj-ddj-rr (`screw_hook`), pioneer-dj-djm-s9 (`rear_screw_small`) |
 | PT0710620801 | Large scroll knob | numark-ns6 (`knob_scroll`), numark-ns7 (`knob_scroll`), numark-ns7ii (`knob_scroll`) |
@@ -692,10 +765,12 @@ The maker's part number is the same, so model the piece once.
 | TWPT11106502 | Knob of GAIN, HIGH, MID, LOW and FX 1 to 3 | numark-ns6ii (`knob_eq`), numark-ns7ii (`knob_eq`), numark-nv (`knob`), numark-nv-ii (`knob`) |
 | TWPT11106504 | Knob of GAIN, HIGH, MID, LOW and FX 1 to 3 | numark-ns6ii (`knob_eq`), numark-ns6ii (`knob_beat`), numark-ns7ii (`knob_fx`), numark-nv (`fx_knob`), numark-nv (`beat_knob`), numark-nv-ii (`fx_knob`), numark-nv-ii (`beat_knob`) |
 | TWPT11106688 | Black knob with black flange (LOW, HIGH, AMOUNT, ZONE, BOOTH) | denon-dj-prime-4-g2 (`knob_black`), denon-dj-x1800-prime (`knob_large`) |
-| VEB1349 | Rubber pad under a leg | pioneer-ddj-ergo (`leg_rubber`), pioneer-ddj-s1 (`foot_rubber`), pioneer-dj-ddj-rb (`foot`), pioneer-dj-ddj-rr (`foot`), pioneer-dj-ddj-sb2 (`foot`), pioneer-dj-ddj-sr2 (`foot`), pioneer-dj-toraiz-as-1 (`foot`), pioneer-dj-xdj-rx2 (`stud`), pioneer-rmx-1000 (`foot`), pioneer-rmx-500 (`foot`) |
+| VEB1349 | Rubber pad under a leg | pioneer-ddj-ergo (`leg_rubber`), pioneer-ddj-s1 (`foot_rubber`), pioneer-ddj-t1 (`foot_rubber`), pioneer-dj-ddj-rb (`foot`), pioneer-dj-ddj-rr (`foot`), pioneer-dj-ddj-sb2 (`foot`), pioneer-dj-ddj-sr2 (`foot`), pioneer-dj-toraiz-as-1 (`foot`), pioneer-dj-xdj-rx2 (`stud`), pioneer-rmx-1000 (`foot`), pioneer-rmx-500 (`foot`) |
 | VRS10304525 | Fader cap (pitch, channel, crossfader) | numark-mixtrack-pro-3 (`fader_cap`), numark-mixtrack-pro-ii (`fader_cap`) |
 | VRS10310013 | Dust lips under the pitch slot | numark-ns6 (`slot_pitch`), numark-ns6ii (`pitch_cap`), numark-ns7 (`shield_pitch`) |
 | VRS50304524 | Channel fader cap | denon-dj-x1800-prime (`cap_channel`), numark-ns6 (`slot_mixer`), numark-ns6ii (`fader_cap`) |
-| XKN3017 | 3.5 mm headphone jack | pioneer-dj-ddj-1000 (`phones_35`), pioneer-dj-ddj-1000srt (`phones_35`), pioneer-dj-ddj-800 (`phones_35`), pioneer-dj-ddj-rb (`jack_35`), pioneer-dj-ddj-rr (`phones_35`), pioneer-dj-ddj-sz2 (`jack_35`), pioneer-dj-ddj-wego4 (`jack_35`), pioneer-dj-djm-s9 (`jack_phones_35`) |
+| XKN3017 | 3.5 mm headphone jack | pioneer-dj-ddj-1000 (`phones_35`), pioneer-dj-ddj-1000srt (`phones_35`), pioneer-dj-ddj-800 (`phones_35`), pioneer-dj-ddj-rb (`jack_35`), pioneer-dj-ddj-rr (`phones_35`), pioneer-dj-ddj-rz (`jack_35`), pioneer-dj-ddj-rzx (`jack_35`), pioneer-dj-ddj-sz (`jack_35`), pioneer-dj-ddj-sz2 (`jack_35`), pioneer-dj-ddj-wego4 (`jack_35`), pioneer-dj-djm-s9 (`jack_phones_35`), pioneer-dj-xdj-aero (`jack_35`) |
+| board P (ACIN assembly DWX3158) | AC inlet, two pins (IEC C8) | pioneer-dj-cdj-350 (`ac_inlet`), pioneer-dj-cdj-850 (`ac_inlet`) |
 | on the control DCS1111 | MIC LEVEL knob | pioneer-dj-ddj-rb (`mic_level_knob`), pioneer-dj-ddj-sb (`mic_level_knob`), pioneer-dj-ddj-sb2 (`mic_level_knob`) |
+| ring DNK6473 | CAPTURE key | pioneer-dj-ddj-rz (`key_slot`), pioneer-dj-ddj-rzx (`key_slot`), pioneer-dj-ddj-sz2 (`key_slot`) |
 | see service manual p.10 | USB A socket | denon-dj-dn-x1600 (`usb_a`), denon-dj-dn-x1700 (`usb_a`) |
