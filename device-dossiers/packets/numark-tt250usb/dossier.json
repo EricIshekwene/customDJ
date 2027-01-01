@@ -1,0 +1,2121 @@
+{
+ "schema_version": "1.2",
+ "id": "numark-tt250usb",
+ "generated": "2027-01-01",
+ "identity": {
+  "brand": "Numark",
+  "model": "TT250USB",
+  "maker": "inMusic Brands (Numark)",
+  "category": "turntable",
+  "decks": 1,
+  "mixer_channels": 0,
+  "year_released": {"v": 2015.0, "c": "pub", "src": "T_DT", "how": "shown August 2015"},
+  "status": "discontinued",
+  "naming": "Show as \"in the style of a direct drive DJ turntable\"; never as the maker's product"
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "h is above the top face; z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 450.0, "c": "pub", "src": "T23"},
+   "depth_mm": {"v": 352.0, "c": "pub", "src": "T23"},
+   "height_mm": {"v": 152.0, "c": "pub", "src": "T23", "how": "with the closed dust cover"},
+   "weight_kg": {"v": 7.5, "c": "pub", "src": "T23"}
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 450.0, "c": "pub", "src": "T23"},
+   "top_face_depth_mm": {"v": 352.0, "c": "pub", "src": "T23"},
+   "top_face_above_desk_mm": {
+    "v": 83.0,
+    "c": "photo",
+    "src": "B01+B11T+B13+T_DJ",
+    "tol": 0.8,
+    "how": "four solved photos: bottom of the feet 83.05 below the top face, misfit 1 mm or less at 14 places"
+   },
+   "body_bottom_above_desk_mm": {"v": 28.1, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "solved cameras of four photos"},
+   "overall_height_without_cover_mm": {"v": 135.3, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "screw on the arm bracket, 52.3 above the top face"}
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "nearly sharp corners in the photos"}},
+  "feet": {
+   "height_mm": {"v": 28.1, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "lower edge of the case, 54.9 below the top face"},
+   "count": 4,
+   "dia_mm": 52.0,
+   "diameter_mm": 52.0,
+   "centres_mm": [{"x": 29.1, "y": 29.1}, {"x": 420.9, "y": 29.1}, {"x": 29.1, "y": 322.9}, {"x": 420.9, "y": 322.9}],
+   "shape": "ring with a ribbed lower half under a round sleeve"
+  },
+  "engine": {
+   "body_color": "#2b2c2f",
+   "face_color": "#2b2c2f",
+   "top_color": "#2b2c2f",
+   "legend_color": "#dededf",
+   "legend_dim_color": "#8e8e8e",
+   "top_roughness": 0.5,
+   "top_metalness": 0.3
+  }
+ },
+ "materials": [
+  {"part": "top plate", "material": "steel sheet (est)", "finish": "dark grey metallic paint, satin", "color": "#2b2c2f", "src": "B13"},
+  {"part": "case", "material": "ABS (est)", "finish": "dark grey, very fine grain", "color": "#27282b", "src": "B03"},
+  {"part": "platter", "material": "die-cast aluminium", "finish": "turned rim, strobe dots on black", "color": "#b9b9bb", "src": "B01"}
+ ],
+ "specs": {
+  "drive": "direct drive",
+  "speeds": "33 1/3 and 45 rpm",
+  "tempo_range_pct": "+-10",
+  "platter_mm": 332,
+  "platter_weight_g": 740,
+  "tonearm": "static balance, S-shaped",
+  "effective_length_mm": 230,
+  "overhang_mm": 15.2,
+  "offset_angle_deg": 22,
+  "power": "115/230 V, 15 W, cable attached"
+ },
+ "io": [
+  {"panel": "rear", "what": "USB type B", "count": 1},
+  {"panel": "rear", "what": "REMOTE START/STOP, 3.5 mm", "count": 1},
+  {"panel": "rear", "what": "fixed mains cable", "count": 1},
+  {"panel": "rear", "what": "fixed audio cable, 2 RCA plugs, ground wire", "count": 1},
+  {"panel": "below the platter", "what": "voltage selector", "count": 1}
+ ],
+ "top_panel": {
+  "size_mm": [450.0, 352.0],
+  "controls": [
+   {
+    "id": "deck.platter",
+    "part": "platter",
+    "section": "deck",
+    "surface": "top",
+    "type": "turntable_platter",
+    "name": "Platter",
+    "x": 178.5,
+    "y": 174.9,
+    "dia": 332.0,
+    "h": 12.5,
+    "dot_color": "#dcdcde",
+    "z_base": 83.47,
+    "rim": {"bottom_r": 166.0, "bottom_h": 0.47, "lip_r": 165.4, "cone_bottom_h": 3.17, "cone_top_r": 150.65, "cone_top_h": 10.88, "chamfer_top_r": 147.5, "top_h": 12.97},
+    "strobe": {
+     "rows": [
+      {"r_top_view": 152.148, "count": 180, "dot_mm": 2.5, "first_deg": 0.0, "reads": "33 at 50 Hz"},
+      {"r_top_view": 155.475, "count": 133, "dot_mm": 3.3, "first_deg": 0.434, "reads": "45 at 50 Hz"},
+      {"r_top_view": 158.804, "count": 216, "dot_mm": 2.5, "first_deg": 0.0, "reads": "33 at 60 Hz"},
+      {"r_top_view": 162.132, "count": 160, "dot_mm": 3.3, "first_deg": 0.0, "reads": "45 at 60 Hz"}
+     ],
+     "rise_mm": 0.4,
+     "lit": "from the power knob"
+    },
+    "slipmat": {"dia": 295.0, "top_h": 14.57, "thickness": 1.6, "ring_r": 136.8, "ring_w": 0, "color": "#232324"},
+    "manual_ref": "platter",
+    "motion": {"kind": "rotate", "axis": "z", "rpm": [33.333, 45]},
+    "conf": {"pos": "drw", "size": "pub", "h": "photo", "tol_mm": {"pos": 0.2, "h": 0.4}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.spindle",
+    "part": "spindle",
+    "section": "deck",
+    "surface": "top",
+    "type": "spindle",
+    "name": "Centre spindle",
+    "x": 178.5,
+    "y": 174.9,
+    "dia": 7.2,
+    "h": 12.4,
+    "z_base": 97.57,
+    "profile_rz": [[0, 0], [3.6, 0], [3.6, 7.0], [3.2, 7.6], [1.1, 11.6], [0.6, 12.2], [0, 12.4]],
+    "conf": {"pos": "drw", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.5}},
+    "src": "T4"
+   },
+   {
+    "id": "pitch.zero_light",
+    "part": "zero_light",
+    "section": "pitch",
+    "surface": "top",
+    "type": "led",
+    "name": "Zero light",
+    "x": 389.6,
+    "y": 233.0,
+    "w": 5.5,
+    "d": 2.5,
+    "h": 0.1,
+    "style": "bar",
+    "light": "#7fe04a",
+    "h_seat": -4.8,
+    "light_color": "#7fe04a",
+    "manual_ref": "14 zero light",
+    "z_base": 78.2,
+    "base_z": -4.8,
+    "conf": {"pos": "drw", "size": "drw", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.3, "h": 0.1}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.power",
+    "part": "power_button",
+    "section": "deck",
+    "surface": "top",
+    "type": "button",
+    "name": "POWER",
+    "x": 22.0,
+    "y": 77.0,
+    "dia": 17.5,
+    "h": 2.2,
+    "style": "round",
+    "h_seat": -3.0,
+    "manual_ref": "6 power",
+    "motion": {"kind": "press", "travel_mm": 2.0},
+    "z_base": 80.0,
+    "base_z": -3.0,
+    "conf": {"pos": "drw", "size": "drw", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 1}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.strobe_light",
+    "part": "strobe_tower",
+    "section": "deck",
+    "surface": "top",
+    "type": "lamp",
+    "name": "Strobe light",
+    "x": 32.5,
+    "y": 291.9,
+    "dia": 28.0,
+    "h": 15.5,
+    "style": "strobe",
+    "manual_ref": "11 strobe light",
+    "light_color": "#ff3040",
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 1}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.start_stop",
+    "part": "start_cap",
+    "section": "deck",
+    "surface": "top",
+    "type": "button",
+    "name": "START/STOP",
+    "x": 29.5,
+    "y": 327.4,
+    "w": 28.0,
+    "d": 22.0,
+    "h": 1.6,
+    "style": "flat",
+    "cap_text": "START/STOP",
+    "manual_ref": "12 start/stop",
+    "motion": {"kind": "press", "travel_mm": 1.0},
+    "photo_color": "#c6c6c9",
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.8}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.speed_33",
+    "part": "speed_key",
+    "section": "deck",
+    "surface": "top",
+    "type": "button",
+    "name": "Speed 33",
+    "x": 61.1,
+    "y": 335.4,
+    "w": 18.5,
+    "d": 6.0,
+    "h": 0.9,
+    "style": "flat",
+    "cap_text": "33",
+    "manual_ref": "10 speed",
+    "motion": {"kind": "press", "travel_mm": 0.8},
+    "photo_color": "#c6c6c9",
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.6}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.speed_33_lamp",
+    "part": "speed_lamp",
+    "section": "deck",
+    "surface": "top",
+    "type": "led",
+    "name": "Lamp of speed 33",
+    "x": 61.1,
+    "y": 328.6,
+    "dia": 2.0,
+    "h": 0.1,
+    "style": "round",
+    "h_seat": -0.1,
+    "light_color": "#ff3038",
+    "z_base": 82.9,
+    "base_z": -0.1,
+    "conf": {"pos": "drw", "size": "drw", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.1}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.speed_45",
+    "part": "speed_key",
+    "section": "deck",
+    "surface": "top",
+    "type": "button",
+    "name": "Speed 45",
+    "x": 81.9,
+    "y": 335.4,
+    "w": 18.5,
+    "d": 6.0,
+    "h": 0.9,
+    "style": "flat",
+    "cap_text": "45",
+    "manual_ref": "10 speed",
+    "motion": {"kind": "press", "travel_mm": 0.8},
+    "photo_color": "#c6c6c9",
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.6}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.speed_45_lamp",
+    "part": "speed_lamp",
+    "section": "deck",
+    "surface": "top",
+    "type": "led",
+    "name": "Lamp of speed 45",
+    "x": 81.9,
+    "y": 328.6,
+    "dia": 2.0,
+    "h": 0.1,
+    "style": "round",
+    "h_seat": -0.1,
+    "light_color": "#ff3038",
+    "z_base": 82.9,
+    "base_z": -0.1,
+    "conf": {"pos": "drw", "size": "drw", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.1}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.stylus_light",
+    "part": "stylus_light",
+    "section": "deck",
+    "surface": "top",
+    "type": "lamp",
+    "name": "Target light",
+    "x": 272.0,
+    "y": 333.9,
+    "dia": 10.5,
+    "h": 11.5,
+    "style": "target_light",
+    "raised": true,
+    "h_up": 11.5,
+    "manual_ref": "13 target light",
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 1}},
+    "src": "T4"
+   },
+   {
+    "id": "deck.stylus_light_switch",
+    "part": "light_switch",
+    "section": "deck",
+    "surface": "top",
+    "type": "button",
+    "name": "Target light button",
+    "x": 283.5,
+    "y": 333.9,
+    "dia": 6.0,
+    "h": 3.9,
+    "style": "round",
+    "manual_ref": "13 target light",
+    "motion": {"kind": "press", "travel_mm": 1.5},
+    "photo_color": "#c9c9cc",
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.7}},
+    "src": "T4"
+   },
+   {
+    "id": "pitch.fader",
+    "part": "tempo_cap",
+    "section": "pitch",
+    "surface": "top",
+    "type": "pitch_fader",
+    "name": "Pitch fader",
+    "x": 408.2,
+    "y": 233.0,
+    "cap": {"w": 16.0, "d": 12.5, "h": 12.5, "color": "#19191a", "finish": "black", "line": true, "line_color": "#e6e6e6"},
+    "h_seat": -4.8,
+    "slot": {"x": 408.1, "y0": 180.8, "y1": 284.2, "w": 3.0},
+    "travel_mm": 99.9,
+    "range": "+-10 %",
+    "orientation": "vertical",
+    "manual_ref": "15 pitch",
+    "z_base": 78.2,
+    "base_z": -4.8,
+    "conf": {"pos": "drw", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.8, "h": 0.8}},
+    "src": "T4"
+   },
+   {
+    "id": "pitch.bend_minus",
+    "part": "bend_key",
+    "section": "pitch",
+    "surface": "top",
+    "type": "button",
+    "name": "Pitch bend -",
+    "x": 389.6,
+    "y": 263.0,
+    "dia": 7.0,
+    "h": 1.8,
+    "style": "round",
+    "h_seat": -4.8,
+    "manual_ref": "16 pitch bend",
+    "motion": {"kind": "press", "travel_mm": 0.6},
+    "z_base": 78.2,
+    "base_z": -4.8,
+    "profile_rz": [[0, 0], [3.5, 0], [3.4, 0.6], [2.6, 1.4], [1.3, 1.75], [0, 1.8]],
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.6}},
+    "src": "T4"
+   },
+   {
+    "id": "pitch.bend_plus",
+    "part": "bend_key",
+    "section": "pitch",
+    "surface": "top",
+    "type": "button",
+    "name": "Pitch bend +",
+    "x": 389.6,
+    "y": 283.0,
+    "dia": 7.0,
+    "h": 1.8,
+    "style": "round",
+    "h_seat": -4.8,
+    "manual_ref": "16 pitch bend",
+    "motion": {"kind": "press", "travel_mm": 0.6},
+    "z_base": 78.2,
+    "base_z": -4.8,
+    "profile_rz": [[0, 0], [3.5, 0], [3.4, 0.6], [2.6, 1.4], [1.3, 1.75], [0, 1.8]],
+    "conf": {"pos": "drw", "size": "drw", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 0.6}},
+    "src": "T4"
+   },
+   {
+    "id": "tonearm.arm",
+    "section": "tonearm",
+    "type": "tonearm",
+    "name": "Tone arm (S-shaped, static balance)",
+    "x": 376.5,
+    "y": 95.0,
+    "dia": 117.0,
+    "h": 52.3,
+    "tonearm": {
+     "kind": "S-shaped, gimbal bearing, static balance, detachable headshell",
+     "pivot": {"x": 376.5, "y": 95.0},
+     "effective_length_mm": 230,
+     "overhang_mm": 15.2,
+     "offset_angle_deg": 22,
+     "pivot_to_spindle_mm": {"measured": 213.51, "published_derived": 214.8},
+     "rest_stylus": {"x": 363.81, "y": 327.85},
+     "pivot_to_stylus_line_deg": -3.12,
+     "headshell_axis_deg": -24.6,
+     "arm_axis_h_mm": 35.07,
+     "top_h_mm": 52.3,
+     "tube_dia_mm": 9.0,
+     "tube_path_rest_xy": {
+      "points": [
+       [376.5, 95.0], [375.55, 123.88], [375.25, 133.57], [375.24, 135.21], [375.29, 136.85], [375.41, 138.49], [375.59, 140.13], [375.85, 141.75], [376.17, 143.36],
+       [376.55, 144.96], [377.0, 146.54], [377.52, 148.1], [378.1, 149.64], [401.68, 208.6], [403.0, 212.34], [404.02, 216.17], [404.72, 220.07], [405.1, 224.02],
+       [405.17, 227.99], [404.91, 231.95], [404.33, 235.87], [403.44, 239.74], [402.24, 243.52], [400.74, 247.19], [389.95, 270.75]
+      ]
+     },
+     "rear_stub": {"dir_xy": [0.033, -0.999], "length_mm": 63.0, "dia_mm": 8.8},
+     "counterweight": {
+      "centre_behind_pivot_mm": 40.7,
+      "dia_mm": 29.7,
+      "length_mm": 19.6,
+      "end_cap": {"dish_dia": 23.6, "hole_dia": 8.8},
+      "pressure_ring": {"dia_mm": 30.4, "len_mm": 8.1, "scale": "0 to 3.5 g"}
+     },
+     "gimbal_yoke": {"len_mm": 42.0, "w_mm": 11.8, "bottom_h_mm": 12.37, "yaw_deg": 25.2, "top_h_mm": 52.1, "centre_offset_xy": [-13.6, -6.4]},
+     "turret": {"dia_mm": 35.7, "h_mm": 21.4},
+     "base_well": {"dia_mm": 117.0, "depth_mm": 0, "rings_dia_mm": [117.0, 87.0, 80.6, 35.7]},
+     "height_ring": {"dia_mm": 87.0, "h_mm": 10.8, "scale": "0 to 6 on the top plate", "range_mm": 6},
+     "headshell": {
+      "root_xy": [389.95, 270.75],
+      "plate_len_mm": 51.3,
+      "plate_w_mm": 20.5,
+      "plate_t_mm": 1.8,
+      "nut_dia_mm": 14.0,
+      "nut_len_mm": 14.5,
+      "finger_lift_len_mm": 21,
+      "color": "#1b1b1c"
+     },
+     "arm_rest": {"x": 375.9, "y": 147.1, "h_mm": 46.4},
+     "arm_lift": {"x": 353.4, "y": 118.2, "dia_mm": 5.3, "h_mm": 27.5}
+    },
+    "made_of": ["tonearm.scale_plate", "tonearm.base", "tonearm.turret", "tonearm.bracket", "tonearm.gimbal", "tonearm.body", "tonearm.tube", "tonearm.rear_shaft"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.4}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.balance_weight",
+    "section": "tonearm",
+    "type": "counterweight",
+    "name": "Balance weight",
+    "x": 377.84,
+    "y": 54.3,
+    "dia": 29.7,
+    "h": 50.2,
+    "part_of": "tonearm.arm",
+    "made_of": ["tonearm.counterweight"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.stylus_pressure",
+    "section": "tonearm",
+    "type": "stylus_pressure_ring",
+    "name": "Stylus pressure ring",
+    "x": 377.39,
+    "y": 68.1,
+    "dia": 30.4,
+    "h": 50.6,
+    "part_of": "tonearm.arm",
+    "made_of": ["tonearm.pressure_ring"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.headshell",
+    "section": "tonearm",
+    "type": "headshell",
+    "name": "Headshell",
+    "x": 373.3,
+    "y": 307.12,
+    "w": 20.5,
+    "d": 51.3,
+    "h": 37.7,
+    "rotation_deg": -24.6,
+    "part_of": "tonearm.arm",
+    "made_of": ["tonearm.headshell.shell", "tonearm.shell_screw_l", "tonearm.shell_screw_r", "tonearm.cartridge", "tonearm.lead_wires"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.locking_nut",
+    "section": "tonearm",
+    "type": "locking_nut",
+    "name": "Headshell lock nut",
+    "x": 387.45,
+    "y": 276.21,
+    "dia": 14.0,
+    "h": 42.4,
+    "part_of": "tonearm.arm",
+    "made_of": ["tonearm.locking_nut.nut"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.height_ring",
+    "section": "tonearm",
+    "type": "arm_height_ring",
+    "name": "Arm height ring",
+    "x": 376.5,
+    "y": 95.0,
+    "dia": 88.1,
+    "h": 10.8,
+    "made_of": ["tonearm.height_ring.ring"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.4}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.anti_skating",
+    "section": "tonearm",
+    "type": "tonearm_dial",
+    "name": "ANTI-SKATING dial",
+    "x": 416.6,
+    "y": 94.5,
+    "dia": 23.0,
+    "h": 14.8,
+    "base_z": 11.6,
+    "legend": "ANTI-SKATING, 0 to 3",
+    "made_of": ["tonearm.anti_skating.dial", "tonearm.anti_skating.housing"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.lifter_lever",
+    "section": "tonearm",
+    "type": "cue_lever",
+    "name": "Lifter lever",
+    "x": 399.5,
+    "y": 120.1,
+    "tip": {"x": 416.4, "y": 138.9},
+    "w": 5.5,
+    "d": 20.0,
+    "h": 38.8,
+    "made_of": ["tonearm.lifter_lever.lever", "tonearm.base_cover"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.arm_lifter",
+    "section": "tonearm",
+    "type": "arm_lift",
+    "name": "Arm lifter",
+    "x": 353.4,
+    "y": 118.2,
+    "dia": 5.3,
+    "h": 27.5,
+    "curve_r_mm": 37.4,
+    "made_of": ["tonearm.arm_lifter.bar", "tonearm.arm_lifter.block"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.arm_rest",
+    "section": "tonearm",
+    "type": "arm_rest",
+    "name": "Arm rest",
+    "x": 375.9,
+    "y": 147.1,
+    "dia": 9.0,
+    "h": 46.4,
+    "made_of": ["tonearm.arm_rest.rest", "tonearm.rest_housing"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   },
+   {
+    "id": "tonearm.arm_clamper",
+    "section": "tonearm",
+    "type": "arm_clamp",
+    "name": "Arm clamp",
+    "x": 374.1,
+    "y": 142.6,
+    "w": 18.7,
+    "d": 1.8,
+    "h": 42.3,
+    "part_of": "tonearm.arm_rest",
+    "made_of": ["tonearm.arm_clamp.strap"],
+    "conf": {"pos": "drw", "size": "drw", "h": "drw", "tol_mm": {"pos": 0.3}},
+    "src": "M3",
+    "surface": "top"
+   }
+  ],
+  "panels_and_prints": [
+   {"kind": "printed_text", "rect": [17.2, 58.3, 26.8, 60.8], "src": "T4", "text": "POWER", "size_mm": 2.5, "color": "#dededf"},
+   {"kind": "printed_text", "rect": [266.5, 342.0, 287.6, 344.4], "src": "T4", "text": "TARGET LIGHT", "size_mm": 2.4, "color": "#dededf"},
+   {"kind": "printed_text", "rect": [300.2, 329.6, 323.9, 336.2], "src": "T4", "text": "TT250USB", "size_mm": 6.6, "color": "#dededf", "note": "the letters TT are bold"},
+   {"kind": "printed_text", "rect": [300.2, 337.9, 323.9, 339.6], "src": "T4", "text": "DIRECT DRIVE TURNTABLE", "size_mm": 1.7, "color": "#dededf"},
+   {"kind": "brand_mark", "rect": [383.0, 330.5, 437.2, 340.8], "what": "maker logo", "note": "leave blank: never draw a maker logo", "src": "T4"},
+   {
+    "kind": "brand_mark",
+    "rect": [150.5, 146.9, 206.5, 202.9],
+    "what": "maker sign round the middle of the slip mat",
+    "note": "leave blank: never draw a maker logo",
+    "src": "B13",
+    "level": 14.57
+   },
+   {
+    "kind": "brand_mark",
+    "rect": [95.0, 160.0, 149.5, 190.0],
+    "what": "maker word on the slip mat; it turns with the mat",
+    "note": "leave blank: never draw a maker logo",
+    "src": "B13",
+    "level": 14.57
+   },
+   {"kind": "printed_text", "rect": [25.4, 285.7, 28.2, 287.6], "src": "T4", "text": "33", "size_mm": 1.9, "color": "#dededf", "level": 15.5},
+   {"kind": "printed_text", "rect": [25.4, 289.2, 28.2, 291.1], "src": "T4", "text": "45", "size_mm": 1.9, "color": "#dededf", "level": 15.5},
+   {"kind": "printed_text", "rect": [35.2, 287.4, 40.8, 289.4], "src": "T4", "text": "50Hz", "size_mm": 2.0, "color": "#dededf", "level": 15.5},
+   {
+    "kind": "printed_path",
+    "rect": [29.25, 286.5, 31.75, 290.3],
+    "src": "T4",
+    "points": [[29.4, 286.65], [31.6, 286.65], [31.6, 290.15], [29.4, 290.15]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 15.5
+   },
+   {
+    "kind": "printed_line",
+    "rect": [31.45, 288.25, 34.55, 288.55],
+    "src": "T4",
+    "points": [[31.6, 288.4], [34.4, 288.4]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 15.5
+   },
+   {"kind": "printed_text", "rect": [25.4, 293.3, 28.2, 295.2], "src": "T4", "text": "33", "size_mm": 1.9, "color": "#dededf", "level": 15.5},
+   {"kind": "printed_text", "rect": [25.4, 296.8, 28.2, 298.7], "src": "T4", "text": "45", "size_mm": 1.9, "color": "#dededf", "level": 15.5},
+   {"kind": "printed_text", "rect": [35.2, 295.0, 40.8, 297.0], "src": "T4", "text": "60Hz", "size_mm": 2.0, "color": "#dededf", "level": 15.5},
+   {
+    "kind": "printed_path",
+    "rect": [29.25, 294.1, 31.75, 297.9],
+    "src": "T4",
+    "points": [[29.4, 294.25], [31.6, 294.25], [31.6, 297.75], [29.4, 297.75]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 15.5
+   },
+   {
+    "kind": "printed_line",
+    "rect": [31.45, 295.85, 34.55, 296.15],
+    "src": "T4",
+    "points": [[31.6, 296.0], [34.4, 296.0]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 15.5
+   },
+   {"kind": "printed_text", "rect": [21.6, 326.1, 37.6, 328.7], "src": "T4", "text": "START/STOP", "size_mm": 2.6, "color": "#3a3a3c", "level": 1.6},
+   {"kind": "printed_text", "rect": [59.4, 334.3, 62.8, 336.6], "src": "T4", "text": "33", "size_mm": 2.3, "color": "#3a3a3c", "level": 0.9},
+   {"kind": "printed_text", "rect": [80.2, 334.3, 83.6, 336.6], "src": "T4", "text": "45", "size_mm": 2.3, "color": "#3a3a3c", "level": 0.9},
+   {"kind": "printed_text", "rect": [67.4, 327.3, 75.6, 329.8], "src": "T4", "text": "SPEED", "size_mm": 2.5, "color": "#dededf", "level": -0.1},
+   {
+    "kind": "printed_line",
+    "rect": [395.0, 182.3, 406.9, 183.3],
+    "src": "T4",
+    "points": [[395.5, 182.8], [406.4, 182.8]],
+    "line_mm": 1.0,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 187.55, 406.65, 188.05],
+    "src": "T4",
+    "points": [[397.8, 187.8], [406.4, 187.8]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 192.54, 406.65, 193.04],
+    "src": "T4",
+    "points": [[397.8, 192.79], [406.4, 192.79]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 197.54, 406.65, 198.04],
+    "src": "T4",
+    "points": [[397.8, 197.79], [406.4, 197.79]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 202.53, 406.65, 203.03],
+    "src": "T4",
+    "points": [[397.8, 202.78], [406.4, 202.78]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 207.53, 406.65, 208.03],
+    "src": "T4",
+    "points": [[397.8, 207.78], [406.4, 207.78]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 212.52, 406.65, 213.02],
+    "src": "T4",
+    "points": [[397.8, 212.77], [406.4, 212.77]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 217.52, 406.65, 218.02],
+    "src": "T4",
+    "points": [[397.8, 217.77], [406.4, 217.77]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 222.51, 406.65, 223.01],
+    "src": "T4",
+    "points": [[397.8, 222.76], [406.4, 222.76]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 227.5, 406.65, 228.0],
+    "src": "T4",
+    "points": [[397.8, 227.75], [406.4, 227.75]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [395.0, 232.25, 406.9, 233.25],
+    "src": "T4",
+    "points": [[395.5, 232.75], [406.4, 232.75]],
+    "line_mm": 1.0,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 237.5, 406.65, 238.0],
+    "src": "T4",
+    "points": [[397.8, 237.75], [406.4, 237.75]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 242.49, 406.65, 242.99],
+    "src": "T4",
+    "points": [[397.8, 242.74], [406.4, 242.74]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 247.49, 406.65, 247.99],
+    "src": "T4",
+    "points": [[397.8, 247.74], [406.4, 247.74]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 252.48, 406.65, 252.98],
+    "src": "T4",
+    "points": [[397.8, 252.73], [406.4, 252.73]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 257.48, 406.65, 257.98],
+    "src": "T4",
+    "points": [[397.8, 257.73], [406.4, 257.73]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 262.47, 406.65, 262.97],
+    "src": "T4",
+    "points": [[397.8, 262.72], [406.4, 262.72]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 267.47, 406.65, 267.97],
+    "src": "T4",
+    "points": [[397.8, 267.72], [406.4, 267.72]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 272.46, 406.65, 272.96],
+    "src": "T4",
+    "points": [[397.8, 272.71], [406.4, 272.71]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [397.55, 277.46, 406.65, 277.96],
+    "src": "T4",
+    "points": [[397.8, 277.71], [406.4, 277.71]],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [395.0, 282.2, 406.9, 283.2],
+    "src": "T4",
+    "points": [[395.5, 282.7], [406.4, 282.7]],
+    "line_mm": 1.0,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {"kind": "printed_text", "rect": [396.0, 178.5, 401.6, 181.0], "src": "T4", "text": "- 10", "size_mm": 2.5, "color": "#dededf", "level": -4.8},
+   {"kind": "printed_text", "rect": [396.0, 284.9, 402.0, 287.4], "src": "T4", "text": "+ 10", "size_mm": 2.5, "color": "#dededf", "level": -4.8},
+   {"kind": "printed_text", "rect": [387.0, 272.0, 392.3, 273.9], "src": "T4", "text": "BEND", "size_mm": 1.9, "color": "#dededf", "level": -4.8},
+   {"kind": "printed_text", "rect": [388.7, 267.8, 390.5, 268.4], "src": "T4", "text": "-", "size_mm": 1.6, "color": "#dededf", "level": -4.8},
+   {"kind": "printed_text", "rect": [388.7, 276.7, 390.5, 278.5], "src": "T4", "text": "+", "size_mm": 1.8, "color": "#dededf", "level": -4.8},
+   {
+    "kind": "printed_path",
+    "rect": [384.75, 257.95, 394.45, 288.25],
+    "src": "T4",
+    "points": [
+     [385.0, 262.8], [385.16, 261.61], [385.62, 260.5], [386.35, 259.55], [387.3, 258.82], [388.41, 258.36], [389.6, 258.2], [390.79, 258.36], [391.9, 258.82],
+     [392.85, 259.55], [393.58, 260.5], [394.04, 261.61], [394.2, 262.8], [394.2, 283.4], [394.04, 284.59], [393.58, 285.7], [392.85, 286.65], [391.9, 287.38],
+     [390.79, 287.84], [389.6, 288.0], [388.41, 287.84], [387.3, 287.38], [386.35, 286.65], [385.62, 285.7], [385.16, 284.59], [385.0, 283.4], [385.0, 262.8]
+    ],
+    "line_mm": 0.5,
+    "color": "#dededf",
+    "level": -4.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [330.17, 28.41, 426.81, 51.64],
+    "src": "T4",
+    "points": [
+     [330.37, 47.24], [332.94, 44.89], [335.62, 42.68], [338.41, 40.61], [341.31, 38.69], [344.31, 36.93], [347.39, 35.32], [350.56, 33.88], [353.79, 32.6], [357.09, 31.5],
+     [360.44, 30.57], [363.83, 29.82], [367.26, 29.25], [370.71, 28.85], [374.18, 28.64], [377.66, 28.61], [381.13, 28.76], [384.59, 29.09], [388.03, 29.61], [391.44, 30.3],
+     [394.8, 31.17], [398.12, 32.22], [401.37, 33.43], [404.56, 34.82], [407.67, 36.37], [410.7, 38.08], [413.63, 39.95], [416.46, 41.97], [419.18, 44.13], [421.78, 46.44],
+     [424.26, 48.87], [426.61, 51.44]
+    ],
+    "line_mm": 0.4,
+    "color": "#dededf"
+   },
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "0",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": 18.2,
+    "to_deg": 21.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_path", "rect": [392.71, 32.32, 394.05, 36.29], "src": "T4", "points": [[393.65, 32.72], [393.11, 35.89]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "1",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": 8.2,
+    "to_deg": 11.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_line", "rect": [382.18, 30.29, 383.0, 34.3], "src": "T4", "points": [[382.58, 30.69], [382.6, 33.9]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "2",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": -1.8,
+    "to_deg": 1.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_path", "rect": [370.92, 30.21, 372.3, 34.17], "src": "T4", "points": [[371.32, 30.61], [371.9, 33.77]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "3",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": -11.8,
+    "to_deg": -9.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_path", "rect": [359.82, 32.09, 361.73, 35.9], "src": "T4", "points": [[360.22, 32.49], [361.33, 35.5]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "4",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": -21.8,
+    "to_deg": -19.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_path", "rect": [349.21, 35.86, 351.63, 39.44], "src": "T4", "points": [[349.61, 36.26], [351.23, 39.04]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "5",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": -31.8,
+    "to_deg": -29.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_path", "rect": [339.42, 41.43, 342.3, 44.68], "src": "T4", "points": [[339.82, 41.83], [341.9, 44.28]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.3, 30.8, 440.7, 159.2],
+    "src": "T4",
+    "text": "6",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.3,
+    "from_deg": -41.8,
+    "to_deg": -39.0,
+    "size_mm": 2.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_path", "rect": [330.74, 48.6, 334.02, 51.46], "src": "T4", "points": [[331.14, 49.0], [333.62, 51.06]], "line_mm": 0.8, "color": "#dededf"},
+   {
+    "kind": "printed_arc_text",
+    "rect": [312.7, 31.2, 440.3, 158.8],
+    "src": "T4",
+    "text": "HEIGHT ADJUST",
+    "centre": [376.5, 95.0],
+    "r_mm": 61.2,
+    "from_deg": 23.6,
+    "to_deg": 49.0,
+    "size_mm": 2.6,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above"
+   },
+   {"kind": "printed_text", "rect": [399.6, 80.3, 410.6, 83.3], "src": "T4", "text": "LOCK", "size_mm": 3.0, "color": "#dededf", "level": 12.4},
+   {
+    "kind": "printed_path",
+    "rect": [393.11, 69.25, 404.07, 77.31],
+    "src": "T4",
+    "points": [
+     [393.29, 69.42], [394.71, 69.42], [396.12, 69.62], [397.49, 70.02], [398.79, 70.59], [400.0, 71.35], [401.09, 72.26], [402.04, 73.32], [402.83, 74.5], [403.46, 75.78],
+     [403.9, 77.13]
+    ],
+    "line_mm": 0.35,
+    "color": "#dededf",
+    "level": 12.4
+   },
+   {
+    "kind": "printed_arc_text",
+    "rect": [407.8, 85.7, 425.4, 103.3],
+    "src": "T4",
+    "text": "ANTI-SKATING",
+    "centre": [416.6, 94.5],
+    "r_mm": 6.9,
+    "from_deg": -52,
+    "to_deg": 52,
+    "size_mm": 1.9,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [406.65, 94.35, 408.55, 94.65],
+    "src": "T4",
+    "points": [[406.8, 94.5], [408.4, 94.5]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [406.98, 96.63, 408.25, 97.19],
+    "src": "T4",
+    "points": [[407.13, 97.04], [408.1, 96.78]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [407.96, 98.75, 409.13, 99.55],
+    "src": "T4",
+    "points": [[408.11, 99.4], [408.98, 98.9]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [409.52, 100.57, 410.53, 101.58],
+    "src": "T4",
+    "points": [[409.67, 101.43], [410.38, 100.72]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [411.55, 101.45, 412.65, 103.14],
+    "src": "T4",
+    "points": [[411.7, 102.99], [412.5, 101.6]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [413.91, 102.85, 414.47, 104.12],
+    "src": "T4",
+    "points": [[414.06, 103.97], [414.32, 103.0]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [416.45, 103.15, 416.75, 104.45],
+    "src": "T4",
+    "points": [[416.6, 104.3], [416.6, 103.3]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [418.73, 102.85, 419.29, 104.12],
+    "src": "T4",
+    "points": [[419.14, 103.97], [418.88, 103.0]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [420.55, 101.45, 421.65, 103.14],
+    "src": "T4",
+    "points": [[421.5, 102.99], [420.7, 101.6]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [422.67, 100.57, 423.68, 101.58],
+    "src": "T4",
+    "points": [[423.53, 101.43], [422.82, 100.72]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [424.07, 98.75, 425.24, 99.55],
+    "src": "T4",
+    "points": [[425.09, 99.4], [424.22, 98.9]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [424.95, 96.63, 426.22, 97.19],
+    "src": "T4",
+    "points": [[426.07, 97.04], [425.1, 96.78]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_line",
+    "rect": [424.65, 94.35, 426.55, 94.65],
+    "src": "T4",
+    "points": [[426.4, 94.5], [424.8, 94.5]],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_arc_text",
+    "rect": [409.4, 87.3, 423.8, 101.7],
+    "src": "T4",
+    "text": "0",
+    "centre": [416.6, 94.5],
+    "r_mm": 5.4,
+    "from_deg": 262,
+    "to_deg": 278,
+    "size_mm": 1.8,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_arc_text",
+    "rect": [409.4, 87.3, 423.8, 101.7],
+    "src": "T4",
+    "text": "1",
+    "centre": [416.6, 94.5],
+    "r_mm": 5.4,
+    "from_deg": 202,
+    "to_deg": 218,
+    "size_mm": 1.8,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_arc_text",
+    "rect": [409.4, 87.3, 423.8, 101.7],
+    "src": "T4",
+    "text": "2",
+    "centre": [416.6, 94.5],
+    "r_mm": 5.4,
+    "from_deg": 142,
+    "to_deg": 158,
+    "size_mm": 1.8,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_arc_text",
+    "rect": [409.4, 87.3, 423.8, 101.7],
+    "src": "T4",
+    "text": "3",
+    "centre": [416.6, 94.5],
+    "r_mm": 5.4,
+    "from_deg": 82,
+    "to_deg": 98,
+    "size_mm": 1.8,
+    "color": "#dededf",
+    "note": "letters stand on a circle; degrees from the rear edge, clockwise seen from above",
+    "level": 14.8
+   },
+   {
+    "kind": "printed_path",
+    "rect": [411.65, 16.35, 418.15, 25.75],
+    "src": "T4",
+    "points": [
+     [413.3, 16.5], [413.3, 20.8], [411.8, 20.8], [411.8, 25.6], [414.9, 25.6], [414.9, 24.6], [418.0, 24.6], [418.0, 23.4], [414.9, 23.4], [414.9, 20.8], [413.9, 20.8],
+     [413.9, 16.5], [413.3, 16.5]
+    ],
+    "line_mm": 0.3,
+    "color": "#dededf",
+    "note": "small sign of a headshell"
+   }
+  ]
+ },
+ "rear_panel": {
+  "controls": [
+   {
+    "id": "rear.usb",
+    "part": "usb_b",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "USB",
+    "x": 237.1,
+    "z": 58.1,
+    "x_rear_view": 212.9,
+    "w": 10.3,
+    "hgt": 9.5,
+    "recess": 1.0,
+    "style": "usb_b",
+    "face_y": -0.2,
+    "manual_ref": "USB",
+    "conf": {"pos": "photo", "size": "drw", "tol_mm": {"pos": 0.8, "size": 0.15}},
+    "src": "T_REAR"
+   },
+   {
+    "id": "rear.remote",
+    "part": "jack_35",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "REMOTE START/STOP",
+    "x": 197.2,
+    "z": 58.1,
+    "x_rear_view": 252.8,
+    "dia": 8.1,
+    "recess": 12.0,
+    "style": "jack_35",
+    "face_y": -0.2,
+    "manual_ref": "remote",
+    "conf": {"pos": "photo", "size": "drw", "tol_mm": {"pos": 0.8, "size": 0.15}},
+    "src": "T_REAR"
+   }
+  ],
+  "prints": [
+   {"kind": "printed_text", "rect": [234.2, 68.3, 240.0, 70.5], "src": "T_REAR", "text": "USB", "size_mm": 2.2, "color": "#dededf"},
+   {"kind": "printed_text", "rect": [191.6, 68.7, 202.8, 70.7], "src": "T_REAR", "text": "REMOTE", "size_mm": 2.0, "color": "#dededf"},
+   {"kind": "printed_text", "rect": [189.3, 65.3, 205.1, 67.3], "src": "T_REAR", "text": "START/STOP", "size_mm": 2.0, "color": "#dededf"}
+  ]
+ },
+ "checks": [
+  {"what": "depth of the top drawing at the published width of 450", "measured": 351.9, "published": 352.0, "off_pct": -0.03, "ok": true, "src": "T4"},
+  {"what": "platter in the top drawing", "measured": 332.0, "published": 332.0, "off_pct": 0.0, "ok": true, "src": "T4"},
+  {"what": "height with the cover: top face 83.0 and cover 69.0", "measured": 152.0, "published": 152.0, "off_pct": 0.0, "ok": true, "src": "G88+B02"},
+  {"what": "headshell screws read in two photos: distance", "measured": 12.8, "published": 12.7, "off_pct": 0.79, "ok": false, "src": "B11T+B13"},
+  {
+   "what": "pivot of the arm in the photo from above against the drawing, from the left edge",
+   "measured": 376.3,
+   "published": 376.5,
+   "off_pct": -0.05,
+   "ok": true,
+   "src": "B13+T4"
+  },
+  {"what": "front edge of the headshell from the pivot, two photos", "measured": 239.3, "published": 240.8, "off_pct": -0.62, "ok": true, "src": "B11T+B13"}
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "M3",
+   "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+   "title": "Sister unit Reloop RP-2000 MK2: RP-2000 MK2 manual rev 1.2 p.3: true-to-scale top view (vector)",
+   "kind": "manual",
+   "pdf_page": 3
+  },
+  {
+   "key": "M3R",
+   "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+   "title": "Sister unit Reloop RP-2000 MK2: RP-2000 MK2 manual rev 1.2 p.3: true-to-scale rear view (vector)",
+   "kind": "manual",
+   "pdf_page": 3
+  },
+  {
+   "key": "MSPEC",
+   "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+   "title": "Sister unit Reloop RP-2000 MK2: RP-2000 MK2 manual: specifications and use",
+   "kind": "manual",
+   "pdf_page": 6
+  },
+  {
+   "key": "UM2",
+   "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239856_Reloop_IM.pdf",
+   "title": "Sister unit Reloop RP-2000 MK2: RP-2000 USB MK2 manual p.2: top and rear view of the USB version",
+   "kind": "manual",
+   "pdf_page": 2
+  },
+  {
+   "key": "PAGE",
+   "url": "https://www.reloop.com/reloop-rp-2000-mk2",
+   "title": "Sister unit Reloop RP-2000 MK2: Maker product page RP-2000 MK2 (art. 239855)",
+   "kind": "page"
+  },
+  {
+   "key": "UPAGE",
+   "url": "https://www.reloop.com/reloop-rp-2000-usb-mk2",
+   "title": "Sister unit Reloop RP-2000 MK2: Maker product page RP-2000 USB MK2 (art. 239856)",
+   "kind": "page"
+  },
+  {
+   "key": "HERO",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio photo of a real unit, from the front left, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "FRONT",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio photo of a real unit, high front view, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "REAR",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio photo of a real unit, high rear view, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "TOP",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio photo of a real unit, straight from above, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "CORNER",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio close-up, front left corner with the keys, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "TEMPOCU",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_6.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio close-up, tempo slider, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "ARMCU",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio close-up, tonearm from above, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "REARCU",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio close-up, hinge pocket, power inlet and foot, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "CABLE",
+   "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_10.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Studio close-up, fixed audio cable with RCA plugs and ground wire, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "UREAR",
+   "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+   "title": "Sister unit Reloop RP-2000 MK2: Maker picture, straight rear view of the USB version, 1800 px",
+   "kind": "photo"
+  },
+  {
+   "key": "USIDE",
+   "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_fr.jpg?v=1792516033",
+   "title": "Sister unit Reloop RP-2000 MK2: Maker picture, front view of the USB version, 1800 px",
+   "kind": "photo"
+  },
+  {
+   "key": "ULID",
+   "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ab5.jpg?v=1792516032",
+   "title": "Sister unit Reloop RP-2000 MK2: Maker picture, USB version with the optional dust cover open, 1800 px",
+   "kind": "photo"
+  },
+  {
+   "key": "B06",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/06_Reloop_RP2000MK2_Plattenteller.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Test photo, platter from above without mat",
+   "kind": "photo"
+  },
+  {
+   "key": "B07",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/07_Reloop_RP-2000MK2_Plattenteller_unten.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Test photo, platter from below",
+   "kind": "photo"
+  },
+  {
+   "key": "B08",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/08_Reloop_RP2000MK2_Dorn.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Test photo, spindle, bush and motor screws under the platter",
+   "kind": "photo"
+  },
+  {
+   "key": "B11",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/11_Reloop_RP2000MK2_Lieferumfang.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Test photo, unit without platter and the supplied parts",
+   "kind": "photo"
+  },
+  {
+   "key": "B09",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/09_Reloop_RP2000MK2_Tonarmbasis.jpg",
+   "title": "Sister unit Reloop RP-2000 MK2: Test photo, tonearm base",
+   "kind": "photo"
+  },
+  {
+   "key": "B04",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/04_numark_TT250USB_076-2048x1365.jpg",
+   "title": "Test photo of a real TT250USB: front right corner with headshell and tempo field",
+   "kind": "photo"
+  },
+  {
+   "key": "T4",
+   "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+   "title": "TT250USB user guide p.4: true-to-scale top view (vector, half-mm grid)",
+   "kind": "manual",
+   "pdf_page": 4
+  },
+  {
+   "key": "T23",
+   "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+   "title": "TT250USB user guide p.23: specifications",
+   "kind": "manual",
+   "pdf_page": 23
+  },
+  {"key": "T_TOP", "url": "https://www.numark.com/images/product_large/TT250USB_ortho_1200x750_web.png", "title": "Maker picture, straight from above", "kind": "photo"},
+  {
+   "key": "T_REAR",
+   "url": "https://www.numark.com/images/product_large/TT250USB_rear_1200x750_web.png",
+   "title": "Maker picture, straight rear view, sides cut off",
+   "kind": "photo"
+  },
+  {
+   "key": "T_DJ",
+   "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+   "title": "Maker picture, from the front right, no cover, 2048 px",
+   "kind": "photo"
+  },
+  {
+   "key": "T_DJC",
+   "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_10x8_media.jpg",
+   "title": "Maker picture from the front right: cover closed",
+   "kind": "photo"
+  },
+  {
+   "key": "T_DJU",
+   "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_cover_up_10x8_media.jpg",
+   "title": "Maker picture from the front right: cover open",
+   "kind": "photo"
+  },
+  {
+   "key": "T_NA",
+   "url": "https://www.numark.com/images/product_large/TT250USB_angle_1200x750_web.jpg",
+   "title": "Maker picture from the front right: cover closed, 1200 px",
+   "kind": "photo"
+  },
+  {
+   "key": "T_NU",
+   "url": "https://www.numark.com/images/product_large/TT250USB_angle_coverup_1200x750_web.jpg",
+   "title": "Maker picture from the front right: cover open, 1200 px",
+   "kind": "photo"
+  },
+  {
+   "key": "T_NN",
+   "url": "https://www.numark.com/images/product_large/TT250USB_angle_nocover_1200x750_web.jpg",
+   "title": "Maker picture from the front right: no cover, 1200 px",
+   "kind": "photo"
+  },
+  {
+   "key": "B01",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: everything in the box, platter off",
+   "kind": "photo"
+  },
+  {
+   "key": "B02",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/02_numark_TT250USB_071.jpg",
+   "title": "Test photo of a real TT250USB: with closed cover",
+   "kind": "photo"
+  },
+  {
+   "key": "B03",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: strobe lamp, START/STOP and speed keys",
+   "kind": "photo"
+  },
+  {
+   "key": "B05",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/05_numark_TT250USB_077-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: target light and model name",
+   "kind": "photo"
+  },
+  {
+   "key": "B10T",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/10_numark_TT250USB_089-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: with open cover",
+   "kind": "photo"
+  },
+  {
+   "key": "B11T",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: from the front left, high",
+   "kind": "photo"
+  },
+  {
+   "key": "B13",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: nearly straight from above",
+   "kind": "photo"
+  },
+  {
+   "key": "G06",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: arm base, close",
+   "kind": "photo"
+  },
+  {
+   "key": "G14",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/14_numark_TT250USB_096-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: foot and case corner, close",
+   "kind": "photo"
+  },
+  {
+   "key": "G15",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/15_numark_TT250USB_097-2048x1205.jpg",
+   "title": "Test photo of a real TT250USB: headshell and arm socket, close",
+   "kind": "photo"
+  },
+  {
+   "key": "G88",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+   "title": "Test photo of a real TT250USB: whole rear, cover closed",
+   "kind": "photo"
+  },
+  {"key": "T_DT", "url": "https://djtechtools.com/wp-content/uploads/2015/08/tt250USB-numark-turntable.jpg", "title": "TT250USB, news picture 2015", "kind": "photo"},
+  {"key": "T_TIP", "url": "https://cdn.digitaldjtips.com/app/uploads/2017/02/09133246/Numark-TT250-USB.jpg", "title": "TT250USB, news picture 2015", "kind": "photo"},
+  {"key": "T_RK", "url": "https://cdn.rekkerd.org/wp-content/uploads/2015/08/Numark-TT250USB.jpg", "title": "TT250USB, news picture", "kind": "photo"},
+  {
+   "key": "DT1_M9",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions DRI1136 p.9: the whole top from above (vector drawing, 3.198 mm per pt; words of the later issue)",
+   "kind": "manual",
+   "pdf_page": 9
+  },
+  {
+   "key": "DT1_M8F",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions p.8: front (vector drawing)",
+   "kind": "manual",
+   "pdf_page": 8
+  },
+  {
+   "key": "DT1_M8R",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions p.8: rear (vector drawing)",
+   "kind": "manual",
+   "pdf_page": 8
+  },
+  {
+   "key": "DT1_M13",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions p.13: underside with the two feet (vector drawing, 3.840 mm per pt)",
+   "kind": "manual",
+   "pdf_page": 13
+  },
+  {
+   "key": "DT1_M26",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions p.26: specifications",
+   "kind": "manual",
+   "pdf_page": 26
+  },
+  {
+   "key": "DT1_M10",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions p.10: deck, close",
+   "kind": "manual",
+   "pdf_page": 10
+  },
+  {
+   "key": "DT1_M12",
+   "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Operating instructions p.12: mixer, close",
+   "kind": "manual",
+   "pdf_page": 12
+  },
+  {
+   "key": "DT1_S52",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.52: exploded view of the outside",
+   "kind": "service",
+   "pdf_page": 3
+  },
+  {
+   "key": "DT1_S53",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.53: parts list of the outside",
+   "kind": "service",
+   "pdf_page": 4
+  },
+  {
+   "key": "DT1_S54",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.54: exploded view of the boards, cord hook",
+   "kind": "service",
+   "pdf_page": 5
+  },
+  {
+   "key": "DT1_S55",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.55: its parts list",
+   "kind": "service",
+   "pdf_page": 6
+  },
+  {
+   "key": "DT1_S58",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.58: exploded view of the keys and panels",
+   "kind": "service",
+   "pdf_page": 9
+  },
+  {
+   "key": "DT1_S59",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.59: its parts list",
+   "kind": "service",
+   "pdf_page": 10
+  },
+  {
+   "key": "DT1_S60",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.60: exploded view of the jog wheel",
+   "kind": "service",
+   "pdf_page": 11
+  },
+  {
+   "key": "DT1_S61",
+   "url": "https://instrumentalparts.com/content/pdf/DDJS1.pdf",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Service manual p.61: its parts list",
+   "kind": "service",
+   "pdf_page": 12
+  },
+  {
+   "key": "DT1_TOP",
+   "url": "https://www.pioneerdj.com/product-images/1249/86c0d054-18a0-41eb-97c9-d986ba13b8fb/ddj-s1_1.png",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture from straight above, lit, 5104 px (7.2 px per mm)",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_REAR",
+   "url": "https://www.pioneerdj.com/product-images/1250/22747c5c-6faf-4291-aeb1-645889a6750c/ddj-s1_2.png",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture, rear straight on, 7.7 px per mm",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_FRONT",
+   "url": "https://www.pioneerdj.com/product-images/1251/efe7d27b-5043-4d1b-b60a-18937b599304/ddj-s1_3.png",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture, front straight on, 7.7 px per mm",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_HERO",
+   "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-s1/hero-shot/pioneer-ddj-s1-hero-shot-v2-xl.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture, three-quarter view",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_FR2",
+   "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-s1/gallery/front/pioneer-ddj-s1-front-v2-xl.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture, front",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_RE2",
+   "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-s1/gallery/reverse/pioneer-ddj-s1-reverse-v2-xl.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture, rear",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_ANG",
+   "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-s1/gallery/top-down-angle/pioneer-ddj-s1-top-down-angle-v2-xl.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture from above at an angle",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TOP2",
+   "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-s1/gallery/top-down-flat/pioneer-dj-ddj-s1-top-down-xl.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture from above, small",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TOP3",
+   "url": "https://djtechtools.com/wp-content/uploads/2011/04/pioneer_ddj-s1_top_lrg.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Maker picture from above, early",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UOWN",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-6336111.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Owner's photo: right deck at an angle, 4032 px, no power",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UMIX",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-6336110.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Owner's photo: mixer close, no power",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UALL",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-7038883.jpeg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit from above, 5712 px, no power",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UR",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-7038884.jpeg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit from the right end, close",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UL",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-7038885.jpeg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit from the left end, close",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UREAR",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-7038886.jpeg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit from behind, low",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_U2",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-6336112.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Owner's photo",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_U3",
+   "url": "https://medias.audiofanzine.com/images/normal/pioneer-ddj-s1-6336113.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Owner's photo",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UBOT",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/02109baf-06fb-4700-85f9-1e84a9895a82?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit lying on its top: metal bottom plate, feet",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UMP",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1b682f4f-eb93-4849-bd0d-c0f9291948c0?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UMP2",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7eb32488-d6cf-4ae6-a75b-cc965e5f0b21?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_UMP3",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/cd12a899-4e69-4477-9c6b-33307fd38285?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Used unit from above",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_RMIX",
+   "url": "https://cdn.digitaldjtips.com/app/uploads/2011/05/09152356/pioneer-ddj-s1-review-mixer.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Review photo: mixer",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_ROUT",
+   "url": "https://cdn.digitaldjtips.com/app/uploads/2011/05/09152356/pioneer-ddj-s1-review-outputs.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Review photo: outputs on the rear",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_R4",
+   "url": "https://cdn.digitaldjtips.com/app/uploads/2011/05/09150144/ddj-s1-4.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Review photo",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_RT",
+   "url": "https://djtechtools.com/wp-content/uploads/2011/04/Pioneer-DDJ-S1.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Review photo",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_RT2",
+   "url": "https://djtechtools.com/wp-content/uploads/2012/02/ddjs1vscdj300.jpg",
+   "title": "Sister unit DDJ-T1: Sister unit DDJ-S1: Review photo beside a table player",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_T15",
+   "url": "https://archive.org/download/manualsonline-id-8de338e0-8079-4d8c-a64f-a0836c8b1e40/8de338e0-8079-4d8c-a64f-a0836c8b1e40.pdf",
+   "title": "Sister unit DDJ-T1: DDJ-T1 operating instructions p.15: line drawing from above, 1.973 mm per pt",
+   "kind": "manual",
+   "pdf_page": 15
+  },
+  {
+   "key": "DT1_T13",
+   "url": "https://archive.org/download/manualsonline-id-8de338e0-8079-4d8c-a64f-a0836c8b1e40/8de338e0-8079-4d8c-a64f-a0836c8b1e40.pdf",
+   "title": "Sister unit DDJ-T1: DDJ-T1 operating instructions p.13: line drawing of the rear, 1.713 mm per pt",
+   "kind": "manual",
+   "pdf_page": 13
+  },
+  {
+   "key": "DT1_T14",
+   "url": "https://archive.org/download/manualsonline-id-8de338e0-8079-4d8c-a64f-a0836c8b1e40/8de338e0-8079-4d8c-a64f-a0836c8b1e40.pdf",
+   "title": "Sister unit DDJ-T1: DDJ-T1 operating instructions p.14: line drawing of the front, 1.713 mm per pt",
+   "kind": "manual",
+   "pdf_page": 14
+  },
+  {
+   "key": "DT1_T30",
+   "url": "https://archive.org/download/manualsonline-id-8de338e0-8079-4d8c-a64f-a0836c8b1e40/8de338e0-8079-4d8c-a64f-a0836c8b1e40.pdf",
+   "title": "Sister unit DDJ-T1: DDJ-T1 operating instructions p.30: specifications",
+   "kind": "manual",
+   "pdf_page": 30
+  },
+  {
+   "key": "DT1_T_TOP",
+   "url": "https://www.pioneerdj.com/product-images/342/788d2b33-fe53-47d9-b7bc-c3714bab914a/ddj-t1_1.png",
+   "title": "Sister unit DDJ-T1: Maker picture of the DDJ-T1: straight from above, lit, 7.6 px per mm",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_T_REAR",
+   "url": "https://www.pioneerdj.com/product-images/343/5181acca-a1e2-4d03-a9d5-97f1477adf57/ddj-t1_2.png",
+   "title": "Sister unit DDJ-T1: Maker picture of the DDJ-T1: rear",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_T_FRONT",
+   "url": "https://www.pioneerdj.com/product-images/344/1972d459-51e5-4673-89c2-b1af96ead52b/ddj-t1_3.png",
+   "title": "Sister unit DDJ-T1: Maker picture of the DDJ-T1: front",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR01",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-01.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: whole unit",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR03",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-03.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: with a laptop docked",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR04",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-04.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: edge of the end, close",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR05",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-05.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: part of the top",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR09",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-09.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR11",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-11.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR12",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-12.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: rear sockets, close",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR13",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-13.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: rear",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR17",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-17.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR19",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-19.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR20",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-20.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR21",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-21.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR25",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-25.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: right deck",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR26",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-26.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR27",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-27.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR31",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-31.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: mixer keys, close",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR32",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-32.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR35",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-35.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR36",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-36.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR37",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-37.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR38",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-38.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR45",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-45.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR47",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-47.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR48",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-48.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: from the front",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR51",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-51.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: close up",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TR52",
+   "url": "https://djworx.com/wp-content/uploads/2011/03/review-pioneer-ddj-t1-traktor-controller-52.jpg",
+   "title": "Sister unit DDJ-T1: Real DDJ-T1, review photo: right end",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU1",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1e2b105a-b982-4ae8-bb38-28a6954abfe1?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU2",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/303a6e85-578c-45e6-8a70-04270c3675a8?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU3",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3fa2d27d-d451-4aca-bec5-3f2163bcfdcb?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU4",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4271e026-deb9-45da-a561-e10c5c9c94bc?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU5",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/76e00404-947c-4045-b933-1c5348779a86?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU6",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/84fcd4dc-ab98-4da4-927d-caf198c9739d?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU7",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/f542348a-8e3a-4f7a-8e92-ec78ab186b65?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TU8",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/f5c46bf0-3a4c-4fb0-89e4-da4f356fd0ac?rule=ecg_mp_eps$_87.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TYA",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f58eedb2050c6623abdef3919a40413b2421a7ae25277a34dfe6fce16f0c49f6/i-img1000x1000-179859926620043iw9ys36.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1 from Japan: whole unit from the front",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TYL",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f58eedb2050c6623abdef3919a40413b2421a7ae25277a34dfe6fce16f0c49f6/i-img1000x1000-17985992662246jb9eem36.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1 from Japan: left deck",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TYR",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f58eedb2050c6623abdef3919a40413b2421a7ae25277a34dfe6fce16f0c49f6/i-img1000x1000-179859926624523qjfvr36.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1 from Japan: right deck",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TBOT",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f58eedb2050c6623abdef3919a40413b2421a7ae25277a34dfe6fce16f0c49f6/i-img1000x1000-17985992663001f0r2l536.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1 from Japan: whole underside",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_TBOT2",
+   "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f58eedb2050c6623abdef3919a40413b2421a7ae25277a34dfe6fce16f0c49f6/i-img1000x1000-17985992663186uehjdc36.jpg",
+   "title": "Sister unit DDJ-T1: Used DDJ-T1 from Japan: foot and serial label",
+   "kind": "photo"
+  },
+  {
+   "key": "DT1_T_LAP",
+   "url": "https://s11234.pcdn.co/wp-content/uploads/2011/01/DDJ-t1_with_laptop-560x370.jpg",
+   "title": "Sister unit DDJ-T1: Maker picture of the DDJ-T1 with a laptop docked",
+   "kind": "photo"
+  }
+ ],
+ "gaps": [
+  "Front: a straight picture was looked for, none found; the front wall is seen in the angled photos.",
+  "Left and right end: straight pictures were looked for, none found; the walls are plain in the angled photos.",
+  "Bottom: pictures of the underside were looked for, none found; drawn as a flat plate with four sleeves.",
+  "Inside: pictures were looked for, none found.",
+  "Heights come from four photos that were solved on the words and keys of the top; they agree within about 1 mm.",
+  "The arm is drawn on its rest as in the test photo from above; the manual draws it a few mm longer.",
+  "The depth of the sunk seats (45 adapter, POWER, START/STOP, hinge pocket) was estimated.",
+  "Parts below the platter and the finer arm parts are those of the Reloop RP-2000 MK2; only their outline was compared here."
+ ]
+}

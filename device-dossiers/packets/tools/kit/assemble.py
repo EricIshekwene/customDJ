@@ -7,6 +7,7 @@
 Writes <id>.blend with one object for each placed piece, named by its id and sharing one mesh for each part, and a picture. With
 --camera the picture is taken with the solved camera of that source in references.json (auto: the best one), so it can be laid over
 the maker's own picture; --raw and --overlay do that: our unit on top, the maker's picture below it, both mixed at the bottom.
+--eye=x,y,z [--at=x,y,z] [--lens=mm] with --camera none: a view from any place, mm from the middle of the unit, y toward the rear, z from the desk.
 --picture <file> takes that file instead of the original, for a camera that was solved on a lens-corrected copy.
 Every size, outline, hole and place comes from the packet; a piece that cannot be made from it is reported. This is the test that a
 packet is complete and right, and a starting scene with the right sizes. The fine shapes are still to be modelled.
@@ -30,7 +31,7 @@ import bmesh  # only there once bpy is loaded
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import delaunay_2d_cdt
-from PIL import Image, ImageDraw, ImageFile, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFile, ImageFont
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True  # some shops send pictures whose last bytes are missing; they still show everything
 
@@ -157,6 +158,23 @@ def cylinder(dia, h, bevel=0.0, z0=0.0):
     bevel = max(0.0, min(bevel, 0.45 * h, 0.2 * dia))
     outline = [(dia / 2, z0), (dia / 2, z0 + h - bevel)] + ([(dia / 2 - bevel, z0 + h)] if bevel else [])
     return lathe(outline, 64)
+
+
+def shrunk(points, levels):
+    """an outline seen from above with stepped or leaning sides: every point moves in by the inset of its level"""
+    if points[0] == points[-1]:
+        points = points[:-1]
+    if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1])) > 0:
+        points = points[::-1]  # clockwise with y toward the player, as stack() wants it after the flip below
+    n, ways = len(points), []
+    for i, (x, y) in enumerate(points):
+        (ax, ay), (bx, by) = points[i - 1], points[(i + 1) % n]
+        u, v = (x - ax, y - ay), (bx - x, by - y)
+        a, b = math.hypot(*u) or 1.0, math.hypot(*v) or 1.0
+        m = (u[1] / a + v[1] / b, -u[0] / a - v[0] / b)
+        q = max(0.3, 1 + (u[0] * v[0] + u[1] * v[1]) / (a * b))
+        ways.append((m[0] / q, m[1] / q))
+    return stack([[(x + e * dx, -(y + e * dy), z) for (x, y), (dx, dy) in zip(points, ways)] for e, z in levels])
 
 
 def prism(points, depth, across):
@@ -305,6 +323,13 @@ def solid(q):
         return aimed(cylinder(*q["cyl"], q.get("bevel") or 0.0), at, q.get("axis"), turn)
     if q.get("rz"):
         return aimed(lathe(q["rz"]), at, q.get("axis"), turn)
+    if q.get("levels") and q.get("xy"):  # an outline seen from above that grows or shrinks toward the middle: [[part of the width, part of the depth, height], ...]
+        line = q["xy"][:-1] if q["xy"][0] == q["xy"][-1] else q["xy"]
+        if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(line, line[1:] + line[:1])) > 0:
+            line = line[::-1]
+        return aimed(stack([[(x * a, -y * b, z) for x, y in line] for a, b, z in q["levels"]]), at, q.get("axis"), turn)
+    if q.get("inset") and q.get("xy"):
+        return aimed(shrunk(q["xy"], q["inset"]), at, q.get("axis"), turn)
     if q.get("inset"):
         return aimed(stepped(q["w"], q["d"], q.get("r") or 0.0, q["inset"]), at, q.get("axis"), turn)
     if q.get("xy"):
@@ -586,6 +611,9 @@ class Artwork:
             self.line([(x0, low), (x1, low)], 0.25, color)
         elif kind == "printed_frame":
             wide = f.get("line_mm") or 0.4
+            if f.get("corner_r") and not f.get("lower_pieces") and not f.get("gaps_top"):
+                self.draw.rounded_rectangle(self.rect(r), radius=f["corner_r"] * PX, outline=color, width=max(1, round(wide * PX)))
+                return
             low, high = (r[1], r[3]) if self.flip else (r[3], r[1])  # on a wall the numbers grow upward
             for a, b in f.get("lower_pieces") or [[r[0], r[2]]]:
                 self.line([(a, low), (b, low)], wide, color)
@@ -663,10 +691,11 @@ def part_mesh(p, dossier):
     h = get("h", "protrude") or 0.6
     f, colors, look = p.get("profile") or {}, hexes(p.get("colour")), p.get("look") or {}
     metal = 0.8 if re.search(r"metal|steel|nickel|chrome|alumin|spun", f"{p.get('material')} {p.get('finish')}".lower()) else 0.0
-    glow = 0.35 if p.get("light") else 0.0
+    sign = str((p.get("light") or {}).get("where") or "").endswith(" only")  # only the lettering or the sign lights, the piece keeps its colour
+    glow = 0.35 if p.get("light") and not sign else 0.0
     if p["kind"] in ("lens", "display", "screen"):
         glow = 0.0
-    elif p.get("light"):
+    elif p.get("light") and not sign:
         colors = hexes((p["light"] or {}).get("colour")) if hexes((p["light"] or {}).get("colour"))[0] != "#1a1a1c" else colors
     see_through = 0.35 if look.get("type") == "led_meter" else 1.0
     mat = material(colors[0], glow=glow, metal=metal, rough=0.34 if metal else 0.45, alpha=see_through)
@@ -983,9 +1012,13 @@ def camera(rows, key, size):
         k = min(1, 1600 / wide)
         scene.render.resolution_x, scene.render.resolution_y = round(wide * k), round(high * k)
         return
-    data.lens = 60
-    o.location = (0.55 * size, -1.75 * size, 1.45 * size)
-    o.rotation_euler = (Vector((0, 0, 0)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    eye, aim_at, lens = (
+        json.loads("[" + next((a.split("=", 1)[1] for a in sys.argv if a.startswith(n + "=")), v) + "]")
+        for n, v in (("--eye", ""), ("--at", "0,0,0"), ("--lens", "60"))
+    )
+    data.lens = lens[0]
+    o.location = eye or (0.55 * size, -1.75 * size, 1.45 * size)
+    o.rotation_euler = (Vector(aim_at) - o.location).to_track_quat("-Z", "Y").to_euler()
     scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
 
 
@@ -1213,7 +1246,7 @@ def main():
         where = turned(face, (x, y, z))
         style = str((controls.get(item["id"]) or {}).get("style"))
         code = next((v for k, v in TINT.items() if k in style), None)
-        if code:  # one piece, placed in two colours: the red and the white phono socket
+        if code and len(data.materials) < 2:  # one piece, placed in two colours: the red and the white phono socket
             data = data.copy()
             data.materials[0] = material(code, rough=0.4)
         if item.get("axis"):
@@ -1314,6 +1347,13 @@ def main():
                 uv.data[loop.index].uv = ((0, 0), (1, 0), (1, z1 / H), (0, z0 / H))[loop.vertex_index]
             sheet.materials.append(material("#121213", image=picture, rough=0.5))
             add("print " + face + (f" {level:g}" if level else ""), sheet, None, root)
+    if art.get("top") and not plates and Image.open(art["top"]).getbbox():  # no piece carries the top print: lay it on as a film
+        sheet = Artwork(W, D, None, False)
+        whole = Image.open(art["top"]).convert("RGBA")
+        bare = ImageChops.difference(whole.convert("RGB"), Image.new("RGB", whole.size, whole.getpixel((0, 0))[:3])).convert("L")
+        whole.putalpha(ImageChops.darker(whole.getchannel("A"), bare.point(lambda v: min(255, v * 3))))  # only the print, not its ground
+        sheet.image = whole
+        raised[-0.03] = sheet
     for level, sheet in raised.items():
         path = out / f"{name}-print-level-{level:g}.png"
         sheet.image.save(path)

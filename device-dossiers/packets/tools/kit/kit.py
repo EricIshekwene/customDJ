@@ -373,7 +373,7 @@ class Packet:
 
     # ---- sources -------------------------------------------------------------------------------------------------------
     def source(s, key, file=None, url=None, page=None, title=None, kind=None, tag=None, tol=None, note=None):
-        rec = next((r for r in s.saved if (file and r["file"].endswith(file)) or (url and r["url"] == url)), None)
+        rec = next((r for r in s.saved if (file and (r.get("file") or "").endswith(file)) or (url and r["url"] == url)), None)
         if file and not rec:
             raise SystemExit(f"source {key}: {file} is not in {s.raw}/sources.json (download it with fetch.py)")
         s.src[key] = {

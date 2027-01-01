@@ -1,0 +1,3910 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-tt250usb",
+ "units": "mm",
+ "generated": "2027-01-01",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "pub", "src": "T23"},
+    "d": {"v": 352.0, "c": "pub", "src": "T23"},
+    "h": {"v": 49.9, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "from 28.1 to 78.0"}
+   },
+   "dims": {
+    "break_below_top": {"v": 35.4, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "fine line along all four walls"},
+    "inset_bottom": {"v": 4.1, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "the lower part leans in"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B01+B11T+B13+T_DJ",
+    "tol": 0.8,
+    "base": "lower edge of the case",
+    "solids": [
+     {"inset": [[4.1, 0], [0.25, 19.4]], "w": 450, "d": 352, "r": 2},
+     {"inset": [[0, 19.3], [0, 49.9]], "w": 450, "d": 352, "r": 1.5},
+     {"cut": true, "box": [62.5, 1.2, 22.8], "at": [-6.1, -176, 21.5]},
+     {"cut": true, "box": [12.0, 30, 11.0], "at": [12.1, -176, 24.5]},
+     {"cut": true, "box": [9.0, 30, 9.0], "at": [-27.8, -176, 25.5]}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#27282b",
+   "finish": "dark grey, very fine grain",
+   "detail": ["Upright wall from the top plate down to a fine line 35.4 below the top face, then a flat lower part that leans in by 4 mm."],
+   "references": [
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "front wall, step and round edge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "pockets",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "pocket close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+     "shows": "front left corner",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "front and right wall",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    }
+   ],
+   "build": ["Two stacked boxes."],
+   "unknown": ["wall thickness, ribs, underside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "pub", "src": "T23"},
+    "d": {"v": 352.0, "c": "pub", "src": "T23"},
+    "h": {"v": 5.0, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "dark edge between top and wall"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "corners"},
+    "edge_bevel": {"v": 2.2, "c": "drw", "src": "T4", "tol": 0.5, "how": "double line along the edge"},
+    "well_dia": {"v": 335.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "well_depth": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "the platter runs in a round recess; its floor is seen without the platter in one photo"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#2b2c2f",
+   "finish": "dark grey metallic paint, satin",
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "folded edge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/11_Reloop_RP2000MK2_Lieferumfang.jpg",
+     "shows": "round recess without the platter",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline and openings",
+     "pdf_page": 4
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "colour",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Lid 5 mm high with a small round edge.", "Cut one opening for every control from assembly.json.", "Round recess for the platter."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "platter_well",
+   "name": "Floor of the platter recess",
+   "kind": "plate",
+   "count": 1,
+   "size": {"dia": {"v": 335.42, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "sheet"}},
+   "dims": {
+    "opening_dia": {"v": 335.42, "c": "drw", "src": "M3", "tol": 0.3},
+    "bush_hole_dia": {"v": 29.0, "c": "photo", "src": "B08", "tol": 3, "how": "round opening round the bush, against the spindle of 7.2"},
+    "screw_circle_dia": {"v": 98.0, "c": "photo", "src": "B08", "tol": 10, "how": "four motor screws"},
+    "groove_dia": {"v": 105.0, "c": "photo", "src": "B08", "tol": 10, "how": "fine pressed ring"},
+    "screw_count": 4
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[14.5, 0], [167.7, 0], [167.7, 3.0], [166.9, 3.0], [166.9, 1.0], [14.5, 1.0], [14.5, 0]]},
+     {"cyl": [7.0, 2.6], "at": [37.54, 31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [7.0, 2.6], "at": [-37.54, 31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [7.0, 2.6], "at": [-37.54, -31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [7.0, 2.6], "at": [37.54, -31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [8.0, 8.0], "at": [0, 0, 0], "colour": "#c9b27a", "metal": true},
+     {"cyl": [14.0, 3.0], "at": [0, 0, 0], "colour": "#c9b27a", "metal": true},
+     {"cyl": [29.0, 0.4], "colour": "#a9a9aa", "metal": true}
+    ],
+    "c": "est",
+    "src": "B08+B11",
+    "tol": 3
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet, brass bush",
+   "colour": "#2b2c2f",
+   "finish": "as the top plate",
+   "detail": [
+    "Hidden under the platter: a brass bush with the steel spindle, four black cross-head screws of the motor, a fine pressed ring, some small holes and the voltage selector."
+   ],
+   "references": [
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/08_Reloop_RP2000MK2_Dorn.jpg",
+     "shows": "bush, screws and pressed ring",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/11_Reloop_RP2000MK2_Lieferumfang.jpg",
+     "shows": "whole recess from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "B01",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+     "shows": "recess without the platter",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat ring with a low wall.", "Bush and four screw heads."],
+   "unknown": ["depth of the recess", "place of the voltage selector"],
+   "used_for": ["platter_well"]
+  },
+  {
+   "id": "platter",
+   "name": "Platter",
+   "kind": "platter",
+   "count": 1,
+   "size": {"dia": {"v": 332.0, "c": "pub", "src": "PAGE"}, "h": {"v": 12.5, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "from 82.4 to 94.9"}},
+   "dims": {
+    "cone_angle_deg": {"v": 29.92, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.1, "how": "fitted on 1,900 dots in three photos"},
+    "cone_top_dia": {"v": 301.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "top_dia": {"v": 295.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "lip_in_dia": {"v": 328.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "dot_rows": 4,
+    "dot_rise": {"v": 0.4, "c": "est", "src": null, "tol": 0.15, "how": "shadow beside the dots"},
+    "dot_small_dia_base": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "dot_big_dia_base": {"v": 3.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "dot_small_dia_top": {"v": 2.05, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright area"},
+    "dot_big_dia_top": {"v": 2.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright area"},
+    "outer_row_top_z": {"v": 86.55, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.1, "how": "fitted on the dots"},
+    "round_hole_dia": {"v": 26.5, "c": "photo", "src": "B06", "tol": 1.5, "how": "two holes in the plate"},
+    "square_hole_w": {"v": 43.0, "c": "photo", "src": "B06", "tol": 3, "how": "two openings"},
+    "square_hole_d": {"v": 28.0, "c": "photo", "src": "B06", "tol": 3, "how": "two openings"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "82.4 above the desk",
+    "solids": [
+     {
+      "rz": [
+       [0, 1.5], [150.0, 1.5], [150.0, 0], [165.6, 0], [166.0, 0.3], [166.0, 2.3], [165.4, 2.7], [164.05, 2.7], [150.65, 10.41], [150.65, 10.9], [150.2, 11.2], [147.5, 12.5],
+       [0, 12.5]
+      ]
+     },
+     {"rz": [[150.7, 10.08], [163.95, 2.45], [163.95, 2.77], [150.7, 10.4]], "colour": "#0f0f10"}
+    ],
+    "dots": [
+     {"r": 152.148, "z": 9.545, "count": 180, "first_deg": 0.0, "dia": 2.5, "top_dia": 2.05, "rise": 0.4, "lean_deg": 29.92},
+     {"r": 155.475, "z": 7.63, "count": 133, "first_deg": 0.434, "dia": 3.3, "top_dia": 2.85, "rise": 0.4, "lean_deg": 29.92},
+     {"r": 158.804, "z": 5.714, "count": 216, "first_deg": 0.0, "dia": 2.5, "top_dia": 2.05, "rise": 0.4, "lean_deg": 29.92},
+     {"r": 162.132, "z": 3.799, "count": 160, "first_deg": 0.0, "dia": 3.3, "top_dia": 2.85, "rise": 0.4, "lean_deg": 29.92}
+    ],
+    "c": "drw",
+    "src": "M3+HERO+FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "turntable_platter", "dot_color": "#dcdcde"},
+   "material": "die-cast aluminium",
+   "colour": "#b9b9bb",
+   "finish": "bright turned lip and shoulder; the cone between them satin black with raised bright dots; the top under the mat is black",
+   "detail": [
+    "Four rows of dots from the spindle outward: 180 small, 133 big, 216 small, 160 big. Small dots stand for 33, big ones for 45; the two inner rows are for 50 Hz mains, the two outer ones for 60 Hz.",
+    "In the black plate under the mat are two round holes 77 from the spindle and two openings with bent sides 113 from it (the voltage selector is reached through them).",
+    "Below it is bare cast metal with a hub, an inner ring and radial ribs."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "rpm": [33.333, 45]},
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "689 dots from above",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+     "shows": "every dot found again",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "dots, lip and shoulder close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/06_Reloop_RP2000MK2_Plattenteller.jpg",
+     "shows": "plate without the mat",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/07_Reloop_RP-2000MK2_Plattenteller_unten.jpg",
+     "shows": "from below",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circles of 332, 300.4, 297.8 mm",
+     "pdf_page": 4
+    },
+    {
+     "source": "B01",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+     "shows": "platter from above, with two finger holes and two round openings",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "on this unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Paint the cone black.", "Add the 689 studs from dots."],
+   "unknown": ["the exact step under the mat"],
+   "used_for": ["deck.platter"]
+  },
+  {
+   "id": "slip_mat",
+   "name": "Slip mat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 295.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "usual felt; its edge in the photos fits"}},
+   "dims": {
+    "ring_out_dia": {"v": 275.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "ring_in_dia": {"v": 271.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "hole_dia": {"v": 7.4, "c": "est", "src": null, "tol": 0.3, "how": "fits the spindle"}
+   },
+   "look": {"type": "platter"},
+   "material": "felt",
+   "colour": "#232324",
+   "finish": "woven felt, black, light grey ring",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+     "shows": "mat with its ring",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "on this unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat felt disc."],
+   "used_for": ["deck.slip_mat"]
+  },
+  {
+   "id": "spindle",
+   "name": "Centre spindle",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.2, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "standard pin of 7.2; the photo agrees"},
+    "h": {"v": 12.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.5, "how": "tip at 108.9 above the desk"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top of the slip mat",
+    "rz": [[0, 0], [3.6, 0], [3.6, 7.0], [3.2, 7.6], [1.1, 11.6], [0.6, 12.2], [0, 12.4]],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.4
+   },
+   "look": {"type": "spindle"},
+   "material": "steel",
+   "colour": "#c8c8ca",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "cone and pin",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/08_Reloop_RP2000MK2_Dorn.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "from the side",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "on this unit",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.spindle"]
+  },
+  {
+   "id": "zero_light",
+   "name": "Zero mark light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush lens"}
+   },
+   "look": {"type": "led", "style": "bar", "light": "#7fe04a"},
+   "material": "plastic",
+   "colour": "#aec47b",
+   "finish": "green, flush",
+   "light": {"colour": "#7fe04a", "where": "lights at zero"},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "green bar",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "TEMPOCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_6.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline 5.5 x 2.5",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "lit green",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    }
+   ],
+   "build": ["Flush bar left of the middle of the scale."],
+   "used_for": ["pitch.zero_light"]
+  },
+  {
+   "id": "scale_plate",
+   "name": "Arm base plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "dia": {"v": 117.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 2.2, "c": "photo", "src": "UREAR", "tol": 0.6, "how": "low cone below the ring, seen from behind"}
+   },
+   "dims": {
+    "inner_dia": {"v": 88.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "cut_radius": {"v": 167.7, "c": "drw", "src": "M3", "tol": 0.3, "how": "cut off along the opening of the platter"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -0.5], [58.5, -0.5], [58.4, 0.2], [57.8, 0.4], [51.0, 1.2], [44.5, 2.0], [0, 2.0]]},
+     {"rz": [[58.4, -0.3], [58.9, -0.3], [58.9, 0.06], [58.4, 0.06], [58.4, -0.3]], "colour": "#050505"},
+     {"cyl": [336.0, 9], "at": [-198.92, 80.0, -3], "cut": true}
+    ],
+    "c": "photo",
+    "src": "M3+UREAR+FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["It falls away toward its edge; a fine dark gap runs round it.", "Beside the platter it is cut off along the round opening.", "No height scale is printed on it."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "plate from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circle and cut",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "low cone from behind",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circle of 117",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Revolve the profile, cut it round the spindle."],
+   "used_for": ["tonearm.scale_plate"]
+  },
+  {
+   "id": "height_ring",
+   "name": "Arm height ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {
+    "dia": {"v": 87.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 10.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 83.9 to 93.9 above the desk"}
+   },
+   "dims": {
+    "nose_reach": {"v": 57.3, "c": "drw", "src": "T4", "tol": 0.2, "how": "round nose under the arm rest"},
+    "chamfer_in_dia": {"v": 84.8, "c": "drw", "src": "T4", "tol": 0.6, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "T4+G06+T_DJ",
+    "tol": 0.8,
+    "solids": [
+     {"rz": [[0, 0], [43.5, 0], [43.5, 9.0], [42.4, 10.0], [0, 10.0]]},
+     {
+      "xy": [[-12.0, 36.0], [-9.6, 46.0], [-8.9, 51.0], [-7.4, 54.2], [-4.6, 56.5], [0, 57.3], [4.6, 56.5], [7.4, 54.2], [8.9, 51.0], [9.6, 46.0], [12.0, 36.0]],
+      "h": 9.4,
+      "round": 0.4
+     }
+    ]
+   },
+   "look": {"type": "arm_height_ring", "style": "ribbed"},
+   "material": "plastic",
+   "colour": "#2b2c2f",
+   "finish": "dark grey, smooth",
+   "detail": ["Smooth round base with a nose under the arm rest and a bulge under the ANTI-SKATING dial; the whole base turns to change the arm height."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 180.0, "c": "est", "src": null, "tol": 90, "how": "as on sister units; the manual gives no number"},
+    "lifts_arm_mm": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "as on sister units"}
+   },
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "ribs from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "ribs from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles of 88.1, 87.0 and 84.9",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "on this unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circle of 87",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Round base with a bevel.", "Nose toward the player."],
+   "used_for": ["tonearm.height_ring.ring"]
+  },
+  {
+   "id": "arm_base",
+   "name": "Arm base disc",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 80.6, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 1.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.8, "how": "top at 95.5 above the desk"}},
+   "dims": {
+    "slot_x0": {"v": 394.42, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_x1": {"v": 397.42, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_y0": {"v": 113.16, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_y1": {"v": 127.0, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [40.3, 0], [40.3, 1.1], [39.8, 1.6], [0, 1.6]]}, {"box": [3.0, 13.84, 6], "at": [18.0, 25.08, -1], "cut": true}],
+    "c": "drw",
+    "src": "M3+HERO",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "disc from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circle and lever slot",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat disc with a slot for the lever."],
+   "used_for": ["tonearm.base"]
+  },
+  {
+   "id": "turret",
+   "name": "Arm bearing seat",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 35.7, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 9.0, "c": "est", "src": null, "tol": 1.5, "how": "its ring lies as high as the dial housing in the front photo"}
+   },
+   "dims": {"step_dia": {"v": 30.0, "c": "drw", "src": "M3", "tol": 0.3}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [17.85, 0], [17.85, 8.4], [17.3, 9.0], [15.4, 9.0], [15.0, 7.6], [0, 8.2]], "c": "drw", "src": "M3+FRONT", "tol": 1},
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["A bright edge runs round it; the field inside is a little lower."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "two rings round the pivot",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "round seat under the arm",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["tonearm.turret"]
+  },
+  {
+   "id": "arm_bracket",
+   "name": "Arm bracket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "leg to the end over the pivot"},
+    "d": {"v": 11.8, "c": "drw", "src": "M3", "tol": 0.3, "how": "width of the bar"},
+    "h": {"v": 39.7, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "screw on top 52.3 above the top face in two photos"}
+   },
+   "dims": {
+    "top_bar_h": {
+     "v": 4.9,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "end_radius": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "leg_d_top": {"v": 11.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "leg_inner_x": {"v": -26.9, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "inner side of the leg from the pivot"},
+    "lean_of_leg": {
+     "v": 3.4,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.5,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "corner_radius": {"v": 4.2, "c": "photo", "src": "REAR+ARMCU", "tol": 0.8, "how": "outer upper corner"},
+    "turned_deg": {"v": 25.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "the bar runs to the left and to the rear"},
+    "edge_radius": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "bright lines along the edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-36.0, 0.0], [-32.584, 35.87], [-32.445, 36.63], [-32.167, 37.36], [-31.76, 38.02], [-31.237, 38.6], [-30.618, 39.07], [-29.922, 39.41], [-29.174, 39.63],
+       [-28.4, 39.7], [6.0, 39.7], [6.0, 35.4], [-23.9, 35.4], [-24.676, 35.3], [-25.4, 35.0], [-26.021, 34.52], [-26.498, 33.9], [-26.798, 33.18], [-26.9, 32.4],
+       [-26.9, 11.5], [-26.9, 11.5], [-26.802, 10.88], [-26.518, 10.32], [-26.076, 9.88], [-25.518, 9.6], [-24.9, 9.5], [6.0, 9.5], [6.0, 0.0]
+      ],
+      "d": 16,
+      "within": {
+       "xy": [
+        [-40.0, -5.9], [0, -5.9], [1.025, -5.81], [2.018, -5.544], [2.95, -5.11], [3.792, -4.52], [4.52, -3.792], [5.11, -2.95], [5.544, -2.018], [5.81, -1.025], [5.9, 0.0],
+        [5.81, 1.025], [5.544, 2.018], [5.11, 2.95], [4.52, 3.792], [3.792, 4.52], [2.95, 5.11], [2.018, 5.544], [1.025, 5.81], [0, 5.9], [-40.0, 5.9]
+       ],
+       "h": 60,
+       "at": [0, 0, -5]
+      },
+      "round": 0.6
+     }
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+M3",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#1b1b1c",
+   "finish": "grained satin black, light catches its edges",
+   "detail": [
+    "A C-shaped yoke: a broad leaning leg at the left, a bar over the top that ends in a half circle right over the pivot.",
+    "It is fixed to the base and does not turn with the arm."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "almost from the front",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "grain, from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "on this unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Pull the outline 11.8 mm deep.", "Round the edges, round the end over the pivot."],
+   "used_for": ["tonearm.bracket"]
+  },
+  {
+   "id": "gimbal",
+   "name": "Gimbal frame",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from 22.5 left to 18.0 right of the pivot"},
+    "d": {"v": 9.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 24.5, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 106.2 to 130.7 above the desk"}
+   },
+   "dims": {
+    "bar_top": {
+     "v": 4.2,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "bar_right": {
+     "v": 5.2,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.5,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "bar_left": {
+     "v": 4.0,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.6,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "corner_r": {
+     "v": 4.5,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.8,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "cross_tube_dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_dia": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "side_screw_z": {"v": 118.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.8, "how": "both side screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [18.0, 20.0], [17.78, 21.391], [17.141, 22.645], [16.145, 23.641], [14.891, 24.28], [13.5, 24.5], [-18.0, 24.5], [-19.391, 24.28], [-20.645, 23.641],
+       [-21.641, 22.645], [-22.28, 21.391], [-22.5, 20.0], [-22.5, 4.5], [-22.28, 3.109], [-21.641, 1.855], [-20.645, 0.859], [-19.391, 0.22], [-18.0, 0.0], [13.5, 0.0],
+       [14.891, 0.22], [16.145, 0.859], [17.141, 1.855], [17.78, 3.109], [18.0, 4.5]
+      ],
+      "d": 9.6,
+      "round": 0.7
+     },
+     {
+      "pts": [
+       [12.6, 18.5], [12.512, 19.056], [12.256, 19.558], [11.858, 19.956], [11.356, 20.212], [10.8, 20.3], [-16.6, 20.3], [-17.156, 20.212], [-17.658, 19.956],
+       [-18.056, 19.558], [-18.312, 19.056], [-18.4, 18.5], [-18.4, 6.0], [-18.312, 5.444], [-18.056, 4.942], [-17.658, 4.544], [-17.156, 4.288], [-16.6, 4.2], [10.8, 4.2],
+       [11.356, 4.288], [11.858, 4.544], [12.256, 4.942], [12.512, 5.444], [12.6, 6.0]
+      ],
+      "d": 30,
+      "cut": true
+     },
+     {"cyl": [9.0, 30.0], "at": [-17.6, 0, 12.3], "axis": [1, 0, 0], "colour": "#c2c2c4", "metal": true, "bevel": 0.5},
+     {"cyl": [6.0, 32.4], "at": [-18.8, 0, 12.3], "axis": [1, 0, 0], "colour": "#2a2a2c"}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+M3",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#19191a",
+   "finish": "grained satin black, bright tube across",
+   "detail": ["A rounded frame that hangs in the bracket on the pivot screw and turns with the arm.", "The arm body tilts on a bright cross tube between two side screws."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 65.0, "c": "est", "src": null, "tol": 10, "how": "from the rest to the end of a record"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "frame, tube and right screw",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "left screw",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Rounded frame with 4 to 5 mm bars.", "Cross tube through it."],
+   "used_for": ["tonearm.gimbal"]
+  },
+  {
+   "id": "pivot_screw",
+   "name": "Pivot screw",
+   "kind": "screw",
+   "count": 3,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "low nut"}},
+   "dims": {"inner_dia": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.3}, "slot_w": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [6.0, 0.5], "bevel": 0.15}, {"cyl": [4.0, 0.7], "bevel": 0.1}, {"box": [8, 0.6, 1], "at": [0, 0, 0.3], "cut": true}],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "slotted screw in a bright nut with notches",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Bright ring with a slotted screw in it."],
+   "used_for": ["tonearm.pivot_screw_top", "tonearm.pivot_screw_side", "tonearm.pivot_screw_side_l"]
+  },
+  {
+   "id": "arm_body",
+   "name": "Arm body",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 51.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "length along the arm"}},
+   "dims": {
+    "front_dia": {"v": 11.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "rear_dia": {"v": 8.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "taper_from": {"v": 40.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from the rear end"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end; runs along the arm",
+    "rz": [[0, 0], [4.4, 0], [5.3, 1.4], [6.4, 2.0], [7.0, 2.6], [7.0, 40.5], [5.8, 50.5], [5.25, 51.0], [4.6, 51.0], [0, 51.0]],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "metal",
+   "colour": "#a9a9ad",
+   "finish": "satin silver metallic",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "taper toward the tube",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "on this unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.body"]
+  },
+  {
+   "id": "arm_tube",
+   "name": "Arm tube",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3}},
+   "dims": {
+    "bend_1_radius": {"v": 57.3, "c": "drw", "src": "M3", "tol": 3},
+    "bend_1_deg": {"v": 15.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "bend_2_radius": {"v": 49.9, "c": "drw", "src": "M3", "tol": 1},
+    "bend_2_deg": {"v": 42.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "length": 146.8
+   },
+   "profile": {
+    "kind": "path",
+    "dia": 9.0,
+    "path": [
+     [-0.953, 28.884, -0.55], [-1.247, 38.569, -0.722], [-1.263, 40.212, -0.751], [-1.212, 41.855, -0.78], [-1.093, 43.494, -0.809], [-0.907, 45.127, -0.838],
+     [-0.654, 46.75, -0.867], [-0.335, 48.362, -0.896], [0.051, 49.96, -0.926], [0.501, 51.54, -0.955], [1.017, 53.1, -0.984], [1.595, 54.638, -1.013],
+     [25.178, 113.595, -2.138], [26.501, 117.335, -2.208], [27.517, 121.17, -2.279], [28.22, 125.074, -2.349], [28.604, 129.023, -2.419], [28.668, 132.989, -2.489],
+     [28.411, 136.948, -2.56], [27.834, 140.873, -2.63], [26.942, 144.738, -2.7], [25.74, 148.519, -2.771], [24.236, 152.19, -2.841], [13.45, 175.75, -3.3]
+    ],
+    "base": "the pivot at the height of the tube axis",
+    "c": "photo",
+    "src": "B13",
+    "tol": 1
+   },
+   "look": {"type": "tonearm"},
+   "material": "metal tube",
+   "colour": "#d4d4d6",
+   "finish": "polished chrome",
+   "detail": [
+    "The S: straight 7 mm, bend to the right (radius 57, 15 degrees), straight 68 mm, bend to the left (radius 50, 42 degrees), straight 20 mm.",
+    "On its rest it falls from 118.2 above the desk at the pivot to 114.9 at the lock nut, about 1 degree."
+   ],
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "both edges of the tube; the drawing shows the arm on the record, the photos show it 22.1 degrees further out on its rest",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "reflections",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "middle line read at 16 places",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "shape",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Sweep a 9.0 mm circle along the path."],
+   "used_for": ["tonearm.tube"]
+  },
+  {
+   "id": "locking_nut",
+   "name": "Headshell lock nut",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 15.9, "c": "photo", "src": "ARMCU", "tol": 0.8, "how": "length along the arm, up to the shell; the drawing shows 14.5"}
+   },
+   "dims": {
+    "black_ring_at": {"v": 14.7, "c": "photo", "src": "ARMCU", "tol": 0.6, "how": "fine black ring near the shell"},
+    "body_dia": {"v": 13.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "knurl_from": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "knurl_to": {"v": 6.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "end_ring_dia": {"v": 12.0, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "end of the tube; runs toward the shell",
+    "solids": [
+     {"rz": [[0, 0], [6.2, 0], [6.45, 0.3], [6.45, 14.4], [6.25, 14.6], [0, 14.6]]},
+     {"rz": [[0, 14.55], [6.1, 14.55], [6.1, 15.1], [0, 15.1]], "colour": "#0b0b0c"},
+     {"rz": [[0, 15.05], [6.0, 15.05], [6.0, 15.9], [0, 15.9]]},
+     {
+      "xy": [
+       [0.055, -7.0], [0.549, -6.978], [0.612, -6.471], [0.966, -6.428], [1.149, -6.905], [1.634, -6.807], [1.616, -6.296], [1.96, -6.197], [2.215, -6.64], [2.679, -6.467],
+       [2.581, -5.965], [2.905, -5.815], [3.227, -6.212], [3.657, -5.968], [3.483, -5.488], [3.779, -5.288], [4.159, -5.631], [4.546, -5.323], [4.299, -4.876],
+       [4.56, -4.632], [4.988, -4.911], [5.323, -4.546], [5.008, -4.143], [5.228, -3.862], [5.695, -4.07], [5.968, -3.657], [5.595, -3.309], [5.768, -2.996], [6.262, -3.129],
+       [6.467, -2.679], [6.044, -2.393], [6.166, -2.057], [6.674, -2.111], [6.807, -1.634], [6.343, -1.418], [6.412, -1.067], [6.922, -1.041], [6.978, -0.549],
+       [6.487, -0.408], [6.5, -0.051], [7.0, 0.055], [6.978, 0.549], [6.471, 0.612], [6.428, 0.966], [6.905, 1.149], [6.807, 1.634], [6.296, 1.616], [6.197, 1.96],
+       [6.64, 2.215], [6.467, 2.679], [5.965, 2.581], [5.815, 2.905], [6.212, 3.227], [5.968, 3.657], [5.488, 3.483], [5.288, 3.779], [5.631, 4.159], [5.323, 4.546],
+       [4.876, 4.299], [4.632, 4.56], [4.911, 4.988], [4.546, 5.323], [4.143, 5.008], [3.862, 5.228], [4.07, 5.695], [3.657, 5.968], [3.309, 5.595], [2.996, 5.768],
+       [3.129, 6.262], [2.679, 6.467], [2.393, 6.044], [2.057, 6.166], [2.111, 6.674], [1.634, 6.807], [1.418, 6.343], [1.067, 6.412], [1.041, 6.922], [0.549, 6.978],
+       [0.408, 6.487], [0.051, 6.5], [-0.055, 7.0], [-0.549, 6.978], [-0.612, 6.471], [-0.966, 6.428], [-1.149, 6.905], [-1.634, 6.807], [-1.616, 6.296], [-1.96, 6.197],
+       [-2.215, 6.64], [-2.679, 6.467], [-2.581, 5.965], [-2.905, 5.815], [-3.227, 6.212], [-3.657, 5.968], [-3.483, 5.488], [-3.779, 5.288], [-4.159, 5.631],
+       [-4.546, 5.323], [-4.299, 4.876], [-4.56, 4.632], [-4.988, 4.911], [-5.323, 4.546], [-5.008, 4.143], [-5.228, 3.862], [-5.695, 4.07], [-5.968, 3.657], [-5.595, 3.309],
+       [-5.768, 2.996], [-6.262, 3.129], [-6.467, 2.679], [-6.044, 2.393], [-6.166, 2.057], [-6.674, 2.111], [-6.807, 1.634], [-6.343, 1.418], [-6.412, 1.067],
+       [-6.922, 1.041], [-6.978, 0.549], [-6.487, 0.408], [-6.5, 0.051], [-7.0, -0.055], [-6.978, -0.549], [-6.471, -0.612], [-6.428, -0.966], [-6.905, -1.149],
+       [-6.807, -1.634], [-6.296, -1.616], [-6.197, -1.96], [-6.64, -2.215], [-6.467, -2.679], [-5.965, -2.581], [-5.815, -2.905], [-6.212, -3.227], [-5.968, -3.657],
+       [-5.488, -3.483], [-5.288, -3.779], [-5.631, -4.159], [-5.323, -4.546], [-4.876, -4.299], [-4.632, -4.56], [-4.911, -4.988], [-4.546, -5.323], [-4.143, -5.008],
+       [-3.862, -5.228], [-4.07, -5.695], [-3.657, -5.968], [-3.309, -5.595], [-2.996, -5.768], [-3.129, -6.262], [-2.679, -6.467], [-2.393, -6.044], [-2.057, -6.166],
+       [-2.111, -6.674], [-1.634, -6.807], [-1.418, -6.343], [-1.067, -6.412], [-1.041, -6.922], [-0.549, -6.978], [-0.408, -6.487], [-0.051, -6.5]
+      ],
+      "h": 1.05,
+      "at": [0, 0, 2.6],
+      "round": 0.12
+     },
+     {
+      "xy": [
+       [0.604, -6.974], [1.095, -6.914], [1.118, -6.403], [1.468, -6.332], [1.688, -6.794], [2.163, -6.657], [2.105, -6.15], [2.44, -6.025], [2.729, -6.446], [3.178, -6.237],
+       [3.042, -5.744], [3.353, -5.569], [3.704, -5.94], [4.114, -5.663], [3.903, -5.198], [4.182, -4.976], [4.588, -5.287], [4.95, -4.95], [4.668, -4.523], [4.909, -4.26],
+       [5.358, -4.504], [5.663, -4.114], [5.318, -3.738], [5.515, -3.44], [5.997, -3.611], [6.237, -3.178], [5.837, -2.86], [5.985, -2.535], [6.488, -2.628], [6.657, -2.163],
+       [6.213, -1.911], [6.308, -1.567], [6.819, -1.581], [6.914, -1.095], [6.435, -0.916], [6.476, -0.561], [6.983, -0.494], [7.0, -0.0], [6.499, 0.102], [6.484, 0.459],
+       [6.974, 0.604], [6.914, 1.095], [6.403, 1.118], [6.332, 1.468], [6.794, 1.688], [6.657, 2.163], [6.15, 2.105], [6.025, 2.44], [6.446, 2.729], [6.237, 3.178],
+       [5.744, 3.042], [5.569, 3.353], [5.94, 3.704], [5.663, 4.114], [5.198, 3.903], [4.976, 4.182], [5.287, 4.588], [4.95, 4.95], [4.523, 4.668], [4.26, 4.909],
+       [4.504, 5.358], [4.114, 5.663], [3.738, 5.318], [3.44, 5.515], [3.611, 5.997], [3.178, 6.237], [2.86, 5.837], [2.535, 5.985], [2.628, 6.488], [2.163, 6.657],
+       [1.911, 6.213], [1.567, 6.308], [1.581, 6.819], [1.095, 6.914], [0.916, 6.435], [0.561, 6.476], [0.494, 6.983], [0.0, 7.0], [-0.102, 6.499], [-0.459, 6.484],
+       [-0.604, 6.974], [-1.095, 6.914], [-1.118, 6.403], [-1.468, 6.332], [-1.688, 6.794], [-2.163, 6.657], [-2.105, 6.15], [-2.44, 6.025], [-2.729, 6.446], [-3.178, 6.237],
+       [-3.042, 5.744], [-3.353, 5.569], [-3.704, 5.94], [-4.114, 5.663], [-3.903, 5.198], [-4.182, 4.976], [-4.588, 5.287], [-4.95, 4.95], [-4.668, 4.523], [-4.909, 4.26],
+       [-5.358, 4.504], [-5.663, 4.114], [-5.318, 3.738], [-5.515, 3.44], [-5.997, 3.611], [-6.237, 3.178], [-5.837, 2.86], [-5.985, 2.535], [-6.488, 2.628], [-6.657, 2.163],
+       [-6.213, 1.911], [-6.308, 1.567], [-6.819, 1.581], [-6.914, 1.095], [-6.435, 0.916], [-6.476, 0.561], [-6.983, 0.494], [-7.0, 0.0], [-6.499, -0.102], [-6.484, -0.459],
+       [-6.974, -0.604], [-6.914, -1.095], [-6.403, -1.118], [-6.332, -1.468], [-6.794, -1.688], [-6.657, -2.163], [-6.15, -2.105], [-6.025, -2.44], [-6.446, -2.729],
+       [-6.237, -3.178], [-5.744, -3.042], [-5.569, -3.353], [-5.94, -3.704], [-5.663, -4.114], [-5.198, -3.903], [-4.976, -4.182], [-5.287, -4.588], [-4.95, -4.95],
+       [-4.523, -4.668], [-4.26, -4.909], [-4.504, -5.358], [-4.114, -5.663], [-3.738, -5.318], [-3.44, -5.515], [-3.611, -5.997], [-3.178, -6.237], [-2.86, -5.837],
+       [-2.535, -5.985], [-2.628, -6.488], [-2.163, -6.657], [-1.911, -6.213], [-1.567, -6.308], [-1.581, -6.819], [-1.095, -6.914], [-0.916, -6.435], [-0.561, -6.476],
+       [-0.494, -6.983], [-0.0, -7.0], [0.102, -6.499], [0.459, -6.484]
+      ],
+      "h": 1.05,
+      "at": [0, 0, 3.9],
+      "round": 0.12
+     },
+     {
+      "xy": [
+       [1.149, -6.905], [1.634, -6.807], [1.616, -6.296], [1.96, -6.197], [2.215, -6.64], [2.679, -6.467], [2.581, -5.965], [2.905, -5.815], [3.227, -6.212], [3.657, -5.968],
+       [3.483, -5.488], [3.779, -5.288], [4.159, -5.631], [4.546, -5.323], [4.299, -4.876], [4.56, -4.632], [4.988, -4.911], [5.323, -4.546], [5.008, -4.143],
+       [5.228, -3.862], [5.695, -4.07], [5.968, -3.657], [5.595, -3.309], [5.768, -2.996], [6.262, -3.129], [6.467, -2.679], [6.044, -2.393], [6.166, -2.057],
+       [6.674, -2.111], [6.807, -1.634], [6.343, -1.418], [6.412, -1.067], [6.922, -1.041], [6.978, -0.549], [6.487, -0.408], [6.5, -0.051], [7.0, 0.055], [6.978, 0.549],
+       [6.471, 0.612], [6.428, 0.966], [6.905, 1.149], [6.807, 1.634], [6.296, 1.616], [6.197, 1.96], [6.64, 2.215], [6.467, 2.679], [5.965, 2.581], [5.815, 2.905],
+       [6.212, 3.227], [5.968, 3.657], [5.488, 3.483], [5.288, 3.779], [5.631, 4.159], [5.323, 4.546], [4.876, 4.299], [4.632, 4.56], [4.911, 4.988], [4.546, 5.323],
+       [4.143, 5.008], [3.862, 5.228], [4.07, 5.695], [3.657, 5.968], [3.309, 5.595], [2.996, 5.768], [3.129, 6.262], [2.679, 6.467], [2.393, 6.044], [2.057, 6.166],
+       [2.111, 6.674], [1.634, 6.807], [1.418, 6.343], [1.067, 6.412], [1.041, 6.922], [0.549, 6.978], [0.408, 6.487], [0.051, 6.5], [-0.055, 7.0], [-0.549, 6.978],
+       [-0.612, 6.471], [-0.966, 6.428], [-1.149, 6.905], [-1.634, 6.807], [-1.616, 6.296], [-1.96, 6.197], [-2.215, 6.64], [-2.679, 6.467], [-2.581, 5.965], [-2.905, 5.815],
+       [-3.227, 6.212], [-3.657, 5.968], [-3.483, 5.488], [-3.779, 5.288], [-4.159, 5.631], [-4.546, 5.323], [-4.299, 4.876], [-4.56, 4.632], [-4.988, 4.911],
+       [-5.323, 4.546], [-5.008, 4.143], [-5.228, 3.862], [-5.695, 4.07], [-5.968, 3.657], [-5.595, 3.309], [-5.768, 2.996], [-6.262, 3.129], [-6.467, 2.679],
+       [-6.044, 2.393], [-6.166, 2.057], [-6.674, 2.111], [-6.807, 1.634], [-6.343, 1.418], [-6.412, 1.067], [-6.922, 1.041], [-6.978, 0.549], [-6.487, 0.408], [-6.5, 0.051],
+       [-7.0, -0.055], [-6.978, -0.549], [-6.471, -0.612], [-6.428, -0.966], [-6.905, -1.149], [-6.807, -1.634], [-6.296, -1.616], [-6.197, -1.96], [-6.64, -2.215],
+       [-6.467, -2.679], [-5.965, -2.581], [-5.815, -2.905], [-6.212, -3.227], [-5.968, -3.657], [-5.488, -3.483], [-5.288, -3.779], [-5.631, -4.159], [-5.323, -4.546],
+       [-4.876, -4.299], [-4.632, -4.56], [-4.911, -4.988], [-4.546, -5.323], [-4.143, -5.008], [-3.862, -5.228], [-4.07, -5.695], [-3.657, -5.968], [-3.309, -5.595],
+       [-2.996, -5.768], [-3.129, -6.262], [-2.679, -6.467], [-2.393, -6.044], [-2.057, -6.166], [-2.111, -6.674], [-1.634, -6.807], [-1.418, -6.343], [-1.067, -6.412],
+       [-1.041, -6.922], [-0.549, -6.978], [-0.408, -6.487], [-0.051, -6.5], [0.055, -7.0], [0.549, -6.978], [0.612, -6.471], [0.966, -6.428]
+      ],
+      "h": 1.05,
+      "at": [0, 0, 5.2],
+      "round": 0.12
+     }
+    ],
+    "c": "drw",
+    "src": "M3+ARMCU",
+    "tol": 0.5
+   },
+   "look": {"type": "locking_nut"},
+   "material": "metal",
+   "colour": "#cfcfd1",
+   "finish": "polished, one band of three rows of diamond knurling",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": {"v": 30.0, "c": "est", "src": null, "tol": 15, "how": "bayonet lock"}},
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "knurled band and polished sleeve",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "G15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/15_numark_TT250USB_097-2048x1205.jpg",
+     "shows": "open end",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Revolve the sleeve, a black ring and a bright end ring.", "Three rows of 40 small teeth as knurl (the count is an estimate)."],
+   "used_for": ["tonearm.locking_nut.nut"]
+  },
+  {
+   "id": "headshell",
+   "name": "Headshell",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 51.3, "c": "drw", "src": "M3", "tol": 0.3, "how": "from the nut to the front edge"},
+    "h": {"v": 13.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "from the lower end of the side walls at 107.8 to the top at 120.8"}
+   },
+   "dims": {
+    "rear_w": {"v": 14.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "top_z": {"v": 120.8, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.2, "how": "four holes and both rear corners in three photos"},
+    "front_top_z": {"v": 118.15, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "both front corners"},
+    "front_edge_h": {
+     "v": 1.65,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.3,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "fold_from": {"v": 50.0, "c": "photo", "src": "HERO", "tol": 1.5, "how": "fine crease between the small hole and the screws"},
+    "screw_slot_w": {"v": 4.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_slot_through_w": {"v": 2.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_slot_len": {"v": 12.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_pitch": {"v": 12.7, "c": "drw", "src": "M3", "tol": 0.3},
+    "lift_reach": {"v": 28.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "from the middle of the shell"},
+    "lift_top_z": {
+     "v": 125.9,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "lift_tip_z": {
+     "v": 122.6,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "lift_w_root": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.6},
+    "lift_w_tip": {"v": 1.3, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "narrow top face of the lift"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lower end of the side walls, 107.8 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {
+      "xy": [
+       [-7.2, 15.0], [-6.6, 14.45], [6.6, 14.45], [7.2, 15.0], [7.3, 43.2], [7.9, 44.3], [8.7, 44.9], [9.9, 45.2], [10.3, 45.9], [10.3, 50.05], [-10.15, 50.05],
+       [-10.2, 45.9], [-9.7, 45.2], [-8.6, 44.9], [-7.8, 44.3], [-7.2, 43.2]
+      ],
+      "h": 1.8,
+      "at": [0, 0, 11.2]
+     },
+     {
+      "pts": [[49.9, 11.367], [66.0, 8.649], [66.0, 10.299], [49.9, 13.017]],
+      "d": 21,
+      "turn": 90,
+      "within": {"xy": [[-10.15, 50.0], [10.3, 50.0], [10.25, 64.2], [9.6, 64.9], [5.0, 65.5], [0, 65.75], [-5.0, 65.5], [-9.5, 64.9], [-10.1, 64.2]], "h": 20, "at": [0, 0, 0]}
+     },
+     {
+      "xy": [
+       [-3.8, 58.2], [-4.122, 59.4], [-5.0, 60.278], [-6.2, 60.6], [-7.4, 60.278], [-8.278, 59.4], [-8.6, 58.2], [-8.6, 50.7], [-8.278, 49.5], [-7.4, 48.622], [-6.2, 48.3],
+       [-5.0, 48.622], [-4.122, 49.5], [-3.8, 50.7]
+      ],
+      "h": 12,
+      "at": [0, 0, 6.0],
+      "cut": true
+     },
+     {
+      "xy": [
+       [8.9, 58.2], [8.578, 59.4], [7.7, 60.278], [6.5, 60.6], [5.3, 60.278], [4.422, 59.4], [4.1, 58.2], [4.1, 50.7], [4.422, 49.5], [5.3, 48.622], [6.5, 48.3],
+       [7.7, 48.622], [8.578, 49.5], [8.9, 50.7]
+      ],
+      "h": 12,
+      "at": [0, 0, 6.0],
+      "cut": true
+     },
+     {
+      "pts": [[14.45, 0], [19.3, 0], [20.6, 1.2], [22.7, 3.8], [24.3, 5.2], [26.0, 6.4], [28.0, 7.4], [30.0, 8.0], [36.0, 8.6], [43.5, 9.0], [43.5, 11.35], [14.45, 11.35]],
+      "d": 1.4,
+      "turn": 90,
+      "at": [-6.5, 0, 0]
+     },
+     {
+      "pts": [[14.45, 0], [19.3, 0], [20.6, 1.2], [22.7, 3.8], [24.3, 5.2], [26.0, 6.4], [28.0, 7.4], [30.0, 8.0], [36.0, 8.6], [43.5, 9.0], [43.5, 11.35], [14.45, 11.35]],
+      "d": 1.4,
+      "turn": 90,
+      "at": [6.5, 0, 0]
+     },
+     {"box": [13.2, 1.4, 11.3], "at": [0, 15.15, 0]},
+     {"cyl": [8.4, 4.5], "at": [0, 15.6, 6.6], "axis": [0, 1, 0], "colour": "#c9c9cb", "metal": true},
+     {
+      "pts": [
+       [6.6, 9.8], [9.0, 10.9], [10.7, 12.1], [13.7, 14.1], [16.7, 15.3], [19.7, 16.0], [23.0, 16.5], [25.9, 16.6], [26.8, 15.1], [27.3, 14.8], [28.3, 15.2], [28.6, 15.9],
+       [28.2, 17.2], [27.2, 18.1], [25.0, 18.2], [23.0, 18.1], [18.5, 17.6], [14.0, 16.3], [10.5, 14.4], [8.2, 13.0], [6.6, 12.7]
+      ],
+      "d": 6,
+      "at": [0, 39.5, 0],
+      "within": {
+       "xy": [
+        [6.6, 42.2], [7.4, 41.3], [9.0, 40.7], [12.0, 40.35], [15.0, 40.15], [28.8, 40.05], [28.8, 38.85], [15.0, 38.75], [12.0, 38.6], [9.0, 38.35], [7.4, 37.9],
+        [6.6, 37.0]
+       ],
+       "h": 30,
+       "at": [0, 0, 0]
+      }
+     }
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+REAR+M3",
+    "tol": 0.4
+   },
+   "look": {"type": "headshell"},
+   "material": "die-cast metal",
+   "colour": "#1b1b1c",
+   "finish": "satin black, fine light lines along its edges",
+   "detail": ["A flat plate with two side walls behind.", "Two slots with a stepped seat for the screw heads; no round holes.", "The maker word on top is a blank zone."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "every shape, right side and lift",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "left wall and nut side",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "crease and front edge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline, holes and slots",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    },
+    {
+     "source": "B04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/04_numark_TT250USB_076-2048x1365.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "G15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/15_numark_TT250USB_097-2048x1205.jpg",
+     "shows": "loose",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": [
+    "Plate and walls from their outlines, hollow below.",
+    "Holes and slots are open to below; a thin floor with a 2.6 slot carries the screw heads (drawn by the maker, dark in the photos, not in the shape).",
+    "Bend the front part down.",
+    "Band of the lift from its front outline and its plan."
+   ],
+   "unknown": ["walls inside"],
+   "used_for": ["tonearm.headshell.shell"]
+  },
+  {
+   "id": "shell_screw",
+   "name": "Cartridge screw",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 4.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 10.8, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from the end at 109.2 to the head at 120.0"}
+   },
+   "dims": {
+    "head_h": {"v": 1.8, "c": "est", "src": null, "tol": 0.4, "how": "usual cylinder head"},
+    "slot_w": {"v": 0.5, "c": "photo", "src": "ARMCU", "tol": 0.2, "how": "slot"},
+    "end_dia": {"v": 2.9, "c": "photo", "src": "HERO", "tol": 0.4, "how": "bright end below the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lower end",
+    "solids": [
+     {"cyl": [2.5, 9.4], "bevel": 0.2},
+     {"cyl": [4.1, 1.8], "at": [0, 0, 9.0], "bevel": 0.3},
+     {"box": [6, 0.5, 1], "at": [0, 0, 10.1], "cut": true},
+     {"cyl": [3.6, 2.2], "at": [0, 0, 0], "bevel": 0.2}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.5
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#d2d2d4",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "slotted head",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "both ends below the plate",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "head in its slot",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Cylinder head with a slot, thread below."],
+   "used_for": ["tonearm.shell_screw_l", "tonearm.shell_screw_r"]
+  },
+  {
+   "id": "cartridge",
+   "name": "Cartridge",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.6, "c": "photo", "src": "M3", "tol": 1.5, "how": "over the two screw ears, half inch pitch"},
+    "d": {"v": 26.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "from the rear face to the tip of the guard"},
+    "h": {"v": 18.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 99.3 to 117.3 above the desk"}
+   },
+   "dims": {
+    "nose_w": {"v": 6.3, "c": "photo", "src": "HERO", "tol": 0.5, "how": "width of the front"},
+    "body_w": {"v": 6.4, "c": "photo", "src": "HERO", "tol": 0.6, "how": "width below the front edge of the shell"},
+    "pin_count": 4
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "99.3 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {
+      "pts": [
+       [39.5, 11.7], [39.7, 5.2], [41.5, 2.6], [43.5, 1.9], [57.5, 0.4], [62.6, 0.2], [62.0, 1.6], [58.4, 4.8], [53.0, 9.4], [52.5, 10.4], [52.5, 18.0], [46.0, 18.0],
+       [46.0, 11.7]
+      ],
+      "d": 6.4,
+      "turn": 90,
+      "round": 0.3
+     },
+     {"pts": [[46.0, 17.9], [46.0, 15.5], [57.4, 14.4], [57.4, 16.4], [51.0, 17.6]], "d": 16.5, "turn": 90},
+     {"pts": [[59.5, 0.3], [65.6, 0], [65.5, 0.7], [62.0, 1.9], [60.5, 3.5]], "d": 1.6, "at": [-2.0, 0, 0], "turn": 90},
+     {"pts": [[59.5, 0.3], [65.6, 0], [65.5, 0.7], [62.0, 1.9], [60.5, 3.5]], "d": 1.6, "at": [2.0, 0, 0], "turn": 90},
+     {"path": [[0, 58.0, 2.4], [0, 64.4, 0.3]], "dia": 0.5, "colour": "#bcbcbe", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [-2.2, 39.6, 7.6], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [-2.2, 39.6, 10.4], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [2.2, 39.6, 7.6], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [2.2, 39.6, 10.4], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+REAR",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "detail": [
+    "The supplied cartridge (Ortofon OM design made for the maker): narrow black body, a wedge-shaped stylus unit in front that ends in a fork over the needle.",
+    "The slope of the stylus unit carries a maker mark: leave it blank."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "wedge and fork",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "left side and pins",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/04_numark_TT250USB_076-2048x1365.jpg",
+     "shows": "black and red cartridge with a white guard",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Black body from its side outline, 6.4 mm wide.", "Two prongs of the fork, a fine needle holder between them.", "Ears for the two screws, four pins at the rear."],
+   "unknown": ["body under the shell"],
+   "used_for": ["tonearm.cartridge"]
+  },
+  {
+   "id": "lead_wires",
+   "name": "Four lead wires with clips",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "red wire"}, "h": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "inside the shell"}},
+   "dims": {"clip_dia": {"v": 2.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "bright clips"}},
+   "profile": {
+    "kind": "solids",
+    "base": "99.3 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {"path": [[-2.2, 39.0, 10.4], [-2.2, 35.6, 10.4]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[-2.2, 36.0, 10.4], [-2.31, 34.0, 11.6], [-1.98, 31.0, 14.4], [-1.76, 26.0, 12.4], [-1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#e8e8e8"},
+     {"path": [[2.2, 39.0, 10.4], [2.2, 35.6, 10.4]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[2.2, 36.0, 10.4], [2.31, 34.0, 11.6], [1.98, 31.0, 14.4], [1.76, 26.0, 12.4], [1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#2356a8"},
+     {"path": [[-2.2, 39.0, 7.6], [-2.2, 35.6, 7.6]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[-2.2, 36.0, 7.6], [-2.31, 34.0, 8.8], [-1.98, 31.0, 11.6], [-1.76, 26.0, 9.6], [-1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#2b8a3e"},
+     {"path": [[2.2, 39.0, 7.6], [2.2, 35.6, 7.6]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[2.2, 36.0, 7.6], [2.31, 34.0, 8.8], [1.98, 31.0, 11.6], [1.76, 26.0, 9.6], [1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#c0252b"}
+    ],
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 1.5
+   },
+   "look": {"type": "cable"},
+   "material": "wire, bright clips",
+   "colour": "#c0252b",
+   "finish": "red, white, green and blue",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "red loop at the right side, blue and white in the holes",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "clips behind the cartridge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "clips in the second hole",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Four clips on the pins, four thin wires to the plug."],
+   "unknown": ["exact run of each wire"],
+   "used_for": ["tonearm.lead_wires"]
+  },
+  {
+   "id": "rear_shaft",
+   "name": "Weight shaft",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 8.8, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 42.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "length behind the arm body"}},
+   "dims": {
+    "line_w": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.3, "how": "dark line along the top"},
+    "hole_dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "hole in the end, against the weight of 29.7"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear end of the arm body; runs to the rear",
+    "solids": [
+     {"rz": [[0, 0], [4.4, 0], [4.4, 41.4], [3.9, 42.0], [0, 42.0]]},
+     {"cyl": [5.0, 6.0], "at": [0, 0, 37.0], "cut": true},
+     {"cyl": [5.0, 0.2], "at": [0, 0, 37.0], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M3+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "polished, dark line along the top",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "shaft before and behind the weight",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "hollow end",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Revolve the profile, a hole in the rear end."],
+   "used_for": ["tonearm.rear_shaft"]
+  },
+  {
+   "id": "pressure_ring",
+   "name": "Stylus pressure ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 30.4, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 8.1, "c": "drw", "src": "M3", "tol": 0.3, "how": "length along the arm"}},
+   "dims": {
+    "face_dia_front": {"v": 14.0, "c": "drw", "src": "M3", "tol": 2, "how": "front of the cone, partly hidden"},
+    "knurl_from": {"v": 4.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "knurl_to": {"v": 8.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "teeth": {"v": 90.0, "c": "photo", "src": "ARMCU", "tol": 12, "how": "fine upright teeth, counted on a part"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front end; runs to the rear",
+    "solids": [
+     {"rz": [[0, 0], [5.0, 0], [6.5, 0.3], [14.8, 4.0], [14.8, 8.1], [0, 8.1]]},
+     {
+      "xy": [
+       [0.053, -15.2], [0.53, -15.191], [0.616, -14.687], [0.974, -14.668], [1.113, -15.159], [1.589, -15.117], [1.639, -14.608], [1.995, -14.564], [2.168, -15.045],
+       [2.639, -14.969], [2.654, -14.459], [3.006, -14.389], [3.212, -14.857], [3.677, -14.748], [3.656, -14.238], [4.003, -14.145], [4.241, -14.596], [4.697, -14.456],
+       [4.64, -13.948], [4.979, -13.831], [5.249, -14.265], [5.694, -14.093], [5.602, -13.591], [5.932, -13.45], [6.231, -13.864], [6.663, -13.662], [6.536, -13.167],
+       [6.856, -13.003], [7.183, -13.396], [7.6, -13.164], [7.439, -12.679], [7.746, -12.493], [8.1, -12.862], [8.5, -12.601], [8.305, -12.129], [8.599, -11.923],
+       [8.977, -12.266], [9.358, -11.978], [9.131, -11.52], [9.41, -11.294], [9.811, -11.61], [10.171, -11.296], [9.912, -10.855], [10.175, -10.61], [10.597, -10.897],
+       [10.934, -10.559], [10.645, -10.137], [10.89, -9.874], [11.331, -10.131], [11.644, -9.77], [11.327, -9.37], [11.552, -9.091], [12.01, -9.316], [12.297, -8.934],
+       [11.953, -8.557], [12.158, -8.263], [12.631, -8.456], [12.89, -8.055], [12.52, -7.703], [12.705, -7.394], [13.19, -7.554], [13.421, -7.136], [13.027, -6.81],
+       [13.19, -6.49], [13.685, -6.616], [13.886, -6.182], [13.471, -5.885], [13.61, -5.554], [14.113, -5.645], [14.283, -5.199], [13.848, -4.931], [13.965, -4.591],
+       [14.472, -4.647], [14.611, -4.19], [14.158, -3.953], [14.251, -3.606], [14.761, -3.626], [14.868, -3.16], [14.4, -2.956], [14.468, -2.603], [14.978, -2.587],
+       [15.052, -2.115], [14.571, -1.944], [14.614, -1.588], [15.122, -1.536], [15.163, -1.06], [14.671, -0.923], [14.689, -0.564], [15.192, -0.477], [15.2, -0.0],
+       [14.7, 0.103], [14.693, 0.462], [15.189, 0.583], [15.163, 1.06], [14.657, 1.128], [14.625, 1.486], [15.111, 1.642], [15.052, 2.115], [14.542, 2.147], [14.485, 2.502],
+       [14.96, 2.692], [14.868, 3.16], [14.357, 3.157], [14.276, 3.506], [14.736, 3.729], [14.611, 4.19], [14.102, 4.15], [13.996, 4.494], [14.44, 4.747], [14.283, 5.199],
+       [13.778, 5.124], [13.649, 5.459], [14.073, 5.743], [13.886, 6.182], [13.387, 6.073], [13.235, 6.398], [13.638, 6.711], [13.421, 7.136], [12.931, 6.992],
+       [12.756, 7.306], [13.137, 7.646], [12.89, 8.055], [12.412, 7.877], [12.215, 8.178], [12.572, 8.544], [12.297, 8.934], [11.832, 8.723], [11.615, 9.01], [11.945, 9.4],
+       [11.644, 9.77], [11.195, 9.527], [10.958, 9.798], [11.26, 10.21], [10.934, 10.559], [10.503, 10.285], [10.248, 10.539], [10.521, 10.971], [10.171, 11.296],
+       [9.76, 10.993], [9.488, 11.228], [9.73, 11.678], [9.358, 11.978], [8.969, 11.647], [8.682, 11.862], [8.891, 12.328], [8.5, 12.601], [8.135, 12.244], [7.833, 12.439],
+       [8.01, 12.918], [7.6, 13.164], [7.261, 12.782], [6.946, 12.955], [7.089, 13.446], [6.663, 13.662], [6.352, 13.257], [6.026, 13.408], [6.134, 13.907], [5.694, 14.093],
+       [5.411, 13.668], [5.076, 13.796], [5.149, 14.301], [4.697, 14.456], [4.445, 14.012], [4.101, 14.116], [4.139, 14.626], [3.677, 14.748], [3.457, 14.288],
+       [3.106, 14.368], [3.108, 14.879], [2.639, 14.969], [2.452, 14.494], [2.097, 14.55], [2.063, 15.059], [1.589, 15.117], [1.434, 14.63], [1.077, 14.661], [1.007, 15.167],
+       [0.53, 15.191], [0.41, 14.694], [0.051, 14.7], [-0.053, 15.2], [-0.53, 15.191], [-0.616, 14.687], [-0.974, 14.668], [-1.113, 15.159], [-1.589, 15.117],
+       [-1.639, 14.608], [-1.995, 14.564], [-2.168, 15.045], [-2.639, 14.969], [-2.654, 14.459], [-3.006, 14.389], [-3.212, 14.857], [-3.677, 14.748], [-3.656, 14.238],
+       [-4.003, 14.145], [-4.241, 14.596], [-4.697, 14.456], [-4.64, 13.948], [-4.979, 13.831], [-5.249, 14.265], [-5.694, 14.093], [-5.602, 13.591], [-5.932, 13.45],
+       [-6.231, 13.864], [-6.663, 13.662], [-6.536, 13.167], [-6.856, 13.003], [-7.183, 13.396], [-7.6, 13.164], [-7.439, 12.679], [-7.746, 12.493], [-8.1, 12.862],
+       [-8.5, 12.601], [-8.305, 12.129], [-8.599, 11.923], [-8.977, 12.266], [-9.358, 11.978], [-9.131, 11.52], [-9.41, 11.294], [-9.811, 11.61], [-10.171, 11.296],
+       [-9.912, 10.855], [-10.175, 10.61], [-10.597, 10.897], [-10.934, 10.559], [-10.645, 10.137], [-10.89, 9.874], [-11.331, 10.131], [-11.644, 9.77], [-11.327, 9.37],
+       [-11.552, 9.091], [-12.01, 9.316], [-12.297, 8.934], [-11.953, 8.557], [-12.158, 8.263], [-12.631, 8.456], [-12.89, 8.055], [-12.52, 7.703], [-12.705, 7.394],
+       [-13.19, 7.554], [-13.421, 7.136], [-13.027, 6.81], [-13.19, 6.49], [-13.685, 6.616], [-13.886, 6.182], [-13.471, 5.885], [-13.61, 5.554], [-14.113, 5.645],
+       [-14.283, 5.199], [-13.848, 4.931], [-13.965, 4.591], [-14.472, 4.647], [-14.611, 4.19], [-14.158, 3.953], [-14.251, 3.606], [-14.761, 3.626], [-14.868, 3.16],
+       [-14.4, 2.956], [-14.468, 2.603], [-14.978, 2.587], [-15.052, 2.115], [-14.571, 1.944], [-14.614, 1.588], [-15.122, 1.536], [-15.163, 1.06], [-14.671, 0.923],
+       [-14.689, 0.564], [-15.192, 0.477], [-15.2, 0.0], [-14.7, -0.103], [-14.693, -0.462], [-15.189, -0.583], [-15.163, -1.06], [-14.657, -1.128], [-14.625, -1.486],
+       [-15.111, -1.642], [-15.052, -2.115], [-14.542, -2.147], [-14.485, -2.502], [-14.96, -2.692], [-14.868, -3.16], [-14.357, -3.157], [-14.276, -3.506],
+       [-14.736, -3.729], [-14.611, -4.19], [-14.102, -4.15], [-13.996, -4.494], [-14.44, -4.747], [-14.283, -5.199], [-13.778, -5.124], [-13.649, -5.459], [-14.073, -5.743],
+       [-13.886, -6.182], [-13.387, -6.073], [-13.235, -6.398], [-13.638, -6.711], [-13.421, -7.136], [-12.931, -6.992], [-12.756, -7.306], [-13.137, -7.646],
+       [-12.89, -8.055], [-12.412, -7.877], [-12.215, -8.178], [-12.572, -8.544], [-12.297, -8.934], [-11.832, -8.723], [-11.615, -9.01], [-11.945, -9.4], [-11.644, -9.77],
+       [-11.195, -9.527], [-10.958, -9.798], [-11.26, -10.21], [-10.934, -10.559], [-10.503, -10.285], [-10.248, -10.539], [-10.521, -10.971], [-10.171, -11.296],
+       [-9.76, -10.993], [-9.488, -11.228], [-9.73, -11.678], [-9.358, -11.978], [-8.969, -11.647], [-8.682, -11.862], [-8.891, -12.328], [-8.5, -12.601], [-8.135, -12.244],
+       [-7.833, -12.439], [-8.01, -12.918], [-7.6, -13.164], [-7.261, -12.782], [-6.946, -12.955], [-7.089, -13.446], [-6.663, -13.662], [-6.352, -13.257], [-6.026, -13.408],
+       [-6.134, -13.907], [-5.694, -14.093], [-5.411, -13.668], [-5.076, -13.796], [-5.149, -14.301], [-4.697, -14.456], [-4.445, -14.012], [-4.101, -14.116],
+       [-4.139, -14.626], [-3.677, -14.748], [-3.457, -14.288], [-3.106, -14.368], [-3.108, -14.879], [-2.639, -14.969], [-2.452, -14.494], [-2.097, -14.55],
+       [-2.063, -15.059], [-1.589, -15.117], [-1.434, -14.63], [-1.077, -14.661], [-1.007, -15.167], [-0.53, -15.191], [-0.41, -14.694], [-0.051, -14.7]
+      ],
+      "h": 3.9,
+      "at": [0, 0, 4.0]
+     },
+     {"path": [[0.0, 8.0, 0.949], [0.0, 11.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[1.345, 8.494, 1.216], [1.627, 10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[2.658, 8.179, 1.216], [3.214, 9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[3.904, 7.663, 1.216], [4.722, 9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[5.055, 6.958, 1.216], [6.113, 8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[5.657, 5.657, 0.949], [7.778, 7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[6.958, 5.055, 1.216], [8.414, 6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[7.663, 3.904, 1.216], [9.266, 4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.179, 2.658, 1.216], [9.891, 3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.494, 1.345, 1.216], [10.272, 1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.0, 0.0, 0.949], [11.0, 0.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[8.494, -1.345, 1.216], [10.272, -1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.179, -2.658, 1.216], [9.891, -3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[7.663, -3.904, 1.216], [9.266, -4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[6.958, -5.055, 1.216], [8.414, -6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[5.657, -5.657, 0.949], [7.778, -7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[5.055, -6.958, 1.216], [6.113, -8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[3.904, -7.663, 1.216], [4.722, -9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[2.658, -8.179, 1.216], [3.214, -9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[1.345, -8.494, 1.216], [1.627, -10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[0.0, -8.0, 0.949], [0.0, -11.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-1.345, -8.494, 1.216], [-1.627, -10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-2.658, -8.179, 1.216], [-3.214, -9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-3.904, -7.663, 1.216], [-4.722, -9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-5.055, -6.958, 1.216], [-6.113, -8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-5.657, -5.657, 0.949], [-7.778, -7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-6.958, -5.055, 1.216], [-8.414, -6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-7.663, -3.904, 1.216], [-9.266, -4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.179, -2.658, 1.216], [-9.891, -3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.494, -1.345, 1.216], [-10.272, -1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.0, -0.0, 0.949], [-11.0, -0.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-8.494, 1.345, 1.216], [-10.272, 1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.179, 2.658, 1.216], [-9.891, 3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-7.663, 3.904, 1.216], [-9.266, 4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-6.958, 5.055, 1.216], [-8.414, 6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-5.657, 5.657, 0.949], [-7.778, 7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-5.055, 6.958, 1.216], [-6.113, 8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-3.904, 7.663, 1.216], [-4.722, 9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-2.658, 8.179, 1.216], [-3.214, 9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-1.345, 8.494, 1.216], [-1.627, 10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"}
+    ],
+    "c": "drw",
+    "src": "M3+HERO+FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "stylus_pressure_ring"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, light printing on the cone, toothed edge",
+   "printed": ["0", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "a mark every 0.1, a long one at each number"],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "scale 1 to 2.5",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "scale and teeth",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "0 and 0.5",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Revolve the profile, fine teeth on the edge.", "Print the scale on the cone: 1.5 on top in the photos, numbers every 45 degrees."],
+   "used_for": ["tonearm.pressure_ring"]
+  },
+  {
+   "id": "counterweight",
+   "name": "Balance weight",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 29.7, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 37.0, "c": "photo", "src": "B13", "tol": 1.5, "how": "from the ring to the end of the thin part"}},
+   "dims": {
+    "end_ring_dia": {"v": 27.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "dish_dia": {"v": 23.6, "c": "photo", "src": "REAR", "tol": 0.8, "how": "flat field inside the rim, against 29.7"},
+    "rim_ring_dia": {"v": 26.2, "c": "photo", "src": "REAR", "tol": 0.6, "how": "bright ring on the rear face, against 29.7"},
+    "rim_lugs": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 1, "how": "small lugs that join the ring to the edge, 90 degrees apart, two seen clearly"},
+    "drum_len": {"v": 19.6, "c": "photo", "src": "B13", "tol": 1},
+    "stub_dia": {"v": 15.0, "c": "photo", "src": "B13", "tol": 1, "how": "half the width of the drum"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B13+G06",
+    "tol": 1,
+    "solids": [{"rz": [[0, 0], [14.85, 0], [14.85, 15.4], [12.4, 19.6], [7.5, 19.6], [7.5, 36.4], [7.0, 37.0], [5.2, 37.0], [5.0, 34.0], [0, 34.0]], "metal": true}]
+   },
+   "look": {"type": "counterweight"},
+   "material": "metal",
+   "colour": "#c6c6c8",
+   "finish": "polished chrome, rear face satin",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null, "travel_mm": {"v": 10.0, "c": "est", "src": null, "tol": 4, "how": "moves on its thread"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "rear face with its rim",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "plain chrome body",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "on this unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Revolve the profile; no knurl on the body."],
+   "detail": ["Chrome drum with a bevelled rear edge and a thinner end."],
+   "used_for": ["tonearm.counterweight"]
+  },
+  {
+   "id": "rest_housing",
+   "name": "Arm rest housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 39.6, "c": "photo", "src": "ARMCU", "tol": 1, "how": "nose from y 111.0 to 150.6"},
+    "h": {"v": 8.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "from 93.6 to 102.0; round nose in two photos"}
+   },
+   "dims": {
+    "boss_dia": {"v": 6.5, "c": "photo", "src": "HERO", "tol": 1, "how": "round boss under the rest"},
+    "boss_h": {"v": 2.6, "c": "photo", "src": "HERO", "tol": 0.8, "how": "round boss under the rest"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "93.6 above the desk; the point is x 377.92, y 111.0",
+    "solids": [
+     {
+      "xy": [
+       [10.3, 0], [9.8, 22.0], [8.2, 30.2], [8.12, 31.427], [7.88, 32.633], [7.484, 33.797], [6.941, 34.9], [6.258, 35.922], [5.447, 36.847], [4.522, 37.658], [3.5, 38.341],
+       [2.397, 38.884], [1.233, 39.28], [0.027, 39.52], [-1.2, 39.6], [-2.427, 39.52], [-3.633, 39.28], [-4.797, 38.884], [-5.9, 38.341], [-6.922, 37.658], [-7.847, 36.847],
+       [-8.658, 35.922], [-9.341, 34.9], [-9.884, 33.797], [-10.28, 32.633], [-10.52, 31.427], [-10.6, 30.2], [-10.6, 24.0], [-10.6, 0]
+      ],
+      "h": 8.4
+     },
+     {"rz": [[0, 8.3], [5.0, 8.3], [4.8, 9.2], [0, 9.3]], "at": [-1.7, 33.6, 0]},
+     {"cyl": [6.6, 0.8], "at": [-1.7, 33.6, 9.2], "bevel": 0.2, "colour": "#c4c4c6", "metal": true},
+     {"cyl": [4.4, 1.0], "at": [-1.7, 33.6, 9.9], "bevel": 0.4, "colour": "#c4c4c6", "metal": true},
+     {"cyl": [2.4, 2.2], "at": [-1.7, 33.6, 10.6], "colour": "#19191a"}
+    ],
+    "c": "photo",
+    "src": "ARMCU+HERO+FRONT",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "nose with the round boss",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "its upper part",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Rounded nose that sticks out over the height ring and carries rest, clamp and lifter."],
+   "used_for": ["tonearm.rest_housing"]
+  },
+  {
+   "id": "arm_rest",
+   "name": "Arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.7, "c": "photo", "src": "ARMCU", "tol": 1, "how": "from the tip of the left arm to the outside of the prong"},
+    "d": {"v": 6.6, "c": "photo", "src": "ARMCU", "tol": 0.6, "how": "left arm, along the tube"},
+    "h": {"v": 23.3, "c": "est", "src": null, "tol": 1.5, "how": "the prong ends a little above the tube; read in one photo"}
+   },
+   "dims": {
+    "left_arm_top_z": {"v": 115.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "corner in two photos"},
+    "saddle_dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "the tube lies in it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "105.2 above the desk; pull the front outline 6.6 deep",
+    "solids": [
+     {
+      "pts": [
+       [-11.4, 7.4], [-11.1, 8.2], [-10.4, 8.6], [-5.6, 8.6], [-4.4, 8.0], [-1.6, 7.6], [0.3, 8.0], [1.6, 8.8], [2.7, 10.2], [3.3, 12.0], [3.5, 13.4], [3.5, 22.0],
+       [3.75, 22.8], [4.5, 23.3], [5.4, 23.2], [6.1, 22.6], [6.3, 21.8], [6.3, 8.2], [5.95, 6.8], [4.85, 4.0], [3.7, 1.4], [3.2, 0], [-3.1, 0], [-3.75, 2.4], [-4.4, 4.4],
+       [-5.7, 5.2], [-8.4, 5.8], [-10.75, 6.2], [-11.1, 6.6]
+      ],
+      "d": 6.6,
+      "round": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "ARMCU+HERO+REAR",
+    "tol": 1.2
+   },
+   "look": {"type": "arm_rest"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["One piece: a short flat arm on the left, a saddle for the tube, a prong on the right with a rounded top."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "left arm and saddle",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "left arm from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Pull the front outline 6.6 mm deep."],
+   "used_for": ["tonearm.arm_rest.rest"]
+  },
+  {
+   "id": "arm_clamp",
+   "name": "Arm clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.7, "c": "photo", "src": "ARMCU", "tol": 0.6, "how": "plate over the tube"},
+    "d": {"v": 1.8, "c": "photo", "src": "ARMCU", "tol": 0.4, "how": "thickness along the tube"},
+    "h": {"v": 12.5, "c": "est", "src": null, "tol": 1.5, "how": "hook over the tube with its hub at the right"}
+   },
+   "dims": {"tab_tip_z": {"v": 124.3, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.5, "how": "left tip in two photos"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the middle of the tube in the rest",
+    "solids": [
+     {
+      "pts": [
+       [-9.3, 5.6], [-8.8, 6.3], [-8.0, 6.1], [-5.8, 5.9], [-4.0, 6.7], [-1.8, 6.95], [0.2, 6.98], [2.6, 6.45], [4.6, 5.55], [6.7, 4.3], [8.2, 2.4], [8.95, 0], [8.7, -1.7],
+       [7.2, -4.3], [5.8, -5.5], [4.6, -5.4], [4.7, -1.3], [4.65, 0.0], [4.492, 1.204], [4.027, 2.325], [3.288, 3.288], [2.325, 4.027], [1.204, 4.492], [0.0, 4.65],
+       [-1.204, 4.492], [-2.325, 4.027], [-3.288, 3.288], [-4.027, 2.325], [-4.492, 1.204], [-5.4, 2.6], [-7.6, 4.2]
+      ],
+      "d": 1.8,
+      "round": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "ARMCU+REAR+HERO",
+    "tol": 1
+   },
+   "look": {"type": "arm_clamp"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "motion": {"kind": "swing", "axis": "along the arm", "range_deg": {"v": 100.0, "c": "est", "src": null, "tol": 30, "how": "swings off the tube to the right"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "hook over the tube with its tab",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "thin plate across the tube",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Flat hook 1.8 mm thick behind the rest: over the tube, a tab at the left, a round hub at the right."],
+   "unknown": ["the hinge"],
+   "used_for": ["tonearm.arm_clamp.strap"]
+  },
+  {
+   "id": "lifter_bar",
+   "name": "Arm lifter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from x 341.2 to 386.7"},
+    "d": {"v": 26.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {
+     "v": 7.6,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.8,
+     "how": "from 101.0 to 108.6 at its outer edge; the bright screw behind it is just seen over it in one photo"
+    }
+   },
+   "dims": {
+    "radius": {"v": 37.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "band_w": {"v": 5.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "ridge_w": {"v": 2.2, "c": "drw", "src": "M3", "tol": 0.3},
+    "rib_top_z": {"v": 109.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "bright line in two photos"},
+    "end_right_deg": {"v": 169.0, "c": "drw", "src": "M3", "tol": 1, "how": "degrees from the rear edge, clockwise"},
+    "end_left_deg": {"v": 248.4, "c": "drw", "src": "M3", "tol": 1},
+    "post_dia": {"v": 5.3, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "101.0 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [
+       [5.898, 39.462], [3.37, 39.757], [0.829, 39.891], [-1.716, 39.863], [-4.254, 39.673], [-6.774, 39.321], [-9.267, 38.809], [-11.722, 38.139], [-14.13, 37.314],
+       [-16.48, 36.338], [-18.763, 35.213], [-20.969, 33.946], [-23.091, 32.54], [-25.118, 31.002], [-27.043, 29.337], [-28.858, 27.554], [-30.556, 25.658], [-32.13, 23.658],
+       [-33.573, 21.561], [-34.879, 19.377], [-36.043, 17.115], [-36.282, 16.169], [-36.14, 15.204], [-35.64, 14.366], [-34.857, 13.784], [-33.911, 13.545],
+       [-32.946, 13.687], [-32.109, 14.187], [-31.526, 14.97], [-30.508, 16.949], [-29.365, 18.86], [-28.103, 20.693], [-26.727, 22.443], [-25.242, 24.101],
+       [-23.654, 25.661], [-21.97, 27.117], [-20.197, 28.462], [-18.342, 29.692], [-16.411, 30.801], [-14.415, 31.784], [-12.359, 32.638], [-10.253, 33.36], [-8.106, 33.946],
+       [-5.925, 34.393], [-3.721, 34.701], [-1.501, 34.868], [0.725, 34.892], [2.948, 34.775], [5.159, 34.517], [6.133, 34.563], [7.015, 34.98], [7.671, 35.702],
+       [8.001, 36.62], [7.954, 37.594], [7.538, 38.476], [6.816, 39.132]
+      ],
+      "h": 7.0
+     },
+     {
+      "xy": [
+       [5.898, 39.462], [3.37, 39.757], [0.829, 39.891], [-1.716, 39.863], [-4.254, 39.673], [-6.774, 39.321], [-9.267, 38.809], [-11.722, 38.139], [-14.13, 37.314],
+       [-16.48, 36.338], [-18.763, 35.213], [-20.969, 33.946], [-23.091, 32.54], [-25.118, 31.002], [-27.043, 29.337], [-28.858, 27.554], [-30.556, 25.658], [-32.13, 23.658],
+       [-33.573, 21.561], [-34.879, 19.377], [-36.043, 17.115], [-36.282, 16.169], [-36.14, 15.204], [-35.64, 14.366], [-34.857, 13.784], [-33.911, 13.545],
+       [-32.946, 13.687], [-32.109, 14.187], [-31.526, 14.97], [-30.508, 16.949], [-29.365, 18.86], [-28.103, 20.693], [-26.727, 22.443], [-25.242, 24.101],
+       [-23.654, 25.661], [-21.97, 27.117], [-20.197, 28.462], [-18.342, 29.692], [-16.411, 30.801], [-14.415, 31.784], [-12.359, 32.638], [-10.253, 33.36], [-8.106, 33.946],
+       [-5.925, 34.393], [-3.721, 34.701], [-1.501, 34.868], [0.725, 34.892], [2.948, 34.775], [5.159, 34.517], [6.133, 34.563], [7.015, 34.98], [7.671, 35.702],
+       [8.001, 36.62], [7.954, 37.594], [7.538, 38.476], [6.816, 39.132]
+      ],
+      "h": 0.6,
+      "at": [0, 0, 7.0]
+     },
+     {
+      "xy": [
+       [0.0, 38.5], [-2.169, 38.439], [-4.332, 38.256], [-6.48, 37.951], [-8.608, 37.525], [-10.709, 36.981], [-12.776, 36.319], [-14.802, 35.541], [-16.781, 34.651],
+       [-18.706, 33.65], [-20.573, 32.543], [-22.373, 31.332], [-24.103, 30.021], [-25.757, 28.616], [-27.328, 27.119], [-28.813, 25.536], [-30.206, 23.872],
+       [-31.503, 22.132], [-32.7, 20.322], [-33.793, 18.447], [-34.778, 16.514], [-34.883, 16.098], [-34.821, 15.673], [-34.601, 15.305], [-34.257, 15.049], [-33.84, 14.944],
+       [-33.416, 15.006], [-33.047, 15.226], [-32.791, 15.57], [-31.862, 17.393], [-30.831, 19.161], [-29.702, 20.868], [-28.48, 22.508], [-27.166, 24.077],
+       [-25.766, 25.569], [-24.285, 26.98], [-22.726, 28.306], [-21.095, 29.541], [-19.397, 30.683], [-17.637, 31.727], [-15.822, 32.671], [-13.956, 33.51],
+       [-12.045, 34.243], [-10.097, 34.867], [-8.116, 35.381], [-6.11, 35.782], [-4.084, 36.07], [-2.045, 36.242], [0.0, 36.3], [0.421, 36.384], [0.778, 36.622],
+       [1.016, 36.979], [1.1, 37.4], [1.016, 37.821], [0.778, 38.178], [0.421, 38.416]
+      ],
+      "h": 8.6,
+      "colour": "#2b2b2c"
+     },
+     {"cyl": [5.3, 9.0], "at": [-23.4, 23.8, -5.4]},
+     {
+      "xy": [
+       [5.528, 36.989], [3.159, 37.266], [0.777, 37.392], [-1.609, 37.365], [-3.987, 37.187], [-6.35, 36.857], [-8.686, 36.377], [-10.988, 35.75], [-13.244, 34.976],
+       [-15.447, 34.061], [-17.587, 33.007], [-19.655, 31.819], [-21.644, 30.501], [-23.544, 29.059], [-25.349, 27.499], [-27.05, 25.827], [-28.642, 24.05],
+       [-30.117, 22.175], [-31.469, 20.21], [-32.693, 18.163], [-33.785, 16.042], [-33.995, 15.21], [-33.87, 14.361], [-33.43, 13.624], [-32.741, 13.111], [-31.909, 12.901],
+       [-31.059, 13.026], [-30.322, 13.466], [-29.81, 14.155], [-28.847, 16.026], [-27.767, 17.833], [-26.573, 19.567], [-25.272, 21.221], [-23.868, 22.789],
+       [-22.367, 24.264], [-20.774, 25.64], [-19.097, 26.913], [-17.343, 28.075], [-15.518, 29.124], [-13.63, 30.054], [-11.686, 30.862], [-9.695, 31.544], [-7.664, 32.098],
+       [-5.603, 32.521], [-3.518, 32.812], [-1.419, 32.969], [0.685, 32.993], [2.787, 32.882], [4.878, 32.638], [5.735, 32.679], [6.512, 33.045], [7.089, 33.68],
+       [7.379, 34.488], [7.338, 35.346], [6.971, 36.122], [6.336, 36.699]
+      ],
+      "h": 5.7,
+      "at": [0, 0, -5.6],
+      "colour": "#1a1a1b"
+     }
+    ],
+    "c": "drw",
+    "src": "M3+HERO+FRONT",
+    "tol": 0.8
+   },
+   "look": {"type": "arm_lift"},
+   "material": "glossy plastic with a soft ridge",
+   "colour": "#0c0c0d",
+   "finish": "glossy outside: it mirrors the strobe dots",
+   "detail": ["A curved bar round the pivot with round ends; it runs on under the tube to the right of the rest.", "The tube lies on the soft ridge when the arm is lifted."],
+   "motion": {"kind": "lift", "axis": "z", "travel_mm": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "arm up and down"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "glossy bar under the arm",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "curved bar and its post",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Curved band with a narrow ridge on top, one post below, a matt body between the bar and the base disc."],
+   "used_for": ["tonearm.arm_lifter.bar"]
+  },
+  {
+   "id": "lifter_block",
+   "name": "Block with the lifter screw",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 10.05, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 3.2, "c": "est", "src": null, "tol": 1, "how": "from the housing up to the screw"}
+   },
+   "dims": {
+    "screw_dia": {"v": 3.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_seat_dia": {"v": 5.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_top_z": {"v": 106.0, "c": "photo", "src": "HERO", "tol": 0.8, "how": "at its drawn place"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "102.0 above the desk; the point is the middle of the screw",
+    "solids": [
+     {"box": [9.0, 10.05, 3.2], "r": 1.0, "at": [0, 0.52, 0]},
+     {"cyl": [5.0, 3], "at": [0, 0, 2.4], "cut": true},
+     {"cyl": [3.6, 1.6], "at": [0, 0, 2.4], "bevel": 0.3, "colour": "#c4c4c6", "metal": true},
+     {"box": [2.4, 0.5, 0.1], "at": [0, 0, 3.98], "colour": "#303032"},
+     {"box": [0.5, 2.4, 0.1], "at": [0, 0, 3.98], "colour": "#303032"}
+    ],
+    "c": "drw",
+    "src": "M3+HERO",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic, bright screw",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "bright cross-head screw beside the clamp",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline and screw",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Small block with a sunk screw."],
+   "used_for": ["tonearm.arm_lifter.block"]
+  },
+  {
+   "id": "lifter_lever",
+   "name": "Arm lifter lever",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "thick end of the handle"},
+    "h": {"v": 27.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "from 94.0 to 121.0"}
+   },
+   "dims": {
+    "tip_dia": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "tip_z": {"v": 120.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "round tip in four photos"},
+    "rod_dia": {"v": 2.4, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "95.5 above the desk; the point is x 395.92, y 125.0",
+    "solids": [
+     {"path": [[0, 0.5, -1.5], [0.1, 3.0, 6.0], [1.0, 5.0, 10.0], [4.6, 7.2, 13.6]], "dia": 2.4, "colour": "#a9a9ab", "metal": true},
+     {"rz": [[0, 0], [2.2, 0], [2.75, 3.0], [1.6, 15.6], [1.45, 16.6], [0.9, 17.3], [0, 17.5]], "at": [4.0, 6.9, 13.0], "axis": [12.5, 6.9, 12.1]}
+    ],
+    "c": "photo",
+    "src": "HERO+FRONT+REAR+ARMCU",
+    "tol": 0.8
+   },
+   "look": {"type": "cue_lever"},
+   "material": "glossy plastic handle on a bent bright metal rod",
+   "colour": "#141415",
+   "finish": "glossy black",
+   "motion": {"kind": "swing", "axis": "x", "range_deg": {"v": 50.0, "c": "est", "src": null, "tol": 15, "how": "from arm down to arm up"}, "positions": ["up", "down"]},
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "rod and handle from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "from the left",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan, lever turned further to the player",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Bent rod out of the slot, a handle that is thickest near the rod and runs out to a round tip."],
+   "used_for": ["tonearm.lifter_lever.lever"]
+  },
+  {
+   "id": "base_cover",
+   "name": "Cover plate beside the lever",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 22.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.6, "how": "low step in two photos"}
+   },
+   "dims": {"outer_dia": {"v": 81.0, "c": "drw", "src": "M3", "tol": 0.3}, "slot_w": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "base": "95.5 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [[10.0, 16.15], [36.3, 16.15], [33.43, 21.4], [31.7, 23.9], [27.85, 28.3], [23.4, 32.1], [18.3, 35.2], [12.9, 37.55], [10.0, 38.4]],
+      "holes": [[[16.5, 18.16], [19.5, 18.16], [19.5, 32.0], [16.5, 32.0]]],
+      "h": 1.4
+     },
+     {"xy": [[21.0, 19.3], [23.4, 19.3], [22.2, 22.3]], "h": 0.35, "at": [0, 0, 1.4]},
+     {"xy": [[21.1, 23.3], [23.3, 23.3], [23.3, 23.9], [21.1, 23.9]], "h": 0.35, "at": [0, 0, 1.4]},
+     {"xy": [[21.0, 26.5], [23.4, 26.5], [22.2, 29.4]], "h": 0.35, "at": [0, 0, 1.4]},
+     {"xy": [[21.1, 29.2], [23.3, 29.2], [23.3, 29.8], [21.1, 29.8]], "h": 0.35, "at": [0, 0, 1.4]}
+    ],
+    "c": "drw",
+    "src": "M3+ARMCU",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["Two raised marks right of the slot: an arrow head with a gap to its bar means arm up, one that touches its bar means arm down."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "plate with the lever slot and two raised marks",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Segment of a disc with the lever slot, the two raised marks beside it."],
+   "used_for": ["tonearm.base_cover"]
+  },
+  {
+   "id": "lower_chassis",
+   "name": "Underside with four foot sleeves",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 436.0, "c": "est", "src": null, "tol": 3, "how": "inside the case"},
+    "d": {"v": 338.0, "c": "est", "src": null, "tol": 3, "how": "inside the case"},
+    "h": {"v": 9.9, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "from the sleeve ends, 19.7 above the desk"}
+   },
+   "dims": {"sleeve_dia": {"v": 52.0, "c": "photo", "src": "G14", "tol": 1, "how": "as wide as the foot"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G14+T_DJ",
+    "tol": 1,
+    "base": "lower end of the sleeves",
+    "solids": [
+     {"box": [436, 338, 1.5], "r": 3, "at": [0, 0, 8.4]},
+     {"rz": [[0, 0], [25.2, 0], [26, 0.8], [26, 8.6], [0, 8.6]], "at": [-195.9, 146.9, 0]},
+     {"rz": [[0, 0], [25.2, 0], [26, 0.8], [26, 8.6], [0, 8.6]], "at": [195.9, 146.9, 0]},
+     {"rz": [[0, 0], [25.2, 0], [26, 0.8], [26, 8.6], [0, 8.6]], "at": [-195.9, -146.9, 0]},
+     {"rz": [[0, 0], [25.2, 0], [26, 0.8], [26, 8.6], [0, 8.6]], "at": [195.9, -146.9, 0]}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#27282b",
+   "finish": "dark grey, fine grain",
+   "references": [
+    {
+     "source": "G14",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/14_numark_TT250USB_096-2048x1205.jpg",
+     "shows": "sleeve over the foot",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "sleeve at the front",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    }
+   ],
+   "build": ["Flat plate with four round sleeves."],
+   "unknown": ["no picture of the underside was found"],
+   "used_for": ["lower"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 52.0, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "four photos"},
+    "h": {"v": 13.0, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1.2, "how": "top of the bright ring"}
+   },
+   "dims": {
+    "joint_z": {"v": 6.0, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "fine joint above the ribbed part"},
+    "ribs": {"v": 90.0, "c": "est", "src": null, "tol": 20, "how": "fine ribs, not counted"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "T_DJ+G14+B01",
+    "tol": 1,
+    "solids": [
+     {"rz": [[0, 0], [23.5, 0], [25.4, 1.2], [25.6, 5.6], [0, 5.6]]},
+     {"rz": [[0, 5.5], [25.2, 5.5], [25.2, 6.1], [26, 6.4], [26, 11.4], [0, 11.4]]},
+     {"rz": [[0, 11.3], [26, 11.3], [25.6, 12.4], [24.2, 13], [0, 13]], "colour": "#c9c9cb", "metal": true},
+     {"box": [0.5, 0.5, 4.2], "at": [25.5, 0.0, 1.3], "turn": 0},
+     {"box": [0.5, 0.5, 4.2], "at": [25.44, 1.78, 1.3], "turn": 4},
+     {"box": [0.5, 0.5, 4.2], "at": [25.25, 3.55, 1.3], "turn": 8},
+     {"box": [0.5, 0.5, 4.2], "at": [24.94, 5.3, 1.3], "turn": 12},
+     {"box": [0.5, 0.5, 4.2], "at": [24.51, 7.03, 1.3], "turn": 16},
+     {"box": [0.5, 0.5, 4.2], "at": [23.96, 8.72, 1.3], "turn": 20},
+     {"box": [0.5, 0.5, 4.2], "at": [23.3, 10.37, 1.3], "turn": 24},
+     {"box": [0.5, 0.5, 4.2], "at": [22.52, 11.97, 1.3], "turn": 28},
+     {"box": [0.5, 0.5, 4.2], "at": [21.63, 13.51, 1.3], "turn": 32},
+     {"box": [0.5, 0.5, 4.2], "at": [20.63, 14.99, 1.3], "turn": 36},
+     {"box": [0.5, 0.5, 4.2], "at": [19.53, 16.39, 1.3], "turn": 40},
+     {"box": [0.5, 0.5, 4.2], "at": [18.34, 17.71, 1.3], "turn": 44},
+     {"box": [0.5, 0.5, 4.2], "at": [17.06, 18.95, 1.3], "turn": 48},
+     {"box": [0.5, 0.5, 4.2], "at": [15.7, 20.09, 1.3], "turn": 52},
+     {"box": [0.5, 0.5, 4.2], "at": [14.26, 21.14, 1.3], "turn": 56},
+     {"box": [0.5, 0.5, 4.2], "at": [12.75, 22.08, 1.3], "turn": 60},
+     {"box": [0.5, 0.5, 4.2], "at": [11.18, 22.92, 1.3], "turn": 64},
+     {"box": [0.5, 0.5, 4.2], "at": [9.55, 23.64, 1.3], "turn": 68},
+     {"box": [0.5, 0.5, 4.2], "at": [7.88, 24.25, 1.3], "turn": 72},
+     {"box": [0.5, 0.5, 4.2], "at": [6.17, 24.74, 1.3], "turn": 76},
+     {"box": [0.5, 0.5, 4.2], "at": [4.43, 25.11, 1.3], "turn": 80},
+     {"box": [0.5, 0.5, 4.2], "at": [2.67, 25.36, 1.3], "turn": 84},
+     {"box": [0.5, 0.5, 4.2], "at": [0.89, 25.48, 1.3], "turn": 88},
+     {"box": [0.5, 0.5, 4.2], "at": [-0.89, 25.48, 1.3], "turn": 92},
+     {"box": [0.5, 0.5, 4.2], "at": [-2.67, 25.36, 1.3], "turn": 96},
+     {"box": [0.5, 0.5, 4.2], "at": [-4.43, 25.11, 1.3], "turn": 100},
+     {"box": [0.5, 0.5, 4.2], "at": [-6.17, 24.74, 1.3], "turn": 104},
+     {"box": [0.5, 0.5, 4.2], "at": [-7.88, 24.25, 1.3], "turn": 108},
+     {"box": [0.5, 0.5, 4.2], "at": [-9.55, 23.64, 1.3], "turn": 112},
+     {"box": [0.5, 0.5, 4.2], "at": [-11.18, 22.92, 1.3], "turn": 116},
+     {"box": [0.5, 0.5, 4.2], "at": [-12.75, 22.08, 1.3], "turn": 120},
+     {"box": [0.5, 0.5, 4.2], "at": [-14.26, 21.14, 1.3], "turn": 124},
+     {"box": [0.5, 0.5, 4.2], "at": [-15.7, 20.09, 1.3], "turn": 128},
+     {"box": [0.5, 0.5, 4.2], "at": [-17.06, 18.95, 1.3], "turn": 132},
+     {"box": [0.5, 0.5, 4.2], "at": [-18.34, 17.71, 1.3], "turn": 136},
+     {"box": [0.5, 0.5, 4.2], "at": [-19.53, 16.39, 1.3], "turn": 140},
+     {"box": [0.5, 0.5, 4.2], "at": [-20.63, 14.99, 1.3], "turn": 144},
+     {"box": [0.5, 0.5, 4.2], "at": [-21.63, 13.51, 1.3], "turn": 148},
+     {"box": [0.5, 0.5, 4.2], "at": [-22.52, 11.97, 1.3], "turn": 152},
+     {"box": [0.5, 0.5, 4.2], "at": [-23.3, 10.37, 1.3], "turn": 156},
+     {"box": [0.5, 0.5, 4.2], "at": [-23.96, 8.72, 1.3], "turn": 160},
+     {"box": [0.5, 0.5, 4.2], "at": [-24.51, 7.03, 1.3], "turn": 164},
+     {"box": [0.5, 0.5, 4.2], "at": [-24.94, 5.3, 1.3], "turn": 168},
+     {"box": [0.5, 0.5, 4.2], "at": [-25.25, 3.55, 1.3], "turn": 172},
+     {"box": [0.5, 0.5, 4.2], "at": [-25.44, 1.78, 1.3], "turn": 176},
+     {"box": [0.5, 0.5, 4.2], "at": [-25.5, 0.0, 1.3], "turn": 180},
+     {"box": [0.5, 0.5, 4.2], "at": [-25.44, -1.78, 1.3], "turn": 184},
+     {"box": [0.5, 0.5, 4.2], "at": [-25.25, -3.55, 1.3], "turn": 188},
+     {"box": [0.5, 0.5, 4.2], "at": [-24.94, -5.3, 1.3], "turn": 192},
+     {"box": [0.5, 0.5, 4.2], "at": [-24.51, -7.03, 1.3], "turn": 196},
+     {"box": [0.5, 0.5, 4.2], "at": [-23.96, -8.72, 1.3], "turn": 200},
+     {"box": [0.5, 0.5, 4.2], "at": [-23.3, -10.37, 1.3], "turn": 204},
+     {"box": [0.5, 0.5, 4.2], "at": [-22.52, -11.97, 1.3], "turn": 208},
+     {"box": [0.5, 0.5, 4.2], "at": [-21.63, -13.51, 1.3], "turn": 212},
+     {"box": [0.5, 0.5, 4.2], "at": [-20.63, -14.99, 1.3], "turn": 216},
+     {"box": [0.5, 0.5, 4.2], "at": [-19.53, -16.39, 1.3], "turn": 220},
+     {"box": [0.5, 0.5, 4.2], "at": [-18.34, -17.71, 1.3], "turn": 224},
+     {"box": [0.5, 0.5, 4.2], "at": [-17.06, -18.95, 1.3], "turn": 228},
+     {"box": [0.5, 0.5, 4.2], "at": [-15.7, -20.09, 1.3], "turn": 232},
+     {"box": [0.5, 0.5, 4.2], "at": [-14.26, -21.14, 1.3], "turn": 236},
+     {"box": [0.5, 0.5, 4.2], "at": [-12.75, -22.08, 1.3], "turn": 240},
+     {"box": [0.5, 0.5, 4.2], "at": [-11.18, -22.92, 1.3], "turn": 244},
+     {"box": [0.5, 0.5, 4.2], "at": [-9.55, -23.64, 1.3], "turn": 248},
+     {"box": [0.5, 0.5, 4.2], "at": [-7.88, -24.25, 1.3], "turn": 252},
+     {"box": [0.5, 0.5, 4.2], "at": [-6.17, -24.74, 1.3], "turn": 256},
+     {"box": [0.5, 0.5, 4.2], "at": [-4.43, -25.11, 1.3], "turn": 260},
+     {"box": [0.5, 0.5, 4.2], "at": [-2.67, -25.36, 1.3], "turn": 264},
+     {"box": [0.5, 0.5, 4.2], "at": [-0.89, -25.48, 1.3], "turn": 268},
+     {"box": [0.5, 0.5, 4.2], "at": [0.89, -25.48, 1.3], "turn": 272},
+     {"box": [0.5, 0.5, 4.2], "at": [2.67, -25.36, 1.3], "turn": 276},
+     {"box": [0.5, 0.5, 4.2], "at": [4.43, -25.11, 1.3], "turn": 280},
+     {"box": [0.5, 0.5, 4.2], "at": [6.17, -24.74, 1.3], "turn": 284},
+     {"box": [0.5, 0.5, 4.2], "at": [7.88, -24.25, 1.3], "turn": 288},
+     {"box": [0.5, 0.5, 4.2], "at": [9.55, -23.64, 1.3], "turn": 292},
+     {"box": [0.5, 0.5, 4.2], "at": [11.18, -22.92, 1.3], "turn": 296},
+     {"box": [0.5, 0.5, 4.2], "at": [12.75, -22.08, 1.3], "turn": 300},
+     {"box": [0.5, 0.5, 4.2], "at": [14.26, -21.14, 1.3], "turn": 304},
+     {"box": [0.5, 0.5, 4.2], "at": [15.7, -20.09, 1.3], "turn": 308},
+     {"box": [0.5, 0.5, 4.2], "at": [17.06, -18.95, 1.3], "turn": 312},
+     {"box": [0.5, 0.5, 4.2], "at": [18.34, -17.71, 1.3], "turn": 316},
+     {"box": [0.5, 0.5, 4.2], "at": [19.53, -16.39, 1.3], "turn": 320},
+     {"box": [0.5, 0.5, 4.2], "at": [20.63, -14.99, 1.3], "turn": 324},
+     {"box": [0.5, 0.5, 4.2], "at": [21.63, -13.51, 1.3], "turn": 328},
+     {"box": [0.5, 0.5, 4.2], "at": [22.52, -11.97, 1.3], "turn": 332},
+     {"box": [0.5, 0.5, 4.2], "at": [23.3, -10.37, 1.3], "turn": 336},
+     {"box": [0.5, 0.5, 4.2], "at": [23.96, -8.72, 1.3], "turn": 340},
+     {"box": [0.5, 0.5, 4.2], "at": [24.51, -7.03, 1.3], "turn": 344},
+     {"box": [0.5, 0.5, 4.2], "at": [24.94, -5.3, 1.3], "turn": 348},
+     {"box": [0.5, 0.5, 4.2], "at": [25.25, -3.55, 1.3], "turn": 352},
+     {"box": [0.5, 0.5, 4.2], "at": [25.44, -1.78, 1.3], "turn": 356}
+    ]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber below, plastic and bright ring above",
+   "colour": "#141415",
+   "finish": "black, top edge bright",
+   "references": [
+    {
+     "source": "G14",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/14_numark_TT250USB_096-2048x1205.jpg",
+     "shows": "whole foot, close",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "bright upper edge",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "B01",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+     "shows": "front feet",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Ribbed rubber ring, plain ring above, bright bevelled top edge."],
+   "unknown": ["the height can be turned; drawn as in the maker picture"],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "foot_neck",
+   "name": "Foot, neck",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 42.0, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 3, "how": "dark gap between foot and sleeve"},
+    "h": {"v": 6.8, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "solved cameras of four photos"}
+   },
+   "look": {"type": "foot"},
+   "material": "plastic",
+   "colour": "#0d0d0e",
+   "finish": "black",
+   "references": [
+    {
+     "source": "G14",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/14_numark_TT250USB_096-2048x1205.jpg",
+     "shows": "dark neck",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Short cylinder."],
+   "used_for": ["foot_rl.neck", "foot_rr.neck", "foot_fl.neck", "foot_fr.neck"]
+  },
+  {
+   "id": "adapter_well",
+   "name": "Seat for the 45 adapter",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "dia": {"v": 40.1, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {
+     "v": 15.0,
+     "c": "est",
+     "src": null,
+     "tol": 5,
+     "how": "the rear part is deep, so that the adapter tips up when it is pressed there; the dark step is 4.7 mm wide in the photo from above, which would be up to 17 deep"
+    }
+   },
+   "dims": {
+    "opening_dia": {"v": 40.1, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "shelf_depth": {"v": 3.0, "c": "est", "src": null, "tol": 2, "how": "shade in the photo"},
+    "step_y": {"v": -6.8, "c": "photo", "src": "B13", "tol": 1, "how": "upper edge of the dark step"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B13+B11T",
+    "tol": 1.5,
+    "base": "15 below the top face",
+    "solids": [
+     {"cyl": [40.1, 15.0], "at": [0, 0, 0]},
+     {"cyl": [39.6, 6], "at": [0, 0, 12.0], "cut": true},
+     {
+      "cut": true,
+      "box": [44, 20, 16],
+      "at": [0, -16.8, 0.8],
+      "within": {
+       "xy": [
+        [19.8, 0.0], [19.63, 2.58], [19.13, 5.12], [18.29, 7.58], [17.15, 9.9], [15.71, 12.05], [14.0, 14.0], [12.05, 15.71], [9.9, 17.15], [7.58, 18.29], [5.12, 19.13],
+        [2.58, 19.63], [0.0, 19.8], [-2.58, 19.63], [-5.12, 19.13], [-7.58, 18.29], [-9.9, 17.15], [-12.05, 15.71], [-14.0, 14.0], [-15.71, 12.05], [-17.15, 9.9],
+        [-18.29, 7.58], [-19.13, 5.12], [-19.63, 2.58], [-19.8, 0.0], [-19.63, -2.58], [-19.13, -5.12], [-18.29, -7.58], [-17.15, -9.9], [-15.71, -12.05], [-14.0, -14.0],
+        [-12.05, -15.71], [-9.9, -17.15], [-7.58, -18.29], [-5.12, -19.13], [-2.58, -19.63], [-0.0, -19.8], [2.58, -19.63], [5.12, -19.13], [7.58, -18.29], [9.9, -17.15],
+        [12.05, -15.71], [14.0, -14.0], [15.71, -12.05], [17.15, -9.9], [18.29, -7.58], [19.13, -5.12], [19.63, -2.58]
+       ],
+       "h": 20
+      }
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "steel sheet",
+   "colour": "#2b2c2f",
+   "finish": "as the top plate",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "step",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B11T",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+     "shows": "step from the front",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Round sunk seat, rear third deeper."],
+   "unknown": ["exact depth"],
+   "used_for": ["deck.adapter_well"]
+  },
+  {
+   "id": "adapter_45",
+   "name": "45 adapter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 39.0, "c": "photo", "src": "B13", "tol": 1, "how": "on the spindle, against the seat of 40"},
+    "h": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "usual height"}
+   },
+   "dims": {"hole_dia": {"v": 7.3, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}},
+   "profile": {"kind": "revolve", "rz": [[3.65, 0], [19.1, 0], [19.5, 0.4], [19.5, 7.6], [18.6, 8.4], [6, 9], [3.65, 8.4], [3.65, 0]], "c": "photo", "src": "B01+B13", "tol": 1},
+   "look": {"type": "other"},
+   "material": "aluminium",
+   "colour": "#c7c7ca",
+   "finish": "turned",
+   "references": [
+    {
+     "source": "B01",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+     "shows": "loose",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "on the spindle",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Turned disc with a centre hole."],
+   "used_for": ["deck.adapter_45"]
+  },
+  {
+   "id": "power_ring",
+   "name": "Ring of the POWER switch",
+   "kind": "bezel",
+   "count": 1,
+   "size": {"dia": {"v": 27.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}, "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "sunk bush"}},
+   "dims": {
+    "opening_dia": {"v": 25.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "inner_dia": {"v": 23.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4",
+    "tol": 0.4,
+    "base": "4 below the top face",
+    "solids": [{"rz": [[0, 0], [12.5, 0], [12.5, 4.0], [13.5, 4.0], [13.4, 4.5], [11.5, 4.9], [10.8, 4.4], [8.9, 1.0], [0, 1.0]]}]
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "rings 27, 25 and 23",
+     "pdf_page": 4
+    },
+    {
+     "source": "B11T",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+     "shows": "sunk bush",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat ring with a sunk bush."],
+   "used_for": ["deck.power_ring"]
+  },
+  {
+   "id": "power_button",
+   "name": "POWER switch",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 17.5, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 1, "how": "a little below the top face"}
+   },
+   "dims": {
+    "face_dia": {"v": 15.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "mark_w": {"v": 1.1, "c": "photo", "src": "B13", "tol": 0.4, "how": "short light line"},
+    "mark_d": {"v": 3.2, "c": "photo", "src": "B13", "tol": 0.5}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4+B11T",
+    "tol": 0.6,
+    "solids": [{"rz": [[0, -0.2], [8.75, -0.2], [8.75, 1.6], [7.5, 2.2], [0, 2.0]]}, {"box": [1.1, 3.2, 0.1], "at": [0, -1.8, 2.0], "colour": "#e6e6e6"}]
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "plastic",
+   "colour": "#2b2c2e",
+   "finish": "dark grey, satin",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "rings 17.5 and 15 with a mark",
+     "pdf_page": 4
+    },
+    {
+     "source": "B11T",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+     "shows": "face with a short light mark",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat round key with a light bar."],
+   "used_for": ["deck.power"]
+  },
+  {
+   "id": "strobe_tower",
+   "name": "Strobe lamp housing",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "dia": {"v": 28.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 15.5, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "upper rim 15.0 and 16.9 in two photos"}
+   },
+   "dims": {
+    "top_dia": {"v": 26.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "window_from_z": {"v": 0.4, "c": "photo", "src": "T_DJ", "tol": 0.6, "how": "lower edge"},
+    "window_to_z": {"v": 14.5, "c": "photo", "src": "T_DJ", "tol": 0.6, "how": "upper edge"},
+    "window_angle_deg": {"v": 61.0, "c": "photo", "src": "T_DJ", "tol": 4, "how": "four corners on the round wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "T4+T_DJ+B03",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0], [13.9, 0], [13.6, 15.0], [13.1, 15.5], [0, 15.5]]},
+     {
+      "cut": true,
+      "xy": [
+       [12.58, -8.17], [13.16, -7.19], [13.67, -6.17], [14.1, -5.11], [14.45, -4.03], [14.71, -2.92], [14.89, -1.79], [14.99, -0.65], [14.99, 0.49], [14.91, 1.62],
+       [14.75, 2.75], [14.49, 3.86], [14.16, 4.95], [13.74, 6.02], [13.24, 7.04], [11.13, 5.92], [11.54, 5.05], [11.89, 4.16], [12.17, 3.25], [12.39, 2.31], [12.53, 1.36],
+       [12.59, 0.41], [12.59, -0.55], [12.51, -1.5], [12.36, -2.45], [12.14, -3.38], [11.85, -4.29], [11.48, -5.18], [11.06, -6.04], [10.57, -6.86]
+      ],
+      "h": 14.1,
+      "at": [0, 0, 0.4]
+     },
+     {
+      "xy": [
+       [11.47, -7.39], [12.0, -6.51], [12.46, -5.58], [12.84, -4.63], [13.15, -3.64], [13.39, -2.64], [13.55, -1.62], [13.64, -0.6], [13.64, 0.44], [13.57, 1.46],
+       [13.42, 2.48], [13.2, 3.49], [12.9, 4.48], [12.52, 5.44], [12.07, 6.37], [10.88, 5.74], [11.28, 4.9], [11.62, 4.03], [11.89, 3.14], [12.09, 2.24], [12.23, 1.32],
+       [12.29, 0.39], [12.29, -0.54], [12.21, -1.46], [12.07, -2.38], [11.85, -3.28], [11.57, -4.17], [11.22, -5.03], [10.81, -5.86], [10.34, -6.66]
+      ],
+      "h": 13.9,
+      "at": [0, 0, 0.5],
+      "colour": "#ff3040",
+      "glow": 1.0
+     }
+    ]
+   },
+   "look": {"type": "lamp", "style": "strobe"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "black, satin; red window towards the platter",
+   "light": {"colour": "#ff3040", "where": "window towards the platter, lit when the motor is on"},
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "rings 28, 27.2 and 26",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "lit window",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "B03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+     "shows": "top with its print",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Plain round post.", "Window of 61 degrees set into the wall on the right."],
+   "used_for": ["deck.strobe_light"]
+  },
+  {
+   "id": "start_frame",
+   "name": "Frame of the START/STOP key",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.4, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 25.2, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "dark gap"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.4, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "opening_d": {"v": 25.2, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4",
+    "tol": 0.3,
+    "base": "3 below the top face",
+    "solids": [
+     {"box": [31.2, 25.0, 0.8]},
+     {
+      "xy": [[-15.65, -12.55], [15.65, -12.55], [15.65, 12.55], [-15.65, 12.55]],
+      "h": 2.9,
+      "holes": [[[-14.65, -11.65], [14.65, -11.65], [14.65, 11.65], [-14.65, 11.65]]]
+     }
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    },
+    {
+     "source": "B11T",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+     "shows": "dark gap",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Sunk black frame."],
+   "used_for": ["deck.start_frame"]
+  },
+  {
+   "id": "start_cap",
+   "name": "START/STOP key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 28.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 22.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 1.6, "c": "photo", "src": "B03", "tol": 0.8, "how": "front side of the key shows"}
+   },
+   "profile": {"kind": "solids", "c": "drw", "src": "T4+B03", "tol": 0.5, "solids": [{"inset": [[0, -2.0], [0, 1.3], [0.3, 1.6]], "w": 28.0, "d": 22.0, "r": 0.4}]},
+   "look": {"type": "button", "style": "flat"},
+   "material": "plastic",
+   "colour": "#c6c6c9",
+   "finish": "silver, satin",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    },
+    {
+     "source": "B03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+     "shows": "colour and height",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat key."],
+   "used_for": ["deck.start_stop"]
+  },
+  {
+   "id": "key_frame",
+   "name": "Frame of the speed keys",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 15.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 1, "how": "dark gap"}
+   },
+   "dims": {
+    "opening_w": {"v": 42.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "opening_d": {"v": 15.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "strip_w": {"v": 39.1, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "strip_d": {"v": 4.3, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4",
+    "tol": 0.3,
+    "base": "2.6 below the top face",
+    "solids": [
+     {"box": [41.8, 14.8, 0.8]},
+     {"xy": [[-20.95, -7.45], [20.95, -7.45], [20.95, 7.45], [-20.95, 7.45]], "h": 2.5, "holes": [[[-20.05, -6.5], [20.05, -6.5], [20.05, 6.5], [-20.05, 6.5]]]},
+     {"box": [39.1, 4.3, 2.4], "at": [-0.1, 3.8, 0.1], "r": 0.2, "colour": "#151516"}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline and lamp strip",
+     "pdf_page": 4
+    },
+    {
+     "source": "B03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+     "shows": "strip with SPEED",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Sunk frame, lamp strip behind the keys."],
+   "used_for": ["deck.key_frame"]
+  },
+  {
+   "id": "speed_key",
+   "name": "Speed key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.5, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 6.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 0.9, "c": "photo", "src": "B03", "tol": 0.6, "how": "front side of the key shows"}
+   },
+   "profile": {"kind": "solids", "c": "drw", "src": "T4+B03", "tol": 0.5, "solids": [{"inset": [[0, -1.7], [0, 0.7], [0.2, 0.9]], "w": 18.5, "d": 6.0, "r": 0.3}]},
+   "look": {"type": "button", "style": "flat"},
+   "material": "plastic",
+   "colour": "#c6c6c9",
+   "finish": "silver, satin",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    },
+    {
+     "source": "B03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+     "shows": "colour",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat key."],
+   "used_for": ["deck.speed_33", "deck.speed_45"]
+  },
+  {
+   "id": "speed_lamp",
+   "name": "Speed lamp",
+   "kind": "led",
+   "count": 2,
+   "size": {"dia": {"v": 2.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}, "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush"}},
+   "look": {"type": "led", "style": "round"},
+   "material": "plastic",
+   "colour": "#e9dede",
+   "finish": "clear",
+   "light": {"colour": "#ff3038", "where": "lights for the chosen speed"},
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circle",
+     "pdf_page": 4
+    },
+    {
+     "source": "B03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/03_numark_TT250USB_075-2048x1205.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "red at 33",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    }
+   ],
+   "build": ["Flush dot."],
+   "used_for": ["deck.speed_33_lamp", "deck.speed_45_lamp"]
+  },
+  {
+   "id": "stylus_light",
+   "name": "Target light",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.5, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 11.5, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "rim 10.4, middle 12.0"}
+   },
+   "dims": {"dome_h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "slightly domed top"}},
+   "profile": {"kind": "solids", "c": "photo", "src": "T4+T_DJ", "tol": 0.8, "solids": [{"rz": [[0, -1], [5.25, -1], [5.25, 10.7], [4.6, 11.3], [0, 11.5]], "metal": true}]},
+   "look": {"type": "lamp", "style": "target_light"},
+   "material": "metal",
+   "colour": "#c9c9cc",
+   "finish": "bright chrome, white top",
+   "light": {"colour": "#f4f7ff", "where": "shines towards the stylus from the side of the post"},
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circle",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "height",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/05_numark_TT250USB_077-2048x1205.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Round bright post."],
+   "used_for": ["deck.stylus_light"]
+  },
+  {
+   "id": "light_switch",
+   "name": "Button of the target light",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 3.9, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.7, "how": "solved cameras of four photos"}
+   },
+   "profile": {"kind": "solids", "c": "photo", "src": "T4+T_DJ", "tol": 0.6, "solids": [{"rz": [[0, -1], [3.0, -1], [3.0, 3.4], [2.5, 3.8], [0, 3.9]], "metal": true}]},
+   "look": {"type": "button", "style": "round"},
+   "material": "metal",
+   "colour": "#c9c9cc",
+   "finish": "bright chrome",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circle",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "height",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/05_numark_TT250USB_077-2048x1205.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Small round post."],
+   "used_for": ["deck.stylus_light_switch"]
+  },
+  {
+   "id": "shell_stand",
+   "name": "Hole for a spare headshell",
+   "kind": "bezel",
+   "count": 1,
+   "size": {"dia": {"v": 13.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}, "h": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "bush"}},
+   "dims": {
+    "opening_dia": {"v": 13.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "hole_dia": {"v": 8.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.0, 0.8], [6.5, 0.8], [6.5, 8.0], [6.1, 8.3], [4.6, 8.3], [4.0, 7.6], [4.0, 0.8]],
+    "c": "drw",
+    "src": "T4+T_TOP",
+    "tol": 0.4,
+    "base": "8 below the top face"
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "rings 13 and 8",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://www.numark.com/images/product_large/TT250USB_ortho_1200x750_web.png",
+     "shows": "black bush",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    }
+   ],
+   "build": ["Flush bush with a hole of 8 mm."],
+   "used_for": ["deck.shell_stand"]
+  },
+  {
+   "id": "tempo_field",
+   "name": "Sunk tempo field",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 34.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 135.5, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 6.3, "c": "photo", "src": "T_DJ", "tol": 0.8, "how": "floor 4.7 to 5.0 below the top face at both rear corners, sheet below"}
+   },
+   "dims": {
+    "opening_w": {"v": 34.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "opening_d": {"v": 135.5, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "floor_below_top": {"v": 4.8, "c": "photo", "src": "T_DJ", "tol": 0.5, "how": "both rear corners"},
+    "slot_w": {"v": 3.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "slot_len": {"v": 103.4, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4+T_DJ",
+    "tol": 0.4,
+    "base": "6.3 below the top face",
+    "solids": [
+     {"box": [33.9, 135.4, 6.3]},
+     {"cut": true, "box": [33.0, 134.0, 8], "at": [0, 0, 1.5]},
+     {"cut": true, "box": [3.0, 103.4, 5], "at": [8.0, 0.5, -1]},
+     {"box": [6, 108, 0.4], "at": [8.0, 0.5, 0], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "plastic",
+   "colour": "#232426",
+   "finish": "dark grey, glossier than the top",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline and slot",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "sunk field",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "B04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/04_numark_TT250USB_076-2048x1365.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Shallow tray with the slot of the slider."],
+   "used_for": ["pitch.field"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 16.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+     "d": {"v": 12.5, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+     "h": {"v": 12.5, "c": "photo", "src": "T_DJ", "tol": 0.8, "how": "top edges 7.3 to 8.1 above the top face"},
+     "color": "#19191a",
+     "finish": "black",
+     "line": true,
+     "line_color": "#e6e6e6"
+    }
+   },
+   "dims": {"line_d": {"v": 1.0, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "light line across the middle"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "T4+T_DJ",
+    "tol": 0.8,
+    "solids": [
+     {"pts": [[-6.25, 0.8], [-6.1, 3.5], [-5.0, 8.0], [-4.4, 11.9], [-3.9, 12.5], [3.9, 12.5], [4.4, 11.9], [5.0, 8.0], [6.1, 3.5], [6.25, 0.8]], "d": 16, "turn": 90},
+     {"box": [15.9, 1.0, 0.1], "at": [0, 0, 12.45], "colour": "#e6e6e6"},
+     {"box": [2.0, 5, 4.0], "at": [0, 0, -3.0], "colour": "#0b0b0b"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "shape",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://www.numark.com/images/product_large/TT250USB_ortho_1200x750_web.png",
+     "shows": "light line",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    }
+   ],
+   "build": ["Cap with hollow front and rear, light line on top."],
+   "used_for": ["pitch.fader"]
+  },
+  {
+   "id": "bend_key",
+   "name": "PITCH BEND key",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 7.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}, "h": {"v": 1.8, "c": "photo", "src": "T_DJ", "tol": 0.6, "how": "low dome"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [3.5, 0], [3.4, 0.6], [2.6, 1.4], [1.3, 1.75], [0, 1.8]], "c": "drw", "src": "T4+T_DJ", "tol": 0.5},
+   "look": {"type": "button", "style": "round"},
+   "material": "rubber (est)",
+   "colour": "#121213",
+   "finish": "black, domed",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "circle",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_DJ",
+     "url": "https://djworx.com/wp-content/uploads/2015/08/TT250USB_angle_nocover_10x8_media.jpg",
+     "shows": "dome",
+     "found_on": "https://djworx.com/dj-expo-2015-numark-tt250usb-turntable/"
+    },
+    {
+     "source": "G15",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/15_numark_TT250USB_097-2048x1205.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Low dome."],
+   "used_for": ["pitch.bend_minus", "pitch.bend_plus"]
+  },
+  {
+   "id": "antiskate_housing",
+   "name": "Seat of the ANTI-SKATING dial",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 26.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 11.0, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 1, "how": "up to the lower edge of the dial"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [13.0, 0], [13.0, 10.4], [12.4, 11.0], [0, 11.0]], "c": "drw", "src": "T4+G06", "tol": 0.8},
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#2b2c2f",
+   "finish": "as the arm base",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "round bulge of the base",
+     "pdf_page": 4
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "bulge with the dial",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Round post that grows out of the arm base."],
+   "used_for": ["tonearm.anti_skating.housing"]
+  },
+  {
+   "id": "antiskate_dial",
+   "name": "ANTI-SKATING dial",
+   "kind": "dial",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 3.2, "c": "photo", "src": "B01+B11T+B13+T_DJ", "tol": 0.8, "how": "face 14.4 to 15.1 above the top face"}
+   },
+   "dims": {
+    "top_dia": {"v": 20.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "bevel_dia": {"v": 22.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4+T_DJ+G06",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0], [11.3, 0], [11.3, 2.6], [10.0, 3.2], [3.2, 3.2], [2.6, 2.4], [0, 2.4]]},
+     {"box": [0.6, 0.5, 2.4], "at": [11.35, 0.0, 0.1], "turn": 0},
+     {"box": [0.6, 0.5, 2.4], "at": [11.31, 0.99, 0.1], "turn": 5},
+     {"box": [0.6, 0.5, 2.4], "at": [11.18, 1.97, 0.1], "turn": 10},
+     {"box": [0.6, 0.5, 2.4], "at": [10.96, 2.94, 0.1], "turn": 15},
+     {"box": [0.6, 0.5, 2.4], "at": [10.67, 3.88, 0.1], "turn": 20},
+     {"box": [0.6, 0.5, 2.4], "at": [10.29, 4.8, 0.1], "turn": 25},
+     {"box": [0.6, 0.5, 2.4], "at": [9.83, 5.67, 0.1], "turn": 30},
+     {"box": [0.6, 0.5, 2.4], "at": [9.3, 6.51, 0.1], "turn": 35},
+     {"box": [0.6, 0.5, 2.4], "at": [8.69, 7.3, 0.1], "turn": 40},
+     {"box": [0.6, 0.5, 2.4], "at": [8.03, 8.03, 0.1], "turn": 45},
+     {"box": [0.6, 0.5, 2.4], "at": [7.3, 8.69, 0.1], "turn": 50},
+     {"box": [0.6, 0.5, 2.4], "at": [6.51, 9.3, 0.1], "turn": 55},
+     {"box": [0.6, 0.5, 2.4], "at": [5.68, 9.83, 0.1], "turn": 60},
+     {"box": [0.6, 0.5, 2.4], "at": [4.8, 10.29, 0.1], "turn": 65},
+     {"box": [0.6, 0.5, 2.4], "at": [3.88, 10.67, 0.1], "turn": 70},
+     {"box": [0.6, 0.5, 2.4], "at": [2.94, 10.96, 0.1], "turn": 75},
+     {"box": [0.6, 0.5, 2.4], "at": [1.97, 11.18, 0.1], "turn": 80},
+     {"box": [0.6, 0.5, 2.4], "at": [0.99, 11.31, 0.1], "turn": 85},
+     {"box": [0.6, 0.5, 2.4], "at": [0.0, 11.35, 0.1], "turn": 90},
+     {"box": [0.6, 0.5, 2.4], "at": [-0.99, 11.31, 0.1], "turn": 95},
+     {"box": [0.6, 0.5, 2.4], "at": [-1.97, 11.18, 0.1], "turn": 100},
+     {"box": [0.6, 0.5, 2.4], "at": [-2.94, 10.96, 0.1], "turn": 105},
+     {"box": [0.6, 0.5, 2.4], "at": [-3.88, 10.67, 0.1], "turn": 110},
+     {"box": [0.6, 0.5, 2.4], "at": [-4.8, 10.29, 0.1], "turn": 115},
+     {"box": [0.6, 0.5, 2.4], "at": [-5.67, 9.83, 0.1], "turn": 120},
+     {"box": [0.6, 0.5, 2.4], "at": [-6.51, 9.3, 0.1], "turn": 125},
+     {"box": [0.6, 0.5, 2.4], "at": [-7.3, 8.69, 0.1], "turn": 130},
+     {"box": [0.6, 0.5, 2.4], "at": [-8.03, 8.03, 0.1], "turn": 135},
+     {"box": [0.6, 0.5, 2.4], "at": [-8.69, 7.3, 0.1], "turn": 140},
+     {"box": [0.6, 0.5, 2.4], "at": [-9.3, 6.51, 0.1], "turn": 145},
+     {"box": [0.6, 0.5, 2.4], "at": [-9.83, 5.68, 0.1], "turn": 150},
+     {"box": [0.6, 0.5, 2.4], "at": [-10.29, 4.8, 0.1], "turn": 155},
+     {"box": [0.6, 0.5, 2.4], "at": [-10.67, 3.88, 0.1], "turn": 160},
+     {"box": [0.6, 0.5, 2.4], "at": [-10.96, 2.94, 0.1], "turn": 165},
+     {"box": [0.6, 0.5, 2.4], "at": [-11.18, 1.97, 0.1], "turn": 170},
+     {"box": [0.6, 0.5, 2.4], "at": [-11.31, 0.99, 0.1], "turn": 175},
+     {"box": [0.6, 0.5, 2.4], "at": [-11.35, 0.0, 0.1], "turn": 180},
+     {"box": [0.6, 0.5, 2.4], "at": [-11.31, -0.99, 0.1], "turn": 185},
+     {"box": [0.6, 0.5, 2.4], "at": [-11.18, -1.97, 0.1], "turn": 190},
+     {"box": [0.6, 0.5, 2.4], "at": [-10.96, -2.94, 0.1], "turn": 195},
+     {"box": [0.6, 0.5, 2.4], "at": [-10.67, -3.88, 0.1], "turn": 200},
+     {"box": [0.6, 0.5, 2.4], "at": [-10.29, -4.8, 0.1], "turn": 205},
+     {"box": [0.6, 0.5, 2.4], "at": [-9.83, -5.68, 0.1], "turn": 210},
+     {"box": [0.6, 0.5, 2.4], "at": [-9.3, -6.51, 0.1], "turn": 215},
+     {"box": [0.6, 0.5, 2.4], "at": [-8.69, -7.3, 0.1], "turn": 220},
+     {"box": [0.6, 0.5, 2.4], "at": [-8.03, -8.03, 0.1], "turn": 225},
+     {"box": [0.6, 0.5, 2.4], "at": [-7.3, -8.69, 0.1], "turn": 230},
+     {"box": [0.6, 0.5, 2.4], "at": [-6.51, -9.3, 0.1], "turn": 235},
+     {"box": [0.6, 0.5, 2.4], "at": [-5.68, -9.83, 0.1], "turn": 240},
+     {"box": [0.6, 0.5, 2.4], "at": [-4.8, -10.29, 0.1], "turn": 245},
+     {"box": [0.6, 0.5, 2.4], "at": [-3.88, -10.67, 0.1], "turn": 250},
+     {"box": [0.6, 0.5, 2.4], "at": [-2.94, -10.96, 0.1], "turn": 255},
+     {"box": [0.6, 0.5, 2.4], "at": [-1.97, -11.18, 0.1], "turn": 260},
+     {"box": [0.6, 0.5, 2.4], "at": [-0.99, -11.31, 0.1], "turn": 265},
+     {"box": [0.6, 0.5, 2.4], "at": [-0.0, -11.35, 0.1], "turn": 270},
+     {"box": [0.6, 0.5, 2.4], "at": [0.99, -11.31, 0.1], "turn": 275},
+     {"box": [0.6, 0.5, 2.4], "at": [1.97, -11.18, 0.1], "turn": 280},
+     {"box": [0.6, 0.5, 2.4], "at": [2.94, -10.96, 0.1], "turn": 285},
+     {"box": [0.6, 0.5, 2.4], "at": [3.88, -10.67, 0.1], "turn": 290},
+     {"box": [0.6, 0.5, 2.4], "at": [4.8, -10.29, 0.1], "turn": 295},
+     {"box": [0.6, 0.5, 2.4], "at": [5.67, -9.83, 0.1], "turn": 300},
+     {"box": [0.6, 0.5, 2.4], "at": [6.51, -9.3, 0.1], "turn": 305},
+     {"box": [0.6, 0.5, 2.4], "at": [7.3, -8.69, 0.1], "turn": 310},
+     {"box": [0.6, 0.5, 2.4], "at": [8.03, -8.03, 0.1], "turn": 315},
+     {"box": [0.6, 0.5, 2.4], "at": [8.69, -7.3, 0.1], "turn": 320},
+     {"box": [0.6, 0.5, 2.4], "at": [9.3, -6.51, 0.1], "turn": 325},
+     {"box": [0.6, 0.5, 2.4], "at": [9.83, -5.67, 0.1], "turn": 330},
+     {"box": [0.6, 0.5, 2.4], "at": [10.29, -4.8, 0.1], "turn": 335},
+     {"box": [0.6, 0.5, 2.4], "at": [10.67, -3.88, 0.1], "turn": 340},
+     {"box": [0.6, 0.5, 2.4], "at": [10.96, -2.94, 0.1], "turn": 345},
+     {"box": [0.6, 0.5, 2.4], "at": [11.18, -1.97, 0.1], "turn": 350},
+     {"box": [0.6, 0.5, 2.4], "at": [11.31, -0.99, 0.1], "turn": 355}
+    ]
+   },
+   "look": {"type": "tonearm_dial"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "black, fine ribs, light print",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "rings 23, 22 and 20",
+     "pdf_page": 4
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "ribs and print",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat ribbed dial with a sunk middle."],
+   "used_for": ["tonearm.anti_skating.dial"]
+  },
+  {
+   "id": "lock_lever",
+   "name": "Lever of the height lock",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 13.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "low lever on the arm base"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4",
+    "tol": 0.5,
+    "solids": [{"xy": [[-1.1, 6.5], [1.1, 6.5], [1.8, -4.7], [1.2, -6.1], [0, -6.5], [-1.2, -6.1], [-1.8, -4.7]], "h": 4.0, "round": 0.5}]
+   },
+   "look": {"type": "switch", "style": "toggle"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline beside LOCK",
+     "pdf_page": 4
+    },
+    {
+     "source": "G06",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/06_numark_TT250USB_084-2048x1205.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Flat tapered lever."],
+   "used_for": ["tonearm.lock_lever"]
+  },
+  {
+   "id": "height_lever",
+   "name": "Lever of the height ring",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "d": {"v": 12.0, "c": "drw", "src": "T4", "tol": 0.2, "how": "read on the drawing"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "low lever at the foot of the ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "T4+T_TOP",
+    "tol": 0.5,
+    "solids": [{"xy": [[-1.8, -6], [1.8, -6], [1.8, 4.2], [1.2, 5.6], [0, 6], [-1.2, 5.6], [-1.8, 4.2]], "h": 4.0, "round": 0.5}]
+   },
+   "look": {"type": "switch", "style": "toggle"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "outline at 4.5 of the height scale",
+     "pdf_page": 4
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://www.numark.com/images/product_large/TT250USB_ortho_1200x750_web.png",
+     "shows": "at 0.5 of the height scale",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    }
+   ],
+   "build": ["Flat bar that points at the scale."],
+   "used_for": ["tonearm.height_lever"]
+  },
+  {
+   "id": "rear_plate",
+   "name": "Plate of the USB and REMOTE sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 62.3, "c": "photo", "src": "T_REAR", "tol": 0.8, "how": "5.04 px per mm; the other photo gives 61.9"},
+    "hgt": {"v": 22.6, "c": "photo", "src": "T_REAR", "tol": 0.8, "how": "down to the line in the wall"},
+    "recess": {"v": 0.2, "c": "est", "src": null, "tol": 0.3, "how": "level with the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "T_REAR+B13",
+    "tol": 0.8,
+    "base": "rear wall",
+    "solids": [
+     {
+      "xy": [[-31.15, -11.3], [31.15, -11.3], [31.15, 11.3], [-31.15, 11.3]],
+      "h": 0.5,
+      "at": [0, 0, -0.52],
+      "holes": [
+       [[-23.75, -2.1], [-12.65, -2.1], [-12.65, 7.9], [-23.75, 7.9]],
+       [
+        [25.6, 2.9], [25.51, 3.71], [25.26, 4.49], [24.86, 5.19], [24.31, 5.8], [23.65, 6.28], [22.91, 6.61], [22.11, 6.78], [21.29, 6.78], [20.49, 6.61], [19.75, 6.28],
+        [19.09, 5.8], [18.54, 5.19], [18.14, 4.49], [17.89, 3.71], [17.8, 2.9], [17.89, 2.09], [18.14, 1.31], [18.54, 0.61], [19.09, 0.0], [19.75, -0.48], [20.49, -0.81],
+        [21.29, -0.98], [22.11, -0.98], [22.91, -0.81], [23.65, -0.48], [24.31, 0.0], [24.86, 0.61], [25.26, 1.31], [25.51, 2.09]
+       ]
+      ]
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://www.numark.com/images/product_large/TT250USB_rear_1200x750_web.png",
+     "shows": "outline and words",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    },
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "place on the wall",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Thin plate with two openings."],
+   "used_for": ["rear.plate"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.3, "c": "drw", "src": "DT1_M8R", "tol": 0.15, "how": "opening"},
+    "hgt": {"v": 9.5, "c": "drw", "src": "DT1_M8R", "tol": 0.15, "how": "opening"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 1, "how": "level with the plate"}
+   },
+   "dims": {"tongue_w": {"v": 5.6, "c": "est", "src": null, "tol": 0.2, "how": "standard"}, "tongue_h": {"v": 3.2, "c": "est", "src": null, "tol": 0.2, "how": "standard"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "DT1_M8R+DT1_REAR",
+    "tol": 0.2,
+    "base": "rear or front line of the ends; the panel itself lies 2.18 mm behind it",
+    "solids": [
+     {
+      "xy": [
+       [5.4, 4.8], [5.38, 4.924], [5.324, 5.035], [5.235, 5.124], [5.124, 5.18], [5.0, 5.2], [-5.0, 5.2], [-5.124, 5.18], [-5.235, 5.124], [-5.324, 5.035], [-5.38, 4.924],
+       [-5.4, 4.8], [-5.4, -4.8], [-5.38, -4.924], [-5.324, -5.035], [-5.235, -5.124], [-5.124, -5.18], [-5.0, -5.2], [5.0, -5.2], [5.124, -5.18], [5.235, -5.124],
+       [5.324, -5.035], [5.38, -4.924], [5.4, -4.8]
+      ],
+      "holes": [[[-4.5, 4.1], [-4.5, -2.0], [-2.3, -4.1], [2.3, -4.1], [4.5, -2.0], [4.5, 4.1]]],
+      "h": 8,
+      "at": [0, 0, -9.58],
+      "colour": "#c4c6c8",
+      "metal": true
+     },
+     {"box": [10.6, 10.2, 0.3], "at": [0, 0, -9.58], "colour": "#0a0a0b"},
+     {"box": [5.6, 3.2, 6], "at": [0, 0, -9.38], "colour": "#1c1c1e"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black insert",
+   "colour": "#c4c6c8",
+   "finish": "nickel",
+   "references": [
+    {"source": "M8R", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf", "shows": "straight on", "pdf_page": 8},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1250/22747c5c-6faf-4291-aeb1-645889a6750c/ddj-s1_2.png",
+     "shows": "colour",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-s1/"
+    },
+    {
+     "source": "ROUT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/05/09152356/pioneer-ddj-s1-review-outputs.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.digitaldjtips.com/pioneer-ddj-s1-review/"
+    },
+    {
+     "source": "T13",
+     "url": "https://archive.org/download/manualsonline-id-8de338e0-8079-4d8c-a64f-a0836c8b1e40/8de338e0-8079-4d8c-a64f-a0836c8b1e40.pdf",
+     "shows": "on this unit",
+     "pdf_page": 13
+    },
+    {
+     "source": "T_REAR",
+     "url": "https://www.pioneerdj.com/product-images/343/5181acca-a1e2-4d03-a9d5-97f1477adf57/ddj-t1_2.png",
+     "shows": "on this unit",
+     "found_on": "https://www.pioneerdj.com/en/product/controller/ddj-t1/black/overview/"
+    },
+    {
+     "source": "T_REAR",
+     "url": "https://www.numark.com/images/product_large/TT250USB_rear_1200x750_web.png",
+     "shows": "on this unit",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    }
+   ],
+   "build": ["Shell with cut upper corners, black tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 8.1, "c": "drw", "src": "DT1_M8F", "tol": 0.15, "how": "outer ring"}, "recess": {"v": 12.0, "c": "est", "src": null, "tol": 5, "how": "not seen"}},
+   "dims": {"bore_dia": {"v": 3.6, "c": "photo", "src": "DT1_FRONT", "tol": 0.3, "how": "bore"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "DT1_M8F+DT1_FRONT",
+    "tol": 0.3,
+    "base": "rear or front line of the ends; the panel itself lies 2.18 mm behind it",
+    "solids": [
+     {"rz": [[3.15, -4], [4.05, -4], [4.05, 0.3], [3.15, 0.3], [3.15, -4]], "colour": "#0f0f10", "at": [0, 0, 0]},
+     {"rz": [[1.8, -8], [3.15, -8], [3.15, 0.6], [2.2, 0.8], [1.8, 0.3], [1.8, -8]], "colour": "#1a1b1c", "at": [0, 0, 0]},
+     {"cyl": [4.0, 0.3], "at": [0, 0, -10.18], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_35"},
+   "material": "black plastic",
+   "colour": "#1a1b1c",
+   "finish": "satin",
+   "references": [
+    {"source": "M8F", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-S1/DDJ-S1_DRI1136_manual.pdf", "shows": "circles", "pdf_page": 8},
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1251/efe7d27b-5043-4d1b-b60a-18937b599304/ddj-s1_3.png",
+     "shows": "close",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-s1/"
+    },
+    {
+     "source": "FR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-s1/gallery/front/pioneer-ddj-s1-front-v2-xl.jpg",
+     "shows": "at an angle",
+     "found_on": "https://serato.com/dj/hardware/pioneer-ddj-s1"
+    },
+    {
+     "source": "T14",
+     "url": "https://archive.org/download/manualsonline-id-8de338e0-8079-4d8c-a64f-a0836c8b1e40/8de338e0-8079-4d8c-a64f-a0836c8b1e40.pdf",
+     "shows": "on this unit",
+     "pdf_page": 14
+    },
+    {
+     "source": "T_FRONT",
+     "url": "https://www.pioneerdj.com/product-images/344/1972d459-51e5-4673-89c2-b1af96ead52b/ddj-t1_3.png",
+     "shows": "on this unit",
+     "found_on": "https://www.pioneerdj.com/en/product/controller/ddj-t1/black/overview/"
+    },
+    {
+     "source": "T_REAR",
+     "url": "https://www.numark.com/images/product_large/TT250USB_rear_1200x750_web.png",
+     "shows": "on this unit",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    }
+   ],
+   "build": ["Turned rings."],
+   "standard_part": "3.5 mm TRS",
+   "used_for": ["rear.remote"]
+  },
+  {
+   "id": "hinge_holder",
+   "name": "Hinge holder",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 37.0, "c": "photo", "src": "B13", "tol": 1, "how": "36.3 and 34.7 at the wall; 37 in the drawing and the rear photo"},
+    "d": {"v": 16.6, "c": "photo", "src": "B13", "tol": 1, "how": "stands out from the wall"},
+    "h": {"v": 32.5, "c": "photo", "src": "G88", "tol": 2, "how": "from just below the top face to the line in the wall"}
+   },
+   "dims": {
+    "slot_w": {"v": 30.0, "c": "photo", "src": "B13", "tol": 1, "how": "T-shaped slot"},
+    "slot_d": {"v": 6.0, "c": "photo", "src": "B13", "tol": 1},
+    "slot_mid_w": {"v": 16.5, "c": "photo", "src": "B13", "tol": 1}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B13+G88",
+    "tol": 1,
+    "solids": [
+     {
+      "xy": [
+       [-18.5, 0.0], [-18.3, -3.0], [-17.2, -7.0], [-15.0, -11.5], [-12.5, -14.5], [-9.5, -16.2], [-6.0, -16.6], [6.0, -16.6], [9.5, -16.2], [12.5, -14.5], [15.0, -11.5],
+       [17.2, -7.0], [18.3, -3.0], [18.5, 0.0]
+      ],
+      "h": 32.5,
+      "round": 0.5
+     },
+     {"cut": true, "box": [30.0, 5.6, 24], "at": [0, -4.2, 10]},
+     {"cut": true, "box": [16.5, 8, 24], "at": [0, -9.5, 10]}
+    ]
+   },
+   "look": {"type": "hinge"},
+   "material": "ABS (est)",
+   "colour": "#27282b",
+   "finish": "smoother than the wall",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/13_numark_TT250USB_092-2048x1205.jpg",
+     "shows": "from above, without hinge",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "from behind, with hinge",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "T4",
+     "url": "https://archive.org/download/manualsonline-id-a6044417-ec83-45ce-a49f-363b22c262f4/a6044417-ec83-45ce-a49f-363b22c262f4.pdf",
+     "shows": "width and depth",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Rounded block on the rear wall.", "T-shaped pocket, open at the top."],
+   "unknown": ["depth of the pocket"],
+   "used_for": ["hinge_l", "hinge_r"]
+  },
+  {
+   "id": "cable_bush",
+   "name": "Outlet of a fixed cable",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 12.0, "c": "photo", "src": "T_REAR", "tol": 1},
+    "hgt": {"v": 13.5, "c": "photo", "src": "T_REAR", "tol": 1.5, "how": "rounded top, open below at the line in the wall"},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "low rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "T_REAR+G88",
+    "tol": 1,
+    "base": "rear wall",
+    "solids": [{"xy": [[-6, 6.7], [-6, -4.2], [-5.2, -6.0], [-3.6, -6.8], [3.6, -6.8], [5.2, -6.0], [6, -4.2], [6, 6.7]], "h": 1.7, "at": [0, 0, -0.2], "round": 0.3}]
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://www.numark.com/images/product_large/TT250USB_rear_1200x750_web.png",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/tt250usb"
+    },
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "both outlets",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Low block with rounded upper corners."],
+   "used_for": ["rear.mains_bush", "rear.audio_bush"]
+  },
+  {
+   "id": "mains_cable",
+   "name": "Fixed mains cable",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.5, "c": "photo", "src": "T_REAR", "tol": 0.8},
+    "length": {"v": 1200.0, "c": "est", "src": null, "tol": 400, "how": "usual length; the maker does not give it"}
+   },
+   "profile": {
+    "kind": "path",
+    "dia": 6.5,
+    "path": [[0, 0, 0], [0, 12, -0.5], [-4, 22, -8], [-14, 32, -26], [-30, 38, -45], [-60, 42, -51.5], [-90, 42, -51.5]],
+    "c": "est",
+    "tol": 5,
+    "base": "outlet; only the first 130 mm are drawn"
+   },
+   "look": {"type": "cable"},
+   "material": "PVC",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "leaves the rear wall",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B11T",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+     "shows": "whole cable",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Cable from the outlet down to the desk."],
+   "used_for": ["rear.mains_cable"]
+  },
+  {
+   "id": "audio_cable",
+   "name": "Fixed audio cable with two RCA plugs and ground wire",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "G88", "tol": 0.8},
+    "length": {"v": 1200.0, "c": "est", "src": null, "tol": 400, "how": "usual length; the maker does not give it"}
+   },
+   "profile": {
+    "kind": "path",
+    "dia": 5.0,
+    "path": [[0, 0, 0], [0, 12, -0.5], [4, 22, -8], [14, 32, -26], [30, 38, -45], [60, 42, -51.5], [90, 42, -51.5]],
+    "c": "est",
+    "tol": 5,
+    "base": "outlet; only the first 130 mm are drawn"
+   },
+   "look": {"type": "cable"},
+   "material": "PVC",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "leaves the rear wall",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B11T",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/11_numark_TT250USB_090-2048x1205.jpg",
+     "shows": "whole cable",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Cable from the outlet down to the desk."],
+   "used_for": ["rear.audio_cable"]
+  },
+  {
+   "id": "type_label",
+   "name": "Type label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 60.0, "c": "photo", "src": "G88", "tol": 2, "how": "3.43 px per mm"},
+    "hgt": {"v": 28.5, "c": "photo", "src": "G88", "tol": 2},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "foil"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G88",
+    "tol": 2,
+    "base": "rear wall",
+    "solids": [{"xy": [[-30.0, -14.25], [30.0, -14.25], [30.0, 14.25], [-30.0, 14.25]], "h": 0.12}]
+   },
+   "look": {"type": "label"},
+   "material": "printed foil",
+   "colour": "#e9e9ea",
+   "finish": "white, black small print",
+   "references": [
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "outline",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["White foil; its print was made unreadable by the site."],
+   "used_for": ["rear.type_label"]
+  },
+  {
+   "id": "dust_cover",
+   "name": "Dust cover",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 441.0, "c": "photo", "src": "G88", "tol": 3, "how": "rim on the top plate"},
+    "d": {"v": 343.0, "c": "est", "src": null, "tol": 4, "how": "as far inside the front edge as at the sides"},
+    "h": {"v": 69.0, "c": "pub", "src": "T23", "how": "152 with the cover, less the top face at 83.0"}
+   },
+   "dims": {"wall": {"v": 3.0, "c": "est", "src": null, "tol": 0.7, "how": "usual sheet"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G88+B02",
+    "tol": 3,
+    "base": "its rim, closed",
+    "solids": [{"inset": [[0, 0], [4.0, 67.5], [5.5, 69.0]], "w": 441, "d": 343, "r": 3, "alpha": 0.25}, {"inset": [[3, -1], [7, 66]], "w": 441, "d": 343, "r": 2, "cut": true}]
+   },
+   "look": {"type": "other", "alpha": 0.25},
+   "material": "clear acrylic, light smoke",
+   "colour": "#aeb4b6",
+   "finish": "clear, faint grey",
+   "references": [
+    {
+     "source": "B02",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/02_numark_TT250USB_071.jpg",
+     "shows": "closed",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "B01",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+     "shows": "upside down",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Hollow box, walls lean in a little."],
+   "used_for": ["dust_cover"]
+  },
+  {
+   "id": "cover_hinge",
+   "name": "Hinge of the dust cover",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 46.5, "c": "photo", "src": "G88", "tol": 1.5, "how": "dark leaf"},
+    "d": {"v": 16.0, "c": "est", "src": null, "tol": 3, "how": "leaf and plug"},
+    "h": {"v": 52.0, "c": "photo", "src": "G88+B01", "tol": 5, "how": "leaf 28 above the joint, plug below"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G88+B01",
+    "tol": 3,
+    "base": "lower end of the plug",
+    "solids": [
+     {"box": [16.0, 7.0, 23], "at": [0, -2.6, 0], "r": 0.6},
+     {"box": [29.4, 5.0, 23], "at": [0, 2.6, 0], "r": 0.6},
+     {"cyl": [7.0, 24], "at": [-12, 0, 24.5], "axis": [1, 0, 0]},
+     {"pts": [[-21.5, 27.5], [21.5, 27.5], [23.2, 50.5], [21.5, 52], [-21.5, 52], [-23.2, 50.5]], "d": 4.0, "at": [0, 1.0, 0]},
+     {"box": [20, 7, 24], "at": [0, -3.0, 27], "r": 0.8}
+    ]
+   },
+   "look": {"type": "hinge"},
+   "material": "ABS",
+   "colour": "#141415",
+   "finish": "black",
+   "references": [
+    {
+     "source": "B01",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/01_numark_TT250USB_070-2048x1205.jpg",
+     "shows": "two loose hinges",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    },
+    {
+     "source": "G88",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/12/88_numark_TT250USB_088-2048x1204.jpg",
+     "shows": "in place",
+     "found_on": "https://www.bonedo.de/artikel/numark-tt250usb-test/"
+    }
+   ],
+   "build": ["Plug, joint, wide leaf that takes the cover."],
+   "used_for": ["dust_cover.hinge_l", "dust_cover.hinge_r"]
+  }
+ ]
+}

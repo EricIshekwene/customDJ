@@ -87,6 +87,9 @@ these, so compare with its picture, and copy its drawing code when you add one o
   printing are placed. Read it before you write your own importer for a packet.
 - One more look at a detail while you model: `camera.py look <packet> <camera.json> <picture> <x,y,z> <out.jpg>` shows the maker's
   picture around any point in mm, and `camera.py meet` turns the same mark in two pictures into x, y and z.
+- `tools/kit/derive.py` and `quick.py`: a packet that starts from a sister device already measured here (`Derived`), or takes single
+  finished pieces from one (`borrow`). `autocam.py`, `match.py` and `flatten.py` solve the camera of a picture that looks too
+  different from the drawing for `camera.py`, and lay a slanted face flat.
 - `tools/fetch_refs.py`: downloads the pictures and manuals of a packet.
 - `tools/studio_check.mjs`: asks the studio's own import code whether a packet fits.
 - `tools/kit/SPARES.md`: spare part shops that show each knob, key, cap, pad, socket and screw on its own, device by device. A piece in
