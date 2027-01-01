@@ -1,0 +1,2537 @@
+{
+ "schema": "parts/2.0",
+ "id": "roland-dj-202",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "shell",
+   "name": "Shell: walls and rim",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 478.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 288.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer outline; confirmed on the straight maker render to 0.4 mm"},
+    "h": {"v": 39.86, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "outer outline plus the feet - foot below the case line"}
+   },
+   "dims": {
+    "wall": {"v": 2.4, "c": "est", "src": null, "tol": 0.6, "how": "the joint line of the bottom plate runs 2.1 to 2.7 mm inside the outer edge"},
+    "end_lean": {"v": 1.1, "c": "drw", "src": "MREAR", "tol": 0.15, "how": "per end"},
+    "cut_run": {"v": 23.43, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "outline"},
+    "cut_rise": {"v": 19.9, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "outline"},
+    "front_step_z": {"v": 21.9, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "line across the front wall"},
+    "front_seam_h": {"v": 0.85, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "two lines across the front wall"},
+    "front_step_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "almost flush on the close-up of the front left corner, only a dark seam is seen"},
+    "top_edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "sharp edge with a thin highlight"}
+   },
+   "profile": {
+    "what": "outline seen from the front, heights from the desk; both grips cut out from below; open below",
+    "c": "drw",
+    "src": "MREAR",
+    "tol": 0.3,
+    "solids": [
+     {"pts": [[-215.57, 2.0], [215.57, 2.0], [239.0, 21.9], [238.01, 39.86], [-238.01, 39.86], [-239.0, 21.9]], "d": 288.7},
+     {"box": [473.2, 283.9, 60], "at": [0, 0, -5], "cut": true},
+     {"pts": [[241.0, 22.0], [218.6, 22.0], [195.9, 2.0], [195.9, -3], [241.0, -3]], "d": 168.2, "at": [0, 62.25, 0], "cut": true},
+     {"pts": [[-241.0, 22.0], [-218.6, 22.0], [-195.9, 2.0], [-195.9, -3], [-241.0, -3]], "d": 168.2, "at": [0, 62.25, 0], "cut": true},
+     {"box": [482.0, 0.6, 24], "at": [0, 144.35, -2.95], "cut": true},
+     {"box": [482.0, 3.0, 0.85], "at": [0, 144.35, 21.05], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#19191b",
+   "finish": "satin black, fine grain, the same as the top",
+   "detail": [
+    "One moulding with the top face: no seam between them on any picture. It is split here only so that the top can carry its openings.",
+    "Rear wall is one flat face from top to bottom.",
+    "Front wall: 19.8 mm high upper face, then a dark seam 0.85 mm high, then a lower face almost level with the upper one, which ends in the slopes of the two grips.",
+    "Each end wall leans in 1.1 mm toward the top; under z 21.9 the end is cut away at 40 degrees.",
+    "Maker lettering stands on front, rear and both ends: leave those zones blank."
+   ],
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "rear and front outline",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "rear wall",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_f_gal.jpg",
+     "shows": "front wall with its step",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_1_gal.jpg",
+     "shows": "front right corner and end wall",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B10",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/10_Roland_DJ-202.jpg",
+     "shows": "front left corner and grip",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "ENDR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7aee281c-2ffb-4b16-8924-ab6cc391150e?rule=ecg_mp_eps$_87.jpg",
+     "shows": "right end wall",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2477283305-roland-dj-202-dj-controller-nette-staat"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101138/2026_09_10_13_46_03.jpg",
+     "shows": "joint line of the bottom plate",
+     "found_on": "https://netmall.hardoff.co.jp/product/6527812/"
+    }
+   ],
+   "build": [
+    "Extrude the outline along the depth.",
+    "Cut the inside away, 2.4 mm walls.",
+    "Cut the two grips from below, y 122.5 to the front.",
+    "Set the lower front face 0.3 mm back and cut the seam.",
+    "Round the top edges 0.4 mm.",
+    "Join with the top face."
+   ],
+   "unknown": ["true wall thickness", "depth of the step in the front wall"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_face",
+   "name": "Top face (one moulding with the shell)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 475.8, "c": "pub", "src": "SPEC"},
+    "d": {"v": 288.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer outline; confirmed on the straight maker render to 0.4 mm"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded top"}
+   },
+   "dims": {
+    "edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "sharp edge with a thin highlight"},
+    "jog_opening_dia": {"v": 154.8, "c": "photo", "src": "DL+DR+SANG", "tol": 0.5, "how": "outer edge of the silver ring"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#19191b",
+   "finish": "satin black, very fine sparkling grain",
+   "detail": [
+    "One flat face; the three parts are only divided by printed lines.",
+    "A satin silver ring lies round each platter: a thin level lip, radius 76.6 to 77.4 mm, then a bevel that falls 2.4 mm into the recess to radius 73.5 mm. A piece of its own.",
+    "Behind FILTER and the SEQUENCER keys lie two or three slightly glossy grey fields, printed."
+   ],
+   "references": [
+    {
+     "source": "MTOP",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "whole top",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 4
+    },
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "openings and print of the deck",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "openings and print of the mixer",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_t_gal.jpg",
+     "shows": "colours",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/05_Roland_DJ-202.jpg",
+     "shows": "grain and grey field close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Flat plate, one opening for each control from assembly.json.", "Print from the list of prints.", "Join with the shell."],
+   "unknown": ["true thickness"],
+   "used_for": ["top"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate with the two carrying grips",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 473.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 283.7, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "outer outline; confirmed on the straight maker render to 0.4 mm - 5"},
+    "h": {"v": 22.6, "c": "drw", "src": "MREAR", "tol": 1.0, "how": "from the flat underside to the top of its rim"}
+   },
+   "dims": {
+    "joint_inset": {"v": 2.4, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "joint line inside the outer edge, 2.1 to 2.7"},
+    "thickness": {"v": 2.4, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"},
+    "screw_well_dia": {"v": 11.0, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "mean of 11"},
+    "screw_well_depth": {"v": 7.0, "c": "est", "src": null, "tol": 3, "how": "a dark hole with a cross head at its bottom"},
+    "foot_frame_w": {"v": 34.3, "c": "photo", "src": "UNDER", "tol": 1, "how": "raised frame round each foot"},
+    "foot_frame_d": {"v": 18.8, "c": "photo", "src": "UNDER", "tol": 1, "how": "raised frame round each foot"},
+    "foot_frame_h": {"v": 0.5, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "front drawing"},
+    "grip_y0": {"v": 102.0, "c": "photo", "src": "UNDER", "tol": 2, "how": "foot of the 45 degree face"},
+    "grip_y1": {"v": 122.5, "c": "photo", "src": "UNDER", "tol": 2, "how": "where the ceiling starts"},
+    "grip_ceiling_z": {"v": 22.0, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "front drawing"},
+    "grip_reach_top": {"v": 20.4, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "front drawing"},
+    "grip_reach_bottom": {"v": 43.1, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "front drawing"},
+    "rib_h": {"v": 1.05, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "three teeth at the left end of the front drawing"},
+    "rib_w": {"v": 1.95, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "the same"},
+    "rib_from_end": [
+     {"v": 7.4, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "centre of the tooth"},
+     {"v": 11.8, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "centre of the tooth"},
+     {"v": 16.3, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "centre of the tooth"}
+    ],
+    "rib_y0": {"v": 123.5, "c": "photo", "src": "UNDER", "tol": 2, "how": "both ends"},
+    "rib_y1": {"v": 225.5, "c": "photo", "src": "UNDER", "tol": 2, "how": "both ends"},
+    "label_field_w": {"v": 123.0, "c": "photo", "src": "UNDER", "tol": 2, "how": "smooth field"},
+    "label_field_d": {"v": 48.0, "c": "photo", "src": "UNDER", "tol": 2, "how": "smooth field"},
+    "label_field_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "only a change of gloss is seen"}
+   },
+   "profile": {
+    "what": "heights from the desk; the plate with its sloping ends, grips, ribs, wells and foot frames",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 1.5,
+    "solids": [
+     {"pts": [[-236.5, 19.777], [-215.57, 2], [215.57, 2], [236.5, 19.777], [236.5, 24.6], [-236.5, 24.6]], "d": 20.5, "at": [0, -32.1, 0]},
+     {"side": [[-42.35, 2.0], [-21.85, 22.0], [-20.85, 22.0], [-20.85, -2], [-43.35, -2], [-43.35, 1.0]], "w": 520, "cut": true},
+     {"pts": [[-236.5, 19.777], [-215.57, 2], [215.57, 2], [236.5, 19.777], [236.5, 24.6], [-236.5, 24.6]], "d": 99.5, "at": [0, -92.1, 0]},
+     {"pts": [[-236.5, 22], [-218.6, 22], [-195.9, 2], [195.9, 2], [218.6, 22], [236.5, 22], [236.5, 24.6], [-236.5, 24.6]], "d": 184.3, "at": [0, 49.7, 0]},
+     {"pts": [[-234.1, 20.617], [-214.73, 4.4], [214.73, 4.4], [234.1, 20.617], [234.1, 40], [-234.1, 40]], "d": 93.6, "at": [0, -92.65, 0], "cut": true},
+     {
+      "pts": [[-234.1, 24.4], [-216.2, 24.4], [-194.7, 4.4], [194.7, 4.4], [216.2, 24.4], [234.1, 24.4], [234.1, 40], [-234.1, 40]],
+      "d": 278.9,
+      "at": [0, 0.0, 0],
+      "cut": true
+     },
+     {"cyl": [14.5, 8.0], "at": [204.1, -131.05, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [-9.6, -129.85, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [-205.6, -119.55, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [145.1, -62.45, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [-73.3, -62.35, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [64.2, 17.95, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [-62.4, 18.05, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [145.8, 132.85, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [64.3, 131.55, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [-63.7, 131.95, 3.0]},
+     {"cyl": [14.5, 8.0], "at": [-146.1, 132.75, 3.0]},
+     {"box": [34.3, 18.8, 0.6], "r": 9.3, "at": [-159.2, -121.15, 1.5]},
+     {"box": [34.3, 18.8, 0.6], "r": 9.3, "at": [0.5, -109.55, 1.5]},
+     {"box": [34.3, 18.8, 0.6], "r": 9.3, "at": [159.2, -121.15, 1.5]},
+     {"box": [34.3, 18.8, 0.6], "r": 9.3, "at": [-159.2, 112.15, 1.5]},
+     {"box": [34.3, 18.8, 0.6], "r": 9.3, "at": [0.5, 112.15, 1.5]},
+     {"box": [34.3, 18.8, 0.6], "r": 9.3, "at": [159.2, 112.15, 1.5]},
+     {"pts": [[-232.58, 22.1], [-230.62, 22.1], [-232.58, 20.95], [-232.2, 20.95]], "d": 32.5, "at": [0, -4.6, 0]},
+     {"pts": [[-232.58, 22.1], [-230.62, 22.1], [-232.58, 20.95], [-232.2, 20.95]], "d": 56.5, "at": [0, 52.9, 0]},
+     {"pts": [[-228.18, 22.1], [-226.22, 22.1], [-228.18, 20.95], [-227.8, 20.95]], "d": 32.5, "at": [0, -4.6, 0]},
+     {"pts": [[-228.18, 22.1], [-226.22, 22.1], [-228.18, 20.95], [-227.8, 20.95]], "d": 56.5, "at": [0, 52.9, 0]},
+     {"pts": [[-223.68, 22.1], [-221.72, 22.1], [-223.68, 20.95], [-223.3, 20.95]], "d": 32.5, "at": [0, -4.6, 0]},
+     {"pts": [[-223.68, 22.1], [-221.72, 22.1], [-223.68, 20.95], [-223.3, 20.95]], "d": 56.5, "at": [0, 52.9, 0]},
+     {"pts": [[230.62, 22.1], [232.58, 22.1], [232.58, 20.95], [232.2, 20.95]], "d": 32.5, "at": [0, -4.6, 0]},
+     {"pts": [[230.62, 22.1], [232.58, 22.1], [232.58, 20.95], [232.2, 20.95]], "d": 56.5, "at": [0, 52.9, 0]},
+     {"pts": [[226.22, 22.1], [228.18, 22.1], [228.18, 20.95], [227.8, 20.95]], "d": 32.5, "at": [0, -4.6, 0]},
+     {"pts": [[226.22, 22.1], [228.18, 22.1], [228.18, 20.95], [227.8, 20.95]], "d": 56.5, "at": [0, 52.9, 0]},
+     {"pts": [[221.72, 22.1], [223.68, 22.1], [223.68, 20.95], [223.3, 20.95]], "d": 32.5, "at": [0, -4.6, 0]},
+     {"pts": [[221.72, 22.1], [223.68, 22.1], [223.68, 20.95], [223.3, 20.95]], "d": 56.5, "at": [0, 52.9, 0]},
+     {"cyl": [11.0, 9.0], "at": [204.1, -131.05, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [-9.6, -129.85, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [-205.6, -119.55, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [145.1, -62.45, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [-73.3, -62.35, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [64.2, 17.95, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [-62.4, 18.05, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [145.8, 132.85, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [64.3, 131.55, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [-63.7, 131.95, 0], "cut": true},
+     {"cyl": [11.0, 9.0], "at": [-146.1, 132.75, 0], "cut": true},
+     {"box": [30.7, 15.2, 2.6], "r": 7.5, "at": [-159.2, -121.15, -0.6], "cut": true},
+     {"box": [30.7, 15.2, 2.6], "r": 7.5, "at": [0.5, -109.55, -0.6], "cut": true},
+     {"box": [30.7, 15.2, 2.6], "r": 7.5, "at": [159.2, -121.15, -0.6], "cut": true},
+     {"box": [30.7, 15.2, 2.6], "r": 7.5, "at": [-159.2, 112.15, -0.6], "cut": true},
+     {"box": [30.7, 15.2, 2.6], "r": 7.5, "at": [0.5, 112.15, -0.6], "cut": true},
+     {"box": [30.7, 15.2, 2.6], "r": 7.5, "at": [159.2, 112.15, -0.6], "cut": true},
+     {"box": [123, 48, 1], "at": [0.5, -21.35, 1.3], "cut": true},
+     {"cyl": [7.0, 1.6], "at": [112.2, -0.45, 1.0], "cut": true},
+     {"cyl": [7.0, 1.6], "at": [-111.5, -0.45, 1.0], "cut": true},
+     {"cyl": [7.4, 1.6], "at": [-228.4, 18.15, 21.4], "cut": true},
+     {"cyl": [7.4, 1.6], "at": [-228.7, 133.15, 21.4], "cut": true},
+     {"cyl": [7.4, 1.6], "at": [228.4, 18.15, 21.4], "cut": true},
+     {"cyl": [7.4, 1.6], "at": [228.7, 133.15, 21.4], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#1d1d1f",
+   "finish": "fine matt texture; the label field is smoother",
+   "detail": [
+    "Carrying grips: at both ends the front half is hollowed out from below. A 45 degree face climbs from y 102 (underside) to y 122.5; from there a level ceiling at z 22 runs to the front, 20.4 mm wide at the top, with a sloping inner wall down to 43.1 mm from the end.",
+    "On each ceiling three saw-tooth ribs run along the depth, broken by a screw at y 162.5; a second screw sits near the front.",
+    "Eleven round screw wells, six long feet in raised frames, two small round marks.",
+    "Rating label field in the middle, x 178 to 301, y 99 to 147, and a small white sticker at its rear edge: leave blank, no maker lettering.",
+    "Vents: none."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101138/2026_09_10_13_46_03.jpg",
+     "shows": "whole underside",
+     "found_on": "https://netmall.hardoff.co.jp/product/6527812/"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/IMG_1792832702294.jpg",
+     "shows": "rear half of the underside",
+     "found_on": "https://netmall.hardoff.co.jp/product/6643592/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "front outline with ribs, feet and grip",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "B10",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/10_Roland_DJ-202.jpg",
+     "shows": "grip from the front left",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_1_gal.jpg",
+     "shows": "grip at the front right corner",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": [
+    "Two prisms along the depth: the wide outline for the rear, the slim one from y 122.5 to the front.",
+    "Join them by the 45 degree face.",
+    "Hollow it out from above, 2.4 mm.",
+    "Add bosses, cut the wells, raise the foot frames and the ribs."
+   ],
+   "unknown": ["depth of the wells", "ribs on the inside"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, long with round ends",
+   "kind": "foot",
+   "count": 6,
+   "size": {
+    "w": {"v": 30.1, "c": "drw", "src": "MREAR", "tol": 0.4, "how": "front and rear drawing"},
+    "d": {"v": 14.6, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "mean of six"},
+    "h": {"v": 2.0, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "foot below the case line"},
+    "corner_r": {"v": 7.2, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "half circles"}
+   },
+   "dims": {
+    "end_r": {"v": 7.3, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "half circles"},
+    "sole_bevel": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "edge looks sharp"}
+   },
+   "profile": {"what": "heights from the desk", "c": "drw", "src": "MREAR", "tol": 0.4, "inset": [[0.3, 0], [0, 0.3], [0, 2.0]]},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101011",
+   "finish": "matt; the sole has a fine cross hatch",
+   "detail": ["Stadium shape.", "Sits in a raised frame 34.3 x 18.8 mm."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101138/2026_09_10_13_46_03.jpg",
+     "shows": "six feet",
+     "found_on": "https://netmall.hardoff.co.jp/product/6527812/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "width and height",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "seen from behind",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_f_gal.jpg",
+     "shows": "seen from the front",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Stadium 30.1 x 14.6 mm, 2 mm high, small bevel at the sole."],
+   "used_for": ["foot_rear_left", "foot_rear_middle", "foot_rear_right", "foot_front_left", "foot_front_middle", "foot_front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, cross head",
+   "kind": "screw",
+   "count": 15,
+   "size": {
+    "dia": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "fills about half of the 11 mm well"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.2, "c": "est", "src": null, "tol": 0.6, "how": "usual for this head"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2c",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101138/2026_09_10_13_46_03.jpg",
+     "shows": "eleven in wells, four on the grip ceilings",
+     "found_on": "https://netmall.hardoff.co.jp/product/6527812/"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/IMG_1792832702294.jpg",
+     "shows": "heads in their wells",
+     "found_on": "https://netmall.hardoff.co.jp/product/6643592/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread", "exact head width"],
+   "used_for": [
+    "screw_1",
+    "screw_2",
+    "screw_3",
+    "screw_4",
+    "screw_5",
+    "screw_6",
+    "screw_7",
+    "screw_8",
+    "screw_9",
+    "screw_10",
+    "screw_11",
+    "grip_screw_1",
+    "grip_screw_2",
+    "grip_screw_3",
+    "grip_screw_4"
+   ]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Silver ring round the platter, sloping inward",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "dia": {"v": 154.8, "c": "photo", "src": "DL+DR+SANG", "tol": 0.5, "how": "outer edge of the bright lip"},
+    "h": {"v": 2.6, "c": "photo", "src": "DL+DR+SANG", "tol": 0.6, "how": "from the panel to the lower edge of the bevel, 2.4, plus a thin edge"}
+   },
+   "dims": {
+    "inner_dia": {"v": 146.98, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "inner circle: lower edge of the bevel"},
+    "bevel_outer_dia": {"v": 153.18, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer circle: upper edge of the bevel"},
+    "bevel_drop": {"v": 2.4, "c": "photo", "src": "DL+DR+SANG", "tol": 0.6, "how": "the bright band falls into the recess"},
+    "lip_w": {"v": 0.8, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "thin level lip outside the bevel"}
+   },
+   "profile": {
+    "what": "ring with a bevel that falls inward; heights from its underside, 2.6 mm below the panel",
+    "c": "photo",
+    "src": "DL+DR+SANG",
+    "tol": 0.5,
+    "rz": [[73.49, 0], [73.49, 0.2], [76.59, 2.3], [76.75, 2.6], [77.4, 2.6], [77.4, 0], [73.49, 0]]
+   },
+   "look": {"type": "ring"},
+   "material": "painted or metal-look plastic",
+   "colour": "#b9babd",
+   "finish": "satin silver; bright on one side in every picture, so it is smooth and reflecting",
+   "detail": ["A cone, not a flat ring: it falls toward the platter at about 34 degrees.", "Inside it a narrow black gap, then the foot of the platter."],
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "SANG",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-202/gallery/top-down-angle/roland-dj-202-top-down-angle-xl.jpg",
+     "shows": "slope",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-202"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/12_Roland_DJ-202.jpg",
+     "shows": "ring at the rear of the left platter",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/06_Roland_DJ-202.jpg",
+     "shows": "ring round the right platter",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_t_gal.jpg",
+     "shows": "from above",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Revolve the outline: lip, then bevel.", "Set it into the round opening, lip level with the panel."],
+   "unknown": ["whether it is one piece with the recess"],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob with white pointer",
+   "kind": "knob",
+   "count": 16,
+   "size": {
+    "dia": {"v": 10.7, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "top of the knob"},
+    "skirt_dia": {"v": 14.5, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "circle"},
+    "h": {"v": 19.5, "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "how": "three solved pictures, 19.0, 19.55 and 19.48; the rear render agrees after perspective"}
+   },
+   "dims": {
+    "collar_dia": {"v": 5.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "shaft under the skirt"},
+    "skirt_underside_above_panel": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "gap under the skirt"},
+    "skirt_dia": {"v": 14.5, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "circle"},
+    "skirt_h": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "edge of the skirt"},
+    "body_dia_bottom": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "above the flare"},
+    "body_dia_top": {"v": 10.7, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "inner circle"},
+    "top_chamfer": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "shoulder"},
+    "flute_count": {"v": 24.0, "c": "drw", "src": "MMIX", "tol": 2, "how": "ribs counted on the drawing"},
+    "knob_above_panel": {"v": 19.5, "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "how": "three solved pictures, 19.0, 19.55 and 19.48; the rear render agrees after perspective"},
+    "pointer_w": {"v": 0.84, "c": "drw", "src": "MMIX", "tol": 0.1, "how": "white bar"},
+    "pointer_len": {"v": 5.9, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "from the centre to the edge"}
+   },
+   "profile": {
+    "what": "turned body with flutes, heights from the panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [[2.85, 0], [2.85, 0.9], [7.25, 0.9], [7.25, 1.75], [6.95, 2.15], [6.25, 3.2], [6.2, 3.3], [5.45, 18.75], [5.3, 19.15], [4.8, 19.45], [0, 19.5]],
+      "colour": "#0e0e0f"
+     },
+     {"cyl": [1.0, 15.8], "at": [0.838, -6.365, 3.0], "axis": [-0.006, 0.047, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [2.457, -5.931, 3.0], "axis": [-0.018, 0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [3.908, -5.093, 3.0], "axis": [-0.029, 0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.093, -3.908, 3.0], "axis": [-0.037, 0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.931, -2.457, 3.0], "axis": [-0.043, 0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [6.365, -0.838, 3.0], "axis": [-0.047, 0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [6.365, 0.838, 3.0], "axis": [-0.047, -0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.931, 2.457, 3.0], "axis": [-0.043, -0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.093, 3.908, 3.0], "axis": [-0.037, -0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [3.908, 5.093, 3.0], "axis": [-0.029, -0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [2.457, 5.931, 3.0], "axis": [-0.018, -0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [0.838, 6.365, 3.0], "axis": [-0.006, -0.047, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-0.838, 6.365, 3.0], "axis": [0.006, -0.047, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-2.457, 5.931, 3.0], "axis": [0.018, -0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-3.908, 5.093, 3.0], "axis": [0.029, -0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.093, 3.908, 3.0], "axis": [0.037, -0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.931, 2.457, 3.0], "axis": [0.043, -0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-6.365, 0.838, 3.0], "axis": [0.047, -0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-6.365, -0.838, 3.0], "axis": [0.047, 0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.931, -2.457, 3.0], "axis": [0.043, 0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.093, -3.908, 3.0], "axis": [0.037, 0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-3.908, -5.093, 3.0], "axis": [0.029, 0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-2.457, -5.931, 3.0], "axis": [0.018, 0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-0.838, -6.365, 3.0], "axis": [0.006, 0.047, 1], "cut": true},
+     {"box": [0.95, 0.9, 16.9], "at": [0, -5.95, 2.4], "axis": [0, 0.05, 1], "colour": "#f2f2f2"},
+     {"box": [0.84, 5.9, 0.25], "at": [0, -2.75, 19.38], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#111113", "body_color": "#0e0e0f", "ribs": 24},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "gloss black ribs, satin spun top",
+   "detail": [
+    "Slim tall body on a thin round skirt; the skirt floats 0.9 mm over the panel.",
+    "Fine ribs all round from the skirt to the shoulder.",
+    "White pointer: a bar on the top from the centre to the edge, then down the whole side to the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "MMIX", "tol": 5, "how": "open part of the printed arcs"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "side outline",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/05_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/18_Roland_DJ-202.jpg",
+     "shows": "all mixer knobs",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 24 flutes.", "Add the white bar over top and side."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "deck_left.fx_level",
+    "deck_right.fx_level",
+    "mixer.trim_1",
+    "mixer.hi_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.filter_1",
+    "mixer.trim_2",
+    "mixer.hi_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.filter_2",
+    "mixer.master_level",
+    "mixer.mixing",
+    "mixer.phones_level",
+    "mixer.sampler_level"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "Browse encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.7, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "top of the knob"},
+    "skirt_dia": {"v": 14.5, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "circle"},
+    "h": {"v": 19.5, "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "how": "three solved pictures, 19.0, 19.55 and 19.48; the rear render agrees after perspective"}
+   },
+   "dims": {
+    "collar_dia": {"v": 5.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "shaft under the skirt"},
+    "skirt_underside_above_panel": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "gap under the skirt"},
+    "skirt_dia": {"v": 14.5, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "circle"},
+    "skirt_h": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "edge of the skirt"},
+    "body_dia_bottom": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "above the flare"},
+    "body_dia_top": {"v": 10.7, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "inner circle"},
+    "top_chamfer": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "shoulder"},
+    "flute_count": {"v": 24.0, "c": "drw", "src": "MMIX", "tol": 2, "how": "ribs counted on the drawing"},
+    "knob_above_panel": {"v": 19.5, "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "how": "three solved pictures, 19.0, 19.55 and 19.48; the rear render agrees after perspective"}
+   },
+   "profile": {
+    "what": "turned body with flutes, heights from the panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [[2.85, 0], [2.85, 0.9], [7.25, 0.9], [7.25, 1.75], [6.95, 2.15], [6.25, 3.2], [6.2, 3.3], [5.45, 18.75], [5.3, 19.15], [4.8, 19.45], [0, 19.5]],
+      "colour": "#0e0e0f"
+     },
+     {"cyl": [1.0, 15.8], "at": [0.838, -6.365, 3.0], "axis": [-0.006, 0.047, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [2.457, -5.931, 3.0], "axis": [-0.018, 0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [3.908, -5.093, 3.0], "axis": [-0.029, 0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.093, -3.908, 3.0], "axis": [-0.037, 0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.931, -2.457, 3.0], "axis": [-0.043, 0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [6.365, -0.838, 3.0], "axis": [-0.047, 0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [6.365, 0.838, 3.0], "axis": [-0.047, -0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.931, 2.457, 3.0], "axis": [-0.043, -0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [5.093, 3.908, 3.0], "axis": [-0.037, -0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [3.908, 5.093, 3.0], "axis": [-0.029, -0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [2.457, 5.931, 3.0], "axis": [-0.018, -0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [0.838, 6.365, 3.0], "axis": [-0.006, -0.047, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-0.838, 6.365, 3.0], "axis": [0.006, -0.047, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-2.457, 5.931, 3.0], "axis": [0.018, -0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-3.908, 5.093, 3.0], "axis": [0.029, -0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.093, 3.908, 3.0], "axis": [0.037, -0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.931, 2.457, 3.0], "axis": [0.043, -0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-6.365, 0.838, 3.0], "axis": [0.047, -0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-6.365, -0.838, 3.0], "axis": [0.047, 0.006, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.931, -2.457, 3.0], "axis": [0.043, 0.018, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-5.093, -3.908, 3.0], "axis": [0.037, 0.029, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-3.908, -5.093, 3.0], "axis": [0.029, 0.037, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-2.457, -5.931, 3.0], "axis": [0.018, 0.043, 1], "cut": true},
+     {"cyl": [1.0, 15.8], "at": [-0.838, -6.365, 3.0], "axis": [0.006, 0.047, 1], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder fluted", "cap_color": "#111113", "body_color": "#0e0e0f", "ribs": 24},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "gloss black ribs, satin spun top",
+   "detail": ["Slim tall body on a thin round skirt; the skirt floats 0.9 mm over the panel.", "Fine ribs all round from the skirt to the shoulder.", "No pointer."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "side outline",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/05_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/18_Roland_DJ-202.jpg",
+     "shows": "all mixer knobs",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 24 flutes."],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "key_wide",
+   "name": "Wide key (FX, LOAD, CUE, SHIFT, SYNC)",
+   "kind": "button",
+   "count": 17,
+   "size": {
+    "w": {"v": 20.4, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "d": {"v": 5.45, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "h": {"v": 1.9, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "three solved pictures, medians of all wide keys 2.16, 1.96, 1.76"},
+    "corner_r": {"v": 0.6, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.6, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_d": {"v": 6.58, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "opening"},
+    "printed_top_w": {"v": 19.08, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "printed_top_d": {"v": 4.12, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "top_bevel": {"v": 0.35, "c": "photo", "src": "B15", "tol": 0.2, "how": "rounded upper edge"}
+   },
+   "profile": {
+    "what": "key body with a printed top, heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[-0.25, -2.2], [-0.05, 0], [0, 1.55], [0.35, 1.9]], "w": 20.4, "d": 5.45, "r": 0.6, "colour": "#a7adab", "glow": 0.25},
+     {"box": [19.08, 4.12, 0.06], "r": 0.15, "at": [0, 0, 1.89], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 21.6, "d": 6.58}, "light": "#2fe08c"},
+   "material": "milky translucent plastic with a printed black top",
+   "colour": "#a7adab body, #101011 top",
+   "finish": "body satin, top satin",
+   "detail": [
+    "Off, the body is milky grey, slightly see-through (about #9fa5a4); the printed top stays black. The colour comes only from the light.",
+    "The sides lean out a little toward the bottom.",
+    "FX 1 to FX 3 and TAP light red, all others light green."
+   ],
+   "light": {"colour": "#2fe08c", "where": "the milky body glows all round; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "height",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/12_Roland_DJ-202.jpg",
+     "shows": "FX keys close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/05_Roland_DJ-202.jpg",
+     "shows": "CUE keys close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Rounded box with leaning sides.", "Black field on the top, sharp edges.", "Cut the opening in the top face."],
+   "unknown": ["depth below the panel"],
+   "used_for": [
+    "deck_left.fx_1",
+    "deck_left.fx_2",
+    "deck_left.fx_3",
+    "deck_left.fx_tap",
+    "deck_left.shift",
+    "deck_left.sync",
+    "deck_right.fx_1",
+    "deck_right.fx_2",
+    "deck_right.fx_3",
+    "deck_right.fx_tap",
+    "deck_right.shift",
+    "deck_right.sync",
+    "mixer.load_1",
+    "mixer.cue_1",
+    "mixer.load_2",
+    "mixer.cue_2",
+    "mixer.cue_sampler"
+   ]
+  },
+  {
+   "id": "key_narrow",
+   "name": "Narrow key (KEY LOCK, PARAM, SEQUENCER)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 11.46, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "d": {"v": 5.45, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "three solved pictures, medians 2.4, 2.0, 1.95"},
+    "corner_r": {"v": 0.6, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.46, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_d": {"v": 6.6, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "opening"},
+    "printed_top_w": {"v": 10.2, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "printed_top_d": {"v": 4.16, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "top_bevel": {"v": 0.35, "c": "photo", "src": "B15", "tol": 0.2, "how": "rounded upper edge"}
+   },
+   "profile": {
+    "what": "key body with a printed top, heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[-0.25, -2.2], [-0.05, 0], [0, 1.6], [0.35, 1.95]], "w": 11.46, "d": 5.45, "r": 0.6, "colour": "#a7adab", "glow": 0.25},
+     {"box": [10.2, 4.16, 0.06], "r": 0.15, "at": [0, 0, 1.94], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 12.46, "d": 6.6}, "light": "#2fe08c"},
+   "material": "milky translucent plastic with a printed black top",
+   "colour": "#a7adab body, #101011 top",
+   "finish": "body satin, top satin",
+   "detail": [
+    "Off, the body is milky grey, slightly see-through (about #9fa5a4); the printed top stays black. The colour comes only from the light.",
+    "The sides lean out a little toward the bottom."
+   ],
+   "light": {"colour": "#2fe08c", "where": "the milky body glows all round; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "B19",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/19_Roland_DJ-202.jpg",
+     "shows": "SEQUENCER keys close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/13_Roland_DJ-202.jpg",
+     "shows": "KEY LOCK close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Rounded box with leaning sides.", "Black field on the top, sharp edges.", "Cut the opening in the top face."],
+   "unknown": ["depth below the panel"],
+   "used_for": [
+    "deck_left.key_lock",
+    "deck_left.param_minus",
+    "deck_left.param_plus",
+    "deck_right.key_lock",
+    "deck_right.param_minus",
+    "deck_right.param_plus",
+    "mixer.seq_sync",
+    "mixer.seq_start"
+   ]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 20.8, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "d": {"v": 5.84, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "h": {"v": 2.05, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "three solved pictures, mode keys"},
+    "corner_r": {"v": 0.6, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.95, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_d": {"v": 6.95, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "opening"},
+    "printed_top_w": {"v": 18.52, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "printed_top_d": {"v": 3.56, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "top_bevel": {"v": 0.45, "c": "photo", "src": "B15", "tol": 0.2, "how": "rounded upper edge"}
+   },
+   "profile": {
+    "what": "key body with a printed top, heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[-0.25, -2.2], [-0.05, 0], [0, 1.6], [0.45, 2.05]], "w": 20.8, "d": 5.84, "r": 0.6, "colour": "#a7adab", "glow": 0.25},
+     {"box": [18.52, 3.56, 0.06], "r": 0.15, "at": [0, 0, 2.04], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 21.95, "d": 6.95}, "light": "#2fe08c"},
+   "material": "milky translucent plastic with a printed black top",
+   "colour": "#a7adab body, #101011 top",
+   "finish": "body satin, top satin",
+   "detail": [
+    "Off, the body is milky grey, slightly see-through (about #9fa5a4); the printed top stays black. The colour comes only from the light.",
+    "The sides lean out a little toward the bottom."
+   ],
+   "light": {"colour": "#2fe08c", "where": "the milky body glows all round; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/15_Roland_DJ-202.jpg",
+     "shows": "four keys close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_3_gal.jpg",
+     "shows": "lit keys",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Rounded box with leaning sides.", "Black field on the top, sharp edges.", "Cut the opening in the top face."],
+   "unknown": ["depth below the panel"],
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_loop",
+    "deck_left.mode_sequencer",
+    "deck_left.mode_sampler",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_loop",
+    "deck_right.mode_sequencer",
+    "deck_right.mode_sampler"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 20.83, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "d": {"v": 20.77, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer line of the key"},
+    "h": {"v": 2.1, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "three solved pictures, pads"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.95, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_d": {"v": 21.93, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "opening"},
+    "opening_corner_r": {"v": 1.2, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "opening"},
+    "printed_top_w": {"v": 18.52, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "printed_top_d": {"v": 18.5, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"},
+    "top_bevel": {"v": 0.45, "c": "photo", "src": "B15", "tol": 0.2, "how": "rounded upper edge"}
+   },
+   "profile": {
+    "what": "key body with a printed top, heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[-0.25, -2.2], [-0.05, 0], [0, 1.65], [0.45, 2.1]], "w": 20.83, "d": 20.77, "r": 1.0, "colour": "#a7adab", "glow": 0.25},
+     {"box": [18.52, 18.5, 0.06], "r": 0.15, "at": [0, 0, 2.09], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "hole": {"w": 21.95, "d": 21.93}, "light": "#2fe08c"},
+   "material": "milky translucent plastic with a printed black top",
+   "colour": "#a7adab body, #101011 top",
+   "finish": "body satin, top soft matt",
+   "detail": [
+    "Off, the body is milky grey, slightly see-through (about #9fa5a4); the printed top stays black. The colour comes only from the light.",
+    "The sides lean out a little toward the bottom."
+   ],
+   "light": {"colour": "#2fe08c", "where": "the milky body glows all round; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_f_gal.jpg",
+     "shows": "height",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/15_Roland_DJ-202.jpg",
+     "shows": "pads close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_3_gal.jpg",
+     "shows": "lit pads",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Rounded box with leaning sides.", "Black field on the top, sharp edges.", "Cut the opening in the top face."],
+   "unknown": ["depth below the panel"],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.1, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "inner line of the key"},
+    "d": {"v": 16.0, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "inner line of the key"},
+    "h": {"v": 2.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "CUE and PLAY: level with the pads on the front render, not solved on their own"},
+    "corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sharp corners on the close-ups"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.0, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "opening"},
+    "opening_d": {"v": 18.0, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "opening"},
+    "opening_corner_r": {"v": 1.2, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "opening"},
+    "top_bevel": {"v": 0.5, "c": "photo", "src": "B15", "tol": 0.2, "how": "bright edge line"}
+   },
+   "profile": {
+    "what": "heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[-0.4, -2.2], [-0.1, 0], [0, 1.5], [0.5, 2.0]], "w": 21.1, "d": 16.0, "r": 0.5, "colour": "#131314"},
+     {"xy": [[-6.35, -1.53], [-2.45, -0.005], [-6.35, 1.52]], "h": 0.05, "at": [0, 0, 2.0], "colour": "#2fe08c", "glow": 1.0},
+     {"xy": [[-1.55, 1.6], [-0.55, 1.6], [1.1, -1.65], [0.1, -1.65]], "h": 0.05, "at": [0, 0, 2.0], "colour": "#2fe08c", "glow": 1.0},
+     {"box": [1.1, 3.4, 0.05], "at": [3.4, 0, 2.0], "r": 0.3, "colour": "#2fe08c", "glow": 1.0},
+     {"box": [1.05, 3.4, 0.05], "at": [5.8, 0, 2.0], "r": 0.3, "colour": "#2fe08c", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#2fe08c", "hole": {"w": 23.0, "d": 18.0}},
+   "material": "gloss plastic, a spun pattern under the clear face",
+   "colour": "#131314",
+   "finish": "gloss black; light draws an X of fans from the centre, like spun metal",
+   "detail": [
+    "The fans of light come from very fine circular lines round the centre of the cap: use an anisotropic shader.",
+    "Off, the sign is dull and brownish (CUE) or pale (PLAY)."
+   ],
+   "light": {"colour": "#2fe08c", "where": "only the sign on the cap glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan and sign",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/15_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_3_gal.jpg",
+     "shows": "lit",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B10",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/10_Roland_DJ-202.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Rounded box with a 0.5 mm bevel.", "Anisotropic face, circular grain.", "Glowing sign."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.1, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "inner line of the key"},
+    "d": {"v": 16.0, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "inner line of the key"},
+    "h": {"v": 2.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "CUE and PLAY: level with the pads on the front render, not solved on their own"},
+    "corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sharp corners on the close-ups"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.0, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "opening"},
+    "opening_d": {"v": 18.0, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "opening"},
+    "opening_corner_r": {"v": 1.2, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "opening"},
+    "top_bevel": {"v": 0.5, "c": "photo", "src": "B15", "tol": 0.2, "how": "bright edge line"}
+   },
+   "profile": {
+    "what": "heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[-0.4, -2.2], [-0.1, 0], [0, 1.5], [0.5, 2.0]], "w": 21.1, "d": 16.0, "r": 0.5, "colour": "#131314"},
+     {"box": [6.4, 3.0, 0.04], "r": 0.4, "at": [0, 4.35, 2.0], "colour": "#e9e9e9"},
+     {"xy": [[1.7, 3.25], [-1.3, 4.35], [1.7, 5.45]], "h": 0.05, "at": [0, 0, 2.04], "colour": "#131314", "glow": 0},
+     {"box": [0.35, 2.2, 0.04], "at": [-1.9, 4.35, 2.04], "colour": "#131314"}
+    ]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#f39a1e", "hole": {"w": 23.0, "d": 18.0}},
+   "material": "gloss plastic, a spun pattern under the clear face",
+   "colour": "#131314",
+   "finish": "gloss black; light draws an X of fans from the centre, like spun metal",
+   "detail": [
+    "The fans of light come from very fine circular lines round the centre of the cap: use an anisotropic shader.",
+    "Off, the sign is dull and brownish (CUE) or pale (PLAY)."
+   ],
+   "light": {"colour": "#f39a1e", "where": "only the sign on the cap glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan and sign",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/15_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_3_gal.jpg",
+     "shows": "lit",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Rounded box with a 0.5 mm bevel.", "Anisotropic face, circular grain.", "Glowing sign."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_vinyl",
+   "name": "VINYL key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "outer line of the key"},
+    "h": {"v": 1.05, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "three solved pictures, left one 0.86 to 1.1"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.9, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "outer line"},
+    "printed_top_dia": {"v": 8.94, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"}
+   },
+   "profile": {
+    "what": "heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -2.2], [5.1, -2.2], [5.0, 0.6], [4.55, 1.05], [0, 1.05]], "colour": "#a7adab", "glow": 0.25},
+     {"cyl": [8.94, 0.06], "at": [0, 0, 1.04], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#2fe08c", "hole_dia": 10.9},
+   "material": "milky translucent plastic with a printed black top",
+   "colour": "#a7adab body, #101011 top",
+   "finish": "satin",
+   "detail": [
+    "Off, the body is milky grey, slightly see-through (about #9fa5a4); the printed top stays black. The colour comes only from the light.",
+    "Stands in a plain round opening."
+   ],
+   "light": {"colour": "#2fe08c", "where": "milky rim"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/12_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_t_gal.jpg",
+     "shows": "lit",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Low cylinder with a rounded upper edge.", "Black disc on the top."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck_left.vinyl", "deck_right.vinyl"]
+  },
+  {
+   "id": "key_deck",
+   "name": "DECK 3 / DECK 4 key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "outer line of the key"},
+    "h": {"v": 1.3, "c": "photo", "src": "DL+DR+SANG", "tol": 0.3, "how": "three solved pictures, left and right"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.9, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "outer line"},
+    "printed_top_dia": {"v": 8.97, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "grey field"}
+   },
+   "profile": {
+    "what": "heights from the panel",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -2.2], [5.1, -2.2], [5.0, 0.85], [4.55, 1.3], [0, 1.3]], "colour": "#a7adab", "glow": 0.25},
+     {"cyl": [8.97, 0.06], "at": [0, 0, 1.29], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#ff2f3c", "hole_dia": 10.9},
+   "material": "milky translucent plastic with a printed black top",
+   "colour": "#a7adab body, #101011 top",
+   "finish": "satin",
+   "detail": [
+    "Off, the body is milky grey, slightly see-through (about #9fa5a4); the printed top stays black. The colour comes only from the light.",
+    "Stands in a shallow black dish 15.5 mm wide that is part of the top."
+   ],
+   "light": {"colour": "#ff2f3c", "where": "milky rim"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "switch under the key"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/13_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_3_gal.jpg",
+     "shows": "lit",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Low cylinder with a rounded upper edge.", "Black disc on the top."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck_left.deck", "deck_right.deck"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Platter: leaning side with 20 finger scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 146.2, "c": "drw", "src": "MDECK", "tol": 0.6, "how": "foot of the side"},
+    "top_dia": {"v": 127.4, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "bright edge line round the top"},
+    "h": {"v": 14.8, "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "how": "three solved pictures, top edge and signs of the plate, 14.3 to 15.4"}
+   },
+   "dims": {
+    "opening_dia": {"v": 154.8, "c": "photo", "src": "DL+DR+SANG", "tol": 0.5, "how": "round opening in the top, filled by the silver ring"},
+    "plate_dia": {"v": 121.0, "c": "photo", "src": "DL+DR+SANG", "tol": 0.8, "how": "dark groove round the plate; the drawing has a line at 122.5"},
+    "rim_flat_w": {"v": 3.0, "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "how": "flat between groove and edge"},
+    "side_lean_deg": {"v": 31.8, "c": "photo", "src": "DL+DR+SANG", "tol": 1.5, "how": "from upright, inward"},
+    "scoop_top_z": {"v": 12.6, "c": "photo", "src": "DL+DR+SANG", "tol": 0.5, "how": "upper end of a scoop"},
+    "scoop_count": {"v": 20.0, "c": "drw", "src": "MDECK", "tol": 0, "how": "counted, 18 degrees apart"},
+    "first_scoop_deg": {"v": 0.0, "c": "drw", "src": "MDECK", "tol": 0.5, "how": "one scoop points straight to the rear"},
+    "scoop_half_angle_bottom": {"v": 7.3, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "at the foot"},
+    "scoop_half_angle_top": {"v": 5.3, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "at the top"},
+    "scoop_top_radius": {"v": 64.8, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "upper end in plan"},
+    "scoop_floor_foot_radius": {"v": 71.65, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "foot of the scoop floor in plan"},
+    "scoop_depth": {"v": 1.65, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "foot of the floor against the foot of the ribs"},
+    "scoop_edge_bevel": {"v": 1.5, "c": "drw", "src": "MDECK", "tol": 0.4, "how": "double line at both sides of a scoop"},
+    "foot_above_panel": {"v": -0.2, "c": "photo", "src": "SANG", "tol": 0.5, "how": "foot of the side at the level of the panel"}
+   },
+   "profile": {
+    "what": "turned body with 20 scoops, heights from the panel; the real side outline: straight, leaning in",
+    "c": "photo",
+    "src": "DL+DR+SANG",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[60.6, 2], [60.6, -3], [72.3, -3], [72.3, -0.5], [73.05, -0.5], [73.05, -0.2], [63.95, 14.5], [63.85, 14.72], [63.6, 14.8], [60.6, 14.8], [60.6, 2]]},
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [0.0, -74.104, -0.2],
+      "axis": [-0.0, 0.526, 0.85],
+      "turn": 0.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [0.0, -74.654, -0.2],
+      "axis": [-0.0, 0.526, 0.85],
+      "turn": 0.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [0.0, -75.204, -0.2],
+      "axis": [-0.0, 0.526, 0.85],
+      "turn": 0.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [22.899, -70.477, -0.2],
+      "axis": [-0.163, 0.501, 0.85],
+      "turn": 18.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [23.069, -71.0, -0.2],
+      "axis": [-0.163, 0.501, 0.85],
+      "turn": 18.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [23.239, -71.523, -0.2],
+      "axis": [-0.163, 0.501, 0.85],
+      "turn": 18.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [43.557, -59.951, -0.2],
+      "axis": [-0.309, 0.426, 0.85],
+      "turn": 36.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [43.88, -60.396, -0.2],
+      "axis": [-0.309, 0.426, 0.85],
+      "turn": 36.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [44.204, -60.841, -0.2],
+      "axis": [-0.309, 0.426, 0.85],
+      "turn": 36.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [59.951, -43.557, -0.2],
+      "axis": [-0.426, 0.309, 0.85],
+      "turn": 54.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [60.396, -43.88, -0.2],
+      "axis": [-0.426, 0.309, 0.85],
+      "turn": 54.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [60.841, -44.204, -0.2],
+      "axis": [-0.426, 0.309, 0.85],
+      "turn": 54.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [70.477, -22.899, -0.2],
+      "axis": [-0.501, 0.163, 0.85],
+      "turn": 72.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [71.0, -23.069, -0.2],
+      "axis": [-0.501, 0.163, 0.85],
+      "turn": 72.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [71.523, -23.239, -0.2],
+      "axis": [-0.501, 0.163, 0.85],
+      "turn": 72.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [74.104, -0.0, -0.2],
+      "axis": [-0.526, 0.0, 0.85],
+      "turn": 90.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [74.654, -0.0, -0.2],
+      "axis": [-0.526, 0.0, 0.85],
+      "turn": 90.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [75.204, -0.0, -0.2],
+      "axis": [-0.526, 0.0, 0.85],
+      "turn": 90.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [70.477, 22.899, -0.2],
+      "axis": [-0.501, -0.163, 0.85],
+      "turn": 108.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [71.0, 23.069, -0.2],
+      "axis": [-0.501, -0.163, 0.85],
+      "turn": 108.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [71.523, 23.239, -0.2],
+      "axis": [-0.501, -0.163, 0.85],
+      "turn": 108.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [59.951, 43.557, -0.2],
+      "axis": [-0.426, -0.309, 0.85],
+      "turn": 126.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [60.396, 43.88, -0.2],
+      "axis": [-0.426, -0.309, 0.85],
+      "turn": 126.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [60.841, 44.204, -0.2],
+      "axis": [-0.426, -0.309, 0.85],
+      "turn": 126.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [43.557, 59.951, -0.2],
+      "axis": [-0.309, -0.426, 0.85],
+      "turn": 144.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [43.88, 60.396, -0.2],
+      "axis": [-0.309, -0.426, 0.85],
+      "turn": 144.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [44.204, 60.841, -0.2],
+      "axis": [-0.309, -0.426, 0.85],
+      "turn": 144.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [22.899, 70.477, -0.2],
+      "axis": [-0.163, -0.501, 0.85],
+      "turn": 162.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [23.069, 71.0, -0.2],
+      "axis": [-0.163, -0.501, 0.85],
+      "turn": 162.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [23.239, 71.523, -0.2],
+      "axis": [-0.163, -0.501, 0.85],
+      "turn": 162.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [0.0, 74.104, -0.2],
+      "axis": [-0.0, -0.526, 0.85],
+      "turn": 180.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [0.0, 74.654, -0.2],
+      "axis": [-0.0, -0.526, 0.85],
+      "turn": 180.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [0.0, 75.204, -0.2],
+      "axis": [-0.0, -0.526, 0.85],
+      "turn": 180.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-22.899, 70.477, -0.2],
+      "axis": [0.163, -0.501, 0.85],
+      "turn": 198.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-23.069, 71.0, -0.2],
+      "axis": [0.163, -0.501, 0.85],
+      "turn": 198.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-23.239, 71.523, -0.2],
+      "axis": [0.163, -0.501, 0.85],
+      "turn": 198.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-43.557, 59.951, -0.2],
+      "axis": [0.309, -0.426, 0.85],
+      "turn": 216.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-43.88, 60.396, -0.2],
+      "axis": [0.309, -0.426, 0.85],
+      "turn": 216.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-44.204, 60.841, -0.2],
+      "axis": [0.309, -0.426, 0.85],
+      "turn": 216.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-59.951, 43.557, -0.2],
+      "axis": [0.426, -0.309, 0.85],
+      "turn": 234.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-60.396, 43.88, -0.2],
+      "axis": [0.426, -0.309, 0.85],
+      "turn": 234.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-60.841, 44.204, -0.2],
+      "axis": [0.426, -0.309, 0.85],
+      "turn": 234.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-70.477, 22.899, -0.2],
+      "axis": [0.501, -0.163, 0.85],
+      "turn": 252.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-71.0, 23.069, -0.2],
+      "axis": [0.501, -0.163, 0.85],
+      "turn": 252.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-71.523, 23.239, -0.2],
+      "axis": [0.501, -0.163, 0.85],
+      "turn": 252.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-74.104, 0.0, -0.2],
+      "axis": [0.526, -0.0, 0.85],
+      "turn": 270.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-74.654, 0.0, -0.2],
+      "axis": [0.526, -0.0, 0.85],
+      "turn": 270.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-75.204, 0.0, -0.2],
+      "axis": [0.526, -0.0, 0.85],
+      "turn": 270.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-70.477, -22.899, -0.2],
+      "axis": [0.501, 0.163, 0.85],
+      "turn": 288.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-71.0, -23.069, -0.2],
+      "axis": [0.501, 0.163, 0.85],
+      "turn": 288.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-71.523, -23.239, -0.2],
+      "axis": [0.501, 0.163, 0.85],
+      "turn": 288.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-59.951, -43.557, -0.2],
+      "axis": [0.426, 0.309, 0.85],
+      "turn": 306.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-60.396, -43.88, -0.2],
+      "axis": [0.426, 0.309, 0.85],
+      "turn": 306.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-60.841, -44.204, -0.2],
+      "axis": [0.426, 0.309, 0.85],
+      "turn": 306.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-43.557, -59.951, -0.2],
+      "axis": [0.309, 0.426, 0.85],
+      "turn": 324.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-43.88, -60.396, -0.2],
+      "axis": [0.309, 0.426, 0.85],
+      "turn": 324.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-44.204, -60.841, -0.2],
+      "axis": [0.309, 0.426, 0.85],
+      "turn": 324.0,
+      "cut": true
+     },
+     {
+      "pts": [[-7.932, -2.0], [7.932, -2.0], [4.673, 12.804], [3.773, 13.704], [-3.773, 13.704], [-4.673, 12.804]],
+      "d": 6.0,
+      "at": [-22.899, -70.477, -0.2],
+      "axis": [0.163, 0.501, 0.85],
+      "turn": 342.0,
+      "cut": true
+     },
+     {
+      "pts": [[-8.582, -2.0], [8.582, -2.0], [5.323, 13.454], [4.423, 14.354], [-4.423, 14.354], [-5.323, 13.454]],
+      "d": 6.0,
+      "at": [-23.069, -71.0, -0.2],
+      "axis": [0.163, 0.501, 0.85],
+      "turn": 342.0,
+      "cut": true
+     },
+     {
+      "pts": [[-9.182, -2.0], [9.182, -2.0], [5.923, 14.054], [5.023, 14.954], [-5.023, 14.954], [-5.923, 14.054]],
+      "d": 6.0,
+      "at": [-23.239, -71.523, -0.2],
+      "axis": [0.163, 0.501, 0.85],
+      "turn": 342.0,
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "jog scalloped", "top_finish": "metal", "top_color": "#48484a", "rim_color": "#3b3b40", "hub_color": "#c9c9cb", "scallops": 20},
+   "material": "plastic with metallic paint",
+   "colour": "#3b3b40",
+   "finish": "dark grey metallic paint with a fine flake",
+   "detail": [
+    "Low platter: the side is one straight cone that leans in from the foot to the top edge, with a sharp thin bright edge at the top, then a flat 3 mm wide and the metal plate.",
+    "Twenty scoops, open at the foot: flat floor parallel to the side, wide at the foot, narrower at the top, with small rounded upper corners and slanting side faces.",
+    "The foot ends at the level of the panel, inside the recess; round it a black gap and the silver bevel that falls toward it."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan with 20 scoops",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "side outline from behind",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_f_gal.jpg",
+     "shows": "side outline from the front",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/13_Roland_DJ-202.jpg",
+     "shows": "scoops close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_2_gal.jpg",
+     "shows": "side close up",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_1_gal.jpg",
+     "shows": "side at desk height",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/06_Roland_DJ-202.jpg",
+     "shows": "whole platter",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Revolve the cone.", "Cut one scoop: a wedge with a flat floor and 45 degree sides, then repeat it every 18 degrees.", "Drop the plate into the top."],
+   "unknown": ["inside and bearing", "how far the foot goes below the panel"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Platter: metal top plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 121.0, "c": "photo", "src": "DL+DR+SANG", "tol": 0.8, "how": "to the dark groove"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "only its upper face is seen"}
+   },
+   "dims": {
+    "groove_w": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin dark line round the plate"},
+    "above_rim": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "level with the rim on the close-ups"},
+    "bars": {"v": 36.0, "c": "drw", "src": "MDECK", "tol": 1, "how": "ring of bars"}
+   },
+   "profile": {"what": "flat disc", "c": "photo", "src": "DL+DR+SANG", "tol": 0.4, "rz": [[0, 0], [60.35, 0], [60.35, 0.85], [60.2, 1.0], [0, 1.0]]},
+   "look": {"type": "jog_plate"},
+   "material": "metal",
+   "colour": "#48484a",
+   "finish": "spun, circular hairlines: light draws two bright fans; dark grey print with bare metal signs",
+   "detail": [
+    "Bare metal signs in the middle, from outside: 36 bars; a thin ring in six pieces whose ends turn inward; a thick ring in six pieces; a small ring in six pieces; a disc 6.8 mm wide.",
+    "All signs are bright metal, the same spun grain."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "signs in the middle",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/06_Roland_DJ-202.jpg",
+     "shows": "whole plate",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_2_gal.jpg",
+     "shows": "fans of light",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/14_Roland_DJ-202.jpg",
+     "shows": "signs close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Flat disc with a circular anisotropic finish.", "Signs as bare metal with a mask."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.71, "c": "drw", "src": "MDECK", "tol": 0.15, "how": "outline"},
+     "d": {"v": 19.31, "c": "drw", "src": "MDECK", "tol": 0.15, "how": "outline"},
+     "h": {"v": 12.7, "c": "photo", "src": "DL+DR+SANG", "tol": 0.6, "how": "three solved pictures, 12.75, 13.75, 12.25"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#efefef"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "gap under the cap"},
+    "ridge_y0": {"v": 5.9, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "rear edge of the ridge from the rear end of the cap"},
+    "ridge_y1": {"v": 13.4, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "front edge of the ridge"},
+    "line_d": {"v": 0.79, "c": "drw", "src": "MDECK", "tol": 0.1, "how": "white line"},
+    "line_w": {"v": 15.98, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "white line"},
+    "top_w": {"v": 15.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "seen from behind"}
+   },
+   "profile": {
+    "what": "block with a high ridge across; the parts before and behind are scooped down to low lips; heights from the panel",
+    "c": "photo",
+    "src": "DL+DR+SANG",
+    "tol": 0.6,
+    "solids": [
+     {
+      "side": [
+       [-9.65, 0.7], [9.65, 0.7], [9.65, 2.8], [9.4, 3.0], [8.3, 3.3], [7.2, 3.95], [6.2, 5.1], [5.3, 6.8], [4.6, 8.8], [4.1, 10.8], [3.75, 12.4], [3.45, 12.7],
+       [-3.45, 12.7], [-3.75, 12.4], [-4.1, 10.8], [-4.6, 8.8], [-5.3, 6.8], [-6.2, 5.1], [-7.2, 3.95], [-8.3, 3.3], [-9.4, 3.0], [-9.65, 2.8]
+      ],
+      "w": 16.71,
+      "within": {"pts": [[-8.36, 0.7], [8.36, 0.7], [8.3, 2.2], [7.75, 4.0], [7.7, 12.7], [-7.7, 12.7], [-7.75, 4.0], [-8.3, 2.2]], "d": 30}
+     },
+     {"box": [15.5, 0.79, 0.12], "at": [0, 0, 12.66], "colour": "#efefef"},
+     {"box": [0.12, 0.79, 8.7], "at": [-7.72, 0, 4.0], "colour": "#efefef"},
+     {"box": [0.12, 0.79, 8.7], "at": [7.72, 0, 4.0], "colour": "#efefef"},
+     {"box": [2.4, 6, 2.6], "at": [0, 0, -1.9], "colour": "#2a2a2c"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line across the ridge",
+   "detail": ["Saddle shape: high ridge across the middle, sides hollowed down to thin lips.", "White line over the whole width of the ridge and down both end faces."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 44.8, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "scale, 11 lines"}},
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "seen from behind",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/11_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/12_Roland_DJ-202.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Extrude the saddle outline over the width.", "Taper the ends.", "White line."],
+   "unknown": ["exact curve of the hollow"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 19.9, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "outline"},
+     "d": {"v": 8.6, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "outline"},
+     "h": {"v": 15.8, "c": "photo", "src": "DL+DR+SANG", "tol": 0.7, "how": "three solved pictures, five readings, 14.75 to 16.75"},
+     "color": "#121213",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#efefef"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "as the tempo cap"},
+    "top_w": {"v": 18.3, "c": "drw", "src": "MMIX", "tol": 0.3, "how": "inner lines"},
+    "top_d": {"v": 4.8, "c": "drw", "src": "MMIX", "tol": 0.3, "how": "inner lines"},
+    "line_d": {"v": 0.9, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "white line"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "what": "tall wedge, heights from the panel",
+    "c": "photo",
+    "src": "DL+DR+SANG",
+    "tol": 0.6,
+    "solids": [
+     {
+      "pts": [[-9.95, 0.7], [9.95, 0.7], [9.17, 15.55], [8.95, 15.8], [-8.95, 15.8], [-9.17, 15.55]],
+      "d": 8.6,
+      "within": {"side": [[-4.3, 0.7], [4.3, 0.7], [2.43, 15.55], [2.2, 15.8], [-2.2, 15.8], [-2.43, 15.55]], "w": 30}
+     },
+     {"box": [18.0, 0.95, 0.12], "at": [0, 0, 15.76], "colour": "#efefef"},
+     {"box": [0.12, 0.95, 14.6], "at": [-9.9, 0, 0.8], "axis": [0.052, 0, 1], "colour": "#efefef"},
+     {"box": [0.12, 0.95, 14.6], "at": [9.9, 0, 0.8], "axis": [-0.052, 0, 1], "colour": "#efefef"},
+     {"box": [2.4, 6, 2.6], "at": [0, 0, -1.9], "colour": "#2a2a2c"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, white line along the top and down both ends",
+   "detail": [
+    "Tall wedge with a flat top 18.3 x 4.8 mm; the long faces lean straight out to 8.6 mm at the foot.",
+    "White line along the middle of the top and down both narrow ends to the foot."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.9, "c": "drw", "src": "MMIX", "tol": 0.3, "how": "scale, 11 lines"}},
+   "references": [
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "plan of three caps",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "seen from behind",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "B17",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/17_Roland_DJ-202.jpg",
+     "shows": "two caps from the front",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/04_Roland_DJ-202.jpg",
+     "shows": "three caps from above",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_4_gal.jpg",
+     "shows": "side view",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Loft from the base to the top.", "Round the long top edges.", "White line along the top and down the ends."],
+   "unknown": ["stem"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "MASTER level window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.27, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "black field"},
+    "d": {"v": 44.46, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "black field"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "level with the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "drawn small"},
+    "opening_w": {"v": 26.3, "c": "est", "src": null, "tol": 0.5, "how": "the window fills it"},
+    "opening_d": {"v": 44.5, "c": "est", "src": null, "tol": 0.5, "how": "the window fills it"},
+    "led_w": {"v": 1.75, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "24 white squares"},
+    "led_d": {"v": 1.75, "c": "drw", "src": "MMIX", "tol": 0.15, "how": "24 white squares"},
+    "led_pitch_in_pair": {"v": 2.28, "c": "drw", "src": "MMIX", "tol": 0.1, "how": "measured"},
+    "pair_pitch": {"v": 5.98, "c": "drw", "src": "MMIX", "tol": 0.1, "how": "measured"},
+    "column_gap": {"v": 6.94, "c": "drw", "src": "MMIX", "tol": 0.1, "how": "measured"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#070708",
+   "finish": "gloss, the unlit lamps shine through a little",
+   "light": {"colour": "red, amber, green from the rear", "count": 24},
+   "references": [
+    {
+     "source": "MMIX",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "window and 24 lamps",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 7
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_4_gal.jpg",
+     "shows": "lit",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    },
+    {
+     "source": "B17",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/17_Roland_DJ-202.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Black gloss plate, level with the top.", "Lamps behind it."],
+   "unknown": ["thickness"],
+   "used_for": ["mixer.master_meter"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer circle"},
+    "protrude": {"v": 6.0, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "stands out behind the case"}
+   },
+   "dims": {
+    "pin_hole_dia": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "dark hole"},
+    "pitch": {"v": 14.9, "c": "drw", "src": "MREAR", "tol": 0.15, "how": "two sockets"},
+    "root_dia": {"v": 7.5, "c": "est", "src": null, "tol": 0.8, "how": "thinner behind the front ring on the close-up"}
+   },
+   "profile": {
+    "what": "turned body, heights from the wall",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [8.3, 5.9], "metal": true, "colour": "#c8c8c8"},
+     {"cyl": [10.0, 1.6], "at": [0, 0, 4.4], "metal": true, "colour": "#d2d2d2"},
+     {"cyl": [7.6, 0.15], "at": [0, 0, 5.9], "colour": "#eeeeea"},
+     {"cyl": [3.4, 5], "at": [0, 0, 2.0], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel plated barrel, coloured insert",
+   "colour": "#c8c8c8 barrel, white L, red R",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/09_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "MTOP",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "how far it stands out",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Use the shared RCA socket.", "Red insert for R, white for L."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer circle"},
+    "protrude": {"v": 6.0, "c": "drw", "src": "MTOP", "tol": 0.4, "how": "stands out behind the case"}
+   },
+   "profile": {
+    "what": "as rca",
+    "c": "drw",
+    "src": "MTOP",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [8.3, 5.9], "metal": true, "colour": "#c8c8c8"},
+     {"cyl": [10.0, 1.6], "at": [0, 0, 4.4], "metal": true, "colour": "#d2d2d2"},
+     {"cyl": [7.6, 0.15], "at": [0, 0, 5.9], "colour": "#d8261e"},
+     {"cyl": [3.4, 5], "at": [0, 0, 2.0], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel plated barrel, coloured insert",
+   "colour": "#d8261e insert, #c8c8c8 barrel",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/09_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "colours",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    }
+   ],
+   "build": ["As rca with a red insert."],
+   "standard_part": "rca-panel-jack",
+   "same_as": "rca",
+   "used_for": ["rear.master_r"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.25, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer frame"},
+    "hgt": {"v": 11.58, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer frame"},
+    "recess": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "just inside the wall"}
+   },
+   "dims": {
+    "shell_w": {"v": 11.86, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "inner frame"},
+    "shell_h": {"v": 10.58, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "inner frame"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "inner block"},
+    "tongue_h": {"v": 3.2, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "inner block"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#a9a9a9",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "frame, shell, tongue",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/08_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Use the shared USB-B socket in a square opening of the wall."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "midi_out",
+   "name": "MIDI OUT socket, 5-pin DIN",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 17.6, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer circle"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "level with the wall"}
+   },
+   "dims": {
+    "insert_dia": {"v": 14.0, "c": "drw", "src": "MREAR", "tol": 0.4, "how": "second circle"},
+    "key_w": {"v": 2.0, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "notch at the top"}
+   },
+   "look": {"type": "socket", "style": "din_5"},
+   "material": "black plastic, metal contacts",
+   "colour": "#0e0e0f",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "circles, five contacts, notch at the top",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/08_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Use the shared 5-pin DIN socket, notch at the top."],
+   "standard_part": "din-5-receptacle",
+   "used_for": ["rear.midi"]
+  },
+  {
+   "id": "mic_jack",
+   "name": "6.35 mm jack, MIC IN and PHONES",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.6, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer circle"},
+    "protrude": {"v": 1.1, "c": "drw", "src": "MTOP", "tol": 0.3, "how": "ring stands out"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark hole"},
+    "ring_inner_dia": {"v": 8.6, "c": "drw", "src": "MREAR", "tol": 0.3, "how": "third circle"}
+   },
+   "profile": {
+    "what": "flat ring with a sunk cone, heights from the wall",
+    "c": "drw",
+    "src": "MREAR",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, -2], [5.8, -2], [5.8, 0.7], [5.4, 1.1], [4.3, 1.1], [3.3, 0.1], [3.3, -1.5], [0, -1.5]]}]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 black"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "four circles",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/09_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "B10",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/10_Roland_DJ-202.jpg",
+     "shows": "PHONES at the front",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Black round nut 1.1 mm high with a sloping inner edge.", "Dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.mic", "front.phones"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "MIC SENS knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "inner circle"},
+    "protrude": {"v": 5.2, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "stands out behind the case"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.0, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outer circle: a round opening in the wall"},
+    "notch_w": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "pointer notch"}
+   },
+   "profile": {
+    "what": "small cylinder with a pointer notch, heights from the wall",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.6,
+    "solids": [{"cyl": [6.0, 5.2], "bevel": 0.3}, {"box": [0.5, 3.0, 0.6], "at": [0, 1.5, 4.8], "cut": true}]
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#111112"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black, no white mark",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 280.0, "c": "est", "src": null, "tol": 30, "how": "dots at MIN and MAX"}},
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/09_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "REARC",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c1c3f6ed-6134-4577-928f-808221672349?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2466334600-roland-dj-202-controller-z-g-a-n-compleet"
+    }
+   ],
+   "build": ["Small cylinder with a notch in its end."],
+   "used_for": ["rear.mic_sens"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.9, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outline"},
+    "hgt": {"v": 7.7, "c": "drw", "src": "MREAR", "tol": 0.2, "how": "outline"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "MREAR",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "slot",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 8
+    },
+    {
+     "source": "REAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2018/11/roland-dj-202-back.jpg",
+     "shows": "slot beside the lock sign",
+     "found_on": "https://djtechtools.com/2018/11/28/review-roland-dj-202-pioneer-ddj-400-budget-alternatives-to-the-ddj-sb3/"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/09_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    }
+   ],
+   "build": ["Upright slot with round ends cut into the wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "deck_dish",
+   "name": "Black dish round the DECK key",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.5, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer circle"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "a shallow dish, seen at an angle only"}
+   },
+   "dims": {
+    "key_hole_dia": {"v": 10.9, "c": "drw", "src": "MDECK", "tol": 0.3, "how": "inner circle"},
+    "opening_dia": {"v": 15.5, "c": "drw", "src": "MDECK", "tol": 0.2, "how": "outer circle"}
+   },
+   "profile": {
+    "what": "cone ring, falls from the edge to the key",
+    "c": "drw",
+    "src": "MDECK",
+    "tol": 0.3,
+    "rz": [[5.6, 0], [7.75, 0], [7.75, 1.0], [7.6, 1.0], [5.6, 0.25], [5.6, 0]]
+   },
+   "look": {"type": "ring"},
+   "material": "ABS (est)",
+   "colour": "#121213",
+   "finish": "satin black, shines on one side",
+   "references": [
+    {
+     "source": "MDECK",
+     "url": "https://static.roland.com/assets/media/pdf/DJ-202_eng01_W.pdf",
+     "shows": "circles",
+     "found_on": "https://www.roland.com/global/support/by_product/dj-202/owners_manuals/",
+     "pdf_page": 5
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/11/13_Roland_DJ-202.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-202-test/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-202_parts_2_gal.jpg",
+     "shows": "close up of the right one",
+     "found_on": "https://www.roland.com/global/products/dj-202/"
+    }
+   ],
+   "build": ["Dish the top 15.5 mm wide, about 1 mm deep."],
+   "unknown": ["true depth"],
+   "used_for": ["deck_left.deck_dish", "deck_right.deck_dish"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable A to B",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.5, "c": "est", "src": null, "tol": 1, "how": "usual for this cable"},
+    "h": {"v": 1500.0, "c": "est", "src": null, "tol": 500, "how": "coil on the photo, not measured"}
+   },
+   "profile": {"what": "straight tube only", "kind": "tube", "path": [[0, 0, 2.3], [0, 300, 2.3], [150, 300, 2.3], [150, 0, 2.3]], "dia": 4.5},
+   "look": {"type": "cable"},
+   "material": "PVC",
+   "colour": "#111111",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "CABLE",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101138/2026_09_10_13_46_34.jpg",
+     "shows": "the cable",
+     "found_on": "https://netmall.hardoff.co.jp/product/6527812/"
+    },
+    {
+     "source": "PAPERS",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/IMG_1792832727938.jpg",
+     "shows": "cable with the papers",
+     "found_on": "https://netmall.hardoff.co.jp/product/6643592/"
+    }
+   ],
+   "build": ["Soft tube with a USB A and a USB B plug."],
+   "unknown": ["length"],
+   "used_for": ["usb_cable"]
+  }
+ ]
+}
