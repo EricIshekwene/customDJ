@@ -1,0 +1,3612 @@
+{
+ "schema": "parts/2.0",
+ "id": "akai-mpc-live-ii",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_cover",
+   "name": "Top cover: flat top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 411.5, "c": "drw", "src": "M22", "tol": 0.15, "how": "between the rounded edges"},
+    "d": {"v": 204.0, "c": "drw", "src": "M22", "tol": 0.2, "how": "y 1.8 to 205.8: the grille begins here"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "the top was not seen from below; usual wall of a moulded cover"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est: no source names it)",
+   "colour": "#1f2023",
+   "finish": "satin black, fine and even",
+   "detail": [
+    "In the real unit this is one moulding with cover_walls; the line where both bodies meet must not show.",
+    "Round the four Q-Link knobs, the master knob and the data dial it is dished: 26.4 mm wide outside and 20.9 at the hole, 39.9 and 31.1 at the dial.",
+    "Between the screen and the side wall, and in front of the pads, it is plain."
+   ],
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan with every opening",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "LS6",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2020/05/LS-Image-6-scaled.jpg",
+     "shows": "whole top straight on",
+     "found_on": "https://djtechtools.com/2020/05/14/akais-new-mpc-live-ii-a-standalone-tool-with-built-in-monitors/"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "dishes round the knobs, natural colour",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.mos.cms.futurecdn.net/8az9NuKUYm6sbc5E8QQSHj.jpg",
+     "shows": "surface close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    }
+   ],
+   "build": [
+    "Flat plate, set flush into cover_walls and joined with it.",
+    "Cut one opening for every pad, key, lamp and knob (opening_ values of each piece) and for the screen.",
+    "Sink a dish round each knob from the outer to the inner ring."
+   ],
+   "unknown": ["thickness", "depth of the dishes"],
+   "used_for": ["case.cover"]
+  },
+  {
+   "id": "cover_walls",
+   "name": "Top cover: front frame, side walls and rear corners",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 413.51, "c": "drw", "src": "M22", "tol": 0.3, "how": "outer width with the rounded edges; the flat top between them is 411.5 = the published width"},
+    "d": {"v": 247.07, "c": "drw", "src": "M22", "tol": 0.3, "how": "rear end of the corner flanges to the front edge"},
+    "h": {"v": 47.2, "c": "drw", "src": "M25", "tol": 0.15, "how": "lower rim to the top face"}
+   },
+   "dims": {
+    "edge_round": {"v": 1.0, "c": "drw", "src": "M22", "tol": 0.2, "how": "all outer edges and corners"},
+    "rear_flange_w": {"v": 9.87, "c": "drw", "src": "M25", "tol": 0.15, "how": "the cover turns this far round both rear corners"},
+    "rear_opening_x0": {"v": 9.87, "c": "drw", "src": "M25", "tol": 0.15, "how": "edge of the opening for the rear panel"},
+    "rear_opening_x1": {"v": 403.4, "c": "drw", "src": "M25", "tol": 0.15, "how": "edge of the opening for the rear panel"},
+    "rear_opening_top_z": {"v": 45.5, "c": "drw", "src": "M25", "tol": 0.3, "how": "edge of the opening for the rear panel"},
+    "top_rear_edge_y": {"v": 0.73, "c": "drw", "src": "M22", "tol": 0.15, "how": "rear edge of the top between the flanges"},
+    "grille_window_x0": {"v": 5.49, "c": "drw", "src": "M22", "tol": 0.15, "how": "opening for the speaker grille"},
+    "grille_window_x1": {"v": 408.0, "c": "drw", "src": "M22", "tol": 0.3, "how": "opening for the speaker grille"},
+    "grille_window_y0": {"v": 205.8, "c": "drw", "src": "M22", "tol": 0.15, "how": "opening for the speaker grille"},
+    "grille_window_bottom_z": {"v": 5.5, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "lower frame under the grille on the straight front render"},
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "walls were not seen from inside"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "front_outline: the cover from the front, x from the left edge, z above its own lower rim (2.82 mm above the desk)",
+    "front_outline": [
+     [1.0, 0.0], [0.74, 0.03], [0.5, 0.13], [0.29, 0.29], [0.13, 0.5], [0.03, 0.74], [0.0, 1.0], [0.0, 46.2], [0.03, 46.46], [0.13, 46.7], [0.29, 46.91], [0.5, 47.07],
+     [0.74, 47.17], [1.0, 47.2], [412.51, 47.2], [412.77, 47.17], [413.01, 47.07], [413.22, 46.91], [413.38, 46.7], [413.48, 46.46], [413.51, 46.2], [413.51, 1.0],
+     [413.48, 0.74], [413.38, 0.5], [413.22, 0.29], [413.01, 0.13], [412.77, 0.03], [412.51, 0.0]
+    ],
+    "c": "drw",
+    "src": "M22+M25+FRONT",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [
+       [-205.75, 0.0], [-206.01, 0.03], [-206.25, 0.13], [-206.47, 0.29], [-206.62, 0.5], [-206.72, 0.74], [-206.75, 1.0], [-206.75, 46.2], [-206.72, 46.46], [-206.62, 46.7],
+       [-206.47, 46.91], [-206.25, 47.07], [-206.01, 47.17], [-205.75, 47.2], [205.75, 47.2], [206.01, 47.17], [206.25, 47.07], [206.47, 46.91], [206.62, 46.7],
+       [206.73, 46.46], [206.75, 46.2], [206.75, 1.0], [206.73, 0.74], [206.62, 0.5], [206.47, 0.29], [206.25, 0.13], [206.01, 0.03], [205.75, 0.0]
+      ],
+      "d": 260,
+      "within": {"box": [413.6, 247.07, 60], "r": 1.0, "at": [0, 0, -2]}
+     },
+     {"box": [408.5, 242.0, 45.2], "r": 1, "at": [0, -0.03, -1], "cut": true},
+     {"box": [411.5, 204.0, 5], "at": [0, -19.73, 45.2], "cut": true},
+     {"box": [393.53, 8, 43.68], "at": [0, -122.53, -1], "cut": true},
+     {"box": [393.53, 1.0, 60], "at": [0, -123.3, -1], "cut": true},
+     {"box": [402.51, 60, 60], "at": [-0.01, 112.27, 2.68], "cut": true},
+     {"box": [8, 241.1, 40.65], "at": [-206.755, -0.18, 3.43], "cut": true},
+     {"box": [8, 241.1, 40.65], "at": [206.755, -0.18, 3.43], "cut": true},
+     {"box": [409, 1.5, 44], "at": [0, 80.87, 1.0], "colour": "#0a0a0b"}
+    ],
+    "assumed": ["thickness of the top 2.0 and of the walls 2.5", "a dark wall behind the grille stands for the speaker box"]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est: no source names it)",
+   "colour": "#1f2023",
+   "finish": "satin black, fine and even",
+   "detail": [
+    "One moulding with top_cover, described as a second body because the flat top carries the openings and printing.",
+    "The front is only a frame: 5.5 mm wide at both sides and about 2.7 mm high at the bottom. The speaker grille fills the whole window and runs round the front edge into the top.",
+    "At the rear it turns 9.9 mm round both corners; between these flanges and under a 4.5 mm high upper lip lies the metal rear panel.",
+    "Each side wall carries a sunk panel with slanted channels (side_grille)."
+   ],
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear outline",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "FRONT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-front-web.jpg",
+     "shows": "front frame straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn.mos.cms.futurecdn.net/y4q9XEsrZ7d47JBef59a8j.jpg",
+     "shows": "rear left corner close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-left-web.jpg",
+     "shows": "left wall",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": [
+    "Box 413.5 x 247.1 x 47.2 with 1 mm round edges, open at the bottom and at the rear, with a window in each side wall for side_grille.",
+    "Window for the grille in the front wall and in the front 41 mm of the top."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside"],
+   "used_for": ["case.walls"]
+  },
+  {
+   "id": "bottom_panel",
+   "name": "Bottom and rear panel, one bent metal sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 409.0, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "the dark sheet inside the rim of the cover"},
+    "d": {"v": 242.5, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "y 2.3 to 244.8"},
+    "h": {"v": 42.0, "c": "drw", "src": "M25", "tol": 0.5, "how": "underside of the sheet to the upper edge of the rear panel"}
+   },
+   "dims": {
+    "sheet_thickness": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "taken over from the MPC One, whose drawing shows the edge of the sheet"},
+    "rear_panel_w": {"v": 392.5, "c": "drw", "src": "M25", "tol": 0.5, "how": "the opening less a narrow gap"},
+    "rear_panel_top_z": {"v": 45.0, "c": "drw", "src": "M25", "tol": 0.5, "how": "the opening less a narrow gap"},
+    "rear_panel_set_back": {"v": 2.27, "c": "drw", "src": "M22", "tol": 0.2, "how": "the 1.94 mm screw heads of the rear panel end at y 0.33"},
+    "underside_above_desk": {"v": 3.03, "c": "drw", "src": "M25", "tol": 0.3, "how": "lower line of the rear view"},
+    "bay_w": {"v": 88.0, "c": "est", "src": null, "tol": 4, "how": "the plate that covers it is 93.8 wide"},
+    "bay_d": {"v": 121.0, "c": "est", "src": null, "tol": 4, "how": "the plate that covers it is 127.6 long"}
+   },
+   "profile": {
+    "kind": "section_yz",
+    "what": "cut through the middle: y from the rear end of the unit, z above the desk",
+    "section_yz": [[2.27, 3.03], [244.8, 3.03], [244.8, 4.23], [3.47, 4.23], [3.47, 45.0], [2.27, 45.0]],
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.4,
+    "solids": [
+     {"box": [392.5, 1.2, 41.97], "at": [0, -120.67, 0]},
+     {"box": [409.0, 238.6, 1.2], "r": 0.5, "at": [0, 1.9, 0]},
+     {"box": [392.5, 6, 1.2], "at": [0, -118.27, 0]},
+     {"box": [88.0, 121.0, 4], "r": 4, "at": [-19.66, 2.56, -1], "cut": true},
+     {"cyl": [11.6, 5], "at": [89.55, -117.67, 12.59], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.6, 5], "at": [56.73, -117.67, 26.72], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.6, 5], "at": [56.73, -117.67, 12.6], "axis": [0, -1, 0], "cut": true},
+     {"box": [7.05, 9.58, 5], "r": 3.5, "at": [159.14, -117.67, 12.44], "axis": [0, -1, 0], "cut": true},
+     {"box": [5.54, 4.04, 5], "r": 0, "at": [73.77, -117.67, 11.08], "axis": [0, -1, 0], "cut": true},
+     {"box": [25.42, 3.23, 5], "r": 0, "at": [5.34, -117.67, 30.2], "axis": [0, -1, 0], "cut": true},
+     {"box": [8.0, 12.02, 5], "r": 4.0, "at": [89.75, -117.67, 29.74], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.56, 5], "at": [-16.34, -117.67, 35.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.56, 5], "at": [-28.44, -117.67, 35.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.56, 5], "at": [-40.54, -117.67, 35.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.56, 5], "at": [-52.66, -117.67, 35.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [18.15, 5], "at": [14.81, -117.67, 16.43], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [18.15, 5], "at": [-6.35, -117.67, 16.43], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [18.15, 5], "at": [-27.53, -117.67, 16.43], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [18.15, 5], "at": [-48.72, -117.67, 16.43], "axis": [0, -1, 0], "cut": true},
+     {"box": [15.63, 16.76, 5], "r": 1.5, "at": [-85.48, -117.67, 16.64], "axis": [0, -1, 0], "cut": true},
+     {"box": [13.11, 13.43, 5], "r": 1.1, "at": [-104.69, -117.67, 15.13], "axis": [0, -1, 0], "cut": true},
+     {"box": [16.88, 14.63, 5], "r": 0.5, "at": [-142.82, -117.67, 15.14], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.48, 11.5, 5], "r": 0.7, "at": [-160.03, -117.67, 13.75], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [10.49, 5], "at": [-172.81, -117.67, 14.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-178.2, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-174.2, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-170.22, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-166.22, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-162.22, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-158.22, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-154.23, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-150.23, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-146.25, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-142.25, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-138.25, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-134.25, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-130.26, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-126.27, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-122.27, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-118.27, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-114.28, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-110.28, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-106.3, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-102.3, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-98.3, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-94.31, -117.67, 28.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-180.2, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-176.2, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-172.22, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-168.22, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-164.22, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-160.22, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-156.23, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-152.23, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-148.25, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-144.25, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-140.25, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-136.25, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-132.26, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-128.27, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-124.27, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-120.27, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-116.28, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-112.28, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-108.3, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-104.3, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-100.3, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-96.31, -117.67, 31.87], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-182.2, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-178.2, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-174.22, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-170.22, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-166.22, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-162.22, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-158.23, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-154.23, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-150.25, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-146.25, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-142.25, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-138.25, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-134.26, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-130.27, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-126.27, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-122.27, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-118.28, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-114.28, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-110.3, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-106.3, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-102.3, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-98.31, -117.67, 35.37], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-184.2, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-180.2, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-176.22, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-172.22, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-168.22, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-164.22, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-160.23, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-156.23, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-152.25, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-148.25, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-144.25, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-140.25, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-136.26, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-132.27, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-128.27, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-124.27, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-120.28, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-116.28, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-112.3, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-108.3, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-104.3, -117.67, 38.92], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [2.42, 5], "at": [-100.31, -117.67, 38.92], "axis": [0, -1, 0], "cut": true}
+    ],
+    "assumed": ["screw holes and the holes under the washers of the jacks are left out", "size of the drive bay"]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel or aluminium (est: the pictures show thin bent metal, not which one)",
+   "colour": "#1c1d1f",
+   "finish": "satin black paint with a fine grain",
+   "detail": [
+    "Flat plate under the whole unit; the rear panel is the same sheet, bent up at the lower rear edge, as on the MPC One.",
+    "An opening in its middle for the drive and the battery side is closed by the expansion cover."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "rear panel straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "rear panel of a used black unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "BAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ce887cff-5067-4093-b568-b829e98c2bef?rule=ecg_mp_eps$_87.jpg",
+     "shows": "bay under the expansion cover",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2468900738-akai-mpc-live-ii-zo-goed-als-nieuw-met-extra-opslag"
+    }
+   ],
+   "build": ["Bend the section and pull it along x.", "Cut the sockets, the vent and the screw holes."],
+   "unknown": ["which metal", "whether bottom and rear panel are really one sheet", "exact size of the bay"],
+   "used_for": ["case.bottom"]
+  },
+  {
+   "id": "foot",
+   "name": "Square rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 26.22, "c": "drw", "src": "M25", "tol": 0.2, "how": "width in the rear view"},
+    "d": {"v": 26.4, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "length on the picture from below"},
+    "h": {"v": 3.03, "c": "drw", "src": "M25", "tol": 0.15, "how": "lower rim of the case above the soles of the feet + 0.21"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "corner"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER+REAR",
+    "tol": 0.6,
+    "solids": [{"inset": [[0.3, 0], [0, 0.3], [0, 3.03]], "w": 26.22, "d": 26.4, "r": 1.5}],
+    "assumed": ["the lower edge is broken by 0.3"]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber or foam",
+   "colour": "#0e0f10",
+   "finish": "matt",
+   "detail": ["Flat square pads, stuck on; no screw shows."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "all four from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "both rear feet from behind",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "rear feet",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-left-web.jpg",
+     "shows": "feet from the side",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Rounded box 26.2 x 26.4 x 3.0."],
+   "unknown": ["whether a shallow recess holds them"],
+   "used_for": ["foot.1", "foot.2", "foot.3", "foot.4"]
+  },
+  {
+   "id": "expansion_cover",
+   "name": "Expansion cover (drive bay)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 93.8, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "x 140.2 to 234.0"},
+    "d": {"v": 127.6, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "y 62.3 to 189.9"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "as the bottom sheet"},
+    "corner_r": {"v": 5.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "round corners"}
+   },
+   "dims": {
+    "screw_count": {"v": 8.0, "c": "photo", "src": "UNDER", "tol": 0, "how": "four in dished recesses, four small ones outside them"},
+    "recess_dia": {"v": 13.0, "c": "photo", "src": "UNDER", "tol": 2.0, "how": "dished round recess of the four inner screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 1.0,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.9], [0.3, 1.2]], "w": 93.8, "d": 127.6, "r": 5.0},
+     {"rz": [[0, 0.6], [3.5, 0.6], [6.5, 1.3], [0, 1.3], [0, 0.6]], "at": [-30.4, 47.0, 0], "cut": true},
+     {"rz": [[0, 0.6], [3.5, 0.6], [6.5, 1.3], [0, 1.3], [0, 0.6]], "at": [-30.4, -29.6, 0], "cut": true},
+     {"rz": [[0, 0.6], [3.5, 0.6], [6.5, 1.3], [0, 1.3], [0, 0.6]], "at": [30.4, 47.0, 0], "cut": true},
+     {"rz": [[0, 0.6], [3.5, 0.6], [6.5, 1.3], [0, 1.3], [0, 0.6]], "at": [30.4, -29.6, 0], "cut": true}
+    ],
+    "assumed": ["thickness 1.2", "depth of the dishes 0.6"]
+   },
+   "look": {"type": "plate"},
+   "material": "sheet metal",
+   "colour": "#1c1d1f",
+   "finish": "satin black paint, as the bottom",
+   "detail": ["Covers the bay for a 2.5 inch drive (BAY).", "Four screws sit in round dished recesses, four small ones beside them."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "in place",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {
+     "source": "BAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ce887cff-5067-4093-b568-b829e98c2bef?rule=ecg_mp_eps$_87.jpg",
+     "shows": "what lies under it",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2468900738-akai-mpc-live-ii-zo-goed-als-nieuw-met-extra-opslag"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "sold on its own under the number 1AMT150446201"},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1954/3622/1AMT150446201__86326.1565968352.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1AMT150446201: expansion cover with eight holes"
+    }
+   ],
+   "build": ["Rounded plate 93.8 x 127.6, flush on the bottom sheet.", "Four dished recesses, eight screw holes."],
+   "unknown": ["whether it lies flush or on the sheet"],
+   "maker_part_no": "1AMT150446201",
+   "used_for": ["bottom.bay_cover"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, pan head",
+   "kind": "screw",
+   "count": 27,
+   "size": {
+    "dia": {"v": 5.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "round head on the straight rear photo"},
+    "h": {"v": 1.94, "c": "drw", "src": "M22", "tol": 0.15, "how": "the heads of the rear panel from above"}
+   },
+   "dims": {"cross_slot_w": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "cross recess"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[2.98, 0], [3.0, 0.46], [2.93, 0.9], [2.6, 1.4], [2.0, 1.78], [1.2, 1.94]],
+    "base": "metal sheet",
+    "c": "drw",
+    "src": "M22",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[2.98, 0], [3.0, 0.46], [2.93, 0.9], [2.6, 1.4], [2.0, 1.78], [1.2, 1.94]]},
+     {"box": [0.97, 3.0, 2], "r": 0.3, "at": [0, 0, 0.9], "cut": true},
+     {"box": [3.0, 0.97, 2], "r": 0.3, "at": [0, 0, 0.9], "cut": true}
+    ],
+    "assumed": ["length 3.0 and depth 1.0 of the cross recess"]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black, half gloss",
+   "detail": ["The same pan-head screw as on the MPC One."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "six on the rear panel",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on the underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "six on the rear panel",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cross recess in the middle."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "bottom.screw_1",
+    "bottom.screw_2",
+    "bottom.screw_3",
+    "bottom.screw_4",
+    "bottom.screw_5",
+    "bottom.screw_6",
+    "bottom.screw_7",
+    "bottom.screw_8",
+    "bottom.screw_9",
+    "bottom.screw_10",
+    "bottom.screw_11",
+    "bottom.screw_12",
+    "bottom.screw_13",
+    "bottom.screw_14",
+    "bottom.screw_15",
+    "bottom.screw_16",
+    "bottom.screw_17",
+    "bottom.screw_18",
+    "bottom.screw_19",
+    "bottom.screw_20",
+    "bottom.screw_21",
+    "rear.screw_1",
+    "rear.screw_2",
+    "rear.screw_3",
+    "rear.screw_4",
+    "rear.screw_5",
+    "rear.screw_6"
+   ]
+  },
+  {
+   "id": "bay_screw",
+   "name": "Small screw of the expansion cover",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 4.0, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "round head"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "low head, seen from below only"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.8,
+    "solids": [{"cyl": [4.0, 1.0], "bevel": 0.3}, {"box": [0.7, 2.2, 1], "at": [0, 0, 0.5], "cut": true}, {"box": [2.2, 0.7, 1], "at": [0, 0, 0.5], "cut": true}],
+    "assumed": ["height 1.0", "cross recess"]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "eight on the cover",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "cover with its eight holes"}
+   ],
+   "build": ["Low round head with a cross recess."],
+   "used_for": [
+    "bottom.bay_screw_1",
+    "bottom.bay_screw_2",
+    "bottom.bay_screw_3",
+    "bottom.bay_screw_4",
+    "bottom.bay_screw_5",
+    "bottom.bay_screw_6",
+    "bottom.bay_screw_7",
+    "bottom.bay_screw_8"
+   ]
+  },
+  {
+   "id": "type_label",
+   "name": "Silver label on the underside",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 76.9, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "width"},
+    "d": {"v": 50.8, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "depth"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "printed foil"}
+   },
+   "look": {"type": "other"},
+   "material": "printed foil",
+   "colour": "#b9bcc0",
+   "finish": "silver, small dark text and approval marks",
+   "detail": ["Leave the words and the maker mark out.", "A white barcode label 71 x 16 mm lies in front of it and a black one 20 x 15 mm at its rear corner."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "three labels",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "not on the rear: the panel carries only printed words",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    }
+   ],
+   "build": ["Thin plate on the bottom sheet."],
+   "used_for": ["bottom.label"]
+  },
+  {
+   "id": "barcode_label",
+   "name": "White barcode label on the underside",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 71.4, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "width"},
+    "d": {"v": 15.9, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "depth"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "printed paper"}
+   },
+   "look": {"type": "other"},
+   "material": "printed paper",
+   "colour": "#e8e8e6",
+   "finish": "matt white, black bars",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8e1a833-f25a-4fd2-98b9-27e77f82f02a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "in front of the silver label",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/samplers/m2482713663-mpc-live-2-gold"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "list of the pieces; labels are not sold"}
+   ],
+   "build": ["Thin plate on the bottom sheet."],
+   "used_for": ["bottom.barcode"]
+  },
+  {
+   "id": "speaker_grille",
+   "name": "Speaker grille, perforated sheet bent round the front edge",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 401.5, "c": "drw", "src": "M22", "tol": 0.4, "how": "x 5.9 to 407.6"},
+    "d": {"v": 40.9, "c": "drw", "src": "M22", "tol": 0.3, "how": "y 206.1 to 247.0"},
+    "h": {"v": 45.1, "c": "photo", "src": "FRONT+LEFT", "tol": 0.7, "how": "from 5.5 above the desk to 0.6 above the top face"}
+   },
+   "dims": {
+    "hole_pitch_x": {
+     "v": 1.86,
+     "c": "photo",
+     "src": "FRONT+LS6+KEYS",
+     "tol": 0.04,
+     "how": "centre to centre in one row, from the repeating pattern: 1.88 on the straight front render, 1.83 on the straight top picture, 1.87 on the studio close-up laid flat"
+    },
+    "row_pitch": {
+     "v": 1.6,
+     "c": "photo",
+     "src": "FRONT+LS6+KEYS",
+     "tol": 0.04,
+     "how": "row to row, every second row shifted by half a pitch: 1.63 on the front render, 1.58 on the top picture, 1.59 on the studio close-up"
+    },
+    "hole_dia": {"v": 1.35, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "round holes"},
+    "first_row_y": {"v": 207.3, "c": "photo", "src": "LS6", "tol": 0.4, "how": "first row on the top, 1.5 mm in front of the window edge"},
+    "rows_on_top": {"v": 24.0, "c": "photo", "src": "LS6", "tol": 1, "how": "rows on the flat top, y 207.3 to 244.1"},
+    "first_row_z": {"v": 47.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "highest row on the front"},
+    "rows_on_front": {"v": 26.0, "c": "photo", "src": "FRONT", "tol": 1, "how": "rows on the front, z 47.6 down to 7.6"},
+    "first_hole_x": {"v": 6.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "first hole of the odd rows, 7.1 in the even ones"},
+    "holes_per_row": {"v": 216.0, "c": "photo", "src": "FRONT", "tol": 5, "how": "worked out from the pitch and the width, not counted"},
+    "bend_r": {"v": 1.07, "c": "drw", "src": "M22", "tol": 0.3, "how": "round front edge"},
+    "stands_above_top": {"v": 0.6, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.4, "how": "its surface over the top face at the end of both side views"},
+    "sheet_thickness": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "usual for this hole size"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FRONT+LEFT+LS6",
+    "tol": 0.5,
+    "solids": [
+     {
+      "side": [[-20.45, 44.1], [-20.45, 45.1], [18.9, 45.1], [19.6, 44.9], [20.2, 44.4], [20.45, 43.6], [20.45, 0], [19.45, 0], [19.45, 43.2], [19.2, 43.9], [18.5, 44.1]],
+      "w": 401.5
+     }
+    ],
+    "how": "the holes are not in the bodies: cut or texture them by the rule in build and dims",
+    "assumed": ["thickness of the sheet 1.0"]
+   },
+   "look": {"type": "grille", "style": "round holes, staggered"},
+   "material": "perforated sheet metal (est: glints on the hole edges, no source names it)",
+   "colour": "#17181a",
+   "finish": "satin black paint, the edges of the holes glint",
+   "detail": [
+    "One sheet: 40 mm deep on the top, then a tight bend, then 44 mm down the front.",
+    "About 10 800 round holes in staggered rows, the same pattern on the top and on the front; one row lies on the bend.",
+    "Behind it are two speakers; they can not be seen through the holes."
+   ],
+   "references": [
+    {
+     "source": "GRILLE",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/1fd3b890-2dbd-11eb-96f7-9e243b7192ca.jpg",
+     "shows": "top part and left end",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-front-web.jpg",
+     "shows": "whole front straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.mos.cms.futurecdn.net/8az9NuKUYm6sbc5E8QQSHj.jpg",
+     "shows": "holes close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "right end",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "LS6",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2020/05/LS-Image-6-scaled.jpg",
+     "shows": "whole top part",
+     "found_on": "https://djtechtools.com/2020/05/14/akais-new-mpc-live-ii-a-standalone-tool-with-built-in-monitors/"
+    }
+   ],
+   "build": [
+    "Bend a 1 mm sheet: flat top part, 1 mm radius, front part.",
+    "Holes: x = 6.2 + 1.86 i in odd rows, 7.13 + 1.86 i in even rows, i = 0 to 215; rows at y = 207.3 + 1.6 k on the top and z = 47.6 - 1.6 k on the front. Use an image texture or real holes.",
+    "Dark space behind it."
+   ],
+   "unknown": ["how it is fixed"],
+   "used_for": ["case.grille"]
+  },
+  {
+   "id": "screen",
+   "name": "Touch screen glass",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 177.1, "c": "drw", "src": "M22", "tol": 0.15, "how": "x 183.5 to 360.6"},
+    "d": {"v": 111.3, "c": "drw", "src": "M22", "tol": 0.15, "how": "y 31.33 to 142.63"},
+    "h": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "the glass looks flush with the top face on every picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 177.81, "c": "drw", "src": "M22", "tol": 0.15, "how": "screen.opening.w"},
+    "opening_d": {"v": 112.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "screen.opening.h"},
+    "opening_corner_r": {"v": 1.12, "c": "drw", "src": "M22", "tol": 0.15, "how": "corner of the opening"},
+    "window_w": {"v": 152.82, "c": "drw", "src": "M22", "tol": 0.15, "how": "picture area"},
+    "window_d": {"v": 95.82, "c": "drw", "src": "M22", "tol": 0.15, "how": "picture area"},
+    "window_x": {"v": 272.05, "c": "drw", "src": "M22", "tol": 0.15, "how": "middle of the picture area"},
+    "window_y": {"v": 86.98, "c": "drw", "src": "M22", "tol": 0.15, "how": "middle of the picture area"},
+    "published_window_w": {"v": 150.0, "c": "pub", "src": "M340", "how": "display 150 x 93 mm"},
+    "published_window_d": {"v": 93.0, "c": "pub", "src": "M340", "how": "display 150 x 93 mm"},
+    "diagonal": {"v": 176.0, "c": "pub", "src": "M340", "how": "6.9 inch"},
+    "glass_thickness": {"v": 1.1, "c": "est", "src": null, "tol": 0.5, "how": "usual cover glass of a 7 inch touch screen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M22",
+    "tol": 0.15,
+    "solids": [{"inset": [[0, -1.1], [0, -0.15], [0.15, 0]], "w": 177.1, "d": 111.3, "r": 1.0}],
+    "assumed": ["thickness of the glass 1.1"]
+   },
+   "look": {"type": "display", "style": "lcd", "screen": {"x": 195.64, "y": 39.07, "w": 152.82, "d": 95.82}, "accent": "#d33a44"},
+   "material": "glass, printed black behind the border",
+   "colour": "#08090a",
+   "finish": "high gloss; off it is one black mirror",
+   "light": {"where": "picture area only", "note": "show our own generic picture, never the maker's screen"},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "opening, glass and picture area",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "LS6",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2020/05/LS-Image-6-scaled.jpg",
+     "shows": "straight on, switched on",
+     "found_on": "https://djtechtools.com/2020/05/14/akais-new-mpc-live-ii-a-standalone-tool-with-built-in-monitors/"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8104f48-21c3-41bd-87bd-67327b1feb3b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "switched off: one black glass",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2468900738-akai-mpc-live-ii-zo-goed-als-nieuw-met-extra-opslag"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.mos.cms.futurecdn.net/8az9NuKUYm6sbc5E8QQSHj.jpg",
+     "shows": "edge of the glass close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/2027/4925/1AOTUMOH9344MD-T__74419.1759866223.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1AOTUMOH9344MD-T: touch glass and display as one block"
+    }
+   ],
+   "build": ["Cut the opening in the cover.", "Glass plate with a fine bevel, 0.35 mm gap all round, flush with the top.", "Emissive picture area behind it."],
+   "unknown": ["thickness of the glass"],
+   "maker_part_no": "1AOTUMOH9344MD-T",
+   "used_for": ["screen"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 30.92, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.base.w"},
+    "d": {"v": 30.92, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.base.h"},
+    "h": {"v": 4.75, "c": "drw", "src": "M25", "tol": 0.15, "how": "top line of the pads in the rear view: 54.77 above the desk; the straight side render agrees within 0.4"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.7, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.opening.w"},
+    "opening_d": {"v": 31.7, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.opening.h"},
+    "opening_corner_r": {"v": 1.32, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.opening.r"},
+    "top_w": {"v": 28.62, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.top.w"},
+    "top_d": {"v": 28.62, "c": "drw", "src": "M22", "tol": 0.15, "how": "pad_1.top.h"},
+    "clear_layer_h": {"v": 2.6, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "the glowing part ends here: 2.4 to 2.8 on the left row of pads"},
+    "wall_h": {"v": 3.76, "c": "drw", "src": "M25", "tol": 0.15, "how": "second line from the top in the rear view: here the round edge begins"},
+    "pitch": {"v": 38.42, "c": "drw", "src": "M22", "tol": 0.15, "how": "centre to centre, both ways"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M22+M25",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 2.6]], "w": 30.92, "d": 30.92, "r": 1.0, "colour": "#70757a"},
+     {"inset": [[0, 2.6], [0, 3.76], [0.13, 4.25], [0.45, 4.6], [1.15, 4.75]], "w": 30.92, "d": 30.92, "r": 1.0, "colour": "#1b1c1e"}
+    ],
+    "assumed": ["the clear layer goes on 1.0 below the top face"]
+   },
+   "look": {"type": "performance_pad", "style": "unlit rubber_grey", "cap_color": "#1b1c1e", "photo_color": "#70757a"},
+   "material": "rubber: a dark skin on a translucent lower layer",
+   "colour": "#1b1c1e skin, #70757a lower layer",
+   "finish": "matt, fine grain; the lower layer is milky",
+   "detail": [
+    "Two layers as on the MPC One: a black skin lies on a milky body; from the side the lower half of the wall is the clear body.",
+    "Lit, only the clear band round the foot glows; the top stays dark.",
+    "All sixteen are the same.",
+    "Bigger than those of the MPC One: 30.9 mm instead of 24.5."
+   ],
+   "light": {"where": "clear lower part of the wall, all round", "states": ["any RGB colour"], "src": "M340"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber over a pressure sensor, moves very little"}},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "PADS",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/14083350-2dbe-11eb-8f2d-ea38de36edbe.jpg",
+     "shows": "lit pads at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn.mos.cms.futurecdn.net/y4q9XEsrZ7d47JBef59a8j.jpg",
+     "shows": "skin and clear layer close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-left-web.jpg",
+     "shows": "left row from the side",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1706/3179/1ARU1510638__99147.1518554849.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1ARU1510638: set of 16 rubber pads"
+    }
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h, then a 1 mm round edge.",
+    "Split the wall at clear_layer_h into two materials: clear below, black above.",
+    "Opening 0.4 mm larger on every side."
+   ],
+   "maker_part_no": "1ARU1510638",
+   "used_for": ["pad.1", "pad.2", "pad.3", "pad.4", "pad.5", "pad.6", "pad.7", "pad.8", "pad.9", "pad.10", "pad.11", "pad.12", "pad.13", "pad.14", "pad.15", "pad.16"]
+  },
+  {
+   "id": "key_wide",
+   "name": "Low wide key (upper rows and Q-LINK)",
+   "kind": "button",
+   "count": 13,
+   "size": {
+    "w": {"v": 15.13, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.base.w"},
+    "d": {"v": 9.08, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.base.h"},
+    "h": {"v": 2.62, "c": "drw", "src": "M25", "tol": 0.3, "how": "top line of the keys in the rear view: 52.65 above the desk"},
+    "corner_r": {"v": 1.27, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.14, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.opening.w"},
+    "opening_d": {"v": 10.09, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.opening.h"},
+    "opening_corner_r": {"v": 1.78, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.opening.r"},
+    "top_w": {"v": 13.11, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.top.w"},
+    "top_d": {"v": 7.06, "c": "drw", "src": "M22", "tol": 0.15, "how": "bank_a.top.h"},
+    "edge_round": {"v": 1.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "round upper edge, from both outlines"},
+    "wall_h": {"v": 1.62, "c": "drw", "src": "M25", "tol": 0.3, "how": "top line of the keys in the rear view: 52.65 above the desk - 1"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M22+M25",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.0], [0.0, 1.62], [0.13, 2.12], [0.5, 2.49], [1.0, 2.62]], "w": 15.13, "d": 9.08, "r": 1.27}],
+    "assumed": ["goes on 1.0 below the top face"]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#17181a", "light": "#ff8a3c", "hole": {"w": 16.14, "d": 10.09}},
+   "material": "black rubber with translucent lettering",
+   "colour": "#17181a, lettering #9a9da1 when off",
+   "finish": "matt, fine grain",
+   "detail": [
+    "Soft block with a round upper edge and a flat top.",
+    "The bank keys carry a glowing bar 12.0 x 2.0 mm instead of words.",
+    "All 12 keys of this field are one rubber mat (part number 1ARU151067301); in a model each key can be its own body."
+   ],
+   "light": {"where": "the lettering only", "states": ["off (grey)", "amber", "red", "green on PLAY"], "src": "KEYS"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual rubber key"}},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn.mos.cms.futurecdn.net/y4q9XEsrZ7d47JBef59a8j.jpg",
+     "shows": "eight of them close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "QLINK",
+     "url": "https://cdn.mos.cms.futurecdn.net/phtpdbnKtBNrwC8d6QjbZj.jpg",
+     "shows": "Q-LINK key close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "mat of 12 keys, 1ARU151067301"},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/4406/5623/1ARU151067301__00158.1700058487.png?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1ARU151067301: rubber mat with the 12 upper keys"
+    }
+   ],
+   "build": [
+    "Rounded box with the base size, 1 mm round edge at the top.",
+    "Lettering flush in the top, a little transparent, lit from below.",
+    "Opening 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1ARU151067301",
+   "used_for": [
+    "key.bank_a",
+    "key.bank_b",
+    "key.bank_c",
+    "key.bank_d",
+    "key.note_repeat",
+    "key.full_level",
+    "key.levels_16",
+    "key.erase",
+    "key.undo",
+    "key.copy",
+    "key.step_seq",
+    "key.tc",
+    "key.q_link"
+   ]
+  },
+  {
+   "id": "key_square",
+   "name": "Square key (lower rows)",
+   "kind": "button",
+   "count": 14,
+   "size": {
+    "w": {"v": 15.13, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.base.w"},
+    "d": {"v": 12.1, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.base.h"},
+    "h": {"v": 2.62, "c": "drw", "src": "M25", "tol": 0.3, "how": "top line of the keys in the rear view: 52.65 above the desk"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.14, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.opening.w"},
+    "opening_d": {"v": 13.11, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.opening.h"},
+    "opening_corner_r": {"v": 1.51, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.opening.r"},
+    "top_w": {"v": 13.11, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.top.w"},
+    "top_d": {"v": 10.09, "c": "drw", "src": "M22", "tol": 0.15, "how": "menu.top.h"},
+    "edge_round": {"v": 1.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "round upper edge, from both outlines"},
+    "wall_h": {"v": 1.62, "c": "drw", "src": "M25", "tol": 0.3, "how": "top line of the keys in the rear view: 52.65 above the desk - 1"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M22+M25",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.0], [0.0, 1.62], [0.13, 2.12], [0.5, 2.49], [1.0, 2.62]], "w": 15.13, "d": 12.1, "r": 1.0}],
+    "assumed": ["goes on 1.0 below the top face"]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#17181a", "light": "#ff8a3c", "hole": {"w": 16.14, "d": 13.11}},
+   "material": "black rubber with translucent lettering",
+   "colour": "#17181a, lettering #9a9da1 when off",
+   "finish": "matt, fine grain",
+   "detail": [
+    "Soft block with a round upper edge and a flat top.",
+    "Words of 2.6 mm high capitals, some on two lines.",
+    "All 14 keys of this field are one rubber mat (part number 1ARU151067401); in a model each key can be its own body."
+   ],
+   "light": {"where": "the lettering only", "states": ["off (grey)", "amber", "red", "green on PLAY"], "src": "KEYS"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual rubber key"}},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.mos.cms.futurecdn.net/8az9NuKUYm6sbc5E8QQSHj.jpg",
+     "shows": "all fourteen close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "LS6",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2020/05/LS-Image-6-scaled.jpg",
+     "shows": "straight on, lit",
+     "found_on": "https://djtechtools.com/2020/05/14/akais-new-mpc-live-ii-a-standalone-tool-with-built-in-monitors/"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "mat of 14 keys, 1ARU151067401"},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/4407/5622/1ARU151067401__52733.1700058474.png?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1ARU151067401: rubber mat with the 14 lower keys"
+    }
+   ],
+   "build": [
+    "Rounded box with the base size, 1 mm round edge at the top.",
+    "Lettering flush in the top, a little transparent, lit from below.",
+    "Opening 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1ARU151067401",
+   "used_for": [
+    "key.shift",
+    "key.menu",
+    "key.main",
+    "key.mix",
+    "key.mute",
+    "key.next_seq",
+    "key.plus",
+    "key.tap",
+    "key.rec",
+    "key.over_dub",
+    "key.stop",
+    "key.play",
+    "key.play_start",
+    "key.minus"
+   ]
+  },
+  {
+   "id": "qlink_knob",
+   "name": "Q-Link knob",
+   "kind": "encoder",
+   "count": 4,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "widest at the foot, below the top face"},
+    "h": {"v": 12.0, "c": "drw", "src": "M25", "tol": 0.3, "how": "rear view: 62.02 above the desk"},
+    "top_dia": {"v": 10.26, "c": "drw", "src": "M22", "tol": 0.15, "how": "flat top inside the chamfer"}
+   },
+   "dims": {
+    "dish_dia": {"v": 26.36, "c": "drw", "src": "M22", "tol": 0.15, "how": "outer ring of the dish"},
+    "opening_dia": {"v": 20.15, "c": "drw", "src": "M22", "tol": 0.15, "how": "hole; the ring above it is 20.89"},
+    "foot_dia": {"v": 18.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "foot"},
+    "foot_below_top_face": {"v": 3.99, "c": "drw", "src": "M25", "tol": 0.3, "how": "the 15.99 mm high knob ends 12.0 above the top face"},
+    "upper_rim_dia": {"v": 12.06, "c": "drw", "src": "M25", "tol": 0.2, "how": "widest near the top"},
+    "flute_count": {"v": 18.0, "c": "drw", "src": "M22", "tol": 0, "how": "counted in the plan"},
+    "pitch": {"v": 31.07, "c": "drw", "src": "M22", "tol": 0.15, "how": "four knobs in one column"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [9.0, -3.99], [8.94, -2.17], [8.82, -1.87], [8.69, -1.69], [8.33, -1.13], [7.98, -0.4], [7.61, 0.67], [7.28, 1.76], [6.99, 2.86], [6.75, 4.04], [6.52, 5.5],
+     [6.42, 6.24], [6.24, 7.7], [6.14, 8.81], [6.07, 10.06], [6.03, 10.68], [5.73, 11.18], [5.08, 12.0]
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [
+       [9.0, -3.99], [8.94, -2.17], [8.82, -1.87], [8.69, -1.69], [8.33, -1.13], [7.98, -0.4], [7.61, 0.67], [7.28, 1.76], [6.99, 2.86], [6.75, 4.04], [6.52, 5.5],
+       [6.42, 6.24], [6.24, 7.7], [6.14, 8.81], [6.07, 10.06]
+      ]
+     },
+     {"rz": [[0, 10.06], [6.07, 10.06], [6.03, 10.68], [5.73, 11.18], [5.08, 12.0]], "colour": "#5a5c5e", "metal": true},
+     {
+      "path": [[6.1, 0.0, 13.01], [6.1, 0.0, 10.61], [6.27, 0.0, 8.81], [6.63, 0.0, 6.24], [7.02, 0.0, 4.04], [7.6, 0.0, 1.76], [7.95, 0.0, 0.67], [8.33, 0.0, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[5.73, 2.09, 13.01], [5.73, 2.09, 10.61], [5.89, 2.14, 8.81], [6.23, 2.27, 6.24], [6.6, 2.4, 4.04], [7.14, 2.6, 1.76], [7.47, 2.72, 0.67], [7.82, 2.85, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[4.67, 3.92, 13.01], [4.67, 3.92, 10.61], [4.8, 4.03, 8.81], [5.08, 4.26, 6.24], [5.38, 4.51, 4.04], [5.82, 4.89, 1.76], [6.09, 5.11, 0.67], [6.38, 5.35, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[3.05, 5.28, 13.01], [3.05, 5.28, 10.61], [3.13, 5.43, 8.81], [3.32, 5.74, 6.24], [3.51, 6.08, 4.04], [3.8, 6.58, 1.76], [3.97, 6.88, 0.67], [4.16, 7.21, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[1.06, 6.0, 13.01], [1.06, 6.0, 10.61], [1.09, 6.17, 8.81], [1.15, 6.53, 6.24], [1.22, 6.91, 4.04], [1.32, 7.49, 1.76], [1.38, 7.83, 0.67], [1.45, 8.2, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-1.06, 6.0, 13.01], [-1.06, 6.0, 10.61], [-1.09, 6.17, 8.81], [-1.15, 6.53, 6.24], [-1.22, 6.91, 4.04], [-1.32, 7.49, 1.76], [-1.38, 7.83, 0.67], [-1.45, 8.2, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-3.05, 5.28, 13.01], [-3.05, 5.28, 10.61], [-3.13, 5.43, 8.81], [-3.32, 5.74, 6.24], [-3.51, 6.08, 4.04], [-3.8, 6.58, 1.76], [-3.97, 6.88, 0.67],
+       [-4.16, 7.21, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-4.67, 3.92, 13.01], [-4.67, 3.92, 10.61], [-4.8, 4.03, 8.81], [-5.08, 4.26, 6.24], [-5.38, 4.51, 4.04], [-5.82, 4.89, 1.76], [-6.09, 5.11, 0.67],
+       [-6.38, 5.35, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.73, 2.09, 13.01], [-5.73, 2.09, 10.61], [-5.89, 2.14, 8.81], [-6.23, 2.27, 6.24], [-6.6, 2.4, 4.04], [-7.14, 2.6, 1.76], [-7.47, 2.72, 0.67], [-7.82, 2.85, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[-6.1, 0.0, 13.01], [-6.1, 0.0, 10.61], [-6.27, 0.0, 8.81], [-6.63, 0.0, 6.24], [-7.02, 0.0, 4.04], [-7.6, 0.0, 1.76], [-7.95, 0.0, 0.67], [-8.33, 0.0, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.73, -2.09, 13.01], [-5.73, -2.09, 10.61], [-5.89, -2.14, 8.81], [-6.23, -2.27, 6.24], [-6.6, -2.4, 4.04], [-7.14, -2.6, 1.76], [-7.47, -2.72, 0.67],
+       [-7.82, -2.85, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-4.67, -3.92, 13.01], [-4.67, -3.92, 10.61], [-4.8, -4.03, 8.81], [-5.08, -4.26, 6.24], [-5.38, -4.51, 4.04], [-5.82, -4.89, 1.76], [-6.09, -5.11, 0.67],
+       [-6.38, -5.35, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-3.05, -5.28, 13.01], [-3.05, -5.28, 10.61], [-3.13, -5.43, 8.81], [-3.32, -5.74, 6.24], [-3.51, -6.08, 4.04], [-3.8, -6.58, 1.76], [-3.97, -6.88, 0.67],
+       [-4.16, -7.21, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-1.06, -6.0, 13.01], [-1.06, -6.0, 10.61], [-1.09, -6.17, 8.81], [-1.15, -6.53, 6.24], [-1.22, -6.91, 4.04], [-1.32, -7.49, 1.76], [-1.38, -7.83, 0.67],
+       [-1.45, -8.2, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [1.06, -6.0, 13.01], [1.06, -6.0, 10.61], [1.09, -6.17, 8.81], [1.15, -6.53, 6.24], [1.22, -6.91, 4.04], [1.32, -7.49, 1.76], [1.38, -7.83, 0.67], [1.45, -8.2, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [3.05, -5.28, 13.01], [3.05, -5.28, 10.61], [3.13, -5.43, 8.81], [3.32, -5.74, 6.24], [3.51, -6.08, 4.04], [3.8, -6.58, 1.76], [3.97, -6.88, 0.67],
+       [4.16, -7.21, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [4.67, -3.92, 13.01], [4.67, -3.92, 10.61], [4.8, -4.03, 8.81], [5.08, -4.26, 6.24], [5.38, -4.51, 4.04], [5.82, -4.89, 1.76], [6.09, -5.11, 0.67],
+       [6.38, -5.35, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [5.73, -2.09, 13.01], [5.73, -2.09, 10.61], [5.89, -2.14, 8.81], [6.23, -2.27, 6.24], [6.6, -2.4, 4.04], [7.14, -2.6, 1.76], [7.47, -2.72, 0.67], [7.82, -2.85, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "encoder", "style": "large fluted", "cap_color": "#5a5c5e", "body_color": "#121314", "ribs": 18},
+   "material": "plastic with a metal cap",
+   "colour": "#121314 body, #5a5c5e cap",
+   "finish": "satin black; cap of spun metal with fine rings",
+   "detail": [
+    "Bell shape: wide foot, slim waist, upright upper part; the cap with its 45 degree chamfer is bright spun metal.",
+    "18 fine grooves run from the cap down the side and fade out on the foot.",
+    "It stands 4 mm deep in a dish of the cover, so only 12 mm show.",
+    "The same part as on the MPC One (one part number for both); outline and grooves come from the front drawing of that unit, the rings of this unit's plan have the same diameters.",
+    "No pointer line."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "note": "turns without end, feels the finger"},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan with grooves and rings",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "height behind the case",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "four knobs close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "QLINK",
+     "url": "https://cdn.mos.cms.futurecdn.net/phtpdbnKtBNrwC8d6QjbZj.jpg",
+     "shows": "first knob close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-right-web.jpg",
+     "shows": "from the side",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1760/5559/1APT15106213__97786.1712184103.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1APT15106213: Q-Link knob on its own"
+    }
+   ],
+   "build": ["Revolve the profile, split at the rim into black body and metal cap.", "Cut 18 V-shaped grooves.", "Dish and hole in the cover."],
+   "unknown": ["shaft"],
+   "maker_part_no": "1APT15106213",
+   "used_for": ["qlink.1", "qlink.2", "qlink.3", "qlink.4"]
+  },
+  {
+   "id": "master_knob",
+   "name": "Master volume knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "widest at the foot, below the top face"},
+    "h": {"v": 12.51, "c": "drw", "src": "M25", "tol": 0.3, "how": "rear view: 62.02 and a rib up to 62.53 above the desk"},
+    "top_dia": {"v": 10.26, "c": "drw", "src": "M22", "tol": 0.15, "how": "flat top inside the chamfer"}
+   },
+   "dims": {
+    "dish_dia": {"v": 26.36, "c": "drw", "src": "M22", "tol": 0.15, "how": "outer ring of the dish"},
+    "opening_dia": {"v": 20.15, "c": "drw", "src": "M22", "tol": 0.15, "how": "hole; the ring above it is 20.89"},
+    "foot_dia": {"v": 18.0, "c": "drw", "src": "M22", "tol": 0.15, "how": "foot"},
+    "foot_below_top_face": {"v": 3.99, "c": "drw", "src": "M25", "tol": 0.3, "how": "as the Q-Link knobs"},
+    "pointer_w": {"v": 0.9, "c": "photo", "src": "CORNER", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [9.0, -3.99], [8.94, -2.17], [8.82, -1.87], [8.69, -1.69], [8.33, -1.13], [7.98, -0.4], [7.61, 0.67], [7.28, 1.76], [6.99, 2.86], [6.75, 4.04], [6.52, 5.5],
+     [6.42, 6.24], [6.24, 7.7], [6.14, 8.81], [6.07, 10.06], [6.03, 10.68], [5.73, 11.18], [5.08, 12.0]
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [
+       [9.0, -3.99], [8.94, -2.17], [8.82, -1.87], [8.69, -1.69], [8.33, -1.13], [7.98, -0.4], [7.61, 0.67], [7.28, 1.76], [6.99, 2.86], [6.75, 4.04], [6.52, 5.5],
+       [6.42, 6.24], [6.24, 7.7], [6.14, 8.81], [6.07, 10.06]
+      ]
+     },
+     {"rz": [[0, 10.06], [6.07, 10.06], [6.03, 10.68], [5.73, 11.18], [5.08, 12.0]], "colour": "#5a5c5e", "metal": true},
+     {
+      "path": [[6.1, 0.0, 13.01], [6.1, 0.0, 10.61], [6.27, 0.0, 8.81], [6.63, 0.0, 6.24], [7.02, 0.0, 4.04], [7.6, 0.0, 1.76], [7.95, 0.0, 0.67], [8.33, 0.0, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[5.73, 2.09, 13.01], [5.73, 2.09, 10.61], [5.89, 2.14, 8.81], [6.23, 2.27, 6.24], [6.6, 2.4, 4.04], [7.14, 2.6, 1.76], [7.47, 2.72, 0.67], [7.82, 2.85, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[4.67, 3.92, 13.01], [4.67, 3.92, 10.61], [4.8, 4.03, 8.81], [5.08, 4.26, 6.24], [5.38, 4.51, 4.04], [5.82, 4.89, 1.76], [6.09, 5.11, 0.67], [6.38, 5.35, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[3.05, 5.28, 13.01], [3.05, 5.28, 10.61], [3.13, 5.43, 8.81], [3.32, 5.74, 6.24], [3.51, 6.08, 4.04], [3.8, 6.58, 1.76], [3.97, 6.88, 0.67], [4.16, 7.21, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[1.06, 6.0, 13.01], [1.06, 6.0, 10.61], [1.09, 6.17, 8.81], [1.15, 6.53, 6.24], [1.22, 6.91, 4.04], [1.32, 7.49, 1.76], [1.38, 7.83, 0.67], [1.45, 8.2, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-1.06, 6.0, 13.01], [-1.06, 6.0, 10.61], [-1.09, 6.17, 8.81], [-1.15, 6.53, 6.24], [-1.22, 6.91, 4.04], [-1.32, 7.49, 1.76], [-1.38, 7.83, 0.67], [-1.45, 8.2, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-3.05, 5.28, 13.01], [-3.05, 5.28, 10.61], [-3.13, 5.43, 8.81], [-3.32, 5.74, 6.24], [-3.51, 6.08, 4.04], [-3.8, 6.58, 1.76], [-3.97, 6.88, 0.67],
+       [-4.16, 7.21, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-4.67, 3.92, 13.01], [-4.67, 3.92, 10.61], [-4.8, 4.03, 8.81], [-5.08, 4.26, 6.24], [-5.38, 4.51, 4.04], [-5.82, 4.89, 1.76], [-6.09, 5.11, 0.67],
+       [-6.38, 5.35, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.73, 2.09, 13.01], [-5.73, 2.09, 10.61], [-5.89, 2.14, 8.81], [-6.23, 2.27, 6.24], [-6.6, 2.4, 4.04], [-7.14, 2.6, 1.76], [-7.47, 2.72, 0.67], [-7.82, 2.85, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[-6.1, 0.0, 13.01], [-6.1, 0.0, 10.61], [-6.27, 0.0, 8.81], [-6.63, 0.0, 6.24], [-7.02, 0.0, 4.04], [-7.6, 0.0, 1.76], [-7.95, 0.0, 0.67], [-8.33, 0.0, -0.4]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.73, -2.09, 13.01], [-5.73, -2.09, 10.61], [-5.89, -2.14, 8.81], [-6.23, -2.27, 6.24], [-6.6, -2.4, 4.04], [-7.14, -2.6, 1.76], [-7.47, -2.72, 0.67],
+       [-7.82, -2.85, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-4.67, -3.92, 13.01], [-4.67, -3.92, 10.61], [-4.8, -4.03, 8.81], [-5.08, -4.26, 6.24], [-5.38, -4.51, 4.04], [-5.82, -4.89, 1.76], [-6.09, -5.11, 0.67],
+       [-6.38, -5.35, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-3.05, -5.28, 13.01], [-3.05, -5.28, 10.61], [-3.13, -5.43, 8.81], [-3.32, -5.74, 6.24], [-3.51, -6.08, 4.04], [-3.8, -6.58, 1.76], [-3.97, -6.88, 0.67],
+       [-4.16, -7.21, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-1.06, -6.0, 13.01], [-1.06, -6.0, 10.61], [-1.09, -6.17, 8.81], [-1.15, -6.53, 6.24], [-1.22, -6.91, 4.04], [-1.32, -7.49, 1.76], [-1.38, -7.83, 0.67],
+       [-1.45, -8.2, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [1.06, -6.0, 13.01], [1.06, -6.0, 10.61], [1.09, -6.17, 8.81], [1.15, -6.53, 6.24], [1.22, -6.91, 4.04], [1.32, -7.49, 1.76], [1.38, -7.83, 0.67], [1.45, -8.2, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [3.05, -5.28, 13.01], [3.05, -5.28, 10.61], [3.13, -5.43, 8.81], [3.32, -5.74, 6.24], [3.51, -6.08, 4.04], [3.8, -6.58, 1.76], [3.97, -6.88, 0.67],
+       [4.16, -7.21, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [4.67, -3.92, 13.01], [4.67, -3.92, 10.61], [4.8, -4.03, 8.81], [5.08, -4.26, 6.24], [5.38, -4.51, 4.04], [5.82, -4.89, 1.76], [6.09, -5.11, 0.67],
+       [6.38, -5.35, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [5.73, -2.09, 13.01], [5.73, -2.09, 10.61], [5.89, -2.14, 8.81], [6.23, -2.27, 6.24], [6.6, -2.4, 4.04], [7.14, -2.6, 1.76], [7.47, -2.72, 0.67], [7.82, -2.85, -0.4]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {"path": [[0, -1.0, 12.05], [0, -5.1, 12.05], [0, -6.05, 10.7], [0, -6.3, 7.6], [0, -6.8, 4.0], [0, -7.5, 0.8]], "dia": 0.9, "colour": "#eceded"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#5a5c5e", "body_color": "#121314"},
+   "material": "plastic with a metal cap",
+   "colour": "#121314 body, #5a5c5e cap, white pointer",
+   "finish": "satin black; cap of spun metal",
+   "detail": [
+    "Same body, dish and hole as the Q-Link knobs.",
+    "A white line runs from the middle of the cap over its edge down the side to the foot.",
+    "Sold as \"top right controls\" of the MPC X and MPC Live II."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual volume control; no scale is printed"}},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "height, rib of the pointer",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn.mos.cms.futurecdn.net/y4q9XEsrZ7d47JBef59a8j.jpg",
+     "shows": "close up with the white line",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b8104f48-21c3-41bd-87bd-67327b1feb3b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "in place",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2468900738-akai-mpc-live-ii-zo-goed-als-nieuw-met-extra-opslag"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1882/3178/1ATWPT1510624601__09272.1518552146.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1ATWPT1510624601: black knob with a white line"
+    }
+   ],
+   "build": ["Copy qlink_knob.", "White line 0.9 mm wide on the cap and down the side."],
+   "unknown": ["shaft"],
+   "maker_part_no": "1ATWPT1510624601",
+   "used_for": ["master"]
+  },
+  {
+   "id": "data_dial",
+   "name": "Data dial",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 28.24, "c": "drw", "src": "M22", "tol": 0.15, "how": "widest at the foot"},
+    "h": {"v": 17.05, "c": "drw", "src": "M25", "tol": 0.3, "how": "rear view: 67.07 above the desk"},
+    "top_dia": {"v": 21.36, "c": "drw", "src": "M22", "tol": 0.15, "how": "flat top inside the chamfer"}
+   },
+   "dims": {
+    "opening_dia": {"v": 30.9, "c": "drw", "src": "M22", "tol": 0.15, "how": "hole; the ring above it is 31.12"},
+    "dish_dia": {"v": 39.87, "c": "drw", "src": "M22", "tol": 0.15, "how": "outer ring of the dish"},
+    "upper_rim_dia": {"v": 23.92, "c": "drw", "src": "M25", "tol": 0.2, "how": "at 15.3 mm height"},
+    "flute_count": {"v": 15.0, "c": "drw", "src": "M22", "tol": 0, "how": "counted in the plan"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[14.12, 0], [13.05, 3.04], [12.88, 4.11], [12.72, 5.17], [12.58, 6.24], [12.46, 7.31], [12.26, 9.9], [12.06, 11.59], [11.93, 13.59], [11.86, 15.33], [10.59, 17.05]],
+    "base": "top face",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[14.12, 0], [13.05, 3.04], [12.88, 4.11], [12.72, 5.17], [12.58, 6.24], [12.46, 7.31], [12.26, 9.9], [12.06, 11.59], [11.93, 13.59], [11.86, 15.33]]},
+     {"rz": [[0, 15.33], [11.86, 15.33], [10.59, 17.05]], "colour": "#5a5c5e", "metal": true},
+     {"path": [[0.0, 12.51, 18.06], [0.0, 12.51, 15.33], [0.0, 12.75, 11.59], [0.0, 13.21, 7.31], [0.0, 13.74, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [0.0, 13.74, 2.27], "cut": true},
+     {"path": [[5.09, 11.43, 18.06], [5.09, 11.43, 15.33], [5.19, 11.65, 11.59], [5.37, 12.06, 7.31], [5.59, 12.55, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [5.59, 12.55, 2.27], "cut": true},
+     {"path": [[9.3, 8.37, 18.06], [9.3, 8.37, 15.33], [9.48, 8.53, 11.59], [9.81, 8.84, 7.31], [10.21, 9.19, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [10.21, 9.19, 2.27], "cut": true},
+     {"path": [[11.9, 3.87, 18.06], [11.9, 3.87, 15.33], [12.13, 3.94, 11.59], [12.56, 4.08, 7.31], [13.07, 4.25, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [13.07, 4.25, 2.27], "cut": true},
+     {"path": [[12.44, -1.31, 18.06], [12.44, -1.31, 15.33], [12.68, -1.33, 11.59], [13.13, -1.38, 7.31], [13.67, -1.44, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [13.67, -1.44, 2.27], "cut": true},
+     {"path": [[10.83, -6.25, 18.06], [10.83, -6.25, 15.33], [11.05, -6.38, 11.59], [11.44, -6.6, 7.31], [11.9, -6.87, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [11.9, -6.87, 2.27], "cut": true},
+     {"path": [[7.35, -10.12, 18.06], [7.35, -10.12, 15.33], [7.5, -10.32, 11.59], [7.76, -10.68, 7.31], [8.08, -11.12, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [8.08, -11.12, 2.27], "cut": true},
+     {"path": [[2.6, -12.24, 18.06], [2.6, -12.24, 15.33], [2.65, -12.48, 11.59], [2.75, -12.92, 7.31], [2.86, -13.44, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [2.86, -13.44, 2.27], "cut": true},
+     {"path": [[-2.6, -12.24, 18.06], [-2.6, -12.24, 15.33], [-2.65, -12.48, 11.59], [-2.75, -12.92, 7.31], [-2.86, -13.44, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-2.86, -13.44, 2.27], "cut": true},
+     {"path": [[-7.35, -10.12, 18.06], [-7.35, -10.12, 15.33], [-7.5, -10.32, 11.59], [-7.76, -10.68, 7.31], [-8.08, -11.12, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-8.08, -11.12, 2.27], "cut": true},
+     {"path": [[-10.83, -6.26, 18.06], [-10.83, -6.26, 15.33], [-11.05, -6.38, 11.59], [-11.44, -6.6, 7.31], [-11.9, -6.87, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-11.9, -6.87, 2.27], "cut": true},
+     {"path": [[-12.44, -1.31, 18.06], [-12.44, -1.31, 15.33], [-12.68, -1.33, 11.59], [-13.13, -1.38, 7.31], [-13.67, -1.44, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-13.67, -1.44, 2.27], "cut": true},
+     {"path": [[-11.9, 3.87, 18.06], [-11.9, 3.87, 15.33], [-12.13, 3.94, 11.59], [-12.56, 4.08, 7.31], [-13.07, 4.25, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-13.07, 4.25, 2.27], "cut": true},
+     {"path": [[-9.3, 8.37, 18.06], [-9.3, 8.37, 15.33], [-9.48, 8.53, 11.59], [-9.81, 8.84, 7.31], [-10.21, 9.19, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-10.21, 9.19, 2.27], "cut": true},
+     {"path": [[-5.09, 11.43, 18.06], [-5.09, 11.43, 15.33], [-5.19, 11.65, 11.59], [-5.37, 12.06, 7.31], [-5.59, 12.55, 3.66]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-5.59, 12.55, 2.27], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large fluted", "cap_color": "#5a5c5e", "body_color": "#121314", "ribs": 15},
+   "material": "plastic with a metal cap",
+   "colour": "#121314 body, #5a5c5e cap",
+   "finish": "satin black; cap of spun metal with fine rings",
+   "detail": [
+    "15 round finger grooves down the side; the cap with its chamfer is spun metal.",
+    "It stands in a dished ring of the cover.",
+    "The same part as on the MPC One (one part number for both); outline and grooves come from the front drawing of that unit, the rings of this unit's plan have the same diameters. Here it ends 1.1 mm higher above the top face.",
+    "No pointer line."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual push of an encoder"}},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan with grooves and rings",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "side outline above the case",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-right-web.jpg",
+     "shows": "from the side",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "LS6",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2020/05/LS-Image-6-scaled.jpg",
+     "shows": "straight from above",
+     "found_on": "https://djtechtools.com/2020/05/14/akais-new-mpc-live-ii-a-standalone-tool-with-built-in-monitors/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1597/5558/1APT15106214__81604.1793375967.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1APT15106214: data dial; the shop shows a printed copy under this number"
+    }
+   ],
+   "build": ["Revolve the profile, split at the rim into black body and metal cap.", "Cut 15 round grooves.", "Dish and hole in the cover."],
+   "unknown": ["steps per turn"],
+   "maker_part_no": "1APT15106214",
+   "used_for": ["dial"]
+  },
+  {
+   "id": "led_lens",
+   "name": "Q-Link lamp",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "dia": {"v": 3.02, "c": "drw", "src": "M22", "tol": 0.15, "how": "lens"},
+    "h": {"v": 0.1, "c": "photo", "src": "QLINK", "tol": 0.2, "how": "looks level with the top face"}
+   },
+   "dims": {"opening_dia": {"v": 3.23, "c": "drw", "src": "M22", "tol": 0.15, "how": "hole in the cover"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M22",
+    "tol": 0.15,
+    "solids": [{"cyl": [3.02, 1.1], "at": [0, 0, -1.0], "colour": "#8e3038"}],
+    "assumed": ["length of the lens 1.0"]
+   },
+   "look": {"type": "led", "light": "#ff5a2a"},
+   "material": "translucent red plastic",
+   "colour": "#8e3038 off, #ffb000 to #ff3b20 on",
+   "finish": "smooth",
+   "light": {"colour": "#ff5a2a", "where": "whole lens", "note": "the lit one looks yellow-orange with a red rim on the close-up"},
+   "references": [
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "four lamps under the Q-LINK key",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "QLINK",
+     "url": "https://cdn.mos.cms.futurecdn.net/phtpdbnKtBNrwC8d6QjbZj.jpg",
+     "shows": "one lit, three off, close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "in place",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf#page=23",
+     "shows": "what they show"
+    }
+   ],
+   "build": ["Round lens 3.0 mm in a 3.2 mm hole."],
+   "used_for": ["led.qlink_1", "led.qlink_2", "led.qlink_3", "led.qlink_4"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 9,
+   "size": {
+    "dia": {"v": 15.63, "c": "drw", "src": "M25", "tol": 0.15, "how": "round washer"},
+    "protrude": {"v": 7.48, "c": "drw", "src": "M22", "tol": 0.3, "how": "plan, end of the nose + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "washer_dia": {"v": 15.63, "c": "drw", "src": "M25", "tol": 0.15, "how": "round washer on the panel"},
+    "washer_h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "as on the MPC One"},
+    "nut_af": {
+     "v": 13.8,
+     "c": "est",
+     "src": null,
+     "tol": 0.5,
+     "how": "hexagon nut with cut corners and notches as on the MPC One: here the drawing shows its flats 6.3 from the middle at the notches"
+    },
+    "collar_dia": {"v": 11.8, "c": "drw", "src": "M25", "tol": 0.15, "how": "ring between nut and thread"},
+    "thread_dia": {"v": 9.08, "c": "drw", "src": "M25", "tol": 0.2, "how": "ring"},
+    "nose_dia": {"v": 7.36, "c": "drw", "src": "M25", "tol": 0.15, "how": "nose"},
+    "bore_dia": {"v": 6.35, "c": "drw", "src": "M25", "tol": 0.15, "how": "plug hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M22+M25",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [15.63, 1.0], "bevel": 0.2},
+     {
+      "xy": [
+       [6.9, -3.65], [6.9, 3.65], [6.61, 4.15], [0.29, 7.8], [-0.29, 7.8], [-6.61, 4.15], [-6.9, 3.65], [-6.9, -3.65], [-6.61, -4.15], [-0.29, -7.8], [0.29, -7.8],
+       [6.61, -4.15]
+      ],
+      "h": 4.3,
+      "at": [0, 0, 1.0],
+      "within": {"rz": [[7.7, 0.5], [7.7, 3.8], [6.75, 4.75]]}
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [3.62, -6.28, 0],
+      "turn": 30,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [7.25, -0.0, 0],
+      "turn": 90,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [3.62, 6.28, 0],
+      "turn": 150,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [-3.63, 6.28, 0],
+      "turn": 210,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [-7.25, 0.0, 0],
+      "turn": 270,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [-3.63, -6.28, 0],
+      "turn": 330,
+      "cut": true
+     },
+     {"rz": [[5.3, 1.0], [5.3, 6.0], [4.54, 6.4]]},
+     {"rz": [[3.75, 6.0], [3.68, 7.48]]},
+     {"cyl": [6.35, 9.0], "at": [0, 0, -0.5], "cut": true},
+     {"cyl": [6.6, 0.3], "at": [0, 0, 0.3], "colour": "#050505"}
+    ],
+    "assumed": ["thickness of the washer 1.0", "height of nut 5.3 and thread 6.4, scaled from the MPC One", "a dark disc 0.3 mm in front of the panel closes the plug hole"]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex black"},
+   "material": "black plastic, metal contacts inside",
+   "colour": "#141516",
+   "finish": "satin",
+   "detail": [
+    "A round washer lies on the panel, on it the hexagon nut with a notch in every flat, then the thread and a narrower nose.",
+    "Every nut is turned differently.",
+    "The phones jack is drawn 0.66 mm shorter than the others."
+   ],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan behind the edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "nine of them straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/6ce0cc80-2dbe-11eb-9d33-56c61bb51a21.jpg",
+     "shows": "at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "UREAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/91d466a0-951d-4ec1-9b4b-be536339edbf?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Washer, hexagon nut with cut corners and six notches, thread, nose, plug hole."],
+   "used_for": ["rear.phones", "rear.master_l", "rear.master_r", "rear.out_3", "rear.out_4", "rear.out_5", "rear.out_6", "rear.in_l", "rear.in_r"]
+  },
+  {
+   "id": "cv_jack",
+   "name": "3.5 mm CV/gate jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 7.06, "c": "drw", "src": "M25", "tol": 0.15, "how": "outer ring"},
+    "protrude": {
+     "v": 0.0,
+     "c": "est",
+     "src": null,
+     "tol": 0.4,
+     "how": "taken over from the MPC One (packet akai-mpc-one), where it was read on a photo from above; the socket looks the same here"
+    }
+   },
+   "dims": {
+    "hole_dia": {"v": 7.56, "c": "drw", "src": "M25", "tol": 0.15, "how": "hole in the panel"},
+    "ring_inner_dia": {"v": 6.66, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner edge of the ring"},
+    "collar_dia": {"v": 5.14, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner step"},
+    "bore_dia": {"v": 3.63, "c": "drw", "src": "M25", "tol": 0.15, "how": "plug hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [{"rz": [[3.53, -3.0], [3.53, -0.2], [3.33, 0]]}, {"rz": [[1.81, -4.0], [1.81, -0.75], [2.57, 0], [2.6, 0.05]], "cut": true}],
+    "assumed": ["depth of the step 0.75"]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic bush, metal contacts inside",
+   "colour": "#141415",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "four circles",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Hole 7.56 mm, bush 7.06 mm level with the panel, funnel to the plug hole 3.6 mm."],
+   "used_for": ["rear.cv_1_5", "rear.cv_2_6", "rear.cv_3_7", "rear.cv_4_8"]
+  },
+  {
+   "id": "midi_din",
+   "name": "MIDI socket, 5-pin DIN",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.12, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner edge of the metal ring"},
+    "recess": {
+     "v": 1.8,
+     "c": "est",
+     "src": null,
+     "tol": 0.5,
+     "how": "taken over from the MPC One (packet akai-mpc-one), where it was read on a photo from above; the socket looks the same here"
+    }
+   },
+   "dims": {
+    "hole_dia": {"v": 18.15, "c": "drw", "src": "M25", "tol": 0.15, "how": "round hole in the panel"},
+    "insert_dia": {"v": 12.09, "c": "drw", "src": "M25", "tol": 0.15, "how": "black insert"},
+    "key_w": {"v": 2.62, "c": "drw", "src": "M25", "tol": 0.15, "how": "coding notch at the upper side"},
+    "pin_count": {"v": 5.0, "c": "drw", "src": "M25", "tol": 0, "how": "counted"},
+    "pin_circle_dia": {"v": 7.0, "c": "est", "src": null, "tol": 0.2, "how": "as on the MPC One, whose drawing shows it whole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[7.06, -4.0], [8.6, -4.0], [8.6, -1.8], [7.06, -1.8], [7.06, -4.0]], "colour": "#c4c6c9", "metal": true},
+     {"cyl": [12.09, 6.0], "at": [0, 0.06, -8.7], "colour": "#1c1f24"},
+     {"box": [2.62, 3.4, 6.0], "at": [0, -5.0, -8.0], "cut": true},
+     {"cyl": [1.5, 5.0], "at": [3.5, 0.06, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [3.5, 0.06, -7.5], "turn": 120, "cut": true},
+     {"cyl": [1.7, 5.0], "at": [2.47, 2.53, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [2.47, 2.53, -7.5], "turn": 135, "cut": true},
+     {"cyl": [1.7, 5.0], "at": [-0.0, 3.56, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [-0.0, 3.56, -7.5], "turn": 0, "cut": true},
+     {"cyl": [1.7, 5.0], "at": [-2.47, 2.53, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [-2.47, 2.53, -7.5], "turn": 45, "cut": true},
+     {"cyl": [1.5, 5.0], "at": [-3.5, 0.06, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [-3.5, 0.06, -7.5], "turn": 60, "cut": true}
+    ],
+    "assumed": ["depths of ring and insert", "depth of notch and contact holes"]
+   },
+   "look": {"type": "socket", "style": "din"},
+   "material": "bright metal ring, black plastic insert",
+   "colour": "#c4c6c9 metal ring, #1c1f24 insert",
+   "finish": "bright metal round a dull black insert",
+   "detail": ["The coding notch is at the top; the five contacts lie in the lower half."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "four straight on, bright rings",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/91d466a0-951d-4ec1-9b4b-be536339edbf?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Hole 18.15 mm, bright ring behind it, black insert with notch and five contacts."],
+   "standard_part": "din_5_pcb_lumberg_0105_05",
+   "used_for": ["rear.midi_out_b", "rear.midi_out_a", "rear.midi_in_2", "rear.midi_in_1"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.37, "c": "drw", "src": "M25", "tol": 0.15, "how": "metal sleeve"},
+    "protrude": {"v": 7.83, "c": "drw", "src": "M22", "tol": 0.3, "how": "plan, end of the sleeve + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "hole_dia": {"v": 11.6, "c": "drw", "src": "M25", "tol": 0.15, "how": "hole in the panel"},
+    "collar_dia": {"v": 11.09, "c": "drw", "src": "M25", "tol": 0.15, "how": "black collar"},
+    "sleeve_inner_dia": {"v": 7.36, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner edge of the sleeve"},
+    "insert_dia": {"v": 5.95, "c": "drw", "src": "M25", "tol": 0.15, "how": "coloured insert"},
+    "bore_dia": {"v": 3.33, "c": "drw", "src": "M25", "tol": 0.15, "how": "plug hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [11.09, 1.5], "at": [0, 0, -1.0], "colour": "#141415"},
+     {"rz": [[3.68, 0], [4.18, 0], [4.18, 7.4], [4.0, 7.83], [3.68, 7.83], [3.68, 0]], "colour": "#d3a95c", "metal": true},
+     {"rz": [[1.67, 0], [3.68, 0], [3.68, 6.9], [2.98, 7.3], [1.67, 7.3], [1.67, 0]], "colour": "#e4e4e0"},
+     {"cyl": [3.33, 0.2], "at": [0, 0, 1.0], "colour": "#050505"}
+    ],
+    "assumed": ["length of the insert 7.3", "collar stands out 0.5"]
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "gold-coloured metal sleeve, coloured plastic insert",
+   "colour": "#d3a95c sleeve; insert white (left) or #c9202c (right)",
+   "finish": "bright metal",
+   "detail": ["Upper one white (L), lower one red (R)."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rings in the rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "both straight on, gold with white and red",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/6ce0cc80-2dbe-11eb-9d33-56c61bb51a21.jpg",
+     "shows": "at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "UREAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/91d466a0-951d-4ec1-9b4b-be536339edbf?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Black collar in the hole, gold sleeve 8.4 mm wide, coloured insert with a 3.3 mm hole."],
+   "used_for": ["rear.phono_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.37, "c": "drw", "src": "M25", "tol": 0.15, "how": "metal sleeve"},
+    "protrude": {"v": 7.83, "c": "drw", "src": "M22", "tol": 0.3, "how": "plan, end of the sleeve + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "hole_dia": {"v": 11.6, "c": "drw", "src": "M25", "tol": 0.15, "how": "hole in the panel"},
+    "collar_dia": {"v": 11.09, "c": "drw", "src": "M25", "tol": 0.15, "how": "black collar"},
+    "sleeve_inner_dia": {"v": 7.36, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner edge of the sleeve"},
+    "insert_dia": {"v": 5.95, "c": "drw", "src": "M25", "tol": 0.15, "how": "coloured insert"},
+    "bore_dia": {"v": 3.33, "c": "drw", "src": "M25", "tol": 0.15, "how": "plug hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [11.09, 1.5], "at": [0, 0, -1.0], "colour": "#141415"},
+     {"rz": [[3.68, 0], [4.18, 0], [4.18, 7.4], [4.0, 7.83], [3.68, 7.83], [3.68, 0]], "colour": "#d3a95c", "metal": true},
+     {"rz": [[1.67, 0], [3.68, 0], [3.68, 6.9], [2.98, 7.3], [1.67, 7.3], [1.67, 0]], "colour": "#c9202c"},
+     {"cyl": [3.33, 0.2], "at": [0, 0, 1.0], "colour": "#050505"}
+    ],
+    "assumed": ["length of the insert 7.3", "collar stands out 0.5"]
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "gold-coloured metal sleeve, coloured plastic insert",
+   "colour": "#d3a95c sleeve; insert white (left) or #c9202c (right)",
+   "finish": "bright metal",
+   "detail": ["Upper one white (L), lower one red (R)."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rings in the rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "both straight on, gold with white and red",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/6ce0cc80-2dbe-11eb-9d33-56c61bb51a21.jpg",
+     "shows": "at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "UREAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/91d466a0-951d-4ec1-9b4b-be536339edbf?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Black collar in the hole, gold sleeve 8.4 mm wide, coloured insert with a 3.3 mm hole."],
+   "same_as": "rca",
+   "used_for": ["rear.phono_r"]
+  },
+  {
+   "id": "gnd_post",
+   "name": "Ground terminal (thumb screw)",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.08, "c": "drw", "src": "M25", "tol": 0.15, "how": "knurled ring"},
+    "h": {"v": 14.39, "c": "drw", "src": "M22", "tol": 0.3, "how": "plan, end of the screw + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "ring_face_dia": {"v": 8.07, "c": "drw", "src": "M25", "tol": 0.15, "how": "face of the knurled ring"},
+    "neck_dia": {"v": 6.05, "c": "drw", "src": "M25", "tol": 0.15, "how": "post in the middle"},
+    "end_dia": {"v": 5.04, "c": "drw", "src": "M25", "tol": 0.15, "how": "its flat end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[4.0, 0], [4.0, 3.5]], "colour": "#c9b48a", "metal": true},
+     {
+      "xy": [
+       [0.0, 4.3], [0.47, 4.52], [0.89, 4.21], [1.4, 4.32], [1.75, 3.93], [2.27, 3.93], [2.53, 3.48], [3.04, 3.37], [3.2, 2.88], [3.67, 2.67], [3.72, 2.15], [4.15, 1.85],
+       [4.09, 1.33], [4.44, 0.94], [4.28, 0.45], [4.54, 0.0], [4.28, -0.45], [4.44, -0.94], [4.09, -1.33], [4.15, -1.85], [3.72, -2.15], [3.67, -2.67], [3.2, -2.88],
+       [3.04, -3.37], [2.53, -3.48], [2.27, -3.93], [1.75, -3.93], [1.4, -4.32], [0.89, -4.21], [0.47, -4.52], [0.0, -4.3], [-0.47, -4.52], [-0.89, -4.21], [-1.4, -4.32],
+       [-1.75, -3.93], [-2.27, -3.93], [-2.53, -3.48], [-3.04, -3.37], [-3.2, -2.88], [-3.67, -2.67], [-3.72, -2.15], [-4.15, -1.85], [-4.09, -1.33], [-4.44, -0.94],
+       [-4.28, -0.45], [-4.54, -0.0], [-4.28, 0.45], [-4.44, 0.94], [-4.09, 1.33], [-4.15, 1.85], [-3.72, 2.15], [-3.67, 2.67], [-3.2, 2.88], [-3.04, 3.37], [-2.53, 3.48],
+       [-2.27, 3.93], [-1.75, 3.93], [-1.4, 4.32], [-0.89, 4.21], [-0.47, 4.52]
+      ],
+      "h": 6.0,
+      "at": [0, 0, 3.5],
+      "colour": "#c9b48a",
+      "metal": true
+     },
+     {"rz": [[3.03, 9.0], [3.03, 13.9], [2.52, 14.39]], "colour": "#c9b48a", "metal": true}
+    ],
+    "assumed": ["the ring runs from 3.5 to 9.5 mm", "count of the teeth"]
+   },
+   "look": {"type": "screw"},
+   "material": "brass-coloured metal",
+   "colour": "#c9b48a",
+   "finish": "bright, knurled ring",
+   "detail": ["A knurled nut on a round post with a domed, spun end."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "five rings",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan behind the edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/6ce0cc80-2dbe-11eb-9d33-56c61bb51a21.jpg",
+     "shows": "at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    }
+   ],
+   "build": ["Knurled ring 9.1 mm wide, post 6 mm wide with a broken edge."],
+   "unknown": ["where the knurled ring ends along its length"],
+   "used_for": ["rear.gnd"]
+  },
+  {
+   "id": "speaker_switch",
+   "name": "Speaker switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.05, "c": "drw", "src": "M25", "tol": 0.15, "how": "upright slot in the panel"},
+    "hgt": {"v": 9.58, "c": "drw", "src": "M25", "tol": 0.15, "how": "upright slot in the panel"},
+    "protrude": {"v": 3.64, "c": "drw", "src": "M22", "tol": 0.4, "how": "plan, end of the button + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "button_dia": {"v": 6.05, "c": "drw", "src": "M25", "tol": 0.15, "how": "round button"},
+    "travel": {"v": 3.5, "c": "drw", "src": "M25", "tol": 0.3, "how": "slot height less the button"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [-3.52, -1.26], [-3.46, -1.95], [-3.26, -2.61], [-2.93, -3.22], [-2.49, -3.76], [-1.96, -4.2], [-1.35, -4.52], [-0.69, -4.72], [-0.0, -4.79], [0.69, -4.72],
+       [1.35, -4.52], [1.96, -4.2], [2.49, -3.76], [2.93, -3.22], [3.26, -2.61], [3.46, -1.95], [3.52, -1.27], [3.52, 1.27], [3.46, 1.95], [3.26, 2.61], [2.93, 3.22],
+       [2.49, 3.76], [1.96, 4.2], [1.35, 4.52], [0.69, 4.72], [0.0, 4.79], [-0.69, 4.72], [-1.35, 4.52], [-1.96, 4.2], [-2.49, 3.76], [-2.93, 3.22], [-3.26, 2.61],
+       [-3.46, 1.95], [-3.52, 1.27]
+      ],
+      "h": 0.3,
+      "at": [0, 0, -2.3],
+      "colour": "#0b0b0c"
+     },
+     {"cyl": [6.05, 5.5], "at": [0, 1.76, -2.0], "bevel": 0.5, "colour": "#cececc", "metal": true}
+    ],
+    "assumed": ["depth of the slot 2.0"]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "metal-coloured button in a black slot",
+   "colour": "#cececc",
+   "finish": "silver, flat face with a broken edge; ribs show behind it in the slot",
+   "detail": ["A round button that slides up for ON and down for OFF."],
+   "motion": {"kind": "slide", "axis": "z", "travel_mm": {"v": 3.5, "c": "drw", "src": "M25", "tol": 0.3, "how": "slot height less the button"}, "stops": 2},
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "slot and button",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "at OFF, straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/6ce0cc80-2dbe-11eb-9d33-56c61bb51a21.jpg",
+     "shows": "at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "UREAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/91d466a0-951d-4ec1-9b4b-be536339edbf?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Slot with half-round ends, black slider with ribs behind it, button 6 mm."],
+   "unknown": ["depth of the slot"],
+   "used_for": ["rear.speaker"]
+  },
+  {
+   "id": "line_phono_switch",
+   "name": "LINE / PHONO switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.54, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "hgt": {"v": 4.04, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "recess": {"v": 0.3, "c": "photo", "src": "REAR", "tol": 0.5, "how": "the slider looks level with the panel or a little behind it"}
+   },
+   "dims": {
+    "slider_w": {"v": 2.52, "c": "drw", "src": "M25", "tol": 0.15, "how": "slider"},
+    "slider_h": {"v": 3.03, "c": "drw", "src": "M25", "tol": 0.15, "how": "slider"},
+    "travel": {"v": 2.5, "c": "drw", "src": "M25", "tol": 0.3, "how": "opening less the slider"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"box": [5.54, 4.04, 0.3], "at": [0, 0, -2.0], "colour": "#0b0b0c"},
+     {"box": [0.35, 3.03, 1.4], "at": [0.1, 0, -1.7]},
+     {"box": [0.35, 3.03, 1.4], "at": [0.7, 0, -1.7]},
+     {"box": [0.35, 3.03, 1.4], "at": [1.3, 0, -1.7]},
+     {"box": [0.35, 3.03, 1.4], "at": [1.9, 0, -1.7]},
+     {"box": [2.52, 3.03, 1.0], "at": [1.0, 0, -1.7]}
+    ],
+    "assumed": ["depth 1.7"]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#141415",
+   "finish": "satin, fine ribs on the slider",
+   "detail": ["Drawn and photographed at the PHONO side."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.5, "c": "drw", "src": "M25", "tol": 0.3, "how": "opening less the slider"}, "stops": 2},
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "opening and slider",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Opening 5.5 x 4.0 mm, slider 2.5 x 3 mm with fine upright ribs."],
+   "used_for": ["rear.line_phono"]
+  },
+  {
+   "id": "volume_knob",
+   "name": "Record volume knob at the rear",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.6, "c": "drw", "src": "M25", "tol": 0.15, "how": "the grip"},
+    "protrude": {"v": 11.46, "c": "drw", "src": "M22", "tol": 0.3, "how": "plan, face of the knob + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "hole_dia": {"v": 11.6, "c": "drw", "src": "M25", "tol": 0.15, "how": "hole in the panel"},
+    "face_dia": {"v": 8.57, "c": "drw", "src": "M25", "tol": 0.15, "how": "flat face inside the chamfer"},
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white line"},
+    "pointer_len": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "white line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[5.3, 0], [5.2, 10.45], [4.28, 11.46]],
+    "base": "rear panel",
+    "c": "drw",
+    "src": "M22+M25",
+    "tol": 0.4,
+    "solids": [{"rz": [[5.3, 0], [5.2, 10.45], [4.28, 11.46]]}, {"box": [1.3, 3.4, 0.12], "at": [0, -2.8, 11.4], "colour": "#e8e8e8"}],
+    "assumed": ["the pointer stands out 0.06"]
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#121213", "cap_color": "#1b1b1c"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, fine knurl on the side, white pointer line",
+   "detail": ["The same small knob as on the MPC One; it stands 5 mm further out here."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 20, "how": "no scale is printed"}},
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan behind the edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://www.engadget.com/engadget/akai-mpc-live-ii-review-153032772/6ce0cc80-2dbe-11eb-9d33-56c61bb51a21.jpg",
+     "shows": "at a slant",
+     "found_on": "https://www.engadget.com/akai-mpc-live-ii-review-153032772.html"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1438/4892/BART-K00701__26355.1654019547.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part BART-K00701: small knob on its own"
+    }
+   ],
+   "build": ["Revolve the profile.", "Fine straight knurl on the side.", "White pointer line from r 1.5 mm to the rim."],
+   "maker_part_no": "BART-K00701",
+   "used_for": ["rear.rec_vol"]
+  },
+  {
+   "id": "sd_slot",
+   "name": "SD card slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 25.42, "c": "drw", "src": "M25", "tol": 0.15, "how": "slot"},
+    "hgt": {"v": 3.23, "c": "drw", "src": "M25", "tol": 0.15, "how": "slot"},
+    "recess": {"v": 24.0, "c": "est", "src": null, "tol": 6, "how": "depth of a full-size card slot"}
+   },
+   "dims": {
+    "card_stands_out": {"v": 4.15, "c": "drw", "src": "M22", "tol": 0.4, "how": "plan: the drawn card behind the panel + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [{"box": [25.42, 3.23, 0.2], "at": [0, 0, -8.0]}],
+    "assumed": ["a dark sheet 8 mm behind the panel stands for the inside of the slot"]
+   },
+   "look": {"type": "socket", "style": "sd"},
+   "material": "opening in the panel, card guide behind it",
+   "colour": "#050505",
+   "finish": "dark, bright contacts show inside",
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "slot with a card",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "empty slot straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Slot 25.4 x 3.2 mm through the panel, no card in it."],
+   "used_for": ["rear.sd"]
+  },
+  {
+   "id": "usb_a_dual",
+   "name": "Double USB 3.0 type A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.63, "c": "drw", "src": "M25", "tol": 0.15, "how": "outer edge"},
+    "hgt": {"v": 16.76, "c": "drw", "src": "M25", "tol": 0.15, "how": "outer edge"},
+    "recess": {"v": 0.4, "c": "est", "src": null, "tol": 0.5, "how": "its bright edge looks level with the panel on the straight photo"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.56, "c": "drw", "src": "M25", "tol": 0.15, "how": "outer corners"},
+    "mouth_w": {"v": 12.61, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening of one socket"},
+    "mouth_h": {"v": 5.2, "c": "drw", "src": "M25", "tol": 0.4, "how": "opening of one socket"},
+    "port_1_up": {"v": 4.27, "c": "drw", "src": "M25", "tol": 0.3, "how": "middle of the upper opening above the middle"},
+    "port_2_down": {"v": 4.32, "c": "drw", "src": "M25", "tol": 0.3, "how": "middle of the lower opening below the middle"},
+    "web_h": {"v": 3.4, "c": "drw", "src": "M25", "tol": 0.3, "how": "metal web between both"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"box": [15.4, 16.5, 9.0], "r": 1.5, "at": [0, 0, -9.4], "colour": "#ccccc7", "metal": true},
+     {"inset": [[0.6, -1.1], [0, -0.39]], "w": 13.8, "d": 6.2, "r": 0.6, "at": [0, -4.27, 0], "cut": true},
+     {"box": [12.61, 5.0, 8.5], "r": 0.4, "at": [0, -4.27, -8.9], "cut": true},
+     {"box": [10.4, 1.9, 7.6], "at": [0, -5.22, -8.9], "colour": "#2b86c9"},
+     {"box": [12.6, 5.0, 0.2], "at": [0, -4.27, -8.9], "colour": "#1a2f6b"},
+     {"inset": [[0.6, -1.1], [0, -0.39]], "w": 13.8, "d": 6.2, "r": 0.6, "at": [0, 4.32, 0], "cut": true},
+     {"box": [12.61, 5.0, 8.5], "r": 0.4, "at": [0, 4.32, -8.9], "cut": true},
+     {"box": [10.4, 1.9, 7.6], "at": [0, 3.37, -8.9], "colour": "#2b86c9"},
+     {"box": [12.6, 5.0, 0.2], "at": [0, 4.32, -8.9], "colour": "#1a2f6b"}
+    ],
+    "assumed": ["depth of the shell 8.5", "end of the tongues 1.3 behind the panel"]
+   },
+   "look": {"type": "socket", "style": "usb_a blue"},
+   "material": "metal shell, blue plastic tongues",
+   "colour": "#ccccc7 shell, #2b86c9 tongues",
+   "finish": "bright metal",
+   "detail": ["Two sockets in one shell; the blue tongue is in the upper half of each opening.", "The lips are bent outward on all sides."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "both openings",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on, blue inside",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "sold on its own as double USB 3.0 socket"},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/2141/4986/MPC-DUALUSB__28516.1664388758.png?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part MPC-DUALUSB: double USB 3.0 socket (shop number)"
+    }
+   ],
+   "build": ["Shell 15.6 x 16.8 mm, two openings, blue tongues."],
+   "maker_part_no": "MPC-DUALUSB",
+   "used_for": ["rear.usb_a"]
+  },
+  {
+   "id": "usb_b3",
+   "name": "USB 3.0 type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.11, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "hgt": {"v": 13.43, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "recess": {"v": 1.2, "c": "est", "src": null, "tol": 0.8, "how": "its frame lies a little behind the panel on the straight photo"}
+   },
+   "dims": {
+    "frame_w": {"v": 12.1, "c": "drw", "src": "M25", "tol": 0.15, "how": "metal frame"},
+    "frame_h": {"v": 12.6, "c": "drw", "src": "M25", "tol": 0.3, "how": "metal frame"},
+    "lower_mouth_w": {"v": 9.2, "c": "drw", "src": "M25", "tol": 0.4, "how": "wide lower part of the opening"},
+    "upper_mouth_w": {"v": 6.9, "c": "drw", "src": "M25", "tol": 0.3, "how": "narrow upper part of the opening"},
+    "tongue_w": {"v": 6.45, "c": "drw", "src": "M25", "tol": 0.15, "how": "lower blue tongue"},
+    "tongue_h": {"v": 3.71, "c": "drw", "src": "M25", "tol": 0.15, "how": "lower blue tongue"},
+    "upper_tongue_w": {"v": 5.65, "c": "drw", "src": "M25", "tol": 0.15, "how": "upper blue tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"box": [12.1, 12.6, 0.5], "r": 0.5, "at": [0, 0, -1.7], "colour": "#ccccc7", "metal": true},
+     {"box": [12.0, 12.5, 8.0], "r": 0.5, "at": [0, 0, -9.7], "colour": "#2b5fc0"},
+     {"xy": [[-4.6, 5.6], [-4.6, -1.0], [-3.45, -2.4], [-3.45, -5.9], [3.45, -5.9], [3.45, -2.4], [4.6, -1.0], [4.6, 5.6]], "h": 8.5, "at": [0, 0, -9.2], "cut": true},
+     {"box": [6.45, 3.71, 6.5], "r": 0.2, "at": [0, 1.99, -9.2], "colour": "#51b4f0"},
+     {"box": [5.65, 1.9, 6.5], "r": 0.2, "at": [0, -4.6, -9.2], "colour": "#51b4f0"}
+    ],
+    "assumed": ["metal front 0.5 thick", "depth of the mouth 8.0", "height of the upper tongue 1.9"]
+   },
+   "look": {"type": "socket", "style": "usb_b blue"},
+   "material": "metal frame, blue plastic inside",
+   "colour": "#ccccc7 frame, #2b5fc0 inside, #51b4f0 tongues",
+   "finish": "bright metal",
+   "detail": ["Two openings in one: a wide lower part with sloped upper corners and a narrow upper part for the extra contacts."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on, blue inside",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "sold on its own as USB port"},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/2090/4670/USB-PORT-MPC2__65827.1642715680.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part USB-PORT-MPC2: USB type B socket (shop number)"
+    }
+   ],
+   "build": ["Opening 13.1 x 13.4 mm, metal frame, blue insert with two tongues."],
+   "maker_part_no": "USB-PORT-MPC2",
+   "used_for": ["rear.usb_b"]
+  },
+  {
+   "id": "rj45",
+   "name": "Network socket (Link)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.88, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "hgt": {"v": 14.63, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "its frame lies a little behind the panel on the straight photo"}
+   },
+   "dims": {
+    "mouth_w": {"v": 12.04, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening for the plug"},
+    "notch_w": {"v": 6.3, "c": "drw", "src": "M25", "tol": 0.15, "how": "first step of the latch notch"},
+    "notch_end_w": {"v": 4.08, "c": "drw", "src": "M25", "tol": 0.15, "how": "second step of the latch notch"},
+    "lamp_w": {"v": 3.07, "c": "drw", "src": "M25", "tol": 0.15, "how": "lamp in each lower corner"},
+    "lamp_h": {"v": 1.92, "c": "drw", "src": "M25", "tol": 0.15, "how": "lamp in each lower corner"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"box": [15.9, 13.7, 0.4], "r": 0.5, "at": [0, 0, -1.4], "colour": "#c9cbc8", "metal": true},
+     {"box": [13.4, 11.4, 1], "r": 0.3, "at": [0, 0.1, -1.7], "cut": true},
+     {"box": [15.6, 13.4, 8.6], "r": 0.4, "at": [0, 0, -10.0], "colour": "#1a1a1b"},
+     {
+      "xy": [[-6.02, -4.2], [6.02, -4.2], [6.02, 2.6], [3.15, 2.6], [3.15, 4.4], [2.04, 4.4], [2.04, 6.2], [-2.04, 6.2], [-2.04, 4.4], [-3.15, 4.4], [-3.15, 2.6], [-6.02, 2.6]],
+      "h": 9.0,
+      "at": [0, 0, -9.5],
+      "cut": true
+     },
+     {"box": [10.4, 2.6, 3.0], "at": [0, -2.8, -9.6], "colour": "#101011"},
+     {"box": [3.07, 1.92, 0.3], "r": 0.2, "at": [-5.4, 4.6, -1.6], "colour": "#3fae49", "glow": 0.5},
+     {"box": [3.07, 1.92, 0.3], "r": 0.2, "at": [5.4, 4.6, -1.6], "colour": "#d9b23a", "glow": 0.5}
+    ],
+    "assumed": ["frame of the shield 1.2 wide", "depth of the plug opening 8.1"]
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "bright metal shield, black plastic inside",
+   "colour": "#c9cbc8 rim, #1a1a1b inside",
+   "finish": "bright metal rim",
+   "detail": [
+    "Seen from behind, a green lamp sits in the lower left corner and a yellow one in the lower right corner.",
+    "Four small springs of the shield show in the gap above it."
+   ],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on, two lamps",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Housing in the cut-out, plug opening with the latch notch, contacts at the upper side, two lamps."],
+   "standard_part": "rj45_jack_bare",
+   "used_for": ["rear.link"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.48, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "hgt": {"v": 11.5, "c": "drw", "src": "M25", "tol": 0.15, "how": "opening in the panel"},
+    "recess": {
+     "v": 0.9,
+     "c": "est",
+     "src": null,
+     "tol": 0.4,
+     "how": "taken over from the MPC One (packet akai-mpc-one), where it was read on a photo from above; the socket looks the same here"
+    }
+   },
+   "dims": {
+    "housing_w": {"v": 9.08, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner line of the drawing"},
+    "housing_h": {"v": 11.09, "c": "drw", "src": "M25", "tol": 0.15, "how": "inner line of the drawing"},
+    "hole_dia": {"v": 6.35, "c": "drw", "src": "M25", "tol": 0.15, "how": "plug opening"},
+    "pin_dia": {"v": 2.02, "c": "drw", "src": "M25", "tol": 0.15, "how": "centre pin"},
+    "hole_up": {"v": 0.97, "c": "drw", "src": "M25", "tol": 0.15, "how": "middle of the plug opening above the middle of the housing"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "M25", "tol": 0.15, "how": "housing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"box": [9.08, 11.09, 9.0], "r": 0.7, "at": [0, 0, -9.9]},
+     {"cyl": [6.35, 9.5], "at": [0, -0.97, -9.4], "cut": true},
+     {"cyl": [2.02, 7.5], "at": [0, -0.97, -9.4], "bevel": 0.4, "colour": "#c4c6c9", "metal": true}
+    ],
+    "assumed": ["depth of the plug opening 8.5", "end of the pin 1.0 behind the housing"]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#121213",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/", "shows": "sold on its own, AK-MPC-PWRINPT"},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/4429/5738/AK-MPC-PWRINPT__54469.1720548997.png?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part AK-MPC-PWRINPT: power socket (shop number)"
+    }
+   ],
+   "build": ["Opening 9.5 x 11.5 mm, housing 0.9 mm behind its face, round opening 6.35 mm with a pin of 2 mm."],
+   "maker_part_no": "AK-MPC-PWRINPT",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.33, "c": "drw", "src": "M25", "tol": 0.15, "how": "at the panel"},
+    "protrude": {"v": 5.31, "c": "drw", "src": "M22", "tol": 0.3, "how": "plan, face of the button + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {
+    "hole_dia": {"v": 10.49, "c": "drw", "src": "M25", "tol": 0.15, "how": "hole in the panel"},
+    "end_dia": {"v": 9.09, "c": "drw", "src": "M25", "tol": 0.15, "how": "just before the edge"},
+    "face_dia": {"v": 8.07, "c": "drw", "src": "M25", "tol": 0.15, "how": "flat face"},
+    "icon_w": {"v": 4.83, "c": "drw", "src": "M25", "tol": 0.15, "how": "power sign on the face"},
+    "icon_line_w": {"v": 0.51, "c": "drw", "src": "M25", "tol": 0.15, "how": "lines of the sign"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.67, 0], [4.55, 4.8], [4.04, 5.31]],
+    "base": "rear panel",
+    "c": "drw",
+    "src": "M22+M25",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[4.67, 0], [4.55, 4.8], [4.04, 5.31]], "colour": "#dadfe3"},
+     {
+      "path": [
+       [1.17, -1.86, 5.16], [1.57, -1.53, 5.16], [1.88, -1.1, 5.16], [2.08, -0.62, 5.16], [2.15, -0.1, 5.16], [2.09, 0.42, 5.16], [1.92, 0.92, 5.16], [1.62, 1.35, 5.16],
+       [1.23, 1.7, 5.16], [0.77, 1.95, 5.16], [0.26, 2.07, 5.16], [-0.26, 2.07, 5.16], [-0.77, 1.95, 5.16], [-1.23, 1.7, 5.16], [-1.62, 1.35, 5.16], [-1.92, 0.92, 5.16],
+       [-2.09, 0.42, 5.16], [-2.15, -0.1, 5.16], [-2.08, -0.62, 5.16], [-1.88, -1.1, 5.16], [-1.57, -1.53, 5.16], [-1.17, -1.86, 5.16]
+      ],
+      "dia": 0.5,
+      "colour": "#aeb3b8"
+     },
+     {"path": [[0, -2.6, 5.16], [0, -0.42, 5.16]], "dia": 0.5, "colour": "#aeb3b8"}
+    ],
+    "assumed": ["the power sign stands out 0.1"]
+   },
+   "look": {"type": "button", "style": "round_icon", "cap_color": "#dadfe3", "cap_icon": "power", "body_color": "#c9cbce"},
+   "material": "plastic",
+   "colour": "#dadfe3",
+   "finish": "light silver-grey, the power sign is a fine relief",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "usual push switch"}},
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/519/5580/1APT1510611001__94155.1689608160.png?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-live-ii-mk2-stuff/",
+     "shows": "spare part 1APT1510611001: power button on its own"
+    }
+   ],
+   "build": ["Revolve the profile.", "Power sign 4.8 mm wide on the face."],
+   "maker_part_no": "1APT1510611001",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Strain relief for the power cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.18, "c": "drw", "src": "M25", "tol": 0.15, "how": "rear view"},
+    "hgt": {"v": 18.51, "c": "drw", "src": "M25", "tol": 0.15, "how": "rear view"},
+    "protrude": {"v": 4.99, "c": "est", "src": null, "tol": 0.6, "how": "the same clamp as on the MPC One, whose plan shows it"}
+   },
+   "dims": {
+    "top_r": {"v": 4.59, "c": "drw", "src": "M25", "tol": 0.15, "how": "the upper end is a half circle"},
+    "block_h": {"v": 5.22, "c": "drw", "src": "M25", "tol": 0.15, "how": "height of the thick lower end"},
+    "plate_h": {"v": 1.89, "c": "est", "src": null, "tol": 0.4, "how": "as on the MPC One"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[9.26, 0], [9.26, 4.99], [4.04, 4.99], [4.04, 2.75], [3.04, 1.89], [-10, 1.89], [-10, 0]],
+      "d": 12,
+      "turn": 90,
+      "within": {
+       "xy": [
+        [-4.59, 10.2], [-4.59, -4.66], [-4.43, -5.85], [-3.98, -6.96], [-3.25, -7.91], [-2.3, -8.64], [-1.19, -9.09], [-0.0, -9.25], [1.19, -9.09], [2.29, -8.64],
+        [3.25, -7.91], [3.98, -6.96], [4.43, -5.85], [4.59, -4.66], [4.59, 10.2]
+       ],
+       "h": 8,
+       "at": [0, 0, -1]
+      }
+     }
+    ],
+    "assumed": ["all depths are those of the MPC One"]
+   },
+   "look": {"type": "other"},
+   "material": "plastic or painted metal",
+   "colour": "#141415",
+   "finish": "black, half gloss, a bright glint on the block",
+   "detail": ["Upright plate with a half-round upper end; its lower end is a block. The thumb screw goes through the plate and holds the cable."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Pull the section 9.2 mm wide and round its upper end.", "Hole for clamp_screw."],
+   "unknown": ["form of its rear side"],
+   "used_for": ["rear.clamp"]
+  },
+  {
+   "id": "clamp_screw",
+   "name": "Thumb screw of the clamp",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.06, "c": "drw", "src": "M22", "tol": 0.15, "how": "plan, knurled head"},
+    "h": {"v": 9.95, "c": "drw", "src": "M22", "tol": 0.5, "how": "plan, face of the head + the 1.94 mm screw heads of the rear panel end at y 0.33"}
+   },
+   "dims": {"face_dia": {"v": 7.06, "c": "drw", "src": "M25", "tol": 0.15, "how": "flat face"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.5, 1.89], [3.5, 3.89], [4.03, 3.89], [4.03, 9.45], [3.53, 9.95]],
+    "base": "rear panel; the neck starts on the plate of the clamp",
+    "c": "drw",
+    "src": "M22",
+    "tol": 0.4,
+    "solids": [{"cyl": [7.0, 2.2], "at": [0, 0, 1.79], "colour": "#c9c3b7", "metal": true}, {"rz": [[4.03, 3.89], [4.03, 9.45], [3.53, 9.95]], "colour": "#c9c3b7", "metal": true}]
+   },
+   "look": {"type": "screw"},
+   "material": "metal",
+   "colour": "#c9c3b7",
+   "finish": "bright, spun face, knurled side",
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "M22",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 22
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "bright screw straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Revolve the profile, fine straight teeth on the head.", "It stands on the clamp."],
+   "used_for": ["rear.clamp_screw"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.0, "c": "drw", "src": "M25", "tol": 0.15, "how": "edge of the pocket"},
+    "hgt": {"v": 12.02, "c": "drw", "src": "M25", "tol": 0.15, "how": "edge of the pocket"},
+    "recess": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "taken over from the MPC One, read there on a photo from above"}
+   },
+   "dims": {
+    "slot_w": {"v": 3.03, "c": "drw", "src": "M25", "tol": 0.15, "how": "the slot stands upright"},
+    "slot_h": {"v": 7.0, "c": "est", "src": null, "tol": 0.3, "how": "standard slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M25",
+    "tol": 0.2,
+    "solids": [
+     {"box": [10.0, 14.0, 1.4], "r": 1, "at": [0, 0, -3.2]},
+     {
+      "xy": [
+       [-1.51, -1.98], [-1.49, -2.28], [-1.4, -2.56], [-1.26, -2.83], [-1.07, -3.06], [-0.84, -3.24], [-0.58, -3.38], [-0.3, -3.47], [-0.0, -3.5], [0.3, -3.47],
+       [0.58, -3.38], [0.84, -3.24], [1.07, -3.06], [1.26, -2.83], [1.4, -2.56], [1.49, -2.28], [1.51, -1.99], [1.51, 1.99], [1.49, 2.28], [1.4, 2.56], [1.26, 2.83],
+       [1.07, 3.06], [0.84, 3.24], [0.58, 3.38], [0.3, 3.47], [0.0, 3.5], [-0.3, 3.47], [-0.58, 3.38], [-0.84, 3.24], [-1.07, 3.06], [-1.26, 2.83], [-1.4, 2.56],
+       [-1.49, 2.28], [-1.51, 1.99]
+      ],
+      "h": 3.0,
+      "at": [0, 0, -4.0],
+      "cut": true
+     }
+    ],
+    "assumed": ["depth of the pocket 1.8"]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "the sheet itself, pressed in (est)",
+   "colour": "#1a1a1b",
+   "finish": "satin black as the panel",
+   "detail": ["A pocket with half-round ends and a soft edge; the upright slot is cut in its floor."],
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "nested outlines",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Pocket 8 x 12 mm, 1.8 mm deep, slot 3 x 7 mm in its floor."],
+   "standard_part": "kensington_slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "rear_vent",
+   "name": "Vent field in the rear panel",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 92.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "field from end to end; drawn 93.2"},
+    "hgt": {"v": 12.97, "c": "drw", "src": "M25", "tol": 0.15, "how": "field from the lowest to the highest hole"},
+    "recess": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "cut through the sheet"}
+   },
+   "dims": {
+    "hole_dia": {"v": 2.42, "c": "drw", "src": "M25", "tol": 0.15, "how": "round hole"},
+    "hole_pitch": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.03, "how": "along x, fitted on 88 holes; drawn 4.034"},
+    "row_pitch": {"v": 3.52, "c": "drw", "src": "M25", "tol": 0.15, "how": "upward; each row lies 2.0 mm further to the right end seen from behind"},
+    "hole_count": {"v": 88.0, "c": "drw", "src": "M25", "tol": 0, "how": "four rows of 22"}
+   },
+   "profile": {
+    "kind": "openings",
+    "what": "middle of each hole as x, z (above the desk)",
+    "holes": [
+     [28.55, 31.4], [32.55, 31.4], [36.54, 31.4], [40.53, 31.4], [44.53, 31.4], [48.53, 31.4], [52.52, 31.4], [56.52, 31.4], [60.51, 31.4], [64.5, 31.4], [68.5, 31.4],
+     [72.5, 31.4], [76.49, 31.4], [80.48, 31.4], [84.48, 31.4], [88.48, 31.4], [92.47, 31.4], [96.47, 31.4], [100.46, 31.4], [104.45, 31.4], [108.45, 31.4], [112.44, 31.4],
+     [26.55, 34.9], [30.55, 34.9], [34.54, 34.9], [38.53, 34.9], [42.53, 34.9], [46.53, 34.9], [50.52, 34.9], [54.52, 34.9], [58.51, 34.9], [62.5, 34.9], [66.5, 34.9],
+     [70.5, 34.9], [74.49, 34.9], [78.48, 34.9], [82.48, 34.9], [86.48, 34.9], [90.47, 34.9], [94.47, 34.9], [98.46, 34.9], [102.45, 34.9], [106.45, 34.9], [110.44, 34.9],
+     [24.55, 38.4], [28.55, 38.4], [32.54, 38.4], [36.53, 38.4], [40.53, 38.4], [44.53, 38.4], [48.52, 38.4], [52.52, 38.4], [56.51, 38.4], [60.5, 38.4], [64.5, 38.4],
+     [68.5, 38.4], [72.49, 38.4], [76.48, 38.4], [80.48, 38.4], [84.48, 38.4], [88.47, 38.4], [92.47, 38.4], [96.46, 38.4], [100.45, 38.4], [104.45, 38.4], [108.44, 38.4],
+     [22.55, 41.95], [26.55, 41.95], [30.54, 41.95], [34.53, 41.95], [38.53, 41.95], [42.53, 41.95], [46.52, 41.95], [50.52, 41.95], [54.51, 41.95], [58.5, 41.95],
+     [62.5, 41.95], [66.5, 41.95], [70.49, 41.95], [74.48, 41.95], [78.48, 41.95], [82.48, 41.95], [86.47, 41.95], [90.47, 41.95], [94.46, 41.95], [98.45, 41.95],
+     [102.45, 41.95], [106.44, 41.95]
+    ],
+    "c": "photo",
+    "src": "REAR+M25",
+    "tol": 0.3,
+    "solids": [{"box": [92.3, 12.97, 0.2], "at": [0, 0, -1.6]}],
+    "assumed": ["a dark sheet 0.2 mm behind the panel stands for what is seen in the holes"]
+   },
+   "look": {"type": "vent", "style": "round holes"},
+   "material": "opening in the sheet",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "M25",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "four rows",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 25
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/KGATxJwX9oFEh4LBr47Tji.jpg",
+     "shows": "straight on",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5e01865a-660d-436b-b8ab-ec7e749a0e78?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/verzamelen/spaarpotten/m2479571097-akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-rear-web_2.jpg",
+     "shows": "straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    }
+   ],
+   "build": ["Cut a 2.42 mm hole at every point of profile.holes."],
+   "used_for": ["rear.vent"]
+  },
+  {
+   "id": "side_grille",
+   "name": "Side wall with slanted channels, left",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 241.1, "c": "photo", "src": "LEFT", "tol": 0.8, "how": "window inside the flat frame, along the depth"},
+    "hgt": {"v": 40.65, "c": "photo", "src": "LEFT", "tol": 0.8, "how": "window inside the flat frame, upward"},
+    "recess": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "floor of the channels behind the flat frame, as measured on the MPC One, whose wall has the same design"}
+   },
+   "dims": {
+    "window_y0": {"v": 2.8, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "inner edge of the frame at the rear"},
+    "window_y1": {"v": 243.9, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "inner edge of the frame at the front"},
+    "window_z0": {"v": 6.25, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "lower inner edge above the desk"},
+    "window_z1": {"v": 46.9, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "upper inner edge above the desk"},
+    "slant_deg": {"v": 30.1, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "from upright; the upper end lies further to the rear; fitted on 374 holes"},
+    "channel_pitch": {"v": 22.56, "c": "photo", "src": "LEFT", "tol": 0.1, "how": "along the depth, fitted on 374 holes"},
+    "channel_w": {"v": 14.0, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "along the depth, at the face of the bars"},
+    "floor_w": {"v": 10.0, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "along the depth, flat floor"},
+    "hole_dia": {"v": 1.7, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "at half contrast"},
+    "hole_pitch": {"v": 2.93, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "three holes side by side, along the depth"},
+    "row_pitch": {"v": 2.65, "c": "photo", "src": "LEFT", "tol": 0.06, "how": "upward; the render is 2 % taller than the drawing, taken out"},
+    "row_1_z": {"v": 8.11, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "lowest row above the desk"},
+    "hole_count": {"v": 449.0, "c": "photo", "src": "LEFT", "tol": 8, "how": "whole holes of the pattern"},
+    "blank_z0": {"v": 19.5, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "lower edge of the blank field"},
+    "blank_z1": {"v": 33.3, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "upper edge of the blank field"},
+    "bars_below_frame": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "as on the MPC One"},
+    "floor_below_bars": {"v": 0.9, "c": "est", "src": null, "tol": 0.3, "how": "as on the MPC One"}
+   },
+   "profile": {
+    "kind": "openings",
+    "what": "left side wall: y from the rear end of the unit, z above the desk; the right one is its mirror image with the same y and z",
+    "frame": {"window": [[2.8, 6.25], [243.9, 6.25], [243.9, 46.9], [2.8, 46.9]]},
+    "channels": {
+     "channel_1": [[4.01, 6.25], [18.01, 6.25], [2.8, 32.46], [2.8, 8.33]],
+     "channel_2": [[26.57, 6.25], [40.57, 6.25], [16.98, 46.9], [2.98, 46.9]],
+     "channel_3": [[49.13, 6.25], [63.13, 6.25], [39.54, 46.9], [25.54, 46.9]],
+     "channel_4": [[71.69, 6.25], [85.69, 6.25], [62.1, 46.9], [48.1, 46.9]],
+     "channel_5": [[94.25, 6.25], [108.25, 6.25], [84.66, 46.9], [70.66, 46.9]],
+     "channel_6_low": [[116.81, 6.25], [130.81, 6.25], [123.12, 19.5], [109.12, 19.5]],
+     "channel_6_high": [[101.11, 33.3], [115.11, 33.3], [107.22, 46.9], [93.22, 46.9]],
+     "channel_7_low": [[139.37, 6.25], [153.37, 6.25], [145.68, 19.5], [131.68, 19.5]],
+     "channel_7_high": [[123.67, 33.3], [137.67, 33.3], [129.78, 46.9], [115.78, 46.9]],
+     "channel_8": [[161.93, 6.25], [175.93, 6.25], [152.34, 46.9], [138.34, 46.9]],
+     "channel_9": [[184.49, 6.25], [198.49, 6.25], [174.9, 46.9], [160.9, 46.9]],
+     "channel_10": [[207.05, 6.25], [221.05, 6.25], [197.46, 46.9], [183.46, 46.9]],
+     "channel_11": [[229.61, 6.25], [243.61, 6.25], [220.02, 46.9], [206.02, 46.9]],
+     "channel_12": [[243.9, 44.63], [242.58, 46.9], [228.58, 46.9], [243.9, 20.5]]
+    },
+    "holes": {
+     "row_1": [
+      [7.0, 8.11], [9.93, 8.11], [12.86, 8.11], [29.56, 8.11], [32.49, 8.11], [35.42, 8.11], [52.12, 8.11], [55.05, 8.11], [57.98, 8.11], [74.68, 8.11], [77.61, 8.11],
+      [80.54, 8.11], [97.24, 8.11], [100.17, 8.11], [103.1, 8.11], [119.8, 8.11], [122.73, 8.11], [125.66, 8.11], [142.36, 8.11], [145.29, 8.11], [148.22, 8.11],
+      [164.92, 8.11], [167.85, 8.11], [170.78, 8.11], [187.48, 8.11], [190.41, 8.11], [193.34, 8.11], [210.04, 8.11], [212.97, 8.11], [215.9, 8.11], [232.6, 8.11],
+      [235.53, 8.11], [238.46, 8.11]
+     ],
+     "row_2": [
+      [5.46, 10.76], [8.39, 10.76], [11.32, 10.76], [28.02, 10.76], [30.95, 10.76], [33.88, 10.76], [50.58, 10.76], [53.51, 10.76], [56.44, 10.76], [73.14, 10.76],
+      [76.07, 10.76], [79.0, 10.76], [95.7, 10.76], [98.63, 10.76], [101.56, 10.76], [118.26, 10.76], [121.19, 10.76], [124.12, 10.76], [140.82, 10.76], [143.75, 10.76],
+      [146.68, 10.76], [163.38, 10.76], [166.31, 10.76], [169.24, 10.76], [185.94, 10.76], [188.87, 10.76], [191.8, 10.76], [208.5, 10.76], [211.43, 10.76], [214.36, 10.76],
+      [231.06, 10.76], [233.99, 10.76], [236.92, 10.76]
+     ],
+     "row_3": [
+      [3.92, 13.41], [6.85, 13.41], [9.78, 13.41], [26.48, 13.41], [29.41, 13.41], [32.34, 13.41], [49.04, 13.41], [51.97, 13.41], [54.9, 13.41], [71.6, 13.41],
+      [74.53, 13.41], [77.46, 13.41], [94.16, 13.41], [97.09, 13.41], [100.02, 13.41], [116.72, 13.41], [119.65, 13.41], [122.58, 13.41], [139.28, 13.41], [142.21, 13.41],
+      [145.14, 13.41], [161.84, 13.41], [164.77, 13.41], [167.7, 13.41], [184.4, 13.41], [187.33, 13.41], [190.26, 13.41], [206.96, 13.41], [209.89, 13.41], [212.82, 13.41],
+      [229.52, 13.41], [232.45, 13.41], [235.38, 13.41]
+     ],
+     "row_4": [
+      [5.31, 16.07], [8.24, 16.07], [24.94, 16.07], [27.87, 16.07], [30.8, 16.07], [47.5, 16.07], [50.43, 16.07], [53.36, 16.07], [70.06, 16.07], [72.99, 16.07],
+      [75.92, 16.07], [92.62, 16.07], [95.55, 16.07], [98.48, 16.07], [115.18, 16.07], [118.11, 16.07], [121.04, 16.07], [137.74, 16.07], [140.67, 16.07], [143.6, 16.07],
+      [160.3, 16.07], [163.23, 16.07], [166.16, 16.07], [182.86, 16.07], [185.79, 16.07], [188.72, 16.07], [205.42, 16.07], [208.35, 16.07], [211.28, 16.07], [227.98, 16.07],
+      [230.91, 16.07], [233.84, 16.07]
+     ],
+     "row_5": [
+      [3.78, 18.72], [6.7, 18.72], [23.41, 18.72], [26.34, 18.72], [29.26, 18.72], [45.97, 18.72], [48.9, 18.72], [51.82, 18.72], [68.53, 18.72], [71.46, 18.72],
+      [74.38, 18.72], [91.09, 18.72], [94.02, 18.72], [96.94, 18.72], [113.65, 18.72], [116.58, 18.72], [119.5, 18.72], [136.21, 18.72], [139.14, 18.72], [142.06, 18.72],
+      [158.77, 18.72], [161.7, 18.72], [164.62, 18.72], [181.33, 18.72], [184.26, 18.72], [187.18, 18.72], [203.89, 18.72], [206.82, 18.72], [209.74, 18.72], [226.45, 18.72],
+      [229.38, 18.72], [232.3, 18.72]
+     ],
+     "row_6": [
+      [5.17, 21.37], [21.87, 21.37], [24.8, 21.37], [27.73, 21.37], [44.43, 21.37], [47.36, 21.37], [50.29, 21.37], [66.99, 21.37], [69.92, 21.37], [72.85, 21.37],
+      [89.55, 21.37], [92.48, 21.37], [95.41, 21.37], [157.23, 21.37], [160.16, 21.37], [163.09, 21.37], [179.79, 21.37], [182.72, 21.37], [185.65, 21.37], [202.35, 21.37],
+      [205.28, 21.37], [208.21, 21.37], [224.91, 21.37], [227.84, 21.37], [230.77, 21.37]
+     ],
+     "row_7": [
+      [20.33, 24.02], [23.26, 24.02], [26.19, 24.02], [42.89, 24.02], [45.82, 24.02], [48.75, 24.02], [65.45, 24.02], [68.38, 24.02], [71.31, 24.02], [88.01, 24.02],
+      [90.94, 24.02], [93.87, 24.02], [155.69, 24.02], [158.62, 24.02], [161.55, 24.02], [178.25, 24.02], [181.18, 24.02], [184.11, 24.02], [200.81, 24.02], [203.74, 24.02],
+      [206.67, 24.02], [223.37, 24.02], [226.3, 24.02], [229.23, 24.02]
+     ],
+     "row_8": [
+      [18.79, 26.67], [21.72, 26.67], [24.65, 26.67], [41.35, 26.67], [44.28, 26.67], [47.21, 26.67], [63.91, 26.67], [66.84, 26.67], [69.77, 26.67], [86.47, 26.67],
+      [89.4, 26.67], [92.33, 26.67], [154.15, 26.67], [157.08, 26.67], [160.01, 26.67], [176.71, 26.67], [179.64, 26.67], [182.57, 26.67], [199.27, 26.67], [202.2, 26.67],
+      [205.13, 26.67], [221.83, 26.67], [224.76, 26.67], [227.69, 26.67]
+     ],
+     "row_9": [
+      [17.25, 29.33], [20.18, 29.33], [23.11, 29.33], [39.81, 29.33], [42.74, 29.33], [45.67, 29.33], [62.37, 29.33], [65.3, 29.33], [68.23, 29.33], [84.93, 29.33],
+      [87.86, 29.33], [90.79, 29.33], [152.61, 29.33], [155.54, 29.33], [158.47, 29.33], [175.17, 29.33], [178.1, 29.33], [181.03, 29.33], [197.73, 29.33], [200.66, 29.33],
+      [203.59, 29.33], [220.29, 29.33], [223.22, 29.33], [226.15, 29.33], [242.85, 29.33]
+     ],
+     "row_10": [
+      [15.71, 31.98], [18.64, 31.98], [21.57, 31.98], [38.27, 31.98], [41.2, 31.98], [44.13, 31.98], [60.83, 31.98], [63.76, 31.98], [66.69, 31.98], [83.39, 31.98],
+      [86.32, 31.98], [89.25, 31.98], [151.07, 31.98], [154.0, 31.98], [156.93, 31.98], [173.63, 31.98], [176.56, 31.98], [179.49, 31.98], [196.19, 31.98], [199.12, 31.98],
+      [202.05, 31.98], [218.75, 31.98], [221.68, 31.98], [224.61, 31.98], [241.31, 31.98]
+     ],
+     "row_11": [
+      [14.17, 34.63], [17.1, 34.63], [20.03, 34.63], [36.73, 34.63], [39.66, 34.63], [42.59, 34.63], [59.29, 34.63], [62.22, 34.63], [65.15, 34.63], [81.85, 34.63],
+      [84.78, 34.63], [87.71, 34.63], [104.41, 34.63], [107.34, 34.63], [110.27, 34.63], [126.97, 34.63], [129.9, 34.63], [132.83, 34.63], [149.53, 34.63], [152.46, 34.63],
+      [155.39, 34.63], [172.09, 34.63], [175.02, 34.63], [177.95, 34.63], [194.65, 34.63], [197.58, 34.63], [200.51, 34.63], [217.21, 34.63], [220.14, 34.63],
+      [223.07, 34.63], [239.77, 34.63], [242.7, 34.63]
+     ],
+     "row_12": [
+      [12.64, 37.28], [15.56, 37.28], [18.49, 37.28], [35.2, 37.28], [38.12, 37.28], [41.05, 37.28], [57.76, 37.28], [60.68, 37.28], [63.61, 37.28], [80.32, 37.28],
+      [83.24, 37.28], [86.17, 37.28], [102.88, 37.28], [105.8, 37.28], [108.73, 37.28], [125.44, 37.28], [128.36, 37.28], [131.29, 37.28], [148.0, 37.28], [150.92, 37.28],
+      [153.85, 37.28], [170.56, 37.28], [173.48, 37.28], [176.41, 37.28], [193.12, 37.28], [196.04, 37.28], [198.97, 37.28], [215.68, 37.28], [218.6, 37.28], [221.53, 37.28],
+      [238.24, 37.28], [241.16, 37.28]
+     ],
+     "row_13": [
+      [11.1, 39.93], [14.03, 39.93], [16.95, 39.93], [33.66, 39.93], [36.59, 39.93], [39.51, 39.93], [56.22, 39.93], [59.15, 39.93], [62.07, 39.93], [78.78, 39.93],
+      [81.71, 39.93], [84.63, 39.93], [101.34, 39.93], [104.27, 39.93], [107.19, 39.93], [123.9, 39.93], [126.83, 39.93], [129.75, 39.93], [146.46, 39.93], [149.39, 39.93],
+      [152.31, 39.93], [169.02, 39.93], [171.95, 39.93], [174.87, 39.93], [191.58, 39.93], [194.51, 39.93], [197.43, 39.93], [214.14, 39.93], [217.07, 39.93],
+      [219.99, 39.93], [236.7, 39.93], [239.63, 39.93], [242.55, 39.93]
+     ],
+     "row_14": [
+      [9.56, 42.59], [12.49, 42.59], [15.42, 42.59], [32.12, 42.59], [35.05, 42.59], [37.98, 42.59], [54.68, 42.59], [57.61, 42.59], [60.54, 42.59], [77.24, 42.59],
+      [80.17, 42.59], [83.1, 42.59], [99.8, 42.59], [102.73, 42.59], [105.66, 42.59], [122.36, 42.59], [125.29, 42.59], [128.22, 42.59], [144.92, 42.59], [147.85, 42.59],
+      [150.78, 42.59], [167.48, 42.59], [170.41, 42.59], [173.34, 42.59], [190.04, 42.59], [192.97, 42.59], [195.9, 42.59], [212.6, 42.59], [215.53, 42.59], [218.46, 42.59],
+      [235.16, 42.59], [238.09, 42.59], [241.02, 42.59]
+     ],
+     "row_15": [
+      [8.02, 45.24], [10.95, 45.24], [13.88, 45.24], [30.58, 45.24], [33.51, 45.24], [36.44, 45.24], [53.14, 45.24], [56.07, 45.24], [59.0, 45.24], [75.7, 45.24],
+      [78.63, 45.24], [81.56, 45.24], [98.26, 45.24], [101.19, 45.24], [104.12, 45.24], [120.82, 45.24], [123.75, 45.24], [126.68, 45.24], [143.38, 45.24], [146.31, 45.24],
+      [149.24, 45.24], [165.94, 45.24], [168.87, 45.24], [171.8, 45.24], [188.5, 45.24], [191.43, 45.24], [194.36, 45.24], [211.06, 45.24], [213.99, 45.24], [216.92, 45.24],
+      [233.62, 45.24], [236.55, 45.24], [239.48, 45.24]
+     ]
+    },
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.4,
+    "solids": [
+     {"box": [241.1, 40.65, 0.6], "at": [0, 0, -1.5]},
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-135.41, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-112.85, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-90.29, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-67.73, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-45.17, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-22.61, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-0.05, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [22.51, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [45.07, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [67.63, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [90.19, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [112.75, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [135.31, 0, -0.9],
+      "turn": -30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {"xy": [[-14.23, 7.07], [22.33, 7.07], [14.32, -6.72], [-22.24, -6.72]], "h": 1.2, "at": [0, 0, -1.21]}
+    ],
+    "how": "the holes are not in the bodies: cut one of hole_dia at every point of profile.holes. The flat frame round the window is a part of cover_walls",
+    "assumed": ["0.6 mm of material under the floors", "depths 0.5 and 0.9 from the MPC One"]
+   },
+   "look": {"type": "grille", "style": "slanted bars with holes"},
+   "material": "plastic (est: no source names it)",
+   "colour": "#1f2023",
+   "finish": "satin black as the cover",
+   "detail": [
+    "A flat frame about 3 mm wide runs all round.",
+    "Inside it 12 channels slant by 30 degrees, the first and the last are cut by the frame; flat bars lie between them, with sloped sides down to the flat floors.",
+    "Each floor carries small round holes, three side by side in 15 rows.",
+    "Channels 6 and 7, counted from the rear, stop at a blank field from 19.5 to 33.3 mm above the desk; it carries the maker emblem in relief, which stays blank here.",
+    "The same design as on the MPC One, with other numbers."
+   ],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-left-web.jpg",
+     "shows": "left side straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-right-web.jpg",
+     "shows": "right side straight on: the mirror image",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "right wall close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn.mos.cms.futurecdn.net/y4q9XEsrZ7d47JBef59a8j.jpg",
+     "shows": "left wall close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RETRO2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9c6c3067-3876-4231-bcdc-2bc689c10afd?rule=ecg_mp_eps$_87.jpg",
+     "shows": "right wall of a used Retro unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/synthesizers/m2462185155-akai-mpc-live-2-retro-goed-onderhouden"
+    }
+   ],
+   "build": [
+    "Flat wall, sunk by 0.5 mm inside profile.frame.window.",
+    "Cut every outline of profile.channels 0.9 mm deeper, sides sloped from 14 mm at the bars to 10 mm at the floor.",
+    "Cut a round hole of hole_dia at every point of profile.holes.",
+    "Mirror it for the right side; leave the field in the middle blank."
+   ],
+   "unknown": ["whether it is a panel of its own", "whether the holes go through"],
+   "used_for": ["left.wall"]
+  },
+  {
+   "id": "side_grille_right",
+   "name": "Side wall with slanted channels, right",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 241.1, "c": "photo", "src": "LEFT", "tol": 0.8, "how": "window inside the flat frame, along the depth"},
+    "hgt": {"v": 40.65, "c": "photo", "src": "LEFT", "tol": 0.8, "how": "window inside the flat frame, upward"},
+    "recess": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "floor of the channels behind the flat frame, as measured on the MPC One, whose wall has the same design"}
+   },
+   "dims": {
+    "window_y0": {"v": 2.8, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "inner edge of the frame at the rear"},
+    "window_y1": {"v": 243.9, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "inner edge of the frame at the front"},
+    "window_z0": {"v": 6.25, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "lower inner edge above the desk"},
+    "window_z1": {"v": 46.9, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "upper inner edge above the desk"},
+    "slant_deg": {"v": 30.1, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "from upright; the upper end lies further to the rear; fitted on 374 holes"},
+    "channel_pitch": {"v": 22.56, "c": "photo", "src": "LEFT", "tol": 0.1, "how": "along the depth, fitted on 374 holes"},
+    "channel_w": {"v": 14.0, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "along the depth, at the face of the bars"},
+    "floor_w": {"v": 10.0, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "along the depth, flat floor"},
+    "hole_dia": {"v": 1.7, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "at half contrast"},
+    "hole_pitch": {"v": 2.93, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "three holes side by side, along the depth"},
+    "row_pitch": {"v": 2.65, "c": "photo", "src": "LEFT", "tol": 0.06, "how": "upward; the render is 2 % taller than the drawing, taken out"},
+    "row_1_z": {"v": 8.11, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "lowest row above the desk"},
+    "hole_count": {"v": 449.0, "c": "photo", "src": "LEFT", "tol": 8, "how": "whole holes of the pattern"},
+    "blank_z0": {"v": 19.5, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "lower edge of the blank field"},
+    "blank_z1": {"v": 33.3, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "upper edge of the blank field"},
+    "bars_below_frame": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "as on the MPC One"},
+    "floor_below_bars": {"v": 0.9, "c": "est", "src": null, "tol": 0.3, "how": "as on the MPC One"}
+   },
+   "profile": {
+    "kind": "openings",
+    "what": "the same y and z as on the left wall; seen from its own side it is the mirror image",
+    "frame": {"window": [[2.8, 6.25], [243.9, 6.25], [243.9, 46.9], [2.8, 46.9]]},
+    "channels": {
+     "channel_1": [[4.01, 6.25], [18.01, 6.25], [2.8, 32.46], [2.8, 8.33]],
+     "channel_2": [[26.57, 6.25], [40.57, 6.25], [16.98, 46.9], [2.98, 46.9]],
+     "channel_3": [[49.13, 6.25], [63.13, 6.25], [39.54, 46.9], [25.54, 46.9]],
+     "channel_4": [[71.69, 6.25], [85.69, 6.25], [62.1, 46.9], [48.1, 46.9]],
+     "channel_5": [[94.25, 6.25], [108.25, 6.25], [84.66, 46.9], [70.66, 46.9]],
+     "channel_6_low": [[116.81, 6.25], [130.81, 6.25], [123.12, 19.5], [109.12, 19.5]],
+     "channel_6_high": [[101.11, 33.3], [115.11, 33.3], [107.22, 46.9], [93.22, 46.9]],
+     "channel_7_low": [[139.37, 6.25], [153.37, 6.25], [145.68, 19.5], [131.68, 19.5]],
+     "channel_7_high": [[123.67, 33.3], [137.67, 33.3], [129.78, 46.9], [115.78, 46.9]],
+     "channel_8": [[161.93, 6.25], [175.93, 6.25], [152.34, 46.9], [138.34, 46.9]],
+     "channel_9": [[184.49, 6.25], [198.49, 6.25], [174.9, 46.9], [160.9, 46.9]],
+     "channel_10": [[207.05, 6.25], [221.05, 6.25], [197.46, 46.9], [183.46, 46.9]],
+     "channel_11": [[229.61, 6.25], [243.61, 6.25], [220.02, 46.9], [206.02, 46.9]],
+     "channel_12": [[243.9, 44.63], [242.58, 46.9], [228.58, 46.9], [243.9, 20.5]]
+    },
+    "holes": {
+     "row_1": [
+      [7.0, 8.11], [9.93, 8.11], [12.86, 8.11], [29.56, 8.11], [32.49, 8.11], [35.42, 8.11], [52.12, 8.11], [55.05, 8.11], [57.98, 8.11], [74.68, 8.11], [77.61, 8.11],
+      [80.54, 8.11], [97.24, 8.11], [100.17, 8.11], [103.1, 8.11], [119.8, 8.11], [122.73, 8.11], [125.66, 8.11], [142.36, 8.11], [145.29, 8.11], [148.22, 8.11],
+      [164.92, 8.11], [167.85, 8.11], [170.78, 8.11], [187.48, 8.11], [190.41, 8.11], [193.34, 8.11], [210.04, 8.11], [212.97, 8.11], [215.9, 8.11], [232.6, 8.11],
+      [235.53, 8.11], [238.46, 8.11]
+     ],
+     "row_2": [
+      [5.46, 10.76], [8.39, 10.76], [11.32, 10.76], [28.02, 10.76], [30.95, 10.76], [33.88, 10.76], [50.58, 10.76], [53.51, 10.76], [56.44, 10.76], [73.14, 10.76],
+      [76.07, 10.76], [79.0, 10.76], [95.7, 10.76], [98.63, 10.76], [101.56, 10.76], [118.26, 10.76], [121.19, 10.76], [124.12, 10.76], [140.82, 10.76], [143.75, 10.76],
+      [146.68, 10.76], [163.38, 10.76], [166.31, 10.76], [169.24, 10.76], [185.94, 10.76], [188.87, 10.76], [191.8, 10.76], [208.5, 10.76], [211.43, 10.76], [214.36, 10.76],
+      [231.06, 10.76], [233.99, 10.76], [236.92, 10.76]
+     ],
+     "row_3": [
+      [3.92, 13.41], [6.85, 13.41], [9.78, 13.41], [26.48, 13.41], [29.41, 13.41], [32.34, 13.41], [49.04, 13.41], [51.97, 13.41], [54.9, 13.41], [71.6, 13.41],
+      [74.53, 13.41], [77.46, 13.41], [94.16, 13.41], [97.09, 13.41], [100.02, 13.41], [116.72, 13.41], [119.65, 13.41], [122.58, 13.41], [139.28, 13.41], [142.21, 13.41],
+      [145.14, 13.41], [161.84, 13.41], [164.77, 13.41], [167.7, 13.41], [184.4, 13.41], [187.33, 13.41], [190.26, 13.41], [206.96, 13.41], [209.89, 13.41], [212.82, 13.41],
+      [229.52, 13.41], [232.45, 13.41], [235.38, 13.41]
+     ],
+     "row_4": [
+      [5.31, 16.07], [8.24, 16.07], [24.94, 16.07], [27.87, 16.07], [30.8, 16.07], [47.5, 16.07], [50.43, 16.07], [53.36, 16.07], [70.06, 16.07], [72.99, 16.07],
+      [75.92, 16.07], [92.62, 16.07], [95.55, 16.07], [98.48, 16.07], [115.18, 16.07], [118.11, 16.07], [121.04, 16.07], [137.74, 16.07], [140.67, 16.07], [143.6, 16.07],
+      [160.3, 16.07], [163.23, 16.07], [166.16, 16.07], [182.86, 16.07], [185.79, 16.07], [188.72, 16.07], [205.42, 16.07], [208.35, 16.07], [211.28, 16.07], [227.98, 16.07],
+      [230.91, 16.07], [233.84, 16.07]
+     ],
+     "row_5": [
+      [3.78, 18.72], [6.7, 18.72], [23.41, 18.72], [26.34, 18.72], [29.26, 18.72], [45.97, 18.72], [48.9, 18.72], [51.82, 18.72], [68.53, 18.72], [71.46, 18.72],
+      [74.38, 18.72], [91.09, 18.72], [94.02, 18.72], [96.94, 18.72], [113.65, 18.72], [116.58, 18.72], [119.5, 18.72], [136.21, 18.72], [139.14, 18.72], [142.06, 18.72],
+      [158.77, 18.72], [161.7, 18.72], [164.62, 18.72], [181.33, 18.72], [184.26, 18.72], [187.18, 18.72], [203.89, 18.72], [206.82, 18.72], [209.74, 18.72], [226.45, 18.72],
+      [229.38, 18.72], [232.3, 18.72]
+     ],
+     "row_6": [
+      [5.17, 21.37], [21.87, 21.37], [24.8, 21.37], [27.73, 21.37], [44.43, 21.37], [47.36, 21.37], [50.29, 21.37], [66.99, 21.37], [69.92, 21.37], [72.85, 21.37],
+      [89.55, 21.37], [92.48, 21.37], [95.41, 21.37], [157.23, 21.37], [160.16, 21.37], [163.09, 21.37], [179.79, 21.37], [182.72, 21.37], [185.65, 21.37], [202.35, 21.37],
+      [205.28, 21.37], [208.21, 21.37], [224.91, 21.37], [227.84, 21.37], [230.77, 21.37]
+     ],
+     "row_7": [
+      [20.33, 24.02], [23.26, 24.02], [26.19, 24.02], [42.89, 24.02], [45.82, 24.02], [48.75, 24.02], [65.45, 24.02], [68.38, 24.02], [71.31, 24.02], [88.01, 24.02],
+      [90.94, 24.02], [93.87, 24.02], [155.69, 24.02], [158.62, 24.02], [161.55, 24.02], [178.25, 24.02], [181.18, 24.02], [184.11, 24.02], [200.81, 24.02], [203.74, 24.02],
+      [206.67, 24.02], [223.37, 24.02], [226.3, 24.02], [229.23, 24.02]
+     ],
+     "row_8": [
+      [18.79, 26.67], [21.72, 26.67], [24.65, 26.67], [41.35, 26.67], [44.28, 26.67], [47.21, 26.67], [63.91, 26.67], [66.84, 26.67], [69.77, 26.67], [86.47, 26.67],
+      [89.4, 26.67], [92.33, 26.67], [154.15, 26.67], [157.08, 26.67], [160.01, 26.67], [176.71, 26.67], [179.64, 26.67], [182.57, 26.67], [199.27, 26.67], [202.2, 26.67],
+      [205.13, 26.67], [221.83, 26.67], [224.76, 26.67], [227.69, 26.67]
+     ],
+     "row_9": [
+      [17.25, 29.33], [20.18, 29.33], [23.11, 29.33], [39.81, 29.33], [42.74, 29.33], [45.67, 29.33], [62.37, 29.33], [65.3, 29.33], [68.23, 29.33], [84.93, 29.33],
+      [87.86, 29.33], [90.79, 29.33], [152.61, 29.33], [155.54, 29.33], [158.47, 29.33], [175.17, 29.33], [178.1, 29.33], [181.03, 29.33], [197.73, 29.33], [200.66, 29.33],
+      [203.59, 29.33], [220.29, 29.33], [223.22, 29.33], [226.15, 29.33], [242.85, 29.33]
+     ],
+     "row_10": [
+      [15.71, 31.98], [18.64, 31.98], [21.57, 31.98], [38.27, 31.98], [41.2, 31.98], [44.13, 31.98], [60.83, 31.98], [63.76, 31.98], [66.69, 31.98], [83.39, 31.98],
+      [86.32, 31.98], [89.25, 31.98], [151.07, 31.98], [154.0, 31.98], [156.93, 31.98], [173.63, 31.98], [176.56, 31.98], [179.49, 31.98], [196.19, 31.98], [199.12, 31.98],
+      [202.05, 31.98], [218.75, 31.98], [221.68, 31.98], [224.61, 31.98], [241.31, 31.98]
+     ],
+     "row_11": [
+      [14.17, 34.63], [17.1, 34.63], [20.03, 34.63], [36.73, 34.63], [39.66, 34.63], [42.59, 34.63], [59.29, 34.63], [62.22, 34.63], [65.15, 34.63], [81.85, 34.63],
+      [84.78, 34.63], [87.71, 34.63], [104.41, 34.63], [107.34, 34.63], [110.27, 34.63], [126.97, 34.63], [129.9, 34.63], [132.83, 34.63], [149.53, 34.63], [152.46, 34.63],
+      [155.39, 34.63], [172.09, 34.63], [175.02, 34.63], [177.95, 34.63], [194.65, 34.63], [197.58, 34.63], [200.51, 34.63], [217.21, 34.63], [220.14, 34.63],
+      [223.07, 34.63], [239.77, 34.63], [242.7, 34.63]
+     ],
+     "row_12": [
+      [12.64, 37.28], [15.56, 37.28], [18.49, 37.28], [35.2, 37.28], [38.12, 37.28], [41.05, 37.28], [57.76, 37.28], [60.68, 37.28], [63.61, 37.28], [80.32, 37.28],
+      [83.24, 37.28], [86.17, 37.28], [102.88, 37.28], [105.8, 37.28], [108.73, 37.28], [125.44, 37.28], [128.36, 37.28], [131.29, 37.28], [148.0, 37.28], [150.92, 37.28],
+      [153.85, 37.28], [170.56, 37.28], [173.48, 37.28], [176.41, 37.28], [193.12, 37.28], [196.04, 37.28], [198.97, 37.28], [215.68, 37.28], [218.6, 37.28], [221.53, 37.28],
+      [238.24, 37.28], [241.16, 37.28]
+     ],
+     "row_13": [
+      [11.1, 39.93], [14.03, 39.93], [16.95, 39.93], [33.66, 39.93], [36.59, 39.93], [39.51, 39.93], [56.22, 39.93], [59.15, 39.93], [62.07, 39.93], [78.78, 39.93],
+      [81.71, 39.93], [84.63, 39.93], [101.34, 39.93], [104.27, 39.93], [107.19, 39.93], [123.9, 39.93], [126.83, 39.93], [129.75, 39.93], [146.46, 39.93], [149.39, 39.93],
+      [152.31, 39.93], [169.02, 39.93], [171.95, 39.93], [174.87, 39.93], [191.58, 39.93], [194.51, 39.93], [197.43, 39.93], [214.14, 39.93], [217.07, 39.93],
+      [219.99, 39.93], [236.7, 39.93], [239.63, 39.93], [242.55, 39.93]
+     ],
+     "row_14": [
+      [9.56, 42.59], [12.49, 42.59], [15.42, 42.59], [32.12, 42.59], [35.05, 42.59], [37.98, 42.59], [54.68, 42.59], [57.61, 42.59], [60.54, 42.59], [77.24, 42.59],
+      [80.17, 42.59], [83.1, 42.59], [99.8, 42.59], [102.73, 42.59], [105.66, 42.59], [122.36, 42.59], [125.29, 42.59], [128.22, 42.59], [144.92, 42.59], [147.85, 42.59],
+      [150.78, 42.59], [167.48, 42.59], [170.41, 42.59], [173.34, 42.59], [190.04, 42.59], [192.97, 42.59], [195.9, 42.59], [212.6, 42.59], [215.53, 42.59], [218.46, 42.59],
+      [235.16, 42.59], [238.09, 42.59], [241.02, 42.59]
+     ],
+     "row_15": [
+      [8.02, 45.24], [10.95, 45.24], [13.88, 45.24], [30.58, 45.24], [33.51, 45.24], [36.44, 45.24], [53.14, 45.24], [56.07, 45.24], [59.0, 45.24], [75.7, 45.24],
+      [78.63, 45.24], [81.56, 45.24], [98.26, 45.24], [101.19, 45.24], [104.12, 45.24], [120.82, 45.24], [123.75, 45.24], [126.68, 45.24], [143.38, 45.24], [146.31, 45.24],
+      [149.24, 45.24], [165.94, 45.24], [168.87, 45.24], [171.8, 45.24], [188.5, 45.24], [191.43, 45.24], [194.36, 45.24], [211.06, 45.24], [213.99, 45.24], [216.92, 45.24],
+      [233.62, 45.24], [236.55, 45.24], [239.48, 45.24]
+     ]
+    },
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.4,
+    "solids": [
+     {"box": [241.1, 40.65, 0.6], "at": [0, 0, -1.5]},
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [135.41, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [112.85, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [90.29, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [67.73, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [45.17, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [22.61, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [0.05, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-22.51, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-45.07, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-67.63, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-90.19, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-112.75, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {
+      "pts": [[-5.45, -0.2], [-3.7, 0.9], [3.7, 0.9], [5.45, -0.2]],
+      "d": 66,
+      "at": [-135.31, 0, -0.9],
+      "turn": 30.1,
+      "within": {"box": [241.1, 40.65, 4], "at": [0, 0, -2.5]}
+     },
+     {"xy": [[14.23, 7.07], [-22.33, 7.07], [-14.32, -6.72], [22.24, -6.72]], "h": 1.2, "at": [0, 0, -1.21]}
+    ],
+    "how": "the holes are not in the bodies: cut one of hole_dia at every point of profile.holes. The flat frame round the window is a part of cover_walls",
+    "assumed": ["0.6 mm of material under the floors", "depths 0.5 and 0.9 from the MPC One"]
+   },
+   "look": {"type": "grille", "style": "slanted bars with holes"},
+   "material": "plastic (est: no source names it)",
+   "colour": "#1f2023",
+   "finish": "satin black as the cover",
+   "detail": [
+    "Mirror image of side_grille.",
+    "A flat frame about 3 mm wide runs all round.",
+    "Inside it 12 channels slant by 30 degrees, the first and the last are cut by the frame; flat bars lie between them, with sloped sides down to the flat floors.",
+    "Each floor carries small round holes, three side by side in 15 rows.",
+    "Channels 6 and 7, counted from the rear, stop at a blank field from 19.5 to 33.3 mm above the desk; it carries the maker emblem in relief, which stays blank here.",
+    "The same design as on the MPC One, with other numbers."
+   ],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-left-web.jpg",
+     "shows": "left side straight on",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://westenddj.co.uk/cdn/shop/products/akaipro-mpc-live-ii-side-right-web.jpg",
+     "shows": "right side straight on: the mirror image",
+     "found_on": "https://westenddj.co.uk/products/akai-professional-mpc-live-ii"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://cdn.mos.cms.futurecdn.net/x4BhFYreGqdsw5fKcp96Rj.jpg",
+     "shows": "right wall close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn.mos.cms.futurecdn.net/y4q9XEsrZ7d47JBef59a8j.jpg",
+     "shows": "left wall close up",
+     "found_on": "https://musicradar.com/reviews/akai-mpc-live-ii"
+    },
+    {
+     "source": "RETRO2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9c6c3067-3876-4231-bcdc-2bc689c10afd?rule=ecg_mp_eps$_87.jpg",
+     "shows": "right wall of a used Retro unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/synthesizers/m2462185155-akai-mpc-live-2-retro-goed-onderhouden"
+    }
+   ],
+   "build": [
+    "Flat wall, sunk by 0.5 mm inside profile.frame.window.",
+    "Cut every outline of profile.channels 0.9 mm deeper, sides sloped from 14 mm at the bars to 10 mm at the floor.",
+    "Cut a round hole of hole_dia at every point of profile.holes.",
+    "Mirror it for the right side; leave the field in the middle blank."
+   ],
+   "unknown": ["whether it is a panel of its own", "whether the holes go through"],
+   "same_as": "side_grille",
+   "used_for": ["right.wall"]
+  }
+ ]
+}

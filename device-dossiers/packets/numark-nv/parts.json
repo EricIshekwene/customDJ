@@ -1,0 +1,3103 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-nv",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_shell",
+   "name": "Case: four walls, rounded lower edge, rim round the top",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 549.0, "c": "pub", "src": "SPEC", "tol": 0.5, "how": "size to the millimetre"},
+    "d": {"v": 319.3, "c": "drw", "src": "TOP", "tol": 0.6, "how": "case outline without sockets and front knobs, width 549 as the scale"},
+    "h": {"v": 29.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top face above the desk - 1.5"}
+   },
+   "dims": {
+    "corner_r": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "case outline"},
+    "lower_edge_r": {"v": 6.0, "c": "drw", "src": "ELEV", "tol": 0.4, "how": "round lower edge, 12.3 to 6.5 above the desk"},
+    "top_edge_r": {"v": 1.0, "c": "drw", "src": "ELEV", "tol": 0.4, "how": "soft edge"},
+    "draft_ends": {"v": 0.4, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "end walls lean in by 0.4 down to 12.3"},
+    "rim_w": {"v": 2.66, "c": "drw", "src": "TOP", "tol": 0.2, "how": "edge to the inner line"},
+    "pocket_w": {"v": 543.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner line of the rim"},
+    "pocket_d": {"v": 314.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner line of the rim"},
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "as deep as the top plates are drawn thick"},
+    "apron_x0": {"v": 11.4, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "slanting edge of the rear block, at the top"},
+    "apron_x1": {"v": 188.0, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "slanting edge of the rear block, at the top"},
+    "apron_z": {"v": 1.5, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "lower edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the lowest level, 1.5 mm above the desk; flat underside at 5.0",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[6.2, 5.0], [3.0, 5.9], [1.3, 7.4], [0.55, 9.6], [0.4, 10.8], [0, 28.5], [0.25, 29.4], [1.0, 29.9]], "w": 549, "d": 319.3, "r": 6.6},
+     {"box": [543.7, 314.0, 30], "r": 3.4, "at": [0, 0, 27.9], "cut": true},
+     {"box": [541, 311, 20.5], "r": 4, "at": [0, 0, 7.4], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#141517",
+   "finish": "satin black, fine leather-like texture",
+   "detail": [
+    "Lower edges are rounded with 6 mm; the wall runs on without a visible seam.",
+    "The rear shows two slanting hair lines on each side where the socket block begins.",
+    "A 2.66 mm rim runs round the top; its corner radius inside is about 3.4.",
+    "Maker lettering in white in the middle of the front, large on both end walls and on the rear of both display housings: leave blank."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline and rim",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "front elevation",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "rear elevation",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    },
+    {
+     "source": "LFL",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014218.webp",
+     "shows": "front left corner close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "rear left corner close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://www.numark.com/images/product_large/NV_side_left_web_1200x750.jpg",
+     "shows": "left end",
+     "found_on": "https://www.numark.com/product/nv"
+    }
+   ],
+   "build": ["Rounded box from the inset profile.", "Sink the pocket for the three top plates 2 mm.", "Hollow it; leave 2.4 mm at the bottom."],
+   "unknown": ["wall thickness and ribs inside"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_left",
+   "name": "Top, left deck",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 195.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate outline"},
+    "d": {"v": 313.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate outline"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded top"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate corners"},
+    "gap_w": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "two lines between the plates"},
+    "x0": {"v": 2.7, "c": "drw", "src": "TOP", "tol": 0.3},
+    "x1": {"v": 197.7, "c": "drw", "src": "TOP", "tol": 0.3}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#161719",
+   "finish": "satin black, fine leather-like texture, white and red print",
+   "detail": ["Fine grooves split the top into deck, mixer, deck."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "left deck",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {
+     "source": "N41",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-4-1.jpg",
+     "shows": "texture of the top",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Flat plate.", "One opening for every control, see assembly.json."],
+   "unknown": ["true thickness"],
+   "used_for": ["top_left"]
+  },
+  {
+   "id": "top_mixer",
+   "name": "Top, mixer",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 151.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate outline"},
+    "d": {"v": 313.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate outline"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded top"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate corners"},
+    "gap_w": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "two lines between the plates"},
+    "x0": {"v": 198.7, "c": "drw", "src": "TOP", "tol": 0.3},
+    "x1": {"v": 350.4, "c": "drw", "src": "TOP", "tol": 0.3}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#070708",
+   "finish": "mirror gloss black, white and red print",
+   "detail": ["Fine grooves split the top into deck, mixer, deck."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "mixer",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {
+     "source": "N17",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-17.jpg",
+     "shows": "gloss surface with reflections of the caps",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Flat plate.", "One opening for every control, see assembly.json."],
+   "unknown": ["true thickness"],
+   "used_for": ["top_mixer"]
+  },
+  {
+   "id": "top_right",
+   "name": "Top, right deck",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 195.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate outline, mirror of the left"},
+    "d": {"v": 313.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate outline"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded top"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate corners"},
+    "gap_w": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "two lines between the plates"},
+    "x0": {"v": 351.3, "c": "drw", "src": "TOP", "tol": 0.3},
+    "x1": {"v": 546.3, "c": "drw", "src": "TOP", "tol": 0.3}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#161719",
+   "finish": "satin black, fine leather-like texture, white and red print",
+   "detail": ["Fine grooves split the top into deck, mixer, deck."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "right deck",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {"source": "DET1", "url": "https://www.numark.com/images/product_large/NVII_detail1_3000x1875_web.jpg", "shows": "right deck at an angle"}
+   ],
+   "build": ["Flat plate.", "One opening for every control, see assembly.json."],
+   "unknown": ["true thickness"],
+   "used_for": ["top_right"]
+  },
+  {
+   "id": "end_block",
+   "name": "Block under each deck",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 161.7, "c": "drw", "src": "ELEV", "tol": 0.5, "how": "x 18.6 to 180.3 in the front elevation"},
+    "d": {"v": 300.0, "c": "est", "src": null, "tol": 25, "how": "it is flush with the rear wall; where it ends toward the front is not on any picture"},
+    "h": {"v": 5.05, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "from the lowest level to the flat underside"}
+   },
+   "dims": {
+    "flat_w": {"v": 147.0, "c": "drw", "src": "ELEV", "tol": 1, "how": "flat face"},
+    "lean_edge": {"v": 8.0, "c": "drw", "src": "RELEV", "tol": 1, "how": "the ends rise in an S-curve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the lowest level, 1.5 mm above the desk",
+    "c": "drw",
+    "src": "ELEV",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[-80.8, 5.05], [-79.6, 4.6], [-78.4, 3.1], [-76.4, 1.1], [-74.2, 0.15], [-72.5, 0], [74.2, 0], [76.2, 0.3], [78.4, 1.7], [80.0, 4.0], [80.9, 5.05]],
+      "d": 300
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#101112",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline from the front",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline from the rear",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://www.numark.com/images/product_large/NV_side_left_web_1200x750.jpg",
+     "shows": "block below the end wall",
+     "found_on": "https://www.numark.com/product/nv"
+    }
+   ],
+   "build": ["Pull the outline from the front along the depth."],
+   "unknown": ["length", "screws and vents of the underside"],
+   "used_for": ["end_block_left", "end_block_right"]
+  },
+  {
+   "id": "rear_apron",
+   "name": "Rear socket field, runs flat down to the block",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 177.0, "c": "drw", "src": "RELEV", "tol": 0.6, "how": "x 361 to 538 at its top"},
+    "d": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "only its face is seen"},
+    "h": {"v": 28.5, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "z 1.5 to 30"}
+   },
+   "dims": {
+    "w_low": {"v": 150.0, "c": "drw", "src": "RELEV", "tol": 1, "how": "flat lower edge"},
+    "side_lean_deg": {"v": 18.3, "c": "drw", "src": "RELEV", "tol": 1, "how": "slanting edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the lowest level, 1.5 mm above the desk",
+    "c": "drw",
+    "src": "RELEV",
+    "tol": 0.4,
+    "solids": [{"pts": [[-88.5, 28.5], [-80.6, 4.6], [-78.4, 1.6], [-75.0, 0], [75.0, 0], [78.4, 1.6], [80.6, 4.6], [88.5, 28.5]], "d": 8.0}]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#141517",
+   "finish": "satin black like the wall",
+   "detail": ["Level with the rear wall; only a fine slanting line shows its two sides, below the rounded edge of the case it stands free."],
+   "references": [
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    },
+    {
+     "source": "LREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014215.webp",
+     "shows": "slanting edge close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/reverse/numark-nv-reverse-xl.jpg",
+     "shows": "both fields",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Pull the outline 8 mm deep, its face level with the rear wall."],
+   "unknown": ["depth"],
+   "used_for": ["rear_apron_left", "rear_apron_right"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 39.0, "c": "drw", "src": "ELEV", "tol": 0.3, "how": "x 25.0 to 64.0"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "not on any picture found"},
+    "h": {"v": 1.5, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "rubber below the end blocks"}
+   },
+   "dims": {"corner_r": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "usual"}},
+   "profile": {
+    "kind": "solids",
+    "what": "flat pad, heights from the desk",
+    "c": "drw",
+    "src": "ELEV",
+    "tol": 0.4,
+    "solids": [{"inset": [[0.4, 0], [0, 0.4], [0, 1.5]], "w": 39.0, "d": 12.0, "r": 2.0}]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0c0c",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "pad under the front",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "pad under the rear",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Flat rounded pad stuck under the blocks."],
+   "unknown": ["depth, place from front to rear"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "display_housing",
+   "name": "Raised display housing",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 178.8, "c": "drw", "src": "SIS", "tol": 0.4, "how": "the same place on the drawing of the sister unit.w"},
+    "d": {"v": 95.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "y 4.6 to 99.6"},
+    "h": {"v": 17.0, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "rear edge above the top face"}
+   },
+   "dims": {
+    "lean_deg": {"v": 10.97, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "the four small keys: 58.8 mm apart in plan, 11.39 mm in height; their round tops are drawn 6.9 x 1.3"},
+    "base_w_rear": {"v": 178.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "x 10.4 to 189.2"},
+    "base_w_front": {"v": 170.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "x 14.7 to 185.0"},
+    "top_w": {"v": 169.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "x 15.0 to 184.9"},
+    "top_rear_y": {"v": 11.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "rear edge of the leaning face"},
+    "corner_r": {"v": 4.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "corners"},
+    "side_lean_deg": {"v": 15.1, "c": "drw", "src": "ELEV", "tol": 0.7, "how": "end walls: 4.6 mm in over 17 mm height"},
+    "rear_lean_deg": {"v": 21.8, "c": "drw", "src": "TOP+ELEV", "tol": 1, "how": "rear wall: 6.8 mm in over 17 mm"},
+    "glass_recess": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "glass looks flush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the top face of the case; the leaning face meets the top face at its front edge",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.4,
+    "solids": [
+     {
+      "inset": [[0, 0], [4.9, 19.3], [5.4, 19.8], [5.8, 20.0]],
+      "w": 180.7,
+      "d": 112.642,
+      "r": 9.4,
+      "at": [0, 5.484, -12.111],
+      "axis": [0, 0.19, 0.982],
+      "within": {"side": [[-47.5, 0], [47.5, 0], [-39.6, 17.0], [-40.7, 16.65]], "w": 220}
+     },
+     {"box": [165.8, 92, 3], "r": 1.4, "at": [0, 5.35, 7.244], "axis": [0, 0.19, 0.982], "cut": true}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS (est)",
+   "colour": "#121315",
+   "finish": "satin black, smooth; rear wall gloss",
+   "detail": [
+    "The rear wall leans in and carries the maker lettering in white: leave blank.",
+    "End walls lean in by 15 degrees; the housing runs out to nothing at its front edge.",
+    "The black window lies flush in the leaning face and ends 1.8 mm in front of the housing."
+   ],
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline from the front",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline from above",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline from the rear",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://www.numark.com/images/product_large/NV_side_left_web_1200x750.jpg",
+     "shows": "slope seen from the left end",
+     "found_on": "https://www.numark.com/product/nv"
+    },
+    {
+     "source": "LREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014215.webp",
+     "shows": "rear wall close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {"source": "DET1", "url": "https://www.numark.com/images/product_large/NVII_detail1_3000x1875_web.jpg", "shows": "front edge and end wall"}
+   ],
+   "build": ["Truncated pyramid whose top leans 10.97 degrees.", "Trim it with the outline seen from the end.", "Sink the window."],
+   "unknown": ["how it is fixed: it looks like one moulding with the case"],
+   "used_for": ["display_housing_left", "display_housing_right"]
+  },
+  {
+   "id": "display_glass",
+   "name": "Black display window",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 165.18, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2248.w"},
+    "d": {"v": 86.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "y 14.3 to 99.4 in plan, measured down the face"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual window"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corners"},
+    "active_w": {"v": 95.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19038.w"},
+    "active_d": {"v": 53.95, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19038.h"}
+   },
+   "look": {"type": "lens", "style": "gloss"},
+   "material": "acrylic or glass, black print behind (est)",
+   "colour": "#060607",
+   "finish": "mirror gloss, clear over the display",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET1", "url": "https://www.numark.com/images/product_large/NVII_detail1_3000x1875_web.jpg", "shows": "gloss window at an angle"},
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "window from above",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Flat sheet with 1 mm corners, flush in the leaning face.", "Black print behind it leaves the display open."],
+   "unknown": ["thickness"],
+   "used_for": ["display_glass_left", "display_glass_right"]
+  },
+  {
+   "id": "screen",
+   "name": "Display, 4.3 inch colour",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 95.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19038.w"},
+    "d": {"v": 55.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "54.0 in plan, measured down the face"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "drawn as a lit sheet on the glass"}
+   },
+   "dims": {"diagonal": {"v": 109.2, "c": "pub", "src": "LCDSHOP", "how": "4.3 inch"}, "below_glass": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "behind the window"}},
+   "look": {"type": "display", "style": "lcd"},
+   "material": "LCD with LED back light",
+   "colour": "#26343c",
+   "finish": "gloss",
+   "light": {"colour": "full colour"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "window",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "LCDSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379875/115710/TFTVT043ALN05T0FT4__26091.1583341824.jpg",
+     "shows": "the spare display"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "lit display",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379875/115710/TFTVT043ALN05T0FT4__26091.1583341824.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part TFTVT043ALN05T0FT4: 4.3 inch display, listed for the NV II"
+    }
+   ],
+   "build": ["Emissive rectangle under the window.", "Show a neutral drawing of a waveform and a track line, never the maker's screen."],
+   "unknown": ["pixel count: 480 x 272 is usual for this panel"],
+   "maker_part_no": "TFTVT043ALN05T0FT4",
+   "used_for": ["deck_left.screen", "deck_right.screen"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob (GAIN, TREBLE, MID, BASS, MASTER, BOOTH, MIC)",
+   "kind": "knob",
+   "count": 20,
+   "size": {
+    "dia": {"v": 11.7, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "fluted body at its lower end"},
+    "skirt_dia": {"v": 13.6, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight foot"},
+    "h": {"v": 17.8, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 49.2 above the desk"}
+   },
+   "dims": {
+    "opening_dia": {"v": 14.99, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F8732.w"},
+    "flute_count": {"v": 13.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "flutes counted by their angle"},
+    "metal_top_dia": {"v": 7.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner circle of the top"},
+    "foot_h": {"v": 2.1, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight foot up to 33.5 above the desk"},
+    "cone_top": {"v": 4.4, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "cone ends 35.8 above the desk"},
+    "body_dia_top": {"v": 10.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "below the edge"},
+    "top_flat_dia": {"v": 9.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inside the edge"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "white line"},
+    "pointer_len": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from the middle over the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline, 13 flutes cut in the side",
+    "base": "top face",
+    "c": "drw",
+    "src": "ELEV",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[6.8, 0], [6.8, 2.1], [5.85, 4.4], [5.45, 17.3], [4.9, 17.8]]},
+     {"cyl": [1.3, 12.1], "at": [1.436, 5.826, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [3.979, 4.491, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [5.61, 2.128, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [5.956, -0.723, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [4.938, -3.408, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [2.788, -5.313, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-0.0, -6.0, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-2.788, -5.313, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-4.938, -3.408, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-5.956, -0.723, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-5.61, 2.128, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-3.979, 4.491, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-1.436, 5.826, 4.7], "cut": true},
+     {"cyl": [7.4, 0.12], "at": [0, 0, 17.75], "colour": "#c4c6c9", "metal": true},
+     {"box": [1.2, 5.2, 0.3], "at": [0, -2.7, 17.78], "colour": "#ececed"},
+     {"box": [1.2, 0.5, 13.1], "at": [0, -5.67, 4.4], "colour": "#ececed"}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted", "cap_color": "#c4c6c9", "body_color": "#0c0c0d", "ribs": 13},
+   "material": "plastic, metal disc on top",
+   "colour": "#0f0f10",
+   "finish": "gloss black fluted side; top disc of spun metal, silver, white pointer over the top and down the side",
+   "detail": ["Straight foot 13.6 mm wide, a short cone, then a nearly straight fluted body.", "It stands in a 15.0 mm round opening."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 5, "how": "end marks at 210 and 150 degrees"}},
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "side outline of the FX knobs",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "knobs from the side"},
+    {
+     "source": "N11",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-11.jpg",
+     "shows": "knob close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "EQSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379786/111956/knob-gain-treble-mid-bass-3__47673.1544686566.jpg",
+     "shows": "the spare knob"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379786/111956/knob-gain-treble-mid-bass-3__47673.1544686566.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part TWPT11106502: knob of GAIN, TREBLE, MID, BASS, listed for the NV II"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 13 flutes.", "Lay a thin spun metal disc on the top.", "White pointer from the middle over the edge and down the side."],
+   "maker_part_no": "TWPT11106502",
+   "used_for": [
+    "mixer.mic_tone",
+    "mixer.mic_gain",
+    "mixer.booth",
+    "mixer.master",
+    "mixer.gain_3",
+    "mixer.treble_3",
+    "mixer.mid_3",
+    "mixer.bass_3",
+    "mixer.gain_1",
+    "mixer.treble_1",
+    "mixer.mid_1",
+    "mixer.bass_1",
+    "mixer.gain_2",
+    "mixer.treble_2",
+    "mixer.mid_2",
+    "mixer.bass_2",
+    "mixer.gain_4",
+    "mixer.treble_4",
+    "mixer.mid_4",
+    "mixer.bass_4"
+   ]
+  },
+  {
+   "id": "fx_knob",
+   "name": "FX knob",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 11.7, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "fluted body at its lower end"},
+    "skirt_dia": {"v": 13.6, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight foot"},
+    "h": {"v": 17.8, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 49.2 above the desk"}
+   },
+   "dims": {
+    "opening_dia": {"v": 14.99, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F3602.w"},
+    "flute_count": {"v": 13.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "flutes counted by their angle"},
+    "metal_top_dia": {"v": 7.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner circle of the top"},
+    "foot_h": {"v": 2.1, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight foot up to 33.5 above the desk"},
+    "cone_top": {"v": 4.4, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "cone ends 35.8 above the desk"},
+    "body_dia_top": {"v": 10.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "below the edge"},
+    "top_flat_dia": {"v": 9.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inside the edge"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "white line"},
+    "pointer_len": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from the middle over the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline, 13 flutes cut in the side",
+    "base": "top face",
+    "c": "drw",
+    "src": "ELEV",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[6.8, 0], [6.8, 2.1], [5.85, 4.4], [5.45, 17.3], [4.9, 17.8]]},
+     {"cyl": [1.3, 12.1], "at": [1.436, 5.826, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [3.979, 4.491, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [5.61, 2.128, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [5.956, -0.723, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [4.938, -3.408, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [2.788, -5.313, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-0.0, -6.0, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-2.788, -5.313, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-4.938, -3.408, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-5.956, -0.723, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-5.61, 2.128, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-3.979, 4.491, 4.7], "cut": true},
+     {"cyl": [1.3, 12.1], "at": [-1.436, 5.826, 4.7], "cut": true},
+     {"cyl": [7.4, 0.12], "at": [0, 0, 17.75], "colour": "#c4c6c9", "metal": true},
+     {"box": [1.2, 5.2, 0.3], "at": [0, -2.7, 17.78], "colour": "#ececed"},
+     {"box": [1.2, 0.5, 13.1], "at": [0, -5.67, 4.4], "colour": "#ececed"}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted", "cap_color": "#c4c6c9", "body_color": "#0c0c0d", "ribs": 13},
+   "material": "plastic, metal disc on top",
+   "colour": "#0f0f10",
+   "finish": "gloss black fluted side; top disc of spun metal, silver, white pointer over the top and down the side",
+   "detail": ["The same outline as the mixer knobs."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 5, "how": "end marks at 210 and 150 degrees"}},
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "side outline of the FX knobs",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "knobs from the side"},
+    {
+     "source": "N11",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-11.jpg",
+     "shows": "knob close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "FXSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379787/116468/TWPT11106504__55442.1663338968.png",
+     "shows": "the spare knob"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379787/116468/TWPT11106504__55442.1663338968.png",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part TWPT11106504: knob of FX 1 to 3 and BEAT, listed for the NV II"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 13 flutes.", "Lay a thin spun metal disc on the top.", "White pointer from the middle over the edge and down the side."],
+   "maker_part_no": "TWPT11106504",
+   "used_for": ["deck_left.fx1_knob", "deck_left.fx2_knob", "deck_left.fx3_knob", "deck_right.fx1_knob", "deck_right.fx2_knob", "deck_right.fx3_knob"]
+  },
+  {
+   "id": "beat_knob",
+   "name": "BEAT knob, endless, no line",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "fluted body at its lower end"},
+    "skirt_dia": {"v": 12.0, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight foot"},
+    "h": {"v": 18.0, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 49.4 above the desk"}
+   },
+   "dims": {
+    "opening_dia": {"v": 13.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2315.w"},
+    "flute_count": {"v": 13.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "flutes counted by their angle"},
+    "metal_top_dia": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner circle of the top"},
+    "foot_h": {"v": 3.8, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight foot up to 35.2 above the desk"},
+    "body_dia_top": {"v": 9.3, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "below the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline, 13 flutes cut in the side",
+    "base": "top face",
+    "c": "drw",
+    "src": "ELEV",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[6.0, 0], [6.0, 3.8], [5.05, 6.1], [4.65, 17.5], [4.1, 18.0]]},
+     {"cyl": [1.1, 10.6], "at": [1.244, 5.049, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [3.448, 3.892, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [4.862, 1.844, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [5.162, -0.627, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [4.28, -2.954, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [2.417, -4.604, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-0.0, -5.2, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-2.417, -4.604, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-4.28, -2.954, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-5.162, -0.627, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-4.862, 1.844, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-3.448, 3.892, 6.4], "cut": true},
+     {"cyl": [1.1, 10.6], "at": [-1.244, 5.049, 6.4], "cut": true},
+     {"cyl": [6.4, 0.12], "at": [0, 0, 17.95], "colour": "#c4c6c9", "metal": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "fluted no_pointer", "cap_color": "#c4c6c9", "body_color": "#0c0c0d", "ribs": 13},
+   "material": "plastic, metal disc on top",
+   "colour": "#0f0f10",
+   "finish": "gloss black fluted side; top disc of spun metal, silver",
+   "detail": ["A little slimmer than the FX knobs, with a higher foot."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET1", "url": "https://www.numark.com/images/product_large/NVII_detail1_3000x1875_web.jpg", "shows": "BEAT knob close up"},
+    {
+     "source": "FXSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379787/116468/TWPT11106504__55442.1663338968.png",
+     "shows": "the spare knob, listed for FX and BEAT"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379787/116468/TWPT11106504__55442.1663338968.png",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part TWPT11106504: knob of FX 1 to 3 and BEAT, listed for the NV II"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 13 flutes.", "Lay a thin spun metal disc on the top."],
+   "maker_part_no": "TWPT11106504",
+   "used_for": ["deck_left.beat_knob", "deck_right.beat_knob"]
+  },
+  {
+   "id": "filter_knob",
+   "name": "FILTER knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 17.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "fluted body"},
+    "skirt_dia": {"v": 18.3, "c": "photo", "src": "DET2", "tol": 0.4, "how": "at the panel, against the opening of 19.7"},
+    "h": {"v": 16.5, "c": "photo", "src": "DET2", "tol": 0.5, "how": "four knobs with the solved camera, 16.6 to 16.9; the small knobs beside them read 0.4 too tall"}
+   },
+   "dims": {
+    "opening_dia": {"v": 19.67, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F15815.w"},
+    "flute_count": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "flutes counted by their angle"},
+    "metal_top_dia": {"v": 13.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner circle of the top"},
+    "top_edge_dia": {"v": 16.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inside the round edge"},
+    "top_flat_dia": {"v": 14.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inside the edge"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "white line"},
+    "pointer_len": {"v": 9.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from the middle over the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline, 11 flutes cut in the side",
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+DET2",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[9.15, 0], [9.1, 3.4], [8.75, 15.6], [8.2, 16.4], [7.4, 16.5]]},
+     {"cyl": [2.2, 11.8], "at": [2.606, 8.875, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [6.991, 6.057, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [9.156, 1.316, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [8.414, -3.843, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [5.001, -7.782, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [0.0, -9.25, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [-5.001, -7.782, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [-8.414, -3.843, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [-9.156, 1.316, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [-6.991, 6.057, 3.7], "cut": true},
+     {"cyl": [2.2, 11.8], "at": [-2.606, 8.875, 3.7], "cut": true},
+     {"cyl": [13.0, 0.12], "at": [0, 0, 16.45], "colour": "#c4c6c9", "metal": true},
+     {"box": [1.2, 7.7, 0.3], "at": [0, -3.95, 16.48], "colour": "#ececed"},
+     {"box": [1.2, 0.5, 12.8], "at": [0, -8.67, 3.4], "colour": "#ececed"}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted", "cap_color": "#c4c6c9", "body_color": "#0c0c0d", "ribs": 11},
+   "material": "plastic, metal disc on top",
+   "colour": "#0f0f10",
+   "finish": "gloss black fluted side; top disc of spun metal, silver, white pointer over the top and down the side",
+   "detail": [
+    "One plain slightly tapered body without a foot or cone; the flutes are deepest at the top and fade out toward the panel.",
+    "The pointer is a raised white ridge from the middle to the edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 5, "how": "end marks"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan with 11 flutes",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "four FILTER knobs from the side"},
+    {
+     "source": "FILTSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379784/111954/knob-filter-18mm-3__43542.1544686565.jpg",
+     "shows": "the spare knob, 18 mm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379784/111954/knob-filter-18mm-3__43542.1544686565.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part TWPT1110649801: FILTER knob, 18 mm, listed for the NV II"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 flutes.", "Lay a thin spun metal disc on the top.", "White pointer from the middle over the edge and down the side."],
+   "maker_part_no": "TWPT1110649801",
+   "used_for": ["mixer.filter_3", "mixer.filter_1", "mixer.filter_2", "mixer.filter_4"]
+  },
+  {
+   "id": "sel_knob",
+   "name": "SEL knob on the display housing, turn and press",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 16.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "fluted body, outer edge"},
+    "skirt_dia": {"v": 17.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "lower edge"},
+    "h": {"v": 11.0, "c": "drw", "src": "ELEV+TOP", "tol": 0.3, "how": "middle of its top 50.55 above the desk at y 58.8, square to the leaning face"}
+   },
+   "dims": {
+    "dark_ring_dia": {"v": 17.6, "c": "drw", "src": "TOP", "tol": 0.4, "how": "dark ring round it"},
+    "flute_count": {"v": 16.0, "c": "photo", "src": "SCR", "tol": 1, "how": "flutes counted"},
+    "top_dia": {"v": 13.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge of the top"},
+    "metal_top_dia": {"v": 11.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner circle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[8.6, 0], [8.6, 0.8], [8.3, 1.2], [7.6, 10.0], [6.5, 11.0]]},
+     {"cyl": [1.2, 8.0], "at": [1.629, 8.19, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [4.639, 6.943, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [6.943, 4.639, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [8.19, 1.629, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [8.19, -1.629, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [6.943, -4.639, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [4.639, -6.943, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [1.629, -8.19, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-1.629, -8.19, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-4.639, -6.943, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-6.943, -4.639, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-8.19, -1.629, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-8.19, 1.629, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-6.943, 4.639, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-4.639, 6.943, 1.6], "cut": true},
+     {"cyl": [1.2, 8.0], "at": [-1.629, 8.19, 1.6], "cut": true},
+     {"cyl": [11.1, 0.12], "at": [0, 0, 10.95], "colour": "#c4c6c9", "metal": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large", "cap_color": "#c4c6c9", "ribs": 16},
+   "material": "plastic, metal disc on top",
+   "colour": "#0f0f10",
+   "finish": "gloss black side; top disc of spun metal",
+   "detail": ["It leans with the display.", "No pointer."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "knob beside the display"},
+    {
+     "source": "SCR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2014/09/numark-screen.jpg",
+     "shows": "from above",
+     "found_on": "https://djtechtools.com/2014/09/10/numark-nv-controller-with-dual-screens-full-review/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 16 flutes.", "Spun metal disc on top."],
+   "unknown": ["detents per turn"],
+   "used_for": ["deck_left.sel", "deck_right.sel"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Framed key (FX 1-3, BEAT)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 11.9, "c": "drw", "src": "SIS", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 7.9, "c": "drw", "src": "SIS", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 1.5, "c": "drw", "src": "ELEV", "tol": 0.3, "how": "mean of the keys behind the pads"},
+    "corner_r": {"v": 1.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.9, "c": "drw", "src": "SIS", "tol": 0.4, "how": "the same place on the drawing of the sister unit.w"},
+    "opening_d": {"v": 8.9, "c": "drw", "src": "SIS", "tol": 0.4, "how": "the same place on the drawing of the sister unit.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 10.18, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19293.w"},
+    "top_d": {"v": 6.19, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19293.h"},
+    "edge_bevel": {"v": 0.86, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge to the top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.8], [0.3, 1.3], [0.8, 1.43]], "w": 11.9, "d": 7.9, "r": 1.1, "colour": "#c9b9bb", "glow": 0.25, "metal": false},
+     {"box": [10.183, 6.188, 0.06], "r": 0.3, "at": [0, 0, 1.42], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 12.9, "d": 8.9}, "light": "#e0262b"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#c9b9bb",
+   "detail": ["Off, the rim is milky grey, the letters dark grey."],
+   "light": {"colour": "#e0262b", "where": "edge band and lettering; the black top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N11",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-11.jpg",
+     "shows": "FX key close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "BEAT key at an angle"},
+    {
+     "source": "FX1SHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379844/111984/button-fx1-printing-2__99104.1544686581.jpg",
+     "shows": "the spare key"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379844/111984/button-fx1-printing-2__99104.1544686581.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part PT1110619507: FX 1 key, listed for the NV II"
+    }
+   ],
+   "build": ["Rounded block with a bevelled edge.", "Black printed field on top, translucent rim round it."],
+   "maker_part_no": "PT1110619507",
+   "used_for": ["deck_left.fx1", "deck_left.fx2", "deck_left.fx3", "deck_left.beat", "deck_right.fx1", "deck_right.fx2", "deck_right.fx3", "deck_right.beat"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Framed key (CUES, AUTO, LOOP, SAMPLER, SLICER)",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 17.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 8.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 1.7, "c": "drw", "src": "ELEV", "tol": 0.3, "how": "above the top face"},
+    "corner_r": {"v": 1.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.86, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2717.w"},
+    "opening_d": {"v": 8.67, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2717.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 15.57, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19346.w"},
+    "top_d": {"v": 6.59, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19346.h"},
+    "edge_bevel": {"v": 0.86, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge to the top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.0], [0.3, 1.5], [0.8, 1.63]], "w": 17.3, "d": 8.2, "r": 1.1, "colour": "#c9b9bb", "glow": 0.25, "metal": false},
+     {"box": [15.573, 6.586, 0.06], "r": 0.3, "at": [0, 0, 1.62], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 17.86, "d": 8.67}, "light": "#e0262b"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#c9b9bb",
+   "detail": ["Off, the rim is milky grey, the letters dark grey.", "They stand in a row in the same sunk field as the pads."],
+   "light": {"colour": "#e0262b", "where": "edge band and lettering; the black top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N41",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-4-1.jpg",
+     "shows": "five keys close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "N1",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-1.jpg",
+     "shows": "keys at an angle",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Rounded block with a bevelled edge.", "Black printed field on top, translucent rim round it."],
+   "used_for": [
+    "deck_left.mode_cues",
+    "deck_left.mode_auto",
+    "deck_left.mode_loop",
+    "deck_left.mode_sampler",
+    "deck_left.mode_slicer",
+    "deck_right.mode_cues",
+    "deck_right.mode_auto",
+    "deck_right.mode_loop",
+    "deck_right.mode_sampler",
+    "deck_right.mode_slicer"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 22.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 15.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 2.35, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 33.75 above the desk"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.65, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2528.w"},
+    "opening_d": {"v": 15.65, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2528.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 20.37, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19228.w"},
+    "top_d": {"v": 13.37, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19228.h"},
+    "edge_bevel": {"v": 0.82, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge to the top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.65], [0.3, 2.15], [0.8, 2.28]], "w": 22.0, "d": 15.1, "r": 1.2, "colour": "#cfcfd6", "glow": 0.25, "metal": false},
+     {"box": [20.366, 13.374, 0.06], "r": 0.3, "at": [0, 0, 2.27], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "hole": {"w": 22.65, "d": 15.65}, "light": "#3b62ff"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#cfcfd6",
+   "detail": ["The rim lights in any colour (RGB); the black top stays dark.", "Off, the rim is milky white."],
+   "light": {"colour": "#3b62ff", "where": "edge band and lettering; the black top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "N41",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-4-1.jpg",
+     "shows": "eight pads close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "N1",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-1.jpg",
+     "shows": "rim lit",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Rounded block with a bevelled edge.", "Black printed field on top, translucent rim round it."],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key, silver",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 8.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 1.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 33.3 above the desk"},
+    "corner_r": {"v": 1.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.61, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18693.w"},
+    "opening_d": {"v": 8.62, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18693.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 18.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "top_d": {"v": 6.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "edge_bevel": {"v": 0.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge to the top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.5], [0, 1.2], [0.3, 1.7], [0.8, 1.9]], "w": 20.2, "d": 8.2, "r": 1.1, "colour": "#c3c5c7", "glow": 0, "metal": true}]
+   },
+   "look": {"type": "button", "style": "lit_text grey", "hole": {"w": 20.61, "d": 8.62}, "light": "#e0262b", "cap_color": "#c3c5c7"},
+   "material": "plastic with a metal-look coat",
+   "colour": "#c3c5c7",
+   "finish": "satin silver, clear edge",
+   "light": {"colour": "#e0262b", "where": "the letters only"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N16",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-16.jpg",
+     "shows": "silver keys close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "KEYSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379862/116775/PT1110657403__23187.1676486055.png",
+     "shows": "the spare set"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379862/116775/PT1110657403__23187.1676486055.png",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part PT1110657403: set of SYNC, CUE and PLAY keys, listed for the NV II"
+    }
+   ],
+   "build": ["Rounded block with a bevelled edge.", "Letters glow."],
+   "maker_part_no": "PT1110657403",
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_transport",
+   "name": "CUE and PLAY/PAUSE key, silver",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 14.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 1.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 33.3 above the desk"},
+    "corner_r": {"v": 1.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.61, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18695.w"},
+    "opening_d": {"v": 14.61, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18695.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 18.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "top_d": {"v": 12.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "edge_bevel": {"v": 0.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge to the top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.5], [0, 1.2], [0.3, 1.7], [0.8, 1.9]], "w": 20.2, "d": 14.2, "r": 1.1, "colour": "#c3c5c7", "glow": 0, "metal": true}]
+   },
+   "look": {"type": "button", "style": "lit_text grey", "hole": {"w": 20.61, "d": 14.61}, "light": "#e0262b", "cap_color": "#c3c5c7"},
+   "material": "plastic with a metal-look coat",
+   "colour": "#c3c5c7",
+   "finish": "satin silver; CUE in red, play and pause in green",
+   "detail": ["A clear edge band 0.7 mm wide runs round the silver top."],
+   "light": {"colour": "#e0262b", "where": "the letters only"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "N16",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-16.jpg",
+     "shows": "silver keys close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "KEYSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379862/116775/PT1110657403__23187.1676486055.png",
+     "shows": "the spare set"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379862/116775/PT1110657403__23187.1676486055.png",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part PT1110657403: set of SYNC, CUE and PLAY keys, listed for the NV II"
+    }
+   ],
+   "build": ["Rounded block with a bevelled edge.", "Letters glow."],
+   "maker_part_no": "PT1110657403",
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_bend",
+   "name": "PITCH BEND key, black",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.9, "c": "drw", "src": "SIS", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 7.9, "c": "drw", "src": "SIS", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 1.2, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 32.6 above the desk"},
+    "corner_r": {"v": 1.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.9, "c": "drw", "src": "SIS", "tol": 0.4, "how": "the same place on the drawing of the sister unit.w"},
+    "opening_d": {"v": 8.9, "c": "drw", "src": "SIS", "tol": 0.4, "how": "the same place on the drawing of the sister unit.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 9.99, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19268.w"},
+    "top_d": {"v": 5.99, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19268.h"},
+    "edge_bevel": {"v": 0.96, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge to the top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -1.5], [0, 0.5], [0.3, 1.0], [0.8, 1.2]], "w": 11.9, "d": 7.9, "r": 1.1, "colour": "#121213", "glow": 0, "metal": false}]
+   },
+   "look": {"type": "button", "style": "black", "hole": {"w": 12.9, "d": 8.9}, "light": null},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin black, white sign",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N9",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-9.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Rounded block with a bevelled edge."],
+   "used_for": ["deck_left.pitch_bend_minus", "deck_left.pitch_bend_plus", "deck_right.pitch_bend_minus", "deck_right.pitch_bend_plus"]
+  },
+  {
+   "id": "key_round",
+   "name": "Round key (SLIP, BLEEP, SCRATCH, TOUCH FX, FILTER ROLL)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "dia": {"v": 11.98, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F17759.w"},
+    "h": {"v": 1.5, "c": "drw", "src": "ELEV", "tol": 0.3, "how": "top 32.9 above the desk"}
+   },
+   "dims": {"opening_dia": {"v": 13.15, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2314.w"}, "top_dia": {"v": 10.28, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19278.w"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[5.99, -1.5], [5.99, 0.9], [5.59, 1.35], [5.141, 1.43]], "colour": "#d9a3a6", "glow": 0.25},
+     {"cyl": [10.181, 0.06], "at": [0, 0, 1.42], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 13.15, "light": "#e0262b"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#d9a3a6",
+   "finish": "black print, red letters",
+   "detail": ["Off, the rim is milky grey, the letters dark grey.", "TOUCH FX and FILTER ROLL carry a pointing hand; it lights yellow."],
+   "light": {"colour": "#e0262b", "where": "rim and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "N15",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-15.jpg",
+     "shows": "key close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "N11",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-11.jpg",
+     "shows": "red rim and letters",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": ["deck_left.slip", "deck_left.bleep", "deck_left.scratch", "deck_left.touch_fx", "deck_right.slip", "deck_right.bleep", "deck_right.scratch", "deck_right.filter_roll"]
+  },
+  {
+   "id": "key_ab",
+   "name": "FX assign key A or B",
+   "kind": "button",
+   "count": 10,
+   "size": {"dia": {"v": 8.18, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F17708.w"}, "h": {"v": 1.5, "c": "photo", "src": "DET2", "tol": 0.5, "how": "against the key width"}},
+   "dims": {"opening_dia": {"v": 9.08, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F882.w"}, "top_dia": {"v": 6.39, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19194.w"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[4.091, -1.5], [4.091, 0.9], [3.691, 1.35], [3.195, 1.43]], "colour": "#d9a3a6", "glow": 0.25},
+     {"cyl": [6.29, 0.06], "at": [0, 0, 1.42], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 9.08, "light": "#e0262b"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#d9a3a6",
+   "finish": "black print, red letter",
+   "light": {"colour": "#e0262b", "where": "rim and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "keys behind the knobs"},
+    {
+     "source": "N3",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-3.jpg",
+     "shows": "keys close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": ["mixer.mic_fx_a", "mixer.mic_fx_b", "mixer.fx_a_3", "mixer.fx_b_3", "mixer.fx_a_1", "mixer.fx_b_1", "mixer.fx_a_2", "mixer.fx_b_2", "mixer.fx_a_4", "mixer.fx_b_4"]
+  },
+  {
+   "id": "key_pfl",
+   "name": "Headphone cue key",
+   "kind": "button",
+   "count": 4,
+   "size": {"dia": {"v": 8.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "key edge"}, "h": {"v": 1.5, "c": "photo", "src": "DET2", "tol": 0.5, "how": "against the key width"}},
+   "dims": {"opening_dia": {"v": 8.98, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F993.w"}, "top_dia": {"v": 6.99, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19311.w"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [{"rz": [[4.1, -1.5], [4.1, 0.9], [3.7, 1.35], [3.494, 1.43]], "colour": "#d9a3a6", "glow": 0.25}, {"cyl": [6.888, 0.06], "at": [0, 0, 1.42], "colour": "#101012"}]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 8.98, "light": "#e0262b"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#d9a3a6",
+   "finish": "black print with a headphone sign",
+   "light": {"colour": "#e0262b", "where": "rim and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "key beside the FILTER knob"},
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "four keys",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": ["mixer.cue_3", "mixer.cue_1", "mixer.cue_2", "mixer.cue_4"]
+  },
+  {
+   "id": "key_param",
+   "name": "PARAMETER ADJUST key, black",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inside the drawn edge"},
+    "h": {"v": 1.2, "c": "drw", "src": "ELEV", "tol": 0.4, "how": "like PITCH BEND beside it"}
+   },
+   "dims": {"opening_dia": {"v": 9.26, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2307.w"}, "top_dia": {"v": 7.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "flat top"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "ELEV+TOP", "tol": 0.3, "solids": [{"rz": [[4.35, -1.5], [4.35, 0.6], [3.95, 1.05], [3.5, 1.2]], "colour": "#121213"}]},
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 9.26, "cap_color": "#121213"},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin black, white triangle",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N9",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-9.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": ["deck_left.param_down", "deck_left.param_up", "deck_right.param_down", "deck_right.param_up"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key, silver, in a dish",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.4, "c": "drw", "src": "TOP", "tol": 0.4, "how": "inside the drawn edge"},
+    "h": {"v": 1.5, "c": "drw", "src": "ELEV", "tol": 0.4, "how": "level with the round keys"}
+   },
+   "dims": {
+    "opening_dia": {"v": 14.96, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2483.w"},
+    "top_dia": {"v": 12.4, "c": "drw", "src": "TOP", "tol": 0.5, "how": "flat top"},
+    "dish_dia": {"v": 25.67, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2312.w"},
+    "dish_inner_dia": {"v": 24.16, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2482.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.3,
+    "solids": [{"rz": [[7.2, -1.5], [7.2, 0.9], [6.8, 1.35], [6.2, 1.5]], "colour": "#c9cbcc", "metal": true}]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 14.96, "light": "#ffffff", "cap_color": "#c9cbcc"},
+   "material": "plastic with a metal-look coat",
+   "colour": "#c9cbcc",
+   "finish": "satin silver, red letters",
+   "light": {"colour": "#ffffff", "where": "white, the whole key; letters red"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan with the dish",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N17",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-17.jpg",
+     "shows": "SHIFT key in its dish",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "lit white",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "unknown": ["depth of the dish: it looks about 1 mm"],
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "key_disp",
+   "name": "Small key beside the display",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "dia": {"v": 7.96, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F17338.w"},
+    "h": {"v": 1.3, "c": "drw", "src": "ELEV+TOP", "tol": 0.2, "how": "round top of the key lies 1.3 above the glass, square to it"}
+   },
+   "dims": {"gap_dia": {"v": 8.99, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1026.w"}, "top_dia": {"v": 6.92, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F17339.w"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "ELEV+TOP", "tol": 0.3, "solids": [{"rz": [[4.0, -0.6], [4.0, 0.8], [3.8, 1.1], [3.45, 1.3], [0, 1.3]], "colour": "#1c1d1f"}]},
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 8.99, "cap_color": "#1c1d1f"},
+   "material": "rubber or soft plastic (est)",
+   "colour": "#17181a",
+   "finish": "matt dark grey, no print on the key",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "height on the leaning face",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "SCR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2014/09/numark-screen.jpg",
+     "shows": "keys straight on",
+     "found_on": "https://djtechtools.com/2014/09/10/numark-nv-controller-with-dual-screens-full-review/"
+    },
+    {
+     "source": "N2",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-2.jpg",
+     "shows": "keys at an angle",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": [
+    "deck_left.disp_l_deck",
+    "deck_left.disp_l_range",
+    "deck_left.disp_l_adjust",
+    "deck_left.disp_l_slip",
+    "deck_left.disp_r_load",
+    "deck_left.disp_r_back",
+    "deck_left.disp_r_panel",
+    "deck_left.disp_r_dview",
+    "deck_right.disp_l_deck",
+    "deck_right.disp_l_range",
+    "deck_right.disp_l_adjust",
+    "deck_right.disp_l_slip",
+    "deck_right.disp_r_load",
+    "deck_right.disp_r_back",
+    "deck_right.disp_r_panel",
+    "deck_right.disp_r_dview"
+   ]
+  },
+  {
+   "id": "key_disp_big",
+   "name": "Large key beside the display",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.66, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F17344.w"},
+    "h": {"v": 1.3, "c": "drw", "src": "ELEV+TOP", "tol": 0.2, "how": "round top of the key lies 1.3 above the glass, square to it"}
+   },
+   "dims": {"gap_dia": {"v": 12.96, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1027.w"}, "top_dia": {"v": 10.77, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F17343.w"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "ELEV+TOP", "tol": 0.3, "solids": [{"rz": [[5.85, -0.6], [5.85, 0.8], [5.65, 1.1], [5.4, 1.3], [0, 1.3]], "colour": "#1c1d1f"}]},
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 12.96, "cap_color": "#1c1d1f"},
+   "material": "rubber or soft plastic (est)",
+   "colour": "#17181a",
+   "finish": "matt dark grey, no print on the key",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "height on the leaning face",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "SCR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2014/09/numark-screen.jpg",
+     "shows": "keys straight on",
+     "found_on": "https://djtechtools.com/2014/09/10/numark-nv-controller-with-dual-screens-full-review/"
+    },
+    {
+     "source": "N2",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-2.jpg",
+     "shows": "keys at an angle",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": ["deck_left.disp_l_tap", "deck_right.disp_l_tap"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel body with 27 grip grooves",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 115.85, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2230.w"},
+    "top_dia": {"v": 104.4, "c": "drw", "src": "ELEV", "tol": 0.6, "how": "upper edge of the slope"},
+    "h": {"v": 10.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top edge 42.3 above the desk"},
+    "recess_dia": {"v": 122.52, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2333.w"},
+    "hub_dia": {"v": 38.93, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19338.w"}
+   },
+   "dims": {
+    "gap_dia": {"v": 122.52, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2333.w"},
+    "groove_count": {
+     "v": 27.0,
+     "c": "photo",
+     "src": "ORTHO",
+     "tol": 0,
+     "how": "counted by the light round the edge on three straight pictures; the drawing shows 22 flat facets, no picture does"
+    },
+    "groove_w": {"v": 3.4, "c": "photo", "src": "ORTHO", "tol": 0.4, "how": "across the groove"},
+    "groove_depth": {"v": 0.9, "c": "photo", "src": "DET1", "tol": 0.4, "how": "against its width"},
+    "groove_low_z": {"v": 2.6, "c": "photo", "src": "DET1", "tol": 0.7, "how": "round lower end above the bottom edge of the slope"},
+    "first_groove_deg": {"v": 0.4, "c": "photo", "src": "ORTHO", "tol": 2, "how": "from +x toward the player; the wheel turns"},
+    "side_lean_deg": {"v": 33.0, "c": "drw", "src": "ELEV", "tol": 1.5, "how": "the side leans in"},
+    "plate_dia": {"v": 97.58, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1183.w"},
+    "gap_under_rim": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "dark line under the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[57.95, 0.4], [57.95, 1.0], [52.2, 9.9], [51.3, 10.7], [49.1, 10.9], [48.85, 10.5], [0, 10.5]]},
+     {"cyl": [3.2, 14], "at": [57.099, 0.399, 3.4], "axis": [-0.543, -0.004, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [55.468, 13.556, 3.4], "axis": [-0.527, -0.129, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [50.846, 25.982, 3.4], "axis": [-0.483, -0.247, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [43.484, 37.008, 3.4], "axis": [-0.413, -0.352, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [33.777, 46.038, 3.4], "axis": [-0.321, -0.438, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [22.25, 52.587, 3.4], "axis": [-0.211, -0.5, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [9.522, 56.3, 3.4], "axis": [-0.09, -0.535, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-3.718, 56.979, 3.4], "axis": [0.035, -0.542, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-16.758, 54.586, 3.4], "axis": [0.159, -0.519, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-28.895, 49.25, 3.4], "axis": [0.275, -0.468, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-39.473, 41.258, 3.4], "axis": [0.375, -0.392, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-47.924, 31.043, 3.4], "axis": [0.455, -0.295, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-53.791, 19.154, 3.4], "axis": [0.511, -0.182, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-56.759, 6.233, 3.4], "axis": [0.539, -0.059, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-56.666, -7.025, 3.4], "axis": [0.539, 0.067, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-53.519, -19.903, 3.4], "axis": [0.509, 0.189, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-47.486, -31.709, 3.4], "axis": [0.451, 0.301, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-38.893, -41.806, 3.4], "axis": [0.37, 0.397, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-28.204, -49.648, 3.4], "axis": [0.268, 0.472, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-15.994, -54.814, 3.4], "axis": [0.152, 0.521, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [-2.922, -57.025, 3.4], "axis": [0.028, 0.542, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [10.308, -56.162, 3.4], "axis": [-0.098, 0.534, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [22.982, -52.271, 3.4], "axis": [-0.218, 0.497, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [34.417, -45.562, 3.4], "axis": [-0.327, 0.433, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [43.996, -36.397, 3.4], "axis": [-0.418, 0.346, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [51.204, -25.27, 3.4], "axis": [-0.487, 0.24, 0.84], "cut": true},
+     {"cyl": [3.2, 14], "at": [55.651, -12.78, 3.4], "axis": [-0.529, 0.121, 0.84], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "scalloped metal",
+    "top_finish": "metal",
+    "top_color": "#a9abae",
+    "rim_color": "#aeb0b8",
+    "hub_color": "#1a1a1b",
+    "scallops": 27,
+    "scallop_len_mm": 12.4
+   },
+   "material": "plastic, metallic silver paint",
+   "colour": "#aeb0b8",
+   "finish": "satin silver, fine sparkle; bright edges round each groove",
+   "detail": [
+    "The side leans in by 33 degrees. 27 grooves with a round lower end run out through the top edge and make it look toothed from above.",
+    "It turns in a round recess 122.5 mm wide."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "metal plate senses the hand"},
+   "references": [
+    {
+     "source": "UDECK",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c73bbac4-9d2c-4bc1-a177-4670c1b347d3?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole wheel close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2471423336-numark-nv-ii-4-deck-dj-controller-voor-serato"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan: rings 117.4, 115.9, 97.6",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "27 grooves from above",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {"source": "DET1", "url": "https://www.numark.com/images/product_large/NVII_detail1_3000x1875_web.jpg", "shows": "round lower ends of the grooves"}
+   ],
+   "build": ["Revolve the outline.", "Cut 27 leaning grooves with a round bottom, about 0.9 mm deep.", "Lay the metal plate into the top."],
+   "unknown": ["how deep it goes below the panel"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog plate, brushed metal",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 97.58, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1183.w"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "thin sheet; its edge shows as a fine step"}
+   },
+   "dims": {
+    "sign_dia": {"v": 38.93, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19338.w"},
+    "sign_hole_dia": {"v": 7.08, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19339.w"}
+   },
+   "profile": {"kind": "solids", "c": "drw", "src": "TOP", "tol": 0.3, "solids": [{"cyl": [97.6, 0.5]}]},
+   "look": {"type": "jog_plate"},
+   "material": "aluminium (looks like it)",
+   "colour": "#b9babb",
+   "finish": "spun hairlines in circles, bright fan-shaped highlights; black maker sign in the middle (leave blank)",
+   "references": [
+    {
+     "source": "UDECK",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c73bbac4-9d2c-4bc1-a177-4670c1b347d3?rule=ecg_mp_eps$_87.jpg",
+     "shows": "plate at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2471423336-numark-nv-ii-4-deck-dj-controller-voor-serato"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "plate from above",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plate and sign",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "WHEELSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379832/113638/NP311MAR229__42016.1550652599.jpg",
+     "shows": "the spare plate"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379832/113638/NP311MAR229__42016.1550652599.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part NP311MAR229: wheel plate, listed for the NV II"
+    }
+   ],
+   "build": ["Flat disc, radial anisotropic finish.", "Leave the 38.9 mm sign blank."],
+   "unknown": ["thickness"],
+   "maker_part_no": "NP311MAR229",
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jog_well",
+   "name": "Dark floor under the jog",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "dia": {"v": 122.0, "c": "est", "src": null, "tol": 1, "how": "closes the opening of the jog"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "not visible"}
+   },
+   "look": {"type": "plate"},
+   "material": "not seen",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "UDECK",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c73bbac4-9d2c-4bc1-a177-4670c1b347d3?rule=ecg_mp_eps$_87.jpg",
+     "shows": "dark gap between wheel and panel",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2471423336-numark-nv-ii-4-deck-dj-controller-voor-serato"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Only a dark disc below the wheel."],
+   "used_for": ["deck_left.jog_well", "deck_right.jog_well"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap (channel faders and crossfader)",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 20.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, x 207.6 to 227.6"},
+     "d": {"v": 9.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, y 216.7 to 225.8"},
+     "h": {"v": 17.2, "c": "photo", "src": "DET2", "tol": 0.5, "how": "top edge and its mirror image in the gloss panel, solved camera, two caps"},
+     "color": "#121213",
+     "finish": "satin",
+     "shape": "fin",
+     "line": true,
+     "line_color": "#ececed"
+    }
+   },
+   "dims": {
+    "top_d": {"v": 4.6, "c": "drw", "src": "TOP", "tol": 0.5, "how": "flat of the top"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "DET2", "tol": 0.2, "how": "groove with a white floor, against the cap width"},
+    "line_depth": {"v": 0.9, "c": "photo", "src": "DET2", "tol": 0.3, "how": "groove, against its width"},
+    "line_on_top_len": {"v": 3.6, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line runs in from both ends"},
+    "clearance": {"v": 2.3, "c": "photo", "src": "DET2", "tol": 0.5, "how": "lower edge and its mirror image in the gloss panel, solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "end outline pulled along the width",
+    "c": "drw",
+    "src": "TOP+DET2",
+    "tol": 0.4,
+    "solids": [
+     {"side": [[-4.55, 2.3], [-4.55, 3.1], [-3.1, 15.8], [-2.3, 17.2], [2.3, 17.2], [3.1, 15.8], [4.55, 3.1], [4.55, 2.3]], "w": 19.9, "round": 0.5},
+     {"box": [1.8, 1.3, 30], "at": [9.95, 0, 0], "cut": true},
+     {"box": [1.8, 1.3, 30], "at": [-9.95, 0, 0], "cut": true},
+     {"box": [7.2, 1.3, 1.8], "at": [9.95, 0, 16.3], "cut": true},
+     {"box": [7.2, 1.3, 1.8], "at": [-9.95, 0, 16.3], "cut": true},
+     {"box": [18.24, 1.24, 14.07], "at": [0, 0, 2.32], "colour": "#ececed"},
+     {"box": [1.2, 3.0, 4.3], "at": [0, 0, -2.0], "colour": "#b9babb", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "detail": [
+    "Tall wedge, 9 mm deep at the foot and about 5 at the top, with a soft top edge.",
+    "A groove with a white floor starts 3.6 mm in on the top at each short end, runs over the edge and down to the foot.",
+    "It stands 2.3 mm clear of the panel on a flat metal stem."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "scale of the channel faders, y 220.9 to 265.7"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "five caps from the side"},
+    {
+     "source": "XF",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-22.jpg",
+     "shows": "crossfader cap close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "CAPSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/358962/116295/PT11106163__28116.1651762357.jpg",
+     "shows": "the spare cap"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/358962/116295/PT11106163__28116.1651762357.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part PT11106163: fader cap, white line on both short ends, listed for the NV II"
+    }
+   ],
+   "build": ["Pull the end outline along 19.9 mm.", "Round all edges 0.4 mm.", "White line on both short ends."],
+   "maker_part_no": "PT11106163",
+   "used_for": ["mixer.fader_3", "mixer.fader_1", "mixer.fader_2", "mixer.fader_4", "mixer.crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 19.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "x 9.4 to 29.4"},
+     "d": {"v": 17.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, y 130.0 to 147.2"},
+     "h": {"v": 10.8, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "top 42.2 above the desk"},
+     "color": "#121213",
+     "finish": "satin",
+     "shape": "saddle",
+     "line": true,
+     "line_color": "#ececed"
+    }
+   },
+   "dims": {
+    "crest_d": {"v": 6.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "crest between its two edges"},
+    "base_h": {"v": 2.5, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "straight lower band, 32.3 to 34.8 above the desk"},
+    "clearance": {"v": 0.9, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "gap to the panel"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "white line"},
+    "line_on_top_len": {"v": 3.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "line runs in from both ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "end outline pulled along the width",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [-8.55, 0.9], [-8.55, 2.9], [-8.0, 3.5], [-6.0, 4.4], [-4.7, 6.2], [-4.0, 8.6], [-3.3, 10.3], [-2.5, 10.8], [2.5, 10.8], [3.3, 10.3], [4.0, 8.6], [4.7, 6.2],
+       [6.0, 4.4], [8.0, 3.5], [8.55, 2.9], [8.55, 0.9]
+      ],
+      "w": 19.9,
+      "round": 0.3
+     },
+     {"box": [1.2, 4.0, 3.4], "at": [0, 0, -2.4], "colour": "#1b1b1c"},
+     {"box": [3.6, 1.1, 0.16], "at": [8.15, 0, 10.7], "colour": "#ececed"},
+     {"box": [3.6, 1.1, 0.16], "at": [-8.15, 0, 10.7], "colour": "#ececed"},
+     {"box": [0.16, 1.1, 9.1], "at": [9.95, 0, 1.3], "colour": "#ececed"},
+     {"box": [0.16, 1.1, 9.1], "at": [-9.95, 0, 1.3], "colour": "#ececed"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, soft",
+   "detail": ["Broad foot, hollow flanks, narrow round crest: a saddle.", "A white line on the crest at both ends runs down to the panel."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 99.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "first to last mark"}},
+   "references": [
+    {
+     "source": "PITCH",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-8.jpg",
+     "shows": "cap close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline from the front",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "PITCHSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/358952/108458/yhst-15436568105612_2269_103204088__35185.1544683868.jpg",
+     "shows": "the spare cap"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c73bbac4-9d2c-4bc1-a177-4670c1b347d3?rule=ecg_mp_eps$_87.jpg",
+     "shows": "end outline",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2471423336-numark-nv-ii-4-deck-dj-controller-voor-serato"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/358952/108458/yhst-15436568105612_2269_103204088__35185.1544683868.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part PT1110612401: pitch slider cap, listed for the NV II"
+    }
+   ],
+   "build": ["Pull the end outline along 19.9 mm.", "Round all edges 0.3 mm.", "White line on both ends."],
+   "unknown": ["stem under the cap"],
+   "maker_part_no": "PT1110612401",
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "switch_ab",
+   "name": "Crossfader assign switch, A / OFF / B",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "w": {"v": 12.38, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F994.w"},
+    "d": {"v": 6.39, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F994.h"},
+    "h": {"v": 5.0, "c": "photo", "src": "DET2", "tol": 0.4, "how": "top of the lever with the solved camera"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.38, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F994.w"},
+    "opening_d": {"v": 6.39, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F994.h"},
+    "opening_corner_r": {"v": 3.19, "c": "drw", "src": "TOP", "tol": 0.3, "how": "round ends"},
+    "lever_dia": {"v": 5.1, "c": "photo", "src": "DET2", "tol": 0.3, "how": "against the slot, 12.4 long"},
+    "step": {"v": 3.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from one place to the next"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "DET2+TOP",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0.05, -3.2], [0.05, -0.5], [0.6, -0.1]], "w": 12.38, "d": 6.387, "r": 3.093, "colour": "#0b0b0c"},
+     {"inset": [[0, -4], [0, 1]], "w": 10.48, "d": 4.487, "r": 2.193, "cut": true},
+     {"inset": [[0, -4.2], [0, -3.0]], "w": 10.58, "d": 4.587, "r": 2.193, "colour": "#050505"},
+     {"rz": [[2.55, -3], [2.55, 4.7], [2.25, 5.0]], "at": [0, 0, 0], "colour": "#c9cbcd", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "3-way lever"},
+   "material": "metal lever (looks like it), black plastic slot",
+   "colour": "#c9cbcd",
+   "finish": "satin silver",
+   "motion": {"kind": "slide", "axis": "x", "positions": 3},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "levers close up"},
+    {
+     "source": "N17",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-17.jpg",
+     "shows": "levers from the front",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Black sunk slot with round ends.", "Straight round lever 5.1 mm wide with fine turned rings."],
+   "used_for": ["mixer.assign_3", "mixer.assign_1", "mixer.assign_2", "mixer.assign_4"]
+  },
+  {
+   "id": "switch_mic",
+   "name": "Switch AUX / OFF / MIC",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "d": {"v": 12.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "h": {"v": 5.0, "c": "photo", "src": "DET2", "tol": 0.4, "how": "top of the lever with the solved camera"}
+   },
+   "dims": {
+    "opening_w": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.w"},
+    "opening_d": {"v": 12.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn outline.h"},
+    "opening_corner_r": {"v": 3.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "round ends"},
+    "lever_dia": {"v": 5.1, "c": "photo", "src": "DET2", "tol": 0.3, "how": "against the slot, 12.4 long"},
+    "step": {"v": 3.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from one place to the next"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "DET2+TOP",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0.05, -3.2], [0.05, -0.5], [0.6, -0.1]], "w": 6.4, "d": 12.4, "r": 3.1, "colour": "#0b0b0c"},
+     {"inset": [[0, -4], [0, 1]], "w": 4.5, "d": 10.5, "r": 2.2, "cut": true},
+     {"inset": [[0, -4.2], [0, -3.0]], "w": 4.6, "d": 10.6, "r": 2.2, "colour": "#050505"},
+     {"rz": [[2.55, -3], [2.55, 4.7], [2.25, 5.0]], "at": [0, 0, 0], "colour": "#c9cbcd", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "3-way lever"},
+   "material": "metal lever (looks like it), black plastic slot",
+   "colour": "#c9cbcd",
+   "finish": "satin silver",
+   "motion": {"kind": "slide", "axis": "y", "positions": 3},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "lever behind the knobs"},
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Black sunk slot with round ends.", "Straight round lever 5.1 mm wide with fine turned rings."],
+   "used_for": ["mixer.mic_select"]
+  },
+  {
+   "id": "switch_cf",
+   "name": "Switch with two places (CF START A, CF CONTOUR, CF START B)",
+   "kind": "switch",
+   "count": 3,
+   "size": {
+    "w": {"v": 8.64, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1002.w"},
+    "d": {"v": 6.14, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1002.h"},
+    "h": {"v": 0.1, "c": "photo", "src": "DET2", "tol": 0.5, "how": "level with the panel, solved camera"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.64, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1002.w"},
+    "opening_d": {"v": 6.14, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1002.h"},
+    "opening_corner_r": {"v": 3.07, "c": "drw", "src": "TOP", "tol": 0.3, "how": "round ends"},
+    "lever_dia": {"v": 5.1, "c": "photo", "src": "DET2", "tol": 0.3, "how": "against the slot, 12.4 long"},
+    "step": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from one place to the next"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "DET2+TOP",
+    "tol": 0.5,
+    "solids": [
+     {"inset": [[0.05, -3.2], [0.05, -0.5], [0.6, -0.1]], "w": 8.638, "d": 6.139, "r": 2.97, "colour": "#0b0b0c"},
+     {"inset": [[0, -4], [0, 1]], "w": 6.738, "d": 4.239, "r": 2.07, "cut": true},
+     {"inset": [[0, -4.2], [0, -3.0]], "w": 6.838, "d": 4.339, "r": 2.07, "colour": "#050505"},
+     {"rz": [[2.55, -3], [2.55, -0.2], [2.25, 0.1]], "at": [-1.25, 0, 0], "colour": "#c9cbcd", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "2-way lever"},
+   "material": "metal lever (looks like it), black plastic slot",
+   "colour": "#c9cbcd",
+   "finish": "satin silver",
+   "motion": {"kind": "slide", "axis": "x", "positions": 2},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "levers in front of the faders"},
+    {
+     "source": "N17",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-17.jpg",
+     "shows": "levers from the front",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Black sunk slot with round ends.", "Straight round lever 5.1 mm wide with fine turned rings."],
+   "used_for": ["mixer.start_a", "mixer.contour", "mixer.start_b"]
+  },
+  {
+   "id": "beat_lamps",
+   "name": "Beat lamps, eleven in a row",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 74.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer edges"},
+    "d": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18980.h"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "printed windows, level with the gloss plate"}
+   },
+   "dims": {
+    "led_w": {"v": 4.85, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18980.w"},
+    "led_d": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F18980.h"},
+    "led_pitch": {"v": 6.99, "c": "drw", "src": "TOP", "tol": 0.05, "how": "mean of ten"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.2,
+    "solids": [
+     {"box": [4.8, 1.9, 0.06], "at": [-34.94, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [-27.952, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [-20.964, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [-13.976, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [-6.988, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [0.0, 0, 0], "colour": "#ffffff", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [6.988, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [13.976, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [20.964, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [27.952, 0, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [4.8, 1.9, 0.06], "at": [34.94, 0, 0], "colour": "#ff2430", "glow": 0.9}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "flush windows"},
+   "material": "windows in the gloss plate",
+   "colour": "#ff2430",
+   "finish": "gloss",
+   "light": {"colour": "white in the middle, red on both sides", "count": 11},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "eleven windows",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "row between the knobs",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    },
+    {
+     "source": "N17",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-17.jpg",
+     "shows": "row from the front",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    }
+   ],
+   "build": ["Eleven emissive windows level with the gloss plate."],
+   "used_for": ["mixer.beatkeeper"]
+  },
+  {
+   "id": "meter_channel",
+   "name": "Channel level, five lamps",
+   "kind": "lens",
+   "count": 4,
+   "size": {
+    "w": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer edges"},
+    "d": {"v": 32.75, "c": "drw", "src": "TOP", "tol": 0.3, "how": "first to last lamp"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "printed windows, level with the gloss plate"}
+   },
+   "dims": {
+    "led_w": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19000.w"},
+    "led_d": {"v": 4.79, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19000.h"},
+    "led_pitch": {"v": 6.99, "c": "drw", "src": "TOP", "tol": 0.05, "how": "mean of eight"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.2,
+    "solids": [
+     {"box": [1.9, 4.8, 0.06], "at": [0.0, -13.98, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [0.0, -6.99, 0], "colour": "#f59a1c", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [0.0, 0.0, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [0.0, 6.99, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [0.0, 13.98, 0], "colour": "#2fe06a", "glow": 0.9}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "flush windows"},
+   "material": "windows in the gloss plate",
+   "colour": "#2fe06a",
+   "finish": "gloss",
+   "light": {"colour": "red, amber, green, green, green from the rear", "count": 5},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "five windows a row",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N3",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-3.jpg",
+     "shows": "lamps close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "rows between the knobs",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Emissive windows level with the gloss plate."],
+   "used_for": ["mixer.level_3", "mixer.level_1", "mixer.level_2", "mixer.level_4"]
+  },
+  {
+   "id": "meter_master",
+   "name": "Master level, two rows of five lamps",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer edges"},
+    "d": {"v": 32.75, "c": "drw", "src": "TOP", "tol": 0.3, "how": "first to last lamp"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "printed windows, level with the gloss plate"}
+   },
+   "dims": {
+    "led_w": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19000.w"},
+    "led_d": {"v": 4.79, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F19000.h"},
+    "led_pitch": {"v": 6.99, "c": "drw", "src": "TOP", "tol": 0.05, "how": "mean of eight"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.2,
+    "solids": [
+     {"box": [1.9, 4.8, 0.06], "at": [-2.5, -13.98, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [-2.5, -6.99, 0], "colour": "#f59a1c", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [-2.5, 0.0, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [-2.5, 6.99, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [-2.5, 13.98, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [2.5, -13.98, 0], "colour": "#ff2430", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [2.5, -6.99, 0], "colour": "#f59a1c", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [2.5, 0.0, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [2.5, 6.99, 0], "colour": "#2fe06a", "glow": 0.9},
+     {"box": [1.9, 4.8, 0.06], "at": [2.5, 13.98, 0], "colour": "#2fe06a", "glow": 0.9}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "flush windows"},
+   "material": "windows in the gloss plate",
+   "colour": "#2fe06a",
+   "finish": "gloss",
+   "light": {"colour": "red, amber, green, green, green from the rear", "count": 10},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "five windows a row",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "N3",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-3.jpg",
+     "shows": "lamps close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "rows between the knobs",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Emissive windows level with the gloss plate."],
+   "used_for": ["mixer.master_level"]
+  },
+  {
+   "id": "takeover_lamps",
+   "name": "Takeover lamps beside the pitch slider: two arrows and a bar",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.58, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2371.w"},
+    "d": {"v": 29.0, "c": "drw", "src": "TOP", "tol": 0.5, "how": "tip of the upper arrow to tip of the lower one"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "flush windows"}
+   },
+   "dims": {
+    "bar_w": {"v": 5.58, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2371.w"},
+    "bar_d": {"v": 2.57, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2371.h"},
+    "arrow_w": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "arrow"},
+    "arrow_d": {"v": 5.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "arrow"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"box": [5.6, 2.6, 0.06], "at": [0, 0, 0], "colour": "#e8eaf0", "glow": 0.6},
+     {"xy": [[-2.9, -9.1], [2.9, -9.1], [0, -14.2]], "h": 0.06, "colour": "#cfd2da", "glow": 0.4},
+     {"xy": [[-2.9, 8.3], [0, 13.4], [2.9, 8.3]], "h": 0.06, "colour": "#cfd2da", "glow": 0.4}
+    ]
+   },
+   "look": {"type": "led", "style": "flush windows"},
+   "material": "windows",
+   "colour": "#e8eaf0",
+   "finish": "satin",
+   "light": {"colour": "arrows red, bar white", "count": 3},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "PITCH",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-8.jpg",
+     "shows": "lamps close up",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/top-down-flat/numark-nv-top-down-xl.jpg",
+     "shows": "lamps lit",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Three emissive windows level with the top."],
+   "used_for": ["deck_left.takeover", "deck_right.takeover"]
+  },
+  {
+   "id": "xf_panel",
+   "name": "Crossfader panel, can be taken out",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 104.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1004.w"},
+    "d": {"v": 22.16, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1004.h"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "sheet of the module"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corners"},
+    "screw_x": [228.09, 242.06, 306.95, 320.92],
+    "screw_y": {"v": 296.78, "c": "drw", "src": "SIS", "tol": 0.2, "how": "four holes"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 1.4], [0.1, 1.5]], "w": 103.6, "d": 21.8, "r": 3.0}, {"box": [55.9, 3.4, 5], "at": [0, 0.1, -1], "cut": true}]
+   },
+   "look": {"type": "plate"},
+   "material": "metal sheet, gloss black film (est)",
+   "colour": "#08080a",
+   "finish": "gloss black, white marks",
+   "detail": [
+    "The whole crossfader with its panel lifts out after the two outer screws are taken out.",
+    "Two outer screws have a hexagon socket, the two inner holes hold the slider."
+   ],
+   "references": [
+    {
+     "source": "XF",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-22.jpg",
+     "shows": "panel lifted out with its slider and board",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "panel in place"}
+   ],
+   "build": ["Flat plate level with the mixer top, slit 55.9 x 3.4."],
+   "unknown": ["thickness"],
+   "used_for": ["xf_panel"]
+  },
+  {
+   "id": "xf_screw",
+   "name": "Screw of the crossfader panel",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "SIS", "tol": 0.2, "how": "head"}, "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "flat head, nearly level"}},
+   "dims": {
+    "sink_dia": {"v": 6.3, "c": "drw", "src": "SIS", "tol": 0.3, "how": "sunk ring"},
+    "socket_w": {"v": 2.0, "c": "drw", "src": "SIS", "tol": 0.3, "how": "hexagon socket"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "SIS",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[3.0, 0], [3.0, 0.2], [2.3, 0.5], [0, 0.5]]},
+     {"xy": [[1.15, 0.0], [0.575, 0.996], [-0.575, 0.996], [-1.15, 0.0], [-0.575, -0.996], [0.575, -0.996]], "h": 2, "at": [0, 0, 0.1], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#17171a",
+   "finish": "black",
+   "references": [
+    {
+     "source": "XF",
+     "url": "https://djworx.com/wp-content/uploads/2014/11/numark-nv-22.jpg",
+     "shows": "screw hole",
+     "found_on": "https://djworx.com/review-numark-nv-serato-dj-controller/"
+    },
+    {"source": "DET2", "url": "https://www.numark.com/images/product_large/NVII_detail2_3000x1875_web.jpg", "shows": "screws in place"}
+   ],
+   "build": ["Low round head with a hexagon socket."],
+   "used_for": ["xf_screw_1", "xf_screw_2", "xf_screw_3", "xf_screw_4"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket, gold",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 8.3, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "barrel"},
+    "protrude": {"v": 8.9, "c": "drw", "src": "TOP", "tol": 0.4, "how": "out of the rear wall"}
+   },
+   "dims": {
+    "pitch": {"v": 14.93, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "mean of three pairs"},
+    "flange_dia": {"v": 9.0, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "ring at the wall"},
+    "insert_dia": {"v": 6.3, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "coloured plastic"},
+    "pin_hole_dia": {"v": 4.0, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "hole"}
+   },
+   "look": {"type": "socket", "style": "rca_white gold"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "red R, white L",
+   "finish": "gold",
+   "references": [
+    {
+     "source": "LREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014215.webp",
+     "shows": "four sockets close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "INPUT sockets close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/reverse/numark-nv-reverse-xl.jpg",
+     "shows": "whole rear",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Gold barrel, coloured insert, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.in_r", "rear.in_l", "rear.booth_r", "rear.booth_l", "rear.master_r", "rear.master_l"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.1, "c": "drw", "src": "RELEV", "tol": 0.5, "how": "metal frame"},
+    "hgt": {"v": 11.0, "c": "drw", "src": "RELEV", "tol": 0.5, "how": "metal frame"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "nearly level with the wall"}
+   },
+   "dims": {"cutout_w": {"v": 13.3, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "opening in the wall"}},
+   "look": {"type": "socket", "style": "usb_b orange"},
+   "material": "steel shell, orange plastic tongue",
+   "colour": "#e8791c",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "socket close up: orange tongue",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Shared USB-B socket with an orange tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.2, "c": "drw", "src": "RELEV", "tol": 0.5, "how": "black frame"},
+    "hgt": {"v": 11.0, "c": "drw", "src": "RELEV", "tol": 0.6, "how": "black frame"},
+    "recess": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "nearly level"}
+   },
+   "dims": {"hole_dia": {"v": 6.3, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "round hole"}, "pin_dia": {"v": 2.2, "c": "drw", "src": "RELEV", "tol": 0.4, "how": "pin"}},
+   "look": {"type": "socket", "style": "dc_barrel"},
+   "material": "black plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "socket close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Black square block, round hole with a pin."],
+   "standard_part": "dc-barrel-jack",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "ring"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "ring in front of the wall"}
+   },
+   "dims": {"bush_dia": {"v": 8.8, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "metal ring"}, "hole_dia": {"v": 6.3, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "hole"}},
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel bush",
+   "colour": "#cfc7ae",
+   "finish": "bright metal cone",
+   "references": [
+    {
+     "source": "LFL",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014218.webp",
+     "shows": "headphone jack close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "MIC jack close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Metal cone 8.8 mm in a 10 mm ring, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.mic", "front.phones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.6, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "ring"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "ring in front of the wall"}
+   },
+   "dims": {"bush_dia": {"v": 6.6, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "inner ring"}, "hole_dia": {"v": 3.6, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "hole"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#0f0f10",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "LFL",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014218.webp",
+     "shows": "small jack close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Black ring, black bush, dark hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "xlr",
+   "name": "XLR socket, male, 3 pins",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.3, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "opening"},
+    "recess": {"v": 14.0, "c": "est", "src": null, "tol": 3, "how": "usual depth; dark on every photo"}
+   },
+   "dims": {
+    "cup_dia": {"v": 16.0, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "inner cup"},
+    "pin_dia": {"v": 2.4, "c": "drw", "src": "RELEV", "tol": 0.3, "how": "pins"},
+    "ear_screw_pitch": {"v": 28.5, "c": "photo", "src": "LREAR", "tol": 1, "how": "screws left and right, against the 20.3 mm opening"}
+   },
+   "look": {"type": "socket", "style": "xlr_m"},
+   "material": "black plastic, silver pins",
+   "colour": "#0c0c0d",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "LREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014215.webp",
+     "shows": "both sockets close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place, size and pins",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Deep round cup with three pins."],
+   "standard_part": "xlr-m-panel",
+   "used_for": ["rear.xlr_r", "rear.xlr_l"]
+  },
+  {
+   "id": "xlr_screw",
+   "name": "Screw beside the XLR sockets",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "LREAR", "tol": 0.5, "how": "against the socket opening"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "pan head sunk in an ear"}
+   },
+   "dims": {"cross_w": {"v": 2.8, "c": "photo", "src": "LREAR", "tol": 0.4, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141414",
+   "finish": "black",
+   "references": [
+    {
+     "source": "LREAR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014215.webp",
+     "shows": "four screws",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/nv/gallery/reverse/numark-nv-reverse-xl.jpg",
+     "shows": "whole rear",
+     "found_on": "https://serato.com/dj/hardware/numark-nv"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "used_for": ["rear.xlr_r_screw_1", "rear.xlr_r_screw_2", "rear.xlr_l_screw_1", "rear.xlr_l_screw_2"]
+  },
+  {
+   "id": "power_key",
+   "name": "POWER key, silver",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.4, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "key"},
+    "protrude": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "it stands a little proud"}
+   },
+   "dims": {
+    "ring_dia": {"v": 12.2, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "opening"},
+    "sign_dia": {"v": 7.4, "c": "drw", "src": "RELEV", "tol": 0.4, "how": "power sign"}
+   },
+   "profile": {"kind": "solids", "c": "drw", "src": "RELEV", "tol": 0.3, "solids": [{"rz": [[5.7, -1], [5.7, 0.9], [5.3, 1.2], [0, 1.2]], "metal": true}]},
+   "look": {"type": "button", "style": "power metal"},
+   "material": "metal or metal-look plastic",
+   "colour": "#c6c8ca",
+   "finish": "satin silver, dark power sign",
+   "motion": {"kind": "press, latching", "axis": "y", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "usual"}},
+   "references": [
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "key close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Low silver disc with a bevelled edge.", "Dark power sign."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cable_hook",
+   "name": "Cable hook with thumb screw",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "drw", "src": "RELEV", "tol": 0.25, "how": "strap"},
+    "hgt": {"v": 12.5, "c": "drw", "src": "RELEV", "tol": 1, "how": "strap, z 7.0 to 18.8"},
+    "protrude": {"v": 8.5, "c": "photo", "src": "LREAR2", "tol": 1.5, "how": "against the thumb screw"}
+   },
+   "dims": {
+    "screw_dia": {"v": 7.8, "c": "drw", "src": "RELEV", "tol": 0.4, "how": "knurled head"},
+    "knurl_count": {"v": 40.0, "c": "est", "src": null, "tol": 10, "how": "fine teeth in the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "LREAR2+RELEV",
+    "tol": 0.8,
+    "solids": [
+     {"box": [9.0, 11.8, 1.6], "r": 2.5, "at": [0, 0, 0], "colour": "#111113"},
+     {"box": [7.6, 2.0, 6.5], "r": 0.6, "at": [0, 5.2, 0], "colour": "#111113"},
+     {"cyl": [7.8, 4.0], "bevel": 0.4, "at": [0, -1.2, 1.6], "colour": "#b7aa93", "metal": true},
+     {"cyl": [4.4, 1.4], "bevel": 0.3, "at": [0, -1.2, 5.6], "colour": "#b7aa93", "metal": true}
+    ]
+   },
+   "look": {"type": "hinge", "style": "strap"},
+   "material": "black plastic strap, nickel thumb screw",
+   "colour": "#111113",
+   "finish": "satin black, bright knurled screw",
+   "references": [
+    {
+     "source": "LREAR2",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014216.webp",
+     "shows": "hook close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "RELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 19
+    },
+    {
+     "source": "SCREWSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/364030/109292/ground-screw-numark-2__05891.1544684582.jpg",
+     "shows": "the thumb screw on its own"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/364030/109292/ground-screw-numark-2__05891.1544684582.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part MT1101878: thumb screw, listed for the NV II"
+    }
+   ],
+   "build": ["Black strap that bends out at its lower end.", "Knurled screw on it."],
+   "maker_part_no": "MT1101878",
+   "used_for": ["rear.cable_hook"]
+  },
+  {
+   "id": "front_knob",
+   "name": "Knob on the front (CUE BLEND, HEADPHONE VOLUME)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.7, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "face"},
+    "skirt_dia": {"v": 11.8, "c": "drw", "src": "ELEV", "tol": 0.4, "how": "widest part"},
+    "protrude": {"v": 10.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "out of the front wall"}
+   },
+   "dims": {
+    "clearance_hole_dia": {"v": 14.1, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "round opening in the wall"},
+    "notch_w": {"v": 1.0, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "pointer"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP+ELEV",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[5.0, -2], [5.0, 1.0], [5.3, 1.4], [5.1, 9.2], [4.35, 10.7]]},
+     {"cyl": [0.5, 7.4], "at": [0.61, 5.416, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [1.8, 5.144, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [2.9, 4.615, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [3.854, 3.854, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [4.615, 2.9, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [5.144, 1.8, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [5.416, 0.61, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [5.416, -0.61, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [5.144, -1.8, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [4.615, -2.9, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [3.854, -3.854, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [2.9, -4.615, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [1.8, -5.144, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [0.61, -5.416, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-0.61, -5.416, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-1.8, -5.144, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-2.9, -4.615, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-3.854, -3.854, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-4.615, -2.9, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-5.144, -1.8, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-5.416, -0.61, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-5.416, 0.61, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-5.144, 1.8, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-4.615, 2.9, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-3.854, 3.854, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-2.9, 4.615, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-1.8, 5.144, 1.6], "cut": true},
+     {"cyl": [0.5, 7.4], "at": [-0.61, 5.416, 1.6], "cut": true},
+     {"box": [1.0, 3.6, 0.3], "at": [0, -2.4, 10.55], "colour": "#ececed"}
+    ]
+   },
+   "look": {"type": "knob", "style": "ribbed", "body_color": "#0f0f10"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, finely ribbed side, smooth chamfer, white pointer",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "drw", "src": "ELEV", "tol": 10, "how": "end marks"}},
+   "references": [
+    {
+     "source": "LFR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014217.webp",
+     "shows": "both knobs close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "they stand 10.7 mm out",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 3
+    },
+    {
+     "source": "MICSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/376192/110993/yhst-15436568105612_2268_2506027__00794.1544686060.jpg",
+     "shows": "the spare knob"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/376192/110993/yhst-15436568105612_2268_2506027__00794.1544686060.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-nvii-spare-parts-nv-2-ii/",
+     "shows": "spare part BART-K00701: small knob, listed for the NV II"
+    }
+   ],
+   "build": ["Ribbed cylinder with a chamfer, pointer in the face."],
+   "maker_part_no": "BART-K00701",
+   "used_for": ["front.cue_blend", "front.phones_volume"]
+  },
+  {
+   "id": "split_switch",
+   "name": "SPLIT switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.4, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "slot"},
+    "hgt": {"v": 10.0, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "slot, z 16.9 to 26.9"},
+    "protrude": {"v": 4.8, "c": "drw", "src": "TOP", "tol": 0.5, "how": "lever out of the front wall"}
+   },
+   "dims": {"lever_dia": {"v": 6.0, "c": "drw", "src": "ELEV", "tol": 0.2, "how": "lever"}, "step": {"v": 3.0, "c": "drw", "src": "ELEV", "tol": 0.5, "how": "way of the lever"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "ELEV+TOP",
+    "tol": 0.4,
+    "solids": [
+     {"box": [7.4, 10.0, 0.06], "r": 3.7, "at": [0, 0, 0], "colour": "#050505"},
+     {"rz": [[3.0, 0], [3.0, 4.4], [2.6, 4.8], [0, 4.8]], "at": [0, -1.3, 0], "colour": "#c6c8ca", "metal": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "2-way lever"},
+   "material": "metal lever, black slot",
+   "colour": "#c6c8ca",
+   "finish": "satin silver",
+   "motion": {"kind": "slide", "axis": "z", "positions": 2},
+   "references": [
+    {
+     "source": "LFR",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_146_2831ddca1d305e4ef5d2e06224aca9d0_1000014217.webp",
+     "shows": "lever close up",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1105032/Numark-NVII.htm"
+    },
+    {
+     "source": "ELEV",
+     "url": "https://www.numark.com/images/product_downloads/NV-UserGuide-v1.2.pdf",
+     "shows": "slot and lever",
+     "found_on": "https://www.numark.com/product/nv",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Dark slot with round ends, silver round lever."],
+   "used_for": ["front.split"]
+  }
+ ]
+}

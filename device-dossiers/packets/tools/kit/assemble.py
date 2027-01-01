@@ -1038,7 +1038,15 @@ def best_camera(rows, width, folder=None):
     part = lambda r: r["frame"][0] * (r.get("mm_per_px") or 1) < 0.95 * width
     below = lambda r: r["camera_position_mm"][2] < 0
     rows.sort(
-        key=lambda r: (below(r), part(r), straight(r), -min(r["frame"][0], 1600), r.get("test_mm") or r.get("solve_mm") or 9)
+        key=lambda r: (
+            r["focal_px"] < 0.3 * max(r["frame"]),
+            "lens c" in (r.get("note") or "").lower(),
+            below(r),
+            part(r),
+            straight(r),
+            -min(r["frame"][0], 1600),
+            r.get("test_mm") or r.get("solve_mm") or 9,
+        )
     )
     found = next((r for r in rows if private_picture(folder, r)), None) if folder else None  # one with a photo to compare with
     return (found or rows[0])["source"] if rows else None
@@ -1240,6 +1248,10 @@ def main():
             (f.get("text") or f["kind"] == "printed_icon")
             and abs(f["rect"][0] + f["rect"][2] - 2 * item["x"]) < 12
             and abs(f["rect"][1] + f["rect"][3] - 2 * item["y"]) < 12
+            for f in on_pieces
+        )
+        printed = printed or any(  # the same word printed elsewhere on a key that is not symmetrical
+            str(f.get("text")) == str(c.get("cap_text")) and math.dist(f["rect"][:2], (item["x"], item["y"])) < 30
             for f in on_pieces
         )
         if c.get("cap_text") and face == "top" and not printed:

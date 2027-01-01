@@ -1,0 +1,1542 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-mixtrack-go",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "White lower case, one tub",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 324.0, "c": "pub", "src": "SPEC", "tol": 0.5, "how": "width"},
+    "d": {"v": 92.9, "c": "drw", "src": "TOP", "tol": 0.4, "how": "case outline scaled to the width; published 93 mm"},
+    "h": {
+     "v": 16.3,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.5,
+     "how": "bottom to the joint; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "bottom_edge_r": {
+     "v": 1.0,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.5,
+     "how": "lower corners; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    },
+    "recess_x0": {"v": 68.5, "c": "photo", "src": "FRONT+BACK", "tol": 1.0, "how": "start of the hollow at the lower edge; 4.83 px a mm on the wall"},
+    "recess_x1": {"v": 255.5, "c": "photo", "src": "FRONT+BACK", "tol": 1.0, "how": "end of the hollow; 4.83 px a mm on the wall"},
+    "recess_h": {"v": 5.4, "c": "photo", "src": "FRONT+BACK", "tol": 0.5, "how": "hollow under the front and rear edge; 4.83 px a mm on the wall"},
+    "recess_ramp_w": {"v": 7.5, "c": "photo", "src": "FRONT+BACK", "tol": 1.0, "how": "curved run-up at each end; 4.83 px a mm on the wall"},
+    "recess_depth": {"v": 14.0, "c": "est", "src": null, "tol": 5, "how": "shaded; how far it runs under is not visible"},
+    "joint_gap": {
+     "v": 0.5,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.2,
+     "how": "dark line between white and black; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the bottom",
+    "c": "photo",
+    "src": "FRONT+BACK+SIDEL",
+    "tol": 0.6,
+    "solids": [
+     {"inset": [[1.0, 0], [0.3, 0.3], [0, 1.0], [0, 16.3]], "w": 324, "d": 92.9, "r": 6.0},
+     {
+      "pts": [[-93.5, -1], [-93.5, 0], [-91.5, 2.0], [-89, 4.2], [-86, 5.4], [86, 5.4], [89, 4.2], [91.5, 2.0], [93.5, 0], [93.5, -1]],
+      "d": 14,
+      "at": [0, -39.45, 0],
+      "cut": true
+     },
+     {
+      "pts": [[-93.5, -1], [-93.5, 0], [-91.5, 2.0], [-89, 4.2], [-86, 5.4], [86, 5.4], [89, 4.2], [91.5, 2.0], [93.5, 0], [93.5, -1]],
+      "d": 14,
+      "at": [0, 39.45, 0],
+      "cut": true
+     },
+     {"box": [319, 58, 30], "r": 1, "at": [0, 0, 2.5], "cut": true},
+     {"box": [62, 88, 30], "r": 4, "at": [-128.5, 0, 2.5], "cut": true},
+     {"box": [62, 88, 30], "r": 4, "at": [128.5, 0, 2.5], "cut": true},
+     {"box": [319, 88, 30], "r": 4, "at": [0, 0, 7.9], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#e6e6e6",
+   "finish": "satin white, fine grain",
+   "detail": [
+    "Upright walls all round, corners 6 mm.",
+    "Under the front and the rear edge a long shallow hollow, 5.4 mm high and 187 mm long, with a curved run-up at each end: room for the fingers.",
+    "The white version has a light grey case."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "front wall and hollow",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "BACK",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/back/back-xl.jpg",
+     "shows": "rear wall and hollow",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "left end",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDER",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-right/side-right-xl.jpg",
+     "shows": "right end",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "RLAP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fce890f18aa644d88ae1d814e0386f84d",
+     "shows": "in use",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    }
+   ],
+   "build": ["Rounded box, shelled.", "Cut the two hollows with their curved ends.", "Round holes and the USB-C slot in the ends."],
+   "unknown": ["underside: screws, label, feet", "wall thickness"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_edge",
+   "name": "Black edge of the top",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 324.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outline"},
+    "d": {"v": 92.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outline"},
+    "h": {
+     "v": 5.1,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.4,
+     "how": "joint to the top face; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"},
+    "edge_run": {"v": 0.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outer line to the inner line"},
+    "foot_inset": {
+     "v": 0.6,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.3,
+     "how": "the lowest 0.8 mm steps in; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "SIDEL+TOP",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0.6, 0], [0.5, 0.8], [0, 0.85], [0.15, 4.2], [0.45, 4.9], [0.7, 5.1]], "w": 324, "d": 92.9, "r": 6.0},
+     {"box": [322.6, 91.5, 8], "r": 5.3, "at": [0, 0, 3.6], "cut": true},
+     {"box": [318, 87, 10], "r": 4, "at": [0, 0, -3], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS or PC (est)",
+   "colour": "#1a1b1c",
+   "finish": "fine matt grain, like the top",
+   "references": [
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "edge from the end",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "edge from the front",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "NKEYS",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F2965f877adc1461694e2722119402409",
+     "shows": "corner of the white version",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "three lines round the top",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["One moulding with the top plate; kept apart here so that the plate can carry the openings."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["top_edge"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 322.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner line"},
+    "d": {"v": 91.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner line"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "moulded top"}
+   },
+   "dims": {"corner_r": {"v": 5.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}},
+   "look": {"type": "plate"},
+   "material": "ABS or PC (est)",
+   "colour": "#232425",
+   "finish": "fine matt grain; white, grey and red print",
+   "references": [
+    {
+     "source": "NBRW",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F1c979a96e6054d7681429c55e0214446",
+     "shows": "grain and print close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NPAD",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fbafda15d482440349191831e0abb96c8",
+     "shows": "grain beside the lamps",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "whole top",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "RDESK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F08bfacac27e04036a9e6ff66865bc02d",
+     "shows": "real unit from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    }
+   ],
+   "build": ["Flat plate, one opening for every control, see assembly.json."],
+   "unknown": ["thickness"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 10.0, "c": "est", "src": null, "tol": 4, "how": "usual pad"}, "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "thin pad"}},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#1a1a1a",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "the case stands close to the desk: no foot shows",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "the same from the end",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["Flat pad, half sunk."],
+   "unknown": ["size, number and place: the underside is on no picture"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "knob",
+   "name": "Small knob with a white pointer",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 9.2, "c": "drw", "src": "TOP", "tol": 0.5, "how": "dark top, circle inside the facets"},
+    "skirt_dia": {"v": 11.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer edge of the facets"},
+    "h": {"v": 17.6, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.5, "how": "top of the knobs; solved picture and side view"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.5, "c": "est", "src": null, "tol": 1.0, "how": "the knob stands over the plate; a dark gap shows under it"},
+    "facet_count": {"v": 19.0, "c": "drw", "src": "TOP", "tol": 0, "how": "joints counted: one every 18.95 degrees"},
+    "pointer_w": {"v": 0.8, "c": "photo", "src": "NFILT", "tol": 0.2, "how": "against the top width"},
+    "pointer_len": {"v": 4.4, "c": "photo", "src": "NFILT", "tol": 0.5, "how": "from the edge to the middle"},
+    "gap_h": {
+     "v": 1.0,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.4,
+     "how": "dark gap between plate and knob; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline with 19 shallow hollows",
+    "c": "photo",
+    "src": "SIDEL+BACK+NFILT",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 1.0], [5.8, 1.0], [5.75, 2.0], [5.35, 6.0], [5.0, 10.0], [4.75, 14.0], [4.6, 17.1], [4.35, 17.55], [4.2, 17.6], [0, 17.6]]},
+     {"cyl": [2.9, 16.1], "at": [1.136, 6.806, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [3.284, 6.068, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [5.076, 4.673, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [6.319, 2.772, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [6.876, 0.57, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [6.689, -1.694, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [5.776, -3.774, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [4.238, -5.445, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [2.24, -6.526, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [0.0, -6.9, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-2.24, -6.526, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-4.238, -5.445, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-5.776, -3.774, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-6.689, -1.694, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-6.876, 0.57, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-6.319, 2.772, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-5.076, 4.673, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-3.284, 6.068, 0.5], "cut": true},
+     {"cyl": [2.9, 16.1], "at": [-1.136, 6.806, 0.5], "cut": true},
+     {"cyl": [6.0, 2.0], "at": [0, 0, -1]},
+     {"box": [0.8, 4.5, 0.12], "at": [0, 2.25, 17.58], "colour": "#f2f2f2"},
+     {"box": [0.8, 0.35, 15.1], "at": [0, 5.0, 1.8], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted pointer_white", "cap_color": "#1b1c1d", "body_color": "#141415", "ribs": 19},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, top finely turned",
+   "detail": ["19 flat facets that lean in toward the top.", "White line down the side and over the edge to the middle of the top."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 10, "how": "end marks MIN and MAX"}},
+   "references": [
+    {
+     "source": "NFILT",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa9131b747cb047d79af86d3af95c07d2",
+     "shows": "knob close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "BACK",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/back/back-xl.jpg",
+     "shows": "side outline and white line",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "NMIX",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa8094e9dff334ef1b7d040e08c1263f6",
+     "shows": "five knobs",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    }
+   ],
+   "build": ["19-sided cone, edges softened 0.2.", "White inlay on side and top."],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.level_1", "mixer.level_2", "mixer.main_level", "mixer.cue_level", "mixer.filter_1", "mixer.filter_2"]
+  },
+  {
+   "id": "browse_knob",
+   "name": "BROWSE knob, endless, press",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 14.0, "c": "drw", "src": "TOP", "tol": 0.6, "how": "circle inside the facets"},
+    "skirt_dia": {"v": 16.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer edge of the facets"},
+    "h": {"v": 18.0, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.5, "how": "top of the knob; solved picture and side view"}
+   },
+   "dims": {
+    "facet_count": {"v": 18.0, "c": "drw", "src": "TOP", "tol": 0, "how": "joints counted: one every 20 degrees"},
+    "top_dia": {"v": 13.0, "c": "photo", "src": "NBRW", "tol": 0.4, "how": "top against the red ring of 20.9 mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NBRW2+SIDEL+BACK",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 1.0], [8.2, 1.0], [8.1, 2.5], [7.55, 7.0], [7.1, 12.0], [6.7, 17.4], [6.45, 17.95], [6.3, 18.0], [0, 18.0]]},
+     {"cyl": [4.4, 16.5], "at": [1.736, 9.848, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [5.0, 8.66, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [7.66, 6.428, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [9.397, 3.42, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [10.0, 0.0, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [9.397, -3.42, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [7.66, -6.428, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [5.0, -8.66, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [1.736, -9.848, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-1.736, -9.848, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-5.0, -8.66, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-7.66, -6.428, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-9.397, -3.42, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-10.0, -0.0, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-9.397, 3.42, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-7.66, 6.428, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-5.0, 8.66, 0.5], "cut": true},
+     {"cyl": [4.4, 16.5], "at": [-1.736, 9.848, 0.5], "cut": true},
+     {"cyl": [8, 2.0], "at": [0, 0, -1]}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large", "cap_color": "#1b1c1d", "body_color": "#141415", "ribs": 18},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, top finely turned",
+   "detail": ["18 flat facets; no pointer."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "NBRW2",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F7a9ce8e0f6fa43118d27ecff2e5b606f",
+     "shows": "knob close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NBRW",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F1c979a96e6054d7681429c55e0214446",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NMIX",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa8094e9dff334ef1b7d040e08c1263f6",
+     "shows": "at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "BACK",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/back/back-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["18-sided cone."],
+   "unknown": ["detents per turn"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "browse_ring",
+   "name": "Red ring round BROWSE",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 20.82, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6144.w"},
+    "h": {"v": 0.3, "c": "photo", "src": "ANGF+ANGL", "tol": 0.4, "how": "outer edge of the lip on the solved pictures"}
+   },
+   "dims": {
+    "inner_dia": {"v": 16.9, "c": "drw", "src": "TOP", "tol": 0.5, "how": "just outside the knob"},
+    "lip_dia": {"v": 17.93, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6629.w"},
+    "opening_dia": {"v": 20.82, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6144.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NBRW2+NBRW",
+    "tol": 0.4,
+    "solids": [{"rz": [[8.5, -1.5], [10.4, -1.5], [10.4, 0.1], [10.2, 0.3], [9.6, 0.3], [8.7, -0.5], [8.5, -1.5]]}]
+   },
+   "look": {"type": "ring"},
+   "material": "glossy red plastic",
+   "colour": "#d8180f",
+   "finish": "gloss; the inner slope looks darker",
+   "references": [
+    {
+     "source": "NBRW",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F1c979a96e6054d7681429c55e0214446",
+     "shows": "ring from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NBRW2",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F7a9ce8e0f6fa43118d27ecff2e5b606f",
+     "shows": "ring at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "NMIX",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa8094e9dff334ef1b7d040e08c1263f6",
+     "shows": "ring at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    }
+   ],
+   "build": ["Turned ring with a flat lip and a slope inward."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["mixer.browse_ring"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Red ring round the wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 54.63, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6140.w"},
+    "h": {"v": 0.2, "c": "photo", "src": "ANGF+ANGL", "tol": 0.4, "how": "outer edge of the lip on the solved pictures: level with the plate or a hair above"}
+   },
+   "dims": {
+    "inner_dia": {"v": 49.5, "c": "drw", "src": "TOP", "tol": 0.4, "how": "inner circle"},
+    "lip_dia": {"v": 52.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6630.w"},
+    "opening_dia": {"v": 54.63, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6140.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NDECK+NPAD+SIDEL",
+    "tol": 0.4,
+    "solids": [{"rz": [[24.75, -2.9], [27.2, -2.9], [27.2, 0.1], [27.0, 0.2], [26.6, 0.2], [26.2, -0.2], [24.75, -2.4], [24.75, -2.9]]}]
+   },
+   "look": {"type": "ring"},
+   "material": "glossy red plastic",
+   "colour": "#d8180f",
+   "finish": "gloss; the inner slope looks darker",
+   "references": [
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "bright lip and dark slope",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NPAD",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fbafda15d482440349191831e0abb96c8",
+     "shows": "lip close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NDECK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe456beef964c421ba090f497839b0ff5",
+     "shows": "ring at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "three circles",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "ANGL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "ring at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["Turned ring with a flat lip and a slope inward."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "jog",
+   "name": "Jog wheel with a flat touch top",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 48.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer edge of the grip"},
+    "h": {"v": 5.8, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.5, "how": "top of the wheel; solved picture and side view"},
+    "hub_dia": {"v": 41.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "fine line round the touch plate"}
+   },
+   "dims": {
+    "gap_outer_dia": {"v": 54.63, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F6140.w"},
+    "scallop_count": {"v": 30.0, "c": "drw", "src": "TOP", "tol": 0, "how": "joints counted: one every 12 degrees"},
+    "scallop_depth": {"v": 0.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "zigzag of the outer line, 24.1 to 23.5 radius"},
+    "top_edge_dia": {"v": 44.6, "c": "drw", "src": "TOP", "tol": 0.5, "how": "inner zigzag"},
+    "line_w": {"v": 0.2, "c": "photo", "src": "NTOP", "tol": 0.1, "how": "fine groove"},
+    "dot_ring_outer_dia": {"v": 19.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "39 larger dots"},
+    "dot_ring_inner_dia": {"v": 16.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "39 smaller dots"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline with 30 shallow hollows",
+    "base": "top face",
+    "c": "photo",
+    "src": "SIDEL+FRONT+TOP",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, -1.0], [24.1, -1.0], [24.1, 1.0], [23.7, 4.2], [23.2, 5.3], [22.4, 5.8], [21.0, 5.8], [21.0, 5.6], [20.8, 5.6], [20.8, 5.8], [0, 5.8]]},
+     {"cyl": [7.4, 6.8], "at": [2.843, 27.051, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [8.405, 25.869, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [13.6, 23.556, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [18.2, 20.214, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [22.005, 15.988, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [24.848, 11.063, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [26.606, 5.655, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [27.2, 0.0, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [26.606, -5.655, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [24.848, -11.063, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [22.005, -15.988, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [18.2, -20.214, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [13.6, -23.556, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [8.405, -25.869, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [2.843, -27.051, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-2.843, -27.051, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-8.405, -25.869, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-13.6, -23.556, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-18.2, -20.214, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-22.005, -15.988, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-24.848, -11.063, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-26.606, -5.655, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-27.2, -0.0, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-26.606, 5.655, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-24.848, 11.063, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-22.005, 15.988, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-18.2, 20.214, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-13.6, 23.556, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-8.405, 25.869, 0], "cut": true},
+     {"cyl": [7.4, 6.8], "at": [-2.843, 27.051, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "scalloped", "top_finish": "satin", "top_color": "#2a2b2c", "rim_color": "#141415", "hub_color": "#2a2b2c", "scallops": 30},
+   "material": "hard black plastic",
+   "colour": "#232425",
+   "finish": "satin black, sides a little glossier",
+   "detail": ["30 shallow hollows round the grip.", "A hair-fine groove at 41.8 mm marks the touch plate; it is level with the edge.", "Two rings of white dots in the middle."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "the plate senses the hand"},
+   "references": [
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "wheel from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NDECK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe456beef964c421ba090f497839b0ff5",
+     "shows": "grip and dots at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "RDESK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F08bfacac27e04036a9e6ff66865bc02d",
+     "shows": "real unit from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    }
+   ],
+   "build": ["Revolve the outline, cut 30 hollows, groove at 41.8 mm.", "Print the dots."],
+   "unknown": ["how deep it goes below the ring"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_well",
+   "name": "Dark floor under the wheel",
+   "kind": "panel",
+   "count": 2,
+   "size": {"dia": {"v": 50.5, "c": "est", "src": null, "tol": 1, "how": "closes the opening"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "not visible"}},
+   "look": {"type": "plate"},
+   "material": "not seen",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "dark gap round the wheel",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "place",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Only a dark disc below the wheel."],
+   "used_for": ["deck_left.jog_well", "deck_right.jog_well"]
+  },
+  {
+   "id": "pad",
+   "name": "Pad with a lit red frame",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "d": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "h": {"v": 2.6, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the keys; solved picture and side view"},
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_d": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "field_w": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "field_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "travel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NKEYS+NPAD+NMODE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.9], [0.15, 2.3], [0.5, 2.58]], "w": 15.75, "d": 15.75, "r": 1.9, "colour": "#ff3a2c", "glow": 0.2},
+     {"box": [14.3, 14.3, 0.06], "r": 0.9, "at": [0, 0, 2.56], "colour": "#1b1c1d"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "hole": {"w": 16.25, "d": 16.25}},
+   "material": "milky plastic with a black printed top",
+   "colour": "#ff3a2c",
+   "finish": "satin; frame and print are clear and light up",
+   "detail": ["Rubber-like red body, black field 14.3 mm wide on top."],
+   "light": {"colour": "red", "where": "frame and sides"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NPAD",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fbafda15d482440349191831e0abb96c8",
+     "shows": "pads close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NPAD2",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F9727d86fe25747878299f4542b1cfc20",
+     "shows": "pads close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NDECK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe456beef964c421ba090f497839b0ff5",
+     "shows": "four pads at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "height over the edge",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["Rounded block of milky plastic.", "Black field on top, lettering cut out."],
+   "used_for": ["deck_left.pad1", "deck_left.pad2", "deck_left.pad3", "deck_left.pad4", "deck_right.pad1", "deck_right.pad2", "deck_right.pad3", "deck_right.pad4"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key, red",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "d": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "h": {"v": 2.6, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the keys; solved picture and side view"},
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_d": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "field_w": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "field_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "travel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NKEYS+NPAD+NMODE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.9], [0.15, 2.3], [0.5, 2.58]], "w": 15.75, "d": 15.75, "r": 1.9, "colour": "#ff3a2c", "glow": 0.2},
+     {"box": [14.3, 14.3, 0.06], "r": 0.9, "at": [0, 0, 2.56], "colour": "#1b1c1d"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed lit_text", "hole": {"w": 16.25, "d": 16.25}, "light": "#ff3a2c"},
+   "material": "milky plastic with a black printed top",
+   "colour": "#ff3a2c",
+   "finish": "satin; frame and print are clear and light up",
+   "light": {"colour": "red", "where": "frame, sides and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NKEYS",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F2965f877adc1461694e2722119402409",
+     "shows": "key close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["Rounded block of milky plastic.", "Black field on top, lettering cut out."],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY key, white",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "d": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "h": {"v": 2.6, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the keys; solved picture and side view"},
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_d": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "field_w": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "field_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "travel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NKEYS+NPAD+NMODE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.9], [0.15, 2.3], [0.5, 2.58]], "w": 15.75, "d": 15.75, "r": 1.9, "colour": "#e9e9ea", "glow": 0.2},
+     {"box": [14.3, 14.3, 0.06], "r": 0.9, "at": [0, 0, 2.56], "colour": "#1b1c1d"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed lit_text", "hole": {"w": 16.25, "d": 16.25}, "light": "#ffffff"},
+   "material": "milky plastic with a black printed top",
+   "colour": "#e9e9ea",
+   "finish": "satin; frame and print are clear and light up",
+   "light": {"colour": "white", "where": "frame, sides and signs"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NKEYS",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F2965f877adc1461694e2722119402409",
+     "shows": "key close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["Rounded block of milky plastic.", "Black field on top, lettering cut out."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_long",
+   "name": "White oblong key (ACAPEL, INSTRU, SYNC)",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "d": {"v": 5.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "h": {"v": 2.6, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the keys; solved picture and side view"},
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_d": {"v": 6.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "field_w": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "field_d": {"v": 4.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "travel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NKEYS+NPAD+NMODE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.9], [0.15, 2.3], [0.5, 2.58]], "w": 15.75, "d": 5.75, "r": 1.9, "colour": "#e9e9ea", "glow": 0.2},
+     {"box": [14.3, 4.3, 0.06], "r": 0.9, "at": [0, 0, 2.56], "colour": "#1b1c1d"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed lit_text", "hole": {"w": 16.25, "d": 6.25}, "light": "#ffffff"},
+   "material": "milky plastic with a black printed top",
+   "colour": "#e9e9ea",
+   "finish": "satin; frame and print are clear and light up",
+   "light": {"colour": "white", "where": "frame, sides and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NKEYS",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F2965f877adc1461694e2722119402409",
+     "shows": "INSTRU close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NDECK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe456beef964c421ba090f497839b0ff5",
+     "shows": "SYNC at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    }
+   ],
+   "build": ["Rounded block of milky plastic.", "Black field on top, lettering cut out."],
+   "used_for": ["deck_left.acapel", "deck_left.instru", "deck_left.sync", "deck_right.acapel", "deck_right.instru", "deck_right.sync"]
+  },
+  {
+   "id": "key_mode",
+   "name": "MODE key, black",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "d": {"v": 5.75, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "h": {"v": 2.6, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the keys; solved picture and side view"},
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_d": {"v": 6.25, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "field_w": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "field_d": {"v": 4.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "travel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NKEYS+NPAD+NMODE",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.5], [0, 1.9], [0.15, 2.3], [0.5, 2.58]], "w": 15.75, "d": 5.75, "r": 1.9, "colour": "#1b1c1d"}]
+   },
+   "look": {"type": "button", "style": "plain", "hole": {"w": 16.25, "d": 6.25}},
+   "material": "black plastic",
+   "colour": "#1b1c1d",
+   "finish": "satin black, white print",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NMODE",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F7b63faae76db4cf19376f9582f9eedfe",
+     "shows": "key close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NDECK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe456beef964c421ba090f497839b0ff5",
+     "shows": "at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Rounded block, edges 0.5."],
+   "used_for": ["deck_left.mode", "deck_right.mode"]
+  },
+  {
+   "id": "key_fade",
+   "name": "FADE FX key, red",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.7, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "d": {"v": 7.7, "c": "drw", "src": "TOP", "tol": 0.25, "how": "piece, second line pair"},
+    "h": {"v": 2.9, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the keys; solved picture and side view"},
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_d": {"v": 8.2, "c": "drw", "src": "TOP", "tol": 0.25, "how": "edge of the opening"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "field_w": {"v": 16.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "field_d": {"v": 6.3, "c": "drw", "src": "TOP", "tol": 0.25, "how": "inner line"},
+    "travel": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NKEYS+NPAD+NMODE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.2], [0.15, 2.6], [0.5, 2.88]], "w": 17.7, "d": 7.7, "r": 1.9, "colour": "#ff3a2c", "glow": 0.2},
+     {"box": [16.3, 6.3, 0.06], "r": 0.9, "at": [0, 0, 2.86], "colour": "#1b1c1d"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed lit_text", "hole": {"w": 18.2, "d": 8.2}, "light": "#ff3a2c"},
+   "material": "milky plastic with a black printed top",
+   "colour": "#ff3a2c",
+   "finish": "satin; frame and print are clear and light up",
+   "light": {"colour": "red", "where": "frame, sides and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NBRW2",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F7a9ce8e0f6fa43118d27ecff2e5b606f",
+     "shows": "key close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NBRW",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F1c979a96e6054d7681429c55e0214446",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NMIX",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa8094e9dff334ef1b7d040e08c1263f6",
+     "shows": "at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Rounded block of milky plastic.", "Black field on top, lettering cut out."],
+   "used_for": ["mixer.fade_fx"]
+  },
+  {
+   "id": "key_round",
+   "name": "White round key (LOAD, headphones)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "second line pair"},
+    "h": {"v": 2.2, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.4, "how": "top of the round keys; solved picture and side view"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.85, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer line"},
+    "top_dia": {"v": 9.97, "c": "drw", "src": "TOP", "tol": 0.2, "how": "inner line"},
+    "field_dia": {"v": 7.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "black disc"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "NFILT+NBRW2",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, -1.5], [5.25, -1.5], [5.25, 1.5], [5.0, 2.0], [4.7, 2.2], [0, 2.2]], "colour": "#e9e9ea", "glow": 0.2},
+     {"cyl": [7.7, 0.06], "at": [0, 0, 2.18], "colour": "#1b1c1d"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 10.85, "cap_color": "#e9e9ea", "light": "#ffffff"},
+   "material": "milky plastic with a black printed top",
+   "colour": "#e9e9ea",
+   "finish": "satin; frame and print are clear and light up",
+   "light": {"colour": "white", "where": "ring, sides and sign"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "NFILT",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa9131b747cb047d79af86d3af95c07d2",
+     "shows": "headphone key close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NBRW",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F1c979a96e6054d7681429c55e0214446",
+     "shows": "LOAD keys from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NBRW2",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F7a9ce8e0f6fa43118d27ecff2e5b606f",
+     "shows": "LOAD keys at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Low cylinder with a soft edge, black disc on top."],
+   "used_for": ["mixer.load_1", "mixer.load_2", "mixer.pfl_1", "mixer.pfl_2"]
+  },
+  {
+   "id": "led",
+   "name": "Oblong lamp window",
+   "kind": "led",
+   "count": 9,
+   "size": {
+    "w": {"v": 4.65, "c": "drw", "src": "TOP", "tol": 0.2, "how": "middle of the outline"},
+    "d": {"v": 2.45, "c": "drw", "src": "TOP", "tol": 0.2, "how": "middle of the outline"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "level with the plate or a hair above"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "round ends"}
+   },
+   "look": {"type": "led"},
+   "material": "milky lens, dusky pink when off",
+   "colour": "#a0606a",
+   "finish": "satin",
+   "light": {"colour": "#ff2a4c", "where": "whole window"},
+   "references": [
+    {
+     "source": "NPAD",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fbafda15d482440349191831e0abb96c8",
+     "shows": "lamps close up, on and off",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NMODE",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F7b63faae76db4cf19376f9582f9eedfe",
+     "shows": "HOT CUE lamp close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NPAD2",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F9727d86fe25747878299f4542b1cfc20",
+     "shows": "lamps close up",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Oblong window with round ends, sunk 0.2 mm in a dark edge."],
+   "used_for": [
+    "deck_left.lamp_hot_cue",
+    "deck_left.lamp_loops",
+    "deck_left.lamp_sampler",
+    "deck_left.lamp_stems",
+    "deck_right.lamp_hot_cue",
+    "deck_right.lamp_loops",
+    "deck_right.lamp_sampler",
+    "deck_right.lamp_stems",
+    "mixer.lamp_bluetooth"
+   ]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2",
+     "w": {"v": 17.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, x 92.6 to 109.8"},
+     "d": {"v": 18.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, y 18.28 to 36.6"},
+     "h": {"v": 13.2, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.5, "how": "top of the pitch cap; solved picture and side view"},
+     "shape": "fin"
+    }
+   },
+   "dims": {
+    "ridge_d": {"v": 6.45, "c": "drw", "src": "TOP", "tol": 0.3, "how": "ridge, y 24.21 to 30.67"},
+    "ridge_w": {"v": 15.6, "c": "drw", "src": "TOP", "tol": 0.5, "how": "ridge along the width"},
+    "line_w": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.15, "how": "white line"},
+    "line_len": {"v": 12.6, "c": "photo", "src": "NTOP", "tol": 0.5, "how": "white line on the ridge"},
+    "corner_r": {"v": 3.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the foot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "outline across the ridge, seen from the right end",
+    "c": "photo",
+    "src": "SIDER+FRONT+TOP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "side": [
+       [-9.15, 0.8], [-9.15, 2.6], [-8.15, 4.0], [-5.1, 5.6], [-4.0, 7.6], [-3.2, 12.2], [-2.7, 13.1], [-2.2, 13.2], [2.2, 13.2], [2.7, 13.1], [3.2, 12.2], [4.0, 7.6],
+       [5.1, 5.6], [8.15, 4.0], [9.15, 2.6], [9.15, 0.8]
+      ],
+      "w": 17.2,
+      "round": 0.4,
+      "within": {"inset": [[0, 0], [0, 2.5], [0.8, 6], [1.1, 14.2]], "w": 17.2, "d": 18.3, "r": 3.2}
+     },
+     {"box": [12.6, 0.8, 0.08], "at": [0, 0, 13.18], "r": 0.35, "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "plastic"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black",
+   "detail": ["A ridge with round ends stands on a wide foot; the flanks between them are hollow.", "White line along the ridge."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 30.8, "c": "drw", "src": "TOP", "tol": 0.5, "how": "end marks, y 12.02 to 42.85"}},
+   "references": [
+    {
+     "source": "SIDER",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-right/side-right-xl.jpg",
+     "shows": "outline across the ridge",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "outline along the ridge",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NDECK",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe456beef964c421ba090f497839b0ff5",
+     "shows": "at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Pull the outline 17.2 mm, round the corners in plan to 3.2."],
+   "unknown": ["stem"],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "xf_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2",
+     "w": {"v": 23.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap length, y 68.46 to 91.86"},
+     "d": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap width, x 156.51 to 167.52"},
+     "h": {"v": 15.7, "c": "photo", "src": "ANGL+SIDEL", "tol": 0.5, "how": "top of the crossfader cap; solved picture and side view"},
+     "shape": "fin"
+    }
+   },
+   "dims": {
+    "ridge_w": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "ridge, x 158.81 to 165.23"},
+    "ridge_len": {"v": 20.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "ridge, y 70.0 to 90.3"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "white line at each end"},
+    "line_len": {"v": 6.3, "c": "drw", "src": "TOP", "tol": 0.4, "how": "white line, y 68.5 to 74.8"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "outline across the ridge; drawn with the ridge along the width, turned in place",
+    "c": "photo",
+    "src": "FRONT+SIDEL+TOP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "side": [
+       [-5.5, 0.8], [-5.5, 2.2], [-4.6, 6.0], [-3.7, 11.0], [-3.2, 14.7], [-2.7, 15.6], [-2.2, 15.7], [2.2, 15.7], [2.7, 15.6], [3.2, 14.7], [3.7, 11.0], [4.6, 6.0],
+       [5.5, 2.2], [5.5, 0.8]
+      ],
+      "w": 23.4,
+      "round": 0.3,
+      "within": {"inset": [[0, 0], [0, 2], [1.2, 9], [1.55, 16.7]], "w": 23.4, "d": 11.0, "r": 4.6}
+     },
+     {"box": [4.6, 1.0, 0.08], "at": [-7.8, 0, 15.68], "colour": "#f2f2f2"},
+     {"box": [4.6, 1.0, 0.08], "at": [7.8, 0, 15.68], "colour": "#f2f2f2"},
+     {"box": [0.5, 1.0, 12.7], "at": [-11.05, 0, 2.6], "colour": "#f2f2f2", "tilt": 0},
+     {"box": [0.5, 1.0, 12.7], "at": [11.05, 0, 2.6], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "plastic"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black",
+   "detail": ["Tall blade with round ends on a wider foot.", "A white line runs up each end and 5 mm onto the top; the middle is free."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.8, "c": "drw", "src": "TOP", "tol": 0.5, "how": "end marks, x 139.55 to 184.34"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/front/front-xl.jpg",
+     "shows": "outline from the front",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "outline from the end",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "NMIX",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa8094e9dff334ef1b7d040e08c1263f6",
+     "shows": "at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NWHITE",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fd3f09fefaae042d2b2ad2082b7da33d6",
+     "shows": "at an angle, white version",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Pull the outline 23.4 mm, round the ends in plan."],
+   "unknown": ["stem"],
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "xf_floor",
+   "name": "Red channel under the crossfader",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 52.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner line"},
+    "d": {"v": 3.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner line"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "floor of the channel"},
+    "corner_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "corner"}
+   },
+   "dims": {"slit_w": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.2, "how": "two middle lines"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [{"box": [52.4, 3.2, 1.0], "colour": "#a81410"}, {"box": [52.0, 1.2, 0.06], "at": [0, 0, 1.0], "colour": "#050505"}]
+   },
+   "look": {"type": "plate"},
+   "material": "red plastic",
+   "colour": "#a81410",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "NMIX",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fa8094e9dff334ef1b7d040e08c1263f6",
+     "shows": "red channel at an angle",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "NWHITE",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fd3f09fefaae042d2b2ad2082b7da33d6",
+     "shows": "channel of the white version",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 6
+    },
+    {
+     "source": "NTOP",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2Fe0ecad36a2dd4a03966ef76011a22ba1",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/new/mixtrack-go/"
+    }
+   ],
+   "build": ["Red strip with a dark slit, 1 mm below the plate."],
+   "unknown": ["depth"],
+   "used_for": ["mixer.xf_floor"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {
+     "v": 4.1,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.2,
+     "how": "dark hole; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    },
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.2, "how": "level with the wall"}
+   },
+   "dims": {"hole_dia": {"v": 3.5, "c": "pub", "src": "SPEC", "how": "1/8 inch (3.5 mm)"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#0d0d0e",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "SIDEL",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-left/side-left-xl.jpg",
+     "shows": "MAIN socket straight on",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDER",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-right/side-right-xl.jpg",
+     "shows": "headphone socket straight on",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDEP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "place on the panel",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Plain round hole in the wall, socket behind it."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["left.main", "right.phones"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB-C socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 9.5,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.3,
+     "how": "outer edge of the opening; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    },
+    "hgt": {
+     "v": 3.8,
+     "c": "photo",
+     "src": "SIDEL+SIDER",
+     "tol": 0.3,
+     "how": "outer edge of the opening; seen from the left end; picture scale 4900/(290 mm + distance from the end), checked on wheel, knobs and caps; the knob tops then come out near the published 40 mm"
+    },
+    "recess": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "nearly level with the wall"}
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell, black tongue",
+   "colour": "#b9bbbd",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "SIDER",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-go/gallery/side-right/side-right-xl.jpg",
+     "shows": "socket straight on",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-go"
+    },
+    {
+     "source": "SIDEP",
+     "url": "https://cdn.inmusicbrands.com/Numark/MixTrack%20Go%20-%20User%20Guide%20-%20v1.0.pdf",
+     "shows": "place on the panel",
+     "found_on": "https://www.numark.com/new/getting-started-mixtrack-go/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Shared USB-C socket."],
+   "standard_part": "usb-c-receptacle",
+   "used_for": ["right.usb"]
+  }
+ ]
+}

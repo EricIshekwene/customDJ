@@ -1,0 +1,2668 @@
+{
+ "schema": "parts/2.0",
+ "id": "alphatheta-cdj-1500x",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_shell",
+   "name": "Upper shell: deck, screen frame and skirt in one moulding",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 252.1, "c": "pub", "src": "M123"},
+    "d": {"v": 374.7, "c": "pub", "src": "M123"},
+    "h": {"v": 64.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "from the lower edge of the skirt, z 52.5, to the rear edge, z 116.5"}
+   },
+   "dims": {
+    "lean_deg": {"v": 10.0, "c": "drw", "src": "M14+M16", "tol": 0.1, "how": "picture area in both drawings: 23.64 lower over 134.09"},
+    "bend_y": {"v": 170.8, "c": "drw", "src": "M14", "tol": 0.3, "how": "where the screen part starts"},
+    "deck_z": {"v": 87.5, "c": "drw", "src": "M16", "tol": 0.15},
+    "skirt_edge_z": {"v": 52.5, "c": "drw", "src": "M16", "tol": 0.15},
+    "skirt_h": {"v": 35.0, "c": "drw", "src": "M16", "tol": 0.15},
+    "edge_round": {"v": 0.4, "c": "drw", "src": "M16", "tol": 0.15, "how": "top edge of the front wall"},
+    "lower_edge_chamfer": {"v": 0.83, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F1, F137: all round the lower edge"},
+    "wall": {"v": 2.5, "c": "drw", "src": "Q2", "tol": 0.1, "how": "end wall seen from the rear: x 0 to 2.5"},
+    "rear_wall_lean_deg": {"v": 10.0, "c": "drw", "src": "M14+Q2", "tol": 0.3, "how": "upper edge y 5.87, lower edge y 0"},
+    "rear_wall_z": [{"v": 82.92, "c": "drw", "src": "Q2", "tol": 0.15}, {"v": 116.5, "c": "drw", "src": "Q2", "tol": 0.15}],
+    "slab_thickness": {"v": 34.4, "c": "drw", "src": "M16+Q2", "tol": 0.5, "how": "square to the face, the same under the deck and under the screen"},
+    "lower_kink_y": {"v": 167.5, "c": "photo", "src": "ANGLE", "tol": 0.8, "how": "lower edge of the right end laid flat"},
+    "screen_opening_w": {"v": 246.1, "c": "drw", "src": "M14", "tol": 0.2, "how": "F12037, F12039"},
+    "screen_opening_d": {"v": 162.58, "c": "drw", "src": "M14", "tol": 0.2, "how": "in plan: y 8.46 to 171.04"},
+    "screen_opening_r": {"v": 1.1, "c": "drw", "src": "M14", "tol": 0.2},
+    "frame_w": {"v": 3.0, "c": "drw", "src": "M14", "tol": 0.2, "how": "left and right of the screen opening"},
+    "arch_x": [{"v": 61.8, "c": "drw", "src": "M16", "tol": 0.15}, {"v": 190.3, "c": "drw", "src": "M16", "tol": 0.15}],
+    "arch_top_z": {"v": 63.32, "c": "drw", "src": "M16", "tol": 0.15},
+    "side_cap_hole_dia": {"v": 9.1, "c": "photo", "src": "ANGLE", "tol": 0.2, "how": "fitted ellipses, three caps"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "shell, heights from the desk: end outline pulled across the width, corners rounded in plan, hollow from below, then every opening cut",
+    "c": "drw",
+    "src": "M14+M16+Q2+ANGLE",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [
+       [-187.35, 82.92], [-181.48, 116.08], [-181.05, 116.5], [-16.55, 87.5], [186.95, 87.5], [187.35, 87.1], [187.35, 53.33], [186.53, 52.5], [-19.85, 52.5],
+       [-186.52, 81.96]
+      ],
+      "d": 252.1,
+      "turn": 90,
+      "at": [0.0, 0, 0],
+      "within": [{"box": [252.1, 374.7, 130], "r": 3.04}]
+     },
+     {"pts": [[-184.45, 81.0], [-178.75, 113.1], [-16.55, 84.4], [184.85, 84.4], [184.85, 40], [-184.45, 40]], "d": 247.1, "turn": 90, "at": [0.0, 0, 0], "cut": true},
+     {
+      "pts": [
+       [-65.05, 45], [-64.27, 53.33], [-62.88, 54.32], [-61.03, 59.46], [-59.15, 62.1], [-55.22, 63.32], [55.22, 63.32], [59.15, 62.1], [61.03, 59.46], [62.88, 54.32],
+       [64.27, 53.33], [65.05, 45]
+      ],
+      "d": 12,
+      "at": [0, 186.65, 0],
+      "cut": true
+     },
+     {"box": [246.1, 165.09, 12], "r": 1.1, "at": [0, -97.6, 97.852], "axis": [0, 0.174, 0.985], "cut": true},
+     {"box": [250.5, 202.6, 10], "r": 2.4, "at": [0.0, 85.45, 80], "cut": true},
+     {"cyl": [9.1, 1.2], "at": [-126.05, -151.69, 88.02], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [9.1, 1.2], "at": [126.05, -151.69, 88.02], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [9.1, 1.2], "at": [-126.05, -2.57, 64.16], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [9.1, 1.2], "at": [126.05, -2.57, 64.16], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [9.1, 1.2], "at": [-126.05, 151.37, 64.0], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [9.1, 1.2], "at": [126.05, 151.37, 64.0], "axis": [-1, 0, 0], "cut": true},
+     {"box": [18.8, 2.4, 18.8], "r": 0, "at": [95.9, 187.45, 61.95], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "fine matt grain, dark neutral grey, no gloss",
+   "detail": [
+    "One slab about 34 mm thick, bent by 10 degrees: seen from the end, the lower edge runs parallel to the top face, first level, then rising to the rear.",
+    "The rear wall stands square to the screen, so it leans out toward the desk by 5.9 mm; it carries a large maker sign, left blank.",
+    "The front wall has a wide arch over the USB bay.",
+    "Three round caps, flush, in each end wall: two in line at z 64, one behind the screen at z 88. They close the holes for the optional wooden side panels.",
+    "The lower edge has a 0.8 mm chamfer that catches light."
+   ],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "plan", "pdf_page": 14},
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "front with the arch", "pdf_page": 16},
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "rear wall and lower edges", "pdf_page": 2},
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "right end with its caps",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "front wall",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "grain on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    }
+   ],
+   "build": [
+    "Pull the end outline (SIDE in this script) across the full width.",
+    "Round the four upright corners by 3.04 mm.",
+    "Hollow it from below, wall 2.5 mm.",
+    "Cut the arch into the front wall, the screen opening square to the leaning face, the pocket for the NFC plate and the six cap holes.",
+    "Sink the deck 2 mm for the deck sheet, which carries openings and print."
+   ],
+   "unknown": ["ribs and screw posts inside", "true thickness of the deck"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "deck_sheet",
+   "name": "Deck with its openings",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 250.4, "c": "drw", "src": "M14", "tol": 0.2, "how": "level part, inside the rounded edge"},
+    "d": {"v": 202.5, "c": "drw", "src": "M14", "tol": 0.2, "how": "bend to front edge"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet; the moulding behind it cannot be seen"},
+    "corner_r": {"v": 2.4, "c": "drw", "src": "M14", "tol": 0.3, "how": "follows the plan corners"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic, part of the upper shell",
+   "colour": "#202022",
+   "finish": "fine matt grain",
+   "detail": ["Not a piece of its own: the level face of the upper shell, given as a sheet so that openings and print can be cut into it."],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "openings", "pdf_page": 14},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    }
+   ],
+   "build": ["Flat sheet, one opening for every key, the jog well and the fader well.", "Lay it flush into the shell."],
+   "used_for": ["body.deck"]
+  },
+  {
+   "id": "side_cap",
+   "name": "Round cap in the end wall",
+   "kind": "other",
+   "count": 6,
+   "size": {
+    "dia": {"v": 8.7, "c": "photo", "src": "ANGLE", "tol": 0.2, "how": "inner edge of the dark ring"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.5, "how": "depth of the hole not visible"}
+   },
+   "dims": {
+    "gap_w": {"v": 0.2, "c": "photo", "src": "ANGLE", "tol": 0.1, "how": "dark ring"},
+    "chamfer": {"v": 0.25, "c": "photo", "src": "ANGLE", "tol": 0.1, "how": "bright line on the hole edge"}
+   },
+   "profile": {"kind": "solids", "solids": [{"cyl": [8.7, 1.1], "bevel": 0.1}], "c": "photo", "src": "ANGLE", "tol": 0.2},
+   "look": {"type": "label"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "as the shell",
+   "detail": ["Flush with the wall; only a dark ring and a fine bright edge show.", "They are taken out to screw on the optional wooden side panels."],
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "three on the right end",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "the same three from the front",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "WOOD",
+     "url": "https://thedjhookup.com/cdn/shop/files/CDJ-1500X_prm_angle_side-panel_260622.jpg?v=1792545175",
+     "shows": "the wooden panels cover them",
+     "found_on": "https://thedjhookup.com/products/alphatheta-wsp-1500x"
+    }
+   ],
+   "build": ["Flat disc in a hole of 9.1 mm."],
+   "unknown": ["the screw thread behind it"],
+   "used_for": ["body.cap_right_1", "body.cap_left_1", "body.cap_right_2", "body.cap_left_2", "body.cap_right_3", "body.cap_left_3"]
+  },
+  {
+   "id": "screen_glass",
+   "name": "Cover glass over the whole screen part",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 243.4, "c": "drw", "src": "M14", "tol": 0.2, "how": "F4479: x 4.37 to 247.73"},
+    "d": {"v": 162.6, "c": "drw", "src": "M14", "tol": 0.3, "how": "y 9.80 to 169.90 in plan, divided by cos 10"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.4, "how": "usual cover glass of a touchscreen"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M14", "tol": 0.3, "how": "small"}
+   },
+   "dims": {
+    "window_w": {"v": 217.36, "c": "drw", "src": "M14", "tol": 0.2, "how": "picture area"},
+    "window_d": {"v": 136.16, "c": "drw", "src": "M14", "tol": 0.3, "how": "picture area 134.09 in plan"},
+    "below_frame": {"v": 0.3, "c": "photo", "src": "ANGLE", "tol": 0.2, "how": "bright line and dark gap along the frame"},
+    "gap_w": {"v": 1.35, "c": "drw", "src": "M14", "tol": 0.1, "how": "opening line to glass line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M14",
+    "tol": 0.3,
+    "solids": [{"box": [243.4, 162.6, 1.1], "r": 0.5, "bevel": 0.15}, {"box": [217.36, 136.16, 5], "at": [0, 0.28, -2], "cut": true}]
+   },
+   "look": {"type": "plate"},
+   "material": "glass",
+   "colour": "#050506",
+   "finish": "mirror gloss, black behind",
+   "detail": [
+    "One black glass over the full width; no key and no print on it.",
+    "A dark gap of about 1.3 mm runs between glass and frame, a thin bright edge line on the glass.",
+    "The front edge lies in the bend of the shell, 0.8 mm behind the deck."
+   ],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline", "pdf_page": 14},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "switched off, on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "edge gap",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Flat sheet with a tiny bevel, let into the leaning opening 0.3 mm below the frame."],
+   "used_for": ["screen.glass"]
+  },
+  {
+   "id": "gasket",
+   "name": "Dark gap round the glass",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "w": {"v": 246.0, "c": "drw", "src": "M14", "tol": 0.2, "how": "opening"},
+    "d": {"v": 165.0, "c": "drw", "src": "M14", "tol": 0.3, "how": "162.58 in plan"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "depth of the gap not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M14",
+    "tol": 0.3,
+    "solids": [{"box": [246.0, 165.0, 1.0], "r": 1.1}, {"box": [243.4, 162.6, 4], "r": 0.5, "at": [0, 0, -1], "cut": true}]
+   },
+   "look": {"type": "plate"},
+   "material": "foam or shadow gap (est)",
+   "colour": "#070708",
+   "finish": "matt black",
+   "detail": ["May be an empty gap; modelled as a dark strip."],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "double line", "pdf_page": 14},
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "dark line at the front left corner",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "right edge",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Flat frame round the glass."],
+   "used_for": ["screen.gasket"]
+  },
+  {
+   "id": "display",
+   "name": "Touchscreen, 10.1 inch",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 217.36, "c": "drw", "src": "M14", "tol": 0.2, "how": "picture area"},
+    "d": {"v": 136.16, "c": "drw", "src": "M14", "tol": 0.3, "how": "picture area 134.09 in plan"},
+    "h": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "level with the glass"}
+   },
+   "dims": {"diagonal_mm": {"v": 256.5, "c": "drw", "src": "M14", "tol": 0.5, "how": "from both sides: 10.10 inch"}, "pixels": [1280, 800]},
+   "profile": {"kind": "solids", "c": "drw", "src": "M14", "tol": 0.3, "solids": [{"box": [217.36, 136.16, 1.1], "at": [0, 0, -1.4], "colour": "#0a0b0d"}]},
+   "look": {"type": "display", "style": "lcd"},
+   "material": "LCD behind glass",
+   "colour": "#0a0b0d",
+   "finish": "mirror gloss; black when off",
+   "detail": ["16 : 10 picture; its sides 217.4 x 136.2 mm give 10.1 inch.", "Dark and light theme."],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "picture area", "pdf_page": 14},
+    {
+     "source": "PAGE_WAVE",
+     "url": "https://assets.alphatheta.com/page-assets/cdj-1500x/assets/cdj1500x_features_hotspot_3.webp",
+     "shows": "page while playing, 16:10",
+     "found_on": "https://alphatheta.com/en/product/multi-players/cdj-1500x/"
+    },
+    {
+     "source": "PAGE_BROWSE",
+     "url": "https://assets.alphatheta.com/page-assets/cdj-1500x/assets/cdj1500x_features_hotspot_2.webp",
+     "shows": "browse page",
+     "found_on": "https://alphatheta.com/en/product/multi-players/cdj-1500x/"
+    },
+    {
+     "source": "R_ROW",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/06/Screenshot-2026-06-16-at-2.19.54-pm.png",
+     "shows": "on a real unit",
+     "found_on": "https://wearecrossfader.co.uk/blog/alphatheta-cdj-1500x/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "dark theme",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LIGHT",
+     "url": "https://chucklevins.com/cdn/shop/files/790e5410-e9ea-4ec5-bd6b-59f65f36fc4e.png?v=1796213488",
+     "shows": "light theme",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Picture plane level with the glass."],
+   "unknown": ["the pixel count is taken from the 2560 x 1600 pages of the maker, half size"],
+   "used_for": ["screen"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Lower case: tray with a thin rim",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 245.9, "c": "drw", "src": "M16", "tol": 0.15, "how": "widest, under the skirt"},
+    "d": {"v": 314.35, "c": "photo", "src": "ANGLE", "tol": 1.0, "how": "rear edge y 57.3 to front edge y 371.65, both at the top"},
+    "h": {"v": 69.7, "c": "drw", "src": "M16", "tol": 0.15, "how": "underside z 2.0 to the rear ears z 71.7"}
+   },
+   "dims": {
+    "underside_w": {"v": 193.7, "c": "drw", "src": "M16", "tol": 0.15, "how": "flat part, F3184"},
+    "end_lean_deg": {"v": 10.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "x 3.65 at z 51.6, 9.49 at z 18.5"},
+    "corner_r": {"v": 19.7, "c": "drw", "src": "M16", "tol": 0.3, "how": "between underside and ends"},
+    "rim_w": {"v": 3.45, "c": "drw", "src": "M16", "tol": 0.1, "how": "front, F3185 to F3192"},
+    "rim_w_rear": {"v": 2.84, "c": "drw", "src": "Q2", "tol": 0.1, "how": "F100 to F123"},
+    "front_top_y": {"v": 371.65, "c": "photo", "src": "LOW", "tol": 0.5, "how": "left edge and rim seam at four heights; the drawing gives their x"},
+    "front_low_y": {"v": 367.25, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "the same line drawn on to z 2"},
+    "rear_top_y": {"v": 57.3, "c": "photo", "src": "ANGLE", "tol": 0.8, "how": "rear outline in the solved picture"},
+    "rear_low_y": {"v": 62.4, "c": "photo", "src": "ANGLE", "tol": 1.0, "how": "the same, drawn on to z 2"},
+    "end_lean_front_deg": {"v": 5.0, "c": "photo", "src": "ANGLE", "tol": 0.4, "how": "front edge"},
+    "end_lean_rear_deg": {"v": 4.2, "c": "photo", "src": "ANGLE", "tol": 0.8, "how": "rear edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "tray, heights from its underside, z 2.0",
+    "c": "drw",
+    "src": "M16+Q2+ANGLE",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [
+       [-122.95, 70.0], [-122.57, 51.28], [-122.4, 49.64], [-116.56, 16.52], [-115.84, 13.02], [-114.37, 9.1], [-111.99, 5.67], [-108.84, 2.93], [-105.12, 1.05],
+       [-101.01, 0.15], [-96.86, 0.0], [96.86, 0.0], [101.01, 0.15], [105.12, 1.05], [108.84, 2.93], [111.99, 5.67], [114.37, 9.1], [115.84, 13.02], [116.56, 16.52],
+       [122.4, 49.64], [122.57, 51.28], [122.95, 70.0]
+      ],
+      "d": 420,
+      "at": [0, 2.65, 0],
+      "within": [
+       {
+        "pts": [[-124.95, 0.0], [-130.05, 69.66], [-113.35, 66.7], [-109.35, 66.7], [-21.35, 52.5], [184.3, 52.5], [184.3, 50.5], [179.9, 0.0]],
+        "d": 700,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "pts": [
+       [-119.65, 78.0], [-118.99, 50.5], [-113.11, 17.13], [-112.45, 13.92], [-111.31, 10.8], [-109.91, 8.62], [-108.11, 6.77], [-105.99, 5.28], [-103.62, 4.24],
+       [-100.26, 3.6], [-96.86, 3.5], [96.86, 3.5], [100.26, 3.6], [103.62, 4.24], [105.99, 5.28], [108.11, 6.77], [109.91, 8.62], [111.31, 10.8], [112.45, 13.92],
+       [113.11, 17.13], [118.99, 50.5], [119.65, 78.0]
+      ],
+      "d": 344.0,
+      "at": [0, 60.65, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-119.82, 78.0], [-119.79, 50.75], [-113.79, 17.02], [-113.05, 13.5], [-111.75, 9.9], [-109.35, 6.6], [-106.15, 4.3], [-102.05, 3.1], [-96.87, 2.84], [96.87, 2.84],
+       [102.05, 3.1], [106.15, 4.3], [109.35, 6.6], [111.75, 9.9], [113.05, 13.5], [113.79, 17.02], [119.79, 50.75], [119.82, 78.0]
+      ],
+      "d": 37.0,
+      "at": [0, -128.85, 0],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est)",
+   "colour": "#29292b",
+   "finish": "sandy grain with fine light specks, slightly lighter than the shell",
+   "detail": [
+    "Seen from the front: a tray with ends that lean in by 10 degrees and big round lower corners of 19.7 mm.",
+    "Front and rear edge lean in toward the desk as well, by about 5 and 4 degrees.",
+    "Only its thin rim shows at the front and at the rear; the front insert and the rear panel are let into it.",
+    "It ends 57 mm in front of the rear edge of the unit: the screen part hangs over free.",
+    "It stands about 3.5 mm inside the skirt of the upper shell."
+   ],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "front outline and rim", "pdf_page": 16},
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "rear outline and rim", "pdf_page": 2},
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "right end and rear edge",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "front rim",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "rear rim and ears",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Pull the front outline (OUTL) along the depth.", "Keep only what lies inside the end outline (CSIDE).", "Cut out the inside, leaving the rim."],
+   "unknown": ["the underside: no picture shows it"],
+   "used_for": ["body.lower"]
+  },
+  {
+   "id": "front_insert",
+   "name": "Front insert with the USB bay",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 238.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "between the rims at z 52.5"},
+    "d": {"v": 68.0, "c": "photo", "src": "LOW", "tol": 3, "how": "face to the back of the bay, plus the modelled 10 mm behind it"},
+    "h": {"v": 46.8, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 5.5 to 52.3"}
+   },
+   "dims": {
+    "bay_w_front": {"v": 119.7, "c": "drw", "src": "M16", "tol": 0.15, "how": "F11984 to F11785: x 66.19 to 185.92"},
+    "bay_w_back": {"v": 115.3, "c": "drw", "src": "M16", "tol": 0.15, "how": "F11789 to F11784: x 68.39 to 183.72"},
+    "bay_mouth_w": {"v": 125.1, "c": "drw", "src": "M16", "tol": 0.15, "how": "outer end of the round edges: 63.5 to 188.6"},
+    "bay_depth": {
+     "v": 45.3,
+     "c": "photo",
+     "src": "LOW",
+     "tol": 2.0,
+     "how": "face plane at the bay to its back wall; the ports, 9.0 and 14.05 wide, give the scale of the leaning wall"
+    },
+    "bay_back_y": {"v": 313.5, "c": "photo", "src": "LOW", "tol": 2.0, "how": "both side fillets and the floor fillet"},
+    "bay_corner_r": {"v": 6.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "back corners and floor"},
+    "bay_edge_r": {"v": 2.7, "c": "drw", "src": "M16", "tol": 0.2, "how": "upright edges at the mouth"},
+    "floor_z_front": {"v": 7.4, "c": "drw", "src": "M16", "tol": 0.15},
+    "floor_z_back": {"v": 10.0, "c": "drw", "src": "M16", "tol": 0.15},
+    "face_yaw_deg": {"v": 7.9, "c": "photo", "src": "LOW", "tol": 0.6, "how": "letters USB 1, USB 2 and EJECT; the front drawing gives their x"},
+    "face_y_at_bay": {"v": 363.4, "c": "photo", "src": "LOW", "tol": 0.4, "how": "the same letters"},
+    "lip_z": {"v": 5.5, "c": "drw", "src": "M16", "tol": 0.15, "how": "rim line, F1095"},
+    "eject_opening_w": {"v": 15.98, "c": "drw", "src": "M16", "tol": 0.15},
+    "eject_opening_h": {"v": 7.98, "c": "drw", "src": "M16", "tol": 0.15},
+    "eject_opening_r": {"v": 1.29, "c": "drw", "src": "M16", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from its lower edge, z 5.5; plan outline pulled up, floor wedge added, openings cut",
+    "c": "drw",
+    "src": "M16+LOW+ANGLE",
+    "tol": 0.8,
+    "solids": [
+     {
+      "xy": [
+       [-122.05, 184.254], [-64.05, 176.19], [-62.15, 175.6], [-60.75, 174.4], [-60.0, 172.75], [-59.86, 171.45], [-57.66, 132.15], [-57.456, 130.597], [-56.856, 129.15],
+       [-55.903, 127.907], [-54.66, 126.954], [-53.213, 126.354], [-51.66, 126.15], [51.66, 126.15], [53.213, 126.354], [54.66, 126.954], [55.903, 127.907], [56.856, 129.15],
+       [57.456, 130.597], [57.66, 132.15], [59.86, 171.45], [60.0, 172.75], [60.75, 174.4], [62.15, 175.6], [64.05, 176.19], [122.05, 184.254], [122.05, 115.65],
+       [-122.05, 115.65]
+      ],
+      "h": 46.8,
+      "at": [0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-119.65, 74.5], [-118.99, 47.0], [-113.11, 13.63], [-112.45, 10.42], [-111.31, 7.3], [-109.91, 5.12], [-108.11, 3.27], [-105.99, 1.78], [-103.62, 0.74],
+         [-100.26, 0.1], [-96.86, 0.0], [96.86, 0.0], [100.26, 0.1], [103.62, 0.74], [105.99, 1.78], [108.11, 3.27], [109.91, 5.12], [111.31, 7.3], [112.45, 10.42],
+         [113.11, 13.63], [118.99, 47.0], [119.65, 74.5]
+        ],
+        "d": 220,
+        "at": [0, 122.65, 0]
+       },
+       {"pts": [[112.65, 0.0], [112.65, 54.5], [184.8, 54.5], [180.05, 0.0]], "d": 700, "turn": 90, "at": [0.0, 0, 0]}
+      ]
+     },
+     {
+      "pts": [
+       [-1, -1], [-1, 6], [0.0, 6.0], [0.074, 5.061], [0.294, 4.146], [0.654, 3.276], [1.146, 2.473], [1.757, 1.757], [2.473, 1.146], [3.276, 0.654], [4.146, 0.294],
+       [5.061, 0.074], [6.0, 0.0], [6, -1]
+      ],
+      "d": 45.2,
+      "at": [-58.58, 148.65, 3.55],
+      "axis": [0, 0.058, 0.998],
+      "turn": 3.2
+     },
+     {
+      "pts": [
+       [-6, -1], [-6.0, 0.0], [-5.061, 0.074], [-4.146, 0.294], [-3.276, 0.654], [-2.473, 1.146], [-1.757, 1.757], [-1.146, 2.473], [-0.654, 3.276], [-0.294, 4.146],
+       [-0.074, 5.061], [-0.0, 6.0], [1, 6], [1, -1]
+      ],
+      "d": 45.2,
+      "at": [58.58, 148.65, 3.55],
+      "axis": [0, 0.058, 0.998],
+      "turn": -3.2
+     },
+     {
+      "pts": [
+       [115.65, 0.0], [115.65, 10.5], [126.15, 10.5], [126.61, 8.2], [127.91, 6.26], [129.85, 4.96], [132.15, 4.5], [172.05, 2.2], [174.25, 2.0], [175.65, 1.6],
+       [179.95, 0.25], [179.95, 0.0]
+      ],
+      "d": 240,
+      "turn": 90,
+      "at": [0.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-119.65, 74.5], [-118.99, 47.0], [-113.11, 13.63], [-112.45, 10.42], [-111.31, 7.3], [-109.91, 5.12], [-108.11, 3.27], [-105.99, 1.78], [-103.62, 0.74],
+         [-100.26, 0.1], [-96.86, 0.0], [96.86, 0.0], [100.26, 0.1], [103.62, 0.74], [105.99, 1.78], [108.11, 3.27], [109.91, 5.12], [111.31, 7.3], [112.45, 10.42],
+         [113.11, 13.63], [118.99, 47.0], [119.65, 74.5]
+        ],
+        "d": 220,
+        "at": [0, 122.65, 0]
+       }
+      ]
+     },
+     {"box": [16.0, 7.98, 8], "r": 1.3, "at": [-87.16, 174.404, 24.385], "axis": [0.136, 0.991, 0], "cut": true},
+     {"box": [9.0, 3.83, 7], "r": 1.3, "at": [-58.756, 162.29, 36.5], "axis": [-1, 0, 0], "cut": true},
+     {"box": [14.05, 8.1, 7], "r": 1.5, "at": [-58.756, 162.29, 20.5], "axis": [-1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#29292b",
+   "finish": "sandy grain with fine light specks",
+   "detail": [
+    "Both halves of its face run back toward the bay by about 8 degrees, so the floor of the bay comes forward as a wedge between face and rim: nothing at the outer corners, about 4 mm at the bay.",
+    "Its face twists a little: at the outer end it leans with the rim, 5 degrees, at the bay it is almost upright (0.7 degrees).",
+    "It meets the rim level, with only a hair-thin dark seam and a fine bright edge.",
+    "The bay walls open toward the front: 115.3 wide at the back, 119.7 at the front.",
+    "The floor falls from z 10.0 at the back to 7.4 at the mouth.",
+    "All inner corners of the bay are round, radius 6, also along the floor."
+   ],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "all edges from the front", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "bay, ports and folds",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "floor and left wall",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FRONTA",
+     "url": "https://chucklevins.com/cdn/shop/files/f3f24e26-3955-4b86-ab86-ebfa48971986.png?v=1796213489",
+     "shows": "floor from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-2-credit-press@1400x1050.jpg",
+     "shows": "lit, on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    },
+    {
+     "source": "R_BAY",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/06/Screenshot-2026-06-15-at-4.03.02-pm-2048x1034.png",
+     "shows": "dark, on a real unit",
+     "found_on": "https://wearecrossfader.co.uk/blog/alphatheta-cdj-1500x/"
+    }
+   ],
+   "build": [
+    "Pull the plan outline with the bay up from z 5.5 to 52.3.",
+    "Add the floor as an end outline.",
+    "Trim everything to the inner line of the rim.",
+    "Cut the EJECT opening square to the slanted face and the two ports into the left wall of the bay."
+   ],
+   "unknown": ["how the insert is screwed on"],
+   "used_for": ["body.front_insert"]
+  },
+  {
+   "id": "bay_ceiling",
+   "name": "Ceiling of the USB bay",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 136.1, "c": "est", "src": null, "tol": 4, "how": "hidden behind the skirt; only the hollow shows"},
+    "d": {"v": 68.9, "c": "est", "src": null, "tol": 3, "how": "as the bay"},
+    "h": {"v": 13.7, "c": "est", "src": null, "tol": 2, "how": "hollow 10.0 deep plus a wall"}
+   },
+   "dims": {
+    "hollow_w": {"v": 107.0, "c": "drw", "src": "M16", "tol": 0.5, "how": "level part at the front"},
+    "top_z_front": {"v": 62.3, "c": "drw", "src": "M16", "tol": 0.15, "how": "F1103, F1105"},
+    "top_z_back": {"v": 56.9, "c": "drw", "src": "M16", "tol": 0.15, "how": "F1104"},
+    "lower_edge_z": {"v": 52.3, "c": "drw", "src": "M16", "tol": 0.15, "how": "F1106: dark gap line between ceiling and walls"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from its lower edge, z 52.3",
+    "c": "drw",
+    "src": "M16",
+    "tol": 0.8,
+    "solids": [
+     {"pts": [[115.65, 0.0], [115.65, 13.7], [184.55, 13.7], [184.55, 10.0], [178.65, 10.0], [128.05, 4.6], [126.25, 0.0]], "d": 136.1, "turn": 90, "at": [0.0, 0, 0]},
+     {
+      "pts": [[-68.05, 0.0], [-68.05, 13.7], [-53.05, 13.7], [-53.05, 10.0], [-55.02, 10.0], [-57.85, 9.1], [-59.74, 6.74], [-61.65, 1.44], [-61.85, 0.0]],
+      "d": 68.8,
+      "at": [0, 150.1, 0]
+     },
+     {
+      "pts": [[61.85, 0.0], [61.65, 1.44], [59.74, 6.74], [57.85, 9.1], [55.02, 10.0], [53.05, 10.0], [53.05, 13.7], [68.05, 13.7], [68.05, 0.0]],
+      "d": 68.8,
+      "at": [0, 150.1, 0]
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "smooth matt, no specks",
+   "detail": ["A separate shallow hood over the bay: 10 mm high behind the arch, 4.6 mm at the back.", "A fine dark gap at z 52.3 divides it from the bay walls."],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "edges", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "ceiling and gap line",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_USB",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130739/usb-1500x.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    }
+   ],
+   "build": ["Block with a rounded hollow that gets lower toward the back."],
+   "unknown": ["the light source above the bay; it cannot be seen"],
+   "used_for": ["body.bay_ceiling"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel with the sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 237.5, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F164: x 7.30 to 244.80"},
+    "d": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "thickness not visible"},
+    "h": {"v": 63.3, "c": "drw", "src": "Q2", "tol": 0.15, "how": "z 5.81 to 69.13"}
+   },
+   "dims": {
+    "behind_rear_edge": {"v": 72.0, "c": "photo", "src": "REAR", "tol": 2.0, "how": "see body: how far the sloping underside can be seen"},
+    "corner_r": {"v": 16.0, "c": "drw", "src": "Q2", "tol": 1.0, "how": "lower corners"},
+    "top_bevel": {"v": 1.0, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F35 to F33"},
+    "screw_recess_dia": {"v": 7.9, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "kensington_recess": [{"v": 4.7, "c": "drw", "src": "Q2", "tol": 0.15}, {"v": 8.7, "c": "drw", "src": "Q2", "tol": 0.15}],
+    "rj45_opening": [
+     {"v": 19.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+     {"v": 15.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"}
+    ],
+    "rca_opening_dia": {"v": 14.4, "c": "photo", "src": "REAR", "tol": 0.15, "how": "two circles, joined"},
+    "usb_c_opening": [{"v": 8.7, "c": "drw", "src": "Q2", "tol": 0.15}, {"v": 2.7, "c": "drw", "src": "Q2", "tol": 0.15}],
+    "power_opening": [{"v": 18.4, "c": "drw", "src": "Q2", "tol": 0.15}, {"v": 15.6, "c": "drw", "src": "Q2", "tol": 0.15}]
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from its lower edge, z 5.81",
+    "c": "drw",
+    "src": "Q2+REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [
+       [-118.25, 63.32], [-118.75, 61.8], [-118.75, 47.54], [-118.66, 46.46], [-112.46, 11.32], [-111.65, 7.79], [-109.85, 4.49], [-107.15, 1.99], [-103.45, 0.39],
+       [-98.97, 0.0], [98.97, 0.0], [103.45, 0.39], [107.15, 1.99], [109.85, 4.49], [111.65, 7.79], [112.46, 11.32], [118.66, 46.46], [118.75, 47.54], [118.75, 61.8],
+       [118.25, 63.32]
+      ],
+      "d": 2.5,
+      "at": [0, -114.1, 0]
+     },
+     {"cyl": [7.9, 0.8], "at": [110.05, -114.65, 55.19], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.9, 0.8], "at": [52.65, -114.65, 55.19], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.9, 0.8], "at": [0.0, -114.65, 55.19], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.9, 0.8], "at": [-52.65, -114.65, 55.19], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.9, 0.8], "at": [-110.05, -114.65, 55.19], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.9, 0.8], "at": [64.6, -114.65, 23.34], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.9, 0.8], "at": [-71.0, -114.65, 23.34], "axis": [0, -1, 0], "cut": true},
+     {"box": [18.4, 15.6, 9], "r": 0.4, "at": [83.64, -107.35, 42.4], "axis": [0, -1, 0], "cut": true},
+     {"box": [19.0, 15.0, 9], "r": 0.5, "at": [-26.55, -107.35, 25.79], "axis": [0, -1, 0], "cut": true},
+     {"box": [3.1, 7.1, 9], "r": 0.4, "at": [-54.5, -107.35, 25.1], "axis": [0, -1, 0], "cut": true},
+     {"box": [4.7, 8.7, 1.6], "r": 0.5, "at": [-54.5, -114.75, 25.1], "axis": [0, -1, 0], "cut": true},
+     {"box": [8.7, 2.7, 9], "r": 1.3, "at": [48.58, -107.35, 20.55], "axis": [0, -1, 0], "cut": true},
+     {"box": [8.7, 2.7, 9], "r": 1.3, "at": [-86.83, -107.35, 20.55], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [14.4, 9], "at": [20.12, -107.35, 25.47], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [14.4, 9], "at": [6.13, -107.35, 25.47], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.3, 8.0, 9], "r": 0.3, "at": [13.1, -107.35, 25.39], "axis": [0, -1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#29292b",
+   "finish": "sandy grain with fine light specks",
+   "detail": [
+    "Let into the rim of the lower case, about 14 mm deep, 72 mm in from the rear edge of the unit.",
+    "All sockets, the power key and the cord hook stand on it.",
+    "White print; AUDIO OUT and LINK sit in white frames with a solid lower bar."
+   ],
+   "references": [
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "outline and openings", "pdf_page": 2},
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close, orthographic",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "PAGE4", "url": "https://www.energyson.fr/230623/cdj-1500x.jpg", "shows": "the same view", "found_on": "https://www.energyson.fr/cdj-1500x.html"},
+    {"source": "M17", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "names", "pdf_page": 17}
+   ],
+   "build": ["Outline (RIN) pulled 2.5 mm deep.", "Cut seven round screw recesses and every socket opening."],
+   "unknown": ["whether it leans by the same 4 degrees as the rim", "depth behind the rim: 14 mm, within 2"],
+   "used_for": ["body.rear_panel"]
+  },
+  {
+   "id": "underside_cover",
+   "name": "Underside of the screen part",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 244.9, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F115: x 3.60 to 248.50"},
+    "d": {"v": 96.6, "c": "est", "src": null, "tol": 8, "how": "visible to the rear panel, 69 mm; the rest is hidden"},
+    "h": {"v": 19.0, "c": "est", "src": null, "tol": 2, "how": "height it takes up while leaning 10 degrees"}
+   },
+   "dims": {
+    "lean_deg": {"v": 10.0, "c": "drw", "src": "Q2", "tol": 0.3, "how": "parallel to the screen"},
+    "recess_count": {"v": 7.0, "c": "photo", "src": "REAR", "tol": 0, "how": "counted"},
+    "recess_dia": {"v": 9.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "orthographic render, 11.90 px/mm"},
+    "recess_y": [
+     {"v": 13.3, "c": "photo", "src": "REAR", "tol": 1.5, "how": "from their height on the 10 degree face"},
+     {"v": 51.9, "c": "photo", "src": "REAR", "tol": 1.5, "how": "from their height on the 10 degree face"},
+     {"v": 65.9, "c": "photo", "src": "REAR", "tol": 1.5, "how": "from their height on the 10 degree face"}
+    ],
+    "rear_edge_z": {"v": 81.28, "c": "drw", "src": "Q2", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from z 60",
+    "c": "drw",
+    "src": "Q2+REAR",
+    "tol": 0.6,
+    "solids": [
+     {"pts": [[-183.95, 21.25], [-87.35, 4.217], [-87.35, 6.217], [-183.95, 23.25]], "d": 244.9, "turn": 90, "at": [0.0, 0, 0]},
+     {"cyl": [9.0, 1.7], "at": [97.95, -174.05, 19.305], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [9.0, 1.7], "at": [0.0, -174.05, 19.305], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [9.0, 1.7], "at": [-97.95, -174.05, 19.305], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [9.0, 1.7], "at": [43.05, -135.45, 12.499], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [9.0, 1.7], "at": [-43.05, -135.45, 12.499], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [9.0, 1.7], "at": [110.05, -121.45, 10.03], "axis": [0, 0.174, 0.985], "cut": true},
+     {"cyl": [9.0, 1.7], "at": [-110.05, -121.45, 10.03], "axis": [0, 0.174, 0.985], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#29292b",
+   "finish": "sandy grain with fine light specks",
+   "detail": [
+    "Closes the screen part from below, let in 1 mm behind the rear wall.",
+    "Seven round screw recesses: three near the rear edge, two in the middle, two in front near the ends."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "seen from the rear",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "edges", "pdf_page": 2},
+    {"source": "PAGE4", "url": "https://www.energyson.fr/230623/cdj-1500x.jpg", "shows": "the same view", "found_on": "https://www.energyson.fr/cdj-1500x.html"}
+   ],
+   "build": ["Flat plate, leaning 10 degrees like the screen.", "Cut seven shallow round recesses."],
+   "unknown": ["depth of the recesses", "the part in front of the rear panel is hidden"],
+   "used_for": ["body.underside_cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "x 27.75 to 47.75"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 6, "how": "only the front face is seen; usual for the maker's players"},
+    "h": {"v": 2.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "F3184: underside of the case"},
+    "corner_r": {"v": 1.5, "c": "drw", "src": "M16", "tol": 0.3, "how": "upright edges"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#0f0f10",
+   "finish": "matt",
+   "detail": ["Low oblong foot, front face at y 360."],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "width and height", "pdf_page": 16},
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "the rear pair, same places from the side", "pdf_page": 2},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "front face of the front pair",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "the rear pair",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Rounded box."],
+   "unknown": ["its length along the unit"],
+   "used_for": ["foot.front_left", "foot.rear_left", "foot.front_right", "foot.rear_right"]
+  },
+  {
+   "id": "key_delete",
+   "name": "DELETE key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 8.94, "c": "drw", "src": "M14", "tol": 0.2}, "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"}},
+   "dims": {"opening_dia": {"v": 9.69, "c": "drw", "src": "M14", "tol": 0.2}, "top_dia": {"v": 8.06, "c": "drw", "src": "M14", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [4.47, -3], [4.47, 0.55], [4.03, 1.0], [0, 1.0]]}],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["Round, not lit, no sign on it."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "three circles", "pdf_page": 14},
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "bevel and gap",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    }
+   ],
+   "build": ["Rounded shape with a bevelled top edge.", "Leave a dark gap to the deck."],
+   "used_for": ["deck.delete"]
+  },
+  {
+   "id": "wake_led",
+   "name": "Small round window beside DELETE",
+   "kind": "led",
+   "count": 1,
+   "size": {"dia": {"v": 1.36, "c": "drw", "src": "M14", "tol": 0.2}, "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "level with the deck"}},
+   "dims": {"opening_dia": {"v": 1.81, "c": "drw", "src": "M14", "tol": 0.2}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [1.36, 1.1], "at": [0, 0, -1.0]}], "c": "drw", "src": "M14", "tol": 0.1},
+   "look": {"type": "led", "style": "dot"},
+   "material": "clear plastic (est)",
+   "colour": "#8d8d90",
+   "finish": "milky",
+   "detail": ["The manual names it the standby indicator."],
+   "light": {"colour": "#ffffff", "where": "whole window (est)"},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "two circles", "pdf_page": 14},
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Short pin, level with the deck."],
+   "unknown": ["its colour when lit"],
+   "used_for": ["deck.standby"]
+  },
+  {
+   "id": "key_hotcue",
+   "name": "HOT CUE key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 16.26, "c": "drw", "src": "M14", "tol": 0.2},
+    "d": {"v": 10.56, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"},
+    "corner_r": {"v": 0.6, "c": "drw", "src": "M14", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 18.0, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_d": {"v": 12.29, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "M14", "tol": 0.2},
+    "top_w": {"v": 15.0, "c": "drw", "src": "M14", "tol": 0.2},
+    "top_d": {"v": 9.3, "c": "drw", "src": "M14", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -3], [0, 0.55], [0.63, 1.0]], "w": 16.26, "d": 10.56, "r": 0.6}],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022", "light": "#ff9318"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["Matt grey key, only its letter shines.", "Dark gap of 0.87 mm all round."],
+   "light": {"colour": "#ff9318", "where": "the letter at the upper left; the key colour can follow the cue (manual)"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "opening, edge and top", "pdf_page": 14},
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "height", "pdf_page": 16},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "letters lit amber",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_ROW",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/06/Screenshot-2026-06-16-at-2.19.54-pm.png",
+     "shows": "on a real unit",
+     "found_on": "https://wearecrossfader.co.uk/blog/alphatheta-cdj-1500x/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "bevel",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Rounded shape with a bevelled top edge.", "Leave a dark gap to the deck."],
+   "used_for": ["deck.hot_cue_a", "deck.hot_cue_b", "deck.hot_cue_c", "deck.hot_cue_d", "deck.hot_cue_e", "deck.hot_cue_f", "deck.hot_cue_g", "deck.hot_cue_h"]
+  },
+  {
+   "id": "key_back",
+   "name": "BACK key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.26, "c": "drw", "src": "M14", "tol": 0.2},
+    "d": {"v": 7.8, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"}
+   },
+   "dims": {"gap_w": {"v": 0.95, "c": "drw", "src": "M14", "tol": 0.1, "how": "opening line to key"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-1.73, 3.9], [-2.739, 3.767], [-3.68, 3.377], [-4.488, 2.758], [-5.107, 1.95], [-5.497, 1.009], [-5.63, 0.0], [-5.497, -1.009], [-5.107, -1.95], [-4.488, -2.758],
+       [-3.68, -3.377], [-2.739, -3.767], [-1.73, -3.9], [5.13, -3.9], [5.63, -3.4], [5.63, 3.4], [5.13, 3.9]
+      ],
+      "h": 3.6,
+      "at": [0, 0, -3]
+     },
+     {
+      "xy": [
+       [-1.576, 3.4], [-2.496, 3.284], [-3.353, 2.944], [-4.089, 2.404], [-4.653, 1.7], [-5.009, 0.88], [-5.13, 0.0], [-5.009, -0.88], [-4.653, -1.7], [-4.089, -2.404],
+       [-3.353, -2.944], [-2.496, -3.284], [-1.576, -3.4], [4.674, -3.4], [5.13, -2.964], [5.13, 2.964], [4.674, 3.4]
+      ],
+      "h": 0.4,
+      "at": [0, 0, 0.6]
+     },
+     {"box": [3.0, 0.99, 1.3], "r": 0.45, "at": [-1.73, 0, 0]}
+    ],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["A raised dash, 3.0 x 1.0 and 0.3 high, for the finger."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline and the raised dash", "pdf_page": 14},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "dash",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_SCREEN",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-3-credit-press@1400x1050.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    }
+   ],
+   "build": ["Half of a stadium, straight inner end.", "Bevel the top edge by 0.45 mm."],
+   "used_for": ["deck.back"]
+  },
+  {
+   "id": "key_tag",
+   "name": "TAG TRACK key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.26, "c": "drw", "src": "M14", "tol": 0.2},
+    "d": {"v": 7.8, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"}
+   },
+   "dims": {"gap_w": {"v": 0.95, "c": "drw", "src": "M14", "tol": 0.1, "how": "opening line to key"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [1.73, -3.9], [2.739, -3.767], [3.68, -3.377], [4.488, -2.758], [5.107, -1.95], [5.497, -1.009], [5.63, 0.0], [5.497, 1.009], [5.107, 1.95], [4.488, 2.758],
+       [3.68, 3.377], [2.739, 3.767], [1.73, 3.9], [-5.12, 3.9], [-5.62, 3.4], [-5.62, -3.4], [-5.12, -3.9]
+      ],
+      "h": 3.6,
+      "at": [0, 0, -3]
+     },
+     {
+      "xy": [
+       [1.576, -3.4], [2.496, -3.284], [3.353, -2.944], [4.089, -2.404], [4.653, -1.7], [5.009, -0.88], [5.13, 0.0], [5.009, 0.88], [4.653, 1.7], [4.089, 2.404],
+       [3.353, 2.944], [2.496, 3.284], [1.576, 3.4], [-4.665, 3.4], [-5.121, 2.964], [-5.121, -2.964], [-4.665, -3.4]
+      ],
+      "h": 0.4,
+      "at": [0, 0, 0.6]
+     }
+    ],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["Mirror image of BACK, without the dash."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline", "pdf_page": 14},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_SCREEN",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-3-credit-press@1400x1050.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    }
+   ],
+   "build": ["Half of a stadium, straight inner end.", "Bevel the top edge by 0.45 mm."],
+   "used_for": ["deck.tag_track"]
+  },
+  {
+   "id": "well_pair",
+   "name": "Opening of BACK and TAG TRACK with its rib",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.69, "c": "drw", "src": "M14", "tol": 0.2, "how": "x 216.20 to 243.89"},
+    "d": {"v": 9.69, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet"}
+   },
+   "dims": {
+    "opening_w": {"v": 27.69, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_d": {"v": 9.69, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_corner_r": {"v": 4.84, "c": "drw", "src": "M14", "tol": 0.2},
+    "rib_w": {"v": 0.7, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "light bar between both keys"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [27.65, 9.65, 0.4], "r": 4.8, "at": [0, 0, -2.6], "colour": "#050506"}, {"box": [0.7, 9.69, 2.4], "at": [0, 0, -2.4]}],
+    "c": "drw",
+    "src": "M14",
+    "tol": 0.2
+   },
+   "look": {"type": "label"},
+   "material": "plastic, part of the upper shell",
+   "colour": "#202022",
+   "finish": "as the deck",
+   "detail": ["Not a piece of its own: a thin rib of the shell between two openings."],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "opening lines", "pdf_page": 14},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "rib",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "both keys",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Leave a 0.7 mm rib in the middle of the stadium opening."],
+   "used_for": ["deck.well_pair"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.17, "c": "drw", "src": "M14", "tol": 0.2},
+    "d": {"v": 8.38, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"},
+    "corner_r": {"v": 4.19, "c": "drw", "src": "M14", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 21.29, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_d": {"v": 9.48, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_corner_r": {"v": 4.74, "c": "drw", "src": "M14", "tol": 0.2},
+    "top_w": {"v": 18.6, "c": "drw", "src": "M14", "tol": 0.2},
+    "top_d": {"v": 6.8, "c": "drw", "src": "M14", "tol": 0.2},
+    "printed_frame_w": {"v": 16.98, "c": "drw", "src": "M14", "tol": 0.2},
+    "printed_frame_d": {"v": 5.19, "c": "drw", "src": "M14", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -3], [0, 0.4], [0.79, 1.0]], "w": 20.17, "d": 8.38, "r": 4.19}],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["White word in a white capsule line, not lit."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "four stadium lines", "pdf_page": 14},
+    {
+     "source": "R_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_04.png",
+     "shows": "close, on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "bevel",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Rounded shape with a bevelled top edge.", "Leave a dark gap to the deck."],
+   "used_for": ["deck.shift"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 25.45, "c": "drw", "src": "M14", "tol": 0.2}, "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"}},
+   "dims": {"opening_dia": {"v": 27.09, "c": "drw", "src": "M14", "tol": 0.2}, "top_dia": {"v": 24.4, "c": "drw", "src": "M14", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [12.725, -3], [12.725, 0.45], [12.2, 1.0], [0, 1.0]]}],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022", "light": "#ffa028"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["Flat matt disc as grey as the deck; only the word shines amber.", "A small white capsule with a back-to-start sign stands under the word."],
+   "light": {"colour": "#ffa028", "where": "the word CUE; the small sign under it is white"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "three circles", "pdf_page": 14},
+    {
+     "source": "R_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_04.png",
+     "shows": "close, on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    },
+    {
+     "source": "FRONTA",
+     "url": "https://chucklevins.com/cdn/shop/files/f3f24e26-3955-4b86-ab86-ebfa48971986.png?v=1796213489",
+     "shows": "bevel and lit word",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Rounded shape with a bevelled top edge.", "Leave a dark gap to the deck."],
+   "used_for": ["deck.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 25.45, "c": "drw", "src": "M14", "tol": 0.2}, "h": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.1, "how": "key line above the deck"}},
+   "dims": {"opening_dia": {"v": 27.09, "c": "drw", "src": "M14", "tol": 0.2}, "top_dia": {"v": 24.4, "c": "drw", "src": "M14", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [12.725, -3], [12.725, 0.45], [12.2, 1.0], [0, 1.0]]}],
+    "c": "drw",
+    "src": "M14+M16",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "button", "style": "flat", "cap_color": "#202022", "light": "#35e04a"},
+   "material": "plastic (est)",
+   "colour": "#202022",
+   "finish": "matt, as the deck",
+   "detail": ["Flat matt disc as grey as the deck; only the sign shines green."],
+   "light": {"colour": "#35e04a", "where": "the sign"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "three circles", "pdf_page": 14},
+    {
+     "source": "R_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_04.png",
+     "shows": "close, on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    },
+    {
+     "source": "FRONTA",
+     "url": "https://chucklevins.com/cdn/shop/files/f3f24e26-3955-4b86-ab86-ebfa48971986.png?v=1796213489",
+     "shows": "bevel and lit sign",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Rounded shape with a bevelled top edge.", "Leave a dark gap to the deck."],
+   "used_for": ["deck.play"]
+  },
+  {
+   "id": "knob",
+   "name": "Knob, turn and press (BEAT LOOP, BROWSE)",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 18.9, "c": "drw", "src": "M16", "tol": 0.15, "how": "widest, 2.2 above the deck"},
+    "h": {"v": 17.8, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 87.5 to 105.3"}
+   },
+   "dims": {
+    "gap_under": {"v": 1.17, "c": "drw", "src": "M16", "tol": 0.1, "how": "shows the shaft"},
+    "shaft_dia": {"v": 6.0, "c": "photo", "src": "LOW", "tol": 0.5, "how": "dark post under the knob"},
+    "dia_at_shoulder": {"v": 18.0, "c": "drw", "src": "M16", "tol": 0.15},
+    "shoulder_ring_dia": {"v": 16.84, "c": "drw", "src": "M16", "tol": 0.15},
+    "top_ring_dia": [{"v": 14.85, "c": "drw", "src": "M14", "tol": 0.2, "how": "outer edge of the funnel"}, {"v": 10.95, "c": "drw", "src": "M14", "tol": 0.2, "how": "sunk disc"}],
+    "disc_depth": {"v": 1.0, "c": "photo", "src": "ANGLE", "tol": 0.3, "how": "far edge of the disc"},
+    "flute_count": {"v": 60.0, "c": "photo", "src": "FLAT", "tol": 0, "how": "counted by its period round both knobs"},
+    "flute_w": {"v": 0.62, "c": "est", "src": null, "tol": 0.2, "how": "60 flutes on 18.4 mm with narrow lands"},
+    "flute_from_h": {"v": 5.6, "c": "drw", "src": "M16", "tol": 0.6, "how": "flutes run out here"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0, 1.17], [8.4, 1.17], [9.45, 2.2], [9.0, 16.3], [8.75, 16.55], [8.42, 16.85], [7.45, 17.8], [7.05, 17.8], [5.475, 16.76], [0, 16.76]],
+      "colour": "#9a9da2",
+      "metal": true
+     },
+     {"cyl": [0.62, 12.6], "at": [0.0, -9.33, 5.6], "cut": true, "axis": [-0.0, 0.032, 1]},
+     {"cyl": [0.62, 12.6], "at": [0.975, -9.279, 5.6], "cut": true, "axis": [-0.003, 0.032, 1]},
+     {"cyl": [0.62, 12.6], "at": [1.94, -9.126, 5.6], "cut": true, "axis": [-0.007, 0.031, 1]},
+     {"cyl": [0.62, 12.6], "at": [2.883, -8.873, 5.6], "cut": true, "axis": [-0.01, 0.03, 1]},
+     {"cyl": [0.62, 12.6], "at": [3.795, -8.523, 5.6], "cut": true, "axis": [-0.013, 0.029, 1]},
+     {"cyl": [0.62, 12.6], "at": [4.665, -8.08, 5.6], "cut": true, "axis": [-0.016, 0.028, 1]},
+     {"cyl": [0.62, 12.6], "at": [5.484, -7.548, 5.6], "cut": true, "axis": [-0.019, 0.026, 1]},
+     {"cyl": [0.62, 12.6], "at": [6.243, -6.934, 5.6], "cut": true, "axis": [-0.021, 0.024, 1]},
+     {"cyl": [0.62, 12.6], "at": [6.934, -6.243, 5.6], "cut": true, "axis": [-0.024, 0.021, 1]},
+     {"cyl": [0.62, 12.6], "at": [7.548, -5.484, 5.6], "cut": true, "axis": [-0.026, 0.019, 1]},
+     {"cyl": [0.62, 12.6], "at": [8.08, -4.665, 5.6], "cut": true, "axis": [-0.028, 0.016, 1]},
+     {"cyl": [0.62, 12.6], "at": [8.523, -3.795, 5.6], "cut": true, "axis": [-0.029, 0.013, 1]},
+     {"cyl": [0.62, 12.6], "at": [8.873, -2.883, 5.6], "cut": true, "axis": [-0.03, 0.01, 1]},
+     {"cyl": [0.62, 12.6], "at": [9.126, -1.94, 5.6], "cut": true, "axis": [-0.031, 0.007, 1]},
+     {"cyl": [0.62, 12.6], "at": [9.279, -0.975, 5.6], "cut": true, "axis": [-0.032, 0.003, 1]},
+     {"cyl": [0.62, 12.6], "at": [9.33, -0.0, 5.6], "cut": true, "axis": [-0.032, 0.0, 1]},
+     {"cyl": [0.62, 12.6], "at": [9.279, 0.975, 5.6], "cut": true, "axis": [-0.032, -0.003, 1]},
+     {"cyl": [0.62, 12.6], "at": [9.126, 1.94, 5.6], "cut": true, "axis": [-0.031, -0.007, 1]},
+     {"cyl": [0.62, 12.6], "at": [8.873, 2.883, 5.6], "cut": true, "axis": [-0.03, -0.01, 1]},
+     {"cyl": [0.62, 12.6], "at": [8.523, 3.795, 5.6], "cut": true, "axis": [-0.029, -0.013, 1]},
+     {"cyl": [0.62, 12.6], "at": [8.08, 4.665, 5.6], "cut": true, "axis": [-0.028, -0.016, 1]},
+     {"cyl": [0.62, 12.6], "at": [7.548, 5.484, 5.6], "cut": true, "axis": [-0.026, -0.019, 1]},
+     {"cyl": [0.62, 12.6], "at": [6.934, 6.243, 5.6], "cut": true, "axis": [-0.024, -0.021, 1]},
+     {"cyl": [0.62, 12.6], "at": [6.243, 6.934, 5.6], "cut": true, "axis": [-0.021, -0.024, 1]},
+     {"cyl": [0.62, 12.6], "at": [5.484, 7.548, 5.6], "cut": true, "axis": [-0.019, -0.026, 1]},
+     {"cyl": [0.62, 12.6], "at": [4.665, 8.08, 5.6], "cut": true, "axis": [-0.016, -0.028, 1]},
+     {"cyl": [0.62, 12.6], "at": [3.795, 8.523, 5.6], "cut": true, "axis": [-0.013, -0.029, 1]},
+     {"cyl": [0.62, 12.6], "at": [2.883, 8.873, 5.6], "cut": true, "axis": [-0.01, -0.03, 1]},
+     {"cyl": [0.62, 12.6], "at": [1.94, 9.126, 5.6], "cut": true, "axis": [-0.007, -0.031, 1]},
+     {"cyl": [0.62, 12.6], "at": [0.975, 9.279, 5.6], "cut": true, "axis": [-0.003, -0.032, 1]},
+     {"cyl": [0.62, 12.6], "at": [0.0, 9.33, 5.6], "cut": true, "axis": [-0.0, -0.032, 1]},
+     {"cyl": [0.62, 12.6], "at": [-0.975, 9.279, 5.6], "cut": true, "axis": [0.003, -0.032, 1]},
+     {"cyl": [0.62, 12.6], "at": [-1.94, 9.126, 5.6], "cut": true, "axis": [0.007, -0.031, 1]},
+     {"cyl": [0.62, 12.6], "at": [-2.883, 8.873, 5.6], "cut": true, "axis": [0.01, -0.03, 1]},
+     {"cyl": [0.62, 12.6], "at": [-3.795, 8.523, 5.6], "cut": true, "axis": [0.013, -0.029, 1]},
+     {"cyl": [0.62, 12.6], "at": [-4.665, 8.08, 5.6], "cut": true, "axis": [0.016, -0.028, 1]},
+     {"cyl": [0.62, 12.6], "at": [-5.484, 7.548, 5.6], "cut": true, "axis": [0.019, -0.026, 1]},
+     {"cyl": [0.62, 12.6], "at": [-6.243, 6.934, 5.6], "cut": true, "axis": [0.021, -0.024, 1]},
+     {"cyl": [0.62, 12.6], "at": [-6.934, 6.243, 5.6], "cut": true, "axis": [0.024, -0.021, 1]},
+     {"cyl": [0.62, 12.6], "at": [-7.548, 5.484, 5.6], "cut": true, "axis": [0.026, -0.019, 1]},
+     {"cyl": [0.62, 12.6], "at": [-8.08, 4.665, 5.6], "cut": true, "axis": [0.028, -0.016, 1]},
+     {"cyl": [0.62, 12.6], "at": [-8.523, 3.795, 5.6], "cut": true, "axis": [0.029, -0.013, 1]},
+     {"cyl": [0.62, 12.6], "at": [-8.873, 2.883, 5.6], "cut": true, "axis": [0.03, -0.01, 1]},
+     {"cyl": [0.62, 12.6], "at": [-9.126, 1.94, 5.6], "cut": true, "axis": [0.031, -0.007, 1]},
+     {"cyl": [0.62, 12.6], "at": [-9.279, 0.975, 5.6], "cut": true, "axis": [0.032, -0.003, 1]},
+     {"cyl": [0.62, 12.6], "at": [-9.33, 0.0, 5.6], "cut": true, "axis": [0.032, -0.0, 1]},
+     {"cyl": [0.62, 12.6], "at": [-9.279, -0.975, 5.6], "cut": true, "axis": [0.032, 0.003, 1]},
+     {"cyl": [0.62, 12.6], "at": [-9.126, -1.94, 5.6], "cut": true, "axis": [0.031, 0.007, 1]},
+     {"cyl": [0.62, 12.6], "at": [-8.873, -2.883, 5.6], "cut": true, "axis": [0.03, 0.01, 1]},
+     {"cyl": [0.62, 12.6], "at": [-8.523, -3.795, 5.6], "cut": true, "axis": [0.029, 0.013, 1]},
+     {"cyl": [0.62, 12.6], "at": [-8.08, -4.665, 5.6], "cut": true, "axis": [0.028, 0.016, 1]},
+     {"cyl": [0.62, 12.6], "at": [-7.548, -5.484, 5.6], "cut": true, "axis": [0.026, 0.019, 1]},
+     {"cyl": [0.62, 12.6], "at": [-6.934, -6.243, 5.6], "cut": true, "axis": [0.024, 0.021, 1]},
+     {"cyl": [0.62, 12.6], "at": [-6.243, -6.934, 5.6], "cut": true, "axis": [0.021, 0.024, 1]},
+     {"cyl": [0.62, 12.6], "at": [-5.484, -7.548, 5.6], "cut": true, "axis": [0.019, 0.026, 1]},
+     {"cyl": [0.62, 12.6], "at": [-4.665, -8.08, 5.6], "cut": true, "axis": [0.016, 0.028, 1]},
+     {"cyl": [0.62, 12.6], "at": [-3.795, -8.523, 5.6], "cut": true, "axis": [0.013, 0.029, 1]},
+     {"cyl": [0.62, 12.6], "at": [-2.883, -8.873, 5.6], "cut": true, "axis": [0.01, 0.03, 1]},
+     {"cyl": [0.62, 12.6], "at": [-1.94, -9.126, 5.6], "cut": true, "axis": [0.007, 0.031, 1]},
+     {"cyl": [0.62, 12.6], "at": [-0.975, -9.279, 5.6], "cut": true, "axis": [0.003, 0.032, 1]},
+     {"cyl": [10.95, 0.06], "at": [0, 0, 16.76], "colour": "#232325"},
+     {"rz": [[0, 1.1], [8.42, 1.1], [8.42, 1.2], [9.47, 2.22], [9.44, 2.35], [0, 2.3]], "colour": "#1c1d1f"},
+     {"cyl": [6.0, 4], "at": [0, 0, -2.5], "colour": "#1b1b1c"}
+    ],
+    "rz": [[0, 1.17], [8.4, 1.17], [9.45, 2.2], [9.0, 16.3], [8.75, 16.55], [8.42, 16.85], [7.45, 17.8], [7.05, 17.8], [5.475, 16.76], [0, 16.76]],
+    "c": "drw",
+    "src": "M16+M14",
+    "tol": 0.15,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "encoder", "style": "encoder fluted metal", "cap_color": "#9a9da2", "cap_top": "#232325", "ribs": 60},
+   "material": "aluminium or metal-coated plastic (est)",
+   "colour": "#9a9da2",
+   "finish": "satin silver, 60 fine flutes that run out to a smooth foot; polished ring on top round a sunk dark grey disc",
+   "detail": [
+    "Slightly wider at the foot than at the top.",
+    "The top is a bright ring that falls as a funnel to a sunk dark disc.",
+    "A dark chamfer at the foot and a 1.2 mm gap over the deck.",
+    "No pointer: it turns without end and can be pressed.",
+    "On real units the teeth stand out as small bright dots round the edge of the top ring."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel"}},
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline", "pdf_page": 16},
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "rings from above", "pdf_page": 14},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "flutes, dark foot and shaft",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "funnel and disc",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_SCREEN",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-3-credit-press@1400x1050.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "bright top ring with teeth, on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    }
+   ],
+   "build": [
+    "Turn the outline.",
+    "Cut 60 narrow round flutes from the shoulder down to 5.6 mm, running out.",
+    "Set the dark disc 1 mm deep into the funnel.",
+    "Darken the foot chamfer."
+   ],
+   "used_for": ["deck.beat_loop", "deck.browse"]
+  },
+  {
+   "id": "jog_well",
+   "name": "Dark gap round the jog wheel",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 156.08, "c": "drw", "src": "M14", "tol": 0.2}, "h": {"v": 4.0, "c": "est", "src": null, "tol": 3, "how": "the gap is black; its floor is not seen"}},
+   "dims": {"opening_dia": {"v": 156.08, "c": "drw", "src": "M14", "tol": 0.2}, "gap_w": {"v": 1.4, "c": "drw", "src": "M14", "tol": 0.2, "how": "opening to the wheel"}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [156.0, 0.5], "at": [0, 0, -4.0]}], "c": "est", "src": "M14", "tol": 2},
+   "look": {"type": "label"},
+   "material": "plastic (est)",
+   "colour": "#060607",
+   "finish": "matt black",
+   "detail": ["Straight-edged round opening; the wheel stands in it with 1.4 mm play."],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "circle", "pdf_page": 14},
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "black ring",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "black ring",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_04.png",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    }
+   ],
+   "build": ["Dark disc below the deck."],
+   "unknown": ["true depth"],
+   "used_for": ["deck.jog_well"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel rim with diamond knurl",
+   "kind": "jog",
+   "count": 1,
+   "size": {
+    "dia": {"v": 153.1, "c": "drw", "src": "M14", "tol": 0.2, "how": "widest, at the deck"},
+    "h": {"v": 12.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 87.5 to 99.5"}
+   },
+   "dims": {
+    "top_edge_dia": {"v": 134.0, "c": "drw", "src": "M14", "tol": 0.4, "how": "inner end of the knurl"},
+    "slope_deg": {"v": 37.8, "c": "drw", "src": "M16", "tol": 0.8, "how": "from the upright: 9.3 in over 12.0 up"},
+    "knurl_around": {"v": 180.0, "c": "photo", "src": "FLAT", "tol": 0, "how": "counted by its period at four radii"},
+    "knurl_rows": {"v": 9.0, "c": "photo", "src": "FLAT", "tol": 1, "how": "dark rows between r 67.4 and 75.3, 1.03 apart"},
+    "tooth_height": {"v": 0.6, "c": "est", "src": null, "tol": 0.2, "how": "from the ragged edge against the top"},
+    "ring_dia": [{"v": 128.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "dark seam"}, {"v": 133.8, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "ragged edge"}]
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[31.6, -3.4], [76.4, -3.4], [76.4, -0.1], [76.0, 0], [67.0, 11.6], [66.9, 12.0], [64.4, 12.0], [64.4, 11.5], [31.6, 11.5], [31.6, -3.4]]}],
+    "dots": [
+     {"r": 75.2, "count": 180, "first_deg": 0, "dia": 1.75, "top_dia": 0.35, "z": 1.23, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 74.17, "count": 180, "first_deg": 1, "dia": 1.75, "top_dia": 0.35, "z": 2.56, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 73.14, "count": 180, "first_deg": 0, "dia": 1.75, "top_dia": 0.35, "z": 3.89, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 72.11, "count": 180, "first_deg": 1, "dia": 1.75, "top_dia": 0.35, "z": 5.21, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 71.08, "count": 180, "first_deg": 0, "dia": 1.75, "top_dia": 0.35, "z": 6.54, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 70.05, "count": 180, "first_deg": 1, "dia": 1.75, "top_dia": 0.35, "z": 7.87, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 69.02, "count": 180, "first_deg": 0, "dia": 1.75, "top_dia": 0.35, "z": 9.2, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 67.99, "count": 180, "first_deg": 1, "dia": 1.75, "top_dia": 0.35, "z": 10.52, "rise": 0.62, "lean_deg": 37.8},
+     {"r": 66.96, "count": 180, "first_deg": 0, "dia": 1.75, "top_dia": 0.35, "z": 11.85, "rise": 0.62, "lean_deg": 37.8}
+    ],
+    "c": "drw",
+    "src": "M14+M16+FLAT",
+    "tol": 0.4,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "jog_wheel", "style": "knurled", "rim_color": "#1b1b1d", "dot_color": "#1f1f21", "top_color": "#28282a"},
+   "material": "plastic (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin dark grey; the knurl looks darker than the top",
+   "detail": [
+    "The flank slopes in by 38 degrees and is covered by a diamond knurl: 180 teeth round, about 9 rows, every second row turned by one degree.",
+    "Each tooth is a small four-sided pyramid.",
+    "A flat plain ring, 2.7 mm wide, lies between knurl and seam; its outer edge is ragged by the teeth."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "the top senses the hand"},
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline", "pdf_page": 16},
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "circles", "pdf_page": 14},
+    {
+     "source": "FRONTA",
+     "url": "https://chucklevins.com/cdn/shop/files/f3f24e26-3955-4b86-ab86-ebfa48971986.png?v=1796213489",
+     "shows": "knurl from the front",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "knurl close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_04.png",
+     "shows": "knurl on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Turn the sloping flank.", "Cut two sets of crossing grooves, 180 each, 45 degrees left and right, or set 180 x 9 small pyramids.", "Add the plain ring on top."],
+   "used_for": ["deck.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Top plate of the jog wheel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "dia": {"v": 128.2, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "inside the seam"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "edge not visible"}
+   },
+   "dims": {
+    "hole_dia": {"v": 62.9, "c": "drw", "src": "M14", "tol": 0.2, "how": "edge of the display glass"},
+    "seam_w": {"v": 0.35, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "dark line at r 64.2"}
+   },
+   "profile": {"kind": "solids", "solids": [{"rz": [[31.45, 0], [64.1, 0], [64.1, 0.8], [31.45, 0.8], [31.45, 0]]}], "c": "photo", "src": "FLAT+M16", "tol": 0.3},
+   "look": {"type": "plate"},
+   "material": "plastic or coated metal (est)",
+   "colour": "#28282a",
+   "finish": "plain satin dark grey, no print, no lines",
+   "detail": ["Level with the ring round it; only a fine dark seam between.", "Quite plain: no print, no finger dent."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "seam",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    },
+    {
+     "source": "R_HERO",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-hero-credit-press@2000x1500.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    }
+   ],
+   "build": ["Flat ring with a sharp hole for the display glass."],
+   "used_for": ["deck.jog_plate"]
+  },
+  {
+   "id": "jog_display",
+   "name": "Round display in the jog wheel",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "dia": {"v": 62.26, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {
+     "v": 7.3,
+     "c": "photo",
+     "src": "ANGLE",
+     "tol": 0.3,
+     "how": "glass top z 99.5, picture z 94.8 (fitted on the marks in two solved pictures: 7.3 and 7.2 above the deck), black pot below"
+    }
+   },
+   "dims": {
+    "ring_inner_dia": {"v": 40.0, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "inner end of the marks"},
+    "ring_outer_dia": {"v": 52.5, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "outer end of the marks"},
+    "mark_count": {"v": 72.0, "c": "photo", "src": "FLAT", "tol": 0, "how": "counted: 36 pairs"},
+    "pair_pitch_deg": {"v": 10.0, "c": "photo", "src": "FLAT", "tol": 0},
+    "mark_offset_deg": {"v": 2.12, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "each side of the middle of a pair"},
+    "mark_w_deg": {"v": 2.3, "c": "photo", "src": "FLAT", "tol": 0.1},
+    "picture_dia": {"v": 54.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "edge of the black mask"},
+    "picture_below_glass": {"v": 4.7, "c": "photo", "src": "ANGLE", "tol": 0.3, "how": "see h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [62.2, 0.3], "at": [0, 0, 0], "colour": "#020203"},
+     {"cyl": [54.4, 0.4], "at": [0, 0, 2.55], "colour": "#08080a"},
+     {"rz": [[27.2, 0.3], [31.1, 0.3], [31.1, 7.0], [30.6, 7.0], [27.2, 3.2], [27.2, 0.3]], "colour": "#030304"},
+     {"xy": [[-1.148, -19.967], [-1.484, -26.208], [-0.458, -26.246], [-0.332, -19.997]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[0.332, -19.997], [0.458, -26.246], [1.484, -26.208], [1.148, -19.967]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[2.337, -19.863], [3.09, -26.068], [4.106, -25.927], [3.146, -19.751]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[3.799, -19.636], [5.009, -25.768], [6.012, -25.552], [4.598, -19.464]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[5.751, -19.155], [7.57, -25.135], [8.546, -24.82], [6.528, -18.905]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[7.151, -18.678], [9.407, -24.506], [10.358, -24.12], [7.908, -18.37]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[8.989, -17.866], [11.819, -23.439], [12.726, -22.959], [9.711, -17.484]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[10.286, -17.152], [13.52, -22.501], [14.389, -21.955], [10.978, -16.718]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[11.955, -16.033], [15.71, -21.03], [16.52, -20.4], [12.6, -15.532]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#f4f4f4", "glow": 1.0},
+     {"xy": [[13.108, -15.106], [17.222, -19.811], [17.983, -19.123], [13.714, -14.558]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#f4f4f4", "glow": 1.0},
+     {"xy": [[14.558, -13.714], [19.123, -17.983], [19.811, -17.222], [15.106, -13.108]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[15.532, -12.6], [20.4, -16.52], [21.03, -15.71], [16.033, -11.955]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[16.718, -10.978], [21.955, -14.389], [22.501, -13.52], [17.152, -10.286]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[17.484, -9.711], [22.959, -12.726], [23.439, -11.819], [17.866, -8.989]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[18.37, -7.908], [24.12, -10.358], [24.506, -9.407], [18.678, -7.151]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[18.905, -6.528], [24.82, -8.546], [25.135, -7.57], [19.155, -5.751]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.464, -4.598], [25.552, -6.012], [25.768, -5.009], [19.636, -3.799]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.751, -3.146], [25.927, -4.106], [26.068, -3.09], [19.863, -2.337]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.967, -1.148], [26.208, -1.484], [26.246, -0.458], [19.997, -0.332]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.997, 0.332], [26.246, 0.458], [26.208, 1.484], [19.967, 1.148]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.863, 2.337], [26.068, 3.09], [25.927, 4.106], [19.751, 3.146]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.636, 3.799], [25.768, 5.009], [25.552, 6.012], [19.464, 4.598]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[19.155, 5.751], [25.135, 7.57], [24.82, 8.546], [18.905, 6.528]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[18.678, 7.151], [24.506, 9.407], [24.12, 10.358], [18.37, 7.908]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[17.866, 8.989], [23.439, 11.819], [22.959, 12.726], [17.484, 9.711]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[17.152, 10.286], [22.501, 13.52], [21.955, 14.389], [16.718, 10.978]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[16.033, 11.955], [21.03, 15.71], [20.4, 16.52], [15.532, 12.6]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[15.106, 13.108], [19.811, 17.222], [19.123, 17.983], [14.558, 13.714]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[13.714, 14.558], [17.983, 19.123], [17.222, 19.811], [13.108, 15.106]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[12.6, 15.532], [16.52, 20.4], [15.71, 21.03], [11.955, 16.033]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[10.978, 16.718], [14.389, 21.955], [13.52, 22.501], [10.286, 17.152]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[9.711, 17.484], [12.726, 22.959], [11.819, 23.439], [8.989, 17.866]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[7.908, 18.37], [10.358, 24.12], [9.407, 24.506], [7.151, 18.678]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[6.528, 18.905], [8.546, 24.82], [7.57, 25.135], [5.751, 19.155]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[4.598, 19.464], [6.012, 25.552], [5.009, 25.768], [3.799, 19.636]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[3.146, 19.751], [4.106, 25.927], [3.09, 26.068], [2.337, 19.863]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[1.148, 19.967], [1.484, 26.208], [0.458, 26.246], [0.332, 19.997]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-0.332, 19.997], [-0.458, 26.246], [-1.484, 26.208], [-1.148, 19.967]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-2.337, 19.863], [-3.09, 26.068], [-4.106, 25.927], [-3.146, 19.751]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-3.799, 19.636], [-5.009, 25.768], [-6.012, 25.552], [-4.598, 19.464]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-5.751, 19.155], [-7.57, 25.135], [-8.546, 24.82], [-6.528, 18.905]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-7.151, 18.678], [-9.407, 24.506], [-10.358, 24.12], [-7.908, 18.37]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-8.989, 17.866], [-11.819, 23.439], [-12.726, 22.959], [-9.711, 17.484]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-10.286, 17.152], [-13.52, 22.501], [-14.389, 21.955], [-10.978, 16.718]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-11.955, 16.033], [-15.71, 21.03], [-16.52, 20.4], [-12.6, 15.532]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-13.108, 15.106], [-17.222, 19.811], [-17.983, 19.123], [-13.714, 14.558]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-14.558, 13.714], [-19.123, 17.983], [-19.811, 17.222], [-15.106, 13.108]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-15.532, 12.6], [-20.4, 16.52], [-21.03, 15.71], [-16.033, 11.955]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-16.718, 10.978], [-21.955, 14.389], [-22.501, 13.52], [-17.152, 10.286]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-17.484, 9.711], [-22.959, 12.726], [-23.439, 11.819], [-17.866, 8.989]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-18.37, 7.908], [-24.12, 10.358], [-24.506, 9.407], [-18.678, 7.151]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-18.905, 6.528], [-24.82, 8.546], [-25.135, 7.57], [-19.155, 5.751]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.464, 4.598], [-25.552, 6.012], [-25.768, 5.009], [-19.636, 3.799]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.751, 3.146], [-25.927, 4.106], [-26.068, 3.09], [-19.863, 2.337]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.967, 1.148], [-26.208, 1.484], [-26.246, 0.458], [-19.997, 0.332]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.997, -0.332], [-26.246, -0.458], [-26.208, -1.484], [-19.967, -1.148]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.863, -2.337], [-26.068, -3.09], [-25.927, -4.106], [-19.751, -3.146]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.636, -3.799], [-25.768, -5.009], [-25.552, -6.012], [-19.464, -4.598]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-19.155, -5.751], [-25.135, -7.57], [-24.82, -8.546], [-18.905, -6.528]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-18.678, -7.151], [-24.506, -9.407], [-24.12, -10.358], [-18.37, -7.908]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-17.866, -8.989], [-23.439, -11.819], [-22.959, -12.726], [-17.484, -9.711]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-17.152, -10.286], [-22.501, -13.52], [-21.955, -14.389], [-16.718, -10.978]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-16.033, -11.955], [-21.03, -15.71], [-20.4, -16.52], [-15.532, -12.6]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-15.106, -13.108], [-19.811, -17.222], [-19.123, -17.983], [-14.558, -13.714]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-13.714, -14.558], [-17.983, -19.123], [-17.222, -19.811], [-13.108, -15.106]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-12.6, -15.532], [-16.52, -20.4], [-15.71, -21.03], [-11.955, -16.033]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-10.978, -16.718], [-14.389, -21.955], [-13.52, -22.501], [-10.286, -17.152]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-9.711, -17.484], [-12.726, -22.959], [-11.819, -23.439], [-8.989, -17.866]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-7.908, -18.37], [-10.358, -24.12], [-9.407, -24.506], [-7.151, -18.678]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-6.528, -18.905], [-8.546, -24.82], [-7.57, -25.135], [-5.751, -19.155]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-4.598, -19.464], [-6.012, -25.552], [-5.009, -25.768], [-3.799, -19.636]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"xy": [[-3.146, -19.751], [-4.106, -25.927], [-3.09, -26.068], [-2.337, -19.863]], "h": 0.08, "at": [0, 0, 2.95], "colour": "#3d3d3f"},
+     {"cyl": [62.2, 0.45], "at": [0, 0, 7.05], "colour": "#0c0c0e", "alpha": 0.18}
+    ],
+    "c": "photo",
+    "src": "FLAT+ANGLE+M14",
+    "tol": 0.3,
+    "base": "4.7 mm above the deck"
+   },
+   "look": {"type": "display", "style": "round ring", "light": "#ffffff"},
+   "material": "display behind a flat clear cover",
+   "colour": "#050506",
+   "finish": "mirror gloss cover, black behind",
+   "detail": [
+    "A flat clear cover, level with the top of the wheel; the picture lies 4.7 mm deeper in a black pot.",
+    "72 radial marks in 36 pairs form a ring; two of them, side by side, are white and show the play position.",
+    "The middle stays black."
+   ],
+   "light": {"colour": "#ffffff", "where": "the marks: a white pair turns with the record; the whole ring can also light blue (press photos)"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://chucklevins.com/cdn/shop/files/618acb98-4bd5-42dc-9489-2b540c7a9381.png?v=1796213488",
+     "shows": "marks from above",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "deep behind the glass",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "FRONTA",
+     "url": "https://chucklevins.com/cdn/shop/files/f3f24e26-3955-4b86-ab86-ebfa48971986.png?v=1796213489",
+     "shows": "black wall of the pot",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_HAND",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-1-credit-press@1400x1050.jpg",
+     "shows": "lit blue on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    },
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "edge", "pdf_page": 14}
+   ],
+   "build": ["Black pot, black disc 4.7 mm below the cover.", "Set the 72 marks by angle: 10 k plus and minus 2.12 degrees.", "Clear cover on top."],
+   "unknown": ["whether the middle can show pictures; no source shows it"],
+   "used_for": ["deck.jog_display"]
+  },
+  {
+   "id": "tempo_well",
+   "name": "Sunk field of the tempo slider",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.71, "c": "drw", "src": "M14", "tol": 0.2},
+    "d": {"v": 125.71, "c": "drw", "src": "M14", "tol": 0.2},
+    "h": {"v": 5.7, "c": "est", "src": null, "tol": 0.8, "how": "depth of the field plus a 2 mm floor"},
+    "corner_r": {"v": 2.25, "c": "drw", "src": "M14", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 21.71, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_d": {"v": 125.71, "c": "drw", "src": "M14", "tol": 0.2},
+    "opening_corner_r": {"v": 2.25, "c": "drw", "src": "M14", "tol": 0.2},
+    "floor_w": {"v": 20.2, "c": "drw", "src": "M14", "tol": 0.2},
+    "floor_d": {"v": 124.2, "c": "drw", "src": "M14", "tol": 0.2},
+    "depth": {"v": 3.7, "c": "photo", "src": "FRONTA", "tol": 0.3, "how": "rear and front end of the slot in two solved pictures: 3.8, 3.6, 3.5"},
+    "slot_w": {"v": 2.62, "c": "drw", "src": "M14", "tol": 0.2},
+    "slot_len": {"v": 106.91, "c": "drw", "src": "M14", "tol": 0.2},
+    "floor_corner_round": {"v": 1.0, "c": "photo", "src": "FRONTA", "tol": 0.4, "how": "shade along the foot of the walls"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [21.68, 125.68, 5.7], "r": 2.25, "at": [0, 0, -5.7]},
+     {"inset": [[1.9, -3.7], [1.2, -3.45], [0.76, -2.7], [0.45, -0.3], [0, 0], [0, 1]], "w": 21.71, "d": 125.71, "r": 2.25, "cut": true},
+     {"box": [2.62, 106.91, 9], "r": 0.2, "at": [0, 0, -8], "cut": true},
+     {"box": [2.6, 106.9, 0.3], "at": [0, 0, -7.4], "colour": "#030303"}
+    ],
+    "c": "drw",
+    "src": "M14+FRONTA",
+    "tol": 0.3,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "plate"},
+   "material": "plastic, part of the upper shell (est)",
+   "colour": "#1e1e20",
+   "finish": "fine matt grain, as the deck",
+   "detail": ["A long tray, 3.7 mm deep, with steep walls and a soft foot; the slot runs in the middle."],
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "both lines and the slot", "pdf_page": 14},
+    {
+     "source": "FRONTA",
+     "url": "https://chucklevins.com/cdn/shop/files/f3f24e26-3955-4b86-ab86-ebfa48971986.png?v=1796213489",
+     "shows": "depth and walls",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "left wall",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_TOP",
+     "url": "https://djworx.com/wp-content/uploads/2026/10/CDJ-1500X-Review_01-scaled-e1791220216362.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/cdj-1500x-new-alpha-theta-cdj/"
+    }
+   ],
+   "build": ["Sink the tray with a 0.45 mm edge bevel.", "Cut the slot through its floor."],
+   "used_for": ["deck.tempo_well"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 18.0, "c": "drw", "src": "M14", "tol": 0.2},
+     "d": {"v": 20.0, "c": "drw", "src": "M14", "tol": 0.2},
+     "h": {"v": 8.6, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 96.1, above the deck; 12.3 above the floor of the field"},
+     "color": "#1a1a1c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "ridge_w": {"v": 7.0, "c": "drw", "src": "M14", "tol": 0.2, "how": "y 294.68 to 301.68"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "M14", "tol": 0.2, "how": "y 297.7 to 298.7"},
+    "lip_top": {"v": -0.5, "c": "photo", "src": "FRONTA", "tol": 0.3, "how": "upper edge of the front lip, below the deck"},
+    "foot": {"v": -2.6, "c": "photo", "src": "FRONTA", "tol": 0.4, "how": "lower edge, about 1 mm over the floor"},
+    "edge_round": {"v": 0.5, "c": "drw", "src": "M14", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-10, -2.6], [-10, -0.75], [-9.75, -0.45], [-8.6, -0.05], [-7.2, 0.8], [-6.0, 1.95], [-5.0, 3.5], [-4.2, 5.3], [-3.75, 7.0], [-3.6, 8.2], [-3.3, 8.6], [3.3, 8.6],
+       [3.6, 8.2], [3.75, 7.0], [4.2, 5.3], [5.0, 3.5], [6.0, 1.95], [7.2, 0.8], [8.6, -0.05], [9.75, -0.45], [10, -0.75], [10, -2.6]
+      ],
+      "d": 18.0,
+      "turn": 90
+     },
+     {"box": [16.9, 1.0, 0.1], "at": [0, 0, 8.55], "colour": "#f2f2f2", "glow": 0.2},
+     {"box": [2.0, 2.4, 5], "at": [0, 0, -7.4], "colour": "#6f7073", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M14+M16+ANGLE",
+    "tol": 0.4,
+    "base": "height 0 = deck"
+   },
+   "look": {"type": "pitch_fader", "style": "pitch_100"},
+   "material": "plastic (est)",
+   "colour": "#1a1a1c",
+   "finish": "satin dark grey, white line",
+   "detail": [
+    "Seen from the end: a flat ridge, 7 mm wide, that falls on both sides in a hollow curve to a thin lip.",
+    "The lips dive below the deck into the field.",
+    "White line across the middle of the ridge, 16.9 mm long."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "drw", "src": "M14", "tol": 0.5, "how": "minus sign to plus sign on the scale"}},
+   "references": [
+    {"source": "M14", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "plan", "pdf_page": 14},
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "height", "pdf_page": 16},
+    {
+     "source": "ANGLE",
+     "url": "https://chucklevins.com/cdn/shop/files/d817b2b9-06a2-43f3-ace9-8bb4ead5fc39.png?v=1796213488",
+     "shows": "hollow sides",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "from the front",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_SCREEN",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-3-credit-press@1400x1050.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    }
+   ],
+   "build": ["End outline: lip, hollow curve, flat ridge; pull it 18 mm wide.", "Round every edge by 0.4 mm.", "White line on the ridge."],
+   "unknown": ["spring or detent at zero"],
+   "used_for": ["deck.tempo"]
+  },
+  {
+   "id": "key_eject",
+   "name": "EJECT key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.22, "c": "drw", "src": "M16", "tol": 0.15},
+    "hgt": {"v": 7.22, "c": "drw", "src": "M16", "tol": 0.15},
+    "h": {"v": 0.7, "c": "photo", "src": "LOW", "tol": 0.4, "how": "its letters lie so far in front of the face"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M16", "tol": 0.15}
+   },
+   "dims": {
+    "opening_w_front": {"v": 15.98, "c": "drw", "src": "M16", "tol": 0.15},
+    "opening_h_front": {"v": 7.98, "c": "drw", "src": "M16", "tol": 0.15},
+    "top_w": {"v": 14.06, "c": "drw", "src": "M16", "tol": 0.15},
+    "top_h": {"v": 6.05, "c": "drw", "src": "M16", "tol": 0.15},
+    "yaw_deg": {"v": 7.9, "c": "photo", "src": "LOW", "tol": 0.8, "how": "follows the slanted face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -4], [0, 0.2], [0.58, 0.7]], "w": 7.22, "d": 15.22, "r": 0.9, "axis": [0.138, 0, 0.991]}],
+    "c": "drw",
+    "src": "M16+LOW",
+    "tol": 0.3,
+    "base": "height 0 = face of the front insert"
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#1f1f21"},
+   "material": "plastic (est)",
+   "colour": "#1f1f21",
+   "finish": "smooth satin, darker than the case",
+   "detail": ["White word on the key.", "Dark gap of 0.38 mm all round."],
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch travel"}},
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outlines", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "bevel and gap",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_USB",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130739/usb-1500x.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-2-credit-press@1400x1050.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    }
+   ],
+   "build": ["Rounded box with a bevel of 0.6 mm."],
+   "used_for": ["front.eject"]
+  },
+  {
+   "id": "nfc_plate",
+   "name": "NFC touch point",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.8, "c": "drw", "src": "M16", "tol": 0.15},
+    "hgt": {"v": 18.8, "c": "drw", "src": "M16", "tol": 0.15},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "plate let into the skirt"},
+    "corner_r": {"v": 0.65, "c": "drw", "src": "M16", "tol": 0.15}
+   },
+   "dims": {"proud": {"v": 0.05, "c": "photo", "src": "LOW", "tol": 0.1, "how": "fine bright edge line; practically flush"}},
+   "profile": {"kind": "solids", "solids": [{"box": [18.7, 18.7, 1.05], "r": 0.65, "bevel": 0.12}], "c": "drw", "src": "M16", "tol": 0.15},
+   "look": {"type": "plate"},
+   "material": "clear plate, black behind (est)",
+   "colour": "#030304",
+   "finish": "mirror gloss black, white print",
+   "detail": ["White signs: four corner brackets and a phone with a partner sign in it, which stays blank.", "A small light bar shines at the bottom."],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline and signs", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_NFC",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130836/nfc-1500x.jpg",
+     "shows": "phone in front of it",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    },
+    {
+     "source": "R_USB",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130739/usb-1500x.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    },
+    {"source": "M48", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "use", "pdf_page": 48}
+   ],
+   "build": ["Square plate with small round corners, flush in the skirt."],
+   "used_for": ["front.nfc"]
+  },
+  {
+   "id": "nfc_led",
+   "name": "Light bar of the NFC touch point",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 2.8, "c": "drw", "src": "M16", "tol": 0.15},
+    "hgt": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.15},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "behind the plate, shown flush"},
+    "corner_r": {"v": 0.2, "c": "drw", "src": "M16", "tol": 0.15}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [2.8, 1.0, 0.1], "r": 0.2, "glow": 1.0, "colour": "#ffffff"}], "c": "drw", "src": "M16", "tol": 0.1},
+   "look": {"type": "led", "style": "bar"},
+   "material": "light window",
+   "colour": "#ffffff",
+   "finish": "shines through the plate",
+   "detail": ["Window behind the black plate, not a raised piece."],
+   "light": {"colour": "#ffffff", "where": "whole bar"},
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "outline F12146", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "lit white",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_USB",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130739/usb-1500x.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    }
+   ],
+   "build": ["Flat glowing bar."],
+   "used_for": ["front.nfc_light"]
+  },
+  {
+   "id": "usb_c_bay",
+   "name": "USB 1 socket, type C, in the left wall of the bay",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "opening along the wall, from its slant"},
+    "hgt": {"v": 3.83, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 40.1 to 43.9"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "sits 1 mm behind the wall face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [8.94, 3.2, 5], "r": 1.55, "at": [0, 0, -6.0], "colour": "#a9abad", "metal": true},
+     {"box": [8.3, 2.55, 5], "r": 1.25, "at": [0, 0, -5.4], "cut": true},
+     {"box": [6.7, 0.7, 4], "at": [0, 0, -5.8], "colour": "#141416"}
+    ],
+    "c": "drw",
+    "src": "M16",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "metal shell, plastic tongue",
+   "colour": "#a9abad",
+   "finish": "nickel",
+   "detail": ["Points to the right, into the bay; 5 V 1.5 A.", "Its metal shell lies 1 mm behind the wall, inside a wider dark opening."],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "height and place", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "both ports",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_USB",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130739/usb-1500x.jpg",
+     "shows": "with a stick",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    },
+    {
+     "source": "LOWUSB",
+     "url": "https://chucklevins.com/cdn/shop/files/855de014-4c03-404a-9e24-bc6e84771ebb.png?v=1796213487",
+     "shows": "with two sticks",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Stadium shell with a tongue, let in behind the wall."],
+   "unknown": ["depth"],
+   "standard_part": "usb-c-receptacle",
+   "used_for": ["front.usb1_socket"]
+  },
+  {
+   "id": "usb_a_bay",
+   "name": "USB 2 socket, type A, in the left wall of the bay",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.05, "c": "drw", "src": "M16", "tol": 0.15, "how": "opening along the wall, from its slant"},
+    "hgt": {"v": 8.1, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 21.95 to 30.05"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "sits 1 mm behind the wall face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [13.2, 5.8, 8], "r": 0.4, "at": [0, 0, -9.0], "colour": "#c4c6c8", "metal": true},
+     {"box": [12.5, 5.1, 8], "r": 0.3, "at": [0, 0, -8.5], "cut": true},
+     {"box": [10.4, 0.5, 1.2], "at": [0, -3.05, -2.2], "colour": "#c4c6c8", "metal": true},
+     {"box": [10.4, 0.5, 1.2], "at": [0, 3.05, -2.2], "colour": "#c4c6c8", "metal": true},
+     {"box": [11.1, 1.9, 7], "at": [0, -1.3, -8.8], "colour": "#141416"}
+    ],
+    "c": "drw",
+    "src": "M16",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "metal shell, plastic tongue",
+   "colour": "#c4c6c8",
+   "finish": "nickel",
+   "detail": ["Points to the right, into the bay; 5 V 1 A.", "Its metal shell lies 1 mm behind the wall and has flared lips above and below and a tab at the inner end."],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "height and place", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "both ports",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_USB",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2026/07/02130739/usb-1500x.jpg",
+     "shows": "with a stick",
+     "found_on": "https://www.digitaldjtips.com/reviews/alphatheta-cdj-1500x/"
+    },
+    {
+     "source": "LOWUSB",
+     "url": "https://chucklevins.com/cdn/shop/files/855de014-4c03-404a-9e24-bc6e84771ebb.png?v=1796213487",
+     "shows": "with two sticks",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Metal shell with a tongue, let in behind the wall."],
+   "unknown": ["depth"],
+   "standard_part": "usb-a-receptacle",
+   "used_for": ["front.usb2_socket"]
+  },
+  {
+   "id": "bay_label",
+   "name": "Rating plate in the bay",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.4, "c": "photo", "src": "LOW", "tol": 0.7, "how": "both ends in the solved picture, with their x from the front drawing"},
+    "hgt": {"v": 25.0, "c": "drw", "src": "M16", "tol": 0.15, "how": "z 20.64 to 45.64"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin plate, let in"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M16", "tol": 0.15}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [15.4, 25.0, 0.3], "r": 1.0}], "c": "drw", "src": "M16+LOW", "tol": 0.8},
+   "look": {"type": "label"},
+   "material": "printed plastic (est)",
+   "colour": "#151516",
+   "finish": "glossy, smooth, darker than the wall; a fine bright line on its front edge",
+   "detail": ["Two lines of white print: 5V (DC sign) 1.5A at the height of USB 1, 5V (DC sign) 1A at the height of USB 2."],
+   "references": [
+    {"source": "M16", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "height", "pdf_page": 16},
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "plate and words",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "LOWUSB",
+     "url": "https://chucklevins.com/cdn/shop/files/855de014-4c03-404a-9e24-bc6e84771ebb.png?v=1796213487",
+     "shows": "partly covered",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Thin plate with round corners on the left wall of the bay, 28 mm behind the start of the wall."],
+   "used_for": ["front.bay_label"]
+  },
+  {
+   "id": "bay_light",
+   "name": "Front LED above the bay",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "w": {"v": 60.0, "c": "est", "src": null, "tol": 40, "how": "not visible; only its light on walls and floor"},
+    "d": {"v": 3.0, "c": "est", "src": null, "tol": 2, "how": "not visible"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "not visible"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [60, 3, 0.5], "glow": 1.0, "colour": "#ffb14a"}], "c": "est", "src": "LOW", "tol": 20},
+   "look": {"type": "lamp", "style": "line"},
+   "material": "light window (est)",
+   "colour": "#ffb14a",
+   "finish": "glows",
+   "detail": ["The lamp itself cannot be seen on any picture; place and size are guesses, the light on the walls is what counts."],
+   "light": {"colour": "#ffb14a", "where": "washes the whole bay; colour (12 to choose from) and brightness are set in the menu"},
+   "references": [
+    {
+     "source": "LOW",
+     "url": "https://chucklevins.com/cdn/shop/files/8740de3e-11ea-4f43-b593-4514c61d3cc4.png?v=1796213488",
+     "shows": "amber wash on walls and floor",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://musictech.com/wp-content/uploads/2026/07/AlphaTheta-CDJ-1500X-2-credit-press@1400x1050.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://musictech.com/reviews/dj/alphatheta-cdj-1500x-review/"
+    },
+    {"source": "M110", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "settings", "pdf_page": 110}
+   ],
+   "build": ["Unseen area light under the ceiling, amber, pointing down."],
+   "unknown": ["place, size and number of the lamps"],
+   "used_for": ["front.bay_light"]
+  },
+  {
+   "id": "power_frame",
+   "name": "Frame of the power key",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.4, "c": "drw", "src": "Q2", "tol": 0.15},
+    "hgt": {"v": 17.2, "c": "drw", "src": "Q2", "tol": 0.15},
+    "h": {"v": 0.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "bright and dark edges"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "Q2", "tol": 0.15}
+   },
+   "dims": {"inner_w": {"v": 16.2, "c": "drw", "src": "Q2", "tol": 0.15}, "inner_h": {"v": 12.0, "c": "drw", "src": "Q2", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [18.36, 15.56, 5.2], "r": 0.4, "at": [0, 0, -5.0]},
+     {"box": [16.9, 12.9, 9], "r": 0.8, "at": [0, 0, -7], "cut": true},
+     {"box": [2.2, 15.7, 0.4], "r": 0.2, "at": [-9.45, 0, 0.1]},
+     {"box": [2.2, 15.7, 0.4], "r": 0.2, "at": [9.45, 0, 0.1]}
+    ],
+    "c": "drw",
+    "src": "Q2+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "smooth satin",
+   "detail": ["A square collar with two upright guard bars, left and right."],
+   "references": [
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "lines", "pdf_page": 2},
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    }
+   ],
+   "build": ["Frame with a deep dark opening.", "Two upright bars."],
+   "used_for": ["rear.power_frame"]
+  },
+  {
+   "id": "key_power",
+   "name": "Power key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.6, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "hgt": {"v": 11.1, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.6, "how": "about level with the frame"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"}
+   },
+   "profile": {"kind": "solids", "solids": [{"inset": [[0, -4], [0, 0], [0.5, 0.5]], "w": 15.6, "d": 11.1, "r": 1.2}], "c": "photo", "src": "REAR", "tol": 0.3},
+   "look": {"type": "button", "style": "rubber", "cap_color": "#232325"},
+   "material": "plastic (est)",
+   "colour": "#232325",
+   "finish": "smooth satin",
+   "detail": ["Plain key, the power sign is printed above it on the panel."],
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "push switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "outline F209", "pdf_page": 2},
+    {"source": "M17", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "name", "pdf_page": 17}
+   ],
+   "build": ["Rounded box in the frame."],
+   "unknown": ["whether it latches"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cord_hook",
+   "name": "Cord hook",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.63, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F165"},
+    "hgt": {"v": 21.5, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F165: z 10.51 to 32.01"},
+    "h": {"v": 7.0, "c": "est", "src": null, "tol": 3, "how": "not seen from the side; the manual drawing shows a cable under it"}
+   },
+   "dims": {"screw_seat_w": {"v": 9.0, "c": "drw", "src": "Q2", "tol": 0.15, "how": "F248"}, "screw_seat_z": {"v": 14.7, "c": "drw", "src": "Q2", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-8.815, 10.75], [-8.82, 2.55], [-8.35, -0.95], [-5.2, -9.25], [-4.3, -10.25], [-3.2, -10.75], [3.2, -10.75], [4.3, -10.25], [5.2, -9.25], [8.35, -0.95], [8.82, 2.55],
+       [8.815, 10.75]
+      ],
+      "h": 7.0
+     },
+     {"box": [9.0, 6.0, 9], "at": [0, 9.55, 3.0], "cut": true},
+     {"cyl": [9.0, 9], "at": [0, 6.55, 3.0], "cut": true},
+     {"pts": [[7.36, 7.2], [11.2, 7.2], [11.2, 3.9]], "d": 30, "turn": 90, "cut": true},
+     {"box": [30, 9.0, 3.5], "at": [0, -7.5, -0.1], "cut": true}
+    ],
+    "c": "drw",
+    "src": "Q2",
+    "tol": 0.5
+   },
+   "look": {"type": "label"},
+   "material": "plastic (est)",
+   "colour": "#29292b",
+   "finish": "smooth matt",
+   "detail": ["House-shaped tongue, held by one screw at its foot; the cable of the adapter is clamped behind it."],
+   "references": [
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "outline", "pdf_page": 2},
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "M31", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "how the cable is laid in", "pdf_page": 31}
+   ],
+   "build": [
+    "Outline pulled 7 mm deep.",
+    "Round seat for the screw, open below.",
+    "Slant the front face over the lowest 3.4 mm.",
+    "Free space for the cable behind the upper half."
+   ],
+   "unknown": ["its depth and the true shape behind"],
+   "used_for": ["rear.cord_hook"]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Screw of the rear panel",
+   "kind": "screw",
+   "count": 7,
+   "size": {
+    "dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.15, "how": "head"},
+    "h": {"v": 1.15, "c": "est", "src": null, "tol": 0.4, "how": "round head, seen from above only"}
+   },
+   "dims": {
+    "cross_len": {"v": 3.8, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "cross_w": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.5], [3.1, -1.5], [3.1, 0.2], [2.48, 0.75], [1.24, 1.05], [0, 1.15]]},
+     {"box": [3.8, 0.8, 2], "at": [0, 0, 0.1], "cut": true},
+     {"box": [0.8, 3.8, 2], "at": [0, 0, 0.1], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "steel, blackened (est)",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": ["Round head with a cross slot, sits in a round recess of 7.9 mm."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "seven of them",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "PAGE4", "url": "https://www.energyson.fr/230623/cdj-1500x.jpg", "shows": "the same view", "found_on": "https://www.energyson.fr/cdj-1500x.html"}
+   ],
+   "build": ["Domed head, cross slot."],
+   "unknown": ["thread; about M3 by the head"],
+   "used_for": ["rear.screw_1", "rear.screw_2", "rear.screw_3", "rear.screw_4", "rear.screw_5", "rear.screw_6", "rear.screw_7"]
+  },
+  {
+   "id": "screw_hook",
+   "name": "Screw of the cord hook",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.4, "c": "photo", "src": "REAR", "tol": 0.15, "how": "head"},
+    "h": {"v": 1.15, "c": "est", "src": null, "tol": 0.4, "how": "round head, seen from above only"}
+   },
+   "dims": {
+    "washer_dia": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "cross_len": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "cross_w": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [8.0, 0.5], "at": [0, 0, -0.5], "colour": "#101011"},
+     {"rz": [[0, -1.5], [2.7, -1.5], [2.7, 0.2], [2.16, 0.75], [1.08, 1.05], [0, 1.15]]},
+     {"box": [4.0, 0.8, 2], "at": [0, 0, 0.1], "cut": true},
+     {"box": [0.8, 4.0, 2], "at": [0, 0, 0.1], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "steel, blackened (est)",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": ["Round head with a fixed washer."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "circle F246", "pdf_page": 2}
+   ],
+   "build": ["Domed head, cross slot, washer."],
+   "unknown": ["thread"],
+   "used_for": ["rear.screw_hook"]
+  },
+  {
+   "id": "usb_c_rear",
+   "name": "USB type C socket at the rear",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 8.7, "c": "drw", "src": "Q2", "tol": 0.15},
+    "hgt": {"v": 2.7, "c": "drw", "src": "Q2", "tol": 0.15},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "level with the panel"}
+   },
+   "dims": {"tongue_w": {"v": 6.26, "c": "drw", "src": "Q2", "tol": 0.15}, "tongue_h": {"v": 0.7, "c": "drw", "src": "Q2", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [8.7, 2.7, 6], "r": 1.3, "at": [0, 0, -5.9], "colour": "#b9bbbd", "metal": true},
+     {"box": [8.1, 2.1, 6], "r": 1.0, "at": [0, 0, -5.2], "cut": true},
+     {"box": [6.26, 0.7, 5], "at": [0, 0, -5.4], "colour": "#151517"}
+    ],
+    "c": "drw",
+    "src": "Q2",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "metal shell, plastic tongue",
+   "colour": "#b9bbbd",
+   "finish": "nickel",
+   "detail": ["A thick white stadium line is printed round it."],
+   "references": [
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "outlines", "pdf_page": 2},
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "M17", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "names", "pdf_page": 17}
+   ],
+   "build": ["Stadium shell with a tongue."],
+   "standard_part": "usb-c-receptacle",
+   "used_for": ["rear.dc_in", "rear.usb_pc"]
+  },
+  {
+   "id": "rca_plate",
+   "name": "Metal plate behind both RCA sockets",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.6, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "hgt": {"v": 12.7, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "sheet metal"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [12.6, 0.5], "at": [-6.995, 0, 0]}, {"cyl": [12.6, 0.5], "at": [6.995, 0, 0]}, {"box": [14, 7.0, 0.5], "at": [0, -0.35, 0]}],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "plate"},
+   "material": "tin-plated steel (est)",
+   "colour": "#9aa2a2",
+   "finish": "satin metal",
+   "detail": ["Shows as a grey ring and web round the two sockets, a little below the panel."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "grey plate in the opening",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "circles", "pdf_page": 2}
+   ],
+   "build": ["Two discs joined by a web."],
+   "used_for": ["rear.rca_plate"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "drw", "src": "Q2", "tol": 0.15, "how": "metal sleeve"},
+    "h": {"v": 7.5, "c": "est", "src": null, "tol": 1.5, "how": "usual length of an RCA sleeve; no side picture"}
+   },
+   "dims": {
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "bore_dia": {"v": 3.2, "c": "drw", "src": "Q2", "tol": 0.15},
+    "collar_dia": {"v": 10.0, "c": "drw", "src": "Q2", "tol": 0.15},
+    "body_dia": {"v": 11.3, "c": "drw", "src": "Q2", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [6.2, 6.6], "at": [0, 0, 0]},
+     {"cyl": [11.3, 1.5], "at": [0, 0, -1.1], "colour": "#1c1c1e"},
+     {"cyl": [10.0, 1.2], "at": [0, 0, 0], "colour": "#242426"},
+     {"rz": [[3.1, 0], [4.15, 0], [4.15, 7.3], [3.95, 7.5], [3.3, 7.5], [3.1, 7.3], [3.1, 0]], "colour": "#d8b45a", "metal": true},
+     {"cyl": [3.2, 6], "at": [0, 0, 1.5], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "Q2+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca", "ring_color": "#d8b45a"},
+   "material": "gold-coloured metal sleeve, plastic insert",
+   "colour": "#e9e6e0",
+   "finish": "polished sleeve",
+   "detail": ["Gold-coloured sleeve; insert red for R, white for L."],
+   "references": [
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "four circles", "pdf_page": 2},
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "colours",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "M17", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "name", "pdf_page": 17}
+   ],
+   "build": ["Sleeve, coloured insert, dark bore."],
+   "unknown": ["length"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.out_r", "rear.out_l"]
+  },
+  {
+   "id": "rj45",
+   "name": "LINK socket, RJ45",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "hgt": {"v": 13.6, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "about level with the panel"}
+   },
+   "dims": {
+    "opening_w_rear": {"v": 19.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "opening_h_rear": {"v": 15.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "bay_w": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"},
+    "contact_count": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0, "how": "counted"},
+    "contact_pitch": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.15, "how": "orthographic render, 11.90 px/mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [16.0, 13.6, 12], "r": 0.2, "at": [0, 0, -12.2]},
+     {
+      "xy": [[-6.2, 5.3], [6.2, 5.3], [6.2, -2.1], [3.6, -2.1], [3.6, -3.7], [1.85, -3.7], [1.85, -5.3], [-1.85, -5.3], [-1.85, -3.7], [-3.6, -3.7], [-3.6, -2.1], [-6.2, -2.1]],
+      "h": 11,
+      "at": [0, 0, -11],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-6.01, 5.13], [6.01, 5.13], [6.01, -2.04], [3.49, -2.04], [3.49, -3.6], [1.79, -3.6], [1.79, -5.15], [-1.79, -5.15], [-1.79, -3.6], [-3.49, -3.6], [-3.49, -2.04],
+       [-6.01, -2.04]
+      ],
+      "h": 8.6,
+      "at": [0, 0, -11.3],
+      "colour": "#0c0c0d"
+     },
+     {"box": [0.45, 1.9, 0.4], "at": [-4.2, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [-3.0, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [-1.8, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [-0.6, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [0.6, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [1.8, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [3.0, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [0.45, 1.9, 0.4], "at": [4.2, 4.2, -2.7], "colour": "#c9a227", "metal": true},
+     {"box": [1.0, 11.0, 0.4], "at": [-8.95, 0, -1.4], "colour": "#8d9292", "metal": true},
+     {"box": [1.0, 11.0, 0.4], "at": [8.95, 0, -1.4], "colour": "#8d9292", "metal": true}
+    ],
+    "c": "photo",
+    "src": "REAR+Q2",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "metal shell (est)",
+   "colour": "#d6d6d8",
+   "finish": "bright, light grey",
+   "detail": ["Light shell in a dark opening; latch notch on top, eight gold contacts at the bottom."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "outlines F205, F206", "pdf_page": 2},
+    {"source": "M17", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "name", "pdf_page": 17}
+   ],
+   "build": ["Box with a stepped opening, latch side up.", "Eight contacts."],
+   "standard_part": "rj45-receptacle",
+   "used_for": ["rear.link"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.1, "c": "drw", "src": "Q2", "tol": 0.15},
+    "hgt": {"v": 7.1, "c": "drw", "src": "Q2", "tol": 0.15},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "a hole"}
+   },
+   "dims": {
+    "recess_w": {"v": 4.7, "c": "drw", "src": "Q2", "tol": 0.15},
+    "recess_h": {"v": 8.7, "c": "drw", "src": "Q2", "tol": 0.15},
+    "recess_depth": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "narrow light edge"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [3.06, 7.06, 0.5], "r": 0.4, "at": [0, 0, -2.4], "colour": "#020202"}], "c": "drw", "src": "Q2", "tol": 0.1},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the panel",
+   "colour": "#020202",
+   "finish": "dark",
+   "detail": ["Upright slot in a shallow recess."],
+   "references": [
+    {"source": "Q2", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_Quick_Start_Guide.pdf", "shows": "both outlines", "pdf_page": 2},
+    {
+     "source": "REAR",
+     "url": "https://chucklevins.com/cdn/shop/files/466598ad-f6c0-4665-997e-b858620b84ef.png?v=1796213488",
+     "shows": "close",
+     "found_on": "https://chucklevins.com/products/alphatheta-cdj-1500x-dj-multi-player"
+    },
+    {"source": "M17", "url": "https://leisuretec.co.uk/cdn/shop/files/CDJ-1500X_User_Manual.pdf", "shows": "name", "pdf_page": 17}
+   ],
+   "build": ["Cut the recess, then the slot."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  }
+ ]
+}

@@ -1,0 +1,2498 @@
+{
+ "schema": "parts/2.0",
+ "id": "behringer-cmd-studio-4a",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_case",
+   "name": "Lower case: floor and four leaning walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 502.0, "c": "pub", "src": "SPEC", "how": "19.8 in; the drawing and the straight picture are scaled to it"},
+    "d": {
+     "v": 305.42,
+     "c": "drw",
+     "src": "COVER",
+     "tol": 0.3,
+     "how": "case without the front knobs, drawing scaled to 502 mm wide in both directions; the straight picture gives 305.25"
+    },
+    "h": {
+     "v": 34.95,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0.3,
+     "how": "desk to top face: 38.05 case plus 3.9 foot - 3.8 to 3.9 under the case; the sisters DC-1 and MM-1 give 4.03 and 4.05 - light band above the dark joint"
+    }
+   },
+   "dims": {
+    "wall_lean_each_side": {"v": 1.85, "c": "photo", "src": "REAR", "tol": 0.15, "how": "x 0 at the joint, 1.85 at the bottom"},
+    "bottom_edge_r": {"v": 2.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "lower corners"},
+    "corner_r": {"v": 5.5, "c": "photo", "src": "TOP", "tol": 0.5, "how": "seen from above"},
+    "joint_h": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "dark joint under the lid"},
+    "joint_depth": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "step in the outline at both ends"},
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "usual wall of a moulded case; no picture shows the inside"}
+   },
+   "profile": {
+    "what": "rounded box that leans in toward the bottom, dark joint on top; heights from its underside, 3.9 above the desk",
+    "base": "underside of the case",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "inset": [[4.75, 0.0], [3.846, 0.142], [3.015, 0.554], [2.339, 1.195], [1.883, 2.004], [1.693, 2.9], [0, 34.15], [1.0, 34.16], [1.0, 34.95]],
+      "w": 502.0,
+      "d": 305.42,
+      "r": 5.5
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est)",
+   "colour": "#1d1d1e",
+   "finish": "fine matt grain, black",
+   "detail": [
+    "All four walls lean in by 3.1 degrees toward the bottom; the lower edge is round.",
+    "A dark joint 0.8 mm high runs all round under the lid.",
+    "The front and rear walls are plain: no sunk panel. Everything on them is printed or let in.",
+    "The solid shape only gives the outside; the real unit is hollow."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "outline, joint and feet",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "front wall and right end",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "front wall and left end",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "real unit, rear",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "real unit, front",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Loft from the bottom outline to the joint, corners 5.5 mm.", "Round the lower edge 2.9 mm.", "Cut the joint 1 mm deep.", "Hollow it, cut the holes for the sockets."],
+   "unknown": ["wall thickness", "ribs and posts inside", "whether the bottom is a plate of its own"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Lid with the brushed top",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 502.0, "c": "pub", "src": "SPEC", "how": "19.8 in; the drawing and the straight picture are scaled to it"},
+    "d": {
+     "v": 305.42,
+     "c": "drw",
+     "src": "COVER",
+     "tol": 0.3,
+     "how": "case without the front knobs, drawing scaled to 502 mm wide in both directions; the straight picture gives 305.25"
+    },
+    "h": {"v": 3.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "light band above the dark joint"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.5, "c": "photo", "src": "TOP", "tol": 0.5, "how": "outer corner"},
+    "rim_w": {
+     "v": 1.2,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "smooth rim outside the fine line round the brushed field; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "the upper edge catches a fine light line"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium look, brushed (metal or foil: est)",
+   "colour": "#2b2b2c",
+   "finish": "brushed, hairlines run front to back, satin black; the 1.2 mm rim is smooth",
+   "detail": ["A fine dark line 1.2 mm inside the edge parts the brushed field from the rim.", "No screw is visible from above."],
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "outline, openings and printing",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "brushing and rim",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real brushed lid close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "real lid by day",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Flat plate 3.1 mm high, corners 5.5 mm, fine bevel.", "Cut one opening for every key, knob and fader.", "Brushed normal map, lines parallel to the ends."],
+   "unknown": ["real thickness: only the edge can be seen"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot, square with round corners",
+   "kind": "foot",
+   "count": 6,
+   "size": {
+    "w": {"v": 37.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "x 17.8 to 54.8"},
+    "d": {"v": 38.0, "c": "est", "src": null, "tol": 1.5, "how": "not visible; the feet of the sister MM-1 are 37.8 x 38.2 in its own packet"},
+    "h": {"v": 3.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "3.8 to 3.9 under the case; the sisters DC-1 and MM-1 give 4.03 and 4.05"}
+   },
+   "dims": {
+    "corner_r": {"v": 9.0, "c": "est", "src": null, "tol": 1.5, "how": "round corner of the sister's foot"},
+    "side_lean": {"v": 0.6, "c": "photo", "src": "REAR", "tol": 0.2, "how": "each side leans in"}
+   },
+   "profile": {
+    "what": "rounded pad, heights from the desk",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [{"inset": [[1.2, 0], [0.7, 0.3], [0.5, 0.9], [0, 3.9]], "w": 37.0, "d": 38.0, "r": 9.0}]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#121212",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "three feet from behind, the front row behind them",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "real unit standing on its feet",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Rounded pad with a rounded sole edge."],
+   "unknown": ["depth", "screw in the foot: the sisters have one"],
+   "used_for": ["foot_rear_left", "foot_front_left", "foot_rear_middle", "foot_front_middle", "foot_rear_right", "foot_front_right"]
+  },
+  {
+   "id": "knob",
+   "name": "Smooth knob with a white dot",
+   "kind": "knob",
+   "count": 15,
+   "size": {
+    "dia": {
+     "v": 14.24,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "foot of the knob; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "h": {
+     "v": 15.1,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "top of the dome; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "dims": {
+    "collar_dia": {
+     "v": 9.5,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.5,
+     "how": "dark collar under the knob; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "gap_under_knob": {
+     "v": 1.5,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "air between lid and knob; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "dia_at_8": {
+     "v": 14.0,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "dia_at_13": {
+     "v": 12.7,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "dot_dia": {
+     "v": 1.3,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "white dot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "dot_from_centre": {
+     "v": 4.7,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "white dot, triangulated 14.65 above the lid; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "opening_dia": {"v": 9.6, "c": "est", "src": null, "tol": 0.6, "how": "the lid closes round the collar"}
+   },
+   "profile": {
+    "what": "turned body, slightly domed top, dark collar below; heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [9.5, 1.6], "colour": "#0a0a0a"},
+     {"rz": [[0, 1.5], [7.12, 1.5], [7.12, 4.0], [7.0, 8.0], [6.77, 11.0], [6.35, 13.0], [6.1, 13.8], [5.4, 14.25], [4.0, 14.65], [2.0, 15.0], [0, 15.1]]},
+     {"cyl": [1.3, 0.35], "at": [-1.1, -4.6, 14.42], "colour": "#f4f4f6"}
+    ]
+   },
+   "look": {"type": "knob", "style": "smooth", "cap_color": "#2a2a2b", "body_color": "#222223"},
+   "material": "plastic, soft matt",
+   "colour": "#262627",
+   "finish": "matt black, white dot let in",
+   "detail": [
+    "No ribs. The white dot sits near the edge of the dome.",
+    "Later production (owner's photos REAL_LATE): the same places, but a gloss black fluted knob with a spun metal disc on top and a white line from the middle to the edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 30, "how": "usual range; the lid shows no end marks"}},
+   "mount": "push fit (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "row of knobs from behind",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "the same smooth knobs on a real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "the later knob: fluted, spun metal top",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Dark collar 9.5 mm wide under it.", "White dot 1.3 mm, flush."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "mixer.main",
+    "deck_left.fx_amount_1",
+    "deck_left.fx_amount_2",
+    "deck_left.fx_amount_3",
+    "deck_left.fx_amount_4",
+    "mixer.high_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "deck_right.fx_amount_1",
+    "deck_right.fx_amount_2",
+    "deck_right.fx_amount_3",
+    "deck_right.fx_amount_4",
+    "mixer.high_2",
+    "mixer.mid_2",
+    "mixer.low_2"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "BROWSE knob, no dot",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {
+     "v": 14.24,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "foot of the knob; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "h": {
+     "v": 15.1,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "top of the dome; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "dims": {
+    "collar_dia": {
+     "v": 9.5,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.5,
+     "how": "dark collar; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "gap_under_knob": {
+     "v": 1.5,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "air under the knob; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "opening_dia": {"v": 9.6, "c": "est", "src": null, "tol": 0.6, "how": "the lid closes round the collar"}
+   },
+   "profile": {
+    "what": "the same turned body as the other knobs, without the dot",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [9.5, 1.6], "colour": "#0a0a0a"},
+     {"rz": [[0, 1.5], [7.12, 1.5], [7.12, 4.0], [7.0, 8.0], [6.77, 11.0], [6.35, 13.0], [6.1, 13.8], [5.4, 14.25], [4.0, 14.65], [2.0, 15.0], [0, 15.1]]}
+    ]
+   },
+   "look": {"type": "encoder", "style": "smooth", "cap_color": "#2a2a2b", "body_color": "#222223"},
+   "material": "plastic, soft matt",
+   "colour": "#262627",
+   "finish": "matt black",
+   "detail": [
+    "Turns without end.",
+    "Later production (owner's photos REAL_LATE): the same places, but a gloss black fluted knob with a spun metal disc on top and a white line from the middle to the edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true},
+   "mount": "push fit (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "side outline, no dot",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawn without a pointer",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "TEXT",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "browse dial",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["The knob without its dot."],
+   "unknown": ["whether it can be pressed: the guide names an ENTER key for that"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "front_knob",
+   "name": "MIX and VOLUME knob at the front",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "seen from above"},
+    "protrude": {"v": 12.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "beyond the case edge"}
+   },
+   "dims": {
+    "full_length": {
+     "v": 15.1,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "same outline as the top knobs; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "recess_dia": {
+     "v": 14.9,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "dark ring: the round hole in the wall; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "out_of_the_wall": {
+     "v": 13.1,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "the wall leans, so the knob stands 12.1 to 12.4 beyond the lid edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "dot_dia": {
+     "v": 1.3,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "white dot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "dot_from_centre": {
+     "v": 4.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "white dot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "the knob of the top, sunk about 2 mm into a round hole; heights count from the vertical plane through the lid edge",
+    "base": "plane of the front edge",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [14.9, 0.6], "at": [0, 0, -1.75], "colour": "#050505"},
+     {"rz": [[0, -1.3], [7.12, -1.3], [7.12, 1.2], [7.0, 5.2], [6.77, 8.2], [6.35, 10.2], [6.1, 11.0], [5.4, 11.45], [4.0, 11.85], [2.0, 12.2], [0, 12.3]]},
+     {"cyl": [1.3, 0.35], "at": [-1.1, -4.6, 11.62], "colour": "#f4f4f6"}
+    ]
+   },
+   "look": {"type": "knob", "style": "smooth", "cap_color": "#2a2a2b", "body_color": "#222223"},
+   "material": "plastic, soft matt",
+   "colour": "#262627",
+   "finish": "matt black, white dot",
+   "detail": [
+    "The hole in the wall is 0.35 mm wider all round than the knob.",
+    "Later production (owner's photos REAL_LATE): the same places, but a gloss black fluted knob with a spun metal disc on top and a white line from the middle to the edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "two dots below the knob mark the ends"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "seen from above, beyond the front edge",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "side and cap",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "side and cap",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawing with call-outs 1 and 2",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Copy the knob, turn it to the front.", "Cut a 14.9 mm hole and let it in 2 mm."],
+   "unknown": ["shaft"],
+   "used_for": ["front.mix", "front.volume"]
+  },
+  {
+   "id": "key_wide",
+   "name": "Wide low key (FX, arrows, ENTER, LOAD)",
+   "kind": "button",
+   "count": 17,
+   "size": {
+    "w": {"v": 19.05, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F549.w"},
+    "d": {"v": 9.22, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F549.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 1.96, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F549.r"}
+   },
+   "dims": {
+    "field_w": {"v": 16.91, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F550.w"},
+    "field_d": {"v": 7.08, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F550.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.07, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 19.55, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 9.72, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.21, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 19.053, "d": 9.224, "r": 1.96, "colour": "#ffa24a", "glow": 0.35},
+     {"box": [16.91, 7.079, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffa24a"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": [
+    "Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).",
+    "Orange in the maker's picture; the owner's photo in the dark (LIT) shows keys of this kind in orange and in blue."
+   ],
+   "light": {"colour": "#ffa24a", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "used_for": [
+    "mixer.browse_left",
+    "mixer.browse_right",
+    "mixer.enter",
+    "deck_left.fx_1",
+    "deck_left.fx_2",
+    "deck_left.fx_3",
+    "deck_left.fx_4",
+    "deck_left.loop_half",
+    "deck_left.loop_double",
+    "mixer.load_1",
+    "deck_right.fx_1",
+    "deck_right.fx_2",
+    "deck_right.fx_3",
+    "deck_right.fx_4",
+    "deck_right.loop_half",
+    "deck_right.loop_double",
+    "mixer.load_2"
+   ]
+  },
+  {
+   "id": "key_small",
+   "name": "Small key (hot cues, KILL, PHONES, FX ASSIGN, LOCK, PITCH BEND)",
+   "kind": "button",
+   "count": 36,
+   "size": {
+    "w": {"v": 16.25, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F683.w"},
+    "d": {"v": 8.01, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F683.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 1.98, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F683.r"}
+   },
+   "dims": {
+    "field_w": {"v": 14.06, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F684.w"},
+    "field_d": {"v": 5.81, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F684.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.1, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 16.75, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 8.51, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.23, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 16.248, "d": 8.005, "r": 1.98, "colour": "#ffa24a", "glow": 0.35},
+     {"box": [14.056, 5.811, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffa24a"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": [
+    "Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).",
+    "Orange in the maker's picture; the owner's photo in the dark (LIT) shows keys of this kind in orange and in blue."
+   ],
+   "light": {"colour": "#ffa24a", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "used_for": [
+    "deck_left.lock",
+    "deck_left.hot_cue_1",
+    "deck_left.hot_cue_2",
+    "deck_left.hot_cue_3",
+    "deck_left.hot_cue_4",
+    "deck_left.hot_cue_5",
+    "deck_left.hot_cue_6",
+    "deck_left.hot_cue_7",
+    "deck_left.hot_cue_8",
+    "deck_left.hot_cue_del",
+    "deck_left.bend_down",
+    "deck_left.bend_up",
+    "mixer.fx_assign_1_1",
+    "mixer.fx_assign_1_2",
+    "mixer.kill_high_1",
+    "mixer.kill_mid_1",
+    "mixer.kill_low_1",
+    "mixer.phones_1",
+    "deck_right.lock",
+    "deck_right.hot_cue_1",
+    "deck_right.hot_cue_2",
+    "deck_right.hot_cue_3",
+    "deck_right.hot_cue_4",
+    "deck_right.hot_cue_5",
+    "deck_right.hot_cue_6",
+    "deck_right.hot_cue_7",
+    "deck_right.hot_cue_8",
+    "deck_right.hot_cue_del",
+    "deck_right.bend_down",
+    "deck_right.bend_up",
+    "mixer.fx_assign_2_1",
+    "mixer.fx_assign_2_2",
+    "mixer.kill_high_2",
+    "mixer.kill_mid_2",
+    "mixer.kill_low_2",
+    "mixer.phones_2"
+   ]
+  },
+  {
+   "id": "key_square",
+   "name": "Square key (C, D, LOOP ON/OFF)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 19.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F561.w"},
+    "d": {"v": 16.3, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F561.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 2.53, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F561.r"}
+   },
+   "dims": {
+    "field_w": {"v": 16.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F562.w"},
+    "field_d": {"v": 13.3, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F562.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.5, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 19.66, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 16.8, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.78, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 19.155, "d": 16.301, "r": 2.53, "colour": "#ffa24a", "glow": 0.35},
+     {"box": [16.16, 13.305, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffa24a"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": [
+    "Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).",
+    "Orange in the maker's picture; the owner's photo in the dark (LIT) shows keys of this kind in orange and in blue."
+   ],
+   "light": {"colour": "#ffa24a", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "used_for": ["deck_left.loop_on", "deck_left.deck_c", "deck_right.loop_on", "deck_right.deck_d"]
+  },
+  {
+   "id": "key_deck",
+   "name": "Square key (A, B)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F561.w"},
+    "d": {"v": 16.3, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F561.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 2.53, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F561.r"}
+   },
+   "dims": {
+    "field_w": {"v": 16.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F562.w"},
+    "field_d": {"v": 13.3, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F562.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.5, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 19.66, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 16.8, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.78, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 19.155, "d": 16.301, "r": 2.53, "colour": "#6dd5ff", "glow": 0.35},
+     {"box": [16.16, 13.305, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#6dd5ff"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": ["Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).", "Shown blue in the maker's picture."],
+   "light": {"colour": "#6dd5ff", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "same_as": "key_square",
+   "used_for": ["deck_left.deck_a", "deck_right.deck_b"]
+  },
+  {
+   "id": "key_cue",
+   "name": "Large key, CUE",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 23.27, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.w"},
+    "d": {"v": 19.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 2.53, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.r"}
+   },
+   "dims": {
+    "field_w": {"v": 20.28, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F662.w"},
+    "field_d": {"v": 16.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F662.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.5, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 23.77, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 19.66, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.78, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 23.275, "d": 19.155, "r": 2.53, "colour": "#fe86fe", "glow": 0.35},
+     {"box": [20.282, 16.158, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fe86fe"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": ["Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).", "Lights magenta."],
+   "light": {"colour": "#fe86fe", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "Large key, PLAY / PAUSE",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 23.27, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.w"},
+    "d": {"v": 19.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 2.53, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.r"}
+   },
+   "dims": {
+    "field_w": {"v": 20.28, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F662.w"},
+    "field_d": {"v": 16.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F662.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.5, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 23.77, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 19.66, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.78, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 23.275, "d": 19.155, "r": 2.53, "colour": "#71e96d", "glow": 0.35},
+     {"box": [20.282, 16.158, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#71e96d"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": ["Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).", "Lights green."],
+   "light": {"colour": "#71e96d", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "same_as": "key_cue",
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_sync",
+   "name": "Large key, SYNC",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 23.27, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.w"},
+    "d": {"v": 19.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.h"},
+    "h": {
+     "v": 3.17,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "52 legends triangulated, 3.10 to 3.21; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "corner_r": {"v": 2.53, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F661.r"}
+   },
+   "dims": {
+    "field_w": {"v": 20.28, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F662.w"},
+    "field_d": {"v": 16.16, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F662.h"},
+    "field_corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner corner"},
+    "frame_w": {"v": 1.5, "c": "drw", "src": "COVER", "tol": 0.2, "how": "light edge between the black field and the outside"},
+    "opening_w": {"v": 23.77, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_d": {"v": 19.66, "c": "est", "src": null, "tol": 0.3, "how": "narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.78, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {
+     "v": 0.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "light upper edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "milky block with a black printed field on top; heights from the lid, it goes on 1.5 mm below it",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.77], [0.12, 3.05], [0.4, 3.17]], "w": 23.275, "d": 19.155, "r": 2.53, "colour": "#ffa24a", "glow": 0.35},
+     {"box": [20.282, 16.158, 0.05], "r": 0.8, "at": [0, 0, 3.14], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffa24a"},
+   "material": "milky plastic, black print on top",
+   "colour": "#a9b0b2",
+   "finish": "satin",
+   "detail": [
+    "Off: light grey milky body (about #a9b0b2), black field, grey lettering (UNLIT, REAL_LATE).",
+    "Orange in the maker's picture; the owner's photo in the dark (LIT) shows keys of this kind in orange and in blue."
+   ],
+   "light": {"colour": "#ffa24a", "where": "the milky edge all round and the lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "mount": "stands in its opening, switch below (est)",
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "plan, frame and lettering",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit in the dark",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    },
+    {
+     "source": "UNLIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/1/4/1473983.jpg?fm=pjpg&w=480&h=360&fit=crop&s=9bcdf628286892ebc6b3a5ce085acc14",
+     "shows": "switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Rounded block, corners as given, upper edge 0.4 mm.", "Black field printed on top, lettering left clear.", "Light it from inside."],
+   "unknown": ["gap between key and opening", "what is below the lid"],
+   "same_as": "key_cue",
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_scratch",
+   "name": "SCRATCH key, round",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "lit disc"},
+    "h": {
+     "v": 2.7,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "upper edge matched in both pictures; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "dims": {
+    "opening_dia": {
+     "v": 14.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.4,
+     "how": "dark ring at its foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_bevel": {
+     "v": 0.35,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "rounded edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "plain milky disc, heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.2,
+    "solids": [{"rz": [[0, -1.5], [6.95, -1.5], [6.95, 2.2], [6.8, 2.52], [6.5, 2.7], [0, 2.7]], "colour": "#ffd761", "glow": 0.5}]
+   },
+   "look": {"type": "button", "style": "lit_full round_icon", "light": "#ffd761", "hole_dia": 14.4},
+   "material": "milky plastic",
+   "colour": "#dfe5e2",
+   "finish": "satin, no print",
+   "detail": ["Off: plain white disc. Lit: orange-yellow in the maker's picture, orange to red in the owner's photos."],
+   "light": {"colour": "#ffd761", "where": "the whole disc"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real key switched off, close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://medias.audiofanzine.com/img/pictures/normal/2/4/2460580.jpg?fm=pjpg&w=480&h=360&fit=crop&s=feb6c579e0ea291525019a6b3230e196",
+     "shows": "lit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/medias/pictures/"
+    }
+   ],
+   "build": ["Revolve the disc.", "Light it from inside."],
+   "unknown": ["what is below the lid"],
+   "used_for": ["deck_left.scratch", "deck_right.scratch"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Gloss ring round the jog wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 160.31, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F709.w"},
+    "h": {
+     "v": 2.46,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "inner edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "dims": {
+    "inner_dia": {
+     "v": 151.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.4,
+     "how": "inner edge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_edge_dia": {
+     "v": 152.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "highest line; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "opening_dia": {"v": 153.0, "c": "est", "src": null, "tol": 2, "how": "the cover opens under the ring"}
+   },
+   "profile": {
+    "what": "quarter-round ring, heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.2,
+    "rz": [[75.9, 0], [80.15, 0], [80.05, 0.6], [79.4, 1.3], [78.2, 2.0], [76.9, 2.38], [76.2, 2.46], [75.9, 2.4], [75.9, 0]]
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "high gloss black",
+   "detail": ["Rises from the lid in a round curve to 2.46 mm beside the wheel. It stands still; the wheel turns inside it."],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "outline at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "outline at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "circles from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real scalloped wheel",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "the earlier rim with round dimples",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Revolve the curve."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, scalloped rim",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {
+     "v": 151.0,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "foot of the wall; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_dia": {
+     "v": 140.6,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "upper end of the slope; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "h": {
+     "v": 14.04,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "lip round the plate; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "dims": {
+    "ridge_dia": {
+     "v": 150.4,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "sharp line between wall and slope; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "ridge_h": {
+     "v": 9.0,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "sharp line; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "slope_top_h": {
+     "v": 13.3,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "lip_dia": {
+     "v": 137.0,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "groove round the plate; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "scallop_count": {"v": 24.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted on the picture"},
+    "scallop_pitch_deg": {"v": 15.0, "c": "photo", "src": "TOP", "tol": 0.1, "how": "360 / 24"},
+    "first_scallop_deg": {
+     "v": 87.2,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.5,
+     "how": "from +x toward the player, left wheel; the wheel can stand anywhere; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "scallop_w": {
+     "v": 14.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.4,
+     "how": "at the ridge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "scallop_low_h": {
+     "v": 4.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "lowest point on the wall; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "scallop_high_h": {
+     "v": 12.7,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "highest point on the slope; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "scallop_ball_dia": {
+     "v": 26.2,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.6,
+     "how": "ball that cuts such a hollow, its middle 83.94 from the axis and 14.81 up; its edge was drawn on six hollows; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "scallop_depth": {
+     "v": 2.6,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.4,
+     "how": "at the ridge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "turned rim with 24 round hollows on the ridge, heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, 0.2], [75.5, 0.2], [75.2, 8.9], [75.05, 9.15], [70.5, 13.2], [70.1, 13.4], [69.0, 13.95], [68.6, 14.04], [68.5, 13.3], [0, 13.3]]},
+     {"ball": 26.22, "at": [4.1, 83.84, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-17.739, 82.044, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-38.369, 74.658, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-56.384, 62.183, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-70.557, 45.471, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-79.922, 25.66, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-83.84, 4.1, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-82.044, -17.739, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-74.658, -38.369, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-62.183, -56.384, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-45.471, -70.557, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-25.66, -79.922, 1.7], "cut": true},
+     {"ball": 26.22, "at": [-4.1, -83.84, 1.7], "cut": true},
+     {"ball": 26.22, "at": [17.739, -82.044, 1.7], "cut": true},
+     {"ball": 26.22, "at": [38.369, -74.658, 1.7], "cut": true},
+     {"ball": 26.22, "at": [56.384, -62.183, 1.7], "cut": true},
+     {"ball": 26.22, "at": [70.557, -45.471, 1.7], "cut": true},
+     {"ball": 26.22, "at": [79.922, -25.66, 1.7], "cut": true},
+     {"ball": 26.22, "at": [83.84, -4.1, 1.7], "cut": true},
+     {"ball": 26.22, "at": [82.044, 17.739, 1.7], "cut": true},
+     {"ball": 26.22, "at": [74.658, 38.369, 1.7], "cut": true},
+     {"ball": 26.22, "at": [62.183, 56.384, 1.7], "cut": true},
+     {"ball": 26.22, "at": [45.471, 70.557, 1.7], "cut": true},
+     {"ball": 26.22, "at": [25.66, 79.922, 1.7], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "scalloped",
+    "scallops": 24,
+    "scallop_len_mm": 14.8,
+    "top_finish": "satin",
+    "top_color": "#262627",
+    "rim_color": "#1b1b1c",
+    "top_ring": {"inner_dia": 136.8, "outer_dia": 140.6, "color": "#1b1b1c"}
+   },
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin to gloss black",
+   "detail": [
+    "The hollows sit on the ridge: half in the wall, half in the slope.",
+    "Earlier production: the same wheel with round dimples about 8 mm wide in the slope in place of the hollows (REAL_FRONT, REAL_TOP).",
+    "The oldest pictures show a silver spun plate (link in images.json)."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true},
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "outline at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "outline at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "circles from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real scalloped wheel",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "the earlier rim with round dimples",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 24 balls round the ridge, 15 degrees apart.", "Lay the plate into the top.", "Set the wheel in the gloss ring with a hairline gap."],
+   "unknown": ["bearing", "inside of the wheel"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, touch plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {
+     "v": 136.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "edge of the disc; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "thin disc; only its edge can be seen"}
+   },
+   "dims": {
+    "seam_dia": {
+     "v": 129.16,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "fine circle, 129.1 on the real unit as well; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_above_lid": {
+     "v": 14.5,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "left wheel; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "flat disc with a fine circular groove, heights from its own underside",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.3,
+    "rz": [[0, 0], [68.4, 0], [68.4, 0.95], [68.2, 1.05], [64.75, 1.2], [64.68, 1.05], [64.48, 1.05], [64.41, 1.2], [0, 1.2]]
+   },
+   "look": {"type": "jog_wheel", "style": "plate", "top_finish": "satin", "top_color": "#262627"},
+   "material": "plastic",
+   "colour": "#262627",
+   "finish": "black, fine matt texture (real units); the maker's picture shows faint turned lines",
+   "detail": ["A circular line 3.8 mm inside the edge, no other print."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "circles",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "edge and line",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real texture and wear",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211379.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Disc with a fine groove at radius 64.6."],
+   "unknown": ["real thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {
+      "v": 18.8,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.2,
+      "how": "foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "d": {
+      "v": 8.4,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.2,
+      "how": "foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "h": {
+      "v": 16.56,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.2,
+      "how": "top; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "color": "#161617",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f4"
+    }
+   },
+   "dims": {
+    "base_above_panel": {
+     "v": 1.0,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "gap under the cap; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_w": {
+     "v": 17.1,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "flat top; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_d": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "just below the round shoulders, crossfader cap seen from its end"},
+    "shoulder_r": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "round upper edges"},
+    "line_w": {
+     "v": 1.3,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "white line; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "wedge shared by the front and the side outline; a white line over the top and down both ends; heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [[-9.4, 1.0], [9.4, 1.0], [8.65, 15.9], [8.45, 16.4], [8.1, 16.56], [-8.1, 16.56], [-8.45, 16.4], [-8.65, 15.9]],
+      "d": 9.4,
+      "within": {
+       "pts": [[-4.25, 1.0], [4.25, 1.0], [2.78, 15.2], [2.6, 15.85], [2.1, 16.38], [1.4, 16.56], [-1.4, 16.56], [-2.1, 16.38], [-2.6, 15.85], [-2.78, 15.2]],
+       "d": 20,
+       "turn": 90
+      }
+     },
+     {"pts": [[-9.45, 1.0], [9.45, 1.0], [8.7, 15.95], [8.5, 16.45], [8.15, 16.61], [-8.15, 16.61], [-8.5, 16.45], [-8.7, 15.95]], "d": 1.3, "colour": "#f2f2f4"}
+    ]
+   },
+   "look": {"type": "channel_fader", "shape": "fin"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black, white line",
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 59.95, "c": "drw", "src": "COVER", "tol": 0.2, "how": "end marks of the scale"}},
+   "mount": "push fit on the slider lever (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "cap at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "cap at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real caps close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "real caps",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Loft from the foot to the top.", "White line 1.3 mm wide over the top and down both ends."],
+   "unknown": ["inside of the cap"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {
+      "v": 18.8,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.3,
+      "how": "foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "d": {
+      "v": 8.4,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.3,
+      "how": "foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "h": {
+      "v": 13.3,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.3,
+      "how": "top; 13.2 in the straight rear picture as well: this cap sits 3.3 mm lower than the others; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "color": "#161617",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f4"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.05, "c": "est", "src": null, "tol": 0.5, "how": "its foot reaches the lid in the maker's pictures"},
+    "top_w": {
+     "v": 17.1,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "flat top; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "top_d": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "just below the round shoulders, crossfader cap seen from its end"},
+    "shoulder_r": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "round upper edges"},
+    "line_w": {
+     "v": 1.3,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "white line; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "the channel cap, pushed 3.3 mm deeper; heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.4, 0.05], [9.4, 0.05], [8.65, 12.64], [8.45, 13.14], [8.1, 13.3], [-8.1, 13.3], [-8.45, 13.14], [-8.65, 12.64]],
+      "d": 9.4,
+      "within": {
+       "pts": [[-4.25, 0.05], [4.25, 0.05], [2.78, 11.94], [2.6, 12.59], [2.1, 13.12], [1.4, 13.3], [-1.4, 13.3], [-2.1, 13.12], [-2.6, 12.59], [-2.78, 11.94]],
+       "d": 20,
+       "turn": 90
+      }
+     },
+     {"pts": [[-9.45, 0.05], [9.45, 0.05], [8.7, 12.69], [8.5, 13.19], [8.15, 13.35], [-8.15, 13.35], [-8.5, 13.19], [-8.7, 12.69]], "d": 1.3, "colour": "#f2f2f4"}
+    ]
+   },
+   "look": {"type": "crossfader", "shape": "fin"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black, white line",
+   "detail": ["Seen from its end the upper edges are round and the white line lies in a shallow groove."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 44.93, "c": "drw", "src": "COVER", "tol": 0.2, "how": "end marks of the scale"}},
+   "mount": "push fit on the slider lever (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "cap at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "cap at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real caps close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "real caps",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["The channel cap turned by 90 degrees."],
+   "unknown": ["inside of the cap"],
+   "same_as": "fader_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap, saddle shape",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {
+      "v": 17.2,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.2,
+      "how": "foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "d": {
+      "v": 20.4,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.2,
+      "how": "foot; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "h": {
+      "v": 11.6,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.2,
+      "how": "ridge; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+     },
+     "color": "#161617",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f4"
+    }
+   },
+   "dims": {
+    "base_above_panel": {
+     "v": 0.6,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "gap under the cap; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "ridge_w": {
+     "v": 16.3,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "ridge_d": {
+     "v": 6.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "between the two upper edges; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "line_w": {
+     "v": 0.8,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.15,
+     "how": "white line; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "low_edge_h": {
+     "v": 2.2,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "upright edge at the front and rear; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "saddle seen from the side, slightly narrower at the ridge; white line across the ridge and down both sides; heights from the lid",
+    "base": "lid",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.25,
+    "solids": [
+     {
+      "side": [
+       [-10.2, 0.6], [-10.2, 2.2], [-9.9, 2.6], [-8.2, 3.0], [-6.8, 3.7], [-5.6, 5.2], [-4.6, 7.5], [-3.9, 10], [-3.6, 11.2], [-3.2, 11.6], [3.2, 11.6], [3.6, 11.2],
+       [3.9, 10], [4.6, 7.5], [5.6, 5.2], [6.8, 3.7], [8.2, 3.0], [9.9, 2.6], [10.2, 2.2], [10.2, 0.6]
+      ],
+      "w": 20,
+      "within": {"pts": [[-8.6, 0.6], [8.6, 0.6], [8.6, 3.0], [8.15, 11.3], [7.9, 11.6], [-7.9, 11.6], [-8.15, 11.3], [-8.6, 3.0]], "d": 24}
+     },
+     {"pts": [[-8.65, 0.6], [8.65, 0.6], [8.65, 3.05], [8.2, 11.35], [7.95, 11.65], [-7.95, 11.65], [-8.2, 11.35], [-8.65, 3.05]], "d": 0.8, "colour": "#f2f2f4"}
+    ]
+   },
+   "look": {"type": "pitch_fader", "shape": "saddle"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black, white line",
+   "detail": [
+    "The two hollow sides fit a fingertip.",
+    "The line runs over the ridge and down both ends on the real cap (REAL_LATE); the maker's picture shows it only on the ridge."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 99.85, "c": "drw", "src": "COVER", "tol": 0.2, "how": "end marks of the scale"}},
+   "mount": "push fit on the slider lever (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "side curve",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "side curve",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real cap close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Extrude the side curve.", "Narrow it toward the ridge.", "White line 0.8 mm."],
+   "unknown": ["inside of the cap"],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "pitch_strip",
+   "name": "Gloss strip under the pitch fader",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.66, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F15.w"},
+    "d": {"v": 122.38, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F15.h"},
+    "h": {
+     "v": 0.05,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.05,
+     "how": "level with the lid; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 2.01, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F15.r"},
+    "slit_w": {"v": 2.28, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F16.w"},
+    "slit_d": {"v": 110.08, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F16.h"}
+   },
+   "profile": {
+    "what": "flat strip with the slit of the fader",
+    "c": "drw",
+    "src": "COVER",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [[-9.828, -61.188], [9.828, -61.188], [9.828, 61.188], [-9.828, 61.188]],
+      "holes": [[[-1.141, -55.038], [1.141, -55.038], [1.141, 55.038], [-1.141, 55.038]]],
+      "h": 0.05
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "plastic or gloss print (est)",
+   "colour": "#0c0c0d",
+   "finish": "gloss black, mirrors the room; not brushed",
+   "detail": ["Its gloss against the brushed lid is clear on every real photo."],
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "outline and slit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "gloss strip close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "darker, not brushed",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    }
+   ],
+   "build": ["Thin strip, corners 2 mm, slit 2.3 mm."],
+   "unknown": ["whether it is a plate or a print"],
+   "used_for": ["deck_left.pitch_strip", "deck_right.pitch_strip"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Level meter window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.71, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F63.w"},
+    "d": {"v": 53.66, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F63.h"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "level with the lid"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.01, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F63.r"},
+    "opening_w": {"v": 14.71, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F63.w"},
+    "opening_d": {"v": 53.66, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F63.h"},
+    "opening_corner_r": {"v": 2.01, "c": "drw", "src": "COVER", "tol": 0.2, "how": "F63.r"},
+    "leds_below_window_top": {
+     "v": 1.24,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.2,
+     "how": "the bars, triangulated; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    },
+    "led_w": {"v": 2.99, "c": "drw", "src": "COVER", "tol": 0.2, "how": "drawn bar"},
+    "led_d": {"v": 1.0, "c": "drw", "src": "COVER", "tol": 0.2, "how": "drawn bar"},
+    "led_pitch": {"v": 3.17, "c": "drw", "src": "COVER", "tol": 0.02, "how": "15 rows"},
+    "glow_w": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.25, "how": "lit bar with its glow"},
+    "glow_d": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.25, "how": "lit bar with its glow"}
+   },
+   "profile": {
+    "what": "smoked window over a dark floor; heights from the lid",
+    "base": "lid",
+    "c": "drw",
+    "src": "COVER",
+    "tol": 0.2,
+    "solids": [
+     {"box": [14.715, 53.659, 0.4], "r": 2.0, "at": [0, 0, -1.8], "colour": "#050505"},
+     {"box": [14.715, 53.659, 0.35], "r": 2.0, "at": [0, 0, -0.3], "colour": "#111112", "alpha": 0.35}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "smoked window"},
+   "material": "smoked plastic",
+   "colour": "#111112",
+   "finish": "satin, almost black",
+   "detail": [
+    "Two columns of 15 bars. Off, the bars show through as small grey dashes (REAL_LATE).",
+    "The maker's picture lights 13 rows: the lowest red one and 12 yellow ones. The red of the two rows above is taken from the sister MM-1, which has the same meter."
+   ],
+   "light": {"colour": "top 3 red, 12 yellow", "count": 30},
+   "references": [
+    {
+     "source": "COVER",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "window and 30 bars",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "lit, 13 rows",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_LATE",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3119612.jpeg",
+     "shows": "real window, off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "depth of the bars",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    }
+   ],
+   "build": ["Window flush with the lid.", "30 bars 1.24 mm below its top.", "Dark floor."],
+   "unknown": ["real thickness of the window"],
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA output socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "metal shell"},
+    "protrude": {"v": 3.24, "c": "photo", "src": "TOP", "tol": 0.15, "how": "ends of the sockets beyond the rear edge"}
+   },
+   "dims": {
+    "recess_dia": {"v": 10.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "dark ring round the shell"},
+    "insert_dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "coloured insert"},
+    "hole_dia": {"v": 3.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "middle hole"}
+   },
+   "profile": {
+    "what": "shell with coloured insert, heights from the vertical plane through the rear edge",
+    "base": "plane of the rear edge",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, -3.0], [2.5, -3.0], [2.5, 3.0], [1.55, 3.0], [1.55, -1.0], [0, -1.0]]},
+     {"rz": [[3.3, -3.0], [4.1, -3.0], [4.1, 3.0], [3.9, 3.24], [3.4, 3.24], [3.3, 3.0], [3.3, -3.0]], "colour": "#c9cacb", "metal": true},
+     {"cyl": [10.5, 1.5], "at": [0, 0, -2.6], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated shell, coloured plastic insert",
+   "colour": "#e9eaea",
+   "finish": "shiny metal",
+   "detail": ["Seen from behind, left to right: white, red (1), white, red (2) on the real unit and in the guide. The maker's rendered picture swaps the colours."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "four sockets straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "their ends beyond the edge",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "order white, red, white, red",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawing",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Shell, insert, centre hole."],
+   "unknown": ["contact spring inside"],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.out_1_left", "rear.out_1_right", "rear.out_2_left", "rear.out_2_right"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.05, "c": "photo", "src": "REAR", "tol": 0.2, "how": "metal shell"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "metal shell"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "its mouth lies just inside the wall"}
+   },
+   "dims": {"tongue_w": {"v": 5.6, "c": "est", "src": null, "tol": 0.3, "how": "standard part"}},
+   "profile": {
+    "what": "metal frame with the two cut upper corners and a white tongue; heights from the plane of the rear edge",
+    "base": "plane of the rear edge",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-6.02, 5.5], [6.02, 5.5], [6.02, -3.3], [4.0, -5.5], [-4.0, -5.5], [-6.02, -3.3]],
+      "holes": [[[-4.3, 4.0], [4.3, 4.0], [4.3, -2.4], [2.9, -3.9], [-2.9, -3.9], [-4.3, -2.4]]],
+      "h": 2.6,
+      "at": [0, 0, -3.2]
+     },
+     {"box": [12.0, 11.0, 0.4], "at": [0, 0, -3.4], "colour": "#050505"},
+     {"box": [5.6, 3.2, 2.0], "at": [0, 0, -3.1], "colour": "#e6e6e6"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel",
+   "colour": "#b9babb",
+   "finish": "metal",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawing",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Use the standard part."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "black block"},
+    "hgt": {"v": 11.6, "c": "photo", "src": "REAR", "tol": 0.2, "how": "black block"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "just inside the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "round mouth"},
+    "hole_above_middle": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "the hole sits above the middle of the block"},
+    "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "usual pin"}
+   },
+   "profile": {
+    "what": "black block with a round mouth and a pin; heights from the plane of the rear edge",
+    "base": "plane of the rear edge",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {"box": [9.5, 11.6, 3.0], "r": 0.4, "at": [0, 0, -3.5]},
+     {"cyl": [6.3, 5], "at": [0, -1.0, -2.4], "cut": true},
+     {"cyl": [2.1, 1.9], "at": [0, -1.0, -2.5], "colour": "#b8b8ba", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "real unit, with 12 V 1000 mA",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawing",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Block with a round hole and a centre pin."],
+   "unknown": ["pin width"],
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "slot"},
+    "hgt": {"v": 2.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "slot"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of such a slot"}
+   },
+   "profile": {
+    "what": "dark opening, heights from the plane of the rear edge",
+    "base": "plane of the rear edge",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [{"box": [6.9, 2.9, 1.0], "r": 1.2, "at": [0, 0, -1.7]}]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the wall",
+   "colour": "#030303",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawing",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Cut the slot 6.9 x 2.9 mm, ends rounded."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw of the RCA block",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "head"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "usual pan head; it reaches 0.2 beyond the lid edge in TOP"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, half the head"}},
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/ebf180c09f2d475ab62899b0180bea0c/Image_BE_0700-AAC_CMD-STUDIO-4a_Rear_XL.png",
+     "shows": "two heads above the sockets",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "heads just beyond the rear edge",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_REAR",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211381.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["rear.screw_1", "rear.screw_2"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "6.35 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "ring seen from above"},
+    "protrude": {"v": 0.65, "c": "photo", "src": "TOP", "tol": 0.2, "how": "beyond the case edge; 1.5 out of the leaning wall"}
+   },
+   "dims": {
+    "hole_dia": {
+     "v": 6.35,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "dark hole; the same in both three-quarter pictures (LEFT and RIGHT, cameras solved on 116 printed marks, 0.05 mm)"
+    }
+   },
+   "profile": {
+    "what": "black collar with the hole; heights from the plane of the front edge",
+    "base": "plane of the front edge",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, -2.5], [5.4, -2.5], [5.4, 0.35], [5.1, 0.65], [3.6, 0.65], [3.2, 0.3], [3.2, -2.0], [0, -2.0]]}]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 black"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/fc9a67ae40ac467594262978e7804cdd/Image_BE_0700-AAC_CMD-STUDIO-4a_Left_XL.png",
+     "shows": "collar at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/9cadd6b29a234f3f8b2f902784004c2d/Image_BE_0700-AAC_CMD-STUDIO-4a_Right_XL.png",
+     "shows": "collar at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/4a5d36efa1d947b99d1a80e57801b49f/Image_BE_0700-AAC_CMD-STUDIO-4a_Top_XL.png",
+     "shows": "collar beyond the edge",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC"
+    },
+    {
+     "source": "REAL_FRONT",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-studio-4a-3211380.jpg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-studio-4a/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn-media.empowertribe.com/993ca59550df4904bb03501d5a724edd/8849652973598.pdf",
+     "shows": "drawing, call-out 3",
+     "found_on": "https://www.behringer.com/en/products/0700-AAC",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Collar 10.8 mm, rounded edge, 6.35 mm hole."],
+   "unknown": ["contacts inside"],
+   "standard_part": "jack-6.35",
+   "used_for": ["front.phones"]
+  }
+ ]
+}

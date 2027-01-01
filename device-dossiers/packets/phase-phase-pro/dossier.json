@@ -1,0 +1,416 @@
+{
+ "schema_version": "1.2",
+ "id": "phase-phase-pro",
+ "generated": "2026-12-31",
+ "identity": {
+  "brand": "Phase",
+  "model": "Phase Pro",
+  "maker": "Phase (formerly MWM Phase), Paris",
+  "category": "wireless turntable remotes with receiver and dock (controller accessory)",
+  "decks": 2,
+  "mixer_channels": 0,
+  "year_released": null,
+  "status": "announced January 2025; not on sale in the newest source (maker's article, March 2026)",
+  "colours": ["dark grey aluminium with black plastic"]
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "h is above the top face; z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 73.0, "c": "pub", "src": "MAKER", "how": "7.3 cm"},
+   "depth_mm": {"v": 110.0, "c": "pub", "src": "MAKER", "how": "11 cm"},
+   "height_mm": {"v": 24.0, "c": "3p", "src": "SHOP", "how": "contradicts every picture of the unit, see gaps"},
+   "weight_kg": null
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 72.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "outside of the sleeve when its length is 110 mm; the maker says 7.3 cm"},
+   "top_face_depth_mm": {"v": 110.0, "c": "pub", "src": "MAKER", "how": "11 cm"},
+   "top_face_above_desk_mm": {
+    "v": 20.8,
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.7,
+    "how": "desk to the top of the sleeve; 20.83 on SIDE, 20.8 on SIDEV, 20.9 on OBL, 21.5 on CUT (weaker). The shop says 24, see gaps"
+   }
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 0.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "cut ends of the sheet, seen from above"}},
+  "feet": {
+   "height_mm": {"v": 0.9, "c": "photo", "src": "OBL", "tol": 0.3, "how": "black strip under each foot of the sleeve: 1.1 on OBL, 0.8 on SIDEV; also seen on the real one (REALLAP)"},
+   "count": 2,
+   "dia_mm": null,
+   "centres_mm": null,
+   "note": "two flat pads, one under each foot of the sleeve"
+  },
+  "engine": {"body_color": "#141415", "face_color": "#141415", "top_color": "#161617", "legend_color": "#e9e9ec", "top_roughness": 0.55, "top_metalness": 0.0}
+ },
+ "materials": [
+  {"part": "sleeve", "material": "aluminium", "finish": "bead-blasted, anodised dark grey", "color": "#4a4b50", "src": "SIDE"},
+  {"part": "body", "material": "plastic (est)", "finish": "fine matt grain", "color": "#161617", "src": "TOP"},
+  {"part": "remote", "material": "aluminium", "finish": "bead-blasted, anodised graphite, polished chamfer", "color": "#3b3c40", "src": "R1A"}
+ ],
+ "specs": {
+  "power": "USB from the computer (receiver); battery in each remote",
+  "weight_remote_kg": {"v": 0.02, "c": "3p", "src": "SHOP"},
+  "battery_life_h": {"v": 15.0, "c": "pub", "src": "MAKER"},
+  "screen": "OLED touch screen",
+  "radio": "two antennas in the receiver",
+  "connection": "USB, HID only; no RCA sockets"
+ },
+ "io": [{"panel": "rear", "what": "USB, kind not seen", "count": 1}],
+ "top_panel": {
+  "size_mm": [72.8, 110.0],
+  "controls": [
+   {
+    "id": "receiver.light_left",
+    "part": "light_bar_left",
+    "section": "receiver",
+    "surface": "top",
+    "type": "led",
+    "name": "Light bar left",
+    "x": 3.2,
+    "y": 59.05,
+    "w": 1.8,
+    "d": 41.7,
+    "h": 2.5,
+    "style": "bar",
+    "z_base": 10.4,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.2, "h": 0.4}},
+    "src": "TOP"
+   },
+   {
+    "id": "receiver.light_right",
+    "part": "light_bar_right",
+    "section": "receiver",
+    "surface": "top",
+    "type": "led",
+    "name": "Light bar right",
+    "x": 69.6,
+    "y": 59.05,
+    "w": 1.8,
+    "d": 41.7,
+    "h": 2.5,
+    "style": "bar",
+    "z_base": 10.4,
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.2, "h": 0.4}},
+    "src": "TOP"
+   },
+   {
+    "id": "remote_a.screen",
+    "part": "remote_screen",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "display",
+    "name": "Touch screen of remote A",
+    "x": 17.98,
+    "y": 70.8,
+    "w": 19.0,
+    "d": 37.2,
+    "h": 0.02,
+    "style": "oled",
+    "z_base": 18.92,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.3, "size": 0.4, "h": 0.02}},
+    "src": "TOP"
+   },
+   {
+    "id": "remote_b.screen",
+    "part": "remote_screen",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "display",
+    "name": "Touch screen of remote B",
+    "x": 54.82,
+    "y": 70.8,
+    "w": 19.0,
+    "d": 37.2,
+    "h": 0.02,
+    "style": "oled",
+    "z_base": 18.92,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.3, "size": 0.4, "h": 0.02}},
+    "src": "TOP"
+   }
+  ],
+  "panels_and_prints": [
+   {
+    "kind": "brand_mark",
+    "rect": [10.18, 64.4, 25.88, 68.0],
+    "what": "maker's name on the screen",
+    "note": "leave blank: never draw a maker logo",
+    "src": "TOP",
+    "on": "remote_a.screen"
+   },
+   {
+    "kind": "brand_mark",
+    "rect": [47.02, 64.4, 62.72, 68.0],
+    "what": "maker's name on the screen",
+    "note": "leave blank: never draw a maker logo",
+    "src": "TOP",
+    "on": "remote_b.screen"
+   },
+   {
+    "kind": "brand_mark",
+    "rect": [4.9, 5.0, 41.5, 10.8],
+    "what": "maker's name and the framed word PRO on the rear band",
+    "note": "leave blank: never draw a maker logo",
+    "src": "TOP"
+   }
+  ]
+ },
+ "rear_panel": {
+  "controls": [
+   {
+    "id": "rear.usb",
+    "part": "usb_socket",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "USB",
+    "x": 58.9,
+    "z": 10.0,
+    "x_rear_view": 13.9,
+    "w": 12.1,
+    "hgt": 10.9,
+    "protrude": 0.1,
+    "style": "usb_b",
+    "face_y": 0.76,
+    "conf": {"pos": "est", "size": "est", "h": "est", "tol_mm": {"pos": 1.5, "size": 2.0, "h": 0.5}},
+    "src": null
+   }
+  ],
+  "prints": []
+ },
+ "left_panel": {
+  "controls": [],
+  "prints": [
+   {
+    "kind": "brand_mark",
+    "rect": [44.7, 13.34, 61.0, 16.99],
+    "what": "maker's name on the left side of remote A",
+    "note": "leave blank: never draw a maker logo",
+    "src": "SIDEV"
+   }
+  ]
+ },
+ "right_panel": {
+  "controls": [],
+  "prints": [
+   {
+    "kind": "brand_mark",
+    "rect": [43.9, 13.64, 59.1, 17.44],
+    "what": "partner's name on the right side of remote B",
+    "note": "leave blank: never draw a maker logo",
+    "src": "REAL"
+   }
+  ]
+ },
+ "checks": [
+  {"what": "receiver, width (its length set to 110)", "measured": 72.75, "published": 73.0, "off_pct": -0.34, "ok": true, "src": "MAKER"},
+  {"what": "remote, width", "measured": 24.87, "published": 25.0, "off_pct": -0.52, "ok": true, "src": "SHOP"},
+  {"what": "remote, length", "measured": 66.04, "published": 65.0, "off_pct": 1.6, "ok": true, "src": "SHOP"},
+  {"what": "remote, thickness, real photo against renders", "measured": 7.07, "published": 6.9, "off_pct": 2.46, "ok": true, "src": "REALREM"},
+  {"what": "receiver, height, newest render against SIDE", "measured": 21.5, "published": 20.83, "off_pct": 3.22, "ok": true, "src": "SIDE"}
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "MAKER",
+   "url": "https://www.phasedj.com/phase-pro",
+   "title": "Maker's page of the Phase Pro: receiver 7.3 x 11 cm, comparison with Phase Essential",
+   "kind": "page"
+  },
+  {
+   "key": "ARTICLE",
+   "url": "https://www.phasedj.com/resources/articles/phase-pro-why-it-has-become-our-biggest-challenge",
+   "title": "Maker's article: design finished, firmware not, no date",
+   "kind": "page"
+  },
+  {"key": "SHOP", "url": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html", "title": "Sonovente shop page: sizes and weight", "kind": "page"},
+  {
+   "key": "REAL",
+   "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg",
+   "title": "REAL unit with both remotes, still of the Beatsource first look at NAMM 2025",
+   "kind": "photo"
+  },
+  {"key": "REALHAND", "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres3.jpg", "title": "REAL unit held in a hand, still of the same video", "kind": "photo"},
+  {
+   "key": "REALLAP",
+   "url": "https://img.youtube.com/vi/u3yP5ySjmRg/maxresdefault.jpg",
+   "title": "REAL receiver beside a laptop: fluted front, light bar, black pads, cable at the rear",
+   "kind": "photo"
+  },
+  {"key": "REALREM", "url": "https://cdn.digitaldjtips.com/app/uploads/2025/01/24155633/phase.jpg", "title": "REAL remote on a record", "kind": "photo"},
+  {
+   "key": "REALREM3",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_5.jpg",
+   "title": "The same photo of the remote, larger, record made lighter",
+   "kind": "photo"
+  },
+  {
+   "key": "TOP",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+   "title": "Receiver with both remotes from straight above, 3,000 px (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "TOPB",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2025/01/Phase-Pro-DVS.jpg",
+   "title": "The same view in a news article (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "TOPD",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/69946ccf8d8e2c6e2d15a1de_Pro.avif",
+   "title": "The same view on black, maker's page (render)",
+   "kind": "photo"
+  },
+  {
+   "key": "SIDE",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_4.jpg",
+   "title": "Rear half of the left side, straight on, 3,000 px (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "OBL",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_2.jpg",
+   "title": "Receiver at an angle, left side in front (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "CLOSE",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_3.jpg",
+   "title": "Close view of rear band and dock A (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "SIDEV",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677c128a263a05c051a7588a_transparent-side.avif",
+   "title": "Left side from slightly above, light bar off (maker render, first picture of the maker's film)",
+   "kind": "photo"
+  },
+  {
+   "key": "CUT",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94bb4/69b9754f5b7aef048a8cd490_phase%20pro.jpg",
+   "title": "Newest maker render, March 2026: receiver without its black top, inside to be seen",
+   "kind": "photo"
+  },
+  {
+   "key": "FRONT",
+   "url": "https://cdn.shopify.com/s/files/1/0617/6374/8036/files/explore-hero-poster.jpg?v=1724666662",
+   "title": "Receiver from the front right with the fluted front panel (first picture of the maker's film, older CAD state)",
+   "kind": "photo"
+  },
+  {
+   "key": "PCB",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677ce44a84711c6affe9471c_front-PCB.webp",
+   "title": "Inside of the receiver from the front left, rear wall with the socket frame (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "SHEET8",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_8.jpg",
+   "title": "Sheet with four inside views, 3,000 px (maker render)",
+   "kind": "photo"
+  },
+  {"key": "DARK", "url": "https://djlifemag.com/wp-content/uploads/2025/02/phase-pro.jpg", "title": "Receiver from the left, lit (maker render)", "kind": "photo"},
+  {
+   "key": "R1A",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf875c12997faba0c3519_1A.webp",
+   "title": "Remote A, right long side and rear end (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "R1B",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf87534f614ce8ab56e89_1B.webp",
+   "title": "Remote B, left long side and rear end (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "RREC",
+   "url": "https://cdn.shopify.com/s/files/1/0617/6374/8036/files/preview_images/0ed08fb916eb454fbaca220f33d1101b.thumbnail.0000000000.jpg",
+   "title": "Remote on a record, 3,000 px (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "R8",
+   "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_7.jpg",
+   "title": "Eight remotes from straight above (maker render)",
+   "kind": "photo"
+  },
+  {"key": "R4", "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_6.jpg", "title": "Four remotes at an angle (maker render)", "kind": "photo"},
+  {
+   "key": "RIN",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677ce43c825827de2f7c4a93_battery-1.avif",
+   "title": "Two remotes without their metal case: fluted shell, battery, sensor ring (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "RING",
+   "url": "https://cdn.prod.website-files.com/66e15962b62121d8bade377d/670551153453d8ebe889c33a_sensor-rotate-poster.jpg",
+   "title": "Sensor ring of the hole, close (maker render)",
+   "kind": "photo"
+  },
+  {
+   "key": "RHOLE",
+   "url": "https://img.youtube.com/vi/9H5UCBQTP-E/maxresdefault.jpg",
+   "title": "Bevel of the hole with six windows, very close (maker film)",
+   "kind": "photo"
+  },
+  {
+   "key": "USBFOOT",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_USB.pretty/USB_B_OST_USB-B1HSxx_Horizontal.kicad_mod",
+   "title": "USB type B socket OST USB-B1HS: 12.1 mm wide (from the shared list of standard parts)",
+   "kind": "page"
+  }
+ ],
+ "gaps": [
+  "Not on sale: the newest source (maker's article, picture file of March 2026) says the hardware is final, the firmware is not, no date. No manual, drawing, FCC picture, spare part or used unit exists yet.",
+  "Real photos: 5 (two stills of the first look at NAMM 2025, one of a receiver beside a laptop, one of a remote in two versions). Looked at: phasedj.com with its articles and support, sonovente, bonedo, gearnews, digitaldjtips, djmag (403), engadget, djlifemag, virtualclubbinglife (refused), gear4music and muziker (refused), fullcompass and thomann (bot check), enginedj forum, djcity, rekordbox, the stills of three videos, used units with fetch.py used: none.",
+  "Height of the receiver: the shop says 24 mm, every picture says 20.8 (tolerance 0.5). Forced to 24 mm the angled renders miss by 4.7 px instead of 0.8. The maker gives no height. 24 is kept only as the published value.",
+  "Thickness of the remote: the shop says 8 mm; two maker renders, a third one on a record and the real photo say 6.9 to 7.1. A magnetic foot of about 1 mm under the remote, hidden on every picture, would explain it. Not seen, so not modelled.",
+  "Rear: no picture from outside. From inside (PCB) there is a frame 13.7 mm wide in the right half of the rear wall, taken as the USB socket (estimate), and a small metal fitting 6.8 x 5 mm with a black ring near X -15 whose use is unknown. It is not modelled.",
+  "Left: straight on only for the rear half (SIDE), the rest from above at an angle. Right: only at an angle (REAL, FRONT); taken as the mirror image of the left. Detail pictures: rear band and dock A (CLOSE), hole of the remote (RHOLE, RING).",
+  "Bottom: no picture. Screws, label, outline of the pads and the seam below the feet are missing.",
+  "Docks: always with remotes in them. Floor, contacts and the depth are missing; the depth is taken from the thickness of the remote.",
+  "Underside of the remote: no picture. Contacts, label and the hold on the record are missing.",
+  "One of the 71 image entries is only a link: the poster home-hero-animation-poster.webp of the maker answered 403 and was left alone, so it has no view and no text.",
+  "The CAD changed a little between the pictures. Used here: the state with a black pad under each foot, seen on OBL, on the film SIDEV and on the real photo REALLAP (cut along the desk 4.15, side strip up to 9.55, notch 6.7). SIDE and the newest render CUT show no pad and the metal down to the desk, with 3.6, 9.7 and 6.1 there and the same total on SIDE. The older film FRONT has a cut of 2.5. CUT gives a total height of 21.5, weaker than the others. A real unit should be measured there.",
+  "Front panel: flutes measured on the older film only; the real one (REALLAP) shows the same flutes, too small to count.",
+  "Inside: seen on maker renders (board, LEDs, batteries, screen module, sensor ring); not measured and not modelled.",
+  "What is in the box besides receiver and two remotes (cable, magnetic stickers) is not confirmed for the Pro, so no cable and no sticker is given. Those of the Phase Essential are in the packet mwm-phase."
+ ],
+ "units": [
+  {
+   "id": "receiver",
+   "name": "Receiver",
+   "pieces": ["sleeve", "housing", "base_plate", "front_panel", "light_bar_left", "light_bar_right", "pad_rear", "pad_front", "usb_socket"],
+   "x0": 0,
+   "y0": 0,
+   "w": 72.8,
+   "d": 110.0,
+   "h": 20.8
+  },
+  {
+   "id": "remote",
+   "name": "Remote (two)",
+   "pieces": ["remote_case", "remote_shell", "remote_glass", "remote_screen", "remote_ring"],
+   "x0": 5.54,
+   "y0": 25.98,
+   "w": 24.87,
+   "d": 66.04,
+   "h": 6.9
+  }
+ ]
+}

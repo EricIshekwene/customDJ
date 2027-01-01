@@ -1,0 +1,742 @@
+{
+ "schema_version": "1.2",
+ "id": "portablism-gear-sc1000mk3",
+ "generated": "2026-12-31",
+ "identity": {
+  "brand": "Portablism Gear",
+  "model": "SC1000MK3",
+  "maker": "ScratchLife GmbH / PortablismGear, Hannover, Germany",
+  "category": "standalone scratch instrument (other)",
+  "decks": 1,
+  "mixer_channels": 0,
+  "year_released": {"v": 2027.0, "c": "pub", "src": "PAGE", "how": "pre-order; shipping stated for the end of January 2027"},
+  "status": "announced",
+  "colours": ["matt black (measured here)", "transparent: same shapes, clear plates over a white translucent printed shell"]
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "h is above the top face; z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 131.0, "c": "pub", "src": "PAGE"},
+   "depth_mm": {"v": 198.0, "c": "pub", "src": "PAGE"},
+   "height_mm": {"v": 35.0, "c": "pub", "src": "PAGE", "how": "agrees with the top of the jog bolt, not with the fader cap"},
+   "weight_kg": null
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 131.0, "c": "pub", "src": "PAGE", "tol": 0.5, "how": "stated 198 x 131 x 35 mm; the scale of all photo numbers"},
+   "top_face_depth_mm": {
+    "v": 198.0,
+    "c": "photo",
+    "src": "B1+B2+B3+T1+T2+T3",
+    "tol": 0.2,
+    "how": "outside of the rear plate to the front edge; came out as 198.01 with only the width given; stated 198"
+   },
+   "top_face_above_desk_mm": {"v": 26.3, "c": "photo", "src": "B1+B2+T1+T3", "tol": 0.5, "how": "top face over the lowest edge of the bottom plate"},
+   "height_to_jog_bolt": {"v": 34.7, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.5, "how": "top of the bolt above the underside"},
+   "height_to_fader_cap": {"v": 43.3, "c": "photo", "src": "T1+T3+B1+B3", "tol": 1.0, "how": "top of the fader cap above the underside"}
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 12.1, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.2, "how": "both front corners"}},
+  "feet": {
+   "height_mm": 0,
+   "count": null,
+   "note": "no foot can be seen; a dark line of about 1 mm under the front edge on B1 is a shadow or very low feet; the underside is not shown"
+  },
+  "engine": {
+   "body_color": "#1c1c1e",
+   "face_color": "#1c1c1e",
+   "top_color": "#1b1a1b",
+   "legend_color": "#eceef2",
+   "top_roughness": 0.55,
+   "body_roughness": 0.7,
+   "top_metalness": 0.0,
+   "edge_round_mm": 0.2
+  }
+ },
+ "materials": [
+  {
+   "part": "top and bottom plate",
+   "material": "acrylic sheet (est), cut",
+   "finish": "matt black; clear and polished on the transparent unit",
+   "color": "#1b1a1b",
+   "src": "B1"
+  },
+  {"part": "shell", "material": "3D printed plastic (est PLA)", "finish": "matt, fine level layer lines on the walls", "color": "#1c1c1e", "src": "B1"},
+  {"part": "rear plate", "material": "clear acrylic (est)", "finish": "polished, white print on its inner face", "color": "#e9eef0", "src": "B2"},
+  {"part": "jog disc", "material": "plastic or anodised metal, not stated", "finish": "gloss, plain", "color": "#0f0f10", "src": "B3"},
+  {"part": "fader cap", "material": "plastic with gold chrome (est)", "finish": "mirror gold", "color": "#c98a2e", "src": "CAPGOLD"}
+ ],
+ "specs": {
+  "power": "USB-C, 5 V / 2 A; no battery",
+  "display": "1.5\" OLED with live waveform, 1.5 s window",
+  "jog": "touch sensitive, magnetic 14-bit sensor, 16,384 positions per turn",
+  "fader": "mini innoFADER ULTRA LITE",
+  "audio": "WAV, MP3, AIFF; 48 kHz 16 bit; pitch +-100 %",
+  "weight_kg": null,
+  "in_the_box": "unit and USB stick"
+ },
+ "io": [
+  {"panel": "rear", "what": "USB-C, power", "count": 1},
+  {"panel": "rear", "what": "3.5 mm stereo jack, line / headphones", "count": 1},
+  {"panel": "rear", "what": "USB-A for a stick or a hub", "count": 1}
+ ],
+ "top_panel": {
+  "size_mm": [131.0, 198.0],
+  "controls": [
+   {
+    "id": "jog",
+    "part": "jog_disc",
+    "section": "deck",
+    "surface": "top",
+    "type": "jog_wheel",
+    "name": "Jog disc, touch sensitive",
+    "x": 65.39,
+    "y": 66.62,
+    "dia": 120.5,
+    "h": 7.2,
+    "top_dia": 120.5,
+    "hub_dia": 13.0,
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "note": "turns without end, touch sensitive"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.2, "h": 0.3}},
+    "src": "B1+B2+B3+T1+T3"
+   },
+   {
+    "id": "cue_1",
+    "part": "cue_button",
+    "section": "cues",
+    "surface": "top",
+    "type": "button",
+    "name": "Cue 1",
+    "x": 16.8,
+    "y": 122.1,
+    "w": 9.75,
+    "d": 9.75,
+    "h": 4.4,
+    "style": "unlit",
+    "cap_color": "#303033",
+    "label": "CUE 1",
+    "h_seat": 0,
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.2, "h": 0.4}},
+    "src": "B3+T3+T1+B1"
+   },
+   {
+    "id": "cue_2",
+    "part": "cue_button",
+    "section": "cues",
+    "surface": "top",
+    "type": "button",
+    "name": "Cue 2",
+    "x": 17.1,
+    "y": 10.8,
+    "w": 9.75,
+    "d": 9.75,
+    "h": 4.4,
+    "style": "unlit",
+    "cap_color": "#303033",
+    "label": "CUE 2",
+    "h_seat": 0,
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.2, "h": 0.4}},
+    "src": "B3+T3+T1+B1"
+   },
+   {
+    "id": "cue_3",
+    "part": "cue_button",
+    "section": "cues",
+    "surface": "top",
+    "type": "button",
+    "name": "Cue 3",
+    "x": 113.9,
+    "y": 10.9,
+    "w": 9.75,
+    "d": 9.75,
+    "h": 4.4,
+    "style": "unlit",
+    "cap_color": "#303033",
+    "label": "CUE 3",
+    "h_seat": 0,
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.2, "h": 0.4}},
+    "src": "B3+T3+T1+B1"
+   },
+   {
+    "id": "cue_4",
+    "part": "cue_button",
+    "section": "cues",
+    "surface": "top",
+    "type": "button",
+    "name": "Cue 4",
+    "x": 114.2,
+    "y": 122.0,
+    "w": 9.75,
+    "d": 9.75,
+    "h": 4.4,
+    "style": "unlit",
+    "cap_color": "#303033",
+    "label": "CUE 4",
+    "h_seat": 0,
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.2, "h": 0.4}},
+    "src": "B3+T3+T1+B1"
+   },
+   {
+    "id": "display",
+    "part": "oled_glass",
+    "section": "display",
+    "surface": "top",
+    "type": "display",
+    "name": "1.5\" OLED: waveform, tempo, pitch, time",
+    "x": 65.6,
+    "y": 141.4,
+    "w": 33.0,
+    "d": 32.8,
+    "h": 1.4,
+    "style": "oled",
+    "accent": "#8fb4f5",
+    "screen": {"w": 26.86, "d": 26.86},
+    "z_base": 21.88,
+    "h_seat": -4.42,
+    "conf": {"pos": "photo", "size": "drw", "h": "est", "tol_mm": {"pos": 0.3, "size": 0.2, "h": 0.4}},
+    "src": "B3+B1"
+   },
+   {
+    "id": "crossfader",
+    "part": "fader_cap",
+    "section": "fader",
+    "surface": "top",
+    "type": "crossfader",
+    "name": "Crossfader",
+    "x": 86.7,
+    "y": 182.9,
+    "cap": {"w": 11.9, "d": 21.2, "h": 17.0, "color": "#c98a2e", "line": true, "line_color": "#17120c"},
+    "slot": {"x0": 37.7, "x1": 93.5, "y": 183.5, "w": 4.0},
+    "motion": {"kind": "slide", "axis": "x", "travel_mm": 43.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.4, "size": 0.4, "h": 0.8}},
+    "src": "B3"
+   }
+  ],
+  "panels_and_prints": [
+   {
+    "kind": "printed_text",
+    "text": "CUE 1",
+    "rect": [11.95, 130.33, 21.25, 133.77],
+    "size_mm": 3.44,
+    "text_size": 4.8,
+    "src": "B3+B1+T3",
+    "level": 0.05,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "CUE 2",
+    "rect": [12.25, 18.63, 21.55, 22.07],
+    "size_mm": 3.44,
+    "text_size": 4.8,
+    "src": "B3+B1+T3",
+    "level": 0.05,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "partly under the jog disc as seen from above"
+   },
+   {
+    "kind": "printed_text",
+    "text": "CUE 3",
+    "rect": [108.85, 18.58, 118.15, 22.02],
+    "size_mm": 3.44,
+    "text_size": 4.8,
+    "src": "B3+B1+T3",
+    "level": 0.05,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "partly under the jog disc as seen from above"
+   },
+   {
+    "kind": "printed_text",
+    "text": "CUE 4",
+    "rect": [109.0, 130.23, 118.3, 133.67],
+    "size_mm": 3.44,
+    "text_size": 4.8,
+    "src": "B3+B1+T3",
+    "level": 0.05,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "SC1000MK3",
+    "rect": [56.7, 159.1, 74.15, 161.4],
+    "size_mm": 2.3,
+    "text_size": 3.21,
+    "src": "B3+T3+B1",
+    "color": "#eceef2",
+    "font": "bold round sans serif capitals (Montserrat kind)",
+    "level": 1.5,
+    "note": "on the clear display cover"
+   }
+  ]
+ },
+ "front_panel": {
+  "controls": [
+   {
+    "id": "front.start_stop_left",
+    "part": "front_button",
+    "section": "front",
+    "surface": "front",
+    "type": "button",
+    "name": "Start / stop, left (sample or beat, not marked)",
+    "x": 17.4,
+    "z": 12.6,
+    "w": 9.75,
+    "hgt": 9.75,
+    "protrude": 2.3,
+    "style": "unlit",
+    "cap_color": "#303033",
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.5, "size": 0.4, "h": 0.6}},
+    "src": "T1+T3+B1+B3"
+   },
+   {
+    "id": "front.start_stop_right",
+    "part": "front_button",
+    "section": "front",
+    "surface": "front",
+    "type": "button",
+    "name": "Start / stop, right (sample or beat, not marked)",
+    "x": 113.7,
+    "z": 12.6,
+    "w": 9.75,
+    "hgt": 9.75,
+    "protrude": 2.3,
+    "style": "unlit",
+    "cap_color": "#303033",
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.5, "size": 0.4, "h": 0.6}},
+    "src": "T1+T3+B1"
+   }
+  ],
+  "prints": []
+ },
+ "rear_panel": {
+  "controls": [
+   {
+    "id": "rear.power_in",
+    "part": "usb_c",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "Power in, USB-C 5 V / 2 A",
+    "x": 109.8,
+    "z": 9.1,
+    "x_rear_view": 21.2,
+    "w": 8.94,
+    "hgt": 3.16,
+    "protrude": -3.0,
+    "style": "usb_c",
+    "label": "POWER",
+    "conf": {"pos": "photo", "size": "3p", "h": "est", "tol_mm": {"pos": 0.3, "size": 0.1, "h": 1.5}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.power",
+    "part": "power_button",
+    "section": "rear",
+    "surface": "rear",
+    "type": "button",
+    "name": "Power button",
+    "x": 94.7,
+    "z": 13.8,
+    "x_rear_view": 36.3,
+    "dia": 8.8,
+    "protrude": 4.2,
+    "style": "round",
+    "cap_color": "#0e0e10",
+    "profile_rz": [[0, -5.0], [4.4, -5.0], [4.4, 4.05], [4.25, 4.2], [0, 4.2]],
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 2.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.25, "h": 0.6}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.audio",
+    "part": "jack_35",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "Audio out, 3.5 mm stereo",
+    "x": 81.4,
+    "z": 10.6,
+    "x_rear_view": 49.6,
+    "dia": 5.0,
+    "protrude": 1.6,
+    "style": "jack_3_5",
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.4, "h": 0.6}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.usb",
+    "part": "usb_a",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "USB-A for a stick or a hub",
+    "x": 69.5,
+    "z": 14.4,
+    "x_rear_view": 61.5,
+    "w": 5.72,
+    "hgt": 13.1,
+    "protrude": 0.0,
+    "style": "usb_a",
+    "conf": {"pos": "photo", "size": "3p", "h": "est", "tol_mm": {"pos": 0.3, "size": 0.3, "h": 1.0}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.beat_vol",
+    "part": "volume_knob",
+    "section": "rear",
+    "surface": "rear",
+    "type": "knob",
+    "name": "Beat volume",
+    "x": 45.0,
+    "z": 16.9,
+    "x_rear_view": 86.0,
+    "dia": 5.9,
+    "protrude": 5.5,
+    "style": "pointer",
+    "cap_color": "#1a1a1c",
+    "body_color": "#0e0e10",
+    "label": "BEAT VOL",
+    "motion": {"kind": "rotate", "axis": "y", "range_deg": 300.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.25, "h": 0.4}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.sample_vol",
+    "part": "volume_knob",
+    "section": "rear",
+    "surface": "rear",
+    "type": "knob",
+    "name": "Sample volume",
+    "x": 30.3,
+    "z": 16.9,
+    "x_rear_view": 100.7,
+    "dia": 5.9,
+    "protrude": 5.5,
+    "style": "pointer",
+    "cap_color": "#1a1a1c",
+    "body_color": "#0e0e10",
+    "label": "SAMPLE VOL",
+    "motion": {"kind": "rotate", "axis": "y", "range_deg": 300.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.3, "size": 0.25, "h": 0.4}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.beat_sw_upper",
+    "part": "switch_key",
+    "section": "rear",
+    "surface": "rear",
+    "type": "button",
+    "name": "Beat switch, upper key (next or previous)",
+    "x": 57.2,
+    "z": 15.2,
+    "x_rear_view": 73.8,
+    "dia": 2.7,
+    "protrude": 2.0,
+    "style": "round",
+    "cap_color": "#1b1b1d",
+    "profile_rz": [[0, -2.4], [1.35, -2.4], [1.35, 1.8], [1.15, 2.0], [0, 2.0]],
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.4, "size": 0.25, "h": 0.7}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.beat_sw_lower",
+    "part": "switch_key",
+    "section": "rear",
+    "surface": "rear",
+    "type": "button",
+    "name": "Beat switch, lower key (next or previous)",
+    "x": 57.2,
+    "z": 11.2,
+    "x_rear_view": 73.8,
+    "dia": 2.7,
+    "protrude": 2.0,
+    "style": "round",
+    "cap_color": "#1b1b1d",
+    "label": "BEAT SW",
+    "profile_rz": [[0, -2.4], [1.35, -2.4], [1.35, 1.8], [1.15, 2.0], [0, 2.0]],
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.4, "size": 0.25, "h": 0.7}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.sample_sw_upper",
+    "part": "switch_key",
+    "section": "rear",
+    "surface": "rear",
+    "type": "button",
+    "name": "Sample switch, upper key (next or previous)",
+    "x": 19.3,
+    "z": 15.2,
+    "x_rear_view": 111.7,
+    "dia": 2.7,
+    "protrude": 2.0,
+    "style": "round",
+    "cap_color": "#1b1b1d",
+    "profile_rz": [[0, -2.4], [1.35, -2.4], [1.35, 1.8], [1.15, 2.0], [0, 2.0]],
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.4, "size": 0.25, "h": 0.7}},
+    "src": "B2+T2"
+   },
+   {
+    "id": "rear.sample_sw_lower",
+    "part": "switch_key",
+    "section": "rear",
+    "surface": "rear",
+    "type": "button",
+    "name": "Sample switch, lower key (next or previous)",
+    "x": 19.3,
+    "z": 11.2,
+    "x_rear_view": 111.7,
+    "dia": 2.7,
+    "protrude": 2.0,
+    "style": "round",
+    "cap_color": "#1b1b1d",
+    "label": "SAMPLE SW",
+    "profile_rz": [[0, -2.4], [1.35, -2.4], [1.35, 1.8], [1.15, 2.0], [0, 2.0]],
+    "motion": {"kind": "press", "axis": "y", "travel_mm": 0.3},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.4, "size": 0.25, "h": 0.7}},
+    "src": "B2+T2"
+   }
+  ],
+  "prints": [
+   {
+    "kind": "printed_text",
+    "text": "SC1000MK3",
+    "rect": [99.0, 21.05, 119.5, 24.6],
+    "size_mm": 3.55,
+    "text_size": 4.96,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "DIGITAL SCRATCH INSTRUMENT",
+    "rect": [89.65, 18.15, 119.5, 20.65],
+    "size_mm": 2.5,
+    "text_size": 3.49,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "POWER",
+    "rect": [106.2, 1.5, 114.35, 3.9],
+    "size_mm": 2.4,
+    "text_size": 3.35,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "BEAT SW",
+    "rect": [51.5, 1.2, 61.35, 3.65],
+    "size_mm": 2.45,
+    "text_size": 3.42,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "SAMPLE SW",
+    "rect": [12.0, 0.7, 24.4, 3.4],
+    "size_mm": 2.7,
+    "text_size": 3.77,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "BEAT VOL",
+    "rect": [40.2, 8.8, 50.4, 11.4],
+    "size_mm": 2.6,
+    "text_size": 3.63,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   },
+   {
+    "kind": "printed_text",
+    "text": "SAMPLE VOL",
+    "rect": [23.95, 8.75, 37.2, 11.35],
+    "size_mm": 2.6,
+    "text_size": 3.63,
+    "src": "B2+T2",
+    "level": -1.98,
+    "color": "#eceef2",
+    "font": "heavy narrow sans serif capitals (Impact kind)",
+    "note": "on the INNER face of the clear plate, true place (+-0.6). Seen from above behind (B2) refraction lifts it by 1.6. Give the plate n = 1.49; a draft that draws the plate without refraction shows the words 3 mm too high from that angle (level -0.67 would look right there)"
+   }
+  ]
+ },
+ "checks": [
+  {"what": "depth over the rear plate, with only the width given", "measured": 198.01, "published": 198.0, "off_pct": 0.01, "ok": true, "src": "PAGE"},
+  {"what": "underside to the top of the jog bolt", "measured": 34.7, "published": 35.0, "off_pct": -0.86, "ok": true, "src": "PAGE"},
+  {
+   "what": "display screws, pitch across (39.6 was read off the pixels of the board drawing, it is not printed there)",
+   "measured": 39.95,
+   "published": 39.6,
+   "off_pct": 0.88,
+   "ok": true,
+   "src": "OLEDSIZE"
+  },
+  {
+   "what": "display screws, pitch front to back (31.9 read off the board drawing in the same way)",
+   "measured": 32.4,
+   "published": 31.9,
+   "off_pct": 1.57,
+   "ok": true,
+   "src": "OLEDSIZE"
+  }
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "B1",
+   "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+   "title": "Maker's shop: real photo, matt black MK3 over the front right corner, 1500 px",
+   "kind": "photo"
+  },
+  {
+   "key": "B2",
+   "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+   "title": "Maker's shop: real photo, matt black MK3, rear panel from above behind, 1500 px",
+   "kind": "photo"
+  },
+  {
+   "key": "B3",
+   "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+   "title": "Maker's shop: real photo, matt black MK3 nearly from above, display lit, 1500 px",
+   "kind": "photo"
+  },
+  {
+   "key": "T1",
+   "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+   "title": "Maker's shop: real photo, transparent MK3 over the front corner, 1500 px",
+   "kind": "photo"
+  },
+  {
+   "key": "T2",
+   "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+   "title": "Maker's shop: real photo, transparent MK3, rear panel from above behind, 1500 px",
+   "kind": "photo"
+  },
+  {
+   "key": "T3",
+   "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+   "title": "Maker's shop: real photo, transparent MK3 from high in front, 1500 px",
+   "kind": "photo"
+  },
+  {"key": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "title": "Maker's product page: size, functions, sockets, colours", "kind": "page"},
+  {
+   "key": "CAPGOLD",
+   "url": "https://www.portablismgear.com/cdn/shop/files/gold_chroma_cap_1_1_e1841aea-8b32-462e-b565-e603521708dc.jpg",
+   "title": "Maker's shop: gold chrome fader cap on its own",
+   "kind": "photo"
+  },
+  {
+   "key": "CAPMK2",
+   "url": "https://www.portablismgear.com/cdn/shop/files/chrome_caps_2_1.jpg",
+   "title": "Maker's shop: Chrome Fader Cap MK2 with inlaid line",
+   "kind": "photo"
+  },
+  {
+   "key": "INNO",
+   "url": "https://www.portablismgear.com/cdn/shop/files/innofader_sc1000.jpg",
+   "title": "Maker's shop: mini Innofader for SC1000 and SC500",
+   "kind": "photo"
+  },
+  {
+   "key": "INNOU",
+   "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/75693412/products/811704919/5550400660.jpg",
+   "title": "Fader maker's shop: mini Innofader Ultra Lite on its own",
+   "kind": "photo"
+  },
+  {
+   "key": "OLEDSIZE",
+   "url": "https://www.waveshare.com/img/devkit/LCD/1.5inch-OLED-Module/1.5inch-OLED-Module-details-size.jpg",
+   "title": "Waveshare: dimension drawing of the 1.5inch OLED Module",
+   "kind": "drawing"
+  },
+  {
+   "key": "OLEDPIC",
+   "url": "https://www.waveshare.com/media/catalog/product/1/_/1.5inch-oled-module-1_4.jpg",
+   "title": "Waveshare: 1.5inch OLED Module, front",
+   "kind": "photo"
+  },
+  {
+   "key": "OLEDPIC2",
+   "url": "https://www.waveshare.com/media/catalog/product/1/_/1.5inch-oled-module-2_4.jpg",
+   "title": "Waveshare: 1.5inch OLED Module, other side",
+   "kind": "photo"
+  },
+  {"key": "OLEDPAGE", "url": "https://www.waveshare.com/1.5inch-oled-module.htm", "title": "Waveshare: page of the 1.5inch OLED Module", "kind": "page"},
+  {
+   "key": "BEARING",
+   "url": "https://www.portablismgear.com/cdn/shop/files/bearing_kit.jpg",
+   "title": "Maker's shop: jog bearing kit of the OLDER SC1000 / MK2 (not the MK3)",
+   "kind": "photo"
+  },
+  {
+   "key": "MK2TOP",
+   "url": "https://www.portablismgear.com/cdn/shop/files/sc1000_m2_se_neon_4.jpg",
+   "title": "Maker's shop: OLDER SC1000MK2 SE from above (not the MK3)",
+   "kind": "photo"
+  }
+ ],
+ "gaps": [
+  "Only six real photos of the MK3 exist so far (maker's shop, pre-order; two pre-series units). The unit that ships at the end of January 2027 may differ: check again when shops and owners show it.",
+  "bottom: no picture. Feet, screws, label, vents and the colour of the underside are unknown; the bottom plate is known only by its edge.",
+  "left and right: no straight picture of an end. Heights were measured on the angled photos with solved cameras; the walls look plain.",
+  "inside: no picture of an opened unit; what is said comes from looking through the clear plate of the transparent unit. Wiring, main board, second red board, bearing and sensor are not measured.",
+  "No straight-on picture exists, so the usual flat check was not possible; the layout was checked on all six angled photos with their solved cameras instead. No drawing, no manual, no parts list and no weight was found.",
+  "Under the 3.5 mm jack stands a short white word (about x 79.8 to 84.2); the bush hides it, so it is not in the prints.",
+  "The black unit of the photos has no screw in the lower left hole of the rear plate; the transparent one has all four.",
+  "Which start/stop button is SAMPLE and which is BEAT, and which switch key is next or previous, is not marked and not stated.",
+  "One more maker picture (black and transparent side by side) was altered by an image generator (garbled words on display and board) and was not used.",
+  "No foot piece is given, because no foot can be seen. Estimates: bearing post under the disc, depth of the fader body, tact switches, pillars, depth of display and USB-C behind the surface, front end of the main board, rib count of the volume knobs.",
+  "Plate thickness reads 2.5 on the clear unit and 3.3 on the black one; disc thickness 0.6 to 1.0. A calliper would settle both.",
+  "Older versions: the maker's MK2 (stated 160 x 130 x 28 mm, 120 mm jog) and the first SC1000 were looked at to understand pieces; none of their sizes is given as a size of the MK3.",
+  "looked for pictures on: the maker's shop, WebSearch, the kit's search over shops, magazines and used gear (SC1000MK3, SC1000 MK2, SC1000, SC500), used listings (none). Thomann showed a bot check and the open-source SC1000 project page refused this machine: both left alone."
+ ]
+}

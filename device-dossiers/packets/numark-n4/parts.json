@@ -1,0 +1,2120 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-n4",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_shell",
+   "name": "Upper shell with sloping ends",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 571.5, "c": "pub", "src": "SPEC", "tol": 0.5, "how": "22.5 in"},
+    "d": {"v": 298.4, "c": "drw", "src": "TR", "tol": 0.5, "how": "case without sockets, jacks and knobs"},
+    "h": {"v": 26.1, "c": "drw", "src": "RV", "tol": 0.4, "how": "top face above the desk, rear and front elevation - 31.1"}
+   },
+   "dims": {
+    "joint_z": {"v": 31.1, "c": "drw", "src": "RV", "tol": 0.4, "how": "joint above the desk"},
+    "end_break_z": {"v": 47.1, "c": "drw", "src": "RV", "tol": 0.4, "how": "end wall below, slope above"},
+    "end_slope_run": {"v": 22.2, "c": "drw", "src": "RV", "tol": 0.5, "how": "end wall to the flat top"},
+    "panel_notch_x0": {"v": 22.0, "c": "drw", "src": "RV", "tol": 0.5, "how": "ends of the front and rear panel; the edge leans by 1 mm"},
+    "panel_notch_top_z": {"v": 43.4, "c": "drw", "src": "RV", "tol": 0.4, "how": "upper edge of both panels"},
+    "front_slope_z": {"v": 48.3, "c": "drw", "src": "RV", "tol": 0.5, "how": "edge between the slope and the wall"},
+    "front_slope_run": {"v": 3.6, "c": "photo", "src": "FLAT", "tol": 1.0, "how": "narrow bright strip at the front edge against the whole rim of 8.4"},
+    "pocket_w": {"v": 527.1, "c": "drw", "src": "TR", "tol": 0.4, "how": "black sheet, x 22.2 to 549.3"},
+    "pocket_d": {"v": 282.0, "c": "drw", "src": "TR", "tol": 0.6, "how": "black sheet, y 8.05 to 290"},
+    "pocket_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "thin sheet let in level with the rim"},
+    "recess_y0": {"v": 69.6, "c": "drw", "src": "TR", "tol": 0.4, "how": "grip, rear end of its slope"},
+    "recess_y1": {"v": 228.8, "c": "drw", "src": "TR", "tol": 0.4, "how": "grip, front end of its slope"},
+    "recess_floor_y0": {"v": 79.6, "c": "drw", "src": "TR", "tol": 0.4, "how": "flat part"},
+    "recess_floor_y1": {"v": 218.9, "c": "drw", "src": "TR", "tol": 0.4, "how": "flat part"},
+    "recess_depth": {"v": 6.4, "c": "drw", "src": "TR", "tol": 0.4, "how": "x 565.1"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the lowest level of the case, 2.5 above the desk",
+    "c": "drw",
+    "src": "RV+TR",
+    "tol": 0.6,
+    "solids": [
+     {
+      "pts": [
+       [-285.75, 28.6], [-284.9, 44.6], [-280.75, 49.2], [-277.35, 51.0], [-270.75, 53.7], [-266.45, 54.5], [-263.55, 54.7], [263.55, 54.7], [266.45, 54.5], [270.75, 53.7],
+       [277.35, 51.0], [280.75, 49.2], [284.9, 44.6], [285.75, 28.6]
+      ],
+      "d": 298.4,
+      "within": [
+       {
+        "xy": [
+         [264.75, -149.2], [268.4, -148.94], [271.93, -148.16], [275.25, -146.9], [278.25, -145.18], [280.84, -143.06], [282.94, -140.6], [284.48, -137.88],
+         [285.43, -134.99], [285.75, -132.0], [285.75, -79.6], [279.3, -69.6], [279.3, 69.7], [285.75, 79.6], [285.75, 132.0], [285.43, 134.99], [284.48, 137.88],
+         [282.94, 140.6], [280.84, 143.06], [278.25, 145.18], [275.25, 146.9], [271.93, 148.16], [268.4, 148.94], [264.75, 149.2], [-264.75, 149.2], [-268.4, 148.94],
+         [-271.93, 148.16], [-275.25, 146.9], [-278.25, 145.18], [-280.84, 143.06], [-282.94, 140.6], [-284.48, 137.88], [-285.43, 134.99], [-285.75, 132.0], [-285.75, 79.6],
+         [-279.3, 69.7], [-279.3, -69.6], [-285.75, -79.6], [-285.75, -132.0], [-285.43, -134.99], [-284.48, -137.88], [-282.94, -140.6], [-280.84, -143.06],
+         [-278.25, -145.18], [-275.25, -146.9], [-271.93, -148.16], [-268.4, -148.94], [-264.75, -149.2]
+        ],
+        "h": 70,
+        "at": [0, 0, -2]
+       },
+       {"side": [[-149.2, 27.6], [-148.9, 45.8], [-145.6, 54.3], [-144.6, 54.7], [144.6, 54.7], [145.6, 54.3], [148.9, 45.8], [149.2, 27.6]], "w": 600}
+      ]
+     },
+     {"box": [526.6, 40, 13.3], "at": [0, -149.2, 27.6], "cut": true},
+     {"box": [526.6, 40, 13.3], "at": [0, 149.2, 27.6], "cut": true},
+     {"box": [527.1, 282.0, 10], "r": 5.0, "at": [0, -0.2, 53.7], "cut": true},
+     {"box": [520, 262, 24.3], "r": 4, "at": [0, 0, 28.2], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#c3c5c7",
+   "finish": "satin silver metallic paint",
+   "detail": [
+    "Each end wall slopes over 22 mm to the flat top; front and rear edges only have a narrow slope.",
+    "Both end walls are set back 6.4 mm between y 80 and 219 as a grip, with slanting ends.",
+    "The front and rear panel belong to the lower shell and reach up into a notch of the upper shell.",
+    "Big maker lettering on the grip of the right end wall: leave blank."
+   ],
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "outline of the ends, joint lines",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan, grip and corners",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "front right corner and right end",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "front edge close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "rim from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Front outline pulled along the depth, cut to the plan outline with its grips.", "Slope the front and rear edge.", "Sink the pocket for the black sheet."],
+   "unknown": ["wall thickness", "left end wall: taken as the mirror image of the right one"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "lower_shell",
+   "name": "Lower shell with front and rear panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 571.5, "c": "pub", "src": "SPEC", "tol": 0.5, "how": "22.5 in"},
+    "d": {"v": 298.4, "c": "drw", "src": "TR", "tol": 0.5, "how": "case without sockets, jacks and knobs"},
+    "h": {"v": 40.7, "c": "drw", "src": "RV", "tol": 0.4, "how": "2.5 to 43.2 above the desk"}
+   },
+   "dims": {
+    "panel_x0": {"v": 22.8, "c": "drw", "src": "RV", "tol": 0.5, "how": "panel at its upper edge"},
+    "panel_x1": {"v": 548.7, "c": "drw", "src": "RV", "tol": 0.5, "how": "panel at its upper edge"},
+    "panel_top_z": {"v": 43.2, "c": "drw", "src": "RV", "tol": 0.4, "how": "upper edge of both panels"},
+    "panel_low_z": {"v": 11.1, "c": "drw", "src": "RV", "tol": 0.5, "how": "fold between panel and lower strip"},
+    "end_slope_run": {"v": 21.5, "c": "drw", "src": "FV", "tol": 0.6, "how": "lower edge of the ends"},
+    "low_strip_run": {"v": 6.5, "c": "photo", "src": "TANGLE", "tol": 1.5, "how": "the strip below the panels leans in: only a 3 px dark line shows on the solved picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the lowest level of the case, 2.5 above the desk",
+    "c": "drw",
+    "src": "RV+TR+TANGLE",
+    "tol": 1.0,
+    "solids": [
+     {
+      "pts": [
+       [-264.25, 0.0], [-268.15, 0.3], [-275.75, 2.6], [-279.55, 4.7], [-280.75, 5.5], [-284.75, 9.8], [-285.75, 28.6], [285.75, 28.6], [284.75, 9.8], [280.75, 5.5],
+       [279.55, 4.7], [275.75, 2.6], [268.15, 0.3], [264.25, 0.0]
+      ],
+      "d": 298.4,
+      "within": [
+       {
+        "xy": [
+         [264.75, -149.2], [268.4, -148.94], [271.93, -148.16], [275.25, -146.9], [278.25, -145.18], [280.84, -143.06], [282.94, -140.6], [284.48, -137.88],
+         [285.43, -134.99], [285.75, -132.0], [285.75, -79.6], [279.3, -69.6], [279.3, 69.7], [285.75, 79.6], [285.75, 132.0], [285.43, 134.99], [284.48, 137.88],
+         [282.94, 140.6], [280.84, 143.06], [278.25, 145.18], [275.25, 146.9], [271.93, 148.16], [268.4, 148.94], [264.75, 149.2], [-264.75, 149.2], [-268.4, 148.94],
+         [-271.93, 148.16], [-275.25, 146.9], [-278.25, 145.18], [-280.84, 143.06], [-282.94, 140.6], [-284.48, 137.88], [-285.43, 134.99], [-285.75, 132.0], [-285.75, 79.6],
+         [-279.3, 69.7], [-279.3, -69.6], [-285.75, -79.6], [-285.75, -132.0], [-285.43, -134.99], [-284.48, -137.88], [-282.94, -140.6], [-280.84, -143.06],
+         [-278.25, -145.18], [-275.25, -146.9], [-271.93, -148.16], [-268.4, -148.94], [-264.75, -149.2]
+        ],
+        "h": 70,
+        "at": [0, 0, -2]
+       },
+       {"side": [[-142.7, 0], [-148.6, 8.6], [-149.2, 28.6], [-149.2, 40.7], [149.2, 40.7], [149.2, 28.6], [148.6, 8.6], [142.7, 0]], "w": 600}
+      ]
+     },
+     {"pts": [[-79.2, -2], [-69.6, -0.5], [-25.2, 25.1], [25.3, 25.1], [69.7, -0.5], [79.6, -2]], "d": 60, "turn": 90, "at": [290.75, 0, 0], "cut": true},
+     {"pts": [[-79.2, -2], [-69.6, -0.5], [-25.2, 25.1], [25.3, 25.1], [69.7, -0.5], [79.6, -2]], "d": 60, "turn": 90, "at": [-290.75, 0, 0], "cut": true},
+     {"pts": [[-264.1, 28.4], [-262.95, 40.7], [262.95, 40.7], [264.1, 28.4]], "d": 2.5, "at": [0, -147.95, 0]},
+     {"pts": [[-264.1, 28.4], [-262.95, 40.7], [262.95, 40.7], [264.1, 28.4]], "d": 2.5, "at": [0, 147.95, 0]}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#b9bbbd",
+   "finish": "satin silver metallic paint, a little darker than the upper shell",
+   "detail": [
+    "Below the grips the lower shell is cut away on a slant so that fingers fit under the case; seen on the rear half of the right end (TANGLE, ANGLE), the front half is taken as its mirror image.",
+    "Maker lettering on the front right and with the model name on the rear: leave blank."
+   ],
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "rear elevation",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "FV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "front elevation",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 5
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "right end with the slanting cut",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.numark.com/images/product_large/n4_angle_vdj_lg_02.jpg",
+     "shows": "the same on the other print",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {"source": "REAR", "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg", "shows": "rear panel", "found_on": "https://www.numark.com/product/n4"}
+   ],
+   "build": ["Mirror-image outline below the joint.", "Cut the slants below the grips.", "Raise both panels to 43.2 mm."],
+   "unknown": ["the whole underside: no picture was found"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "top_sheet",
+   "name": "Top sheet, gloss black, one piece",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 527.1, "c": "drw", "src": "TR", "tol": 0.4, "how": "x 22.2 to 549.3"},
+    "d": {"v": 282.0, "c": "drw", "src": "TR", "tol": 0.6, "how": "y 8.05 to 290"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "usual sheet"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "drw", "src": "TR", "tol": 0.6, "how": "sheet corners"},
+    "gap_w": {"v": 0.4, "c": "photo", "src": "TANGLE", "tol": 0.2, "how": "fine line round the sheet"}
+   },
+   "look": {"type": "plate"},
+   "material": "printed sheet (est)",
+   "colour": "#0a0a0b",
+   "finish": "mirror gloss black with white print",
+   "detail": [
+    "A grey paper-thin overlay for Serato DJ Intro came with later units; it covers x 74 to 498, y 9 to 90 and repeats the texts with other names. Model the bare black print."
+   ],
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {"source": "TOPV", "url": "https://www.numark.com/images/product_large/n4_top_vdj_lg_02.jpg", "shows": "black print", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9cf78ca8-27ed-46f3-96c4-258ef417f996?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit without overlay",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478924028-numark-n4-dj-controller-bijna-niet-gebruikt"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "overlay in place",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "gloss and frames close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    }
+   ],
+   "build": ["Flat sheet, one opening for every control, see assembly.json."],
+   "unknown": ["material and thickness"],
+   "used_for": ["top"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 24.5, "c": "drw", "src": "FV", "tol": 0.5, "how": "front elevation"},
+    "d": {"v": 24.5, "c": "est", "src": null, "tol": 4, "how": "taken as wide as it is drawn from the front; round or square is not known"},
+    "h": {"v": 2.5, "c": "drw", "src": "FV", "tol": 0.3, "how": "pads under the case"}
+   },
+   "dims": {"corner_r": {"v": 3.0, "c": "est", "src": null, "tol": 2, "how": "not visible"}},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101010",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "FV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "pads seen from the front",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 5
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "the same two places from behind",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Low pad under each corner."],
+   "unknown": ["shape seen from below", "distance to the front and rear edge"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob with a raised pointer rib",
+   "kind": "knob",
+   "count": 20,
+   "size": {
+    "dia": {"v": 12.9, "c": "drw", "src": "RV", "tol": 0.3, "how": "widest, at the foot"},
+    "h": {"v": 16.3, "c": "photo", "src": "TANGLE+ANGLE+FANGLE+REAR", "tol": 0.5, "how": "eight caps on three solved pictures 15.8, rear picture 16.0; the drawing has 17.1"}
+   },
+   "dims": {
+    "dia_at_14_5": {"v": 10.4, "c": "drw", "src": "RV", "tol": 0.3, "how": "upper edge of the side"},
+    "top_flat_dia": {"v": 8.4, "c": "drw", "src": "RV", "tol": 0.4, "how": "inside the chamfer"},
+    "slot_count": {"v": 8.0, "c": "drw", "src": "TM", "tol": 0, "how": "slots counted from above, one every 45 degrees"},
+    "slot_w": {"v": 1.0, "c": "photo", "src": "TANGLE", "tol": 0.3, "how": "dark notches in the upper edge"},
+    "gap": {"v": 0.2, "c": "drw", "src": "RV", "tol": 0.2, "how": "under the knob"},
+    "fin_w": {"v": 0.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "raised rib from the middle to the edge"},
+    "fin_len": {"v": 5.0, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "from the middle to just past the edge"},
+    "fin_h": {"v": 0.6, "c": "drw", "src": "RV", "tol": 0.3, "how": "above the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "RV",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.45, 0.2], [6.2, 2.9], [5.2, 14.5], [4.2, 15.7], [2.5, 15.95], [0, 16.0]]},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [5.589, 2.315, 5.0], "axis": [-0.089, -0.037, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [2.315, 5.589, 5.0], "axis": [-0.037, -0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-2.315, 5.589, 5.0], "axis": [0.037, -0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-5.589, 2.315, 5.0], "axis": [0.089, -0.037, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-5.589, -2.315, 5.0], "axis": [0.089, 0.037, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-2.315, -5.589, 5.0], "axis": [0.037, 0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [2.315, -5.589, 5.0], "axis": [-0.037, 0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [5.589, -2.315, 5.0], "axis": [-0.089, 0.037, 0.995], "cut": true},
+     {"box": [0.8, 5.4, 0.9], "at": [0, -2.5, 15.45], "colour": "#1b1b1c"},
+     {"box": [0.8, 0.8, 10.0], "at": [0, -5.2, 6.0], "axis": [0, 0.08, 1], "colour": "#1b1b1c"}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted no_pointer", "cap_color": "#141415", "body_color": "#0f0f10", "ribs": 8},
+   "material": "soft-touch plastic (est)",
+   "colour": "#121213",
+   "finish": "matt black, the pointer is a raised black rib, not painted",
+   "detail": ["Leaning side with eight narrow slots that show as notches in the upper edge.", "A white printed ring lies round its foot."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "FLAT", "tol": 10, "how": "MIN and MAX marks at about 212 and 148 degrees"}},
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "TM",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan with eight slots",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "mixer knobs at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "knobs from behind",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "ribs and white rings",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut eight slots.", "Raised rib on the cap and down the side."],
+   "used_for": [
+    "mixer.gain_3",
+    "mixer.treble_3",
+    "mixer.mid_3",
+    "mixer.bass_3",
+    "mixer.gain_1",
+    "mixer.treble_1",
+    "mixer.mid_1",
+    "mixer.bass_1",
+    "mixer.gain_2",
+    "mixer.treble_2",
+    "mixer.mid_2",
+    "mixer.bass_2",
+    "mixer.gain_4",
+    "mixer.treble_4",
+    "mixer.mid_4",
+    "mixer.bass_4",
+    "mixer.cue_mix",
+    "mixer.cue_volume",
+    "mixer.booth",
+    "mixer.master"
+   ]
+  },
+  {
+   "id": "fx_knob",
+   "name": "FX knob, no pointer",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 12.9, "c": "drw", "src": "RV", "tol": 0.3, "how": "widest, at the foot"},
+    "h": {"v": 16.0, "c": "photo", "src": "TANGLE+ANGLE+FANGLE+REAR", "tol": 0.5, "how": "eight caps on three solved pictures 15.8, rear picture 16.0; the drawing has 17.1"}
+   },
+   "dims": {
+    "dia_at_14_5": {"v": 10.4, "c": "drw", "src": "RV", "tol": 0.3, "how": "upper edge of the side"},
+    "top_flat_dia": {"v": 8.4, "c": "drw", "src": "RV", "tol": 0.4, "how": "inside the chamfer"},
+    "slot_count": {"v": 8.0, "c": "drw", "src": "TM", "tol": 0, "how": "slots counted from above, one every 45 degrees"},
+    "slot_w": {"v": 1.0, "c": "photo", "src": "TANGLE", "tol": 0.3, "how": "dark notches in the upper edge"},
+    "gap": {"v": 0.2, "c": "drw", "src": "RV", "tol": 0.2, "how": "under the knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "RV",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.45, 0.2], [6.2, 2.9], [5.2, 14.5], [4.2, 15.7], [2.5, 15.95], [0, 16.0]]},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [5.589, 2.315, 5.0], "axis": [-0.089, -0.037, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [2.315, 5.589, 5.0], "axis": [-0.037, -0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-2.315, 5.589, 5.0], "axis": [0.037, -0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-5.589, 2.315, 5.0], "axis": [0.089, -0.037, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-5.589, -2.315, 5.0], "axis": [0.089, 0.037, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [-2.315, -5.589, 5.0], "axis": [0.037, 0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [2.315, -5.589, 5.0], "axis": [-0.037, 0.089, 0.995], "cut": true},
+     {"box": [0.9, 0.9, 11.453], "turn": 0, "at": [5.589, -2.315, 5.0], "axis": [-0.089, 0.037, 0.995], "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted no_pointer", "cap_color": "#141415", "body_color": "#0f0f10", "ribs": 8},
+   "material": "soft-touch plastic (est)",
+   "colour": "#121213",
+   "finish": "matt black",
+   "detail": ["Leaning side with eight narrow slots that show as notches in the upper edge.", "A white printed ring lies round its foot."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "four FX knobs at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "FX knobs from behind",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "smooth caps from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut eight slots."],
+   "used_for": [
+    "deck_left.fx_knob1",
+    "deck_left.fx_knob2",
+    "deck_left.fx_knob3",
+    "deck_left.fx_knob4",
+    "deck_right.fx_knob1",
+    "deck_right.fx_knob2",
+    "deck_right.fx_knob3",
+    "deck_right.fx_knob4"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "BROWSE knob, large, press",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "RV", "tol": 0.6, "how": "widest, at the foot"},
+    "h": {"v": 17.7, "c": "drw", "src": "RV", "tol": 0.4, "how": "top above the sheet"}
+   },
+   "dims": {
+    "top_dia": {"v": 14.5, "c": "photo", "src": "REAR", "tol": 0.8, "how": "upper edge against the foot"},
+    "slot_count": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 3, "how": "slots seen on the near side, about six"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "RV+REAR",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[10.0, 0.2], [9.6, 3.5], [8.2, 14.6], [7.2, 16.6], [4.0, 17.5], [0, 17.7]]},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [9.031, 2.42, 5.5], "axis": [-0.125, -0.033, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [6.611, 6.611, 5.5], "axis": [-0.091, -0.091, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [2.42, 9.031, 5.5], "axis": [-0.033, -0.125, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [-2.42, 9.031, 5.5], "axis": [0.033, -0.125, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [-6.611, 6.611, 5.5], "axis": [0.091, -0.091, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [-9.031, 2.42, 5.5], "axis": [0.125, -0.033, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [-9.031, -2.42, 5.5], "axis": [0.125, 0.033, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [-6.611, -6.611, 5.5], "axis": [0.091, 0.091, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [-2.42, -9.031, 5.5], "axis": [0.033, 0.125, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [2.42, -9.031, 5.5], "axis": [-0.033, 0.125, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [6.611, -6.611, 5.5], "axis": [-0.091, 0.091, 0.992], "cut": true},
+     {"box": [1.0, 0.8, 10.084], "turn": 0, "at": [9.031, -2.42, 5.5], "axis": [-0.125, 0.033, 0.992], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large", "cap_color": "#141415", "ribs": 8},
+   "material": "soft-touch plastic (est)",
+   "colour": "#121213",
+   "finish": "matt black, slightly domed, no pointer",
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "big knob between the small ones",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {"source": "REAR", "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg", "shows": "side", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "plan and white ring",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut twelve slots."],
+   "unknown": ["detents"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "key_bar",
+   "name": "Key, 15 by 7 mm (FX, loop, LOAD, CUE, SHIFT, DECK, TAP, SYNC)",
+   "kind": "button",
+   "count": 32,
+   "size": {
+    "w": {"v": 15.36, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"},
+    "d": {"v": 7.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"},
+    "h": {"v": 2.0, "c": "drw", "src": "RV", "tol": 0.3, "how": "top above the sheet"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "corner of the key"}
+   },
+   "dims": {
+    "frame_w": {"v": 18.4, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver frame"},
+    "frame_d": {"v": 10.44, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver frame"},
+    "frame_line": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.2, "how": "silver frame"},
+    "frame_h": {"v": 0.3, "c": "drw", "src": "RV", "tol": 0.2, "how": "silver frame above the sheet"},
+    "opening_w": {"v": 16.4, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the frame"},
+    "opening_d": {"v": 8.44, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the frame"},
+    "opening_corner_r": {"v": 0.8, "c": "drw", "src": "TR", "tol": 0.3, "how": "inside the frame"},
+    "top_w": {"v": 12.3, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "black top field"},
+    "top_d": {"v": 5.6, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "black top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "TR+RV",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.2], [0.12, 0.3]], "w": 18.4, "d": 10.44, "r": 1.5, "colour": "#d4d6d8", "metal": true},
+     {"box": [16.4, 8.44, 3], "r": 0.8, "at": [0, 0, -1], "cut": true},
+     {"inset": [[0, -1.5], [0, 1.2], [0.5, 1.85], [1.1, 1.94]], "w": 15.36, "d": 7.5, "r": 1.0, "colour": "#cfd0d2", "glow": 0.2},
+     {"box": [12.3, 5.6, 0.08], "r": 0.2, "at": [0, 0, 1.92], "colour": "#121214"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 16.4, "d": 8.44}, "light": "#ff9a1f"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#cfd0d2",
+   "detail": ["A raised silver frame 1 mm wide lies round the key.", "Off, the rim is milky grey."],
+   "light": {"colour": "#ff9a1f", "where": "the rim all round; the lettering of CUE, PLAY and LOAD glows through the top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "side of the keys",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9cf78ca8-27ed-46f3-96c4-258ef417f996?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off: milky grey rim, black top",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478924028-numark-n4-dj-controller-bijna-niet-gebruikt"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/01/09151827/cues.jpg",
+     "shows": "keys close up",
+     "found_on": "https://www.digitaldjtips.com/review-video-numark-n4-dj-controller-mixer/"
+    }
+   ],
+   "build": ["Rounded block with a bevelled translucent rim.", "Black field on top.", "Silver frame on the sheet."],
+   "used_for": [
+    "deck_left.fx1",
+    "deck_left.loop1",
+    "deck_left.fx2",
+    "deck_left.loop2",
+    "deck_left.fx3",
+    "deck_left.loop3",
+    "deck_left.fx4",
+    "deck_left.loop4",
+    "deck_left.shift",
+    "deck_left.deck",
+    "deck_left.tap",
+    "deck_left.sync",
+    "deck_right.fx1",
+    "deck_right.loop1",
+    "deck_right.fx2",
+    "deck_right.loop2",
+    "deck_right.fx3",
+    "deck_right.loop3",
+    "deck_right.fx4",
+    "deck_right.loop4",
+    "deck_right.shift",
+    "deck_right.deck",
+    "deck_right.tap",
+    "deck_right.sync",
+    "mixer.load_3",
+    "mixer.pfl_3",
+    "mixer.load_1",
+    "mixer.pfl_1",
+    "mixer.load_2",
+    "mixer.pfl_2",
+    "mixer.load_4",
+    "mixer.pfl_4"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "CUE and PLAY key, 22 by 13 mm",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 22.4, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"},
+    "d": {"v": 12.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"},
+    "h": {"v": 1.9, "c": "drw", "src": "RV", "tol": 0.3, "how": "top above the sheet"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "corner of the key"}
+   },
+   "dims": {
+    "frame_w": {"v": 25.4, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver frame"},
+    "frame_d": {"v": 15.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver frame"},
+    "frame_line": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.2, "how": "silver frame"},
+    "frame_h": {"v": 0.3, "c": "drw", "src": "RV", "tol": 0.2, "how": "silver frame above the sheet"},
+    "opening_w": {"v": 23.4, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the frame"},
+    "opening_d": {"v": 13.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the frame"},
+    "opening_corner_r": {"v": 0.8, "c": "drw", "src": "TR", "tol": 0.3, "how": "inside the frame"},
+    "top_w": {"v": 19.3, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "dark top field"},
+    "top_d": {"v": 9.6, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "dark top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "TR+RV",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.2], [0.12, 0.3]], "w": 25.4, "d": 15.5, "r": 1.5, "colour": "#d4d6d8", "metal": true},
+     {"box": [23.4, 13.5, 3], "r": 0.8, "at": [0, 0, -1], "cut": true},
+     {"inset": [[0, -1.5], [0, 1.1], [0.5, 1.75], [1.1, 1.84]], "w": 22.4, "d": 12.5, "r": 1.0, "colour": "#cfd0d2", "glow": 0.2},
+     {"box": [19.3, 9.6, 0.08], "r": 0.2, "at": [0, 0, 1.82], "colour": "#121214"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 23.4, "d": 13.5}, "light": "#ff9a1f"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#cfd0d2",
+   "detail": ["A raised silver frame 1 mm wide lies round the key.", "Off, the rim is milky grey."],
+   "light": {"colour": "#ff9a1f", "where": "the rim all round; the lettering of CUE, PLAY and LOAD glows through the top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "side of the keys",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9cf78ca8-27ed-46f3-96c4-258ef417f996?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off: milky grey rim, black top",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478924028-numark-n4-dj-controller-bijna-niet-gebruikt"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/01/09151827/cues.jpg",
+     "shows": "keys close up",
+     "found_on": "https://www.digitaldjtips.com/review-video-numark-n4-dj-controller-mixer/"
+    }
+   ],
+   "build": ["Rounded block with a bevelled translucent rim.", "Black field on top.", "Silver frame on the sheet."],
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_assign",
+   "name": "X-FADER ASSIGN key, square",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 7.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"},
+    "d": {"v": 7.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"},
+    "h": {"v": 1.9, "c": "drw", "src": "RV", "tol": 0.3, "how": "top above the sheet"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "corner of the key"}
+   },
+   "dims": {
+    "frame_w": {"v": 10.44, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver frame"},
+    "frame_d": {"v": 10.44, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver frame"},
+    "frame_line": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.2, "how": "silver frame"},
+    "frame_h": {"v": 0.3, "c": "drw", "src": "RV", "tol": 0.2, "how": "silver frame above the sheet"},
+    "opening_w": {"v": 8.44, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the frame"},
+    "opening_d": {"v": 8.44, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the frame"},
+    "opening_corner_r": {"v": 0.8, "c": "drw", "src": "TR", "tol": 0.3, "how": "inside the frame"},
+    "top_w": {"v": 5.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "black top field"},
+    "top_d": {"v": 5.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "black top field"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "TR+RV",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.2], [0.12, 0.3]], "w": 10.44, "d": 10.44, "r": 1.5, "colour": "#d4d6d8", "metal": true},
+     {"box": [8.44, 8.44, 3], "r": 0.8, "at": [0, 0, -1], "cut": true},
+     {"inset": [[0, -1.5], [0, 1.1], [0.5, 1.75], [1.1, 1.84]], "w": 7.5, "d": 7.5, "r": 1.0, "colour": "#cfd0d2", "glow": 0.2},
+     {"box": [5.0, 5.0, 0.08], "r": 0.2, "at": [0, 0, 1.82], "colour": "#121214"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 8.44, "d": 8.44}, "light": "#ff9a1f"},
+   "material": "translucent milky plastic with a black printed top",
+   "colour": "#cfd0d2",
+   "detail": ["A raised silver frame 1 mm wide lies round the key.", "Off, the rim is milky grey."],
+   "light": {"colour": "#ff9a1f", "where": "the rim all round; the lettering of CUE, PLAY and LOAD glows through the top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "side of the keys",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9cf78ca8-27ed-46f3-96c4-258ef417f996?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off: milky grey rim, black top",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478924028-numark-n4-dj-controller-bijna-niet-gebruikt"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/01/09151827/cues.jpg",
+     "shows": "keys close up",
+     "found_on": "https://www.digitaldjtips.com/review-video-numark-n4-dj-controller-mixer/"
+    }
+   ],
+   "build": ["Rounded block with a bevelled translucent rim.", "Black field on top.", "Silver frame on the sheet."],
+   "used_for": [
+    "deck_left.assign_1",
+    "deck_left.assign_2",
+    "deck_left.assign_3",
+    "deck_left.assign_4",
+    "deck_right.assign_1",
+    "deck_right.assign_2",
+    "deck_right.assign_3",
+    "deck_right.assign_4"
+   ]
+  },
+  {
+   "id": "key_round",
+   "name": "Round key (PITCH RANGE, KEY LOCK, SCRATCH, PITCH BEND)",
+   "kind": "button",
+   "count": 10,
+   "size": {"dia": {"v": 8.74, "c": "drw", "src": "TR", "tol": 0.4, "how": "key"}, "h": {"v": 1.9, "c": "drw", "src": "RV", "tol": 0.4, "how": "top above the sheet"}},
+   "dims": {
+    "frame_dia": {"v": 11.2, "c": "drw", "src": "TR", "tol": 0.4, "how": "silver ring"},
+    "frame_line": {"v": 1.0, "c": "drw", "src": "TR", "tol": 0.2, "how": "silver ring"},
+    "opening_dia": {"v": 9.2, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside the ring"},
+    "top_dia": {"v": 4.9, "c": "drw", "src": "TR", "tol": 0.4, "how": "black middle"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "TR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[4.6, 0], [5.6, 0], [5.6, 0.2], [5.45, 0.3], [4.75, 0.3], [4.6, 0.2], [4.6, 0]], "colour": "#d4d6d8", "metal": true},
+     {"rz": [[4.37, -1.5], [4.37, 0.9], [3.9, 1.5], [2.5, 1.86]], "colour": "#cfd0d2", "glow": 0.2},
+     {"cyl": [4.9, 0.08], "at": [0, 0, 1.82], "colour": "#121214"}
+    ]
+   },
+   "look": {"type": "button", "style": "round", "hole_dia": 9.2, "light": "#ff9a1f"},
+   "material": "translucent milky plastic, black middle",
+   "colour": "#cfd0d2",
+   "detail": ["The sides slope up to the black middle like a low cone."],
+   "light": {"colour": "#ff9a1f", "where": "the ring round the black middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan: three circles",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "six round keys at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9cf78ca8-27ed-46f3-96c4-258ef417f996?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478924028-numark-n4-dj-controller-bijna-niet-gebruikt"
+    }
+   ],
+   "build": ["Low cone with a flat black middle.", "Silver ring on the sheet."],
+   "used_for": [
+    "deck_left.pitch_range",
+    "deck_left.key_lock",
+    "deck_left.scratch",
+    "deck_left.pitch_bend_minus",
+    "deck_left.pitch_bend_plus",
+    "deck_right.pitch_range",
+    "deck_right.key_lock",
+    "deck_right.scratch",
+    "deck_right.pitch_bend_minus",
+    "deck_right.pitch_bend_plus"
+   ]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap (four channels, crossfader)",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "drw", "src": "RV", "tol": 0.4, "how": "at the base; 19.1 at the top"},
+     "d": {"v": 8.9, "c": "drw", "src": "TR", "tol": 0.4, "how": "at the base; 5.5 at the top"},
+     "h": {"v": 17.2, "c": "drw", "src": "RV", "tol": 0.5, "how": "top above the sheet, 16.7 to 17.7"},
+     "color": "#141415",
+     "finish": "satin",
+     "shape": "fin",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 19.1, "c": "drw", "src": "RV", "tol": 0.4, "how": "at the top"},
+    "top_d": {"v": 5.5, "c": "drw", "src": "TR", "tol": 0.4, "how": "at the top"},
+    "line_w": {"v": 0.9, "c": "photo", "src": "TANGLE", "tol": 0.3, "how": "white line on the middle of both short ends"},
+    "line_on_top_len": {"v": 2.6, "c": "photo", "src": "TANGLE", "tol": 0.6, "how": "the line runs in from both ends"},
+    "clearance": {"v": 2.6, "c": "drw", "src": "RV", "tol": 0.4, "how": "gap to the sheet"},
+    "stem_w": {"v": 4.0, "c": "photo", "src": "FRONT", "tol": 1, "how": "metal lever under the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "RV+TR",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.9, 2.6], [-9.55, 16.7], [-9.0, 17.2], [9.0, 17.2], [9.55, 16.7], [9.9, 2.6]],
+      "d": 20,
+      "within": {"side": [[-4.45, 2.5], [-2.75, 16.6], [-2.2, 17.3], [2.2, 17.3], [2.75, 16.6], [4.45, 2.5]], "w": 30}
+     },
+     {"box": [4.0, 1.2, 6.0], "at": [0, 0, -3.0], "colour": "#b9bbbd", "metal": true},
+     {"box": [2.6, 0.9, 0.12], "at": [-7.9, 0, 17.13], "colour": "#f0f0f0"},
+     {"box": [0.14, 0.9, 13.9], "at": [-9.86, 0, 2.8], "axis": [0.025, 0, 1], "colour": "#f0f0f0"},
+     {"box": [2.6, 0.9, 0.12], "at": [7.9, 0, 17.13], "colour": "#f0f0f0"},
+     {"box": [0.14, 0.9, 13.9], "at": [9.86, 0, 2.8], "axis": [-0.025, 0, 1], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line over both short ends",
+   "motion": {"kind": "slide", "axis": "y (x for the crossfader)", "travel_mm": {"v": 44.5, "c": "photo", "src": "FLAT", "tol": 1, "how": "first to last mark"}},
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "front outline and height",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "four caps and the crossfader at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.numark.com/images/product_large/n4_front_lg_02.jpg",
+     "shows": "caps from the front",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9cf78ca8-27ed-46f3-96c4-258ef417f996?rule=ecg_mp_eps$_87.jpg",
+     "shows": "caps on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478924028-numark-n4-dj-controller-bijna-niet-gebruikt"
+    }
+   ],
+   "build": ["Tapered fin.", "White line on both short ends and a little way over the top."],
+   "used_for": ["mixer.fader_3", "mixer.fader_1", "mixer.fader_2", "mixer.fader_4", "mixer.crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 19.9, "c": "drw", "src": "TR", "tol": 0.4, "how": "at the ends of the foot; the ridge is 21.9 wide"},
+     "d": {"v": 17.0, "c": "drw", "src": "TR", "tol": 0.6, "how": "drawing 17.3, picture 16.3"},
+     "h": {"v": 11.8, "c": "drw", "src": "RV", "tol": 0.5, "how": "top above the sheet"},
+     "color": "#141415",
+     "finish": "satin",
+     "shape": "ridge",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "ridge_w": {"v": 21.9, "c": "drw", "src": "TR", "tol": 0.5, "how": "finger ridge"},
+    "ridge_d": {"v": 6.0, "c": "photo", "src": "TANGLE", "tol": 1.0, "how": "ridge against the whole depth"},
+    "foot_h": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 1.0, "how": "low wings before and behind the ridge"},
+    "clearance": {"v": 2.0, "c": "drw", "src": "RV", "tol": 0.4, "how": "gap to the sheet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR+TANGLE",
+    "tol": 0.8,
+    "solids": [
+     {
+      "side": [
+       [-8.5, 2.0], [-8.5, 3.6], [-7.6, 4.6], [-5.6, 5.4], [-4.0, 7.2], [-3.3, 10.8], [-2.6, 11.7], [-1.6, 11.8], [1.6, 11.8], [2.6, 11.7], [3.3, 10.8], [4.0, 7.2],
+       [5.6, 5.4], [7.6, 4.6], [8.5, 3.6], [8.5, 2.0]
+      ],
+      "w": 19.9
+     },
+     {"box": [21.9, 6.4, 6.6], "r": 0.8, "bevel": 0.6, "at": [0, 0, 5.2]},
+     {"box": [4.0, 1.2, 6.0], "at": [0, 0, -3.0], "colour": "#b9bbbd", "metal": true},
+     {"box": [3.0, 0.8, 0.12], "at": [-9.3, 0, 11.73], "colour": "#f0f0f0"},
+     {"box": [0.14, 0.8, 6.0], "at": [-10.96, 0, 5.4], "colour": "#f0f0f0"},
+     {"box": [3.0, 0.8, 0.12], "at": [9.3, 0, 11.73], "colour": "#f0f0f0"},
+     {"box": [0.14, 0.8, 6.0], "at": [10.96, 0, 5.4], "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white pointer at both ends of the ridge",
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 99.1, "c": "photo", "src": "FLAT", "tol": 1, "how": "first to last mark"}},
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "both pitch caps at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "height and wings",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {"source": "ANGLE", "url": "https://www.numark.com/images/product_large/n4_angle_vdj_lg_02.jpg", "shows": "side", "found_on": "https://www.numark.com/product/n4"}
+   ],
+   "build": ["Saddle outline pulled along the width.", "Finger ridge a little wider than the foot.", "White line at both ends."],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "slot_channel",
+   "name": "Slot frame, channel fader",
+   "kind": "bezel",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "silver frame"},
+    "d": {"v": 54.2, "c": "photo", "src": "FLAT+TOPV", "tol": 0.7, "how": "silver frame"},
+    "h": {"v": 0.3, "c": "drw", "src": "RV", "tol": 0.2, "how": "like the key frames"}
+   },
+   "dims": {
+    "line_w": {"v": 0.9, "c": "photo", "src": "TANGLE", "tol": 0.3, "how": "bright rim round the dark slot"},
+    "slot_w": {"v": 3.2, "c": "photo", "src": "TANGLE", "tol": 0.4, "how": "inside the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FLAT+TANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.2], [0.12, 0.3]], "w": 5.0, "d": 54.2, "r": 2.4, "colour": "#d4d6d8", "metal": true},
+     {"box": [3.2, 52.4, 3], "r": 1.5, "at": [0, 0, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "silver print or trim",
+   "colour": "#d4d6d8",
+   "finish": "satin silver, round ends",
+   "references": [
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "slots at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Thin rim with round ends round the slot."],
+   "used_for": ["mixer.fader_slot_3", "mixer.fader_slot_1", "mixer.fader_slot_2", "mixer.fader_slot_4"]
+  },
+  {
+   "id": "slot_cross",
+   "name": "Slot frame, crossfader",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "silver frame"},
+    "d": {"v": 54.6, "c": "photo", "src": "FLAT+TOPV", "tol": 0.7, "how": "silver frame"},
+    "h": {"v": 0.3, "c": "drw", "src": "RV", "tol": 0.2, "how": "like the key frames"}
+   },
+   "dims": {
+    "line_w": {"v": 0.9, "c": "photo", "src": "TANGLE", "tol": 0.3, "how": "bright rim round the dark slot"},
+    "slot_w": {"v": 3.2, "c": "photo", "src": "TANGLE", "tol": 0.4, "how": "inside the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FLAT+TANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.2], [0.12, 0.3]], "w": 5.0, "d": 54.6, "r": 2.4, "colour": "#d4d6d8", "metal": true},
+     {"box": [3.2, 52.8, 3], "r": 1.5, "at": [0, 0, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "silver print or trim",
+   "colour": "#d4d6d8",
+   "finish": "satin silver, round ends",
+   "references": [
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "slots at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Thin rim with round ends round the slot."],
+   "used_for": ["mixer.crossfader_slot"]
+  },
+  {
+   "id": "slot_pitch",
+   "name": "Slot frame, pitch slider",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "silver frame"},
+    "d": {"v": 111.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.7, "how": "silver frame"},
+    "h": {"v": 0.3, "c": "drw", "src": "RV", "tol": 0.2, "how": "like the key frames"}
+   },
+   "dims": {
+    "line_w": {"v": 0.9, "c": "photo", "src": "TANGLE", "tol": 0.3, "how": "bright rim round the dark slot"},
+    "slot_w": {"v": 3.2, "c": "photo", "src": "TANGLE", "tol": 0.4, "how": "inside the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FLAT+TANGLE",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.2], [0.12, 0.3]], "w": 5.0, "d": 111.0, "r": 2.4, "colour": "#d4d6d8", "metal": true},
+     {"box": [3.2, 109.2, 3], "r": 1.5, "at": [0, 0, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "silver print or trim",
+   "colour": "#d4d6d8",
+   "finish": "satin silver, round ends",
+   "references": [
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "slots at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Thin rim with round ends round the slot."],
+   "used_for": ["deck_left.pitch_slot", "deck_right.pitch_slot"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Raised silver ring round the jog",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 158.7, "c": "drw", "src": "TR", "tol": 0.4, "how": "outer edge"}, "h": {"v": 1.0, "c": "drw", "src": "RV", "tol": 0.4, "how": "above the sheet"}},
+   "dims": {"inner_dia": {"v": 155.2, "c": "drw", "src": "TR", "tol": 2, "how": "inner edge"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "TR", "tol": 0.4, "solids": [{"rz": [[77.6, 0], [79.35, 0], [79.35, 0.5], [78.9, 1.0], [78.1, 1.0], [77.6, 0.5], [77.6, 0]]}]},
+   "look": {"type": "ring"},
+   "material": "plastic, silver paint",
+   "colour": "#d4d6d8",
+   "finish": "bright satin silver",
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "ring close up in front of the wheel",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Low rounded ring."],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "jog_wheel",
+   "name": "Jog wheel body with 32 grooves",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 154.0, "c": "drw", "src": "RV", "tol": 1.0, "how": "widest, at the foot"},
+    "h": {"v": 14.0, "c": "drw", "src": "RV", "tol": 0.5, "how": "silver lip above the sheet"}
+   },
+   "dims": {
+    "gap_dia": {"v": 155.2, "c": "drw", "src": "TR", "tol": 2, "how": "inside the silver ring"},
+    "top_dia": {"v": 136.2, "c": "drw", "src": "TR", "tol": 0.8, "how": "upper edge of the slope"},
+    "lip_inner_dia": {"v": 131.4, "c": "drw", "src": "TR", "tol": 0.8, "how": "inside the silver lip"},
+    "groove_count": {"v": 32.0, "c": "drw", "src": "TR", "tol": 0, "how": "grooves counted: one every 11.25 degrees"},
+    "groove_w": {"v": 4.2, "c": "drw", "src": "TR", "tol": 0.4, "how": "round-bottomed groove"},
+    "groove_z0": {"v": 5.0, "c": "drw", "src": "RV", "tol": 0.6, "how": "round lower end"},
+    "gap_under": {"v": 2.1, "c": "drw", "src": "RV", "tol": 0.4, "how": "dark gap to the sheet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "drw",
+    "src": "RV+TR",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[76.5, 2.1], [77.0, 2.6], [76.6, 3.6], [68.4, 13.2], [67.6, 14.0], [66.2, 14.0], [65.7, 13.6], [0, 13.6]]},
+     {"cyl": [4.2, 14], "at": [75.335, 7.42, 5.0], "axis": [-0.612, -0.06, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [72.44, 21.975, 5.0], "axis": [-0.589, -0.179, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [66.761, 35.685, 5.0], "axis": [-0.543, -0.29, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [58.517, 48.024, 5.0], "axis": [-0.476, -0.39, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [48.024, 58.517, 5.0], "axis": [-0.39, -0.476, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [35.685, 66.761, 5.0], "axis": [-0.29, -0.543, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [21.975, 72.44, 5.0], "axis": [-0.179, -0.589, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [7.42, 75.335, 5.0], "axis": [-0.06, -0.612, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-7.42, 75.335, 5.0], "axis": [0.06, -0.612, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-21.975, 72.44, 5.0], "axis": [0.179, -0.589, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-35.685, 66.761, 5.0], "axis": [0.29, -0.543, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-48.024, 58.517, 5.0], "axis": [0.39, -0.476, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-58.517, 48.024, 5.0], "axis": [0.476, -0.39, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-66.761, 35.685, 5.0], "axis": [0.543, -0.29, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-72.44, 21.975, 5.0], "axis": [0.589, -0.179, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-75.335, 7.42, 5.0], "axis": [0.612, -0.06, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-75.335, -7.42, 5.0], "axis": [0.612, 0.06, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-72.44, -21.975, 5.0], "axis": [0.589, 0.179, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-66.761, -35.685, 5.0], "axis": [0.543, 0.29, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-58.517, -48.024, 5.0], "axis": [0.476, 0.39, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-48.024, -58.517, 5.0], "axis": [0.39, 0.476, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-35.685, -66.761, 5.0], "axis": [0.29, 0.543, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-21.975, -72.44, 5.0], "axis": [0.179, 0.589, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [-7.42, -75.335, 5.0], "axis": [0.06, 0.612, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [7.42, -75.335, 5.0], "axis": [-0.06, 0.612, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [21.975, -72.44, 5.0], "axis": [-0.179, 0.589, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [35.685, -66.761, 5.0], "axis": [-0.29, 0.543, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [48.024, -58.517, 5.0], "axis": [-0.39, 0.476, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [58.517, -48.024, 5.0], "axis": [-0.476, 0.39, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [66.761, -35.685, 5.0], "axis": [-0.543, 0.29, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [72.44, -21.975, 5.0], "axis": [-0.589, 0.179, 0.788], "cut": true},
+     {"cyl": [4.2, 14], "at": [75.335, -7.42, 5.0], "axis": [-0.612, 0.06, 0.788], "cut": true}
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "fluted metal", "top_finish": "vinyl", "top_color": "#141414", "rim_color": "#c9cbcd", "hub_color": "#b9bbbd"},
+   "material": "plastic, silver paint",
+   "colour": "#c9cbcd",
+   "finish": "satin silver",
+   "detail": ["Each groove has a round lower end that catches the light; it runs out through the upper edge."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "grooves and lip close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plan with 32 grooves",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "both wheels at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.numark.com/images/product_large/n4_front_lg_02.jpg",
+     "shows": "wheel from the front",
+     "found_on": "https://www.numark.com/product/n4"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 32 round grooves along the slope."],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog plate, black",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 130.0, "c": "drw", "src": "TR", "tol": 1.0, "how": "black plate, radius 64 to 65"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "level with or just above the lip"}
+   },
+   "dims": {
+    "sign_dia": {"v": 50.1, "c": "drw", "src": "TR", "tol": 0.4, "how": "round maker sign"},
+    "sign_inner_dia": {"v": 44.8, "c": "drw", "src": "TR", "tol": 0.4, "how": "inside its bright edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RV+TR",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[65.0, 0], [65.0, 0.7], [64.6, 1.0], [0, 1.0]]},
+     {"cyl": [50.1, 0.25], "at": [0, 0, 1.0], "colour": "#0b0b0c"},
+     {"cyl": [44.8, 0.06], "at": [0, 0, 1.22], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "plastic with a fine texture",
+   "colour": "#131313",
+   "finish": "fine textured black; round gloss black badge in the middle with a silver maker sign that stays blank",
+   "references": [
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "plate at a low angle",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "plate and badge",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "plate from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Flat disc with a soft edge.", "Blank gloss black badge."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "meter",
+   "name": "Output meter, two columns of eight",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.3, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "outer edges of both columns"},
+    "d": {"v": 47.3, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "first to last segment"},
+    "h": {"v": 0.06, "c": "est", "src": null, "tol": 0.05, "how": "windows level with the sheet"}
+   },
+   "dims": {
+    "led_w": {"v": 2.3, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "place read on both straight pictures laid on the drawing"},
+    "led_d": {"v": 5.2, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "place read on both straight pictures laid on the drawing"},
+    "led_pitch": {"v": 6.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.1, "how": "mean of eight"},
+    "column_gap": {"v": 10.0, "c": "photo", "src": "FLAT+TOPV", "tol": 0.5, "how": "place read on both straight pictures laid on the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.3,
+    "solids": [
+     {"box": [2.3, 5.2, 0.06], "at": [-5, -21.05, 0], "colour": "#ff2a20", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, -15.05, 0], "colour": "#ff2a20", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, -9.05, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, -3.05, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, 2.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, 8.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, 14.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [-5, 20.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, -21.05, 0], "colour": "#ff2a20", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, -15.05, 0], "colour": "#ff2a20", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, -9.05, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, -3.05, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, 2.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, 8.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, 14.95, 0], "colour": "#e8c62a", "glow": 0.9},
+     {"box": [2.3, 5.2, 0.06], "at": [5, 20.95, 0], "colour": "#e8c62a", "glow": 0.9}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "flush windows"},
+   "material": "windows in the sheet",
+   "colour": "#e8c62a",
+   "finish": "gloss",
+   "light": {"colour": "two red, six amber", "count": 16},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "meter lit",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {"source": "TOPV", "url": "https://www.numark.com/images/product_large/n4_top_vdj_lg_02.jpg", "shows": "the same", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "segments at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TM",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "frame of the meter",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Sixteen emissive windows level with the sheet."],
+   "used_for": ["mixer.master_level"]
+  },
+  {
+   "id": "lamp",
+   "name": "Round signal lamp",
+   "kind": "led",
+   "count": 6,
+   "size": {"dia": {"v": 3.2, "c": "drw", "src": "TM", "tol": 0.3, "how": "circle"}, "h": {"v": 0.06, "c": "est", "src": null, "tol": 0.05, "how": "window level with the sheet"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "TM", "tol": 0.3, "solids": [{"cyl": [3.2, 0.06], "colour": "#e9eaf0", "glow": 0.6}]},
+   "look": {"type": "led"},
+   "material": "window in the sheet",
+   "colour": "#e9eaf0",
+   "finish": "gloss",
+   "light": {"colour": "#ffffff", "where": "POWER, USB and the four PC / LINE lamps"},
+   "references": [
+    {
+     "source": "TM",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "circles",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "POWER and USB lit",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {"source": "TOPV", "url": "https://www.numark.com/images/product_large/n4_top_vdj_lg_02.jpg", "shows": "the same", "found_on": "https://www.numark.com/product/n4"}
+   ],
+   "build": ["Round window."],
+   "used_for": ["mixer.power_lamp", "mixer.usb_lamp", "mixer.pc_lamp_a", "mixer.line_lamp_a", "mixer.pc_lamp_b", "mixer.line_lamp_b"]
+  },
+  {
+   "id": "zero_lamp",
+   "name": "Zero window of the pitch slider",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "lens"},
+    "d": {"v": 2.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "lens"},
+    "h": {"v": 0.06, "c": "est", "src": null, "tol": 0.05, "how": "window level with the sheet"}
+   },
+   "dims": {"frame_w": {"v": 7.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "frame"}, "frame_d": {"v": 4.0, "c": "drw", "src": "TR", "tol": 0.4, "how": "frame"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TR",
+    "tol": 0.4,
+    "solids": [{"box": [7.0, 4.0, 0.05], "r": 0.4, "colour": "#d4d6d8"}, {"box": [5.0, 2.0, 0.08], "r": 0.2, "colour": "#8d8f92"}]
+   },
+   "look": {"type": "led"},
+   "material": "window in the sheet",
+   "colour": "#8d8f92",
+   "finish": "gloss, silver edge",
+   "light": {"colour": "#ffffff", "where": "lights at zero"},
+   "references": [
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "two frames",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-flat/numark-n4-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "at an angle",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Small window with a silver edge."],
+   "used_for": ["deck_left.pitch_zero", "deck_right.pitch_zero"]
+  },
+  {
+   "id": "front_knob",
+   "name": "Front knob (MIC GAIN, TREBLE, BASS)",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.6, "c": "drw", "src": "FV", "tol": 0.3, "how": "front elevation"},
+    "protrude": {"v": 10.0, "c": "photo", "src": "FRONT", "tol": 2.0, "how": "stands out as far as the shaded side of the knob shows (2.0 px a mm)"}
+   },
+   "dims": {
+    "face_dia": {"v": 8.5, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "flat face (2.0 px a mm)"},
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "white bar (2.0 px a mm)"},
+    "pointer_len": {"v": 4.0, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "white bar (2.0 px a mm)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FV+FRONT+TANGLE",
+    "tol": 1.0,
+    "solids": [{"rz": [[5.8, 0], [5.8, 2.0], [5.0, 8.8], [4.2, 10.0]]}, {"box": [1.2, 4.0, 0.12], "at": [0, -2.6, 9.96], "colour": "#f0f0f0"}]
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#101011"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, white bar",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "photo", "src": "FRONT", "tol": 10, "how": "MIN and MAX marks"}},
+   "references": [
+    {
+     "source": "FV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "circle and scale",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 5
+    },
+    {"source": "FRONT", "url": "https://www.numark.com/images/product_large/n4_front_lg_02.jpg", "shows": "four knobs", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "they stand out of the front",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Slightly tapered knob with a white bar."],
+   "unknown": ["exact length"],
+   "used_for": ["front.mic1_gain", "front.mic2_gain", "front.mic_treble", "front.mic_bass"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack with hexagonal nut",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 16.5, "c": "drw", "src": "FV", "tol": 0.3, "how": "nut over the corners"},
+    "protrude": {"v": 3.5, "c": "photo", "src": "TANGLE", "tol": 1.2, "how": "nut in front of the panel"}
+   },
+   "dims": {"bush_dia": {"v": 11.2, "c": "drw", "src": "FV", "tol": 0.3, "how": "threaded bush"}, "hole_dia": {"v": 6.35, "c": "pub", "src": "SPEC", "how": "1/4 inch"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "FV+HP",
+    "tol": 0.8,
+    "solids": [
+     {"xy": [[7.145, 4.125], [0.0, 8.25], [-7.145, 4.125], [-7.145, -4.125], [-0.0, -8.25], [7.145, -4.125]], "h": 2.6},
+     {"rz": [[3.2, 0], [5.6, 0], [5.6, 3.2], [5.2, 3.5], [3.6, 3.5], [3.2, 3.1], [3.2, 0]]},
+     {"cyl": [6.3, 0.2], "at": [0, 0, 2.61], "colour": "#020202"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic nut and bush",
+   "colour": "#121213",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "headphone jack close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    },
+    {
+     "source": "FV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "nut and bush",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 5
+    },
+    {"source": "FRONT", "url": "https://www.numark.com/images/product_large/n4_front_lg_02.jpg", "shows": "three jacks", "found_on": "https://www.numark.com/product/n4"}
+   ],
+   "build": ["Hexagonal nut, bush, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.mic1", "front.mic2", "front.phones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.4, "c": "drw", "src": "FV", "tol": 0.3, "how": "outer ring"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "nearly level with the panel"}
+   },
+   "dims": {"hole_dia": {"v": 3.5, "c": "pub", "src": "SPEC", "how": "1/8 inch"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "HP",
+     "url": "https://medias.audiofanzine.com/images/normal/numark-n4-6516047.jpg",
+     "shows": "jack with a plug in it",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    },
+    {
+     "source": "FV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "circles",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 5
+    },
+    {"source": "FRONT", "url": "https://www.numark.com/images/product_large/n4_front_lg_02.jpg", "shows": "place", "found_on": "https://www.numark.com/product/n4"}
+   ],
+   "build": ["Black ring, dark hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "switch_front",
+   "name": "Slide switch, sideways",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.7, "c": "drw", "src": "FV", "tol": 0.5, "how": "slot"},
+    "hgt": {"v": 7.6, "c": "drw", "src": "FV", "tol": 0.3, "how": "slot"},
+    "protrude": {"v": 3.0, "c": "photo", "src": "TANGLE", "tol": 1, "how": "round tip in front of the panel"}
+   },
+   "dims": {
+    "knob_dia": {"v": 5.5, "c": "drw", "src": "FV", "tol": 0.3, "how": "round tip"},
+    "travel": {"v": 4.0, "c": "drw", "src": "FV", "tol": 0.3, "how": "the two drawn places of the tip"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "FV+FRONT",
+    "tol": 0.6,
+    "solids": [{"box": [11.7, 7.6, 0.06], "r": 3.79, "colour": "#0a0a0a"}, {"cyl": [5.5, 3.0], "at": [-2.0, 0, 0], "bevel": 0.4, "colour": "#d9dbdd", "metal": true}]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "metal-look tip in a black slot",
+   "colour": "#d9dbdd",
+   "finish": "turned silver tip",
+   "motion": {"kind": "slide", "travel_mm": 4.0},
+   "references": [
+    {
+     "source": "FV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "slot and both places of the tip",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 5
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.numark.com/images/product_large/n4_front_lg_02.jpg",
+     "shows": "four switches",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "TANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/n4/gallery/top-down-angle/numark-n4-top-down-angle-xl.jpg",
+     "shows": "tips stand out",
+     "found_on": "https://serato.com/dj/hardware/numark-n4"
+    }
+   ],
+   "build": ["Dark slot with round ends, silver tip."],
+   "used_for": ["front.mic_on", "front.source_a", "front.source_b", "front.contour"]
+  },
+  {
+   "id": "switch_rear",
+   "name": "Slide switch, upright",
+   "kind": "switch",
+   "count": 3,
+   "size": {
+    "w": {"v": 7.6, "c": "photo", "src": "REAR", "tol": 0.6, "how": "slot (2.0 px a mm)"},
+    "hgt": {"v": 9.6, "c": "photo", "src": "REAR", "tol": 0.6, "how": "slot (2.0 px a mm)"},
+    "protrude": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 1, "how": "round tip in front of the panel"}
+   },
+   "dims": {
+    "knob_dia": {"v": 5.5, "c": "drw", "src": "RV", "tol": 0.3, "how": "round tip"},
+    "travel": {"v": 1.9, "c": "drw", "src": "RV", "tol": 0.3, "how": "the two drawn places of the tip"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RV+REAR",
+    "tol": 0.6,
+    "solids": [{"box": [7.6, 9.6, 0.06], "r": 3.79, "colour": "#0a0a0a"}, {"cyl": [5.5, 3.0], "at": [0, 0.95, 0], "bevel": 0.4, "colour": "#d9dbdd", "metal": true}]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "metal-look tip in a black slot",
+   "colour": "#d9dbdd",
+   "finish": "turned silver tip",
+   "motion": {"kind": "slide", "travel_mm": 1.9},
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "both places of the tip",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {"source": "REAR", "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg", "shows": "three switches", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "REV",
+     "url": "https://img.audiofanzine.com/images/u/product/normal/numark-n4-127677.jpeg",
+     "shows": "the same unit from the other side",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/numark/n4/"
+    }
+   ],
+   "build": ["Dark slot with round ends, silver tip."],
+   "used_for": ["rear.usb_in", "rear.line_b", "rear.line_a"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 8,
+   "size": {
+    "dia": {"v": 8.4, "c": "drw", "src": "RV", "tol": 0.3, "how": "metal barrel"},
+    "protrude": {"v": 8.0, "c": "drw", "src": "TR", "tol": 1.0, "how": "sockets reach about 8 mm out of the wall, case 298.4 of 307 overall"}
+   },
+   "dims": {
+    "bush_dia": {"v": 11.7, "c": "drw", "src": "RV", "tol": 0.3, "how": "black ring"},
+    "pitch": {"v": 13.9, "c": "drw", "src": "RV", "tol": 0.2, "how": "19.5 to 33.4"},
+    "pin_hole_dia": {"v": 3.6, "c": "drw", "src": "RV", "tol": 0.3, "how": "middle"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold plated barrel, white or red insert",
+   "colour": "gold barrel, red R, white L",
+   "finish": "gold",
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "circles",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "eight sockets, gold with white and red",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "TR",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "they stand out of the rear",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Black ring, gold barrel, coloured insert, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master_l", "rear.master_r", "rear.booth_l", "rear.booth_r", "rear.input_b_l", "rear.input_b_r", "rear.input_a_l", "rear.input_a_r"]
+  },
+  {
+   "id": "xlr",
+   "name": "XLR output, three pins",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.0, "c": "drw", "src": "RV", "tol": 0.3, "how": "flange"},
+    "protrude": {"v": 1.5, "c": "photo", "src": "REAR", "tol": 1, "how": "thin flange (2.0 px a mm)"}
+   },
+   "dims": {
+    "well_dia": {"v": 16.6, "c": "drw", "src": "RV", "tol": 0.3, "how": "inner edge"},
+    "pin_dia": {"v": 2.5, "c": "drw", "src": "RV", "tol": 0.2, "how": "three pins"},
+    "pin_circle_dia": {"v": 9.0, "c": "drw", "src": "RV", "tol": 0.3, "how": "pins at 9, 3 and 6 o'clock"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "RV+REAR",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[8.3, 0], [11.0, 0], [11.0, 1.0], [10.6, 1.5], [8.6, 1.5], [8.3, 1.2], [8.3, 0]]},
+     {"cyl": [16.6, 0.1], "colour": "#050505"},
+     {"cyl": [2.5, 1.2], "at": [-4.5, 0, 0], "bevel": 0.3, "colour": "#d8b25a", "metal": true},
+     {"cyl": [2.5, 1.2], "at": [4.5, 0, 0], "bevel": 0.3, "colour": "#d8b25a", "metal": true},
+     {"cyl": [2.5, 1.2], "at": [0, 4.5, 0], "bevel": 0.3, "colour": "#d8b25a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_m"},
+   "material": "black plastic, gold plated pins",
+   "colour": "#101011",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "circles and pins",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    },
+    {"source": "REAR", "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg", "shows": "both sockets", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "SPEC",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "balanced output",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 33
+    }
+   ],
+   "build": ["Black flange, dark well, three gold pins, latch notch at the top."],
+   "unknown": ["depth of the well"],
+   "standard_part": "xlr-3-male-panel",
+   "used_for": ["rear.xlr_r", "rear.xlr_l"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.1, "c": "photo", "src": "REAR", "tol": 0.6, "how": "metal frame (2.0 px a mm)"},
+    "hgt": {"v": 10.8, "c": "photo", "src": "REAR", "tol": 0.6, "how": "metal frame (2.0 px a mm)"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "nearly level with the wall"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "plated shell, black tongue",
+   "colour": "#b9bbbd",
+   "finish": "plated",
+   "references": [
+    {"source": "REAR", "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg", "shows": "socket", "found_on": "https://www.numark.com/product/n4"},
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "opening",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shared USB-B socket with a black tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "12 V DC jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.2, "c": "photo", "src": "REAR", "tol": 0.6, "how": "black square (2.0 px a mm)"},
+    "hgt": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 0.6, "how": "black square (2.0 px a mm)"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "nearly level with the wall"}
+   },
+   "dims": {"hole_dia": {"v": 6.4, "c": "drw", "src": "RV", "tol": 0.3, "how": "round hole"}, "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "usual pin"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR+RV",
+    "tol": 0.7,
+    "solids": [
+     {"box": [10.2, 12.0, 0.4], "r": 0.6},
+     {"cyl": [6.4, 0.06], "at": [0, 0, 0.4], "colour": "#020202"},
+     {"cyl": [2.1, 0.3], "at": [0, 0, 0.42], "colour": "#c9cbcd", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "black square with a pin",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "hole",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Black square, dark hole, bright pin."],
+   "standard_part": "dc-barrel-panel",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_switch",
+   "name": "POWER slide switch between two guards",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.8, "c": "drw", "src": "RV", "tol": 0.6, "how": "over both guards"},
+    "hgt": {"v": 10.2, "c": "drw", "src": "RV", "tol": 0.8, "how": "guards"},
+    "protrude": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 1.2, "how": "guards in front of the wall (2.0 px a mm)"}
+   },
+   "dims": {
+    "slider_w": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.6, "how": "black slider (2.0 px a mm)"},
+    "slider_hgt": {"v": 6.4, "c": "drw", "src": "RV", "tol": 0.4, "how": "black slider"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR+RV",
+    "tol": 0.8,
+    "solids": [
+     {"box": [1.8, 10.2, 3.0], "r": 0.5, "bevel": 0.6, "at": [-5.5, 0, 0], "colour": "#c9cbcd"},
+     {"box": [1.8, 10.2, 3.0], "r": 0.5, "bevel": 0.6, "at": [5.5, 0, 0], "colour": "#c9cbcd"},
+     {"box": [9.2, 6.4, 0.06], "colour": "#060606"},
+     {"box": [6.0, 6.2, 2.2], "bevel": 0.3, "colour": "#131314"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#131314",
+   "finish": "satin black between two silver guards",
+   "motion": {"kind": "slide", "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "usual"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "switch between two silver guards",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Two silver guards, black slider."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Clamp for the power cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.7, "c": "photo", "src": "REAR", "tol": 0.6, "how": "plate (2.0 px a mm)"},
+    "hgt": {"v": 15.8, "c": "photo", "src": "REAR", "tol": 0.6, "how": "plate with its point (2.0 px a mm)"},
+    "protrude": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "a finger that holds the cable"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 1.0,
+    "solids": [
+     {"xy": [[0, -7.9], [4.85, -4.2], [3.3, 6.0], [2.2, 7.9], [-2.2, 7.9], [-3.3, 6.0], [-4.85, -4.2]], "h": 4.0},
+     {"cyl": [5.6, 0.5], "at": [0, -1.6, 4.0], "bevel": 0.25, "colour": "#d5d7d9", "metal": true}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "black plastic with a screw",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "shield-shaped plate with a screw",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "screw",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shield-shaped plate, cross-head screw."],
+   "unknown": ["its hook for the cable"],
+   "used_for": ["rear.clamp"]
+  },
+  {
+   "id": "gnd_post",
+   "name": "GND post",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.6, "c": "photo", "src": "REAR", "tol": 0.8, "how": "thumb nut (2.0 px a mm)"},
+    "protrude": {"v": 9.0, "c": "photo", "src": "REAR", "tol": 3, "how": "it shows its side below (2.0 px a mm)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR+RV",
+    "tol": 1.5,
+    "solids": [
+     {"cyl": [5.0, 4.0], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [8.6, 5.0], "at": [0, 0, 4.0], "bevel": 0.5},
+     {"cyl": [3.6, 0.4], "at": [0, 0, 9.0], "colour": "#d5d7d9", "metal": true}
+    ]
+   },
+   "look": {"type": "terminal"},
+   "material": "metal post, black thumb nut",
+   "colour": "#151516",
+   "finish": "satin black, metal core",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "post seen from the front and above",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "place",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Metal foot, black knurled nut, bright screw end."],
+   "unknown": ["length"],
+   "used_for": ["rear.gnd"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Cross-head screw of the rear sockets",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "mean of the heads (2.0 px a mm)"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.6, "how": "cross (2.0 px a mm)"}},
+   "look": {"type": "screw"},
+   "material": "nickel plated steel",
+   "colour": "#d5d7d9",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/n4_back_lg_02.jpg",
+     "shows": "eight bright screws",
+     "found_on": "https://www.numark.com/product/n4"
+    },
+    {
+     "source": "RV",
+     "url": "https://www.numark.com/images/product_downloads/n4___quickstart_guide___v1.3.pdf",
+     "shows": "places of the sockets",
+     "found_on": "https://www.numark.com/product/n4",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "used_for": [
+    "rear.xlr_r_screw1",
+    "rear.xlr_r_screw2",
+    "rear.xlr_l_screw1",
+    "rear.xlr_l_screw2",
+    "rear.master_screw",
+    "rear.booth_screw",
+    "rear.input_b_screw",
+    "rear.input_a_screw"
+   ]
+  }
+ ]
+}

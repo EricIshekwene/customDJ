@@ -1,0 +1,2650 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-party-mix",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_frame",
+   "name": "Case frame: four walls and the raised rim round the top",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 325.0, "c": "pub", "src": "SPEC", "how": "the top drawing is scaled to this width"},
+    "d": {"v": 184.34, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline, without light balls and sockets"},
+    "h": {"v": 19.78, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "from the lower edge at z 11.0 to the top of the rim at z 30.78"}
+   },
+   "dims": {
+    "wall_bottom_z": {"v": 11.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "lower edge of the walls"},
+    "rim_top_z": {"v": 30.78, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "top face above the desk; the front drawing gives 30.76"},
+    "wall_lean": {"v": 0.65, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "each wall leans in by this much from bottom to top"},
+    "top_edge_r": {"v": 0.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "second outline line"},
+    "rim_w": {"v": 0.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "flat rim between the edge rounding and the groove: 0.65 to 1.15 from the side"},
+    "groove_w": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "groove between rim and top plate: 1.15 to 2.16 from the side, 1.0 at the front and 0.99 to 1.49 at the rear"},
+    "groove_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "looks nearly as deep as wide on the close-up"},
+    "corner_r": {"v": 3.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the outline"},
+    "ball_opening_dia": {"v": 21.55, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "round openings for the three light balls, their lower half is in the tab of the bottom plate"},
+    "jack_opening_dia": {"v": 6.36, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "front wall"},
+    "rca_opening_dia": {"v": 10.43, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "two round openings"},
+    "button_opening_dia": {"v": 3.97, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "light button"},
+    "tab_x0": {"v": 113.9, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "cut-out in the rear wall that takes the tab of the bottom plate"},
+    "tab_x1": {"v": 211.1, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "its other side"},
+    "tab_top_z": {"v": 16.6, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "its top, corners 3.0 mm round"},
+    "wall_t": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "usual wall of a moulded case of this size"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.05, 11.0], [0.0, 11.5], [0.65, 30.28], [0.8, 30.63], [1.15, 30.78]], "w": 325.0, "d": 184.34, "r": 3.0},
+     {"box": [320.6, 179.94, 30], "r": 2.0, "at": [0, 0, 5], "cut": true},
+     {
+      "xy": [[-160.9, -91.0], [160.9, -91.0], [160.9, 91.0], [-160.9, 91.0]],
+      "holes": [[[-158.3, -88.4], [158.3, -88.4], [158.3, 88.4], [-158.3, 88.4]]],
+      "h": 1.2,
+      "at": [0, 0, 28.7]
+     },
+     {
+      "box": [325, 2.2, 7.5],
+      "r": 0.4,
+      "at": [0, -91.07, 4.0],
+      "within": {
+       "pts": [
+        [-162.2, 12], [-162.23, 11.06], [-159.77, 10.2], [-143.62, 4.55], [-142.1, 4.12], [-140.34, 3.99], [140.34, 3.99], [142.1, 4.12], [143.62, 4.55], [159.77, 10.2],
+        [162.23, 11.06], [162.2, 12]
+       ],
+       "d": 400
+      }
+     },
+     {"pts": [[-48.6, 0], [-48.6, 13.9], [-47.7, 16.0], [-45.6, 16.9], [45.6, 16.9], [47.7, 16.0], [48.6, 13.9], [48.6, 0]], "d": 8, "at": [0, -91.17, 0], "cut": true},
+     {"cyl": [21.55, 12], "at": [-31.8, -85.17, 16.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.55, 12], "at": [0.0, -85.17, 16.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.55, 12], "at": [31.77, -85.17, 16.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [10.43, 12], "at": [127.13, -85.17, 16.57], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [10.43, 12], "at": [141.03, -85.17, 16.57], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [3.97, 12], "at": [76.47, -85.17, 18.86], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [10.5, 12], "at": [-129.1, -85.17, 15.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.36, 12], "at": [44.52, 85.17, 23.12], "axis": [0, 1, 0], "cut": true}
+    ],
+    "solids_note": "walls of 2.2 mm (estimate) with the leaning outside; under the groove runs a shelf that carries the top plate (estimate); at the rear the wall goes down to the flat bottom"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1d1d20",
+   "finish": "matt black, very fine grain",
+   "detail": [
+    "The walls lean in by 0.65 mm and end at z 11.0; below them the bottom plate slopes in at 19.3 degrees on the left, the right and the front. At the rear the wall runs straight down to the flat bottom.",
+    "Round the top plate runs a raised rim with a rounded edge and a dark groove 1.0 mm wide.",
+    "Front wall from the left: maker word, dotted model logo (both blank), headphone jack in a printed oval at x 202 to 221. Rear wall from behind, left to right: two phono sockets, dotted logo (blank), light button in a printed oval, three balls, maker word (blank), cable boot. A maker word (blank) stands on both end walls.",
+    "A black cross-head screw sits in the rear wall between and a little below the two phono sockets."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "outline, rim and groove",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "rear wall with every opening",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "front wall and jack",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "front and left wall, rim and groove close up",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit: rear wall with sockets and balls",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_REAR2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_17.jpg",
+     "shows": "real unit: rear wall with cable boot",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: left wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.numark.com/images/product_large/PartyMix_side_lights_3000x1875.jpg",
+     "shows": "right wall",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": [
+    "Rounded frame with 3 mm corners, walls 2.2 mm (estimate), leaning in 0.65 mm.",
+    "Rim 0.5 mm wide with a 0.5 mm rounded outer edge.",
+    "Cut the wall openings and the notch for the tab of the bottom plate."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside"],
+   "used_for": ["frame"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate with sloped edges and upright tab",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 324.46, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "from x 0.27 to 324.73"},
+    "d": {"v": 183.8, "c": "drw", "src": "TOP", "tol": 0.6, "how": "inside the wall outline, estimated the same gap as at the ends"},
+    "h": {"v": 12.63, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "from the flat bottom at z 3.97 to the top of the tab at z 16.6"}
+   },
+   "dims": {
+    "bottom_z": {"v": 3.97, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "flat bottom above the desk"},
+    "slope_deg": {"v": 19.3, "c": "drw", "src": "REAR_D", "tol": 0.5, "how": "slope at both ends; the front is the same on the photo from below"},
+    "flat_from_end": {"v": 22.2, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "the flat bottom begins this far from each end"},
+    "flat_from_front": {"v": 22.2, "c": "photo", "src": "A_UNDER", "tol": 1.0, "how": "the bend at the front lies as far in as at the ends"},
+    "rear_edge_z": {"v": 4.3, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "the rear wall goes straight down to here"},
+    "tab_w": {"v": 97.2, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "x 113.9 to 211.1: upright tab in the rear wall"},
+    "tab_corner_r": {"v": 3.0, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "upper corners of the tab"},
+    "tab_seam_w": {"v": 0.3, "c": "est", "src": null, "tol": 0.15, "how": "fine line round the tab"},
+    "ball_opening_dia": {"v": 21.55, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "the lower half of each round opening is in the tab"},
+    "screw_well_count": {"v": 12.0, "c": "photo", "src": "A_UNDER", "tol": 0, "how": "counted: five near the ends and the front slope on each side line and four in the flat"},
+    "screw_well_dia": {"v": 6.6, "c": "photo", "src": "A_UNDER", "tol": 0.5, "how": "dark round wells, 6.2 to 7.0"},
+    "foot_step_dia": {"v": 22.75, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "low round step round each foot"},
+    "foot_step_h": {"v": 1.19, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "z 2.78 to 3.97"},
+    "wall_t": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "usual wall"},
+    "slope_line": {
+     "pts": [[0.27, 11.04], [2.73, 10.18], [18.88, 4.53], [20.4, 4.1], [22.16, 3.97]],
+     "c": "drw",
+     "src": "REAR_D+A_UNDER",
+     "tol": 0.3,
+     "what": "slope of the left, right and front side: distance from the outer edge, height above the desk"
+    },
+    "screw_well_places": {
+     "xy": [
+      [9.9, 11.1], [9.9, 85.5], [9.9, 174.9], [315.1, 11.1], [315.1, 85.5], [315.1, 174.9], [109.6, 17.1], [215.4, 17.1], [117.9, 86.4], [207.1, 86.4], [116.6, 174.7],
+      [206.7, 150.0]
+     ],
+     "c": "photo",
+     "src": "A_UNDER",
+     "tol": 1.0,
+     "what": "middle of all twelve wells on the photo from below laid flat; the two near the front do not mirror each other: the left one stands on the front slope, the right one on the flat"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-162.23, 13.0], [-162.23, 11.04], [-159.77, 10.18], [-143.62, 4.53], [-142.1, 4.1], [-140.34, 3.97], [140.34, 3.97], [142.1, 4.1], [143.62, 4.53], [159.77, 10.18],
+       [162.23, 11.04], [162.23, 13.0]
+      ],
+      "d": 200,
+      "within": [
+       {"pts": [[-89.87, 13.0], [-89.87, 3.97], [70.01, 3.97], [71.77, 4.1], [73.29, 4.53], [89.44, 10.18], [91.9, 11.04], [91.9, 13.0]], "d": 340, "turn": 90},
+       {"inset": [[0, 0], [0, 11.0]], "w": 324.2, "d": 183.6, "r": 2.7}
+      ]
+     },
+     {
+      "pts": [
+       [-160.91, 15.2], [-160.91, 13.24], [-158.45, 12.38], [-142.3, 6.73], [-140.78, 6.3], [-139.02, 6.17], [139.02, 6.17], [140.78, 6.3], [142.3, 6.73], [158.45, 12.38],
+       [160.91, 13.24], [160.91, 15.2]
+      ],
+      "d": 100,
+      "at": [0, -37.0, 0],
+      "cut": true
+     },
+     {"inset": [[23.19, 6.17], [21.43, 6.3], [19.91, 6.73], [3.76, 12.38], [1.3, 13.24], [1.3, 20.0]], "w": 324.46, "d": 183.8, "r": 2.7, "cut": true},
+     {"pts": [[-48.6, 0], [-48.6, 13.6], [-47.7, 15.7], [-45.6, 16.6], [45.6, 16.6], [47.7, 15.7], [48.6, 13.6], [48.6, 0]], "d": 2.2, "at": [0, -91.07, 0]},
+     {"pts": [[-49, 0], [49, 0], [49, 3.97], [-49, 3.97]], "d": 5, "at": [0, -91.07, 0], "cut": true},
+     {"cyl": [21.55, 12], "at": [-31.8, -85.17, 16.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.55, 12], "at": [0.0, -85.17, 16.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.55, 12], "at": [31.77, -85.17, 16.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [-152.6, -81.07, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [-152.6, -6.67, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [-152.6, 82.73, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [152.6, -81.07, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [152.6, -6.67, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [152.6, 82.73, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [-52.9, -75.07, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [52.9, -75.07, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [-44.6, -5.77, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [44.6, -5.77, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [-45.9, 82.53, 0], "cut": true},
+     {"cyl": [6.6, 14], "at": [44.2, 57.83, 0], "cut": true},
+     {"rz": [[3.3, 9.3], [4.6, 9.3], [4.6, 14], [0, 14], [0, 11.7], [3.3, 11.7], [3.3, 9.3]], "at": [-152.6, -81.07, 0]},
+     {"rz": [[3.3, 9.3], [4.6, 9.3], [4.6, 14], [0, 14], [0, 11.7], [3.3, 11.7], [3.3, 9.3]], "at": [-152.6, -6.67, 0]},
+     {"rz": [[3.3, 9.3], [4.6, 9.3], [4.6, 14], [0, 14], [0, 11.7], [3.3, 11.7], [3.3, 9.3]], "at": [-152.6, 82.73, 0]},
+     {"rz": [[3.3, 9.3], [4.6, 9.3], [4.6, 14], [0, 14], [0, 11.7], [3.3, 11.7], [3.3, 9.3]], "at": [152.6, -81.07, 0]},
+     {"rz": [[3.3, 9.3], [4.6, 9.3], [4.6, 14], [0, 14], [0, 11.7], [3.3, 11.7], [3.3, 9.3]], "at": [152.6, -6.67, 0]},
+     {"rz": [[3.3, 9.3], [4.6, 9.3], [4.6, 14], [0, 14], [0, 11.7], [3.3, 11.7], [3.3, 9.3]], "at": [152.6, 82.73, 0]},
+     {"rz": [[3.3, 5.57], [4.6, 5.57], [4.6, 14], [0, 14], [0, 7.97], [3.3, 7.97], [3.3, 5.57]], "at": [-52.9, -75.07, 0]},
+     {"rz": [[3.3, 5.57], [4.6, 5.57], [4.6, 14], [0, 14], [0, 7.97], [3.3, 7.97], [3.3, 5.57]], "at": [52.9, -75.07, 0]},
+     {"rz": [[3.3, 5.57], [4.6, 5.57], [4.6, 14], [0, 14], [0, 7.97], [3.3, 7.97], [3.3, 5.57]], "at": [-44.6, -5.77, 0]},
+     {"rz": [[3.3, 5.57], [4.6, 5.57], [4.6, 14], [0, 14], [0, 7.97], [3.3, 7.97], [3.3, 5.57]], "at": [44.6, -5.77, 0]},
+     {"rz": [[3.3, 9.4], [4.6, 9.4], [4.6, 14], [0, 14], [0, 11.8], [3.3, 11.8], [3.3, 9.4]], "at": [-45.9, 82.53, 0]},
+     {"rz": [[3.3, 5.57], [4.6, 5.57], [4.6, 14], [0, 14], [0, 7.97], [3.3, 7.97], [3.3, 5.57]], "at": [44.2, 57.83, 0]},
+     {"rz": [[9.95, 2.78], [11.37, 2.78], [11.37, 4.5], [9.95, 4.5], [9.95, 2.78]], "at": [-114.2, -70.57, 0]},
+     {"rz": [[9.95, 2.78], [11.37, 2.78], [11.37, 4.5], [9.95, 4.5], [9.95, 2.78]], "at": [114.2, -70.57, 0]},
+     {"rz": [[9.95, 2.78], [11.37, 2.78], [11.37, 4.5], [9.95, 4.5], [9.95, 2.78]], "at": [-114.2, 55.23, 0]},
+     {"rz": [[9.95, 2.78], [11.37, 2.78], [11.37, 4.5], [9.95, 4.5], [9.95, 2.78]], "at": [114.2, 55.23, 0]}
+    ],
+    "solids_note": "plate with the estimated wall of 2.2 mm, sloped on three sides, the tab in the rear wall, twelve wells and the four round steps"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1a1a1c",
+   "finish": "matt black, fine grain",
+   "detail": [
+    "A plate of its own, let into the walls: a fine seam runs round it.",
+    "Flat in the middle, sloped up at 19.3 degrees on three sides with a soft bend; the slopes meet in straight hip lines at both front corners.",
+    "At the rear it turns up into a tab with rounded corners that carries the lower half of the three light balls.",
+    "Twelve round screw wells with black cross-head screws close under the mouth.",
+    "Four round feet, each on a low round step. On used unit A one foot has come off and was stuck beside its place: the empty step shows the true one.",
+    "No vents."
+   ],
+   "references": [
+    {
+     "source": "A_UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_25.jpg",
+     "shows": "real unit: whole underside",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_LABEL",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_27.jpg",
+     "shows": "real unit: grain and labels",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "slopes, tab, feet from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "slopes from the front",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit: tab and seam",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.numark.com/images/product_large/PartyMix_side_lights_3000x1875.jpg",
+     "shows": "sloped lower edge at the right end",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": [
+    "Pull the front outline along the depth and cut it with the side outline.",
+    "Add the tab in the rear wall and cut the lower half of the three openings.",
+    "Cut the twelve wells."
+   ],
+   "unknown": ["wall thickness", "ribs inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.68, "c": "drw", "src": "TOP", "tol": 0.2, "how": "x 2.16 to 322.84"},
+    "d": {"v": 180.69, "c": "drw", "src": "TOP", "tol": 0.3, "how": "y 1.49 to 182.18"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.99, "c": "drw", "src": "TOP", "tol": 0.2, "how": "corner arc"},
+    "edge_r": {"v": 0.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "second line at 2.65"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#222226",
+   "finish": "matt black, very fine grain; white and coral red print",
+   "detail": ["Lies level with the rim; a groove 1.0 mm wide runs round it.", "The round wells of the jogs have a sloped edge (91.6 to 87.6 mm)."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/party-mix/gallery/top-down-flat/party-mix-top-down-xl.jpg",
+     "shows": "straight from above",
+     "found_on": "https://serato.com/dj/hardware/numark-party-mix"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "straight from above, 3000 px",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "edge with groove close up",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_TOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_31_53.jpg",
+     "shows": "real unit from above, lights off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/6e6fed86-5781-4fef-8754-b754d3eb17be?rule=ecg_mp_eps$_87.jpg",
+     "shows": "another real unit from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2449160732-numark-party-mix-ii-dj-controller-zo-goed-als-nieuw"
+    }
+   ],
+   "build": ["Rounded plate with a 0.5 mm edge.", "Cut one opening for every control from assembly.json."],
+   "unknown": ["true thickness"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "mixer_panel",
+   "name": "Gloss panel under the middle knobs",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 34.15, "c": "drw", "src": "TOP", "tol": 0.1, "how": "x 145.42 to 179.57"},
+    "d": {"v": 141.87, "c": "drw", "src": "TOP", "tol": 0.1, "how": "y 7.25 to 149.12"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "thin let-in panel; its thickness is not seen"},
+    "corner_r": {"v": 3.2, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outer line"}
+   },
+   "dims": {
+    "border_w": {"v": 0.5, "c": "drw", "src": "TOP", "tol": 0.1, "how": "second line inside the outline: a bevelled edge"},
+    "proud": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "level with the top plate or a hair above it"}
+   },
+   "look": {"type": "plate", "style": "gloss"},
+   "material": "plastic",
+   "colour": "#060608",
+   "finish": "gloss black, mirrors the knobs; bright line along its bevelled edge",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "two outlines",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "gloss surface with mirrored knobs",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_MIX",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_03.jpg",
+     "shows": "real unit: the whole panel",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit: its rear corner with the bevelled edge",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [1080.0, 380.0, 1280.0, 640.0]
+    }
+   ],
+   "build": ["Thin rounded plate level with the top plate, bevel 0.5 mm.", "Gloss black."],
+   "unknown": ["thickness"],
+   "used_for": ["mixer_panel"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.86, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "three feet drawn"},
+    "h": {"v": 3.97, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "desk to the flat bottom; 2.78 of it below the round step"}
+   },
+   "dims": {"edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}},
+   "profile": {"kind": "solids", "solids": [{"rz": [[0, 0], [9.5, 0], [9.93, 0.4], [9.93, 3.97], [0, 3.97]]}], "base": "desk"},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#161616",
+   "finish": "matt",
+   "detail": ["All four are the same, stuck into a low round step of 22.75 mm."],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "foot and step from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_25.jpg",
+     "shows": "real unit: four feet, one empty step",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "feet from behind",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": ["Short cylinder with a small edge rounding."],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw",
+   "kind": "screw",
+   "count": 13,
+   "size": {
+    "dia": {"v": 5.4, "c": "photo", "src": "A_UNDER", "tol": 0.5, "how": "dark head that fills the well, 5 to 5.8"},
+    "h": {"v": 2.4, "c": "est", "src": null, "tol": 0.3, "how": "ISO 7045 M3 head"}
+   },
+   "dims": {"well_dia": {"v": 6.6, "c": "photo", "src": "A_UNDER", "tol": 0.5, "how": "twelve round wells"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.7, 0], [2.7, 0.9], [2.45, 1.5], [1.9, 2.0], [1.1, 2.3], [0, 2.4]]},
+     {"box": [3.0, 0.7, 1.4], "at": [0, 0, 1.2], "turn": 0, "cut": true},
+     {"box": [3.0, 0.7, 1.4], "at": [0, 0, 1.2], "turn": 90, "cut": true}
+    ],
+    "base": "underside of the head; its width is seen on a photo, its height is the norm"
+   },
+   "look": {"type": "screw"},
+   "material": "steel, blackened",
+   "colour": "#1c1c1d",
+   "finish": "black, cross recess with bright edges",
+   "references": [
+    {
+     "source": "A_UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_25.jpg",
+     "shows": "real unit: cross-head screws in the wells",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [30.0, 640.0, 120.0, 700.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "screw between the phono sockets",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [560.0, 800.0, 620.0, 860.0]
+    },
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit: the same screw behind the sockets",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "screw_end_left_rear",
+    "screw_end_left_middle",
+    "screw_end_left_front",
+    "screw_end_right_rear",
+    "screw_end_right_middle",
+    "screw_end_right_front",
+    "screw_rear_left",
+    "screw_rear_right",
+    "screw_middle_left",
+    "screw_middle_right",
+    "screw_front_left",
+    "screw_front_right",
+    "screw_rear_wall"
+   ]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 54.4, "c": "photo", "src": "A_LABEL+A_UNDER", "tol": 0.8, "how": "x 131.6 to 186.0"},
+    "d": {"v": 31.0, "c": "photo", "src": "A_LABEL+A_UNDER", "tol": 0.6, "how": "0.571 of its width on the close-up"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.05, "how": "usual plastic label"},
+    "corner_r": {"v": 1.6, "c": "photo", "src": "A_LABEL", "tol": 0.4, "how": "rounded corners"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [54.4, 31.0, 0.12], "r": 1.6}], "base": "flat bottom; the printing is in dossier.json, bottom_panel"},
+   "look": {"type": "label"},
+   "material": "plastic film, printed",
+   "colour": "#101011",
+   "finish": "satin black with white print",
+   "detail": ["Its printing is listed line by line in dossier.json under bottom_panel.", "Maker word, model logo and address line stay blank."],
+   "references": [
+    {
+     "source": "A_LABEL",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_27.jpg",
+     "shows": "real unit: every line",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_25.jpg",
+     "shows": "real unit: its place",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [570.0, 210.0, 790.0, 370.0]
+    }
+   ],
+   "build": ["Flat label with rounded corners.", "White print from the list bottom_panel."],
+   "used_for": ["rating_label"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 56.2, "c": "photo", "src": "A_LABEL+A_UNDER", "tol": 0.8, "how": "x 131.2 to 187.4"},
+    "d": {"v": 13.2, "c": "photo", "src": "A_LABEL+A_UNDER", "tol": 0.5, "how": "0.234 of its width"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "usual paper label"},
+    "corner_r": {"v": 1.6, "c": "photo", "src": "A_LABEL", "tol": 0.4, "how": "rounded corners"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [56.2, 13.2, 0.1], "r": 1.6}], "base": "flat bottom; the printing is in dossier.json, bottom_panel"},
+   "look": {"type": "label"},
+   "material": "paper or film, printed",
+   "colour": "#f0f0ee",
+   "finish": "satin white with black print",
+   "detail": ["Bar code and one line of digits; every unit has its own number, so use a made-up one."],
+   "references": [
+    {
+     "source": "A_LABEL",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_27.jpg",
+     "shows": "real unit: bars and digits",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_UNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_25.jpg",
+     "shows": "real unit: its place",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [580.0, 305.0, 790.0, 365.0]
+    }
+   ],
+   "build": ["Flat label with rounded corners.", "Black bars and one line of digits."],
+   "used_for": ["serial_label"]
+  },
+  {
+   "id": "light_ball",
+   "name": "Party light: clear dome with facets inside",
+   "kind": "lens",
+   "count": 3,
+   "size": {
+    "dia": {"v": 21.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "arc of the dome seen from above, radius 10.86; the sister's ball has 10.95"},
+    "protrude": {"v": 8.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "stands out of the rear wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 21.55, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "round opening in the rear wall"},
+    "centre_behind_wall": {"v": 2.45, "c": "drw", "src": "TOP", "tol": 0.2, "how": "radius less what stands out"},
+    "pitch": {"v": 31.79, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "130.7, 162.5, 194.27"},
+    "facets_per_ring": {"v": 12.0, "c": "photo", "src": "L_BALL", "tol": 0, "how": "corners per ring, fitted on the sister unit"},
+    "facet_corners": {
+     "rings": [[4.3, 7.41, 5.4], [7.07, 5.45, 20.4], [8.96, 2.96, 5.4], [10.06, 0.17, 20.4]],
+     "c": "photo",
+     "src": "L_BALL+A_REAR1",
+     "tol": 0.5,
+     "what": "rings of 12 corners, one every 30 degrees: [radius from the axis, height above the wall, angle of the first corner]. Measured on the sister unit's ball, moved 1.2 mm out as this ball stands out further; the pattern of triangles on this unit's photos is the same"
+    },
+    "shell_t": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "the corners lie a little under the smooth dome"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [10.95, -2.45], [10.85, -1.0], [10.67, 0.0], [10.21, 1.5], [9.5, 3.0], [8.7, 4.2], [7.63, 5.4], [6.45, 6.4], [5.17, 7.2], [3.85, 7.8], [2.55, 8.2], [1.48, 8.4],
+     [0.0, 8.5]
+    ],
+    "base": "rear wall of the case; negative heights lie inside it",
+    "c": "drw",
+    "src": "TOP+REAR_D",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [[10.85, -1.0], [10.67, 0.0], [10.21, 1.5], [9.5, 3.0], [8.7, 4.2], [7.63, 5.4], [6.45, 6.4], [5.17, 7.2], [3.85, 7.8], [2.55, 8.2], [1.48, 8.4], [0.0, 8.5]],
+      "alpha": 0.25
+     },
+     {
+      "xy": [
+       [4.28, 0.4], [3.51, 2.49], [1.79, 3.91], [-0.4, 4.28], [-2.49, 3.51], [-3.91, 1.79], [-4.28, -0.4], [-3.51, -2.49], [-1.79, -3.91], [0.4, -4.28], [2.49, -3.51],
+       [3.91, -1.79]
+      ],
+      "h": 0.1,
+      "at": [0, 0, 7.31],
+      "alpha": 0.6
+     },
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [4.778, 1.777, 6.715], "axis": [-0.778, -0.289, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [5.929, 0.56, 6.064], "axis": [-0.787, -0.074, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [3.249, 3.928, 6.715], "axis": [-0.529, -0.639, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [4.854, 3.45, 6.064], "axis": [-0.644, -0.458, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [0.85, 5.026, 6.715], "axis": [-0.138, -0.818, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [2.479, 5.415, 6.064], "axis": [-0.329, -0.719, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [-1.777, 4.778, 6.715], "axis": [0.289, -0.778, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [-0.56, 5.929, 6.064], "axis": [0.074, -0.787, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [-3.928, 3.249, 6.715], "axis": [0.639, -0.529, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [-3.45, 4.854, 6.064], "axis": [0.458, -0.644, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [-5.026, 0.85, 6.715], "axis": [0.818, -0.138, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [-5.415, 2.479, 6.064], "axis": [0.719, -0.329, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [-4.778, -1.777, 6.715], "axis": [0.778, 0.289, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [-5.929, -0.56, 6.064], "axis": [0.787, 0.074, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [-3.249, -3.928, 6.715], "axis": [0.529, 0.639, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [-4.854, -3.45, 6.064], "axis": [0.644, 0.458, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [-0.85, -5.026, 6.715], "axis": [0.138, 0.818, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [-2.479, -5.415, 6.064], "axis": [0.329, 0.719, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [1.777, -4.778, 6.715], "axis": [-0.289, 0.778, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [0.56, -5.929, 6.064], "axis": [-0.074, 0.787, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [3.928, -3.249, 6.715], "axis": [-0.639, 0.529, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [3.45, -4.854, 6.064], "axis": [-0.458, 0.644, 0.613], "alpha": 0.6},
+     {"pts": [[-1.113, 1.171], [1.113, 1.171], [0.0, -2.343]], "d": 0.1, "at": [5.026, -0.85, 6.715], "axis": [-0.818, 0.138, 0.558], "alpha": 0.6},
+     {"pts": [[0.0, 2.133], [-1.83, -1.067], [1.83, -1.067]], "d": 0.1, "at": [5.415, -2.479, 6.064], "axis": [-0.719, 0.329, 0.613], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [6.115, 4.345, 4.587], "axis": [-0.53, -0.377, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [7.577, 2.818, 3.763], "axis": [-0.503, -0.187, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [3.123, 6.821, 4.587], "axis": [-0.271, -0.591, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [5.153, 6.229, 3.763], "axis": [-0.342, -0.414, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [-0.706, 7.468, 4.587], "axis": [0.061, -0.647, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [1.348, 7.971, 3.763], "axis": [-0.089, -0.529, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [-4.345, 6.115, 4.587], "axis": [0.377, -0.53, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [-2.818, 7.577, 3.763], "axis": [0.187, -0.503, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [-6.821, 3.123, 4.587], "axis": [0.591, -0.271, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [-6.229, 5.153, 3.763], "axis": [0.414, -0.342, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [-7.468, -0.706, 4.587], "axis": [0.647, 0.061, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [-7.971, 1.348, 3.763], "axis": [0.529, -0.089, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [-6.115, -4.345, 4.587], "axis": [0.53, 0.377, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [-7.577, -2.818, 3.763], "axis": [0.503, 0.187, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [-3.123, -6.821, 4.587], "axis": [0.271, 0.591, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [-5.153, -6.229, 3.763], "axis": [0.342, 0.414, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [0.706, -7.468, 4.587], "axis": [-0.061, 0.647, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [-1.348, -7.971, 3.763], "axis": [0.089, 0.529, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [4.345, -6.115, 4.587], "axis": [-0.377, 0.53, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [2.818, -7.577, 3.763], "axis": [-0.187, 0.503, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [6.821, -3.123, 4.587], "axis": [-0.591, 0.271, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [6.229, -5.153, 3.763], "axis": [-0.414, 0.342, 0.844], "alpha": 0.6},
+     {"pts": [[-1.83, 1.092], [1.83, 1.092], [0.0, -2.185]], "d": 0.1, "at": [7.468, 0.706, 4.587], "axis": [-0.647, -0.061, 0.76], "alpha": 0.6},
+     {"pts": [[0.0, 1.968], [-2.319, -0.984], [2.319, -0.984]], "d": 0.1, "at": [7.971, -1.348, 3.763], "axis": [-0.529, 0.089, 0.844], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [8.509, 3.165, 2.008], "axis": [-0.422, -0.157, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [9.375, 0.886, 1.087], "axis": [-0.261, -0.025, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [5.787, 6.995, 2.008], "axis": [-0.287, -0.347, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [7.676, 5.455, 1.087], "axis": [-0.213, -0.152, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [1.514, 8.951, 2.008], "axis": [-0.075, -0.444, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [3.92, 8.562, 1.087], "axis": [-0.109, -0.238, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [-3.165, 8.509, 2.008], "axis": [0.157, -0.422, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [-0.886, 9.375, 1.087], "axis": [0.025, -0.261, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [-6.995, 5.787, 2.008], "axis": [0.347, -0.287, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [-5.455, 7.676, 1.087], "axis": [0.152, -0.213, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [-8.951, 1.514, 2.008], "axis": [0.444, -0.075, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [-8.562, 3.92, 1.087], "axis": [0.238, -0.109, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [-8.509, -3.165, 2.008], "axis": [0.422, 0.157, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [-9.375, -0.886, 1.087], "axis": [0.261, 0.025, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [-5.787, -6.995, 2.008], "axis": [0.287, 0.347, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [-7.676, -5.455, 1.087], "axis": [0.213, 0.152, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [-1.514, -8.951, 2.008], "axis": [0.075, 0.444, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [-3.92, -8.562, 1.087], "axis": [0.109, 0.238, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [3.165, -8.509, 2.008], "axis": [-0.157, 0.422, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [0.886, -9.375, 1.087], "axis": [-0.025, 0.261, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [6.995, -5.787, 2.008], "axis": [-0.347, 0.287, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [5.455, -7.676, 1.087], "axis": [-0.152, 0.213, 0.965], "alpha": 0.6},
+     {"pts": [[-2.319, 1.041], [2.319, 1.041], [0.0, -2.083]], "d": 0.1, "at": [8.951, -1.514, 2.008], "axis": [-0.444, 0.075, 0.893], "alpha": 0.6},
+     {"pts": [[0.0, 1.927], [-2.604, -0.964], [2.604, -0.964]], "d": 0.1, "at": [8.562, -3.92, 1.087], "axis": [-0.238, 0.109, 0.965], "alpha": 0.6}
+    ],
+    "solids_note": "first the smooth dome, then the flat table, then the 72 triangles as plates of 0.1 mm whose outer faces meet in the corners of facet_corners"
+   },
+   "look": {"type": "lamp", "style": "lens faceted clear"},
+   "material": "clear acrylic or polycarbonate (est)",
+   "colour": "#e8eef2",
+   "finish": "clear and glossy: smooth outside, sharp flat facets under it",
+   "detail": [
+    "Smooth round outline; the facets are seen through it: a 12-sided table at the tip, then three rings of 24 triangles.",
+    "Switched off the balls look like cut glass, silvery white and grey (two used units).",
+    "When lit, each ball shows one white-hot star at its lamp; the facets throw coloured triangles on the desk behind the unit."
+   ],
+   "light": {
+    "colour": "any colour (RGB), changes with the music; on the maker's photo from behind, left to right: green, red, blue",
+    "where": "whole ball, brightest at its lamp",
+    "rgb": ["#2ee06a", "#ff3b5c", "#2f9bff"]
+   },
+   "references": [
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit: balls off, every facet",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [880.0, 160.0, 1100.0, 340.0]
+    },
+    {
+     "source": "A_REAR2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_17.jpg",
+     "shows": "real unit: balls off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "three lit balls from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1180.0, 700.0, 1820.0, 860.0]
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "round openings",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "arcs from above",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "L_BALL",
+     "url": "https://cf1.zzounds.com/media/productmedia/fit%2C2018by3200/quality%2C85/2_835453-efd1442574d41cfcb2b8fd3f58cb8be4.jpg",
+     "shows": "sister unit: facets close up"
+    }
+   ],
+   "build": [
+    "Outer skin: sphere of radius 10.95, its centre 2.45 mm inside the wall, smooth.",
+    "Inner skin: flat facets through the four rings of corners.",
+    "Clear glass shader between both skins, air inside.",
+    "Put ball_led behind it."
+   ],
+   "unknown": ["thickness of the shell"],
+   "used_for": ["rear.light_1", "rear.light_2", "rear.light_3"]
+  },
+  {
+   "id": "ball_led",
+   "name": "Lamp behind the light ball",
+   "kind": "led",
+   "count": 3,
+   "size": {
+    "w": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "RGB lamp of the 5050 kind; hidden behind the ball"},
+    "d": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "as its width"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "5050 package"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 1.4], [0.2, 1.6]], "w": 5.0, "d": 5.0, "r": 0.3}, {"cyl": [3.6, 0.1], "at": [0, 0, 1.55], "colour": "#ffffff", "glow": 1.0}],
+    "base": "back of the lamp; estimate"
+   },
+   "look": {"type": "led"},
+   "material": "white SMD package",
+   "colour": "#f2f2ee",
+   "finish": "matt white, clear window",
+   "light": {"colour": "RGB", "count": 3},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "one bright star in each ball",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/party-mix/gallery/reverse/numark-party-mix-reverse-xl.jpg",
+     "shows": "the same from another picture",
+     "found_on": "https://serato.com/dj/hardware/numark-party-mix"
+    },
+    {
+     "source": "L_BALL",
+     "url": "https://cf1.zzounds.com/media/productmedia/fit%2C2018by3200/quality%2C85/2_835453-efd1442574d41cfcb2b8fd3f58cb8be4.jpg",
+     "shows": "sister unit: bright points close up"
+    }
+   ],
+   "build": ["Small emissive square on the axis of the ball, behind the wall."],
+   "unknown": ["type of the lamp"],
+   "standard_part": "led_smd_5050",
+   "used_for": ["rear.led_1", "rear.led_2", "rear.led_3"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 18.27, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "d": {"v": 13.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "keys stand 1.95 mm above the top face; the front drawing gives the same"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.26, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "corner of the opening"},
+    "top_w": {"v": 17.28, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "top_d": {"v": 12.31, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "field_w": {"v": 16.8, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"},
+    "field_d": {"v": 11.77, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.46], [0.14, 1.81], [0.49, 1.95]], "w": 18.27, "d": 13.3, "r": 1.0, "colour": "#ff6a3a", "glow": 0.8},
+     {"box": [16.8, 11.77, 0.04], "r": 0.5, "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "light": "#ff6a3a", "hole": {"w": 19.26, "d": 14.3}, "photo_color": "#ff6a3a"},
+   "material": "milky plastic, printed black on top; hard, not rubber",
+   "colour": "#ff6a3a edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black top",
+   "detail": [
+    "The coloured edge shows as a rim of about 0.7 mm round the black field and down all four sides.",
+    "The number stands in the rear left corner of the field, 4.0 mm high. Orange on the maker's close-ups, yellow on their three-quarter view: two lit states.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#ff6a3a", "where": "edge, sides and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "lit, close up: rim and sides",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1180.0, 1020.0, 2660.0, 1420.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "lit, straight from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: keys off, milky sides",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [800.0, 0.0, 1200.0, 240.0]
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "height behind the jog",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_DECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_01.jpg",
+     "shows": "real unit from above, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": [
+    "Rounded box with a 0.5 mm rounded top edge.",
+    "Black field on the flat top with the letters left out, so that they glow.",
+    "Opening in the plate 0.5 mm larger all round."
+   ],
+   "used_for": ["deck_left.pad1", "deck_left.pad2", "deck_left.pad3", "deck_left.pad4", "deck_right.pad1", "deck_right.pad2", "deck_right.pad3", "deck_right.pad4"]
+  },
+  {
+   "id": "key_mode",
+   "name": "PAD MODE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.27, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "d": {"v": 7.34, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "keys stand 1.95 mm above the top face; the front drawing gives the same"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.26, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_d": {"v": 8.34, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "corner of the opening"},
+    "top_w": {"v": 17.27, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "top_d": {"v": 6.36, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "field_w": {"v": 16.73, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"},
+    "field_d": {"v": 5.96, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.45], [0.14, 1.8], [0.5, 1.95]], "w": 18.27, "d": 7.34, "r": 1.0, "colour": "#ffb8c4", "glow": 0.8},
+     {"box": [16.73, 5.96, 0.04], "r": 0.5, "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffb8c4", "hole": {"w": 19.26, "d": 8.34}},
+   "material": "milky plastic, printed black on top; hard, not rubber",
+   "colour": "#ffb8c4 edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black top",
+   "detail": [
+    "The coloured edge shows as a rim of about 0.7 mm round the black field and down all four sides.",
+    "Mark: four small rounded squares, two by two, together 6.8 x 4.9 mm.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#ffb8c4", "where": "edge, sides and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "lit, close up: rim and sides",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1180.0, 1020.0, 2660.0, 1420.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "lit, straight from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: keys off, milky sides",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [800.0, 0.0, 1200.0, 240.0]
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "height behind the jog",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_DECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_01.jpg",
+     "shows": "real unit from above, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": [
+    "Rounded box with a 0.5 mm rounded top edge.",
+    "Black field on the flat top with the letters left out, so that they glow.",
+    "Opening in the plate 0.5 mm larger all round."
+   ],
+   "used_for": ["deck_left.pad_mode", "deck_right.pad_mode"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.27, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "d": {"v": 13.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "keys stand 1.95 mm above the top face; the front drawing gives the same"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.26, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "corner of the opening"},
+    "top_w": {"v": 17.28, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "top_d": {"v": 12.31, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "field_w": {"v": 16.8, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"},
+    "field_d": {"v": 11.77, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.46], [0.14, 1.81], [0.49, 1.95]], "w": 18.27, "d": 13.3, "r": 1.0, "colour": "#5560ff", "glow": 0.8},
+     {"box": [16.8, 11.77, 0.04], "r": 0.5, "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#5560ff", "hole": {"w": 19.26, "d": 14.3}},
+   "material": "milky plastic, printed black on top; hard, not rubber",
+   "colour": "#5560ff edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black top",
+   "detail": [
+    "The coloured edge shows as a rim of about 0.7 mm round the black field and down all four sides.",
+    "Word SYNC in the middle, 4.7 mm high; violet blue sides.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#5560ff", "where": "edge, sides and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "lit, close up: rim and sides",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1180.0, 1020.0, 2660.0, 1420.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "lit, straight from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: keys off, milky sides",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [800.0, 0.0, 1200.0, 240.0]
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "height behind the jog",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_DECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_01.jpg",
+     "shows": "real unit from above, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": [
+    "Rounded box with a 0.5 mm rounded top edge.",
+    "Black field on the flat top with the letters left out, so that they glow.",
+    "Opening in the plate 0.5 mm larger all round."
+   ],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.27, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "d": {"v": 13.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "keys stand 1.95 mm above the top face; the front drawing gives the same"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.26, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "corner of the opening"},
+    "top_w": {"v": 17.28, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "top_d": {"v": 12.31, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "field_w": {"v": 16.8, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"},
+    "field_d": {"v": 11.77, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.46], [0.14, 1.81], [0.49, 1.95]], "w": 18.27, "d": 13.3, "r": 1.0, "colour": "#ff4038", "glow": 0.8},
+     {"box": [16.8, 11.77, 0.04], "r": 0.5, "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff4038", "hole": {"w": 19.26, "d": 14.3}},
+   "material": "milky plastic, printed black on top; hard, not rubber",
+   "colour": "#ff4038 edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black top",
+   "detail": [
+    "The coloured edge shows as a rim of about 0.7 mm round the black field and down all four sides.",
+    "Word CUE in the middle, 4.7 mm high.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#ff4038", "where": "edge, sides and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "lit, close up: rim and sides",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1180.0, 1020.0, 2660.0, 1420.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "lit, straight from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: keys off, milky sides",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [800.0, 0.0, 1200.0, 240.0]
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "height behind the jog",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_DECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_01.jpg",
+     "shows": "real unit from above, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": [
+    "Rounded box with a 0.5 mm rounded top edge.",
+    "Black field on the flat top with the letters left out, so that they glow.",
+    "Opening in the plate 0.5 mm larger all round."
+   ],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.27, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "d": {"v": 13.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "keys stand 1.95 mm above the top face; the front drawing gives the same"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.26, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_d": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.2, "how": "corner of the opening"},
+    "top_w": {"v": 17.28, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "top_d": {"v": 12.31, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "field_w": {"v": 16.8, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"},
+    "field_d": {"v": 11.77, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.46], [0.14, 1.81], [0.49, 1.95]], "w": 18.27, "d": 13.3, "r": 1.0, "colour": "#1fe06a", "glow": 0.8},
+     {"box": [16.8, 11.77, 0.04], "r": 0.5, "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#1fe06a", "hole": {"w": 19.26, "d": 14.3}},
+   "material": "milky plastic, printed black on top; hard, not rubber",
+   "colour": "#1fe06a edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black top",
+   "detail": [
+    "The coloured edge shows as a rim of about 0.7 mm round the black field and down all four sides.",
+    "Mark: triangle and two bars, 4.6 mm high.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#1fe06a", "where": "edge, sides and lettering; the black field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "lit, close up: rim and sides",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1180.0, 1020.0, 2660.0, 1420.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "lit, straight from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: keys off, milky sides",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [800.0, 0.0, 1200.0, 240.0]
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "height behind the jog",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_DECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_01.jpg",
+     "shows": "real unit from above, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": [
+    "Rounded box with a 0.5 mm rounded top edge.",
+    "Black field on the flat top with the letters left out, so that they glow.",
+    "Opening in the plate 0.5 mm larger all round."
+   ],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_phones",
+   "name": "Headphone cue key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.93, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "as the keys; seen beside the jog"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.92, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_bevel_dia": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.15, "how": "outer edge of the round dish round the opening"},
+    "top_dia": {"v": 8.94, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "print_disc_dia": {"v": 7.94, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black printed disc"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.5], [4.96, -1.5], [4.96, 1.45], [4.93, 1.64], [4.82, 1.8], [4.66, 1.91], [4.47, 1.95], [0, 1.95]], "colour": "#ff4038", "glow": 0.8},
+     {"cyl": [7.94, 0.04], "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "round_icon framed", "hole_dia": 10.92, "light": "#ff4038"},
+   "material": "milky plastic, printed black on top",
+   "colour": "#ff4038 edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black disc",
+   "detail": [
+    "Stands in a shallow round dish.",
+    "Black disc of 7.94 mm on the top; the lit rim round it is 1.0 mm wide.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#ff4038", "where": "edge and mark; the black disc stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "headphone key lit, from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "headphone key lit, close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1730.0, 1380.0, 1900.0, 1520.0]
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "both keys lit, close up",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: scratch key off, milky",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [630.0, 200.0, 720.0, 270.0]
+    },
+    {
+     "source": "A_RIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_09.jpg",
+     "shows": "real unit: both keys off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Low cylinder with a rounded top edge.", "Dish of 14.3 mm sloping down to the opening."],
+   "used_for": ["deck_left.phones", "deck_right.phones"]
+  },
+  {
+   "id": "key_scratch",
+   "name": "SCRATCH key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.93, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.95, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "as the keys; seen beside the jog"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.92, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "opening_bevel_dia": {"v": 14.3, "c": "drw", "src": "TOP", "tol": 0.15, "how": "outer edge of the round dish round the opening"},
+    "top_dia": {"v": 8.94, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"},
+    "print_disc_dia": {"v": 7.94, "c": "drw", "src": "TOP", "tol": 0.1, "how": "black printed disc"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.5], [4.96, -1.5], [4.96, 1.45], [4.93, 1.64], [4.82, 1.8], [4.66, 1.91], [4.47, 1.95], [0, 1.95]], "colour": "#ff4038", "glow": 0.8},
+     {"cyl": [7.94, 0.04], "at": [0, 0, 1.92], "colour": "#0d0d10"}
+    ],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "round_icon framed", "hole_dia": 10.92, "light": "#ff4038"},
+   "material": "milky plastic, printed black on top",
+   "colour": "#ff4038 edge when lit, #8f94a3 milky when off; #0d0d10 top",
+   "finish": "satin edge, matt black disc",
+   "detail": [
+    "Stands in a shallow round dish.",
+    "Black disc of 7.94 mm on the top; the lit rim round it is 1.0 mm wide.",
+    "Switched off the whole key is milky grey blue (about #8f94a3), the field stays black and letters are dim grey: seen on used unit A."
+   ],
+   "light": {"colour": "#ff4038", "where": "edge and mark; the black disc stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "scratch key lit, from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "headphone key lit, close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1730.0, 1380.0, 1900.0, 1520.0]
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "both keys lit, close up",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: scratch key off, milky",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [630.0, 200.0, 720.0, 270.0]
+    },
+    {
+     "source": "A_RIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_09.jpg",
+     "shows": "real unit: both keys off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Low cylinder with a rounded top edge.", "Dish of 14.3 mm sloping down to the opening."],
+   "used_for": ["deck_left.scratch", "deck_right.scratch"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.94, "c": "drw", "src": "TOP", "tol": 0.12, "how": "outer line of the key"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.4, "how": "looks as high as the round lit keys"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.54, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "top_dia": {"v": 6.95, "c": "drw", "src": "TOP", "tol": 0.12, "how": "flat top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [3.97, -1.5], [3.97, 1.3], [3.93, 1.49], [3.82, 1.65], [3.66, 1.76], [3.48, 1.8], [0, 1.8]]}],
+    "base": "top face; z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "button", "style": "round_text", "hole_dia": 8.54},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black, white number; not lit",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1410.0, 660.0, 1660.0, 800.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_MIX",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_03.jpg",
+     "shows": "real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Low cylinder with a rounded top edge."],
+   "used_for": ["mixer.load_1", "mixer.load_2"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 9,
+   "size": {
+    "dia": {"v": 11.09, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "body where the flutes start"},
+    "skirt_dia": {"v": 13.24, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "foot of the knob"},
+    "h": {"v": 19.79, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "top of the cap"},
+    "top_dia": {"v": 8.6, "c": "drw", "src": "TOP", "tol": 0.2, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 14.89, "c": "drw", "src": "TOP", "tol": 0.1, "how": "opening in the plate"},
+    "foot_h": {"v": 3.99, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "nearly straight foot"},
+    "shoulder_h": {"v": 6.51, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "slope between foot and body"},
+    "body_dia_top": {"v": 10.4, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "body under the top rounding"},
+    "flute_count": {"v": 10.0, "c": "drw", "src": "TOP", "tol": 0, "how": "drawn round the knob"},
+    "flute_pitch_deg": {"v": 32.73, "c": "drw", "src": "TOP", "tol": 0.3, "how": "360 / 11: the pointer takes the eleventh place"},
+    "pointer_w": {"v": 0.72, "c": "drw", "src": "TOP", "tol": 0.1, "how": "white line"},
+    "top_sunk": {"v": 0.5, "c": "drw", "src": "L_SIDE", "tol": 0.2, "how": "sunk disc in the top; the same knob on the sister unit"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[6.62, 0.0], [6.55, 3.99], [5.54, 6.5], [5.2, 19.3], [4.95, 19.55], [4.36, 19.79], [4.21, 19.79], [3.87, 19.34], [0.0, 19.3]],
+    "base": "top face",
+    "c": "drw",
+    "src": "REAR_D+TOP",
+    "tol": 0.15,
+    "solids": [
+     {"rz": [[0, -1.5], [6.62, -1.5], [6.62, 0.0], [6.55, 3.99], [5.54, 6.5], [5.2, 19.3], [4.95, 19.55], [4.36, 19.79], [4.21, 19.79], [3.87, 19.34], [0.0, 19.3]]},
+     {"cyl": [2.14, 14.023], "at": [3.574, -5.561, 6.6], "axis": [-0.031, 0.049, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [6.013, -2.746, 6.6], "axis": [-0.053, 0.024, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [6.543, 0.941, 6.6], "axis": [-0.057, -0.008, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [4.996, 4.329, 6.6], "axis": [-0.044, -0.038, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [1.862, 6.342, 6.6], "axis": [-0.016, -0.056, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [-1.862, 6.342, 6.6], "axis": [0.016, -0.056, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [-4.996, 4.329, 6.6], "axis": [0.044, -0.038, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [-6.543, 0.941, 6.6], "axis": [0.057, -0.008, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [-6.013, -2.746, 6.6], "axis": [0.053, 0.024, 1], "cut": true},
+     {"cyl": [2.14, 14.023], "at": [-3.574, -5.561, 6.6], "axis": [0.031, 0.049, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [4.239, -6.595, 6.6], "axis": [-0.024, 0.037, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [7.132, -3.257, 6.6], "axis": [-0.04, 0.018, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [7.76, 1.116, 6.6], "axis": [-0.043, -0.006, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [5.925, 5.134, 6.6], "axis": [-0.033, -0.029, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [2.209, 7.522, 6.6], "axis": [-0.012, -0.042, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [-2.209, 7.522, 6.6], "axis": [0.012, -0.042, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [-5.925, 5.134, 6.6], "axis": [0.033, -0.029, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [-7.76, 1.116, 6.6], "axis": [0.043, -0.006, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [-7.132, -3.257, 6.6], "axis": [0.04, 0.018, 1], "cut": true},
+     {"cyl": [4.6, 14.013], "at": [-4.239, -6.595, 6.6], "axis": [0.024, 0.037, 1], "cut": true},
+     {
+      "pts": [
+       [0, 19.72], [3.45, 19.72], [3.75, 19.84], [4.0, 19.92], [4.3, 19.94], [4.7, 19.93], [5.0, 19.87], [5.25, 19.76], [5.44, 19.5], [5.6, 19.1], [5.72, 18.5], [5.86, 8.0],
+       [5.95, 6.75], [6.5, 5.1], [6.76, 4.3], [6.8, 3.9], [6.8, 0], [6.3, 0], [6.2, 4.0], [5.2, 6.5], [4.8, 19.0], [0, 19.0]
+      ],
+      "d": 0.72,
+      "turn": -90,
+      "colour": "#eceef0"
+     }
+    ],
+    "solids_note": "the pointer stands at 12 o'clock (toward the rear); z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1d1d20", "body_color": "#101012", "ribs": 11},
+   "material": "plastic",
+   "colour": "#131315",
+   "finish": "satin black; white pointer",
+   "detail": [
+    "Three steps: a straight foot, a slope inwards, then a slightly tapered body.",
+    "Ten flutes, narrow at the bottom and wide at the top; the pointer takes the eleventh place. They cut the rounded top edge, so the rim looks scalloped.",
+    "White pointer from the middle of the dished top over the rim and down the side."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 4, "how": "MIN and MAX ends of the printed ring at -150 and +150"},
+    "start": "the drawing shows all at MIN, the photos at 12 o'clock"
+   },
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "side outline of the rear row",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan with flutes and pointer",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "nine knobs close up",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "knobs from the front left",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_MIX",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_03.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.numark.com/images/product_large/PartyMix_side_lights_3000x1875.jpg",
+     "shows": "outline from the right end",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut ten flutes with leaning cylinders.", "Add the white rib 0.72 mm wide over top, rim and side."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.gain_1", "mixer.gain_2", "mixer.treble_1", "mixer.treble_2", "mixer.bass_1", "mixer.bass_2", "mixer.master_gain", "mixer.cue_mix", "mixer.cue_gain"]
+  },
+  {
+   "id": "browse_knob",
+   "name": "BROWSE knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "body where the flutes start"},
+    "skirt_dia": {"v": 19.11, "c": "drw", "src": "TOP", "tol": 0.15, "how": "foot of the knob"},
+    "h": {"v": 19.79, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "top of the knob"},
+    "top_dia": {"v": 13.1, "c": "drw", "src": "TOP", "tol": 0.2, "how": "flat top"},
+    "ring_dia": {"v": 22.75, "c": "drw", "src": "TOP", "tol": 0.15, "how": "outer edge of the printed red ring"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.85, "c": "drw", "src": "TOP", "tol": 0.12, "how": "opening in the plate"},
+    "flute_count": {"v": 18.0, "c": "drw", "src": "TOP", "tol": 0, "how": "drawn round the knob"},
+    "flute_pitch_deg": {"v": 20.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "eighteen equal steps"},
+    "foot_h": {"v": 4.2, "c": "drw", "src": "L_SIDE", "tol": 0.2, "how": "nearly straight foot; the same knob on the sister unit"},
+    "shoulder_h": {"v": 6.5, "c": "drw", "src": "L_SIDE", "tol": 0.2, "how": "the same knob on the sister unit"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[9.55, 0.0], [9.5, 4.2], [8.25, 6.5], [7.3, 19.2], [6.6, 19.79], [6.0, 19.79], [5.48, 19.2], [0.0, 19.2]],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+REAR_D+L_SIDE",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, -1.5], [9.55, -1.5], [9.55, 0.0], [9.5, 4.2], [8.25, 6.5], [7.3, 19.2], [6.6, 19.79], [6.0, 19.79], [5.48, 19.2], [0.0, 19.2]]},
+     {"cyl": [2.11, 14.061], "at": [9.164, 1.616, 6.55], "axis": [-0.092, -0.016, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [8.058, 4.652, 6.55], "axis": [-0.081, -0.047, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [5.981, 7.128, 6.55], "axis": [-0.06, -0.072, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [3.182, 8.744, 6.55], "axis": [-0.032, -0.088, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [0.0, 9.305, 6.55], "axis": [0.0, -0.094, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-3.182, 8.744, 6.55], "axis": [0.032, -0.088, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-5.981, 7.128, 6.55], "axis": [0.06, -0.072, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-8.058, 4.652, 6.55], "axis": [0.081, -0.047, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-9.164, 1.616, 6.55], "axis": [0.092, -0.016, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-9.164, -1.616, 6.55], "axis": [0.092, 0.016, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-8.058, -4.653, 6.55], "axis": [0.081, 0.047, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-5.981, -7.128, 6.55], "axis": [0.06, 0.072, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [-3.182, -8.744, 6.55], "axis": [0.032, 0.088, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [0.0, -9.305, 6.55], "axis": [0.0, 0.094, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [3.182, -8.744, 6.55], "axis": [-0.032, 0.088, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [5.981, -7.128, 6.55], "axis": [-0.06, 0.072, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [8.058, -4.653, 6.55], "axis": [-0.081, 0.047, 1], "cut": true},
+     {"cyl": [2.11, 14.061], "at": [9.164, -1.616, 6.55], "axis": [-0.092, 0.016, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [10.488, 1.849, 6.55], "axis": [-0.081, -0.014, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [9.223, 5.325, 6.55], "axis": [-0.071, -0.041, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [6.846, 8.158, 6.55], "axis": [-0.053, -0.063, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [3.643, 10.008, 6.55], "axis": [-0.028, -0.077, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [0.0, 10.65, 6.55], "axis": [0.0, -0.082, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-3.643, 10.008, 6.55], "axis": [0.028, -0.077, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-6.846, 8.158, 6.55], "axis": [0.053, -0.063, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-9.223, 5.325, 6.55], "axis": [0.071, -0.041, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-10.488, 1.849, 6.55], "axis": [0.081, -0.014, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-10.488, -1.849, 6.55], "axis": [0.081, 0.014, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-9.223, -5.325, 6.55], "axis": [0.071, 0.041, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-6.846, -8.158, 6.55], "axis": [0.053, 0.063, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [-3.643, -10.008, 6.55], "axis": [0.028, 0.077, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [0.0, -10.65, 6.55], "axis": [0.0, 0.082, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [3.643, -10.008, 6.55], "axis": [-0.028, 0.077, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [6.846, -8.158, 6.55], "axis": [-0.053, 0.063, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [9.223, -5.325, 6.55], "axis": [-0.071, 0.041, 1], "cut": true},
+     {"cyl": [4.8, 14.047], "at": [10.488, -1.849, 6.55], "axis": [-0.081, 0.014, 1], "cut": true}
+    ],
+    "solids_note": "z -1.5 to 0 stands in the opening and is not measured"
+   },
+   "look": {"type": "encoder", "style": "large fluted", "cap_color": "#1d1d20", "body_color": "#101012", "ribs": 18},
+   "material": "plastic",
+   "colour": "#131315",
+   "finish": "satin black, no pointer",
+   "detail": ["The same shape as the small knobs, 1.45 times as wide, with the same dished top.", "A coral red ring is printed round its opening."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual travel of a push encoder"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan with flutes",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "knob and red ring close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1580.0, 360.0, 1850.0, 690.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_MIX",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_03.jpg",
+     "shows": "real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.numark.com/images/product_large/PartyMix_side_lights_3000x1875.jpg",
+     "shows": "outline from the right end",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 18 flutes with leaning cylinders.", "Sunk disc in the top."],
+   "unknown": ["clicks per turn"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, silver rim with 22 flats",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 85.51, "c": "drw", "src": "TOP", "tol": 0.2, "how": "widest line of the wheel seen from above; at the top face the ribs measure 85.3"},
+    "top_dia": {"v": 77.1, "c": "drw", "src": "TOP", "tol": 0.2, "how": "edge of the flat top at a rib"},
+    "h": {"v": 7.25, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "top of the rim, z 38.03"},
+    "recess_dia": {"v": 91.63, "c": "drw", "src": "TOP", "tol": 0.1, "how": "outer edge of the round well"}
+   },
+   "dims": {
+    "opening_dia": {"v": 87.56, "c": "drw", "src": "TOP", "tol": 0.1, "how": "well in the plate"},
+    "opening_bevel_dia": {"v": 91.63, "c": "drw", "src": "TOP", "tol": 0.1, "how": "outer edge of the sloped rim of the well"},
+    "well_depth": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "dark gap round the wheel: the floor is not seen"},
+    "inner_dia": {"v": 71.99, "c": "drw", "src": "TOP", "tol": 0.1, "how": "edge of the black disc"},
+    "rib_count": {"v": 22.0, "c": "drw", "src": "TOP", "tol": 0, "how": "counted"},
+    "rib_pitch_deg": {"v": 16.36, "c": "drw", "src": "TOP", "tol": 0.05, "how": "360 / 22"},
+    "first_rib_deg": {"v": 0.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "one rib points exactly to the rear"},
+    "rib_w_top": {"v": 3.5, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "rib between two flats at the top edge"},
+    "rib_w_bottom": {"v": 3.3, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "at the top face"},
+    "flat_w_top": {"v": 5.52, "c": "drw", "src": "TOP", "tol": 0.2, "how": "flat at its upper edge, corners at radius 38.02"},
+    "flat_w_bottom": {"v": 8.2, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "flat at the top face"},
+    "flat_r_top": {"v": 37.92, "c": "drw", "src": "TOP", "tol": 0.15, "how": "middle of a flat from the axis at its upper edge"},
+    "flat_r_bottom": {"v": 42.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "at the top face"},
+    "side_lean_deg": {"v": 28.7, "c": "drw", "src": "REAR_D", "tol": 1.0, "how": "the side leans in: 3.8 mm over 6.95 mm of height"},
+    "scoop_depth": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "rib over flat at the top edge; it fades to about 0.3 at the bottom"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[42.65, 0.0], [38.84, 6.95], [38.55, 7.2], [38.3, 7.25], [35.9, 7.25], [35.75, 7.1], [35.75, 6.6], [0.0, 6.6]],
+    "base": "top face",
+    "c": "drw",
+    "src": "REAR_D+TOP",
+    "tol": 0.2,
+    "note": "outline over the ribs; the last points are the recess for the disc",
+    "solids": [
+     {"rz": [[0, -2.0], [43.3, -2.0], [42.65, 0.0], [38.84, 6.95], [38.55, 7.2], [38.3, 7.25], [35.9, 7.25], [35.75, 7.1], [35.75, 6.6], [0.0, 6.6]]},
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [6.174, -42.944, 0.773],
+      "axis": [-0.073, 0.51, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [18.023, -39.465, 0.773],
+      "axis": [-0.214, 0.469, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [28.411, -32.789, 0.773],
+      "axis": [-0.338, 0.39, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [36.498, -23.456, 0.773],
+      "axis": [-0.434, 0.279, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [41.628, -12.223, 0.773],
+      "axis": [-0.494, 0.145, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [43.385, 0.0, 0.773],
+      "axis": [-0.515, 0.0, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [41.628, 12.223, 0.773],
+      "axis": [-0.494, -0.145, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [36.498, 23.456, 0.773],
+      "axis": [-0.434, -0.279, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [28.411, 32.789, 0.773],
+      "axis": [-0.338, -0.39, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [18.023, 39.465, 0.773],
+      "axis": [-0.214, -0.469, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [6.174, 42.944, 0.773],
+      "axis": [-0.073, -0.51, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-6.174, 42.944, 0.773],
+      "axis": [0.073, -0.51, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-18.023, 39.465, 0.773],
+      "axis": [0.214, -0.469, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-28.411, 32.789, 0.773],
+      "axis": [0.338, -0.39, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-36.498, 23.456, 0.773],
+      "axis": [0.434, -0.279, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-41.628, 12.223, 0.773],
+      "axis": [0.494, -0.145, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-43.385, 0.0, 0.773],
+      "axis": [0.515, 0.0, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-41.628, -12.223, 0.773],
+      "axis": [0.494, 0.145, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-36.498, -23.456, 0.773],
+      "axis": [0.434, 0.279, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-28.411, -32.789, 0.773],
+      "axis": [0.338, 0.39, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-18.023, -39.465, 0.773],
+      "axis": [0.214, 0.469, 0.857],
+      "cut": true
+     },
+     {
+      "pts": [[-4.85, -2.6], [4.85, -2.6], [3.3, 8.11], [3.0, 11.11], [-3.0, 11.11], [-3.3, 8.11]],
+      "d": 3.0,
+      "at": [-6.174, -42.944, 0.773],
+      "axis": [0.073, 0.51, 0.857],
+      "cut": true
+     }
+    ],
+    "solids_note": "one turned cone and 22 flat cuts, one 8.18 degrees beside each rib; their side walls lean a little on the real wheel. z -2 to 0 stands in the well and is not measured"
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_scalloped",
+    "scallops": 22,
+    "scallop_len_mm": 6.9,
+    "scallop_w_mm": 7.0,
+    "scallop_r_mm": 40.0,
+    "scallop_first_deg": 8.2,
+    "rim_color": "#b4b8bd",
+    "top_color": "#0c0c0d",
+    "top_finish": "satin",
+    "top_ring": {"inner_dia": 72.0, "outer_dia": 77.1, "color": "#c4c8cc"}
+   },
+   "material": "plastic",
+   "colour": "#a9adb3",
+   "finish": "silver: flat top satin and bright; the sides frosted and slightly see-through, red key light shines through them",
+   "detail": [
+    "The side is a cone that leans in by 28.7 degrees. 22 wide flats are cut into it, deeper at the top (0.9 mm) than at the bottom (0.3 mm); a narrow rib stays between two flats, with short steep walls on both sides.",
+    "Seen from above the flats make the outer edge of the silver top ring look scalloped.",
+    "The top is a flat silver ring 2.5 mm wide round the black disc.",
+    "It stands in a round well with a sloped edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch_press_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "touch top"}},
+   "references": [
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "left rim close up: flats, ribs, frosted side",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [350.0, 700.0, 1250.0, 1100.0]
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "right rim close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1950.0, 950.0, 3000.0, 1800.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan with 22 ribs",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "side view with leaning ribs",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "side view from the front",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: rim close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_RIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_09.jpg",
+     "shows": "real unit: rim close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Revolve the outline over the ribs.", "Cut 22 flats, 8.2 degrees beside each rib, with steep side walls (see solids).", "Recess for the disc."],
+   "unknown": ["depth of the well", "what the wheel looks like below the top face"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_disc",
+   "name": "Jog wheel, black disc with record grooves",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 71.2, "c": "drw", "src": "TOP", "tol": 0.1, "how": "edge of the disc"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin disc let into the rim"}
+   },
+   "dims": {
+    "groove_r0": {"v": 19.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "innermost groove"},
+    "groove_r1": {"v": 34.95, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outermost groove"},
+    "groove_pairs": {"v": 24.0, "c": "drw", "src": "TOP", "tol": 1, "how": "pairs of circles, about 0.6 mm apart"},
+    "groove_pitch": {"v": 0.63, "c": "drw", "src": "TOP", "tol": 0.08, "how": "pair to pair"},
+    "emblem_zone_dia": {"v": 35.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "field of the emblem"},
+    "emblem_h": {"v": 0.8, "c": "photo", "src": "ALT", "tol": 0.25, "how": "side wall of the raised emblem on the close-up, 24 degrees above the panel"},
+    "below_rim": {"v": 0.6, "c": "photo", "src": "ALT+REAR_D", "tol": 0.3, "how": "disc below the silver ring: the emblem tops out at z 38.2 and is 0.8 high"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [35.6, 0], [35.6, 0.5], [34.35, 0.5], [34.12, 0.38], [33.88, 0.38], [33.65, 0.5], [33.16, 0.5], [32.93, 0.38], [32.69, 0.38], [32.46, 0.5], [31.97, 0.5],
+       [31.74, 0.38], [31.5, 0.38], [31.27, 0.5], [30.77, 0.5], [30.54, 0.38], [30.3, 0.38], [30.07, 0.5], [29.58, 0.5], [29.35, 0.38], [29.11, 0.38], [28.88, 0.5],
+       [28.39, 0.5], [28.16, 0.38], [27.92, 0.38], [27.69, 0.5], [27.2, 0.5], [26.97, 0.38], [26.73, 0.38], [26.5, 0.5], [26.01, 0.5], [25.78, 0.38], [25.54, 0.38],
+       [25.31, 0.5], [24.82, 0.5], [24.59, 0.38], [24.35, 0.38], [24.12, 0.5], [23.63, 0.5], [23.4, 0.38], [23.16, 0.38], [22.93, 0.5], [22.44, 0.5], [22.21, 0.38],
+       [21.97, 0.38], [21.74, 0.5], [21.24, 0.5], [21.01, 0.38], [20.77, 0.38], [20.54, 0.5], [20.05, 0.5], [19.82, 0.38], [19.58, 0.38], [19.35, 0.5], [0, 0.5]
+      ]
+     }
+    ],
+    "base": "recess of the rim; the drawn grooves lie closer, here every second one is cut",
+    "solids_note": "cut 0.12 mm deep (estimate) so that the light plays on them"
+   },
+   "look": {"type": "jog_plate", "centre_print": {"logo_dia": 35.9, "line_mm": 0.25}},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black with fine round grooves that shine like a record",
+   "detail": ["Fine ring grooves from radius 19.7 to 34.95, like a record.", "The middle field of 35.9 mm is smooth."],
+   "printed": ["Emblem zone 35.9 mm wide: the maker's emblem stands there as a raised silver piece of 0.8 mm. Leave it blank."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "every groove",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "grooves close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [500.0, 740.0, 1120.0, 1000.0]
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "grooves close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [2050.0, 980.0, 2850.0, 1650.0]
+    },
+    {
+     "source": "A_RIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_09.jpg",
+     "shows": "real unit: shine on the grooves",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Flat disc.", "Grooves as a normal map or thin turned rings."],
+   "unknown": ["depth of the grooves"],
+   "used_for": ["deck_left.jog_disc", "deck_right.jog_disc"]
+  },
+  {
+   "id": "led_window",
+   "name": "Pad mode lamp window",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "w": {"v": 5.06, "c": "drw", "src": "TOP", "tol": 0.1, "how": "glass"},
+    "d": {"v": 2.04, "c": "drw", "src": "TOP", "tol": 0.1, "how": "glass"},
+    "h": {"v": 1.65, "c": "est", "src": null, "tol": 0.8, "how": "light pipe: only its top can be seen"}
+   },
+   "dims": {
+    "opening_w": {"v": 5.26, "c": "drw", "src": "TOP", "tol": 0.1, "how": "opening in the plate"},
+    "opening_d": {"v": 2.19, "c": "drw", "src": "TOP", "tol": 0.1, "how": "opening in the plate"},
+    "sunk": {"v": 0.3, "c": "photo", "src": "ALT", "tol": 0.2, "how": "looks a little sunk"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [5.06, 2.04, 1.65], "r": 0.1}], "base": "2 mm below the top face"},
+   "look": {"type": "led", "style": "lens"},
+   "material": "amber plastic",
+   "colour": "#5a2c14 off, #ff9a1c lit",
+   "finish": "slightly see-through; off: brown; lit: yellow orange",
+   "light": {"colour": "#ff9a1c", "where": "whole window; one of the three is lit, all three stand for four modes: none lit but EFFECT line is a guess"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "six windows",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "one lit, two off, close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1390.0, 1090.0, 1480.0, 1150.0]
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "one lit, two off, from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_RIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_09.jpg",
+     "shows": "real unit: off, brown",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [420.0, 180.0, 480.0, 250.0]
+    }
+   ],
+   "build": ["Small bar 0.3 mm below the top face in a sharp-edged opening."],
+   "used_for": ["deck_left.mode_led_1", "deck_left.mode_led_2", "deck_left.mode_led_3", "deck_right.mode_led_1", "deck_right.mode_led_2", "deck_right.mode_led_3"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.88, "c": "drw", "src": "TOP", "tol": 0.12, "how": "x 297.02 to 313.89"},
+     "d": {"v": 17.94, "c": "drw", "src": "TOP", "tol": 0.12, "how": "y 134.49 to 152.43"},
+     "h": {"v": 11.9, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "top of the ridge, z 42.68"},
+     "color": "#1a1a1c",
+     "finish": "satin",
+     "shape": "fin",
+     "line": true,
+     "line_color": "#eceef0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.98, "c": "drw", "src": "REAR_D", "tol": 0.12, "how": "lower edge of the cap, z 31.76"},
+    "lip_h": {"v": 3.0, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "outer edge of both wings, z 33.8"},
+    "ridge_d": {"v": 3.35, "c": "drw", "src": "TOP", "tol": 0.4, "how": "y 140.8 to 146.1 over the roundings, flat part 142.3 to 144.66"},
+    "ridge_w": {"v": 14.8, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "flat length of the ridge"},
+    "line_w": {"v": 14.49, "c": "drw", "src": "TOP", "tol": 0.12, "how": "white line along the ridge"},
+    "line_d": {"v": 0.99, "c": "drw", "src": "TOP", "tol": 0.1, "how": "y 142.97 to 143.96"},
+    "stem_d": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "stem in the slot"}
+   },
+   "profile": {
+    "kind": "side outline, pulled along x",
+    "narrow": [
+     [-8.97, 0.98], [-8.97, 2.9], [-8.55, 3.2], [-7.2, 3.5], [-6.0, 4.0], [-4.9, 4.75], [-3.95, 5.8], [-3.25, 7.1], [-2.65, 8.9], [-2.3, 10.4], [-1.95, 11.2], [-1.3, 11.75],
+     [-0.7, 11.9], [0.7, 11.9], [1.3, 11.75], [1.95, 11.2], [2.3, 10.4], [2.65, 8.9], [3.25, 7.1], [3.95, 5.8], [4.9, 4.75], [6.0, 4.0], [7.2, 3.5], [8.55, 3.2], [8.97, 2.9],
+     [8.97, 0.98]
+    ],
+    "wide": [[-8.44, 0.98], [-8.3, 3.1], [-7.94, 10.6], [-7.6, 11.6], [-7.3, 11.9], [7.3, 11.9], [7.6, 11.6], [7.94, 10.6], [8.3, 3.1], [8.44, 0.98]],
+    "base": "top face; narrow = y from the middle and height, wide = x from the middle and height",
+    "c": "drw+photo",
+    "src": "REAR_D+TOP+A_LEFT+A_RIGHT",
+    "tol": 0.4,
+    "note": "wide outline from the rear drawing; the hollow of the wings from both end photos of a used unit, its places in y from the top drawing",
+    "solids": [
+     {
+      "pts": [
+       [-8.97, 0.98], [-8.97, 2.9], [-8.55, 3.2], [-7.2, 3.5], [-6.0, 4.0], [-4.9, 4.75], [-3.95, 5.8], [-3.25, 7.1], [-2.65, 8.9], [-2.3, 10.4], [-1.95, 11.2],
+       [-1.3, 11.75], [-0.7, 11.9], [0.7, 11.9], [1.3, 11.75], [1.95, 11.2], [2.3, 10.4], [2.65, 8.9], [3.25, 7.1], [3.95, 5.8], [4.9, 4.75], [6.0, 4.0], [7.2, 3.5],
+       [8.55, 3.2], [8.97, 2.9], [8.97, 0.98]
+      ],
+      "d": 24,
+      "turn": 90,
+      "within": {"pts": [[-8.44, 0.98], [-8.3, 3.1], [-7.94, 10.6], [-7.6, 11.6], [-7.3, 11.9], [7.3, 11.9], [7.6, 11.6], [7.94, 10.6], [8.3, 3.1], [8.44, 0.98]], "d": 24}
+     },
+     {"box": [14.49, 0.99, 0.1], "at": [0, 0, 11.86], "colour": "#eceef0"},
+     {"box": [2.0, 4.0, 6.0], "at": [0, 0, -4.4], "colour": "#0e0e0f"}
+    ],
+    "solids_note": "cap, white line, stem in the slot (stem is an estimate)"
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#1a1a1c",
+   "finish": "satin black, white line on the ridge",
+   "detail": ["A thin ridge in the middle with two hollow wings that sweep down to low lips.", "White line 1.0 mm wide along the ridge."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 44.45, "c": "drw", "src": "TOP", "tol": 0.3, "how": "first to last line of the scale"}},
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "outline from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "cap close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [550.0, 1140.0, 800.0, 1330.0]
+    },
+    {
+     "source": "A_LEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_12.jpg",
+     "shows": "real unit: outline from the left end",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [880.0, 130.0, 1030.0, 270.0]
+    },
+    {
+     "source": "A_RIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_09.jpg",
+     "shows": "real unit: outline from the right end",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/PartyMix_ortho_3000x1875_web.jpg",
+     "shows": "from above",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": ["Pull the side outline along x, taper the ends to the wide outline.", "White line on the ridge."],
+   "unknown": ["underside"],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 19.86, "c": "drw", "src": "TOP", "tol": 0.12, "how": "x 120.80 to 140.66"},
+     "d": {"v": 8.93, "c": "drw", "src": "TOP", "tol": 0.12, "how": "y 116.26 to 125.19"},
+     "h": {"v": 15.87, "c": "drw", "src": "REAR_D", "tol": 0.5, "how": "top of the caps, z 46.65; it fits the solved close-up within 0.5"},
+     "color": "#1a1a1c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eceef0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.98, "c": "drw", "src": "REAR_D", "tol": 0.15, "how": "lower edge of the caps"},
+    "end_slot_len": {"v": 5.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "open slot in the top at each end, inner end round"},
+    "end_slot_w": {"v": 1.93, "c": "drw", "src": "TOP", "tol": 0.2, "how": "slot width at the top"},
+    "end_slot_depth": {"v": 1.3, "c": "photo", "src": "L_CAPS+DETAIL", "tol": 0.4, "how": "white floor below the top, measured on the sister's cap"},
+    "top_d": {"v": 6.1, "c": "est", "src": null, "tol": 0.4, "how": "just under the rounding, as the sister's cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "narrow": [[-4.46, 0.98], [-3.2, 14.1], [-3.05, 14.9], [-2.4, 15.6], [-1.5, 15.87], [1.5, 15.87], [2.4, 15.6], [3.05, 14.9], [3.2, 14.1], [4.46, 0.98]],
+    "wide": [[-9.93, 0.98], [-9.66, 14.08], [-9.62, 15.5], [-9.3, 15.87], [9.3, 15.87], [9.62, 15.5], [9.66, 14.08], [9.93, 0.98]],
+    "base": "top face; narrow = across the short side, wide = along the long side",
+    "c": "drw",
+    "src": "REAR_D+TOP+L_SIDE",
+    "tol": 0.4,
+    "note": "wide outline from the rear drawing; taper of the short side from the sister's side drawing",
+    "solids": [
+     {
+      "pts": [[-9.93, 0.98], [-9.66, 14.08], [-9.62, 15.5], [-9.3, 15.87], [9.3, 15.87], [9.62, 15.5], [9.66, 14.08], [9.93, 0.98]],
+      "d": 14,
+      "within": {
+       "pts": [[-4.46, 0.98], [-3.2, 14.1], [-3.05, 14.9], [-2.4, 15.6], [-1.5, 15.87], [1.5, 15.87], [2.4, 15.6], [3.05, 14.9], [3.2, 14.1], [4.46, 0.98]],
+       "d": 30,
+       "turn": 90
+      }
+     },
+     {"inset": [[0.235, 14.57], [0, 15.77], [-0.12, 15.89], [-0.12, 18]], "w": 6.0, "d": 1.93, "r": 0.96, "at": [-7.9, 0, 0], "cut": true},
+     {"inset": [[0.235, 14.57], [0, 15.77], [-0.12, 15.89], [-0.12, 18]], "w": 6.0, "d": 1.93, "r": 0.96, "at": [7.9, 0, 0], "cut": true},
+     {"pts": [[-9.8, 0.5], [-11, 0.5], [-11, 14.8], [-9.52, 14.8]], "d": 0.8, "cut": true},
+     {"pts": [[9.8, 0.5], [11, 0.5], [11, 14.8], [9.52, 14.8]], "d": 0.8, "cut": true},
+     {
+      "xy": [
+       [-5.79, 0.75], [-5.53, 0.7], [-5.3, 0.57], [-5.14, 0.38], [-5.05, 0.13], [-5.05, -0.13], [-5.14, -0.37], [-5.3, -0.57], [-5.53, -0.7], [-5.79, -0.75], [-8.9, -0.75],
+       [-9.5, -0.35], [-9.5, 0.35], [-8.9, 0.75]
+      ],
+      "h": 0.1,
+      "at": [0, 0, 14.52],
+      "colour": "#eceef0"
+     },
+     {
+      "xy": [
+       [5.79, 0.75], [5.53, 0.7], [5.3, 0.57], [5.14, 0.38], [5.05, 0.13], [5.05, -0.13], [5.14, -0.37], [5.3, -0.57], [5.53, -0.7], [5.79, -0.75], [8.9, -0.75],
+       [9.5, -0.35], [9.5, 0.35], [8.9, 0.75]
+      ],
+      "h": 0.1,
+      "at": [0, 0, 14.52],
+      "colour": "#eceef0"
+     },
+     {"pts": [[-9.45, 1.4], [-9.87, 1.4], [-9.62, 14.6], [-9.25, 14.6]], "d": 0.7, "colour": "#eceef0"},
+     {"pts": [[9.45, 1.4], [9.87, 1.4], [9.62, 14.6], [9.25, 14.6]], "d": 0.7, "colour": "#eceef0"},
+     {"box": [2.0, 4.0, 6.0], "at": [0, 0, -4.4], "colour": "#0e0e0f"}
+    ],
+    "solids_note": "cap, slots in both ends of the top, white floors and lines, stem in the slot (the stem is an estimate)"
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#1a1a1c",
+   "finish": "satin black, white marks at both ends",
+   "detail": [
+    "Wedge: 8.9 mm deep at the bottom, about 6 mm at the top, with rounded long edges.",
+    "At each end an open slot of 5 mm with a round inner end; its floor is white and runs down the end face as a white line of 0.7 mm.",
+    "All three caps are the same piece; the one on the crossfader is turned by 90 degrees."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.58, "c": "drw", "src": "TOP", "tol": 0.3, "how": "first to last line of the channel scale"}},
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "outline from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "plan of all three",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "DETAIL",
+     "url": "https://www.numark.com/images/product_large/PartyMix_detail1_3000x1875_web.jpg",
+     "shows": "channel cap close up",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1230.0, 1140.0, 1520.0, 1440.0]
+    },
+    {
+     "source": "ALT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_altangle_3000x1875_web.jpg",
+     "shows": "cap from the left",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "A_MIX",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_03.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_FRONT1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_06.jpg",
+     "shows": "real unit: caps from the front",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [900.0, 60.0, 1280.0, 270.0]
+    },
+    {
+     "source": "L_CAPS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17974546478214mba7x536.jpg",
+     "shows": "sister unit: the same cap close up"
+    }
+   ],
+   "build": ["Loft from the base to the top.", "Round the long top edges 1.6 mm.", "Cut the two end slots, floor white, white line down both end faces."],
+   "unknown": ["underside and stem"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "rca",
+   "name": "Phono socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.24, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "sleeve"},
+    "protrude": {"v": 5.06, "c": "drw", "src": "TOP", "tol": 0.2, "how": "out of the rear wall"}
+   },
+   "dims": {
+    "wall_opening_dia": {"v": 10.43, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "round opening in the wall"},
+    "collar_dia": {"v": 9.93, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "black collar round the sleeve"},
+    "insulator_dia": {"v": 6.65, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "inner edge of the sleeve"},
+    "insert_dia": {"v": 5.36, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "coloured insert"},
+    "hole_dia": {"v": 3.38, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "hole for the pin"},
+    "pitch": {"v": 13.9, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "289.63 and 303.53"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.2, -3], [4.96, -3], [4.96, 0.3], [4.2, 0.3], [4.2, -3]], "colour": "#121214"},
+     {"rz": [[3.32, -3], [4.12, -3], [4.12, 4.9], [3.98, 5.06], [3.45, 5.06], [3.32, 4.9], [3.32, -3]], "colour": "#c9a866", "metal": true},
+     {"rz": [[1.69, -3], [3.32, -3], [3.32, 4.3], [2.68, 4.5], [1.69, 4.5], [1.69, -3]]},
+     {"cyl": [3.38, 0.2], "at": [0, 0, -3], "colour": "#0a0a0b"}
+    ],
+    "base": "outer face of the wall"
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-coloured metal sleeve, plastic insert",
+   "colour": "#c9a866 sleeve; insert red (R) and white (L)",
+   "finish": "polished pale gold; tarnished on the used unit",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "six circles each",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [110.0, 210.0, 310.0, 300.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "both from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [490.0, 740.0, 670.0, 850.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "how far they stand out",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 3
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.numark.com/images/product_large/PartyMix_side_lights_3000x1875.jpg",
+     "shows": "from the right end",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": ["Tube with a coloured ring insert and a pin hole; black collar in the wall."],
+   "standard_part": "rca_jack_pcb_2x2_switchcraft_pjras2x2s01",
+   "used_for": ["rear.master_r", "rear.master_l"]
+  },
+  {
+   "id": "jack_3_5",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.96, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "round nose"},
+    "recess": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "nearly flush with the wall"}
+   },
+   "dims": {
+    "wall_opening_dia": {"v": 6.36, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "opening in the wall"},
+    "hole_dia": {"v": 3.58, "c": "drw", "src": "FRONT_D", "tol": 0.1, "how": "hole of the jack"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.79, -10], [2.98, -10], [2.98, -0.3], [2.85, -0.2], [1.9, -0.2], [1.79, -0.3], [1.79, -10]], "metal": true},
+     {"cyl": [3.58, 0.2], "at": [0, 0, -10], "colour": "#050505"}
+    ],
+    "base": "outer face of the wall"
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "metal ring, dark inside",
+   "colour": "#c8b98a",
+   "finish": "bright brass-coloured ring",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "three circles",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_FRONT2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_08.jpg",
+     "shows": "real unit close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [440.0, 300.0, 620.0, 380.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.numark.com/images/product_large/PartyMix_front_3000x1875_web.jpg",
+     "shows": "in the front wall",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "crop_px": [1830.0, 1610.0, 2060.0, 1690.0]
+    },
+    {
+     "source": "S_HERO",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/party-mix/hero-shot/numark-party-mix-hero-shot-xl.jpg",
+     "shows": "from the front",
+     "found_on": "https://serato.com/dj/hardware/numark-party-mix"
+    }
+   ],
+   "build": ["Round hole in the wall, bright ring in it, dark hole in that."],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "key_light",
+   "name": "Party light mode button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.57, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "button"},
+    "protrude": {"v": 1.29, "c": "drw", "src": "TOP", "tol": 0.15, "how": "out of the rear wall"}
+   },
+   "dims": {"wall_opening_dia": {"v": 3.97, "c": "drw", "src": "REAR_D", "tol": 0.1, "how": "opening in the wall"}},
+   "profile": {"kind": "solids", "solids": [{"rz": [[0, -2.6], [1.785, -2.6], [1.785, 0.95], [1.45, 1.29], [0, 1.29]]}], "base": "outer face of the wall"},
+   "look": {"type": "button", "style": "rubber unlit"},
+   "material": "black plastic",
+   "colour": "#161618",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "A_REAR1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_15.jpg",
+     "shows": "real unit close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [590.0, 190.0, 680.0, 310.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "button in its oval",
+     "found_on": "https://www.numark.com/product/party-mix"
+    }
+   ],
+   "build": ["Small cylinder with a rounded edge."],
+   "used_for": ["rear.light_mode"]
+  },
+  {
+   "id": "cable_boot",
+   "name": "Cable boot with the fixed USB cable",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.9, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "flange at the wall, x 27.4 to 39.35"},
+    "h": {"v": 24.0, "c": "photo", "src": "A_REAR2+B_LEFT", "tol": 3, "how": "length of the ribbed boot, 22 to 26"}
+   },
+   "dims": {
+    "end_dia": {"v": 6.5, "c": "photo", "src": "A_REAR2", "tol": 1, "how": "thin end of the boot"},
+    "cable_dia": {"v": 4.4, "c": "photo", "src": "A_REAR2", "tol": 0.6, "how": "black round cable beside the 12 mm wide USB plug"},
+    "rib_count": {"v": 6.0, "c": "photo", "src": "A_REAR2+SIDE", "tol": 1, "how": "ribs with gaps"},
+    "cable_len": {"v": 1200.0, "c": "est", "src": null, "tol": 400, "how": "usual length; the whole cable is only seen bundled"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0.0, -2.0], [5.2, -2.0], [5.2, 0.0], [5.95, 0.0], [5.95, 2.6], [4.3, 2.65], [4.3, 3.4], [5.6, 3.4], [5.45, 6.0], [3.94, 6.05], [3.94, 6.8], [5.24, 6.8], [5.09, 9.4],
+       [3.58, 9.45], [3.58, 10.2], [4.88, 10.2], [4.73, 12.8], [3.22, 12.85], [3.22, 13.6], [4.52, 13.6], [4.37, 16.2], [2.86, 16.25], [2.86, 17.0], [4.16, 17.0],
+       [4.01, 19.6], [2.5, 19.65], [2.5, 20.4], [3.8, 20.4], [3.65, 23.0], [2.6, 24.0], [2.2, 24.0], [0.0, 24.0]
+      ]
+     },
+     {"path": [[0, 0, 22], [0, 1, 30], [0, 8, 40], [2, 11.9, 55], [10, 13.3, 80], [40, 13.3, 110], [80, 13.3, 118]], "dia": 4.4}
+    ],
+    "base": "outer face of the rear wall; x right and y down as seen from behind",
+    "solids_note": "boot drawn straight, then a short piece of the loose cable down to the desk (the course of the cable is free)"
+   },
+   "look": {"type": "cable"},
+   "material": "soft PVC",
+   "colour": "#111112",
+   "finish": "satin black",
+   "detail": ["Ribbed boot moulded round the cable, bends down by its own weight.", "The cable is fixed: it ends in a black type A plug with a metal shell and a ribbed grip."],
+   "references": [
+    {
+     "source": "A_REAR2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_17.jpg",
+     "shows": "real unit: boot and plug close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_CABLE",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_19.jpg",
+     "shows": "real unit: whole cable bundled",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.numark.com/images/product_downloads/Party_Mix_-_User_Guide_-_v1.1.pdf",
+     "shows": "boot from behind",
+     "found_on": "https://www.numark.com/product/party-mix",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.numark.com/images/product_large/PartyMix_rear_3000x1875_web.jpg",
+     "shows": "boot and cable",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.numark.com/images/product_large/PartyMix_side_lights_3000x1875.jpg",
+     "shows": "boot from the right end",
+     "found_on": "https://www.numark.com/product/party-mix"
+    },
+    {
+     "source": "B_LEFT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a5976a2-be7f-4862-8ae4-d36ba892fca1?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real unit: boot from the left end",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2449160732-numark-party-mix-ii-dj-controller-zo-goed-als-nieuw"
+    }
+   ],
+   "build": ["Tapered cylinder with six cut rings.", "Tube of 4.4 mm along a loose curve."],
+   "unknown": ["length of the cable"],
+   "used_for": ["usb_cable"]
+  },
+  {
+   "id": "usb_plug",
+   "name": "USB type A plug on the fixed cable",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "est", "src": null, "tol": 0.1, "how": "USB type A shell by its norm"},
+    "d": {"v": 52.0, "c": "photo", "src": "A_REAR2", "tol": 4, "how": "shell and grip, 4.3 times the shell width"},
+    "h": {"v": 8.0, "c": "est", "src": null, "tol": 1.0, "how": "grip"}
+   },
+   "dims": {
+    "shell_w": {"v": 12.0, "c": "est", "src": null, "tol": 0.1, "how": "norm"},
+    "shell_h": {"v": 4.5, "c": "est", "src": null, "tol": 0.1, "how": "norm"},
+    "shell_len": {"v": 14.0, "c": "photo", "src": "A_REAR2", "tol": 2, "how": "free part of the shell; the grip hides the rest"},
+    "grip_w": {"v": 17.5, "c": "photo", "src": "A_REAR2", "tol": 1.5, "how": "1.45 times the shell"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[1.0, 0], [0, 1.0], [0, 7.0], [1.0, 8.0]], "w": 17.5, "d": 28, "r": 3, "at": [0, 5, 0]},
+     {"inset": [[0.5, 0.5], [0, 1.0], [0, 6.5], [0.5, 7.0]], "w": 10, "d": 10, "r": 2, "at": [0, 21, 0]},
+     {"box": [12.0, 14, 4.5], "r": 0.3, "at": [0, -16, 1.75], "metal": true, "colour": "#c9cacc"},
+     {"box": [2.2, 2.4, 0.2], "at": [-2.6, -18, 6.15], "colour": "#111111"},
+     {"box": [2.2, 2.4, 0.2], "at": [2.6, -18, 6.15], "colour": "#111111"}
+    ],
+    "base": "desk"
+   },
+   "look": {"type": "cable"},
+   "material": "metal shell, black PVC grip",
+   "colour": "#111112",
+   "finish": "satin black grip with a sunk field, bright shell",
+   "references": [
+    {
+     "source": "A_REAR2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_17.jpg",
+     "shows": "real unit close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/",
+     "crop_px": [680.0, 190.0, 940.0, 560.0]
+    },
+    {
+     "source": "A_CABLE",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_32_19.jpg",
+     "shows": "real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    },
+    {
+     "source": "A_TOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201397/2026_11_22_19_31_53.jpg",
+     "shows": "real unit: cable behind the unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6730323/"
+    }
+   ],
+   "build": ["Box 17.5 x 8 with rounded corners, shell 12.0 x 4.5."],
+   "used_for": ["usb_plug"]
+  }
+ ]
+}

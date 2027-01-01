@@ -1,0 +1,1365 @@
+{
+ "schema": "parts/2.0",
+ "id": "behringer-cmd-pl-1",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case shell: walls and floor in one piece",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.4, "c": "pub", "src": "SPEC", "how": "6.0 in"},
+    "d": {"v": 304.8, "c": "pub", "src": "SPEC", "how": "12.0 in"},
+    "h": {
+     "v": 34.8,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0.2,
+     "how": "lower edge of the cover above the desk; the joint below it is 0.45 mm wide - sole to the underside of the shell; the two sister modules read 4.03 and 4.05"
+    }
+   },
+   "dims": {
+    "wall_draft": {"v": 1.2, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F5, each side"},
+    "bottom_edge_r": {"v": 0.9, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F5 lower corners"},
+    "corner_r": {"v": 5.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F0.r"},
+    "plate_field_y0": {"v": 114.7, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "rear line of the field"},
+    "plate_field_y1": {"v": 190.6, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "front line of the field"},
+    "plate_field_depth": {
+     "v": 5.5,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.5,
+     "how": "height of the step for the joining plate in the end wall: 5.2 in LEFT, 5.8 in RIGHT, read with the solved cameras"
+    },
+    "rear_panel_x0": {"v": 21.32, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F8.x0"},
+    "rear_panel_x1": {"v": 131.08, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F8.x1"},
+    "rear_panel_top_z": {"v": 35.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upper edge of the sunk panel, above the desk"},
+    "rear_panel_depth": {"v": 1.3, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "the rear edge steps in by 1.3 mm over the panel"},
+    "rear_panel_bevel": {"v": 1.25, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F8 to F0"},
+    "seam_gap": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark groove under the cover"},
+    "seam_depth": {"v": 0.65, "c": "photo", "src": "REAR", "tol": 0.2, "how": "side outline at the groove; read on the sister MM-1 as well"}
+   },
+   "profile": {
+    "what": "rounded box that narrows by 1.2 mm on each side toward the bottom, a flat field across the underside for the joining plate, a sunk panel in the rear wall",
+    "base": "underside of the shell, 4.05 mm above the desk",
+    "c": "drw",
+    "src": "REAR_D",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[2.0, 0], [1.45, 0.25], [1.2, 0.9], [0.0, 34.35], [0.65, 34.35], [0.65, 34.8]], "w": 152.4, "d": 304.8, "r": 5.02},
+     {"box": [156.4, 75.9, 7.5], "at": [0, 0.25, -2], "r": 0.2, "cut": true},
+     {"box": [109.757, 5.0, 33.8], "at": [0.003, -153.6, -2], "r": 0.2, "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#19191a",
+   "finish": "fine matt grain",
+   "detail": [
+    "The walls lean in by 1.2 mm toward the bottom; the lower edge is rounded 0.9 mm.",
+    "A flat field 76 mm long runs across the whole underside and cuts a 5.5 mm high step out of both end walls; the joining plate lies in it.",
+    "A sunk panel, 110 mm wide, takes up the middle of the rear wall and runs down to the lower edge.",
+    "Front wall and end walls are plain."
+   ],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "outline seen from behind",
+     "pdf_page": 8
+    },
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "underside straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "rear wall",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_1_Teaser.jpg",
+     "shows": "left end wall with the step, front wall",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "LC1",
+     "url": "https://medias.audiofanzine.com/images/normal/behringer-cmd-lc-1-2392213.jpg",
+     "shows": "end wall of the sister by daylight",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/behringer/cmd-lc-1/"
+    }
+   ],
+   "build": [
+    "Rounded box with draft.",
+    "Cut the field for the plate from below, right through both end walls.",
+    "Cut the rear panel 1.3 mm deep with a narrow bevel all round.",
+    "Round the vertical edges 5 mm."
+   ],
+   "unknown": ["wall thickness", "inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover, brushed",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.4, "c": "pub", "src": "SPEC", "how": "6.0 in"},
+    "d": {"v": 304.8, "c": "pub", "src": "SPEC", "how": "12.0 in"},
+    "h": {
+     "v": 3.15,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0.3,
+     "how": "sole to the top face, scaled on the width of the case (13.12 px per mm) - lower edge of the cover above the desk; the joint below it is 0.45 mm wide"
+    },
+    "corner_r": {"v": 5.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F0.r"}
+   },
+   "dims": {
+    "edge_r": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "bright round along the upper edge"},
+    "edge_h": {
+     "v": 3.15,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0.3,
+     "how": "sole to the top face, scaled on the width of the case (13.12 px per mm) - lower edge of the cover above the desk; the joint below it is 0.45 mm wide"
+    }
+   },
+   "look": {"type": "plate"},
+   "material": "metal or metal-look plate with a folded or moulded edge (est)",
+   "colour": "#1c1c1d",
+   "finish": "brushed, hairlines along the depth, black satin; bright line on the rounded edge",
+   "detail": ["The edge stands 3.15 mm high all round and is flush with the shell; a dark groove, 0.45 mm wide and 0.65 mm deep, lies below it.", "No screw is seen from above."],
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "outline and every opening", "pdf_page": 7},
+    {
+     "source": "FLAT",
+     "url": "https://cdn-media.empowertribe.com/41d2cf2e5d79460587a14ee14720a24d/Image_BE_0700-AAF_CMD-PL-1_Top_XL.png",
+     "shows": "brushed face",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "height of the edge and joint",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "ENDWALL",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_41.jpg",
+     "shows": "joint close up on the sister",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": [
+    "Plate with 5 mm corners and a 0.5 mm rounded upper edge.",
+    "Cut the openings of the keys, the fader slot and the three windows.",
+    "Offset the outline of the four corner keys by 0.4 mm for their openings; the kit's test build does not cut those."
+   ],
+   "unknown": ["whether it is metal", "how it is fixed (screws under the feet, est)"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "window_fx",
+   "name": "Window of the FX knobs",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 101.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F3.w"},
+    "d": {"v": 66.67, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F3.h"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.15, "how": "lies almost level with the brushed face; a fine edge is seen all round"},
+    "corner_r": {"v": 2.55, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F3.r"}
+   },
+   "profile": {"what": "flat sheet", "c": "drw", "src": "TOP", "tol": 0.3, "solids": [{"inset": [[0, 0], [0, 0.08], [0.06, 0.12]], "w": 101.599, "d": 66.673, "r": 2.55}]},
+   "look": {"type": "label", "style": "gloss window"},
+   "material": "clear plastic with a dark print behind it (est)",
+   "colour": "#151516",
+   "finish": "gloss, mirrors the knobs",
+   "detail": ["120 orange LED marks (15 round each knob) and 8 round red LEDs shine through; off, the marks are pale grey and the dots nearly black."],
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "outline", "pdf_page": 7},
+    {
+     "source": "FLAT",
+     "url": "https://cdn-media.empowertribe.com/41d2cf2e5d79460587a14ee14720a24d/Image_BE_0700-AAF_CMD-PL-1_Top_XL.png",
+     "shows": "outline and finish",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "gloss, LEDs off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_38.jpg",
+     "shows": "LED marks close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Thin sheet let into the cover, its face 0.1 mm proud."],
+   "unknown": ["thickness"],
+   "used_for": ["window_fx"]
+  },
+  {
+   "id": "window_pitch",
+   "name": "Window of the pitch fader",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 33.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F4.w"},
+    "d": {"v": 81.28, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F4.h"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.15, "how": "lies almost level with the brushed face; a fine edge is seen all round"},
+    "corner_r": {"v": 2.55, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F4.r"}
+   },
+   "profile": {
+    "what": "flat sheet",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, 0], [0, 0.08], [0.06, 0.12]], "w": 33.019, "d": 81.278, "r": 2.55}, {"box": [2.286, 67.95, 2], "r": 1.09, "at": [3.81, -0.0, -1], "cut": true}]
+   },
+   "look": {"type": "label", "style": "gloss window"},
+   "material": "clear plastic with a dark print behind it (est)",
+   "colour": "#151516",
+   "finish": "gloss, mirrors the knobs",
+   "detail": ["15 red LED bars on the left show the fader position.", "White scale on both sides of the slot; the slot goes through the window."],
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "outline", "pdf_page": 7},
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "gloss, scale and LED column",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "slot and scale",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Thin sheet let into the cover, its face 0.1 mm proud."],
+   "unknown": ["thickness"],
+   "used_for": ["window_pitch"]
+  },
+  {
+   "id": "window_deck",
+   "name": "Window of the deck figures 1 to 4",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.16, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F395.w"},
+    "d": {"v": 7.85, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F395.h"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.15, "how": "lies almost level with the brushed face; a fine edge is seen all round"},
+    "corner_r": {"v": 1.32, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F395.r"}
+   },
+   "profile": {"what": "flat sheet", "c": "drw", "src": "TOP", "tol": 0.3, "solids": [{"inset": [[0, 0], [0, 0.08], [0.06, 0.12]], "w": 26.165, "d": 7.849, "r": 1.32}]},
+   "look": {"type": "label", "style": "gloss window"},
+   "material": "clear plastic with a dark print behind it (est)",
+   "colour": "#151516",
+   "finish": "gloss, mirrors the knobs",
+   "detail": ["The figures only show when lit; off they are dark grey on black."],
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "outline and figures", "pdf_page": 7},
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "figures off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://cdn-media.empowertribe.com/41d2cf2e5d79460587a14ee14720a24d/Image_BE_0700-AAF_CMD-PL-1_Top_XL.png",
+     "shows": "figure 2 lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Thin sheet let into the cover, its face 0.1 mm proud."],
+   "unknown": ["thickness"],
+   "used_for": ["window_deck"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, square with a screw well",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 37.93, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F2.w"},
+    "d": {"v": 38.29, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F2.h"},
+    "h": {"v": 4.05, "c": "photo", "src": "REAR", "tol": 0.2, "how": "sole to the underside of the shell; the two sister modules read 4.03 and 4.05"}
+   },
+   "dims": {
+    "corner_r": {"v": 9.61, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F2.r"},
+    "sole_edge_r": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "rounded edge of the sole"},
+    "side_draft": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "each side leans in"},
+    "well_dia": {"v": 8.1, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "dark ring round the screw"},
+    "screw_from_outer_edge_x": {"v": 8.4, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F43 to the side of the foot"},
+    "screw_from_outer_edge_y": {"v": 9.2, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F43 to the rear side of the foot"}
+   },
+   "profile": {
+    "what": "square block, heights from the desk up, with a round well for its screw toward the outer rear corner (drawn for the foot at the rear left)",
+    "c": "drw",
+    "src": "UNDER_D",
+    "tol": 0.4,
+    "solids": [{"inset": [[1.3, 0], [0.75, 0.3], [0.5, 0.95], [0, 4.05]], "w": 37.927, "d": 38.289, "r": 9.61}, {"cyl": [8.1, 3.2], "at": [-10.57, -9.93, -0.4], "cut": true}]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#141415",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "four feet straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {"source": "UNDER_D", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "size and place", "pdf_page": 10},
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "height and side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "PLATES",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "two real feet close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Rounded square block, sole edge rounded.", "Round well through the sole for the screw."],
+   "unknown": ["depth of the well"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "foot_screw",
+   "name": "Screw in the foot, cross head",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 5.92, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F40.w"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 4.0, "c": "drw", "src": "UNDER_D", "tol": 0.5, "how": "drawn cross"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101011",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "in all four feet",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {"source": "UNDER_D", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "place and size", "pdf_page": 10}
+   ],
+   "build": ["Pan head with a cross recess, sunk in the well of the foot."],
+   "unknown": ["thread", "length"],
+   "used_for": ["foot_screw_rear_left", "foot_screw_rear_right", "foot_screw_front_left", "foot_screw_front_right"]
+  },
+  {
+   "id": "joining_plate",
+   "name": "Joining plate with two ribs and a slot",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 138.16, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F46.w"},
+    "d": {"v": 75.45, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F46.h"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "sheet as thick as it looks beside the screw heads"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.72, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F46.r"},
+    "slot_len": {"v": 79.95, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F47.w"},
+    "slot_w": {"v": 4.2, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F47.h"},
+    "rib_len": {"v": 115.3, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "each rib, 108 to 784 px"},
+    "rib_w": {"v": 8.5, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "each rib, 775 to 825 px"},
+    "rib_from_middle": {"v": 20.3, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "middle of a rib from the slot"},
+    "rib_h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "height of the pressed rib, from its shading"},
+    "bridge": {"v": 2.0, "c": "photo", "src": "PLATES", "tol": 1.0, "how": "narrow bridge in the middle of the slot, real unit"}
+   },
+   "profile": {
+    "what": "steel sheet with a long slot; two pressed ribs stand up toward the desk. Heights from the shell down",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.5,
+    "solids": [
+     {"box": [138.158, 75.45, 1.5], "r": 5.72},
+     {"inset": [[0, 0], [0, 1.5], [1.2, 2.7]], "w": 115.3, "d": 8.5, "r": 4.2, "at": [0, 20.3, 0]},
+     {"inset": [[0, 0], [0, 1.5], [1.2, 2.7]], "w": 115.3, "d": 8.5, "r": 4.2, "at": [0, -20.3, 0]},
+     {"box": [79.949, 4.197, 6], "r": 2.0, "at": [0, 0, -2], "cut": true},
+     {"box": [2.0, 4.197, 1.4], "at": [0, 0, 0]}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#1b1b1c",
+   "finish": "black paint, slightly glossy with orange peel",
+   "detail": [
+    "Unscrew it, slide it half way under the next module and screw it down again: it joins two modules.",
+    "The guide draws it flat; the ribs are read off the maker's picture and the real photo."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "PLATES",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "two real plates close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "UNDER_D",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "size, slot, screws and how it joins two modules",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Sheet with 5.7 mm corners.", "Cut the slot, leave a narrow bridge in the middle.", "Two pressed ribs, 115 x 8.5 mm."],
+   "unknown": ["thickness", "height of the ribs"],
+   "used_for": ["joining_plate"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Screw of the joining plate",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.47, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F48.w"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 0.8, "how": "high pan head in the real photo"}
+   },
+   "dims": {"cross_w": {"v": 5.8, "c": "drw", "src": "UNDER_D", "tol": 0.6, "how": "drawn cross"}},
+   "profile": {"what": "pan head", "c": "photo", "src": "PLATES", "tol": 0.6, "rz": [[0, 0], [4.2, 0], [4.25, 1.2], [3.8, 2.2], [2.7, 2.8], [0, 3.0]]},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "PLATES",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "real screw close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "two screws",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {"source": "UNDER_D", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "place and size", "pdf_page": 10}
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread"],
+   "used_for": ["plate_screw_1", "plate_screw_2"]
+  },
+  {
+   "id": "field_screw",
+   "name": "Small sunk screw beside the joining plate",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 4.6, "c": "drw", "src": "UNDER_D", "tol": 0.5, "how": "inner circle on step 2"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "sunk"}},
+   "dims": {"well_dia": {"v": 8.2, "c": "drw", "src": "UNDER_D", "tol": 0.6, "how": "outer circle on step 2"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101011",
+   "finish": "black",
+   "detail": ["Hidden by the joining plate on a single unit; seen in the photo of joined modules."],
+   "references": [
+    {
+     "source": "PLATES",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "between two plates",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {"source": "UNDER_D", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "step 2 of the drawing", "pdf_page": 10}
+   ],
+   "build": ["Small cross-head screw in a round well."],
+   "unknown": ["size of the thread"],
+   "used_for": ["field_screw"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 102.68, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F1.w"},
+    "d": {"v": 64.17, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F1.h"},
+    "h": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "foil"}
+   },
+   "dims": {"corner_r": {"v": 2.07, "c": "drw", "src": "UNDER_D", "tol": 0.4, "how": "F1.r"}},
+   "profile": {"what": "foil", "c": "drw", "src": "UNDER_D", "tol": 0.4, "solids": [{"box": [102.676, 64.173, 0.15], "r": 2.0}]},
+   "look": {"type": "label"},
+   "material": "foil",
+   "colour": "#101011",
+   "finish": "satin black, white print",
+   "detail": ["Holds the maker's logo, model name, approval marks, serial number and date code: leave it blank or set neutral lines."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "same label with the name MM-1",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {"source": "UNDER_D", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "place and size", "pdf_page": 10},
+    {
+     "source": "PLATES",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "real label",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Thin sheet with 2 mm corners."],
+   "used_for": ["rating_label"]
+  },
+  {
+   "id": "fx_knob",
+   "name": "FX encoder knob, rubber, no pointer",
+   "kind": "encoder",
+   "count": 8,
+   "size": {
+    "dia": {"v": 14.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "widest part"},
+    "h": {
+     "v": 15.0,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.3,
+     "how": "rings of the profile laid over the knob in LEFT and RIGHT with the solved cameras; the sister DC-1 reads 14.9 from behind"
+    }
+   },
+   "dims": {
+    "gap_below": {"v": 1.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "the cap starts this high above the panel"},
+    "collar_dia": {"v": 10.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "black collar under the cap"},
+    "shoulder_dia": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "below the rounded top edge"},
+    "dome_h": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "the top is slightly domed"},
+    "drawn_dia": {"v": 13.61, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F119.w"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "heights from the panel",
+    "base": "panel",
+    "rz": [[5.1, 0], [5.1, 1.4], [7.1, 1.4], [7.25, 1.8], [7.25, 6.0], [7.1, 9.0], [6.85, 11.6], [6.6, 12.8], [6.2, 13.6], [5.3, 14.25], [3.5, 14.7], [1.8, 14.95], [0, 15.0]],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "encoder", "style": "smooth no_pointer", "cap_color": "#202021"},
+   "material": "soft-touch rubber over plastic",
+   "colour": "#202021",
+   "finish": "matt, soft touch",
+   "detail": [
+    "Smooth, no ribs and no pointer: the ring of 15 LED marks shows the value.",
+    "Turned by 14.5 mm at the foot, slightly narrower at the top, edge rounded about 1.5 mm, top slightly domed."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual encoder with a switch"}},
+   "mount": "push fit on an encoder shaft (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "side outline of four knobs",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_38.jpg",
+     "shows": "real knobs close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "real knobs, lights off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "plan", "pdf_page": 7},
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "angled",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Revolve the profile.", "Rubber material without gloss."],
+   "unknown": ["shaft", "whether it also clicks"],
+   "used_for": ["fx.knob_1", "fx.knob_2", "fx.knob_3", "fx.knob_4", "fx.knob_5", "fx.knob_6", "fx.knob_7", "fx.knob_8"]
+  },
+  {
+   "id": "fx_led",
+   "name": "Round LED below a knob",
+   "kind": "led",
+   "count": 8,
+   "size": {
+    "dia": {"v": 2.54, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F268.w"},
+    "h": {"v": 0.14, "c": "est", "src": null, "tol": 0.05, "how": "shines through the window: drawn level with its face"}
+   },
+   "profile": {"what": "flat disc", "c": "drw", "src": "TOP", "tol": 0.2, "rz": [[0, 0], [1.27, 0], [1.27, 0.14], [0, 0.14]]},
+   "look": {"type": "led", "light": "#e8231c"},
+   "material": "light through the window",
+   "colour": "#2a1514",
+   "finish": "gloss, off: nearly black",
+   "light": {"colour": "#e8231c", "where": "whole dot"},
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "place and size", "pdf_page": 7},
+    {
+     "source": "FLAT",
+     "url": "https://cdn-media.empowertribe.com/41d2cf2e5d79460587a14ee14720a24d/Image_BE_0700-AAF_CMD-PL-1_Top_XL.png",
+     "shows": "lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_38.jpg",
+     "shows": "off and dim",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Emissive disc in the window."],
+   "used_for": ["fx.led_1", "fx.led_2", "fx.led_3", "fx.led_4", "fx.led_5", "fx.led_6", "fx.led_7", "fx.led_8"]
+  },
+  {
+   "id": "key_small",
+   "name": "Small key (1 to 8, LOAD, LOCK)",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 19.84, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F275.w"},
+    "d": {"v": 9.84, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F275.h"},
+    "h": {
+     "v": 3.05,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.25,
+     "how": "key outlines laid over PLAY, minus and 7 in LEFT and RIGHT with the solved cameras; both sisters read 3.0 from behind"
+    },
+    "corner_r": {"v": 1.93, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F275.r"}
+   },
+   "dims": {
+    "top_print_w": {"v": 17.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F276.w"},
+    "top_print_d": {"v": 7.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F276.h"},
+    "rim_w": {"v": 1.42, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F275.w - F276.w / 2"},
+    "edge_r": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "rounded upper edge"},
+    "outer_corner_r": {"v": 1.93, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F275.r"},
+    "opening_w": {"v": 20.34, "c": "est", "src": "TOP", "tol": 0.3, "how": "F275.w + narrow dark gap round the key"},
+    "opening_d": {"v": 10.34, "c": "est", "src": "TOP", "tol": 0.3, "how": "F275.h + narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "key corner plus the gap"}
+   },
+   "profile": {
+    "what": "translucent block with a dark printed field on top; heights from the panel, it goes on 1 mm below it",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 2.55], [0.18, 2.85], [0.5, 3.0]], "w": 19.838, "d": 9.839, "r": 1.93},
+     {"inset": [[0, 0], [0, 0.06]], "w": 17.0, "d": 6.999, "r": 0.76, "at": [0, 0, 2.99], "colour": "#1a1918"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a1f", "hole": {"w": 20.34, "d": 10.34}},
+   "material": "translucent plastic or silicone with a printed top (est)",
+   "colour": "#a7abb5",
+   "finish": "satin edge, matt dark top print #45423f",
+   "detail": [
+    "Ten of these; the guide draws LOAD and LOCK 0.2 mm smaller, the picture shows them alike.",
+    "Off, the rim is light grey (#a7abb5), the top dark brownish grey and the lettering pale grey."
+   ],
+   "light": {"colour": "#ff9a1f", "where": "the whole rim and the lettering; every key can show more than one colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "soft key in the review"}},
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "plan", "pdf_page": 7},
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "ten keys close up, lights off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "height",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_38.jpg",
+     "shows": "LOAD lit red, LOCK lit blue",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "angled, lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Rounded block, upper edge rounded 0.45 mm.", "Dark print inside a clear rim.", "Lettering left clear so that it glows."],
+   "unknown": ["switch under the key"],
+   "used_for": ["fx.key_1", "fx.key_2", "fx.key_3", "fx.key_4", "fx.key_5", "fx.key_6", "fx.key_7", "fx.key_8", "browse.load", "browse.lock"]
+  },
+  {
+   "id": "key_mini",
+   "name": "Mini key (search back and forward, minus, plus)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 17.07, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F374.w"},
+    "d": {"v": 8.87, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F374.h"},
+    "h": {
+     "v": 3.05,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.25,
+     "how": "key outlines laid over PLAY, minus and 7 in LEFT and RIGHT with the solved cameras; both sisters read 3.0 from behind"
+    },
+    "corner_r": {"v": 1.95, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F374.r"}
+   },
+   "dims": {
+    "top_print_w": {"v": 14.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F375.w"},
+    "top_print_d": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F375.h"},
+    "rim_w": {"v": 1.43, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F374.w - F375.w / 2"},
+    "edge_r": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "rounded upper edge"},
+    "outer_corner_r": {"v": 1.95, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F374.r"},
+    "opening_w": {"v": 17.57, "c": "est", "src": "TOP", "tol": 0.3, "how": "F374.w + narrow dark gap round the key"},
+    "opening_d": {"v": 9.37, "c": "est", "src": "TOP", "tol": 0.3, "how": "F374.h + narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.15, "c": "drw", "src": "TOP", "tol": 0.3, "how": "key corner plus the gap"}
+   },
+   "profile": {
+    "what": "translucent block with a dark printed field on top; heights from the panel, it goes on 1 mm below it",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 2.55], [0.18, 2.85], [0.5, 3.0]], "w": 17.065, "d": 8.866, "r": 1.95},
+     {"inset": [[0, 0], [0, 0.06]], "w": 14.2, "d": 5.999, "r": 0.76, "at": [0, 0, 2.99], "colour": "#1a1918"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a1f", "hole": {"w": 17.57, "d": 9.37}},
+   "material": "translucent plastic or silicone with a printed top (est)",
+   "colour": "#a7abb5",
+   "finish": "satin edge, matt dark top print #45423f",
+   "detail": ["Four of these.", "Off, the rim is light grey (#a7abb5), the top dark brownish grey and the lettering pale grey."],
+   "light": {"colour": "#ff9a1f", "where": "the whole rim and the lettering; every key can show more than one colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "soft key in the review"}},
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "plan", "pdf_page": 7},
+    {
+     "source": "COLOUR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_7_Color.jpg",
+     "shows": "four keys close up",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "angled, lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Rounded block, upper edge rounded 0.45 mm.", "Dark print inside a clear rim.", "Lettering left clear so that it glows."],
+   "unknown": ["switch under the key"],
+   "used_for": ["transport.search_back", "transport.search_fwd", "transport.minus", "transport.plus"]
+  },
+  {
+   "id": "key_large",
+   "name": "Large key (CUE, PLAY/PAUSE)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 35.22, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F362.w"},
+    "d": {"v": 24.62, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F362.h"},
+    "h": {
+     "v": 3.05,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.25,
+     "how": "key outlines laid over PLAY, minus and 7 in LEFT and RIGHT with the solved cameras; both sisters read 3.0 from behind"
+    },
+    "corner_r": {"v": 2.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F362.r"}
+   },
+   "dims": {
+    "top_print_w": {"v": 32.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F363.w"},
+    "top_print_d": {"v": 21.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F363.h"},
+    "rim_w": {"v": 1.36, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F362.w - F363.w / 2"},
+    "edge_r": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "rounded upper edge"},
+    "outer_corner_r": {"v": 2.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F362.r"},
+    "opening_w": {"v": 35.72, "c": "est", "src": "TOP", "tol": 0.3, "how": "F362.w + narrow dark gap round the key"},
+    "opening_d": {"v": 25.12, "c": "est", "src": "TOP", "tol": 0.3, "how": "F362.h + narrow dark gap round the key"},
+    "opening_corner_r": {"v": 2.33, "c": "drw", "src": "TOP", "tol": 0.3, "how": "key corner plus the gap"}
+   },
+   "profile": {
+    "what": "translucent block with a dark printed field on top; heights from the panel, it goes on 1 mm below it",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 2.55], [0.18, 2.85], [0.5, 3.0]], "w": 35.223, "d": 24.622, "r": 2.13},
+     {"inset": [[0, 0], [0, 0.06]], "w": 32.5, "d": 21.9, "r": 0.76, "at": [0, 0, 2.99], "colour": "#1a1918"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#38e04a", "hole": {"w": 35.72, "d": 25.12}},
+   "material": "translucent plastic or silicone with a printed top (est)",
+   "colour": "#a7abb5",
+   "finish": "satin edge, matt dark top print #45423f",
+   "detail": ["Two of these. The printed field sits in the middle of the rim.", "Off, the rim is light grey (#a7abb5), the top dark brownish grey and the lettering pale grey."],
+   "light": {"colour": "#38e04a", "where": "the whole rim and the lettering; every key can show more than one colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "soft key in the review"}},
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "plan", "pdf_page": 7},
+    {
+     "source": "COLOUR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_7_Color.jpg",
+     "shows": "both keys close up, magenta and green",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "JOGCLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_54_2.jpg",
+     "shows": "real keys",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "angled, lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Rounded block, upper edge rounded 0.45 mm.", "Dark print inside a clear rim.", "Lettering left clear so that it glows."],
+   "unknown": ["switch under the key"],
+   "used_for": ["transport.cue", "transport.play"]
+  },
+  {
+   "id": "key_corner_a",
+   "name": "Corner key with a hollow side (DECK; TAP turned by 180 degrees)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 36.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F319.w"},
+    "d": {"v": 20.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F319.h"},
+    "h": {
+     "v": 3.05,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.25,
+     "how": "key outlines laid over PLAY, minus and 7 in LEFT and RIGHT with the solved cameras; both sisters read 3.0 from behind"
+    },
+    "corner_r": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F319.r"}
+   },
+   "dims": {
+    "top_print_w": {"v": 33.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F320.w"},
+    "top_print_d": {"v": 17.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F320.h"},
+    "rim_w": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F319.w - F320.w / 2"},
+    "edge_r": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "rounded upper edge"},
+    "outer_corner_r": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F319.r"}
+   },
+   "profile": {
+    "what": "translucent block with a dark printed field on top; heights from the panel, it goes on 1 mm below it",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [17.41, -9.42], [16.9, -9.79], [16.53, -9.93], [16.14, -10.0], [-15.67, -10.0], [-16.16, -9.91], [-16.62, -9.74], [-17.27, -9.27], [-17.45, -9.07], [-17.71, -8.65],
+       [-17.93, -7.96], [-18.0, -7.23], [-18.0, 7.03], [-17.94, 7.91], [-17.84, 8.33], [-17.67, 8.72], [-17.27, 9.27], [-16.83, 9.61], [-16.59, 9.74], [-16.1, 9.9],
+       [-15.31, 10.0], [-1.41, 10.0], [-0.84, 9.93], [-0.31, 9.74], [0.17, 9.44], [0.57, 9.03], [2.21, 6.99], [4.42, 4.53], [6.36, 2.58], [8.59, 0.56], [10.21, -0.78],
+       [12.22, -2.31], [14.24, -3.71], [17.14, -5.51], [17.44, -5.78], [17.67, -6.09], [17.9, -6.62], [17.98, -7.01], [18.0, -7.79], [17.95, -8.32], [17.82, -8.81],
+       [17.65, -9.12], [17.41, -9.42]
+      ],
+      "h": 3.65,
+      "at": [0, 0, -1.0]
+     },
+     {
+      "xy": [
+       [17.11, -9.12], [16.6, -9.49], [16.23, -9.63], [15.84, -9.7], [-15.37, -9.7], [-15.86, -9.61], [-16.32, -9.44], [-16.97, -8.97], [-17.15, -8.77], [-17.41, -8.35],
+       [-17.63, -7.66], [-17.7, -6.93], [-17.7, 6.73], [-17.64, 7.61], [-17.54, 8.03], [-17.37, 8.42], [-16.97, 8.97], [-16.53, 9.31], [-16.29, 9.44], [-15.8, 9.6],
+       [-15.01, 9.7], [-1.41, 9.7], [-0.84, 9.63], [-0.31, 9.44], [0.17, 9.14], [0.57, 8.73], [2.21, 6.69], [4.12, 4.23], [6.06, 2.58], [8.29, 0.56], [9.91, -0.78],
+       [11.92, -2.31], [13.94, -3.41], [16.84, -5.21], [17.14, -5.48], [17.37, -5.79], [17.6, -6.32], [17.68, -6.71], [17.7, -7.49], [17.65, -8.02], [17.52, -8.51],
+       [17.35, -8.82], [17.11, -9.12]
+      ],
+      "h": 0.35,
+      "at": [0, 0, 2.65]
+     },
+     {
+      "xy": [
+       [16.0, -8.5], [16.31, -8.4], [16.4, -8.31], [16.5, -8.07], [16.5, -7.11], [16.45, -6.94], [16.33, -6.77], [14.63, -5.74], [11.5, -3.64], [8.52, -1.34], [7.1, -0.13],
+       [5.71, 1.13], [3.05, 3.79], [1.78, 5.19], [-0.67, 8.17], [-0.97, 8.4], [-1.33, 8.5], [-15.5, 8.5], [-15.89, 8.42], [-16.11, 8.29], [-16.29, 8.11], [-16.42, 7.89],
+       [-16.5, 7.5], [-16.5, -7.5], [-16.42, -7.89], [-16.29, -8.11], [-16.11, -8.29], [-15.89, -8.42], [-15.5, -8.5], [16.0, -8.5]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 2.99],
+      "colour": "#1a1918"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a1f", "hole": {"w": 36.5, "d": 20.5}},
+   "material": "translucent plastic or silicone with a printed top (est)",
+   "colour": "#a7abb5",
+   "finish": "satin edge, matt dark top print #45423f",
+   "detail": [
+    "The hollow side follows the jog, 57 mm from its middle: 4 mm from the skirt and 6.5 mm from the rim.",
+    "Off, the rim is light grey (#a7abb5), the top dark brownish grey and the lettering pale grey."
+   ],
+   "light": {"colour": "#ff9a1f", "where": "the whole rim and the lettering; every key can show more than one colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "soft key in the review"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "plan, outline point by point",
+     "pdf_page": 7
+    },
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "DECK key close up",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "COLOUR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_7_Color.jpg",
+     "shows": "SYNC and TAP keys close up",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "all four, lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Rounded block, upper edge rounded 0.45 mm.", "Dark print inside a clear rim.", "Lettering left clear so that it glows."],
+   "unknown": ["switch under the key"],
+   "used_for": ["deck.deck", "transport.tap"]
+  },
+  {
+   "id": "key_corner_b",
+   "name": "Corner key, mirrored (SCRATCH; SYNC turned by 180 degrees)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 36.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F384.w"},
+    "d": {"v": 20.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F384.h"},
+    "h": {
+     "v": 3.05,
+     "c": "photo",
+     "src": "LEFT",
+     "tol": 0.25,
+     "how": "key outlines laid over PLAY, minus and 7 in LEFT and RIGHT with the solved cameras; both sisters read 3.0 from behind"
+    },
+    "corner_r": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F384.r"}
+   },
+   "dims": {
+    "top_print_w": {"v": 33.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F385.w"},
+    "top_print_d": {"v": 17.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F385.h"},
+    "rim_w": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F384.w - F385.w / 2"},
+    "edge_r": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "rounded upper edge"},
+    "outer_corner_r": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F384.r"}
+   },
+   "profile": {
+    "what": "translucent block with a dark printed field on top; heights from the panel, it goes on 1 mm below it",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [-17.41, -9.42], [-16.9, -9.79], [-16.53, -9.93], [-16.14, -10.0], [15.67, -10.0], [16.16, -9.91], [16.62, -9.74], [17.15, -9.38], [17.59, -8.86], [17.88, -8.2],
+       [17.98, -7.48], [18.0, 7.03], [17.89, 8.12], [17.67, 8.72], [17.27, 9.27], [17.05, 9.46], [16.59, 9.74], [16.1, 9.9], [15.31, 10.0], [1.41, 10.0], [0.84, 9.93],
+       [0.31, 9.74], [-0.17, 9.44], [-0.45, 9.17], [-2.21, 6.99], [-4.42, 4.53], [-6.36, 2.58], [-8.59, 0.56], [-10.21, -0.78], [-12.22, -2.31], [-14.24, -3.71],
+       [-17.14, -5.51], [-17.44, -5.78], [-17.67, -6.09], [-17.9, -6.62], [-17.98, -7.01], [-18.0, -7.79], [-17.95, -8.32], [-17.82, -8.81], [-17.65, -9.12], [-17.41, -9.42]
+      ],
+      "h": 3.65,
+      "at": [0, 0, -1.0]
+     },
+     {
+      "xy": [
+       [-17.11, -9.12], [-16.6, -9.49], [-16.23, -9.63], [-15.84, -9.7], [15.37, -9.7], [15.86, -9.61], [16.32, -9.44], [16.85, -9.08], [17.29, -8.56], [17.58, -7.9],
+       [17.68, -7.18], [17.7, 6.73], [17.59, 7.82], [17.37, 8.42], [16.97, 8.97], [16.75, 9.16], [16.29, 9.44], [15.8, 9.6], [15.01, 9.7], [1.41, 9.7], [0.84, 9.63],
+       [0.31, 9.44], [-0.17, 9.14], [-0.45, 8.87], [-2.21, 6.69], [-4.12, 4.23], [-6.06, 2.58], [-8.29, 0.56], [-9.91, -0.78], [-11.92, -2.31], [-13.94, -3.41],
+       [-16.84, -5.21], [-17.14, -5.48], [-17.37, -5.79], [-17.6, -6.32], [-17.68, -6.71], [-17.7, -7.49], [-17.65, -8.02], [-17.52, -8.51], [-17.35, -8.82], [-17.11, -9.12]
+      ],
+      "h": 0.35,
+      "at": [0, 0, 2.65]
+     },
+     {
+      "xy": [
+       [-16.0, -8.5], [-16.31, -8.4], [-16.4, -8.31], [-16.5, -8.07], [-16.5, -7.11], [-16.36, -6.8], [-14.63, -5.74], [-11.5, -3.64], [-9.99, -2.51], [-7.09, -0.13],
+       [-5.71, 1.13], [-3.05, 3.79], [-1.78, 5.19], [0.67, 8.17], [0.97, 8.4], [1.34, 8.5], [15.5, 8.5], [15.89, 8.42], [16.11, 8.29], [16.29, 8.11], [16.42, 7.89],
+       [16.5, 7.5], [16.5, -7.5], [16.46, -7.77], [16.36, -8.01], [16.21, -8.21], [15.89, -8.42], [15.5, -8.5], [-16.0, -8.5]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 2.99],
+      "colour": "#1a1918"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a1f", "hole": {"w": 36.5, "d": 20.5}},
+   "material": "translucent plastic or silicone with a printed top (est)",
+   "colour": "#a7abb5",
+   "finish": "satin edge, matt dark top print #45423f",
+   "detail": ["Mirror image of the DECK key.", "Off, the rim is light grey (#a7abb5), the top dark brownish grey and the lettering pale grey."],
+   "light": {"colour": "#ff9a1f", "where": "the whole rim and the lettering; every key can show more than one colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "soft key in the review"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "plan, outline point by point",
+     "pdf_page": 7
+    },
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "DECK key close up",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "COLOUR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_7_Color.jpg",
+     "shows": "SYNC and TAP keys close up",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "all four, lit",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Rounded block, upper edge rounded 0.45 mm.", "Dark print inside a clear rim.", "Lettering left clear so that it glows."],
+   "unknown": ["switch under the key"],
+   "used_for": ["deck.scratch", "transport.sync"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, sloping rim with finger dimples",
+   "kind": "jog",
+   "count": 1,
+   "size": {
+    "dia": {"v": 101.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F7.w"},
+    "h": {"v": 14.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "top of the jog above the panel, read at its rear edge"},
+    "top_dia": {"v": 87.69, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F8.w"},
+    "skirt_dia": {"v": 106.1, "c": "photo", "src": "FLAT", "tol": 0.5, "how": "outer edge of the bright ring, r 53.05; the guide draws it at 104.9"}
+   },
+   "dims": {
+    "skirt_top_dia": {"v": 104.6, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "upper edge, bright line at 1.7 mm above the panel"},
+    "skirt_drawn_dia": {"v": 104.95, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F5.w"},
+    "skirt_z0": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a thin black gap is seen under the skirt"},
+    "skirt_h": {"v": 1.3, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "bright line to the lower edge"},
+    "rim_dia": {"v": 101.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F7.w"},
+    "top_dia": {"v": 87.69, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F8.w"},
+    "plate_recess_dia": {"v": 82.35, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F9.w"},
+    "side_lean_deg": {"v": 34.7, "c": "photo", "src": "REAR", "tol": 1.5, "how": "side against the vertical"},
+    "widest_above_panel": {"v": 4.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "widest line of the rim"},
+    "dimple_count": {"v": 25.0, "c": "drw", "src": "TOP", "tol": 0, "how": "F337 to F361"},
+    "dimple_pitch_deg": {"v": 14.4, "c": "drw", "src": "TOP", "tol": 0.1, "how": "360 / 25"},
+    "first_dimple_deg": {"v": 90.0, "c": "drw", "src": "TOP", "tol": 0.5, "how": "F337: the right end of the line through the middle; degrees from the rear, clockwise"},
+    "dimple_w": {"v": 8.88, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F337.h"},
+    "dimple_len": {"v": 8.6, "c": "est", "src": null, "tol": 0.8, "how": "round on the slope: as long as it is wide"},
+    "dimple_centre_r": {"v": 47.3, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "ring of dimple centres; the guide draws it at 47.1"},
+    "dimple_depth": {"v": 1.3, "c": "est", "src": null, "tol": 0.5, "how": "from the shading in the photos"}
+   },
+   "profile": {
+    "what": "turned body with skirt and 25 round dimples; heights from the panel",
+    "base": "panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {
+      "rz": [
+       [43.0, 0.0], [43.0, 0.4], [52.95, 0.4], [53.05, 0.7], [52.3, 1.7], [49.6, 1.8], [49.6, 3.1], [50.2, 3.3], [50.5, 4.3], [50.0, 5.4], [44.6, 13.2], [43.6, 14.1],
+       [42.6, 14.4], [41.2, 14.4], [41.2, 13.9], [0, 13.9], [0, 0]
+      ]
+     },
+     {"ball": 15.0, "at": [52.398, 0.0, 5.029], "cut": true},
+     {"ball": 15.0, "at": [50.751, -13.031, 5.029], "cut": true},
+     {"ball": 15.0, "at": [45.916, -25.243, 5.029], "cut": true},
+     {"ball": 15.0, "at": [38.196, -35.869, 5.029], "cut": true},
+     {"ball": 15.0, "at": [28.076, -44.241, 5.029], "cut": true},
+     {"ball": 15.0, "at": [16.192, -49.833, 5.029], "cut": true},
+     {"ball": 15.0, "at": [3.29, -52.294, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-9.818, -51.469, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-22.31, -47.411, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-33.399, -40.373, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-42.391, -30.799, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-48.718, -19.289, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-51.984, -6.567, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-51.984, 6.567, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-48.718, 19.289, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-42.391, 30.799, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-33.399, 40.373, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-22.31, 47.411, 5.029], "cut": true},
+     {"ball": 15.0, "at": [-9.818, 51.469, 5.029], "cut": true},
+     {"ball": 15.0, "at": [3.29, 52.294, 5.029], "cut": true},
+     {"ball": 15.0, "at": [16.192, 49.833, 5.029], "cut": true},
+     {"ball": 15.0, "at": [28.076, 44.241, 5.029], "cut": true},
+     {"ball": 15.0, "at": [38.196, 35.869, 5.029], "cut": true},
+     {"ball": 15.0, "at": [45.916, 25.243, 5.029], "cut": true},
+     {"ball": 15.0, "at": [50.751, 13.031, 5.029], "cut": true}
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "scalloped", "rim_color": "#1c1c1d", "top_color": "#2a2a2c", "scallops": 25, "scallop_len_mm": 8.6, "hub_dia": 0},
+   "material": "black plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin, half gloss",
+   "detail": [
+    "25 round dimples on a side that leans by 35 degrees.",
+    "Below the rim a thin skirt, 106 mm wide, stands out 2.5 mm; a dark gap separates the two and another lies between skirt and panel."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "five circles and 25 dimples",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "COLOUR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_7_Color.jpg",
+     "shows": "rim, dimples and skirt close up",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "JOGCLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_54_2.jpg",
+     "shows": "real jog",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "JOGRULE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_4_Jogmass-2048x1205.jpg",
+     "shows": "rule across the jog",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "angled",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    }
+   ],
+   "build": ["Revolve the profile.", "Press 25 shallow round dimples square to the slope.", "Set the metal disc into the top."],
+   "unknown": ["bearing", "depth of the dimples", "gap under the skirt"],
+   "used_for": ["deck.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, touch disc",
+   "kind": "jog",
+   "count": 1,
+   "size": {
+    "dia": {"v": 82.35, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F9.w"},
+    "h": {"v": 0.45, "c": "est", "src": null, "tol": 0.3, "how": "sheet let into the rim, about level with it"}
+   },
+   "dims": {"groove_pitch": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "fine spun lines, not countable"}},
+   "profile": {"what": "flat disc", "c": "drw", "src": "TOP", "tol": 0.3, "rz": [[0, 0], [41.05, 0], [41.05, 0.4], [40.95, 0.45], [0, 0.45]]},
+   "look": {"type": "label"},
+   "material": "metal sheet, black anodised (est)",
+   "colour": "#2a2a2c",
+   "finish": "spun: fine circular grooves, strong hourglass highlights from the middle",
+   "detail": ["Touch sensitive.", "No print, no hub."],
+   "references": [
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "circle F9", "pdf_page": 7},
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_1_Teaser.jpg",
+     "shows": "real disc with highlights",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://cdn-media.empowertribe.com/41d2cf2e5d79460587a14ee14720a24d/Image_BE_0700-AAF_CMD-PL-1_Top_XL.png",
+     "shows": "spun look",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "JOGCLOSE",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_54_2.jpg",
+     "shows": "real disc",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Disc with an anisotropic spun material."],
+   "unknown": ["thickness"],
+   "used_for": ["deck.jog_plate"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 18.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "lower edge"},
+     "d": {"v": 9.5, "c": "photo", "src": "FLAT", "tol": 0.4, "how": "front to back at the foot"},
+     "h": {
+      "v": 16.2,
+      "c": "photo",
+      "src": "LEFT",
+      "tol": 0.3,
+      "how": "roof outline laid over the cap in LEFT and RIGHT with the solved cameras; the sister MM-1 reads 16.05 from behind"
+     },
+     "color": "#17171a",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f4f4"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "gap under the cap"},
+    "top_w": {"v": 17.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upper edge"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "LEFT", "tol": 0.6, "how": "roof from front to back"},
+    "line_w": {"v": 1.5, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "white line"},
+    "drawn_w": {"v": 20.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F57.w"},
+    "drawn_d": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F57.h"}
+   },
+   "profile": {
+    "what": "wedge: narrow roof, wider foot; white line over the roof and down both sides. Heights from the panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[-9.45, 1.5], [-8.75, 15.8], [-8.4, 16.2], [8.4, 16.2], [8.75, 15.8], [9.45, 1.5]],
+      "d": 12,
+      "within": {"side": [[-4.75, 1.5], [-2.5, 15.3], [-1.9, 16.1], [-1.4, 16.2], [1.4, 16.2], [1.9, 16.1], [2.5, 15.3], [4.75, 1.5]], "w": 22}
+     },
+     {"pts": [[-9.5, 1.5], [-8.8, 15.85], [-8.45, 16.26], [8.45, 16.26], [8.8, 15.85], [9.5, 1.5]], "d": 1.5, "colour": "#f4f4f4"},
+     {"box": [1.2, 4.0, 3.0], "at": [0, 0, -1.5], "colour": "#8a8a8c"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "satin black",
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "end marks; the rule in the photo says the same"}},
+   "mount": "push fit on the slider lever (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "outline from behind",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/02efccd729dc44c8a49e7e6b5c13cb61/Image_BE_0700-AAF_CMD-PL-1_Left_XL.png",
+     "shows": "side outline and line",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "PITCH",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_5_Pitchmass-2048x1205.jpg",
+     "shows": "real cap at the lower end",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "CAPS",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_48.jpg",
+     "shows": "same kind of cap on the sister, from the side",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {"source": "TOP", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "plan", "pdf_page": 7}
+   ],
+   "build": ["Loft from the foot to the roof.", "White line inlay 1.5 mm wide over the roof and down both sides."],
+   "unknown": ["inside of the cap"],
+   "used_for": ["pitch.fader"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.25, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F14.w"},
+    "hgt": {"v": 10.87, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F14.h"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "metal front about level with the panel"}
+   },
+   "dims": {
+    "hole_w": {"v": 9.24, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F20.w"},
+    "hole_h": {"v": 7.97, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F20.h"},
+    "tongue_w": {"v": 6.02, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F21.w"},
+    "tongue_h": {"v": 3.13, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F21.h"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black insert",
+   "colour": "#b9b9bb shell, #0b0b0b insert",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REALREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_3_Backpanel-2048x1205.jpg",
+     "shows": "real socket",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "size and place",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "same socket on the sister",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Square metal frame, black D-shaped hole with the tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.0, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F13.w"},
+    "hgt": {"v": 3.0, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F13.h"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the shell",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/95dcdbcf148f44ee9b594f977192e099/Image_BE_0700-AAF_CMD-PL-1_Other_XL.png",
+     "shows": "slot in the wall",
+     "found_on": "https://www.behringer.com/en/products/0700-AAF"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_PL-1_3_Backpanel-2048x1205.jpg",
+     "shows": "slot under the lock sign",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/behringer-cmd-pl-1-test.html"
+    },
+    {"source": "REAR_D", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "size and place", "pdf_page": 8}
+   ],
+   "build": ["Rounded slot, 7 x 3 mm."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  }
+ ]
+}

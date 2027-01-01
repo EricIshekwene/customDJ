@@ -1,0 +1,3621 @@
+{
+ "schema": "parts/2.0",
+ "id": "korg-kaoss-pad-v",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_case",
+   "name": "Upper case: four walls with the chamfer on both sides",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 210.0, "c": "pub", "src": "SPEC", "how": "side to side at the bottom edge; the straight front and rear pictures agree"},
+    "d": {"v": 212.6, "c": "photo", "src": "TOP+UB", "tol": 0.4, "how": "case alone at its bottom edge, without switch, sockets, card door and knobs"},
+    "h": {"v": 31.0, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "bottom of the case to the level strips"}
+   },
+   "dims": {
+    "wall": {"v": 2.35, "c": "photo", "src": "UB", "tol": 0.6, "how": "seen at the lower edge from below; KP3+ reading, the photo of this unit shows 2 to 3"},
+    "lean_deg": {"v": 3.0, "c": "drw", "src": "FRONTD", "tol": 0.2, "how": "side walls in the front view"},
+    "corner_r": {"v": 3.2, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "vertical corners"},
+    "rca_hole_dia": {"v": 11.2, "c": "drw", "src": "REARD", "tol": 0.12, "how": "four holes"},
+    "midi_hole_dia": {"v": 18.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "two holes; 17.5 inside and 18.5 outside of the bevel on the drawing"},
+    "dc_hole_dia": {"v": 9.51, "c": "drw", "src": "REARD", "tol": 0.12, "how": "hole"},
+    "usb_hole": {"w": {"v": 13.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"}, "h": {"v": 12.5, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"}},
+    "power_hole": {
+     "w": {"v": 13.91, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"},
+     "h": {"v": 8.6, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"},
+     "r": {"v": 1.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"}
+    },
+    "switch_hole": {"w": {"v": 6.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"}, "h": {"v": 4.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening"}},
+    "jack_hole_dia": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "headphones and MIC/GUITAR"},
+    "knob_hole_dia": {"v": 13.8, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "TRIM and VOLUME; 12.6 on the drawing"},
+    "door_hole": {
+     "top_w": {"v": 92.0, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "upper edge"},
+     "bottom_w": {"v": 100.3, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "at the bottom of the case"},
+     "h": {"v": 22.2, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "upper edge above the bottom of the case"}
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "inset": [[0, 0], [1.625, 31]],
+      "w": 210,
+      "d": 212.6,
+      "r": 3.2,
+      "within": [
+       {"pts": [[-110, -1], [-110, 21.64], [-92.815, 33], [92.815, 33], [110, 21.64], [110, -1]], "d": 230},
+       {"side": [[-110, -1], [-110, 33], [58.85, 33], [110, 24.96], [110, -1]], "w": 230}
+      ],
+      "round": 0.4
+     },
+     {"inset": [[0, -1], [1.3, 24]], "w": 205.3, "d": 207.9, "r": 1.5, "cut": true},
+     {"box": [186, 204.9, 9.0], "at": [0, 0, 19.7], "cut": true},
+     {
+      "xy": [
+       [-95.24, -100.9], [-94.996, -102.125], [-94.303, -103.163], [-93.265, -103.856], [-92.04, -104.1], [92.04, -104.1], [93.265, -103.856], [94.303, -103.163],
+       [94.996, -102.125], [95.24, -100.9], [95.24, 101.2], [94.996, 102.425], [94.303, 103.463], [93.265, 104.156], [92.04, 104.4], [-92.04, 104.4], [-93.265, 104.156],
+       [-94.303, 103.463], [-94.996, 102.425], [-95.24, 101.2]
+      ],
+      "h": 12,
+      "at": [0, 0, 28.65],
+      "cut": true
+     },
+     {"side": [[71.0, 28.7], [101.2, 23.94], [101.2, 40], [71.0, 40]], "w": 190.48, "cut": true},
+     {"side": [[101.1, 23.96], [104.4, 23.44], [104.4, 40], [101.1, 40]], "w": 184.08, "cut": true},
+     {"cyl": [6.4, 16], "at": [-92.04, 101.2, 23.9], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [6.4, 16], "at": [92.04, 101.2, 23.9], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [11.2, 6.0], "at": [-41.63, -107.6, 16.73], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.2, 6.0], "at": [-55.64, -107.6, 16.73], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.2, 6.0], "at": [-70.35, -107.6, 16.73], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.2, 6.0], "at": [-84.36, -107.6, 16.73], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [18.0, 6.0], "at": [31.81, -107.6, 18.97], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [18.0, 6.0], "at": [12.1, -107.6, 18.97], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.51, 6.0], "at": [52.92, -107.6, 15.26], "axis": [0, 1, 0], "cut": true},
+     {"inset": [[0, 0], [0, 6.0]], "w": 13.0, "d": 12.5, "r": 0.6, "at": [-11.92, -107.6, 14.38], "axis": [0, 1, 0], "cut": true},
+     {"inset": [[0, 0], [0, 6.0]], "w": 13.91, "d": 8.6, "r": 1.0, "at": [67.43, -107.6, 15.23], "axis": [0, 1, 0], "cut": true},
+     {"inset": [[0, 0], [0, 6.0]], "w": 6.0, "d": 4.0, "r": 0.4, "at": [-26.63, -107.6, 11.73], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.2, 6.0], "at": [-88.07, 107.6, 15.41], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.2, 6.0], "at": [88.09, 107.6, 15.41], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [13.8, 6.0], "at": [-69.96, 107.6, 15.21], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [13.8, 6.0], "at": [69.97, 107.6, 15.21], "axis": [0, -1, 0], "cut": true},
+     {"pts": [[-50.3, -1], [-46.2, 22.3], [46.2, 22.3], [50.3, -1]], "d": 12, "at": [0, 104.0, 0], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR+FRONT+FRONTD+REARD+UB",
+    "tol": 0.2,
+    "base": "bottom of the case, 2.5 mm above the desk; own axes from the middle of the 210 x 212.6 mm"
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded plastic (est ABS), painted",
+   "colour": "#eceae6",
+   "finish": "satin white paint with a very fine pearl grain, edges slightly rounded so that they catch a thin line of light",
+   "detail": [
+    "Walls, top cover and console show no seam on any picture: they are one plastic moulding. They are three pieces here so that the openings and the print sit on their own flat faces; join them after the build.",
+    "Same shape as on the KP3+: every line of both housings agrees within 0.15 mm on the maker's drawings of front, rear and top.",
+    "Rear and front wall have no chamfer: the level top runs to the rear edge, the front band to the front edge.",
+    "Both side walls are plain: no opening, no print, no screw."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "rear wall with all openings",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "front wall with all openings",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "rear wall as a drawing",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "front wall as a drawing",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "lower edge from below",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "left wall and chamfer",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "WALLR",
+     "url": "https://cdn.korg.com/us/products/upload/9f3456130b745e3c1da9542de2a5c67f_pc.jpg",
+     "shows": "right wall",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_pad_kpv/index.php"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "beside a KP3",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": [
+    "Block 210 x 212.6 mm, walls 3 degrees in, corners 3.2 mm.",
+    "Cut the 33.5 degree chamfer along both sides and the 8.9 degree front band.",
+    "Hollow it to 2.35 mm walls.",
+    "Bore the openings of rear and front."
+   ],
+   "unknown": ["ribs and screw posts inside"],
+   "used_for": ["upper_case"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: level strips and front band",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 190.48, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "between the upper lines of both chamfers, 0.6 mm inside"},
+    "d": {"v": 208.5, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "rear edge to front edge, 0.6 mm inside"},
+    "h": {"v": 2.35, "c": "est", "src": null, "tol": 0.6, "how": "as the walls"}
+   },
+   "dims": {
+    "bend_y": {"v": 177.87, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.15, "how": "line where the front band begins"},
+    "front_band_deg": {"v": 8.93, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.3, "how": "fall of the front band"}
+   },
+   "look": {"type": "plate"},
+   "material": "moulded plastic (est ABS), painted",
+   "colour": "#eceae6",
+   "finish": "satin white paint with a very fine pearl grain, edges slightly rounded so that they catch a thin line of light",
+   "detail": [
+    "Walls, top cover and console show no seam on any picture: they are one plastic moulding. They are three pieces here so that the openings and the print sit on their own flat faces; join them after the build.",
+    "Dark grey print directly on the paint."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "openings and print",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "TOPD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_top.svg",
+     "shows": "the same as a drawing",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "CSLI",
+     "url": "https://www.energyson.fr/223737/kaoss-pad-v.jpg",
+     "shows": "paint and print from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "C4",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_4.jpg",
+     "shows": "front band of a real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": ["Plate, bent 8.9 degrees down at y 177.9.", "Openings for ten keys and the slider and for the console."],
+   "unknown": ["true thickness"],
+   "used_for": ["top_cover"]
+  },
+  {
+   "id": "console",
+   "name": "Raised console: level display field and pad frame with sharp rim",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 142.25, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.3, "how": "between both feet of its slopes on the level strips"},
+    "d": {"v": 176.25, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.3, "how": "rear edge of the case to the foot of the front slope"},
+    "h": {"v": 8.94, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "rim of the pad frame above the level strips"}
+   },
+   "dims": {
+    "opening_w": {"v": 141.25, "c": "est", "src": null, "tol": 0.5, "how": "opening in the top cover under it, 0.5 mm inside its foot; one moulding in reality"},
+    "opening_d": {"v": 175.2, "c": "est", "src": null, "tol": 0.5, "how": "opening in the top cover under it"},
+    "side_slope_deg": {"v": 33.0, "c": "drw", "src": "FRONTD", "tol": 0.3, "how": "slopes left and right"},
+    "field_h": {"v": 5.1, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.15, "how": "level field above the strips"},
+    "field": {
+     "x0": {"v": 41.85, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "edge"},
+     "x1": {"v": 168.0, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "edge"},
+     "y0": {"v": 6.62, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "edge"},
+     "y1": {"v": 68.97, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "edge"}
+    },
+    "rim": {
+     "x0": {"v": 47.7, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "ridge"},
+     "x1": {"v": 162.35, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "ridge"},
+     "y0": {"v": 73.37, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "ridge"},
+     "y1": {"v": 164.97, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.2, "how": "ridge"}
+    },
+    "front_slope_deg": {"v": 34.7, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.5, "how": "rim to the front foot, 12.9 mm in plan"},
+    "bevel_deg": {"v": 28.5, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.7, "how": "slope from the rim down to the black ring"},
+    "bevel_foot_above_strips": {"v": 5.15, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.6, "how": "where the black ring begins; 5.5 to 5.9 read on this unit's pictures"},
+    "display_window": {
+     "outer_w": {"v": 36.62, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outside of the bevel"},
+     "outer_d": {"v": 15.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outside of the bevel"},
+     "clear_w": {"v": 35.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "clear opening"},
+     "clear_d": {"v": 14.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "clear opening"},
+     "r": {"v": 1.0, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "corners"}
+    },
+    "small_windows": {
+     "outer_w": {"v": 14.61, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outside of the bevel"},
+     "outer_d": {"v": 6.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outside of the bevel"},
+     "clear_w": {"v": 13.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "clear opening"},
+     "clear_d": {"v": 5.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "clear opening"}
+    },
+    "key_hole": {"v": 11.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "square openings of the keys 1 to 8"},
+    "write_hole": {
+     "w": {"v": 19.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "openings of WRITE and SHIFT"},
+     "d": {"v": 6.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "openings of WRITE and SHIFT"}
+    },
+    "lever_slot": {
+     "outer_w": {"v": 16.75, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outside of the bevel"},
+     "outer_d": {"v": 9.05, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outside of the bevel"},
+     "inner_w": {"v": 13.75, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "clear slot with round ends"},
+     "inner_d": {"v": 6.04, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "clear slot"}
+    },
+    "wall": {"v": 2.4, "c": "est", "src": null, "tol": 0.6, "how": "as the walls of the case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [[-88.125, 0], [-83.125, 5.1], [-20.775, 5.1], [-16.375, 8.94], [75.225, 8.94], [88.125, 0]],
+      "w": 160,
+      "within": {"pts": [[-72.66, -1], [-55.745, 10], [55.633, 10], [72.674, -1]], "d": 200},
+      "round": 0.35
+     },
+     {"box": [128, 63.9, 3.7], "at": [0, -50.95, -1], "cut": true},
+     {"box": [128, 101.5, 3.8], "at": [0, 30.75, -1], "cut": true},
+     {"box": [111.6, 89.2, 5.2], "at": [-0.15, 29.5, -1], "cut": true},
+     {"inset": [[7.0, 5.15], [0.1, 8.94], [-1.0, 9.54]], "w": 114.65, "d": 91.6, "r": 7.6, "at": [-0.05, 29.425, 0], "cut": true},
+     {"box": [100.65, 78.35, 12], "r": 2.6, "at": [-0.15, 29.5, -1], "cut": true},
+     {"inset": [[0.5, -1], [0.5, 4.6], [0, 5.1], [-0.2, 5.3]], "w": 36.62, "d": 15.6, "r": 1.0, "at": [0.025, -52.975, 0], "cut": true},
+     {"inset": [[0.5, -1], [0.5, 4.6], [0, 5.1], [-0.2, 5.3]], "w": 14.62, "d": 6.6, "r": 1.0, "at": [27.545, -57.475, 0], "cut": true},
+     {"inset": [[0.5, -1], [0.5, 4.6], [0, 5.1], [-0.2, 5.3]], "w": 14.62, "d": 6.6, "r": 1.0, "at": [27.545, -48.475, 0], "cut": true},
+     {"inset": [[0.5, -1], [0.5, 4.6], [0, 5.1], [-0.2, 5.3]], "w": 14.62, "d": 6.6, "r": 1.0, "at": [-27.495, -48.475, 0], "cut": true},
+     {"inset": [[1.5, -1], [1.5, 3.65], [0, 5.1], [-0.2, 5.3]], "w": 16.75, "d": 9.05, "r": 4.5, "at": [-47.775, -52.345, 0], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [-52.575, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [-37.565, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [-22.555, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [-7.545, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [7.465, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [22.475, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [37.485, -29.375, -1], "cut": true},
+     {"box": [11.6, 11.6, 9], "r": 1.4, "at": [52.495, -29.375, -1], "cut": true},
+     {"box": [19.6, 6.6, 9], "r": 1.4, "at": [48.565, -57.445, -1], "cut": true},
+     {"box": [19.6, 6.6, 9], "r": 1.4, "at": [48.565, -48.375, -1], "cut": true}
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CPAD+TOPD+FRONTD",
+    "tol": 0.2,
+    "base": "the level strips of the case, 33.5 mm above the desk"
+   },
+   "look": {"type": "panel"},
+   "material": "moulded plastic (est ABS), painted",
+   "colour": "#eceae6",
+   "finish": "satin white paint with a very fine pearl grain, edges slightly rounded so that they catch a thin line of light",
+   "detail": [
+    "Walls, top cover and console show no seam on any picture: they are one plastic moulding. They are three pieces here so that the openings and the print sit on their own flat faces; join them after the build.",
+    "Same shape as on the KP3+: every line of both housings agrees within 0.15 mm on the maker's drawings of front, rear and top.",
+    "Level field in the rear third, then a slope up to a sharp ridge that runs round the pad like a picture frame.",
+    "Inside the ridge a 28.5 degree bevel falls 7 mm to the black ring, with mitred corners.",
+    "Every window and every key opening has a fine bevel; the lever slot has a wide one."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "from above",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "slopes on both sides and in front",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "CLEV",
+     "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg",
+     "shows": "field, lever slot and PEAK window",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "CPAD",
+     "url": "https://www.energyson.fr/223738/kaoss-pad-v.jpg",
+     "shows": "bevel and ridge round the pad",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "corner of a real unit",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "outline seen from the front",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": [
+    "Pull the side view (rear slope, level field, rise, rim, front slope) and trim it with the front view (33 degree sides).",
+    "Cut the mitred bevel inside the rim down to the ring.",
+    "Cut windows, lever slot, eight square key openings and two long ones."
+   ],
+   "unknown": ["thickness and ribs on the inside"],
+   "used_for": ["console"]
+  },
+  {
+   "id": "pad_frame",
+   "name": "Pad frame: black ring round the touch pad",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 100.65, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.25, "how": "visible ring; 100.6 on four real photos"},
+    "d": {"v": 78.35, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.35, "how": "visible ring; 78.6 on four real photos"},
+    "h": {"v": 2.15, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.6, "how": "visible inner wall down to the dark gap"}
+   },
+   "dims": {
+    "ring_outer_r": {"v": 2.6, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "corners"},
+    "ring_inner_w": {"v": 97.1, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.4, "how": "opening for the finger"},
+    "ring_inner_d": {"v": 74.9, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.4, "how": "opening for the finger"},
+    "ring_w": {"v": 1.75, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.25, "how": "seen from above"},
+    "top_above_desk": {"v": 38.8, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.5, "how": "top of the ring; 38.96 on the real photos, 39.4 on the maker's"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-50.225, -36.575], [-50.035, -37.532], [-49.493, -38.343], [-48.682, -38.885], [-47.725, -39.075], [47.725, -39.075], [48.682, -38.885], [49.493, -38.343],
+       [50.035, -37.532], [50.225, -36.575], [50.225, 36.575], [50.035, 37.532], [49.493, 38.343], [48.682, 38.885], [47.725, 39.075], [-47.725, 39.075], [-48.682, 38.885],
+       [-49.493, 38.343], [-50.035, 37.532], [-50.225, 36.575]
+      ],
+      "holes": [
+       [
+        [-48.55, -35.85], [-48.428, -36.462], [-48.081, -36.981], [-47.562, -37.328], [-46.95, -37.45], [46.95, -37.45], [47.562, -37.328], [48.081, -36.981],
+        [48.428, -36.462], [48.55, -35.85], [48.55, 35.85], [48.428, 36.462], [48.081, 36.981], [47.562, 37.328], [46.95, 37.45], [-46.95, 37.45], [-47.562, 37.328],
+        [-48.081, 36.981], [-48.428, 36.462], [-48.55, 35.85]
+       ]
+      ],
+      "h": 2.15,
+      "round": 0.45
+     },
+     {
+      "xy": [
+       [-50.2, -36.65], [-50.017, -37.568], [-49.497, -38.347], [-48.718, -38.867], [-47.8, -39.05], [47.8, -39.05], [48.718, -38.867], [49.497, -38.347], [50.017, -37.568],
+       [50.2, -36.65], [50.2, 36.65], [50.017, 37.568], [49.497, 38.347], [48.718, 38.867], [47.8, 39.05], [-47.8, 39.05], [-48.718, 38.867], [-49.497, 38.347],
+       [-50.017, 37.568], [-50.2, 36.65]
+      ],
+      "holes": [
+       [
+        [-48.8, -36.1], [-48.678, -36.712], [-48.331, -37.231], [-47.812, -37.578], [-47.2, -37.7], [47.2, -37.7], [47.812, -37.578], [48.331, -37.231], [48.678, -36.712],
+        [48.8, -36.1], [48.8, 36.1], [48.678, 36.712], [48.331, 37.231], [47.812, 37.578], [47.2, 37.7], [-47.2, 37.7], [-47.812, 37.578], [-48.331, 37.231],
+        [-48.678, 36.712], [-48.8, 36.1]
+       ]
+      ],
+      "h": 1.7,
+      "at": [0, 0, -1.6],
+      "colour": "#060607"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CPAD",
+    "tol": 0.4,
+    "base": "lower edge of the visible ring, 1.65 mm above the touch surface"
+   },
+   "look": {"type": "label"},
+   "material": "moulded plastic, black",
+   "colour": "#101011",
+   "finish": "satin black; rounded upper edge with a fine highlight",
+   "detail": ["The same ring as on the KP3+, black instead of red.", "Between ring and glass lies a dark gap."],
+   "references": [
+    {
+     "source": "CPAD",
+     "url": "https://www.energyson.fr/223738/kaoss-pad-v.jpg",
+     "shows": "ring with its rounded edge",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "CSLI",
+     "url": "https://www.energyson.fr/223737/kaoss-pad-v.jpg",
+     "shows": "left side from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "black ring beside the red one of the KP3",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "from above",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "real unit from close by",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    }
+   ],
+   "build": ["Ring 100.65 x 78.35 mm, 1.75 mm wide, upper edge rounded.", "Dark skirt below it down to the glass."],
+   "unknown": ["hidden flange under the console"],
+   "used_for": ["pad.frame"]
+  },
+  {
+   "id": "touch_glass",
+   "name": "Touch pad: glass over the cells, two fingers",
+   "kind": "pad",
+   "count": 1,
+   "size": {
+    "w": {"v": 97.1, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.4, "how": "field inside the black ring"},
+    "d": {"v": 74.9, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.4, "how": "field inside the black ring"},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "the surface itself; the glass lies below it"}
+   },
+   "dims": {
+    "below_rim": {
+     "v": 7.44,
+     "c": "photo",
+     "src": "TOP+HERO+CPAD+CENC+CLEV",
+     "tol": 0.7,
+     "how": "touch surface under the ridge of the console, as on the KP3+; the cells below it read 34.0 to 34.6 above the desk"
+    },
+    "glass_t": {"v": 0.9, "c": "est", "src": null, "tol": 0.5, "how": "not visible"},
+    "glass_w": {"v": 99.6, "c": "est", "src": null, "tol": 1.5, "how": "must reach under the ring"},
+    "glass_d": {"v": 77.4, "c": "est", "src": null, "tol": 1.5, "how": "must reach under the ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-49.8, -37.2], [-49.686, -37.774], [-49.361, -38.261], [-48.874, -38.586], [-48.3, -38.7], [48.3, -38.7], [48.874, -38.586], [49.361, -38.261], [49.686, -37.774],
+       [49.8, -37.2], [49.8, 37.2], [49.686, 37.774], [49.361, 38.261], [48.874, 38.586], [48.3, 38.7], [-48.3, 38.7], [-48.874, 38.586], [-49.361, 38.261],
+       [-49.686, 37.774], [-49.8, 37.2]
+      ],
+      "h": 0.88,
+      "at": [0, 0, -0.9],
+      "colour": "#22252b",
+      "alpha": 0.12
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CPAD",
+    "tol": 0.7,
+    "base": "touch surface"
+   },
+   "look": {"type": "touch_strip", "style": "sunk xy touchpad", "light": "#2fb4e8", "photo_color": "#1b1c22"},
+   "material": "glass (est: the manual warns that the pad may crack), senses only bare finger tips",
+   "colour": "#1b1c22",
+   "finish": "flat and glossy, black with a faint grid of the cells when the lamps are off",
+   "light": {"colour": "#2fb4e8", "where": "8 x 8 cells shine through from below in any colour"},
+   "motion": {"kind": "touch", "travel_mm": 0, "note": "senses two fingers, x and y; the lamps follow them"},
+   "references": [
+    {"source": "CPAD", "url": "https://www.energyson.fr/223738/kaoss-pad-v.jpg", "shows": "all cells lit", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "with a finger",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "C5",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_5.jpg",
+     "shows": "reflections on the glass",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "how it is touched"}
+   ],
+   "build": ["Flat glass 7.4 mm below the ridge.", "Only the 97.1 x 74.9 mm field inside the ring shows; keep it glossy."],
+   "unknown": ["kind and thickness of the glass"],
+   "used_for": ["pad.touch"]
+  },
+  {
+   "id": "pad_cells",
+   "name": "Light field under the glass: 8 x 8 cells in all colours",
+   "kind": "light",
+   "count": 1,
+   "size": {
+    "w": {"v": 99.6, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.6, "how": "field with all cells"},
+    "d": {"v": 77.4, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.6, "how": "field with all cells"},
+    "h": {"v": 1.05, "c": "est", "src": null, "tol": 0.5, "how": "sheet with the picture of the cells"}
+   },
+   "dims": {
+    "cell_w": {"v": 11.7, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "lit field of the inner columns"},
+    "cell_d": {"v": 8.7, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "lit field"},
+    "pitch_x": {
+     "v": 12.48,
+     "c": "photo",
+     "src": "C1+B17+TOP",
+     "tol": 0.05,
+     "how": "three real photos 12.47 to 12.51 (the maker's pictures 12.3 to 12.4: there the light was drawn in)"
+    },
+    "pitch_y": {"v": 9.49, "c": "photo", "src": "C1+B17+TOP", "tol": 0.05, "how": "three real photos 9.48 to 9.53"},
+    "first_x": {"v": 61.27, "c": "photo", "src": "C1+B17", "tol": 0.15, "how": "middle of the left column"},
+    "first_y": {"v": 86.38, "c": "photo", "src": "C1+B17", "tol": 0.15, "how": "middle of the rear row"},
+    "cells": {"v": 64.0, "c": "photo", "src": "TOP+TOPD", "tol": 0, "how": "8 x 8 counted"},
+    "face_above_desk": {"v": 34.0, "c": "photo", "src": "C1+B17", "tol": 0.6, "how": "34.0 to 34.6, seen through the glass"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [99.6, 77.4, 1.0], "colour": "#15161c"},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, -33.19, 1.0], "colour": "#499dab", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, -33.19, 1.0], "colour": "#4ea6b6", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, -33.19, 1.0], "colour": "#4ca3b7", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, -33.19, 1.0], "colour": "#4da6bc", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, -33.19, 1.0], "colour": "#4ea6bc", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, -33.19, 1.0], "colour": "#4ca2bf", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, -33.19, 1.0], "colour": "#4ba4bf", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, -33.19, 1.0], "colour": "#4da4c1", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, -23.7, 1.0], "colour": "#459ca3", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, -23.7, 1.0], "colour": "#4fa7b7", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, -23.7, 1.0], "colour": "#55aebb", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, -23.7, 1.0], "colour": "#53abbb", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, -23.7, 1.0], "colour": "#50a7bc", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, -23.7, 1.0], "colour": "#4ca7bc", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, -23.7, 1.0], "colour": "#4ca5c0", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, -23.7, 1.0], "colour": "#4ba4c0", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, -14.21, 1.0], "colour": "#3f9696", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, -14.21, 1.0], "colour": "#50a7af", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, -14.21, 1.0], "colour": "#4ba6b2", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, -14.21, 1.0], "colour": "#4fa9b6", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, -14.21, 1.0], "colour": "#50a9b9", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, -14.21, 1.0], "colour": "#4fa9bd", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, -14.21, 1.0], "colour": "#4ea6bc", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, -14.21, 1.0], "colour": "#48a0bc", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, -4.72, 1.0], "colour": "#3f958a", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, -4.72, 1.0], "colour": "#439ea2", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, -4.72, 1.0], "colour": "#4aa8ac", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, -4.72, 1.0], "colour": "#49a5ac", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, -4.72, 1.0], "colour": "#4ba9b4", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, -4.72, 1.0], "colour": "#49a5b8", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, -4.72, 1.0], "colour": "#4aa5b9", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, -4.72, 1.0], "colour": "#48a3bb", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, 4.77, 1.0], "colour": "#3b917d", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, 4.77, 1.0], "colour": "#439c97", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, 4.77, 1.0], "colour": "#48a5a6", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, 4.77, 1.0], "colour": "#459fa5", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, 4.77, 1.0], "colour": "#48a2ab", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, 4.77, 1.0], "colour": "#47a1b3", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, 4.77, 1.0], "colour": "#46a4b3", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, 4.77, 1.0], "colour": "#449db8", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, 14.26, 1.0], "colour": "#3b9176", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, 14.26, 1.0], "colour": "#45a191", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, 14.26, 1.0], "colour": "#3e9b94", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, 14.26, 1.0], "colour": "#42a29f", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, 14.26, 1.0], "colour": "#419da5", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, 14.26, 1.0], "colour": "#439fa9", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, 14.26, 1.0], "colour": "#439eb0", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, 14.26, 1.0], "colour": "#4199ae", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, 23.75, 1.0], "colour": "#328f65", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, 23.75, 1.0], "colour": "#3b967b", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, 23.75, 1.0], "colour": "#429c89", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, 23.75, 1.0], "colour": "#3d9891", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, 23.75, 1.0], "colour": "#3d989e", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, 23.75, 1.0], "colour": "#419ba6", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, 23.75, 1.0], "colour": "#449daa", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, 23.75, 1.0], "colour": "#3c94a6", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [-43.33, 33.24, 1.0], "colour": "#247746", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-31.2, 33.24, 1.0], "colour": "#368f67", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-18.72, 33.24, 1.0], "colour": "#399278", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [-6.24, 33.24, 1.0], "colour": "#3b9284", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [6.24, 33.24, 1.0], "colour": "#378f81", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [18.72, 33.24, 1.0], "colour": "#399195", "glow": 0.8},
+     {"box": [11.7, 8.7, 0.05], "r": 0.3, "at": [31.2, 33.24, 1.0], "colour": "#3b929b", "glow": 0.8},
+     {"box": [11.0, 8.7, 0.05], "r": 0.3, "at": [43.33, 33.24, 1.0], "colour": "#378c99", "glow": 0.8}
+    ],
+    "c": "photo",
+    "src": "TOP+C1+B17",
+    "tol": 0.3,
+    "base": "32.95 mm above the desk"
+   },
+   "look": {"type": "label"},
+   "material": "dark, slightly scattering sheet over light boxes (est)",
+   "colour": "#15161c",
+   "finish": "near black when off; the grid of the light boxes shows as faint lighter lines 0.8 mm wide",
+   "detail": [
+    "The colours are the pattern of the maker's straight top picture: green in the lower left, cyan, blue in the upper right.",
+    "Seen on other pictures: violet #a66bff, cyan #00c8ff, green #35e08a, red #ff3a4a, white-blue #8fb4ff, orange #ffb060.",
+    "Every lit cell is brightest in the middle of its front half and falls off toward the edges; between lit cells runs a thin dark line in the same hue.",
+    "The cells mirror the finger, run a pattern, show letters or bars."
+   ],
+   "light": {"colour": "#2fb4e8", "where": "64 cells, each in its own colour (red, green, blue mixed) and brightness", "count": 64},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "pattern and colours",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "CPAD",
+     "url": "https://www.energyson.fr/223738/kaoss-pad-v.jpg",
+     "shows": "lit cells from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "C1",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_1.jpg",
+     "shows": "all green on a real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B17",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/17_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "bars in four colours",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {"source": "CSLI", "url": "https://www.energyson.fr/223737/kaoss-pad-v.jpg", "shows": "violet from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"}
+   ],
+   "build": ["Dark sheet with 64 fields of 11.7 x 8.7 mm, 0.8 mm dark gaps.", "Give every field its own light with a soft spot below its middle."],
+   "unknown": ["what lies under the sheet: no picture of the inside was found"],
+   "used_for": ["pad.cells"]
+  },
+  {
+   "id": "window_sheet",
+   "name": "Tinted sheet behind display, PROG, BPM and PEAK",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 71.5, "c": "est", "src": null, "tol": 1.5, "how": "must reach over all four openings (70.2 to 140.0)"},
+    "d": {"v": 22.1, "c": "est", "src": null, "tol": 1.5, "how": "must reach over all four openings"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "edge not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[-19.3, -11.05], [19.3, -11.05], [19.3, 11.05], [-19.3, 11.05]], "h": 1.0, "alpha": 0.35},
+     {"xy": [[-35.75, -11.05], [-19.32, -11.05], [-19.32, 11.05], [-35.75, 11.05]], "h": 1.0, "colour": "#1b1a1c"},
+     {"xy": [[19.32, -11.05], [35.75, -11.05], [35.75, 11.05], [19.32, 11.05]], "h": 1.0, "colour": "#131215"}
+    ],
+    "c": "est",
+    "src": "CENC+CPAD+CLEV",
+    "tol": 1.5,
+    "base": "1 mm below the underside of the console field",
+    "note": "one sheet or several: not visible; three fields only because each lets another amount of light through"
+   },
+   "look": {"type": "label"},
+   "material": "clear plastic sheet, tinted, with the letters PROG and BPM left clear (est)",
+   "colour": "#131215",
+   "finish": "glossy, near black when the lamps are off, looks grey where it mirrors a bright ceiling",
+   "references": [
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "PROG and BPM", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "CLEV",
+     "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg",
+     "shows": "PEAK window and display edge",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "real unit from close by",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "all four windows",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    }
+   ],
+   "build": ["One dark glossy sheet under all openings, 2.3 mm below the console field."],
+   "unknown": ["its outline"],
+   "used_for": ["window_sheet"]
+  },
+  {
+   "id": "display",
+   "name": "Display: four white-violet digits with a point, 7 segments each",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 36.4, "c": "photo", "src": "TOP+TOPD", "tol": 0.5, "how": "fills the window"},
+    "d": {"v": 15.4, "c": "photo", "src": "TOP+TOPD", "tol": 0.5, "how": "fills the window"},
+    "h": {"v": 10.6, "c": "est", "src": null, "tol": 3.0, "how": "hidden"}
+   },
+   "dims": {
+    "digit_h": {"v": 9.2, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "segment a to segment d"},
+    "digit_w": {"v": 5.2, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "with the slant"},
+    "digit_pitch": {"v": 7.5, "c": "drw", "src": "TOPD", "tol": 0.1, "how": "four digits; the picture agrees"},
+    "segment_w": {"v": 0.81, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "stroke"},
+    "slant_deg": {"v": 5.5, "c": "drw", "src": "TOPD", "tol": 1.0, "how": "digits lean to the right"},
+    "point_dia": {"v": 0.81, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "point after the digit; 1.0 on the picture"},
+    "module_w": {"v": 32.4, "c": "photo", "src": "TOP+TOPD", "tol": 0.6, "how": "dark face of the module"},
+    "below_field": {"v": 3.85, "c": "photo", "src": "C3+TOP", "tol": 0.9, "how": "face of the digits under the level field: 2.9 to 3.9 by parallax"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [36.4, 15.4, 8.0], "r": 0.3, "at": [0, 0, -10.55], "colour": "#3a3842"},
+     {"box": [32.4, 15.0, 10.5], "r": 0.3, "at": [0, 0, -10.55], "colour": "#100f14"},
+     {"xy": [[-8.978, -4.028], [-8.799, -3.839], [-9.465, -3.232], [-12.391, -3.232], [-12.959, -3.839], [-12.75, -4.028]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-13.337, 0.498], [-12.809, 0.02], [-12.541, -3.093], [-13.108, -3.71], [-13.307, -3.521], [-13.626, 0.17]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-13.118, 0.578], [-12.76, 0.975], [-9.834, 0.975], [-9.386, 0.568], [-9.754, 0.17], [-12.68, 0.17]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[-12.909, 1.105], [-13.337, 0.637], [-13.695, 0.975], [-14.024, 4.646], [-13.845, 4.835], [-13.178, 4.218]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-9.754, 5.173], [-13.536, 5.173], [-13.705, 4.974], [-13.048, 4.367], [-10.112, 4.367], [-9.555, 4.984]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[-8.809, 0.17], [-8.49, -3.501], [-8.659, -3.69], [-9.326, -3.083], [-9.595, 0.03], [-9.167, 0.508]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-9.197, 4.666], [-8.878, 0.975], [-9.177, 0.647], [-9.694, 1.125], [-9.963, 4.238], [-9.406, 4.855]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-1.473, -4.028], [-1.294, -3.839], [-1.961, -3.232], [-4.887, -3.232], [-5.455, -3.839], [-5.245, -4.028]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[-5.833, 0.498], [-5.305, 0.02], [-5.036, -3.093], [-5.604, -3.71], [-5.803, -3.521], [-6.121, 0.17]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[-5.614, 0.578], [-5.255, 0.975], [-2.329, 0.975], [-1.882, 0.568], [-2.25, 0.17], [-5.176, 0.17]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-5.405, 1.105], [-5.833, 0.637], [-6.191, 0.975], [-6.519, 4.646], [-6.34, 4.835], [-5.673, 4.218]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-2.25, 5.173], [-6.032, 5.173], [-6.201, 4.974], [-5.544, 4.367], [-2.608, 4.367], [-2.051, 4.984]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[-1.304, 0.17], [-0.986, -3.501], [-1.155, -3.69], [-1.822, -3.083], [-2.091, 0.03], [-1.663, 0.508]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[-1.692, 4.666], [-1.374, 0.975], [-1.673, 0.647], [-2.19, 1.125], [-2.459, 4.238], [-1.901, 4.855]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[6.031, -4.028], [6.21, -3.839], [5.543, -3.232], [2.617, -3.232], [2.05, -3.839], [2.259, -4.028]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[1.672, 0.498], [2.199, 0.02], [2.468, -3.093], [1.9, -3.71], [1.701, -3.521], [1.383, 0.17]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[1.891, 0.578], [2.249, 0.975], [5.175, 0.975], [5.623, 0.568], [5.255, 0.17], [2.328, 0.17]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[2.1, 1.105], [1.672, 0.637], [1.313, 0.975], [0.985, 4.646], [1.164, 4.835], [1.831, 4.218]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[5.255, 5.173], [1.473, 5.173], [1.303, 4.974], [1.96, 4.367], [4.896, 4.367], [5.454, 4.984]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[6.2, 0.17], [6.518, -3.501], [6.349, -3.69], [5.682, -3.083], [5.414, 0.03], [5.842, 0.508]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[5.812, 4.666], [6.13, 0.975], [5.832, 0.647], [5.314, 1.125], [5.045, 4.238], [5.603, 4.855]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[13.535, -4.028], [13.714, -3.839], [13.047, -3.232], [10.121, -3.232], [9.554, -3.839], [9.763, -4.028]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[9.176, 0.498], [9.703, 0.02], [9.972, -3.093], [9.405, -3.71], [9.206, -3.521], [8.887, 0.17]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[9.395, 0.578], [9.753, 0.975], [12.679, 0.975], [13.127, 0.568], [12.759, 0.17], [9.833, 0.17]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[9.604, 1.105], [9.176, 0.637], [8.818, 0.975], [8.489, 4.646], [8.668, 4.835], [9.335, 4.218]], "h": 0.06, "colour": "#29272f"},
+     {"xy": [[12.759, 5.173], [8.977, 5.173], [8.808, 4.974], [9.464, 4.367], [12.4, 4.367], [12.958, 4.984]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[13.704, 0.17], [14.023, -3.501], [13.854, -3.69], [13.187, -3.083], [12.918, 0.03], [13.346, 0.508]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"xy": [[13.316, 4.666], [13.635, 0.975], [13.336, 0.647], [12.818, 1.125], [12.55, 4.238], [13.107, 4.855]], "h": 0.06, "colour": "#d9d4ff", "glow": 1.0},
+     {"cyl": [1.0, 0.06], "at": [-8.371, 4.775, 0], "colour": "#29272f"},
+     {"cyl": [1.0, 0.06], "at": [-0.866, 4.775, 0], "colour": "#29272f"},
+     {"cyl": [1.0, 0.06], "at": [6.638, 4.775, 0], "colour": "#d9d4ff", "glow": 1.0},
+     {"cyl": [1.0, 0.06], "at": [14.142, 4.775, 0], "colour": "#29272f"}
+    ],
+    "c": "photo",
+    "src": "TOP+TOPD",
+    "tol": 0.3,
+    "base": "face of the digits, 34.75 above the desk"
+   },
+   "look": {"type": "display", "style": "segment", "accent": "#cfc8ff", "screen_color": "#100f14"},
+   "material": "plastic module with 4 digits",
+   "colour": "#100f14",
+   "finish": "matt black face; unlit segments barely visible",
+   "detail": [
+    "The text shows in four digits, here Mod.9 as on the maker's straight top picture; the point stands in the third digit.",
+    "Left and right of the dark module a lighter strip 1.7 mm wide shows."
+   ],
+   "light": {"colour": "#cfc8ff", "where": "lit segments: white core with a blue-violet halo (#6f5cf0)", "count": 4},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "Mod.9",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "Mod.9 with its halo", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {"source": "CLEV", "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg", "shows": "FLt from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "TOPD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_top.svg",
+     "shows": "segment shapes",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": ["Black block under the tinted sheet.", "Segments as separate faces so that any program name can be shown."],
+   "unknown": ["true size and depth of the module"],
+   "used_for": ["display.main"]
+  },
+  {
+   "id": "mode_lamp",
+   "name": "Lamp under the PROG or BPM window",
+   "kind": "lamp",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.6, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "clear opening above it"},
+    "d": {"v": 5.6, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "clear opening above it"},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "its light is seen in the sheet above it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[-0.3, -5.0], [0, -0.3], [0.4, 0]], "w": 13.4, "d": 5.4, "r": 1.2}],
+    "c": "est",
+    "src": "CENC",
+    "tol": 2.0,
+    "base": "underside of the tinted sheet"
+   },
+   "look": {"type": "led", "style": "label", "light": "#f0ecff", "unlit": "#131215"},
+   "material": "clear plastic or silicone (est)",
+   "colour": "#b9bcb6",
+   "finish": "hidden",
+   "detail": ["PROG lights while the display shows the program, BPM while it shows the tempo; it changes with every push on the encoder. PROG blinks in FX toggle mode."],
+   "light": {"colour": "#f0ecff", "where": "the letters in the dark sheet: white when lit, dim grey when off"},
+   "references": [
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "PROG lit, BPM dim", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "both from close by",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "when they light"}
+   ],
+   "build": ["Light block that ends right under the tinted sheet; only the letters show."],
+   "unknown": ["the lamp itself is hidden"],
+   "used_for": ["display.prog", "display.bpm"]
+  },
+  {
+   "id": "peak_lamp",
+   "name": "Lamp under the PEAK window: round clear spot",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.6, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "clear opening above it"},
+    "d": {"v": 5.6, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "clear opening above it"},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "its light is seen in the sheet above it"}
+   },
+   "dims": {"spot_dia": {"v": 3.52, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "round clear spot in the dark sheet"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [3.52, 0.04], "at": [0, 0, 1.01], "colour": "#a9a8a6"}],
+    "c": "photo",
+    "src": "TOP+TOPD+CLEV",
+    "tol": 0.2,
+    "base": "underside of the tinted sheet, 35.3 above the desk"
+   },
+   "look": {"type": "led", "light": "#ff3a4a", "unlit": "#b9b8b6"},
+   "material": "frosted clear spot",
+   "colour": "#a9a8a6",
+   "finish": "milky light grey when off",
+   "light": {"colour": "#ff3a4a", "where": "the spot: green, then yellow, then red as the input gets louder"},
+   "references": [
+    {"source": "CLEV", "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg", "shows": "spot from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "spot in the middle of the window",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "its three colours"}
+   ],
+   "build": ["Round light grey spot in the dark sheet."],
+   "unknown": ["the lamp itself is hidden"],
+   "used_for": ["input.peak"]
+  },
+  {
+   "id": "key_wide",
+   "name": "HOLD and SAMPLING/OVERDUB key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 20.0"},
+    "d": {"v": 12.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 12.0"},
+    "h": {"v": 1.63, "c": "photo", "src": "TOP+HERO", "tol": 0.2, "how": "HOLD 1.61, SAMPLING 1.66 above the level strip"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "opening_d": {"v": 13.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "opening"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "vertical corners"},
+    "ring_outer_w": {"v": 17.95, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_outer_d": {"v": 9.9, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_w": {"v": 16.3, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_d": {"v": 8.3, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.45, -6.0], [-0.45, -5.0], [0, -4.6], [0, 0.0], [0.06, 1.13], [0.2, 1.47], [0.5, 1.63]], "w": 20.6, "d": 12.6, "r": 1.2},
+     {
+      "xy": [
+       [-8.975, -4.55], [-8.945, -4.703], [-8.858, -4.833], [-8.728, -4.92], [-8.575, -4.95], [8.575, -4.95], [8.728, -4.92], [8.858, -4.833], [8.945, -4.703],
+       [8.975, -4.55], [8.975, 4.55], [8.945, 4.703], [8.858, 4.833], [8.728, 4.92], [8.575, 4.95], [-8.575, 4.95], [-8.728, 4.92], [-8.858, 4.833], [-8.945, 4.703],
+       [-8.975, 4.55]
+      ],
+      "holes": [
+       [
+        [-8.15, -4.0], [-8.139, -4.057], [-8.106, -4.106], [-8.057, -4.139], [-8.0, -4.15], [8.0, -4.15], [8.057, -4.139], [8.106, -4.106], [8.139, -4.057], [8.15, -4.0],
+        [8.15, 4.0], [8.139, 4.057], [8.106, 4.106], [8.057, 4.139], [8.0, 4.15], [-8.0, 4.15], [-8.057, 4.139], [-8.106, 4.106], [-8.139, 4.057], [-8.15, 4.0]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.625],
+      "colour": "#7e8080"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+TOPD",
+    "tol": 0.2,
+    "base": "the level strip of the case"
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#e9d6ff", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {
+    "colour": "#e9d6ff",
+    "where": "ring and letters: HOLD white with a pink-violet tint (blinks in gate mode); SAMPLING magenta #d23cc0, red while it records, yellow or blue in its sub modes"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {
+     "source": "CSLI",
+     "url": "https://www.energyson.fr/223737/kaoss-pad-v.jpg",
+     "shows": "HOLD lit from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "both lit",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "both off",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C5",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_5.jpg",
+     "shows": "both red",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "HOLD off, real unit",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    }
+   ],
+   "build": [
+    "Block 20.6 x 12.6 mm, 1.6 mm above the case, edges rounded 0.5 mm.",
+    "Clear ring 0.8 mm wide and clear letters flush in the top.",
+    "Gap of 0.5 mm to the case all round."
+   ],
+   "unknown": ["press travel"],
+   "used_for": ["fx.hold", "sampler.sampling"]
+  },
+  {
+   "id": "key_small",
+   "name": "AUTO BPM, PAD MOTION and MUTE key",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 16.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 15.9"},
+    "d": {"v": 8.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 7.9"},
+    "h": {"v": 1.62, "c": "photo", "src": "TOP+HERO+CENC", "tol": 0.15, "how": "AUTO BPM 1.73, PAD MOTION 1.58, MUTE 1.55 above the level strip"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "opening_d": {"v": 9.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "opening"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "vertical corners"},
+    "ring_outer_w": {"v": 14.0, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_outer_d": {"v": 5.96, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_w": {"v": 12.39, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_d": {"v": 4.35, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.45, -6.0], [-0.45, -5.0], [0, -4.6], [0, 0.0], [0.06, 1.12], [0.2, 1.46], [0.5, 1.62]], "w": 16.6, "d": 8.6, "r": 1.2},
+     {
+      "xy": [
+       [-7.0, -2.68], [-6.977, -2.795], [-6.912, -2.892], [-6.815, -2.957], [-6.7, -2.98], [6.7, -2.98], [6.815, -2.957], [6.912, -2.892], [6.977, -2.795], [7.0, -2.68],
+       [7.0, 2.68], [6.977, 2.795], [6.912, 2.892], [6.815, 2.957], [6.7, 2.98], [-6.7, 2.98], [-6.815, 2.957], [-6.912, 2.892], [-6.977, 2.795], [-7.0, 2.68]
+      ],
+      "holes": [
+       [
+        [-6.195, -2.125], [-6.191, -2.144], [-6.18, -2.16], [-6.164, -2.171], [-6.145, -2.175], [6.145, -2.175], [6.164, -2.171], [6.18, -2.16], [6.191, -2.144],
+        [6.195, -2.125], [6.195, 2.125], [6.191, 2.144], [6.18, 2.16], [6.164, 2.171], [6.145, 2.175], [-6.145, 2.175], [-6.164, 2.171], [-6.18, 2.16], [-6.191, 2.144],
+        [-6.195, 2.125]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.615],
+      "colour": "#7e8080"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CENC+TOPD",
+    "tol": 0.2,
+    "base": "the level strip of the case"
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#e9d6ff", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {"colour": "#e9d6ff", "where": "ring and letters: AUTO BPM and PAD MOTION white with a violet tint, MUTE red #ff2f45"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {
+     "source": "CENC",
+     "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg",
+     "shows": "AUTO BPM lit, PAD MOTION dim",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "all three",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "all off",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C5",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_5.jpg",
+     "shows": "MUTE red",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    }
+   ],
+   "build": ["Block 16.6 x 8.6 mm, 1.6 mm above the case, clear ring and letters."],
+   "unknown": ["press travel"],
+   "used_for": ["tempo.auto_bpm", "pad.motion", "fx.mute"]
+  },
+  {
+   "id": "key_tap",
+   "name": "TAP/RANGE key, round",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 16.1"},
+    "h": {"v": 1.81, "c": "photo", "src": "TOP+HERO+CENC", "tol": 0.15, "how": "above the level strip"}
+   },
+   "dims": {
+    "opening_dia": {"v": 17.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "ring_outer_dia": {"v": 14.1, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_dia": {"v": 12.1, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -6.0], [8.75, -6.0], [8.75, -5.0], [8.3, -4.6], [8.3, 0], [8.24, 1.3], [8.1, 1.65], [7.8, 1.81], [0, 1.81]]},
+     {
+      "xy": [
+       [7.05, 0.0], [6.99, 0.92], [6.81, 1.825], [6.513, 2.698], [6.105, 3.525], [5.593, 4.292], [4.985, 4.985], [4.292, 5.593], [3.525, 6.105], [2.698, 6.513],
+       [1.825, 6.81], [0.92, 6.99], [0.0, 7.05], [-0.92, 6.99], [-1.825, 6.81], [-2.698, 6.513], [-3.525, 6.105], [-4.292, 5.593], [-4.985, 4.985], [-5.593, 4.292],
+       [-6.105, 3.525], [-6.513, 2.698], [-6.81, 1.825], [-6.99, 0.92], [-7.05, 0.0], [-6.99, -0.92], [-6.81, -1.825], [-6.513, -2.698], [-6.105, -3.525], [-5.593, -4.292],
+       [-4.985, -4.985], [-4.292, -5.593], [-3.525, -6.105], [-2.698, -6.513], [-1.825, -6.81], [-0.92, -6.99], [-0.0, -7.05], [0.92, -6.99], [1.825, -6.81], [2.698, -6.513],
+       [3.525, -6.105], [4.292, -5.593], [4.985, -4.985], [5.593, -4.292], [6.105, -3.525], [6.513, -2.698], [6.81, -1.825], [6.99, -0.92]
+      ],
+      "holes": [
+       [
+        [6.05, 0.0], [5.998, 0.79], [5.844, 1.566], [5.589, 2.315], [5.239, 3.025], [4.8, 3.683], [4.278, 4.278], [3.683, 4.8], [3.025, 5.239], [2.315, 5.589],
+        [1.566, 5.844], [0.79, 5.998], [0.0, 6.05], [-0.79, 5.998], [-1.566, 5.844], [-2.315, 5.589], [-3.025, 5.239], [-3.683, 4.8], [-4.278, 4.278], [-4.8, 3.683],
+        [-5.239, 3.025], [-5.589, 2.315], [-5.844, 1.566], [-5.998, 0.79], [-6.05, 0.0], [-5.998, -0.79], [-5.844, -1.566], [-5.589, -2.315], [-5.239, -3.025],
+        [-4.8, -3.683], [-4.278, -4.278], [-3.683, -4.8], [-3.025, -5.239], [-2.315, -5.589], [-1.566, -5.844], [-0.79, -5.998], [-0.0, -6.05], [0.79, -5.998],
+        [1.566, -5.844], [2.315, -5.589], [3.025, -5.239], [3.683, -4.8], [4.278, -4.278], [4.8, -3.683], [5.239, -3.025], [5.589, -2.315], [5.844, -1.566], [5.998, -0.79]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.805],
+      "colour": "#7e8080"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CENC+TOPD",
+    "tol": 0.2,
+    "base": "the level strip of the case"
+   },
+   "look": {"type": "button", "style": "round lit_ring", "light": "#ff4a5e", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {"colour": "#ff4a5e", "where": "ring and letters, red with a pink core, blinks with the tempo; violet-white seen on one real unit"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "lit, from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "lit",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "off",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C1",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_1.jpg",
+     "shows": "real unit, violet-white",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    }
+   ],
+   "build": ["Round key, 1.8 mm above the case, clear ring and two lines of clear letters."],
+   "unknown": ["press travel"],
+   "used_for": ["tempo.tap"]
+  },
+  {
+   "id": "key_write",
+   "name": "WRITE key with corner brackets",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.0, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 17.4"},
+    "d": {"v": 4.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 4.35"},
+    "h": {"v": 1.4, "c": "photo", "src": "HERO+CENC", "tol": 0.15, "how": "above the level field of the console"}
+   },
+   "dims": {
+    "hole_w": {"v": 19.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the console"},
+    "hole_d": {"v": 6.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the console"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "vertical corners"},
+    "bracket_w": {"v": 2.67, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "each"},
+    "bracket_d": {"v": 3.74, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "each"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.6, -6.0], [-0.6, -5.0], [0, -4.6], [0, 0.0], [0.06, 0.9], [0.2, 1.24], [0.5, 1.4]], "w": 18.0, "d": 4.95, "r": 1.0},
+     {
+      "xy": [
+       [-8.352, -1.632], [-8.352, -1.642], [-8.342, -1.652], [-8.332, -1.672], [-8.332, -1.682], [-8.322, -1.691], [-8.312, -1.701], [-8.312, -1.711], [-8.302, -1.721],
+       [-8.292, -1.731], [-8.282, -1.741], [-8.282, -1.751], [-8.272, -1.761], [-8.262, -1.761], [-8.252, -1.771], [-8.242, -1.781], [-8.232, -1.791], [-8.222, -1.801],
+       [-8.213, -1.801], [-8.203, -1.811], [-8.193, -1.821], [-8.183, -1.821], [-8.173, -1.831], [-8.153, -1.831], [-8.143, -1.841], [-8.133, -1.841], [-8.123, -1.851],
+       [-8.113, -1.851], [-8.093, -1.851], [-8.083, -1.861], [-8.073, -1.861], [-8.063, -1.861], [-8.053, -1.871], [-8.033, -1.871], [-8.023, -1.871], [-8.013, -1.871],
+       [-7.994, -1.871], [-5.704, -1.871], [-5.704, -1.801], [-5.704, -1.741], [-5.704, -1.672], [-5.704, -1.602], [-5.704, -1.532], [-5.704, -1.473], [-5.704, -1.403],
+       [-5.704, -1.333], [-5.704, -1.274], [-5.704, -1.204], [-5.704, -1.134], [-5.704, -1.075], [-7.585, -1.075], [-7.585, -0.896], [-7.585, -0.717], [-7.585, -0.538],
+       [-7.585, -0.359], [-7.585, -0.18], [-7.585, 0.0], [-7.585, 0.179], [-7.585, 0.358], [-7.585, 0.537], [-7.585, 0.716], [-7.585, 0.885], [-7.585, 1.064],
+       [-5.704, 1.064], [-5.704, 1.133], [-5.704, 1.203], [-5.704, 1.263], [-5.704, 1.332], [-5.704, 1.402], [-5.704, 1.462], [-5.704, 1.531], [-5.704, 1.601],
+       [-5.704, 1.661], [-5.704, 1.73], [-5.704, 1.8], [-5.704, 1.86], [-7.994, 1.86], [-8.013, 1.86], [-8.023, 1.86], [-8.033, 1.86], [-8.053, 1.86], [-8.063, 1.86],
+       [-8.073, 1.86], [-8.083, 1.85], [-8.093, 1.85], [-8.113, 1.85], [-8.123, 1.84], [-8.133, 1.84], [-8.143, 1.84], [-8.153, 1.83], [-8.173, 1.83], [-8.183, 1.82],
+       [-8.193, 1.81], [-8.203, 1.81], [-8.213, 1.8], [-8.222, 1.79], [-8.232, 1.79], [-8.242, 1.78], [-8.252, 1.77], [-8.262, 1.76], [-8.272, 1.75], [-8.282, 1.74],
+       [-8.282, 1.73], [-8.292, 1.72], [-8.302, 1.71], [-8.312, 1.7], [-8.312, 1.691], [-8.322, 1.681], [-8.332, 1.671], [-8.332, 1.661], [-8.342, 1.651], [-8.352, 1.641],
+       [-8.352, 1.631], [-8.352, 1.621], [-8.362, 1.601], [-8.362, 1.591], [-8.372, 1.581], [-8.372, 1.571], [-8.372, 1.551], [-8.372, 1.541], [-8.382, 1.531],
+       [-8.382, 1.521], [-8.382, 1.502], [-8.382, 1.492], [-8.382, 1.482], [-8.382, 1.233], [-8.382, 0.984], [-8.382, 0.736], [-8.382, 0.487], [-8.382, 0.238], [-8.382, 0.0],
+       [-8.382, -0.249], [-8.382, -0.498], [-8.382, -0.747], [-8.382, -0.995], [-8.382, -1.244], [-8.382, -1.493], [-8.382, -1.502], [-8.382, -1.512], [-8.382, -1.532],
+       [-8.382, -1.542], [-8.372, -1.552], [-8.372, -1.572], [-8.372, -1.582], [-8.372, -1.592], [-8.362, -1.602], [-8.362, -1.612], [-8.352, -1.632], [-8.352, -1.642]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.395],
+      "colour": "#5d5e60"
+     },
+     {
+      "xy": [
+       [8.339, -1.632], [8.339, -1.642], [8.329, -1.652], [8.329, -1.672], [8.319, -1.682], [8.319, -1.691], [8.309, -1.701], [8.299, -1.711], [8.289, -1.721],
+       [8.289, -1.731], [8.279, -1.741], [8.269, -1.751], [8.259, -1.761], [8.249, -1.761], [8.239, -1.771], [8.229, -1.781], [8.219, -1.791], [8.209, -1.801],
+       [8.199, -1.801], [8.189, -1.811], [8.179, -1.821], [8.169, -1.821], [8.16, -1.831], [8.15, -1.831], [8.14, -1.841], [8.12, -1.841], [8.11, -1.851], [8.1, -1.851],
+       [8.09, -1.851], [8.08, -1.861], [8.06, -1.861], [8.05, -1.861], [8.04, -1.871], [8.03, -1.871], [8.01, -1.871], [8.0, -1.871], [7.99, -1.871], [5.701, -1.871],
+       [5.701, -1.801], [5.701, -1.741], [5.701, -1.672], [5.701, -1.602], [5.701, -1.532], [5.701, -1.473], [5.701, -1.403], [5.701, -1.333], [5.701, -1.274],
+       [5.701, -1.204], [5.701, -1.134], [5.701, -1.075], [7.572, -1.075], [7.572, 1.064], [5.701, 1.064], [5.701, 1.133], [5.701, 1.203], [5.701, 1.263], [5.701, 1.332],
+       [5.701, 1.402], [5.701, 1.462], [5.701, 1.531], [5.701, 1.601], [5.701, 1.661], [5.701, 1.73], [5.701, 1.8], [5.701, 1.86], [7.99, 1.86], [8.0, 1.86], [8.01, 1.86],
+       [8.03, 1.86], [8.04, 1.86], [8.05, 1.86], [8.06, 1.86], [8.08, 1.85], [8.09, 1.85], [8.1, 1.85], [8.11, 1.84], [8.12, 1.84], [8.14, 1.84], [8.15, 1.83], [8.16, 1.83],
+       [8.169, 1.82], [8.179, 1.81], [8.189, 1.81], [8.199, 1.8], [8.209, 1.79], [8.219, 1.79], [8.229, 1.78], [8.239, 1.77], [8.249, 1.76], [8.259, 1.75], [8.269, 1.74],
+       [8.279, 1.73], [8.289, 1.72], [8.289, 1.71], [8.299, 1.7], [8.309, 1.691], [8.319, 1.681], [8.319, 1.671], [8.329, 1.661], [8.329, 1.651], [8.339, 1.641],
+       [8.339, 1.631], [8.349, 1.621], [8.349, 1.601], [8.359, 1.591], [8.359, 1.581], [8.359, 1.571], [8.359, 1.551], [8.369, 1.541], [8.369, 1.531], [8.369, 1.521],
+       [8.369, 1.502], [8.369, 1.492], [8.369, 1.482], [8.369, -1.493], [8.369, -1.502], [8.369, -1.512], [8.369, -1.532], [8.369, -1.542], [8.369, -1.552], [8.359, -1.572],
+       [8.359, -1.582], [8.359, -1.592], [8.359, -1.602], [8.349, -1.612], [8.349, -1.632], [8.339, -1.642]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.395],
+      "colour": "#5d5e60"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CENC+TOPD",
+    "tol": 0.15,
+    "base": "the level field of the console"
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#e9d6ff", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {"colour": "#e9d6ff", "where": "letters and brackets, white with a violet tint"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "both",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "both off",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "both from behind, SHIFT lit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    }
+   ],
+   "build": ["Narrow block 18.0 x 4.95 mm, 1.4 mm above the console, clear letters and brackets."],
+   "unknown": ["press travel"],
+   "used_for": ["program.write"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key with a G shaped and a square bracket",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.0, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 17.4"},
+    "d": {"v": 4.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 4.35"},
+    "h": {"v": 1.4, "c": "photo", "src": "HERO+CENC", "tol": 0.15, "how": "above the level field of the console"}
+   },
+   "dims": {
+    "hole_w": {"v": 19.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the console"},
+    "hole_d": {"v": 6.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the console"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "vertical corners"},
+    "bracket_w": {"v": 2.67, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "each"},
+    "bracket_d": {"v": 3.74, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "each"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.6, -6.0], [-0.6, -5.0], [0, -4.6], [0, 0.0], [0.06, 0.9], [0.2, 1.24], [0.5, 1.4]], "w": 18.0, "d": 4.95, "r": 1.0},
+     {
+      "xy": [
+       [-5.704, -0.398], [-7.078, -0.398], [-7.078, 0.397], [-6.511, 0.397], [-6.511, 1.064], [-7.576, 1.064], [-7.576, -1.075], [-5.704, -1.075], [-5.704, -1.87],
+       [-7.994, -1.87], [-8.004, -1.87], [-8.013, -1.87], [-8.033, -1.87], [-8.043, -1.87], [-8.053, -1.87], [-8.063, -1.861], [-8.083, -1.861], [-8.093, -1.861],
+       [-8.103, -1.861], [-8.113, -1.851], [-8.123, -1.851], [-8.143, -1.841], [-8.153, -1.841], [-8.163, -1.831], [-8.173, -1.831], [-8.183, -1.821], [-8.193, -1.821],
+       [-8.203, -1.811], [-8.213, -1.801], [-8.222, -1.791], [-8.232, -1.791], [-8.242, -1.781], [-8.252, -1.771], [-8.262, -1.761], [-8.272, -1.751], [-8.282, -1.741],
+       [-8.292, -1.731], [-8.292, -1.721], [-8.302, -1.711], [-8.312, -1.701], [-8.322, -1.691], [-8.322, -1.681], [-8.332, -1.672], [-8.332, -1.662], [-8.342, -1.652],
+       [-8.342, -1.642], [-8.352, -1.622], [-8.352, -1.612], [-8.362, -1.602], [-8.362, -1.592], [-8.362, -1.582], [-8.372, -1.562], [-8.372, -1.552], [-8.372, -1.542],
+       [-8.372, -1.532], [-8.372, -1.512], [-8.372, -1.502], [-8.372, -1.493], [-8.372, 1.482], [-8.372, 1.492], [-8.372, 1.511], [-8.372, 1.521], [-8.372, 1.531],
+       [-8.372, 1.541], [-8.372, 1.561], [-8.362, 1.571], [-8.362, 1.581], [-8.362, 1.591], [-8.352, 1.611], [-8.352, 1.621], [-8.342, 1.631], [-8.342, 1.641],
+       [-8.332, 1.651], [-8.332, 1.661], [-8.322, 1.671], [-8.322, 1.691], [-8.312, 1.7], [-8.302, 1.71], [-8.292, 1.72], [-8.292, 1.73], [-8.282, 1.74], [-8.272, 1.74],
+       [-8.262, 1.75], [-8.252, 1.76], [-8.242, 1.77], [-8.232, 1.78], [-8.222, 1.79], [-8.213, 1.79], [-8.203, 1.8], [-8.193, 1.81], [-8.183, 1.82], [-8.173, 1.82],
+       [-8.163, 1.83], [-8.153, 1.83], [-8.143, 1.84], [-8.123, 1.84], [-8.113, 1.85], [-8.103, 1.85], [-8.093, 1.85], [-8.083, 1.86], [-8.063, 1.86], [-8.053, 1.86],
+       [-8.043, 1.86], [-8.033, 1.86], [-8.013, 1.87], [-8.004, 1.87], [-7.994, 1.87], [-5.704, 1.87], [-5.704, -0.398]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.395],
+      "colour": "#5d5e60"
+     },
+     {
+      "xy": [
+       [8.259, -1.751], [8.249, -1.761], [8.239, -1.771], [8.229, -1.781], [8.219, -1.791], [8.209, -1.801], [8.199, -1.801], [8.189, -1.811], [8.179, -1.821],
+       [8.169, -1.821], [8.16, -1.831], [8.15, -1.831], [8.14, -1.841], [8.12, -1.841], [8.11, -1.851], [8.1, -1.851], [8.09, -1.851], [8.08, -1.861], [8.06, -1.861],
+       [8.05, -1.861], [8.04, -1.861], [8.03, -1.87], [8.01, -1.87], [8.0, -1.87], [7.99, -1.87], [5.701, -1.87], [5.701, -1.075], [7.572, -1.075], [7.572, 1.064],
+       [5.701, 1.064], [5.701, 1.87], [7.99, 1.87], [8.0, 1.87], [8.01, 1.87], [8.03, 1.86], [8.04, 1.86], [8.05, 1.86], [8.06, 1.86], [8.08, 1.86], [8.09, 1.85],
+       [8.1, 1.85], [8.11, 1.85], [8.12, 1.84], [8.14, 1.84], [8.15, 1.83], [8.16, 1.83], [8.169, 1.82], [8.179, 1.82], [8.189, 1.81], [8.199, 1.8], [8.209, 1.79],
+       [8.219, 1.79], [8.229, 1.78], [8.239, 1.77], [8.249, 1.76], [8.259, 1.75], [8.269, 1.74], [8.279, 1.74], [8.289, 1.73], [8.289, 1.72], [8.299, 1.71], [8.309, 1.7],
+       [8.319, 1.691], [8.319, 1.671], [8.329, 1.661], [8.329, 1.651], [8.339, 1.641], [8.339, 1.631], [8.349, 1.621], [8.349, 1.611], [8.359, 1.591], [8.359, 1.581],
+       [8.359, 1.571], [8.359, 1.561], [8.369, 1.541], [8.369, 1.531], [8.369, 1.521], [8.369, 1.511], [8.369, 1.492], [8.369, 1.482], [8.369, -1.493], [8.369, -1.502],
+       [8.369, -1.512], [8.369, -1.532], [8.369, -1.542], [8.369, -1.552], [8.359, -1.562], [8.359, -1.582], [8.359, -1.592], [8.359, -1.602], [8.349, -1.612],
+       [8.349, -1.622], [8.339, -1.642], [8.339, -1.652], [8.329, -1.662], [8.329, -1.672], [8.319, -1.681], [8.319, -1.691], [8.309, -1.701], [8.299, -1.711],
+       [8.289, -1.721], [8.289, -1.731], [8.279, -1.741], [8.269, -1.751], [8.259, -1.761]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.395],
+      "colour": "#5d5e60"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CENC+TOPD",
+    "tol": 0.15,
+    "base": "the level field of the console"
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#e9d6ff", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {"colour": "#e9d6ff", "where": "letters, frame and brackets, white with a violet tint"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "both",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "both off",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "both from behind, SHIFT lit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    }
+   ],
+   "build": ["Narrow block 18.0 x 4.95 mm, 1.4 mm above the console, clear letters and brackets."],
+   "unknown": ["press travel"],
+   "used_for": ["program.shift"]
+  },
+  {
+   "id": "key_memory",
+   "name": "Key 1 to 8",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 9.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 9.4"},
+    "d": {"v": 9.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 9.4"},
+    "h": {"v": 1.52, "c": "photo", "src": "TOP+HERO+CPAD+CENC+CLEV", "tol": 0.12, "how": "above the level field: eight keys 1.45 to 1.70"}
+   },
+   "dims": {
+    "hole_w": {"v": 11.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "square opening in the console"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "vertical corners"},
+    "pitch": {"v": 15.01, "c": "photo", "src": "TOP+TOPD", "tol": 0.03, "how": "all eight keys"},
+    "ring_outer_w": {"v": 8.07, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_outer_d": {"v": 8.07, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_w": {"v": 6.46, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_d": {"v": 6.46, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.6, -6.0], [-0.6, -5.0], [0, -4.6], [0, 0.0], [0.06, 1.02], [0.2, 1.36], [0.5, 1.52]], "w": 9.95, "d": 9.95, "r": 1.2},
+     {
+      "xy": [
+       [-4.035, -3.635], [-4.005, -3.788], [-3.918, -3.918], [-3.788, -4.005], [-3.635, -4.035], [3.635, -4.035], [3.788, -4.005], [3.918, -3.918], [4.005, -3.788],
+       [4.035, -3.635], [4.035, 3.635], [4.005, 3.788], [3.918, 3.918], [3.788, 4.005], [3.635, 4.035], [-3.635, 4.035], [-3.788, 4.005], [-3.918, 3.918], [-4.005, 3.788],
+       [-4.035, 3.635]
+      ],
+      "holes": [
+       [
+        [-3.23, -3.08], [-3.219, -3.137], [-3.186, -3.186], [-3.137, -3.219], [-3.08, -3.23], [3.08, -3.23], [3.137, -3.219], [3.186, -3.186], [3.219, -3.137], [3.23, -3.08],
+        [3.23, 3.08], [3.219, 3.137], [3.186, 3.186], [3.137, 3.219], [3.08, 3.23], [-3.08, 3.23], [-3.137, 3.219], [-3.186, 3.186], [-3.219, 3.137], [-3.23, 3.08]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.515],
+      "colour": "#7e8080"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CLEV+CENC+CPAD",
+    "tol": 0.15,
+    "base": "the level field of the console"
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#35d982", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {"colour": "#35d982", "where": "ring and figure: green, dim when not chosen (#4f6f5e), bright on the active one"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {
+     "source": "CLEV",
+     "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg",
+     "shows": "keys 1 to 3 from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "keys 5 to 8", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {"source": "CPAD", "url": "https://www.energyson.fr/223738/kaoss-pad-v.jpg", "shows": "all eight", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"},
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "all off",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    }
+   ],
+   "build": ["Square block 9.95 mm, 1.5 mm above the console, clear ring 0.8 mm wide and clear figure."],
+   "unknown": ["press travel"],
+   "used_for": ["program.memory_1", "program.memory_2", "program.memory_3", "program.memory_4", "program.memory_5", "program.memory_6", "program.memory_7", "program.memory_8"]
+  },
+  {
+   "id": "key_bank",
+   "name": "Sample bank key A to D",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 20.0"},
+    "d": {"v": 12.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "key; its flat top 12.0"},
+    "h": {
+     "v": 3.0,
+     "c": "photo",
+     "src": "TOP+HERO+CPAD+CENC+CLEV",
+     "tol": 0.15,
+     "how": "level top above the sloping front band at the middle of the key: four keys 2.95 to 3.08"
+    }
+   },
+   "dims": {
+    "opening_w": {"v": 21.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "opening_d": {"v": 13.6, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the case"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "opening"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "vertical corners"},
+    "pitch": {"v": 30.05, "c": "photo", "src": "TOP+TOPD", "tol": 0.05, "how": "all four keys"},
+    "ring_outer_w": {"v": 17.2, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_outer_d": {"v": 9.15, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_w": {"v": 15.2, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"},
+    "ring_inner_d": {"v": 7.12, "c": "photo", "src": "TOP+TOPD", "tol": 0.12, "how": "clear ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.45, -6.0], [-0.45, -5.0], [0, -4.6], [0, 0.0], [0.06, 2.5], [0.2, 2.84], [0.5, 3.0]], "w": 20.6, "d": 12.6, "r": 1.2},
+     {
+      "xy": [
+       [-8.6, -4.175], [-8.57, -4.328], [-8.483, -4.458], [-8.353, -4.545], [-8.2, -4.575], [8.2, -4.575], [8.353, -4.545], [8.483, -4.458], [8.57, -4.328], [8.6, -4.175],
+       [8.6, 4.175], [8.57, 4.328], [8.483, 4.458], [8.353, 4.545], [8.2, 4.575], [-8.2, 4.575], [-8.353, 4.545], [-8.483, 4.458], [-8.57, 4.328], [-8.6, 4.175]
+      ],
+      "holes": [
+       [
+        [-7.6, -3.41], [-7.589, -3.467], [-7.556, -3.516], [-7.507, -3.549], [-7.45, -3.56], [7.45, -3.56], [7.507, -3.549], [7.556, -3.516], [7.589, -3.467], [7.6, -3.41],
+        [7.6, 3.41], [7.589, 3.467], [7.556, 3.516], [7.507, 3.549], [7.45, 3.56], [-7.45, 3.56], [-7.507, 3.549], [-7.556, 3.516], [-7.589, 3.467], [-7.6, 3.41]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 2.995],
+      "colour": "#7e8080"
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CPAD+TOPD",
+    "tol": 0.2,
+    "base": "the front band at the middle of the key; the key stands upright, its top is level"
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#d8d2ff", "cap_color": "#19181a"},
+   "material": "rubber (est silicone), black, with clear ring and letters",
+   "colour": "#19181a",
+   "finish": "fine matt black, edges rounded; ring and letters grey when off, lit from below when on",
+   "light": {"colour": "#d8d2ff", "where": "ring and letter: violet-white, green, orange, red, yellow or blue by state"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key"}},
+   "mount": "floats in its opening; what holds it is hidden",
+   "references": [
+    {
+     "source": "CPAD",
+     "url": "https://www.energyson.fr/223738/kaoss-pad-v.jpg",
+     "shows": "all four from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "all four",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "C4",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_4.jpg",
+     "shows": "real unit, A green",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "C5",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_5.jpg",
+     "shows": "all red",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "C2",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_2.jpg",
+     "shows": "A orange",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "off, from the side",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": ["Block 20.6 x 12.6 mm with a level top on the sloping band, clear ring 1.0 mm wide and clear letter."],
+   "unknown": ["press travel"],
+   "used_for": ["sampler.bank_a", "sampler.bank_b", "sampler.bank_c", "sampler.bank_d"]
+  },
+  {
+   "id": "lever",
+   "name": "Input lever: MIC/GTR, both, LINE & USB",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.4, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "rod"},
+    "h": {"v": 10.4, "c": "photo", "src": "TOP+HERO+CLEV", "tol": 0.3, "how": "highest point of the tip above the level field when it leans"}
+   },
+   "dims": {
+    "length": {"v": 17.95, "c": "photo", "src": "TOP+HERO+CLEV", "tol": 0.8, "how": "turning point to the middle of the tip"},
+    "lean_deg": {"v": 29.5, "c": "photo", "src": "REAR", "tol": 0.7, "how": "to each side; the middle stands upright"},
+    "tip_dia": {"v": 3.8, "c": "drw", "src": "TOPD", "tol": 0.4, "how": "flat end inside the chamfer"},
+    "groove_pitch": {"v": 0.55, "c": "photo", "src": "REAR", "tol": 0.08, "how": "fine rings over the whole length"},
+    "turning_point_below_field": {"v": 6.3, "c": "photo", "src": "TOP+HERO+CLEV", "tol": 0.8, "how": "from the place of the tip 48.46, 37.48, 47.95 in three pictures and the lean"},
+    "tip_upright_above_desk": {"v": 51.02, "c": "drw", "src": "FRONTD", "tol": 0.8, "how": "as drawn in the middle position; 50.3 from length and turning point"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [2.2, 0], [2.2, 3.4], [2.2, 3.5], [2.07, 3.6], [2.07, 3.7], [2.2, 3.8], [2.2, 4.0], [2.07, 4.1], [2.07, 4.2], [2.2, 4.3], [2.2, 4.5], [2.07, 4.6], [2.07, 4.7],
+       [2.2, 4.8], [2.2, 5.0], [2.07, 5.1], [2.07, 5.2], [2.2, 5.3], [2.2, 5.5], [2.07, 5.6], [2.07, 5.7], [2.2, 5.8], [2.2, 6.0], [2.07, 6.1], [2.07, 6.2], [2.2, 6.3],
+       [2.2, 6.5], [2.07, 6.6], [2.07, 6.7], [2.2, 6.8], [2.2, 7.0], [2.07, 7.1], [2.07, 7.2], [2.2, 7.3], [2.2, 7.5], [2.07, 7.6], [2.07, 7.7], [2.2, 7.8], [2.2, 8.0],
+       [2.07, 8.1], [2.07, 8.2], [2.2, 8.3], [2.2, 8.5], [2.07, 8.6], [2.07, 8.7], [2.2, 8.8], [2.2, 9.0], [2.07, 9.1], [2.07, 9.2], [2.2, 9.3], [2.2, 9.5], [2.07, 9.6],
+       [2.07, 9.7], [2.2, 9.8], [2.2, 10.0], [2.07, 10.1], [2.07, 10.2], [2.2, 10.3], [2.2, 10.5], [2.07, 10.6], [2.07, 10.7], [2.2, 10.8], [2.2, 11.0], [2.07, 11.1],
+       [2.07, 11.2], [2.2, 11.3], [2.2, 11.5], [2.07, 11.6], [2.07, 11.7], [2.2, 11.8], [2.2, 12.0], [2.07, 12.1], [2.07, 12.2], [2.2, 12.3], [2.2, 12.5], [2.07, 12.6],
+       [2.07, 12.7], [2.2, 12.8], [2.2, 13.0], [2.07, 13.1], [2.07, 13.2], [2.2, 13.3], [2.2, 13.5], [2.07, 13.6], [2.07, 13.7], [2.2, 13.8], [2.2, 14.0], [2.07, 14.1],
+       [2.07, 14.2], [2.2, 14.3], [2.2, 14.5], [2.07, 14.6], [2.07, 14.7], [2.2, 14.8], [2.2, 15.0], [2.07, 15.1], [2.07, 15.2], [2.2, 15.3], [2.2, 15.5], [2.07, 15.6],
+       [2.07, 15.7], [2.2, 15.8], [2.2, 16.0], [2.07, 16.1], [2.07, 16.2], [2.2, 16.3], [2.2, 16.5], [2.07, 16.6], [2.07, 16.7], [2.2, 16.8], [2.2, 17.6], [1.9, 17.95],
+       [0, 17.95]
+      ],
+      "at": [0, 0, -6.3],
+      "axis": [-0.492, 0.0, 0.87],
+      "metal": true
+     }
+    ],
+    "c": "photo",
+    "src": "TOP+HERO+CLEV+REAR",
+    "tol": 0.3,
+    "base": "the level field of the console at the middle of the slot"
+   },
+   "look": {"type": "switch", "style": "toggle lever", "shape": "toggle", "position": 0, "cap_color": "#c9cac8"},
+   "material": "aluminium or steel (est)",
+   "colour": "#c9cac8",
+   "finish": "bright metal with fine turned rings, plain flat tip that mirrors dark or bright",
+   "motion": {
+    "kind": "toggle",
+    "axis": "y",
+    "positions": 3,
+    "angle_deg": {"v": 59.0, "c": "photo", "src": "REAR", "tol": 1.5, "how": "29.5 to each side"},
+    "note": "left (toward x = 0) MIC/GTR, middle both, right LINE & USB; the maker's pictures show MIC/GTR"
+   },
+   "references": [
+    {
+     "source": "CLEV",
+     "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg",
+     "shows": "rings and tip from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "lean and height",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "place",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://store.djtechtools.com/cdn/shop/files/korg-kaoss-pad-v-main-02.webp?v=1783104587",
+     "shows": "from the front",
+     "found_on": "https://store.djtechtools.com/products/korg-kaoss-pad-v"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "upright in the middle, real unit",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "three positions"}
+   ],
+   "build": ["Rod dia 4.4 mm with rings every 0.55 mm, chamfered end.", "Lean it 29.5 degrees about a point 6.3 mm below the console."],
+   "unknown": ["the switch below it"],
+   "used_for": ["input.select"]
+  },
+  {
+   "id": "lever_mask",
+   "name": "Black sheet under the lever slot",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 24.0, "c": "est", "src": null, "tol": 5.0, "how": "fills the slot in every position"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 3.0, "how": "fills the slot"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin sheet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-12.0, -4.0], [-11.848, -4.765], [-11.414, -5.414], [-10.765, -5.848], [-10.0, -6.0], [10.0, -6.0], [10.765, -5.848], [11.414, -5.414], [11.848, -4.765],
+       [12.0, -4.0], [12.0, 4.0], [11.848, 4.765], [11.414, 5.414], [10.765, 5.848], [10.0, 6.0], [-10.0, 6.0], [-10.765, 5.848], [-11.414, 5.414], [-11.848, 4.765],
+       [-12.0, 4.0]
+      ],
+      "h": 0.8
+     }
+    ],
+    "c": "est",
+    "src": "CLEV",
+    "tol": 3.0,
+    "base": "its lower face"
+   },
+   "look": {"type": "other"},
+   "material": "black felt or soft rubber (est)",
+   "colour": "#0f0f10",
+   "finish": "dead matt, a little fuzzy",
+   "references": [
+    {
+     "source": "CLEV",
+     "url": "https://www.energyson.fr/223735/kaoss-pad-v.jpg",
+     "shows": "dark sheet in the slot",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "dark sheet round the rod",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    }
+   ],
+   "build": ["Black sheet with a hole for the rod; it closes the slot."],
+   "unknown": ["outline, thickness, material"],
+   "used_for": ["lever_mask"]
+  },
+  {
+   "id": "level_cap",
+   "name": "LEVEL slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 20.0, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "18.95 at the top"},
+     "d": {"v": 8.6, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "7.45 at the top"},
+     "h": {"v": 7.65, "c": "photo", "src": "FRONT+CSLI", "tol": 0.4, "how": "body of the cap"},
+     "color": "#4a4644",
+     "finish": "black chrome",
+     "line": false
+    }
+   },
+   "dims": {
+    "top_w": {"v": 18.95, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "upper face"},
+    "top_d": {"v": 7.45, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "upper face at its ends"},
+    "gap_under": {"v": 2.5, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "lower edge above the level strip"},
+    "top_above_strip": {"v": 10.15, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "upper face"},
+    "hollow_front_rear": {"v": 0.7, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "front and rear face are hollow in plan: this much in the middle"},
+    "groove_w": {"v": 1.18, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "groove across the middle of the upper face"},
+    "groove_depth": {"v": 0.45, "c": "est", "src": null, "tol": 0.2, "how": "as on the KP3+"},
+    "edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 2.5], [0.52, 10.15]], "w": 20.0, "d": 8.6, "r": 0.7, "round": 0.3},
+     {"cyl": [143.6, 12], "at": [0, -75.43, 1.5], "axis": [0, 0.078, 0.997], "cut": true},
+     {"cyl": [143.6, 12], "at": [0, 75.43, 1.5], "axis": [0, -0.078, 0.997], "cut": true},
+     {"box": [22, 1.18, 1.0], "at": [0, 0, 9.7], "cut": true},
+     {"box": [1.2, 4.2, 7.0], "at": [0, 0, -3.0], "colour": "#1c1b1b"}
+    ],
+    "c": "photo",
+    "src": "TOP+CSLI+TOPD+FRONT",
+    "tol": 0.3,
+    "base": "the level strip of the case"
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic, black chrome plated",
+   "colour": "#4a4644",
+   "finish": "mirror, smoked chrome",
+   "detail": ["The same cap as on the KP3+: outline, groove and hollow faces agree."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 44.3, "c": "est", "src": null, "tol": 1.5, "how": "slot length less cap depth"}},
+   "references": [
+    {
+     "source": "CSLI",
+     "url": "https://www.energyson.fr/223737/kaoss-pad-v.jpg",
+     "shows": "cap and slot from close by",
+     "found_on": "https://www.energyson.fr/kaoss-pad-v.html"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "real unit from close by",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "from above",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "height",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "TOPD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_top.svg",
+     "shows": "outline and groove",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": [
+    "Block 20 x 8.6 mm at the foot, 18.95 x 7.45 mm at the top, 7.65 mm high.",
+    "Hollow front and rear face, radius about 72 mm.",
+    "Groove 1.2 mm wide across the middle.",
+    "Dark tab below it in the slot."
+   ],
+   "unknown": ["inside"],
+   "used_for": ["fx.level"]
+  },
+  {
+   "id": "knob_volume",
+   "name": "INPUT VOLUME and FX DEPTH knob, black chrome with a pointer groove",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 19.8, "c": "photo", "src": "TOP+TOPD", "tol": 0.25, "how": "widest place, 1.5 mm above the case; 20.05 on the drawing"},
+    "h": {"v": 12.83, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "above the level strip"}
+   },
+   "dims": {
+    "foot_dia": {"v": 18.8, "c": "drw", "src": "REARD", "tol": 0.3, "how": "lower edge"},
+    "side_top_dia": {"v": 19.0, "c": "drw", "src": "REARD", "tol": 0.3, "how": "upper end of the side"},
+    "shoulder_top_dia": {"v": 11.86, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "inner end of the conical shoulder"},
+    "disc_dia": {"v": 11.2, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "flat round field; 10.5 on the drawing"},
+    "gap_below": {"v": 0.82, "c": "drw", "src": "REARD", "tol": 0.2, "how": "lower edge above the level strip"},
+    "side_h": {"v": 9.45, "c": "drw", "src": "REARD", "tol": 0.3, "how": "lower edge to the shoulder"},
+    "recesses": {"v": 12.0, "c": "photo", "src": "TOP+TOPD", "tol": 0, "how": "about every 29 degrees counted on the encoder, so twelve"},
+    "recess_w_side": {"v": 1.7, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "flat strip on the side"},
+    "recess_w_top": {"v": 1.0, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "inner end"},
+    "recess_depth_side": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "as on the KP3+ knob"},
+    "recess_depth_shoulder": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "as on the KP3+ knob"},
+    "pointer_w": {"v": 1.86, "c": "photo", "src": "TOP+TOPD", "tol": 0.2, "how": "groove"},
+    "pointer_from": {"v": 0.5, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "begins this far behind the middle"},
+    "pointer_depth": {"v": 0.5, "c": "est", "src": null, "tol": 0.25, "how": "sunk groove with a flat floor"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0.82], [9.15, 0.82], [9.65, 1.5], [9.32, 9.5], [9.2, 10.15], [8.75, 10.72], [5.3, 12.3], [5.3, 12.45], [0, 12.45]], "metal": true},
+     {
+      "xy": [[0.93, -5.58], [0.93, -11.0], [3.002, -11.205], [4.764, -9.951], [2.357, -5.082], [1.449, -5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[3.223, -4.582], [6.236, -9.101], [8.202, -8.202], [9.101, -6.236], [4.582, -3.223], [3.96, -3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[5.082, -2.357], [9.951, -4.764], [11.205, -3.002], [11.0, -0.85], [5.58, -0.5], [5.409, -1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[5.58, 0.5], [11.0, 0.85], [11.205, 3.002], [9.951, 4.764], [5.082, 2.357], [5.409, 1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[4.582, 3.223], [9.101, 6.236], [8.202, 8.202], [6.236, 9.101], [3.223, 4.582], [3.96, 3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[2.357, 5.082], [4.764, 9.951], [3.002, 11.205], [0.85, 11.0], [0.5, 5.58], [1.449, 5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-0.5, 5.58], [-0.85, 11.0], [-3.002, 11.205], [-4.764, 9.951], [-2.357, 5.082], [-1.449, 5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-3.223, 4.582], [-6.236, 9.101], [-8.202, 8.202], [-9.101, 6.236], [-4.582, 3.223], [-3.96, 3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-5.082, 2.357], [-9.951, 4.764], [-11.205, 3.002], [-11.0, 0.85], [-5.58, 0.5], [-5.409, 1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-5.58, -0.5], [-11.0, -0.85], [-11.205, -3.002], [-9.951, -4.764], [-5.082, -2.357], [-5.409, -1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-4.582, -3.223], [-9.101, -6.236], [-8.202, -8.202], [-6.236, -9.101], [-3.223, -4.582], [-3.96, -3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-2.357, -5.082], [-4.764, -9.951], [-3.002, -11.205], [-0.93, -11.0], [-0.93, -5.58], [-1.449, -5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {"box": [1.86, 6.4, 2.0], "at": [0, -2.7, 11.95], "cut": true, "colour": "#171415"}
+    ],
+    "rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [5.6, 12.82], [5.6, 12.2], [0, 12.2]],
+    "c": "photo",
+    "src": "TOP+REAR+TOPD",
+    "tol": 0.25,
+    "base": "the level strip of the case"
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted metal", "cap_color": "#8c8683", "body_color": "#4b4346", "ribs": 12},
+   "material": "plastic, black chrome plated",
+   "colour": "#575254",
+   "finish": "mirror, smoked chrome; the round field on top has fine turned rings that show two light fans",
+   "detail": [
+    "The same knob as on the KP3+.",
+    "Conical shoulder with twelve flat-bottomed recesses that run on down the side as shallow flat strips.",
+    "At the pointer one recess is wider and runs over the top field as a groove to just past the middle."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual pot; the panel has no scale"},
+    "note": "shown as in the maker's straight top picture"
+   },
+   "mount": "pushed on a shaft, hidden",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "recesses and top field",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "height and side line",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C3",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_3.jpg",
+     "shows": "real unit from close by",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "WALLL",
+     "url": "https://www.musik-produktiv.com/media/c5/73/c9/1768808940/korg-kaoss-pad-v-03.webp?ts=1768808940",
+     "shows": "real unit from the side",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "FX DEPTH, real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": [
+    "Turn the side line.",
+    "Twelve recesses, 30 degrees apart, 1.7 mm wide on the side and 1.0 mm at the inner end.",
+    "Flat field dia 11.2 with turned rings.",
+    "Pointer groove 1.86 mm wide."
+   ],
+   "unknown": ["inside"],
+   "used_for": ["input.volume", "fx.fx_depth"]
+  },
+  {
+   "id": "knob_encoder",
+   "name": "PROGRAM/BPM encoder knob, black chrome without pointer",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 19.8, "c": "photo", "src": "TOP+TOPD", "tol": 0.25, "how": "widest place"},
+    "h": {"v": 12.83, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "above the level strip"}
+   },
+   "dims": {
+    "foot_dia": {"v": 18.8, "c": "drw", "src": "REARD", "tol": 0.3, "how": "lower edge"},
+    "side_top_dia": {"v": 19.0, "c": "drw", "src": "REARD", "tol": 0.3, "how": "upper end of the side"},
+    "shoulder_top_dia": {"v": 11.86, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "inner end of the conical shoulder"},
+    "disc_dia": {"v": 11.2, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "flat round field; 10.5 on the drawing"},
+    "gap_below": {"v": 0.82, "c": "drw", "src": "REARD", "tol": 0.2, "how": "lower edge above the level strip"},
+    "side_h": {"v": 9.45, "c": "drw", "src": "REARD", "tol": 0.3, "how": "lower edge to the shoulder"},
+    "recesses": {"v": 12.0, "c": "photo", "src": "TOP+TOPD", "tol": 0, "how": "about every 29 degrees counted on the encoder, so twelve"},
+    "recess_w_side": {"v": 1.7, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "flat strip on the side"},
+    "recess_w_top": {"v": 1.0, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "inner end"},
+    "recess_depth_side": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "as on the KP3+ knob"},
+    "recess_depth_shoulder": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "as on the KP3+ knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0.82], [9.15, 0.82], [9.65, 1.5], [9.32, 9.5], [9.2, 10.15], [8.75, 10.72], [5.3, 12.3], [5.3, 12.45], [0, 12.45]], "metal": true},
+     {
+      "xy": [[0.5, -5.58], [0.85, -11.0], [3.002, -11.205], [4.764, -9.951], [2.357, -5.082], [1.449, -5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[3.223, -4.582], [6.236, -9.101], [8.202, -8.202], [9.101, -6.236], [4.582, -3.223], [3.96, -3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[5.082, -2.357], [9.951, -4.764], [11.205, -3.002], [11.0, -0.85], [5.58, -0.5], [5.409, -1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[5.58, 0.5], [11.0, 0.85], [11.205, 3.002], [9.951, 4.764], [5.082, 2.357], [5.409, 1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[4.582, 3.223], [9.101, 6.236], [8.202, 8.202], [6.236, 9.101], [3.223, 4.582], [3.96, 3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[2.357, 5.082], [4.764, 9.951], [3.002, 11.205], [0.85, 11.0], [0.5, 5.58], [1.449, 5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-0.5, 5.58], [-0.85, 11.0], [-3.002, 11.205], [-4.764, 9.951], [-2.357, 5.082], [-1.449, 5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-3.223, 4.582], [-6.236, 9.101], [-8.202, 8.202], [-9.101, 6.236], [-4.582, 3.223], [-3.96, 3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-5.082, 2.357], [-9.951, 4.764], [-11.205, 3.002], [-11.0, 0.85], [-5.58, 0.5], [-5.409, 1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-5.58, -0.5], [-11.0, -0.85], [-11.205, -3.002], [-9.951, -4.764], [-5.082, -2.357], [-5.409, -1.449]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-4.582, -3.223], [-9.101, -6.236], [-8.202, -8.202], [-6.236, -9.101], [-3.223, -4.582], [-3.96, -3.96]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     },
+     {
+      "xy": [[-2.357, -5.082], [-4.764, -9.951], [-3.002, -11.205], [-0.85, -11.0], [-0.5, -5.58], [-1.449, -5.409]],
+      "h": 12.2,
+      "at": [0, 0, 0.82],
+      "within": {"rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [0, 12.82]]},
+      "metal": true
+     }
+    ],
+    "rz": [[0, 0.82], [9.4, 0.82], [9.9, 1.5], [9.57, 9.5], [9.5, 10.3], [9.1, 11.1], [6.0, 12.82], [5.6, 12.82], [5.6, 12.2], [0, 12.2]],
+    "c": "photo",
+    "src": "TOP+REAR+TOPD",
+    "tol": 0.25,
+    "base": "the level strip of the case"
+   },
+   "look": {"type": "encoder", "style": "fluted metal", "cap_color": "#8c8683", "body_color": "#4b4346", "ribs": 12},
+   "material": "plastic, black chrome plated",
+   "colour": "#575254",
+   "finish": "mirror, smoked chrome; the round field on top has fine turned rings that show two light fans",
+   "detail": ["As the volume knob, without pointer: twelve equal recesses."],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true, "push": true, "note": "turn for the program or tempo, push to change between both"},
+   "mount": "pushed on the shaft of an encoder with push switch, hidden",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "recesses and top field",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "height and side line",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {"source": "CENC", "url": "https://www.energyson.fr/223734/kaoss-pad-v.jpg", "shows": "from close by", "found_on": "https://www.energyson.fr/kaoss-pad-v.html"}
+   ],
+   "build": ["As the volume knob, no pointer."],
+   "unknown": ["inside"],
+   "used_for": ["program.program"]
+  },
+  {
+   "id": "knob_front",
+   "name": "Front knob TRIM and VOLUME, ribbed, white pointer",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "FRONTD", "tol": 0.3, "how": "at its foot"},
+    "h": {"v": 8.65, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "front face before the wall"}
+   },
+   "dims": {
+    "front_dia": {"v": 10.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "at the front face"},
+    "face_field_dia": {"v": 8.47, "c": "drw", "src": "FRONTD", "tol": 0.3, "how": "smooth front field"},
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "white line"},
+    "pointer_over_face": {"v": 0.8, "c": "photo", "src": "TOP+TOPD", "tol": 0.3, "how": "the line stands proud of the front face"},
+    "pointer_len": {"v": 4.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "from the middle over the edge"},
+    "hole_dia": {"v": 13.8, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "dark round opening in the wall"},
+    "ribs": {"v": 18.0, "c": "photo", "src": "FRONT", "tol": 2, "how": "counted on the visible half and doubled"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [5.5, 0.0], [5.372, 1.181], [4.9, 1.222], [4.792, 1.594], [5.168, 1.881], [4.644, 2.947], [4.187, 2.824], [3.958, 3.137], [4.213, 3.535], [3.356, 4.358],
+       [2.968, 4.086], [2.646, 4.301], [2.75, 4.763], [1.663, 5.243], [1.392, 4.854], [1.015, 4.947], [0.955, 5.416], [-0.23, 5.495], [-0.352, 5.038], [-0.738, 4.996],
+       [-0.955, 5.416], [-2.096, 5.085], [-2.054, 4.613], [-2.402, 4.442], [-2.75, 4.763], [-3.709, 4.062], [-3.508, 3.633], [-3.776, 3.353], [-4.213, 3.535],
+       [-4.874, 2.548], [-4.539, 2.214], [-4.695, 1.859], [-5.168, 1.881], [-5.452, 0.727], [-5.022, 0.528], [-5.048, 0.141], [-5.5, 0.0], [-5.372, -1.181], [-4.9, -1.222],
+       [-4.792, -1.594], [-5.168, -1.881], [-4.644, -2.947], [-4.187, -2.824], [-3.958, -3.137], [-4.213, -3.535], [-3.356, -4.358], [-2.968, -4.086], [-2.646, -4.301],
+       [-2.75, -4.763], [-1.663, -5.243], [-1.392, -4.854], [-1.015, -4.947], [-0.955, -5.416], [0.23, -5.495], [0.352, -5.038], [0.738, -4.996], [0.955, -5.416],
+       [2.096, -5.085], [2.054, -4.613], [2.402, -4.442], [2.75, -4.763], [3.709, -4.062], [3.508, -3.633], [3.776, -3.353], [4.213, -3.535], [4.874, -2.548],
+       [4.539, -2.214], [4.695, -1.859], [5.168, -1.881], [5.452, -0.727], [5.022, -0.528], [5.048, -0.141]
+      ],
+      "h": 13.0,
+      "at": [0, 0, -5.0],
+      "within": {"rz": [[0, -5.0], [5.5, -5.0], [5.5, 0], [5.1, 7.9], [4.75, 8.4], [0, 8.4]]}
+     },
+     {"rz": [[0, 8.0], [4.6, 8.0], [4.24, 8.65], [3.1, 8.6], [2.95, 8.4], [0, 8.3]]},
+     {"box": [1.0, 4.95, 0.95], "at": [0, -2.45, 8.5], "colour": "#ecebe7"},
+     {"box": [1.0, 0.7, 13.6], "at": [0, -5.2, -4.7], "colour": "#ecebe7"}
+    ],
+    "c": "photo",
+    "src": "FRONT+TOP+FRONTD",
+    "tol": 0.3,
+    "base": "the front wall at the middle of the knob"
+   },
+   "look": {"type": "knob", "style": "knob_pointer ribbed", "cap_color": "#1a1a1b", "body_color": "#141415", "ribs": 18},
+   "material": "plastic in two colours",
+   "colour": "#141415",
+   "finish": "satin black, white line",
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual pot"},
+    "note": "shown with the pointer up, as in the maker's picture"
+   },
+   "mount": "pushed on the shaft of a pot, hidden",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "front view as a drawing",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "C2",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_2.jpg",
+     "shows": "TRIM from close by",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "C4",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_4.jpg",
+     "shows": "both from above",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "TRIM, real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": [
+    "Ribbed drum, 11.0 mm at the wall and 10.2 mm at the front.",
+    "White line from the middle of the face over the edge and back along the side.",
+    "Dark opening of 13.8 mm round it."
+   ],
+   "unknown": ["number of ribs within 2"],
+   "used_for": ["front.volume", "front.trim"]
+  },
+  {
+   "id": "jack",
+   "name": "6.3 mm socket: headphones and MIC/GUITAR",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.71, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "black nose"},
+    "protrude": {"v": 1.9, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "wall to the end of the nose"}
+   },
+   "dims": {
+    "ring_outer_dia": {"v": 9.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "gold ring against the black nose"},
+    "ring_lip_dia": {"v": 7.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "step in the ring"},
+    "bore": {"v": 6.4, "c": "est", "src": null, "tol": 0.1, "how": "6.3 mm plug"},
+    "hole_dia": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "opening in the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.7, -6.0], [5.35, -6.0], [5.35, 1.75], [5.2, 1.9], [4.7, 1.9], [4.7, -6.0]]},
+     {"rz": [[3.2, -6.0], [4.75, -6.0], [4.75, 1.75], [4.5, 1.85], [3.7, 1.55], [3.2, 1.1], [3.2, -6.0]], "colour": "#c99a45", "metal": true},
+     {"cyl": [6.6, 0.2], "at": [0, 0, -6.0], "colour": "#050505"}
+    ],
+    "c": "photo",
+    "src": "FRONT+FRONTD+TOP",
+    "tol": 0.25,
+    "base": "the front wall at the middle of the socket"
+   },
+   "look": {"type": "socket", "style": "jack_6_35 gold"},
+   "material": "black moulded body, gold plated ring",
+   "colour": "#131314",
+   "finish": "satin black, polished gold funnel",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C2",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_2.jpg",
+     "shows": "MIC/GUITAR from close by",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "MIC/GUITAR, real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "circles of the front view",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": ["Black sleeve dia 10.7 that ends 1.9 mm before the wall.", "Gold funnel from 9.6 to the 6.4 mm bore.", "Dark inside with bright contact springs."],
+   "unknown": ["contacts inside"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.phones", "front.mic_guitar"]
+  },
+  {
+   "id": "card_door",
+   "name": "Front cover of the card slot, bowed, with a scoop and a curved slot",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 99.9, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "at the bottom of the case"},
+    "d": {"v": 10.2, "c": "photo", "src": "TOP+TOPD", "tol": 1.0, "how": "1 mm behind the wall to the middle of the bow"},
+    "h": {"v": 22.0, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "bottom of the case to its upper edge"}
+   },
+   "dims": {
+    "top_w": {"v": 92.3, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "straight part of the upper edge"},
+    "corner_r": {"v": 3.0, "c": "drw", "src": "FRONTD", "tol": 0.3, "how": "upper corners"},
+    "gap": {"v": 0.2, "c": "drw", "src": "FRONTD", "tol": 0.1, "how": "to the case all round"},
+    "bow_radius": {"v": 583.0, "c": "photo", "src": "TOP+TOPD", "tol": 90, "how": "front face in plan, as on the KP3+; checked on the straight top picture"},
+    "bow_middle_y": {"v": 215.15, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "front face in the middle, without the scoop"},
+    "bow_end_y": {"v": 212.97, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "front face 49 mm from the middle"},
+    "scoop": {
+     "w": {"v": 38.4, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "between both upright edges"},
+     "top_z": {"v": 20.47, "c": "drw", "src": "FRONTD", "tol": 0.6, "how": "upper end above the bottom of the case"},
+     "depth_bottom": {"v": 4.73, "c": "photo", "src": "UB", "tol": 0.6, "how": "in the middle at the lower edge"},
+     "radius_bottom": {"v": 42.1, "c": "photo", "src": "UB", "tol": 5.0, "how": "curve of the lower edge in plan"}
+    },
+    "slot": {
+     "w": {"v": 23.2, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "opening"},
+     "z0": {"v": 8.09, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "lower edge above the bottom of the case"},
+     "z1": {"v": 12.16, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "upper edge"},
+     "bevel": {"v": 0.47, "c": "drw", "src": "FRONTD", "tol": 0.12, "how": "above and below"}
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-19.35, 9.829], [-25, 9.614], [-30, 9.378], [-35, 9.099], [-40, 8.778], [-45, 8.413], [-51, 7.919], [-51, 3.0], [-19.35, 3.0]],
+      "h": 22.0,
+      "within": {
+       "pts": [
+        [-49.684, 0.0], [-49.78, 0.016], [-49.866, 0.061], [-49.932, 0.131], [-49.973, 0.219], [-49.984, 0.315], [-49.03, 19.17], [-48.964, 20.613], [-48.877, 21.046],
+        [-48.664, 21.433], [-48.344, 21.738], [-47.948, 21.933], [-47.512, 22.0], [47.512, 22.0], [47.948, 21.933], [48.344, 21.738], [48.664, 21.433], [48.877, 21.046],
+        [48.964, 20.613], [49.03, 19.17], [49.984, 0.315], [49.973, 0.219], [49.932, 0.131], [49.866, 0.061], [49.78, 0.016], [49.684, 0.0]
+       ],
+       "d": 60
+      },
+      "round": 0.3
+     },
+     {
+      "xy": [[19.35, 9.829], [25, 9.614], [30, 9.378], [35, 9.099], [40, 8.778], [45, 8.413], [51, 7.919], [51, 3.0], [19.35, 3.0]],
+      "h": 22.0,
+      "within": {
+       "pts": [
+        [-49.684, 0.0], [-49.78, 0.016], [-49.866, 0.061], [-49.932, 0.131], [-49.973, 0.219], [-49.984, 0.315], [-49.03, 19.17], [-48.964, 20.613], [-48.877, 21.046],
+        [-48.664, 21.433], [-48.344, 21.738], [-47.948, 21.933], [-47.512, 22.0], [47.512, 22.0], [47.948, 21.933], [48.344, 21.738], [48.664, 21.433], [48.877, 21.046],
+        [48.964, 20.613], [49.03, 19.17], [49.984, 0.315], [49.973, 0.219], [49.932, 0.131], [49.866, 0.061], [49.78, 0.016], [49.684, 0.0]
+       ],
+       "d": 60
+      },
+      "round": 0.3
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.206], [-16.629, 8.636], [-15.243, 8.119], [-13.857, 7.655], [-12.471, 7.24], [-11.086, 6.873], [-9.7, 6.553], [-8.314, 6.278],
+       [-6.929, 6.046], [-5.543, 5.858], [-4.157, 5.713], [-2.771, 5.609], [-1.386, 5.547], [0.0, 5.526], [1.386, 5.547], [2.771, 5.609], [4.157, 5.713], [5.543, 5.858],
+       [6.929, 6.046], [8.314, 6.278], [9.7, 6.553], [11.086, 6.873], [12.471, 7.24], [13.857, 7.655], [15.243, 8.119], [16.629, 8.636], [18.014, 9.206], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 0]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.236], [-16.629, 8.694], [-15.243, 8.204], [-13.857, 7.762], [-12.471, 7.368], [-11.086, 7.019], [-9.7, 6.715], [-8.314, 6.453],
+       [-6.929, 6.233], [-5.543, 6.055], [-4.157, 5.916], [-2.771, 5.818], [-1.386, 5.759], [0.0, 5.739], [1.386, 5.759], [2.771, 5.818], [4.157, 5.916], [5.543, 6.055],
+       [6.929, 6.233], [8.314, 6.453], [9.7, 6.715], [11.086, 7.019], [12.471, 7.368], [13.857, 7.762], [15.243, 8.204], [16.629, 8.694], [18.014, 9.236], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 0.9]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.267], [-16.629, 8.753], [-15.243, 8.288], [-13.857, 7.869], [-12.471, 7.496], [-11.086, 7.165], [-9.7, 6.877], [-8.314, 6.629],
+       [-6.929, 6.42], [-5.543, 6.251], [-4.157, 6.12], [-2.771, 6.027], [-1.386, 5.971], [0.0, 5.952], [1.386, 5.971], [2.771, 6.027], [4.157, 6.12], [5.543, 6.251],
+       [6.929, 6.42], [8.314, 6.629], [9.7, 6.877], [11.086, 7.165], [12.471, 7.496], [13.857, 7.869], [15.243, 8.288], [16.629, 8.753], [18.014, 9.267], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 1.8]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.298], [-16.629, 8.812], [-15.243, 8.372], [-13.857, 7.977], [-12.471, 7.623], [-11.086, 7.311], [-9.7, 7.039], [-8.314, 6.804],
+       [-6.929, 6.607], [-5.543, 6.447], [-4.157, 6.323], [-2.771, 6.235], [-1.386, 6.183], [0.0, 6.165], [1.386, 6.183], [2.771, 6.235], [4.157, 6.323], [5.543, 6.447],
+       [6.929, 6.607], [8.314, 6.804], [9.7, 7.039], [11.086, 7.311], [12.471, 7.623], [13.857, 7.977], [15.243, 8.372], [16.629, 8.812], [18.014, 9.298], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 2.7]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.328], [-16.629, 8.871], [-15.243, 8.457], [-13.857, 8.084], [-12.471, 7.751], [-11.086, 7.457], [-9.7, 7.2], [-8.314, 6.98],
+       [-6.929, 6.795], [-5.543, 6.644], [-4.157, 6.527], [-2.771, 6.444], [-1.386, 6.394], [0.0, 6.378], [1.386, 6.394], [2.771, 6.444], [4.157, 6.527], [5.543, 6.644],
+       [6.929, 6.795], [8.314, 6.98], [9.7, 7.2], [11.086, 7.457], [12.471, 7.751], [13.857, 8.084], [15.243, 8.457], [16.629, 8.871], [18.014, 9.328], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 3.6]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.359], [-16.629, 8.93], [-15.243, 8.541], [-13.857, 8.191], [-12.471, 7.879], [-11.086, 7.603], [-9.7, 7.362], [-8.314, 7.155],
+       [-6.929, 6.982], [-5.543, 6.84], [-4.157, 6.731], [-2.771, 6.653], [-1.386, 6.606], [0.0, 6.591], [1.386, 6.606], [2.771, 6.653], [4.157, 6.731], [5.543, 6.84],
+       [6.929, 6.982], [8.314, 7.155], [9.7, 7.362], [11.086, 7.603], [12.471, 7.879], [13.857, 8.191], [15.243, 8.541], [16.629, 8.93], [18.014, 9.359], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 4.5]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.39], [-16.629, 8.988], [-15.243, 8.625], [-13.857, 8.299], [-12.471, 8.007], [-11.086, 7.749], [-9.7, 7.524], [-8.314, 7.331],
+       [-6.929, 7.169], [-5.543, 7.036], [-4.157, 6.934], [-2.771, 6.862], [-1.386, 6.818], [0.0, 6.804], [1.386, 6.818], [2.771, 6.862], [4.157, 6.934], [5.543, 7.036],
+       [6.929, 7.169], [8.314, 7.331], [9.7, 7.524], [11.086, 7.749], [12.471, 8.007], [13.857, 8.299], [15.243, 8.625], [16.629, 8.988], [18.014, 9.39], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 5.4]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.42], [-16.629, 9.047], [-15.243, 8.709], [-13.857, 8.406], [-12.471, 8.135], [-11.086, 7.895], [-9.7, 7.686], [-8.314, 7.506],
+       [-6.929, 7.356], [-5.543, 7.233], [-4.157, 7.138], [-2.771, 7.07], [-1.386, 7.03], [0.0, 7.016], [1.386, 7.03], [2.771, 7.07], [4.157, 7.138], [5.543, 7.233],
+       [6.929, 7.356], [8.314, 7.506], [9.7, 7.686], [11.086, 7.895], [12.471, 8.135], [13.857, 8.406], [15.243, 8.709], [16.629, 9.047], [18.014, 9.42], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 6.3]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.451], [-16.629, 9.106], [-15.243, 8.794], [-13.857, 8.513], [-12.471, 8.263], [-11.086, 8.041], [-9.7, 7.848], [-8.314, 7.682],
+       [-6.929, 7.543], [-5.543, 7.429], [-4.157, 7.341], [-2.771, 7.279], [-1.386, 7.242], [0.0, 7.229], [1.386, 7.242], [2.771, 7.279], [4.157, 7.341], [5.543, 7.429],
+       [6.929, 7.543], [8.314, 7.682], [9.7, 7.848], [11.086, 8.041], [12.471, 8.263], [13.857, 8.513], [15.243, 8.794], [16.629, 9.106], [18.014, 9.451], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 7.2]
+     },
+     {
+      "xy": [[-19.4, 9.827], [-18.014, 9.48], [-16.629, 9.161], [-15.243, 8.873], [-13.857, 8.614], [-12.471, 8.383], [-11.7, 8.266], [-11.7, 3.0], [-19.4, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 8.1]
+     },
+     {
+      "xy": [[11.7, 8.266], [12.471, 8.383], [13.857, 8.614], [15.243, 8.873], [16.629, 9.161], [18.014, 9.48], [19.4, 9.827], [19.4, 3.0], [11.7, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 8.1]
+     },
+     {
+      "xy": [[-19.4, 9.827], [-18.014, 9.507], [-16.629, 9.214], [-15.243, 8.948], [-13.857, 8.71], [-12.471, 8.497], [-11.7, 8.389], [-11.7, 3.0], [-19.4, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 8.9]
+     },
+     {
+      "xy": [[11.7, 8.389], [12.471, 8.497], [13.857, 8.71], [15.243, 8.948], [16.629, 9.214], [18.014, 9.507], [19.4, 9.827], [19.4, 3.0], [11.7, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 8.9]
+     },
+     {
+      "xy": [[-19.4, 9.827], [-18.014, 9.534], [-16.629, 9.266], [-15.243, 9.023], [-13.857, 8.805], [-12.471, 8.611], [-11.7, 8.512], [-11.7, 3.0], [-19.4, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 9.7]
+     },
+     {
+      "xy": [[11.7, 8.512], [12.471, 8.611], [13.857, 8.805], [15.243, 9.023], [16.629, 9.266], [18.014, 9.534], [19.4, 9.827], [19.4, 3.0], [11.7, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 9.7]
+     },
+     {
+      "xy": [[-19.4, 9.827], [-18.014, 9.562], [-16.629, 9.318], [-15.243, 9.098], [-13.857, 8.901], [-12.471, 8.724], [-11.7, 8.635], [-11.7, 3.0], [-19.4, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 10.5]
+     },
+     {
+      "xy": [[11.7, 8.635], [12.471, 8.724], [13.857, 8.901], [15.243, 9.098], [16.629, 9.318], [18.014, 9.562], [19.4, 9.827], [19.4, 3.0], [11.7, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 10.5]
+     },
+     {
+      "xy": [[-19.4, 9.827], [-18.014, 9.589], [-16.629, 9.371], [-15.243, 9.173], [-13.857, 8.996], [-12.471, 8.838], [-11.7, 8.758], [-11.7, 3.0], [-19.4, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 11.3]
+     },
+     {
+      "xy": [[11.7, 8.758], [12.471, 8.838], [13.857, 8.996], [15.243, 9.173], [16.629, 9.371], [18.014, 9.589], [19.4, 9.827], [19.4, 3.0], [11.7, 3.0]],
+      "h": 0.8,
+      "at": [0, 0, 11.3]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.618], [-16.629, 9.426], [-15.243, 9.253], [-13.857, 9.097], [-12.471, 8.959], [-11.086, 8.836], [-9.7, 8.729], [-8.314, 8.638],
+       [-6.929, 8.561], [-5.543, 8.498], [-4.157, 8.45], [-2.771, 8.415], [-1.386, 8.395], [0.0, 8.388], [1.386, 8.395], [2.771, 8.415], [4.157, 8.45], [5.543, 8.498],
+       [6.929, 8.561], [8.314, 8.638], [9.7, 8.729], [11.086, 8.836], [12.471, 8.959], [13.857, 9.097], [15.243, 9.253], [16.629, 9.426], [18.014, 9.618], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 12.1]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.649], [-16.629, 9.485], [-15.243, 9.337], [-13.857, 9.205], [-12.471, 9.086], [-11.086, 8.982], [-9.7, 8.891], [-8.314, 8.813],
+       [-6.929, 8.748], [-5.543, 8.695], [-4.157, 8.653], [-2.771, 8.624], [-1.386, 8.607], [0.0, 8.601], [1.386, 8.607], [2.771, 8.624], [4.157, 8.653], [5.543, 8.695],
+       [6.929, 8.748], [8.314, 8.813], [9.7, 8.891], [11.086, 8.982], [12.471, 9.086], [13.857, 9.205], [15.243, 9.337], [16.629, 9.485], [18.014, 9.649], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 13.0]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.679], [-16.629, 9.544], [-15.243, 9.421], [-13.857, 9.312], [-12.471, 9.214], [-11.086, 9.128], [-9.7, 9.053], [-8.314, 8.989],
+       [-6.929, 8.935], [-5.543, 8.891], [-4.157, 8.857], [-2.771, 8.833], [-1.386, 8.819], [0.0, 8.814], [1.386, 8.819], [2.771, 8.833], [4.157, 8.857], [5.543, 8.891],
+       [6.929, 8.935], [8.314, 8.989], [9.7, 9.053], [11.086, 9.128], [12.471, 9.214], [13.857, 9.312], [15.243, 9.421], [16.629, 9.544], [18.014, 9.679], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 13.9]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.71], [-16.629, 9.603], [-15.243, 9.506], [-13.857, 9.419], [-12.471, 9.342], [-11.086, 9.274], [-9.7, 9.215], [-8.314, 9.164],
+       [-6.929, 9.122], [-5.543, 9.087], [-4.157, 9.061], [-2.771, 9.042], [-1.386, 9.03], [0.0, 9.027], [1.386, 9.03], [2.771, 9.042], [4.157, 9.061], [5.543, 9.087],
+       [6.929, 9.122], [8.314, 9.164], [9.7, 9.215], [11.086, 9.274], [12.471, 9.342], [13.857, 9.419], [15.243, 9.506], [16.629, 9.603], [18.014, 9.71], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 14.8]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.741], [-16.629, 9.661], [-15.243, 9.59], [-13.857, 9.526], [-12.471, 9.47], [-11.086, 9.42], [-9.7, 9.377], [-8.314, 9.34],
+       [-6.929, 9.309], [-5.543, 9.284], [-4.157, 9.264], [-2.771, 9.25], [-1.386, 9.242], [0.0, 9.239], [1.386, 9.242], [2.771, 9.25], [4.157, 9.264], [5.543, 9.284],
+       [6.929, 9.309], [8.314, 9.34], [9.7, 9.377], [11.086, 9.42], [12.471, 9.47], [13.857, 9.526], [15.243, 9.59], [16.629, 9.661], [18.014, 9.741], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 15.7]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.771], [-16.629, 9.72], [-15.243, 9.674], [-13.857, 9.634], [-12.471, 9.598], [-11.086, 9.566], [-9.7, 9.539], [-8.314, 9.515],
+       [-6.929, 9.496], [-5.543, 9.48], [-4.157, 9.468], [-2.771, 9.459], [-1.386, 9.454], [0.0, 9.452], [1.386, 9.454], [2.771, 9.459], [4.157, 9.468], [5.543, 9.48],
+       [6.929, 9.496], [8.314, 9.515], [9.7, 9.539], [11.086, 9.566], [12.471, 9.598], [13.857, 9.634], [15.243, 9.674], [16.629, 9.72], [18.014, 9.771], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 16.6]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.802], [-16.629, 9.779], [-15.243, 9.759], [-13.857, 9.741], [-12.471, 9.725], [-11.086, 9.712], [-9.7, 9.701], [-8.314, 9.691],
+       [-6.929, 9.683], [-5.543, 9.676], [-4.157, 9.671], [-2.771, 9.668], [-1.386, 9.666], [0.0, 9.665], [1.386, 9.666], [2.771, 9.668], [4.157, 9.671], [5.543, 9.676],
+       [6.929, 9.683], [8.314, 9.691], [9.7, 9.701], [11.086, 9.712], [12.471, 9.725], [13.857, 9.741], [15.243, 9.759], [16.629, 9.779], [18.014, 9.802], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 17.5]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.833], [-16.629, 9.838], [-15.243, 9.843], [-13.857, 9.848], [-12.471, 9.853], [-11.086, 9.858], [-9.7, 9.862], [-8.314, 9.866],
+       [-6.929, 9.87], [-5.543, 9.873], [-4.157, 9.875], [-2.771, 9.877], [-1.386, 9.878], [0.0, 9.878], [1.386, 9.878], [2.771, 9.877], [4.157, 9.875], [5.543, 9.873],
+       [6.929, 9.87], [8.314, 9.866], [9.7, 9.862], [11.086, 9.858], [12.471, 9.853], [13.857, 9.848], [15.243, 9.843], [16.629, 9.838], [18.014, 9.833], [19.4, 9.827],
+       [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 18.4]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.86], [-16.629, 9.89], [-15.243, 9.918], [-13.857, 9.944], [-12.471, 9.967], [-11.086, 9.988], [-9.7, 10.006], [-8.314, 10.022],
+       [-6.929, 10.036], [-5.543, 10.047], [-4.157, 10.056], [-2.771, 10.062], [-1.386, 10.066], [0.0, 10.067], [1.386, 10.066], [2.771, 10.062], [4.157, 10.056],
+       [5.543, 10.047], [6.929, 10.036], [8.314, 10.022], [9.7, 10.006], [11.086, 9.988], [12.471, 9.967], [13.857, 9.944], [15.243, 9.918], [16.629, 9.89], [18.014, 9.86],
+       [19.4, 9.827], [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 0.7,
+      "at": [0, 0, 19.3]
+     },
+     {
+      "xy": [
+       [-19.4, 9.827], [-18.014, 9.872], [-16.629, 9.913], [-15.243, 9.951], [-13.857, 9.985], [-12.471, 10.017], [-11.086, 10.045], [-9.7, 10.069], [-8.314, 10.091],
+       [-6.929, 10.109], [-5.543, 10.124], [-4.157, 10.135], [-2.771, 10.143], [-1.386, 10.148], [0.0, 10.15], [1.386, 10.148], [2.771, 10.143], [4.157, 10.135],
+       [5.543, 10.124], [6.929, 10.109], [8.314, 10.091], [9.7, 10.069], [11.086, 10.045], [12.471, 10.017], [13.857, 9.985], [15.243, 9.951], [16.629, 9.913],
+       [18.014, 9.872], [19.4, 9.827], [19.4, 3.0], [-19.4, 3.0]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 20.0]
+     },
+     {"box": [96, 2.0, 21.0], "at": [0, 2.9, 0.3], "colour": "#141515"}
+    ],
+    "c": "photo",
+    "src": "TOP+FRONT+FRONTD+UB",
+    "tol": 0.4,
+    "base": "bottom of the case; own y counts from y = 205",
+    "note": "the middle is built of thin layers only because the builder has no loft; the real scoop is one smooth surface that runs from the bow at z 20 to the 42 mm curve at the lower edge, between two upright edges"
+   },
+   "look": {"type": "panel"},
+   "material": "moulded plastic",
+   "colour": "#1d1d1f",
+   "finish": "satin black with a fine leather-like grain; thin rounded upper lip",
+   "detail": [
+    "A card sign is sunk into its left half: leave the zone blank.",
+    "The slot follows the curve of the scoop.",
+    "The same piece as on the KP3+: outline, scoop and slot agree on the drawings."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "with a card in the slot",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "C2",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_2.jpg",
+     "shows": "right half and scoop, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "bow and scoop from below",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "C4",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_4.jpg",
+     "shows": "from above",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "front view as a drawing",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": [
+    "Plate with a bowed front (radius 583 mm) and rounded upper corners.",
+    "Loft the scoop: at z 20 the bow itself, at the lower edge a 42 mm arc 4.7 mm deep.",
+    "Cut the 23.2 x 4 mm slot through the scoop."
+   ],
+   "unknown": ["inside, how it is held"],
+   "used_for": ["card_door"]
+  },
+  {
+   "id": "card_socket",
+   "name": "SD card socket behind the slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.8, "c": "est", "src": null, "tol": 1.0, "how": "usual socket for full size SD cards"},
+    "hgt": {"v": 3.2, "c": "est", "src": null, "tol": 0.5, "how": "usual socket"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "lies 8 mm behind the front face"}
+   },
+   "dims": {
+    "mouth_w": {"v": 24.4, "c": "est", "src": null, "tol": 0.4, "how": "an SD card is 24 mm wide"},
+    "mouth_h": {"v": 2.5, "c": "est", "src": null, "tol": 0.4, "how": "an SD card is 2.1 mm thick"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-13.9, -1.3], [-13.877, -1.415], [-13.812, -1.512], [-13.715, -1.577], [-13.6, -1.6], [13.6, -1.6], [13.715, -1.577], [13.812, -1.512], [13.877, -1.415],
+       [13.9, -1.3], [13.9, 1.3], [13.877, 1.415], [13.812, 1.512], [13.715, 1.577], [13.6, 1.6], [-13.6, 1.6], [-13.715, 1.577], [-13.812, 1.512], [-13.877, 1.415],
+       [-13.9, 1.3]
+      ],
+      "holes": [
+       [
+        [-12.2, -1.0], [-12.185, -1.077], [-12.141, -1.141], [-12.077, -1.185], [-12.0, -1.2], [12.0, -1.2], [12.077, -1.185], [12.141, -1.141], [12.185, -1.077],
+        [12.2, -1.0], [12.2, 1.0], [12.185, 1.077], [12.141, 1.141], [12.077, 1.185], [12.0, 1.2], [-12.0, 1.2], [-12.077, 1.185], [-12.141, 1.141], [-12.185, 1.077],
+        [-12.2, 1.0]
+       ]
+      ],
+      "h": 28.0,
+      "at": [0, 0, -28.0],
+      "colour": "#b9b9b6",
+      "metal": true
+     },
+     {"box": [27.0, 3.0, 0.3], "at": [0, 0, -20.0], "colour": "#050505"}
+    ],
+    "c": "est",
+    "src": "FRONT",
+    "tol": 1.5,
+    "base": "its front edge, 8 mm behind the wall"
+   },
+   "look": {"type": "socket", "style": "sd_card"},
+   "material": "sheet steel cover, black plastic",
+   "colour": "#b9b9b6",
+   "finish": "bright metal in the dark",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "bright contacts seen through the slot",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "a card in the slot",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": ["Flat metal box right behind the slot."],
+   "unknown": ["exact model"],
+   "standard_part": "sd-card",
+   "used_for": ["front.card"]
+  },
+  {
+   "id": "rca_r",
+   "name": "RCA socket, red (right)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "drw", "src": "REARD", "tol": 0.12, "how": "barrel"},
+    "protrude": {"v": 3.5, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "wall to the end of the barrel"}
+   },
+   "dims": {
+    "ring_inner_dia": {"v": 6.3, "c": "drw", "src": "REARD", "tol": 0.12, "how": "rim of the barrel"},
+    "bore": {"v": 3.5, "c": "drw", "src": "REARD", "tol": 0.12, "how": "hole for the pin"},
+    "base_dia": {"v": 10.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "dark base in the wall"},
+    "hole_dia": {"v": 11.2, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "spacing": {"v": 14.0, "c": "drw", "src": "REARD", "tol": 0.1, "how": "L to R; the pairs stand 28.7 mm apart (L to L)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [10.0, 0.3], "at": [0, 0, -1.6], "colour": "#141414"},
+     {"rz": [[3.15, -1.5], [4.15, -1.5], [4.15, 3.2], [3.9, 3.5], [3.3, 3.5], [3.15, 3.35], [3.15, -1.5]], "colour": "#c1a062", "metal": true},
+     {"rz": [[1.75, -1.0], [3.2, -1.0], [3.2, 2.75], [2.4, 2.75], [1.75, 2.3], [1.75, -1.0]], "colour": "#b4243a"},
+     {"cyl": [3.6, 0.1], "at": [0, 0, -1.0], "colour": "#1a1510"}
+    ],
+    "c": "photo",
+    "src": "REAR+TOP+REARD+C6",
+    "tol": 0.3,
+    "base": "the rear wall at the middle of the socket"
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold plated barrel, red plastic inside",
+   "colour": "#c1a062",
+   "finish": "polished gold, red insert set back 0.7 mm",
+   "detail": ["The dark opening round the barrel has a small notch at the top."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "from close by, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "circles of the rear view",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "how far it sticks out",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": ["Gold tube dia 8.3 with a rounded rim.", "Coloured insert with a 3.5 mm hole.", "Dark gap to the 11.2 mm opening."],
+   "unknown": ["contacts inside"],
+   "standard_part": "rca-panel",
+   "used_for": ["rear.out_r", "rear.in_r"]
+  },
+  {
+   "id": "rca_l",
+   "name": "RCA socket, white (left)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "drw", "src": "REARD", "tol": 0.12, "how": "barrel"},
+    "protrude": {"v": 3.5, "c": "photo", "src": "TOP+TOPD", "tol": 0.4, "how": "wall to the end of the barrel"}
+   },
+   "dims": {
+    "ring_inner_dia": {"v": 6.3, "c": "drw", "src": "REARD", "tol": 0.12, "how": "rim of the barrel"},
+    "bore": {"v": 3.5, "c": "drw", "src": "REARD", "tol": 0.12, "how": "hole for the pin"},
+    "base_dia": {"v": 10.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "dark base in the wall"},
+    "hole_dia": {"v": 11.2, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "spacing": {"v": 14.0, "c": "drw", "src": "REARD", "tol": 0.1, "how": "L to R; the pairs stand 28.7 mm apart (L to L)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [10.0, 0.3], "at": [0, 0, -1.6], "colour": "#141414"},
+     {"rz": [[3.15, -1.5], [4.15, -1.5], [4.15, 3.2], [3.9, 3.5], [3.3, 3.5], [3.15, 3.35], [3.15, -1.5]], "colour": "#c1a062", "metal": true},
+     {"rz": [[1.75, -1.0], [3.2, -1.0], [3.2, 2.75], [2.4, 2.75], [1.75, 2.3], [1.75, -1.0]], "colour": "#ecebea"},
+     {"cyl": [3.6, 0.1], "at": [0, 0, -1.0], "colour": "#1a1510"}
+    ],
+    "c": "photo",
+    "src": "REAR+TOP+REARD+C6",
+    "tol": 0.3,
+    "base": "the rear wall at the middle of the socket"
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold plated barrel, white plastic inside",
+   "colour": "#c1a062",
+   "finish": "polished gold, white insert set back 0.7 mm",
+   "detail": ["The dark opening round the barrel has a small notch at the top."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "from close by, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "circles of the rear view",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "how far it sticks out",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    }
+   ],
+   "build": ["Gold tube dia 8.3 with a rounded rim.", "Coloured insert with a 3.5 mm hole.", "Dark gap to the 11.2 mm opening."],
+   "unknown": ["contacts inside"],
+   "standard_part": "rca-panel",
+   "used_for": ["rear.out_l", "rear.in_l"]
+  },
+  {
+   "id": "din",
+   "name": "MIDI socket, 5 pin DIN, all black",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "black round face"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.6, "how": "its face lies about 2 mm inside the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 18.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "round opening in the wall with a small bevel"},
+    "collar_dia": {"v": 14.01, "c": "drw", "src": "REARD", "tol": 0.12, "how": "raised collar round the insert"},
+    "insert_dia": {"v": 11.8, "c": "drw", "src": "REARD", "tol": 0.12, "how": "black insert, set back"},
+    "face_below_wall": {"v": 2.2, "c": "photo", "src": "C6", "tol": 0.7, "how": "white wall edge visible below the face on a real unit; judged against the 18 mm hole"},
+    "pin_circle": {"v": 7.5, "c": "est", "src": null, "tol": 0.3, "how": "DIN 41524"},
+    "notch": {
+     "w": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "at the top, for the plug"},
+     "d": {"v": 2.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "at the top"}
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[5.9, -8.0], [8.8, -8.0], [8.8, -2.5], [8.6, -2.3], [7.0, -2.3], [7.0, -2.0], [6.7, -1.8], [5.9, -1.8], [5.9, -8.0]]},
+     {"cyl": [11.8, 1.5], "at": [0, 0, -6.4], "colour": "#161617"},
+     {"box": [3.4, 2.8, 3.0], "at": [0, -5.6, -4.7], "colour": "#050505"},
+     {"cyl": [1.5, 0.05], "at": [-3.75, 0.0, -4.9], "colour": "#8d8f90"},
+     {"cyl": [1.5, 0.05], "at": [-2.652, 2.652, -4.9], "colour": "#8d8f90"},
+     {"cyl": [1.5, 0.05], "at": [0.0, 3.75, -4.9], "colour": "#8d8f90"},
+     {"cyl": [1.5, 0.05], "at": [2.652, 2.652, -4.9], "colour": "#8d8f90"},
+     {"cyl": [1.5, 0.05], "at": [3.75, 0.0, -4.9], "colour": "#8d8f90"},
+     {"box": [0.8, 1.7, 0.05], "at": [-4.875, 0.0, -4.9], "turn": 90, "colour": "#030303"},
+     {"box": [0.8, 1.7, 0.05], "at": [-3.448, 3.448, -4.9], "turn": 45, "colour": "#030303"},
+     {"box": [0.8, 1.7, 0.05], "at": [0.0, 4.875, -4.9], "turn": 0, "colour": "#030303"},
+     {"box": [0.8, 1.7, 0.05], "at": [3.448, 3.448, -4.9], "turn": -45, "colour": "#030303"},
+     {"box": [0.8, 1.7, 0.05], "at": [4.875, 0.0, -4.9], "turn": -90, "colour": "#030303"}
+    ],
+    "c": "photo",
+    "src": "REAR+REARD+C6",
+    "tol": 0.6,
+    "base": "the rear wall at the middle of the socket"
+   },
+   "look": {"type": "socket", "style": "din"},
+   "material": "black plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black; bright contacts deep in the five holes",
+   "detail": [
+    "All black: the KP3+ has a bright metal ring here.",
+    "Every pin hole has a slot that points outward.",
+    "Below the face a narrow bright metal lug shows on a real unit."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "both sockets straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "both from close by, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "circles and insert",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": [
+    "Black round face 2.2 mm inside the 18 mm opening.",
+    "Raised collar 14.0 mm, insert 11.8 mm set back 3 mm with five holes on a half circle.",
+    "Notch 3.4 mm wide at the top."
+   ],
+   "unknown": ["depth of face and insert within 0.7 mm"],
+   "standard_part": "din-5-180",
+   "used_for": ["rear.midi_out", "rear.midi_in"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB socket type B",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.05, "c": "drw", "src": "REARD", "tol": 0.12, "how": "metal shell"},
+    "hgt": {"v": 11.19, "c": "drw", "src": "REARD", "tol": 0.12, "how": "metal shell"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "its frame lies about 0.8 mm inside the wall"}
+   },
+   "dims": {
+    "mouth_w": {"v": 8.45, "c": "drw", "src": "REARD", "tol": 0.2, "how": "opening in the shell"},
+    "mouth_h": {"v": 7.8, "c": "drw", "src": "REARD", "tol": 0.2, "how": "opening in the shell"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "REARD", "tol": 0.3, "how": "contact block"},
+    "tongue_h": {"v": 3.2, "c": "drw", "src": "REARD", "tol": 0.3, "how": "contact block"},
+    "hole_w": {"v": 13.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "hole_h": {"v": 12.5, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-6.02, 5.59], [-6.02, -5.59], [6.02, -5.59], [6.02, 5.59]],
+      "holes": [
+       [
+        [-3.9, 3.85], [-4.112, 3.762], [-4.2, 3.55], [-4.2, -2.176], [-4.177, -2.291], [-4.112, -2.388], [-2.738, -3.762], [-2.641, -3.827], [-2.526, -3.85], [2.526, -3.85],
+        [2.641, -3.827], [2.738, -3.762], [4.112, -2.388], [4.177, -2.291], [4.2, -2.176], [4.2, 3.55], [4.112, 3.762], [3.9, 3.85]
+       ]
+      ],
+      "h": 0.6,
+      "at": [0, 0, -1.4],
+      "colour": "#c6c4bf",
+      "metal": true
+     },
+     {"xy": [[-6.02, 5.59], [-6.02, -5.59], [6.02, -5.59], [6.02, 5.59]], "h": 0.3, "at": [0, 0, -8.0], "colour": "#060606"},
+     {
+      "xy": [[-6.02, 5.59], [-6.02, -5.59], [6.02, -5.59], [6.02, 5.59]],
+      "holes": [
+       [
+        [-3.9, 3.85], [-4.112, 3.762], [-4.2, 3.55], [-4.2, -2.176], [-4.177, -2.291], [-4.112, -2.388], [-2.738, -3.762], [-2.641, -3.827], [-2.526, -3.85], [2.526, -3.85],
+        [2.641, -3.827], [2.738, -3.762], [4.112, -2.388], [4.177, -2.291], [4.2, -2.176], [4.2, 3.55], [4.112, 3.762], [3.9, 3.85]
+       ]
+      ],
+      "h": 6.4,
+      "at": [0, 0, -7.8],
+      "colour": "#0d0d0e"
+     },
+     {"box": [5.6, 3.2, 5.5], "r": 0.2, "at": [0, -0.1, -7.7], "colour": "#2a2a2c"}
+    ],
+    "c": "photo",
+    "src": "REAR+REARD+C6",
+    "tol": 0.4,
+    "base": "the rear wall at the middle of the socket"
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "tinned steel shell, black insert",
+   "colour": "#c6c4bf",
+   "finish": "flat bright metal frame round a black mouth with cut upper corners",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "from close by, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "outlines of the rear view",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": ["Metal plate 12 x 11.2 mm with the B shaped mouth, 0.8 mm inside the wall.", "Contact block set back in the dark."],
+   "unknown": ["depth of the contact block"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC 9 V socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "REARD", "tol": 0.2, "how": "nose"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "about flush with the wall"}
+   },
+   "dims": {
+    "mouth_dia": {"v": 5.91, "c": "drw", "src": "REARD", "tol": 0.2, "how": "mouth"},
+    "pin_dia": {"v": 1.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "pin"},
+    "hole_dia": {"v": 9.51, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[2.95, -7.0], [4.6, -7.0], [4.6, -1.2], [4.0, -1.2], [4.0, -0.3], [3.8, -0.1], [3.2, -0.1], [2.95, -0.3], [2.95, -7.0]]},
+     {"cyl": [6.0, 0.3], "at": [0, 0, -7.0], "colour": "#050505"},
+     {"rz": [[0, -7.0], [0.8, -7.0], [0.8, -1.8], [0.5, -1.4], [0, -1.4]], "colour": "#cfcac0", "metal": true}
+    ],
+    "c": "photo",
+    "src": "REAR+REARD",
+    "tol": 0.4,
+    "base": "the rear wall at the middle of the socket"
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#17171a",
+   "finish": "satin black",
+   "detail": ["Centre pin is positive (sign above the socket)."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "with the plug in",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "circles of the rear view",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": ["Round black nose in a 9.5 mm opening, pin in the middle."],
+   "unknown": ["plug size (inner and outer diameter) is not stated"],
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "CONNECTION switch, DIRECT or SEND",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "knob"},
+    "hgt": {"v": 3.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "knob"},
+    "h": {"v": 1.9, "c": "photo", "src": "TOP+C6", "tol": 0.4, "how": "knob before the wall"}
+   },
+   "dims": {
+    "hole_w": {"v": 6.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "hole_h": {"v": 4.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "travel": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "opening less knob, a little play"},
+    "ribs": {"v": 4.0, "c": "photo", "src": "C6+REAR", "tol": 1, "how": "upright ribs on the knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [2.9, 2.9, 4.0], "r": 0.2, "at": [0, 0, -2.4]},
+     {"box": [0.4, 2.9, 0.4], "at": [-1.2, 0, 1.5]},
+     {"box": [0.4, 2.9, 0.4], "at": [-0.4, 0, 1.5]},
+     {"box": [0.4, 2.9, 0.4], "at": [0.4, 0, 1.5]},
+     {"box": [0.4, 2.9, 0.4], "at": [1.2, 0, 1.5]},
+     {"box": [7.0, 5.0, 0.4], "at": [1.06, 0, -3.4], "colour": "#55575a", "metal": true}
+    ],
+    "c": "photo",
+    "src": "REAR+REARD+C6",
+    "tol": 0.3,
+    "base": "the rear wall at the middle of the knob"
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "position": 0},
+   "material": "black plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin; bright metal shows beside it",
+   "motion": {"kind": "slide", "axis": "x", "positions": 2, "note": "shown at DIRECT, as drawn"},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "from close by, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "opening and knob",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": ["Ribbed knob 3 x 3 mm in a 6 x 4 mm opening."],
+   "unknown": ["travel"],
+   "used_for": ["rear.connection"]
+  },
+  {
+   "id": "power",
+   "name": "Power switch cap",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.31, "c": "drw", "src": "REARD", "tol": 0.12, "how": "cap"},
+    "hgt": {"v": 7.0, "c": "drw", "src": "REARD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 5.8, "c": "photo", "src": "TOP+TOPD", "tol": 0.5, "how": "front face before the wall, shown off (out)"}
+   },
+   "dims": {
+    "hole_w": {"v": 13.91, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "hole_h": {"v": 8.6, "c": "drw", "src": "REARD", "tol": 0.12, "how": "opening in the wall"},
+    "edge_r": {"v": 0.3, "c": "drw", "src": "REARD", "tol": 0.1, "how": "edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -6.0], [0, 5.5], [0.3, 5.8]], "w": 12.31, "d": 7.0, "r": 0.4}, {"box": [15.0, 9.6, 0.4], "at": [0, 0, -6.4], "colour": "#060606"}],
+    "c": "photo",
+    "src": "REAR+REARD+TOP",
+    "tol": 0.4,
+    "base": "the rear wall at the middle of the cap"
+   },
+   "look": {"type": "switch", "style": "push", "cap_color": "#1e1e1f"},
+   "material": "plastic",
+   "colour": "#1e1e1f",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "push switch, held for a moment to switch off"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "straight on",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "from close by, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.musik-produktiv.com/media/c8/df/a0/1768808930/korg-kaoss-pad-v.webp?ts=1768808930",
+     "shows": "how far it sticks out",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "press to switch on, hold to switch off"}
+   ],
+   "build": ["Block 12.3 x 7 mm, edges 0.3 mm, 0.8 mm dark gap to the opening."],
+   "unknown": ["travel"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Silver screw in the rear wall: two between the RCA sockets, one for ground",
+   "kind": "screw",
+   "count": 3,
+   "size": {
+    "dia": {"v": 6.19, "c": "drw", "src": "REARD", "tol": 0.35, "how": "head; 5.9 on the picture"},
+    "h": {"v": 1.7, "c": "photo", "src": "C6+TOP", "tol": 0.4, "how": "head before the wall"}
+   },
+   "dims": {
+    "cross_len": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "cross recess"},
+    "cross_w": {"v": 0.85, "c": "photo", "src": "REAR", "tol": 0.2, "how": "cross recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.59], [2.64, 1.22], [1.65, 1.61], [0, 1.7]]},
+     {"box": [3.45, 0.85, 2.0], "at": [0, 0, 0.59], "cut": true},
+     {"box": [0.85, 3.45, 2.0], "at": [0, 0, 0.59], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR+C6",
+    "tol": 0.3,
+    "base": "the wall under the head"
+   },
+   "look": {"type": "other"},
+   "material": "nickel plated steel",
+   "colour": "#cfccc6",
+   "finish": "bright metal",
+   "detail": ["All three are silver; the upper two are black on the KP3+."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.musik-produktiv.com/media/93/f7/e5/1768808925/korg-kaoss-pad-v-02.webp?ts=1768808925",
+     "shows": "all three",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "both upper ones, real unit",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {
+     "source": "REARD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_rear.svg",
+     "shows": "places",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    }
+   ],
+   "build": ["Low round head with a cross recess, bright."],
+   "used_for": ["screw_line_out", "screw_line_in", "screw_ground"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate, bare metal, with a round dish for the MIC/GUITAR switch",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 203.9, "c": "photo", "src": "UB", "tol": 0.8, "how": "corner to corner"},
+    "d": {"v": 206.4, "c": "photo", "src": "UB", "tol": 0.8, "how": "rear to front edge"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "usual sheet of such a plate"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.5, "c": "photo", "src": "UB", "tol": 0.7, "how": "corners"},
+    "gap": {"v": 0.9, "c": "photo", "src": "UB", "tol": 0.5, "how": "dark gap to the case all round"},
+    "dish": {
+     "outer_dia": {"v": 17.3, "c": "photo", "src": "UB", "tol": 1.0, "how": "upper edge of its rounded wall; 15.1 drawn"},
+     "inner_dia": {"v": 12.7, "c": "photo", "src": "UB", "tol": 0.6, "how": "flat floor; 11.9 drawn"},
+     "depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "judged by its shadow"},
+     "slot_w": {"v": 3.8, "c": "photo", "src": "UB", "tol": 0.4, "how": "opening for the switch, left to right"},
+     "slot_d": {"v": 6.0, "c": "photo", "src": "UB", "tol": 0.4, "how": "opening for the switch, rear to front"},
+     "x": {"v": 159.3, "c": "photo", "src": "UB", "tol": 0.5, "how": "middle"},
+     "y": {"v": 176.45, "c": "photo", "src": "UB", "tol": 0.5, "how": "middle"}
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-101.95, -100.705], [-101.828, -101.478], [-101.473, -102.174], [-100.919, -102.728], [-100.223, -103.083], [-99.45, -103.205], [99.45, -103.205],
+       [100.223, -103.083], [100.919, -102.728], [101.473, -102.174], [101.828, -101.478], [101.95, -100.705], [101.95, 100.705], [101.828, 101.478], [101.473, 102.174],
+       [100.919, 102.728], [100.223, 103.083], [99.45, 103.205], [13.39, 103.205], [9.89, 102.825], [6.39, 102.525], [2.39, 102.325], [-1.61, 102.325], [-5.61, 102.525],
+       [-9.11, 102.825], [-12.61, 103.205], [-99.45, 103.205], [-100.223, 103.083], [-100.919, 102.728], [-101.473, 102.174], [-101.828, 101.478], [-101.95, 100.705]
+      ],
+      "holes": [
+       [
+        [63.34, 70.025], [63.234, 71.378], [62.917, 72.698], [62.397, 73.952], [61.688, 75.109], [60.806, 76.141], [59.774, 77.023], [58.617, 77.732], [57.363, 78.252],
+        [56.043, 78.569], [54.69, 78.675], [53.337, 78.569], [52.017, 78.252], [50.763, 77.732], [49.606, 77.023], [48.574, 76.141], [47.692, 75.109], [46.983, 73.952],
+        [46.463, 72.698], [46.146, 71.378], [46.04, 70.025], [46.146, 68.672], [46.463, 67.352], [46.983, 66.098], [47.692, 64.941], [48.574, 63.909], [49.606, 63.027],
+        [50.763, 62.318], [52.017, 61.798], [53.337, 61.481], [54.69, 61.375], [56.043, 61.481], [57.363, 61.798], [58.617, 62.318], [59.774, 63.027], [60.806, 63.909],
+        [61.688, 64.941], [62.397, 66.098], [62.917, 67.352], [63.234, 68.672]
+       ]
+      ],
+      "h": 1.0
+     },
+     {"rz": [[8.7, 0], [8.0, 0.35], [6.75, 1.65], [6.35, 2.0], [6.35, 3.0], [6.9, 2.9], [8.7, 1.0], [8.7, 0]], "at": [54.69, 70.025, 0]},
+     {
+      "xy": [
+       [6.4, 0.0], [6.321, 1.001], [6.087, 1.978], [5.702, 2.906], [5.178, 3.762], [4.525, 4.525], [3.762, 5.178], [2.906, 5.702], [1.978, 6.087], [1.001, 6.321], [0.0, 6.4],
+       [-1.001, 6.321], [-1.978, 6.087], [-2.906, 5.702], [-3.762, 5.178], [-4.525, 4.525], [-5.178, 3.762], [-5.702, 2.906], [-6.087, 1.978], [-6.321, 1.001], [-6.4, 0.0],
+       [-6.321, -1.001], [-6.087, -1.978], [-5.702, -2.906], [-5.178, -3.762], [-4.525, -4.525], [-3.762, -5.178], [-2.906, -5.702], [-1.978, -6.087], [-1.001, -6.321],
+       [-0.0, -6.4], [1.001, -6.321], [1.978, -6.087], [2.906, -5.702], [3.762, -5.178], [4.525, -4.525], [5.178, -3.762], [5.702, -2.906], [6.087, -1.978], [6.321, -1.001]
+      ],
+      "holes": [
+       [
+        [-1.9, -2.6], [-1.87, -2.753], [-1.783, -2.883], [-1.653, -2.97], [-1.5, -3.0], [1.5, -3.0], [1.653, -2.97], [1.783, -2.883], [1.87, -2.753], [1.9, -2.6], [1.9, 2.6],
+        [1.87, 2.753], [1.783, 2.883], [1.653, 2.97], [1.5, 3.0], [-1.5, 3.0], [-1.653, 2.97], [-1.783, 2.883], [-1.87, 2.753], [-1.9, 2.6]
+       ]
+      ],
+      "h": 1.0,
+      "at": [54.69, 70.025, 2.0]
+     }
+    ],
+    "c": "photo",
+    "src": "UB",
+    "tol": 0.6,
+    "base": "lower edge of the case, flush"
+   },
+   "look": {"type": "other"},
+   "material": "zinc plated or galvanised steel sheet (est)",
+   "colour": "#bcc2ca",
+   "finish": "bare, light blue-grey metal, very fine even grain",
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "straight from below",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "the dish with its switch, drawn beside the front view",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "what the switch does"}
+   ],
+   "build": [
+    "Flat plate flush with the edge of the case.",
+    "Press a round dish 2 mm deep at x 159.3, y 176.5 with a 3.8 x 6 mm slot in its floor.",
+    "Four corner screws, four feet, one pressed lug, one label."
+   ],
+   "unknown": ["sheet thickness", "depth of the dish"],
+   "used_for": ["bottom_plate"]
+  },
+  {
+   "id": "input_switch",
+   "name": "MIC/GUITAR switch in the dish of the underside",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.4, "c": "photo", "src": "UB", "tol": 0.5, "how": "body seen in the slot"},
+    "d": {"v": 9.0, "c": "est", "src": null, "tol": 2.0, "how": "body behind the slot"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "body"}
+   },
+   "dims": {"knob_w": {"v": 1.9, "c": "photo", "src": "UB", "tol": 0.5, "how": "light knob"}, "knob_d": {"v": 1.7, "c": "photo", "src": "UB", "tol": 0.5, "how": "light knob"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [5.5, 9.0, 1.0], "colour": "#4a3a33"},
+     {"box": [1.9, 1.7, 0.9], "at": [0, 0.3, 1.0], "colour": "#e2ded2"},
+     {"box": [1.7, 1.2, 0.3], "at": [0, -1.7, 1.0], "colour": "#8b8d90", "metal": true}
+    ],
+    "c": "photo",
+    "src": "UB",
+    "tol": 0.6,
+    "base": "the upper face of the dish floor"
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "position": 0},
+   "material": "brown plastic body, cream knob, metal",
+   "colour": "#4a3a33",
+   "finish": "satin",
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "positions": 2,
+    "note": "toward the rear GUITAR (high impedance), toward the front MIC, as the signs on the label show; the photo shows it in the middle of the slot"
+   },
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "seen through the slot",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "drawn from below",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "(Guitar)/(Microphone) switch on the bottom"}
+   ],
+   "build": ["Small slide switch behind the slot; moved with a pen."],
+   "unknown": ["model, exact place of the knob in both positions"],
+   "used_for": ["input_switch"]
+  },
+  {
+   "id": "foot",
+   "name": "Round rubber foot with a hole",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 22.6, "c": "photo", "src": "UB", "tol": 0.5, "how": "22.0 drawn"}, "h": {"v": 2.5, "c": "drw", "src": "FRONTD", "tol": 0.1, "how": "under the case"}},
+   "dims": {"hole_dia": {"v": 2.9, "c": "photo", "src": "UB", "tol": 0.5, "how": "hole in the middle"}, "edge_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "edge"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[1.45, 0], [10.9, 0], [11.3, 0.4], [11.3, 2.5], [1.45, 2.5], [1.45, 0]]}],
+    "c": "photo",
+    "src": "UB+FRONTD",
+    "tol": 0.3,
+    "base": "the desk"
+   },
+   "look": {"type": "foot"},
+   "material": "black foam rubber, glued on (est)",
+   "colour": "#1c1c1e",
+   "finish": "matt, smooth",
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://www.korg.com/download/global/html_manual/kpv/us/images/names_front.svg",
+     "shows": "height and place",
+     "found_on": "https://www.korg.com/download/global/html_manual/kpv/us/index.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "seen under the case",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    }
+   ],
+   "build": ["Disc 22.6 x 2.5 mm with a 2.9 mm hole."],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "screw_bottom",
+   "name": "Corner screw of the bottom plate, silver",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "UB", "tol": 0.3, "how": "head; 6.2 drawn"},
+    "h": {"v": 1.7, "c": "drw", "src": "FRONTD", "tol": 0.3, "how": "pan head, lower than the feet"}
+   },
+   "dims": {
+    "cross_len": {"v": 3.2, "c": "photo", "src": "UB", "tol": 0.5, "how": "cross recess"},
+    "cross_w": {"v": 0.8, "c": "photo", "src": "UB", "tol": 0.3, "how": "cross recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.59], [2.64, 1.22], [1.65, 1.61], [0, 1.7]]},
+     {"box": [3.45, 0.85, 2.0], "at": [0, 0, 0.59], "cut": true},
+     {"box": [0.85, 3.45, 2.0], "at": [0, 0, 0.59], "cut": true}
+    ],
+    "c": "photo",
+    "src": "UB",
+    "tol": 0.3,
+    "base": "the bottom plate"
+   },
+   "look": {"type": "other"},
+   "material": "nickel plated steel",
+   "colour": "#cbc9c4",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "all four from below",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.musik-produktiv.com/media/6b/9d/e4/1768808920/korg-kaoss-pad-v-01.webp?ts=1768808920",
+     "shows": "seen under the corners",
+     "found_on": "https://www.musik-produktiv.com/products/korg-kaoss-pad-v/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "used_for": ["screw_bottom_rear_left", "screw_bottom_rear_right", "screw_bottom_front_left", "screw_bottom_front_right"]
+  },
+  {
+   "id": "lug",
+   "name": "Pressed lug at the rear of the bottom plate",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 2.6, "c": "photo", "src": "UB", "tol": 0.5, "how": "outside"},
+    "d": {"v": 7.0, "c": "photo", "src": "UB", "tol": 0.8, "how": "outside"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "pressed out of the sheet, open on both long sides"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"pts": [[-3.5, 0], [-2.4, 1.0], [2.4, 1.0], [3.5, 0], [2.6, 0], [2.1, 0.45], [-2.1, 0.45], [-2.6, 0]], "d": 2.6, "turn": 90}],
+    "c": "photo",
+    "src": "UB",
+    "tol": 0.5,
+    "base": "the bottom plate"
+   },
+   "look": {"type": "other"},
+   "material": "the sheet of the bottom plate",
+   "colour": "#aeb6bc",
+   "finish": "bare metal",
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "at the rear edge, in the middle",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {"source": "SPEC", "url": "https://www.korg.com/us/products/dj/kaoss_pad_kpv/specifications.php", "shows": "not mentioned in the text"}
+   ],
+   "build": ["Small bridge pressed out of the plate."],
+   "unknown": ["height, purpose"],
+   "used_for": ["lug"]
+  },
+  {
+   "id": "type_label",
+   "name": "Type label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 81.9, "c": "photo", "src": "UB", "tol": 0.6, "how": "sticker"},
+    "d": {"v": 21.3, "c": "photo", "src": "UB", "tol": 0.4, "how": "sticker"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.5, "c": "photo", "src": "UB", "tol": 0.5, "how": "corners"},
+    "switch_field_w": {"v": 5.95, "c": "photo", "src": "UB", "tol": 0.4, "how": "grey field at its left end with the signs for the switch"},
+    "serial_field": {"w": {"v": 21.9, "c": "photo", "src": "UB", "tol": 0.5, "how": "grey field"}, "d": {"v": 5.6, "c": "photo", "src": "UB", "tol": 0.4, "how": "grey field"}}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-40.95, -9.15], [-40.836, -9.724], [-40.511, -10.211], [-40.024, -10.536], [-39.45, -10.65], [39.45, -10.65], [40.024, -10.536], [40.511, -10.211], [40.836, -9.724],
+       [40.95, -9.15], [40.95, 9.15], [40.836, 9.724], [40.511, 10.211], [40.024, 10.536], [39.45, 10.65], [-39.45, 10.65], [-40.024, 10.536], [-40.511, 10.211],
+       [-40.836, 9.724], [-40.95, 9.15]
+      ],
+      "h": 0.1
+     },
+     {"xy": [[-40.95, -9.2], [-39.5, -10.65], [-35.0, -10.65], [-35.0, 10.65], [-39.5, 10.65], [-40.95, 9.2]], "h": 0.02, "at": [0, 0, 0.1], "colour": "#c9c1c0"},
+     {"box": [21.9, 5.6, 0.02], "at": [30.0, -7.85, 0.1], "colour": "#c9c1c0"}
+    ],
+    "c": "photo",
+    "src": "UB",
+    "tol": 0.5,
+    "base": "the bottom plate; x to the right as seen from below with the front edge down"
+   },
+   "look": {"type": "label"},
+   "material": "printed plastic film",
+   "colour": "#1c1c22",
+   "finish": "satin black, silver-grey fields and print",
+   "printed": {
+    "where": "on the label, read with the front edge of the unit down",
+    "colour": "#cfc8c7",
+    "lines": [
+     "grey field on the left, black signs from top to bottom: guitar, two corner lines toward the switch, microphone",
+     "MODEL: KPV",
+     "AC ADAPTER DC9V (centre positive sign)  Use only the AC ADAPTER that is included with this product.",
+     "FCC part 15 note in three lines",
+     "CAN ICES-003 B / NMB-003 B",
+     "MADE IN CHINA",
+     "DESIGNED AND ENGINEERED BY KORG INC., JAPAN"
+    ],
+    "leave_blank": [
+     "maker logo in the upper left corner",
+     "approval marks (UKCA, CE, bin, RCM, 10 in a ring) in the upper middle",
+     "serial number in the grey field, upper right corner"
+    ]
+   },
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/21_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "all words",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {"source": "MAN", "url": "https://www.korg.com/download/global/html_manual/kpv/us/index.html", "shows": "signs for guitar and microphone"}
+   ],
+   "build": ["Black sticker with rounded corners, grey field left and upper right."],
+   "unknown": ["stuck on by hand: its place may differ by some mm on another unit"],
+   "used_for": ["type_label"]
+  },
+  {
+   "id": "adapter",
+   "name": "AC adapter, 9 V DC, with cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 46.0, "c": "est", "src": null, "tol": 8, "how": "no size is stated; judged beside the unit"},
+    "d": {"v": 76.0, "c": "est", "src": null, "tol": 12, "how": "no size is stated"},
+    "h": {"v": 32.0, "c": "est", "src": null, "tol": 8, "how": "no size is stated"}
+   },
+   "dims": {"plug_dia": {"v": 9.3, "c": "photo", "src": "C6", "tol": 1.0, "how": "black plug with its long bend relief against the 9.5 mm opening"}},
+   "profile": {"kind": "solids", "solids": [{"inset": [[2.0, 0], [0, 3], [0, 28], [2.0, 32]], "w": 46, "d": 76, "r": 5}], "c": "est", "src": "B05", "tol": 12, "base": "the desk"},
+   "look": {"type": "other"},
+   "material": "black plastic",
+   "colour": "#1a1a1b",
+   "finish": "fine matt grain",
+   "references": [
+    {
+     "source": "B05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/05_KORG_KAOSS_PAD_KPV-2048x1205.jpg",
+     "shows": "European version with cable and ferrite ring",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-pad-v-effektgeraet-test/"
+    },
+    {
+     "source": "C6",
+     "url": "https://info.shimamura.co.jp/digital/img/upload/2026/03/kaoss_pad_kpv_review_6.jpg",
+     "shows": "plug in the socket",
+     "found_on": "https://www.shimamura.co.jp/update/?p=7456"
+    },
+    {"source": "SPEC", "url": "https://www.korg.com/us/products/dj/kaoss_pad_kpv/specifications.php", "shows": "in the box: AC adapter, quick start guide"}
+   ],
+   "build": ["Loose part, not built into the unit."],
+   "unknown": ["size, cable length; the shape differs by country"],
+   "used_for": ["adapter"]
+  }
+ ]
+}

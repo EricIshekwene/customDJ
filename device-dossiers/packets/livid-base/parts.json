@@ -1,0 +1,1486 @@
+{
+ "schema": "parts/2.0",
+ "id": "livid-base",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "end_left",
+   "name": "Left end plate with the USB hole",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "x 0 to 3.2 ... 4.0; a dark line follows"},
+    "d": {"v": 259.5, "c": "photo", "src": "TOP+HERO+BON+SIDE", "tol": 0.6, "how": "end plate, rear to front"},
+    "h": {"v": 26.8, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "lower lip to upper lip"}
+   },
+   "dims": {
+    "thickness": {"v": 3.6, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "x 0 to 3.2 ... 4.0; a dark line follows"},
+    "nose_above_rubber": {"v": 1.81, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "upper lip; 2.1 at the rear and 1.5 at the front"},
+    "middle_edge_above_rubber": {"v": 0.3, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "between the noses the edge is level with the rubber"},
+    "lower_lip": {"v": 1.4, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "the nose reaches this much below the straight lower edge, y 10 to 22 from each tip"},
+    "screw_hole_dia": {"v": 9.0, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "ring round each screw"},
+    "screw_hole_depth": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "head lies just below the face"},
+    "edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "edges broken: a thin bright line all round"},
+    "usb_hole_w": {"v": 13.1, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "y 21.0 to 34.1"},
+    "usb_hole_h": {"v": 12.1, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "level -5.0 to -17.1"},
+    "usb_hole_r": {"v": 1.5, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "flat plate cut out along the measured outline; heights count from its lower lip",
+    "base": "lower lip",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [
+       [-105.75, 1.41], [-107.25, 1.31], [-107.95, 1.09], [-108.55, 0.65], [-108.95, 0.28], [-109.45, 0.08], [-110.75, 0.0], [-112.75, 0.02], [-114.75, 0.05],
+       [-116.25, 0.17], [-117.25, 0.36], [-117.95, 0.57], [-119.05, 1.0], [-120.15, 1.58], [-121.25, 2.17], [-122.75, 3.32], [-124.25, 4.75], [-125.5, 6.22], [-126.5, 7.74],
+       [-127.25, 9.14], [-128.0, 10.83], [-128.5, 12.24], [-129.0, 14.02], [-129.25, 15.17], [-129.5, 16.6], [-129.65, 17.87], [-129.75, 19.38], [-129.65, 21.07],
+       [-129.5, 22.32], [-129.25, 22.91], [-129.0, 23.34], [-128.5, 24.01], [-128.0, 24.52], [-127.25, 25.09], [-126.5, 25.55], [-125.5, 26.03], [-124.25, 26.38],
+       [-122.75, 26.67], [-121.25, 26.77], [-120.15, 26.79], [-119.55, 26.54], [-119.05, 25.89], [-118.55, 25.53], [-117.95, 25.35], [-117.25, 25.28], [117.25, 25.28],
+       [117.95, 25.35], [118.55, 25.53], [119.05, 25.89], [119.55, 26.54], [120.15, 26.79], [121.25, 26.77], [122.75, 26.67], [124.25, 26.38], [125.5, 26.03], [126.5, 25.55],
+       [127.25, 25.09], [128.0, 24.52], [128.5, 24.01], [129.0, 23.34], [129.25, 22.91], [129.5, 22.32], [129.65, 21.07], [129.75, 19.38], [129.65, 17.87], [129.5, 16.6],
+       [129.25, 15.17], [129.0, 14.02], [128.5, 12.24], [128.0, 10.83], [127.25, 9.14], [126.5, 7.74], [125.5, 6.22], [124.25, 4.75], [122.75, 3.32], [121.25, 2.17],
+       [120.15, 1.58], [119.05, 1.0], [117.95, 0.57], [117.25, 0.36], [116.25, 0.17], [114.75, 0.05], [112.75, 0.02], [110.75, 0.0], [109.45, 0.08], [108.95, 0.28],
+       [108.55, 0.65], [107.95, 1.09], [107.25, 1.31], [105.75, 1.41]
+      ],
+      "d": 3.6,
+      "turn": 90,
+      "round": 0.45
+     },
+     {"box": [13.1, 12.1, 9], "r": 1.5, "axis": [1, 0, 0], "cut": true, "at": [-4.5, -102.2, 13.93]},
+     {"cyl": [9.0, 1.5], "axis": [1, 0, 0], "cut": true, "at": [-2.1, -121.95, 14.08]},
+     {"cyl": [9.0, 1.5], "axis": [1, 0, 0], "cut": true, "at": [-2.1, -0.85, 14.08]},
+     {"cyl": [9.0, 1.5], "axis": [1, 0, 0], "cut": true, "at": [-2.1, 120.95, 14.08]}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "aluminium",
+   "colour": "#141415",
+   "finish": "black, satin, very fine grain, thin bright line on the edges",
+   "detail": [
+    "Long flat middle, both ends grow into a round nose: 1.8 above the rubber, 1.4 below the lower edge.",
+    "The step from nose to middle is a small hollow curve 10 to 12 mm from the tip.",
+    "One rounded square hole for the USB socket, 21 to 34 mm from the rear tip. No print."
+   ],
+   "mount": "three countersunk Phillips screws into the rails and the frame",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_03_Side.jpg",
+     "shows": "outline",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_USB",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_3.jpg",
+     "shows": "nose, screw and grain, close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_04_Corner.jpg",
+     "shows": "right end plate with two screws",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029174.png",
+     "shows": "right end plate",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Extrude the outline by the thickness.", "Break the edges.", "Countersink the three screw holes. Cut the USB hole."],
+   "unknown": ["true thickness (seen only from above)"],
+   "used_for": ["end_left"]
+  },
+  {
+   "id": "end_right",
+   "name": "Right end plate",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "x 0 to 3.2 ... 4.0; a dark line follows"},
+    "d": {"v": 259.5, "c": "photo", "src": "TOP+HERO+BON+SIDE", "tol": 0.6, "how": "end plate, rear to front"},
+    "h": {"v": 26.8, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "lower lip to upper lip"}
+   },
+   "dims": {
+    "thickness": {"v": 3.6, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "x 0 to 3.2 ... 4.0; a dark line follows"},
+    "nose_above_rubber": {"v": 1.81, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "upper lip; 2.1 at the rear and 1.5 at the front"},
+    "middle_edge_above_rubber": {"v": 0.3, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "between the noses the edge is level with the rubber"},
+    "lower_lip": {"v": 1.4, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "the nose reaches this much below the straight lower edge, y 10 to 22 from each tip"},
+    "screw_hole_dia": {"v": 9.0, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "ring round each screw"},
+    "screw_hole_depth": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "head lies just below the face"},
+    "edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "edges broken: a thin bright line all round"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "flat plate cut out along the measured outline; heights count from its lower lip",
+    "base": "lower lip",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [
+       [-105.75, 1.41], [-107.25, 1.31], [-107.95, 1.09], [-108.55, 0.65], [-108.95, 0.28], [-109.45, 0.08], [-110.75, 0.0], [-112.75, 0.02], [-114.75, 0.05],
+       [-116.25, 0.17], [-117.25, 0.36], [-117.95, 0.57], [-119.05, 1.0], [-120.15, 1.58], [-121.25, 2.17], [-122.75, 3.32], [-124.25, 4.75], [-125.5, 6.22], [-126.5, 7.74],
+       [-127.25, 9.14], [-128.0, 10.83], [-128.5, 12.24], [-129.0, 14.02], [-129.25, 15.17], [-129.5, 16.6], [-129.65, 17.87], [-129.75, 19.38], [-129.65, 21.07],
+       [-129.5, 22.32], [-129.25, 22.91], [-129.0, 23.34], [-128.5, 24.01], [-128.0, 24.52], [-127.25, 25.09], [-126.5, 25.55], [-125.5, 26.03], [-124.25, 26.38],
+       [-122.75, 26.67], [-121.25, 26.77], [-120.15, 26.79], [-119.55, 26.54], [-119.05, 25.89], [-118.55, 25.53], [-117.95, 25.35], [-117.25, 25.28], [117.25, 25.28],
+       [117.95, 25.35], [118.55, 25.53], [119.05, 25.89], [119.55, 26.54], [120.15, 26.79], [121.25, 26.77], [122.75, 26.67], [124.25, 26.38], [125.5, 26.03], [126.5, 25.55],
+       [127.25, 25.09], [128.0, 24.52], [128.5, 24.01], [129.0, 23.34], [129.25, 22.91], [129.5, 22.32], [129.65, 21.07], [129.75, 19.38], [129.65, 17.87], [129.5, 16.6],
+       [129.25, 15.17], [129.0, 14.02], [128.5, 12.24], [128.0, 10.83], [127.25, 9.14], [126.5, 7.74], [125.5, 6.22], [124.25, 4.75], [122.75, 3.32], [121.25, 2.17],
+       [120.15, 1.58], [119.05, 1.0], [117.95, 0.57], [117.25, 0.36], [116.25, 0.17], [114.75, 0.05], [112.75, 0.02], [110.75, 0.0], [109.45, 0.08], [108.95, 0.28],
+       [108.55, 0.65], [107.95, 1.09], [107.25, 1.31], [105.75, 1.41]
+      ],
+      "d": 3.6,
+      "turn": 90,
+      "round": 0.45
+     },
+     {"cyl": [9.0, 1.5], "axis": [-1, 0, 0], "cut": true, "at": [2.1, -121.95, 14.08]},
+     {"cyl": [9.0, 1.5], "axis": [-1, 0, 0], "cut": true, "at": [2.1, -0.85, 14.08]},
+     {"cyl": [9.0, 1.5], "axis": [-1, 0, 0], "cut": true, "at": [2.1, 120.95, 14.08]}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "aluminium",
+   "colour": "#141415",
+   "finish": "black, satin, very fine grain, thin bright line on the edges",
+   "detail": [
+    "Long flat middle, both ends grow into a round nose: 1.8 above the rubber, 1.4 below the lower edge.",
+    "The step from nose to middle is a small hollow curve 10 to 12 mm from the tip.",
+    "Plain, no opening, no print."
+   ],
+   "mount": "three countersunk Phillips screws into the rails and the frame",
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_04_Corner.jpg",
+     "shows": "right end plate with two screws",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029174.png",
+     "shows": "right end plate",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    },
+    {"source": "CDM", "url": "https://cdm.link/app/uploads/2013/01/baseangle.jpg", "shows": "right end plate", "found_on": "https://cdm.link/?s=livid+base"}
+   ],
+   "build": ["Extrude the outline by the thickness.", "Break the edges.", "Countersink the three screw holes."],
+   "unknown": ["true thickness (seen only from above)"],
+   "used_for": ["end_right"]
+  },
+  {
+   "id": "rail",
+   "name": "Rail with a round nose (rear and front, mirrored)",
+   "kind": "chassis",
+   "count": 2,
+   "size": {
+    "w": {"v": 273.0, "c": "photo", "src": "TOP+HERO+BON+SIDE", "tol": 0.6, "how": "between the end plates"},
+    "d": {"v": 21.35, "c": "photo", "src": "SIDE+BOTTOM", "tol": 0.8, "how": "nose tip to the seam of the bottom plate"},
+    "h": {"v": 24.89, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "0.95 inside the outline of the end plate all round"}
+   },
+   "dims": {
+    "inset_from_end_plate": {"v": 0.95, "c": "photo", "src": "TOP+BON", "tol": 0.2, "how": "all round"},
+    "top_width": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seen from above, nose tip to the dark line before the rubber"},
+    "groove_w": {"v": 0.8, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "three grooves in the underside"},
+    "groove_depth": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "dark lines"},
+    "groove_from_edge": [
+     {"v": 14.6, "c": "photo", "src": "BOTTOM", "tol": 1.0},
+     {"v": 17.9, "c": "photo", "src": "BOTTOM", "tol": 1.0},
+     {"v": 20.3, "c": "photo", "src": "BOTTOM", "tol": 1.0}
+    ],
+    "wall": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "extruded profile; the inside is hidden"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "cross-section seen from the end, y toward the middle of the unit; heights count from its lowest face",
+    "base": "lowest face of the rail",
+    "c": "photo",
+    "src": "SIDE+TOP+BOTTOM",
+    "tol": 0.4,
+    "solids": [
+     {
+      "side": [
+       [1.15, 0.32], [0.49, 0.52], [-0.53, 0.91], [-1.58, 1.47], [-2.6, 2.01], [-4.01, 3.09], [-5.44, 4.45], [-6.62, 5.84], [-7.56, 7.28], [-8.27, 8.6], [-8.99, 10.24],
+       [-9.47, 11.57], [-9.95, 13.31], [-10.19, 14.4], [-10.44, 15.79], [-10.58, 17.01], [-10.68, 18.43], [-10.58, 20.04], [-10.45, 21.17], [-10.27, 21.54], [-10.09, 21.85],
+       [-9.65, 22.45], [-9.25, 22.85], [-8.59, 23.36], [-7.93, 23.76], [-7.05, 24.19], [-5.91, 24.5], [-4.5, 24.78], [-3.08, 24.87], [-2.01, 24.89], [-1.62, 24.63],
+       [-1.62, 20.63], [-2.62, 20.63], [-2.62, 2.53], [10.68, 2.53], [10.68, 0.0], [9.07, 0.0], [8.98, 0.5], [8.38, 0.5], [8.28, 0.0], [6.67, 0.0], [6.57, 0.5], [5.97, 0.5],
+       [5.88, 0.0], [3.38, 0.0], [3.28, 0.5], [2.67, 0.5], [2.57, 0.0]
+      ],
+      "w": 273.0
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "aluminium extrusion",
+   "colour": "#141415",
+   "finish": "black, satin; one long soft highlight on the round",
+   "detail": [
+    "Plain nose, no print, no opening at the rear or the front.",
+    "Three fine grooves run along the underside between the nose and the bottom plate.",
+    "A dark line about 0.6 wide separates it from the rubber top."
+   ],
+   "mount": "held by the end plates (screws near both tips)",
+   "references": [
+    {
+     "source": "DW_FRONT",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_1.jpg",
+     "shows": "front rail, whole length",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "MAKER_FRONT",
+     "url": "https://earmilk.com/wp-content/uploads/2013/10/base_01_front-copy.jpg",
+     "shows": "front rail from the front",
+     "found_on": "https://earmilk.com/gear-reviews/livid-instruments-base-gear-review"
+    },
+    {
+     "source": "BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-5639034.jpg",
+     "shows": "grooves",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base/"
+    },
+    {
+     "source": "DW_USB",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_3.jpg",
+     "shows": "rear rail from its end",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    }
+   ],
+   "build": ["Extrude the cross-section between the end plates.", "Mirror it for the front."],
+   "unknown": ["inside of the profile"],
+   "used_for": ["rail_rear", "rail_front"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 273.0, "c": "photo", "src": "BOTTOM", "tol": 0.8, "how": "between the end plates"},
+    "d": {"v": 214.9, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "seam to seam, 22.3 from each edge"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "usual sheet"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium (est)",
+   "colour": "#1b1b1e",
+   "finish": "matt black, fine grain",
+   "detail": ["Flat, no vents, no screws except those of the four feet.", "Its outside lies level with the lower edge of the end plates."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-5639034.jpg",
+     "shows": "whole underside",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_03_Side.jpg",
+     "shows": "lower edge",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    }
+   ],
+   "build": ["Flat sheet between the rails.", "Four holes for the foot screws."],
+   "unknown": ["thickness"],
+   "used_for": ["bottom_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 17.4, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "widest place"},
+    "h": {
+     "v": 7.95,
+     "c": "photo",
+     "src": "SIDE",
+     "tol": 0.6,
+     "how": "from the desk to the lower edge of the end plate: near edge of the contact ring of both feet against the build; the underside photo gives 7.6"
+    }
+   },
+   "dims": {
+    "hole_dia": {"v": 6.6, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "hole for the screw"},
+    "contact_dia": {"v": 8.6, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "ring that touches the desk"},
+    "hole_depth": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "screw head lies deep inside"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 2.8], [3.2, 2.8], [3.4, 0.3], [4.3, 0], [5.6, 0.35], [7.2, 1.5], [8.3, 3.3], [8.7, 5.0], [8.6, 6.8], [8.4, 7.95], [0, 7.95]],
+    "base": "desk",
+    "c": "photo",
+    "src": "BOTTOM+SIDE",
+    "tol": 0.8
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0e0e10",
+   "finish": "satin black",
+   "detail": ["A round dome that gets narrower toward the desk, with a screw in the middle."],
+   "mount": "screw through the middle",
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-5639034.jpg",
+     "shows": "all four",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_03_Side.jpg",
+     "shows": "two feet from the side",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "B2_SOCKETS",
+     "url": "https://www.amazona.de/wp-content/uploads/2014/09/BaseII_Buchsen.jpg",
+     "shows": "same kind of foot on Base II, close",
+     "found_on": "https://www.amazona.de/test-livid-instruments-base-ii-midi-controller/"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["foot_00", "foot_01", "foot_10", "foot_11"]
+  },
+  {
+   "id": "foot_screw",
+   "name": "Screw in the foot",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 5.6, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "head seen in the hole"}, "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "pan head"}},
+   "profile": {
+    "kind": "solids",
+    "base": "head seat",
+    "c": "est",
+    "src": "BOTTOM",
+    "tol": 0.7,
+    "solids": [{"cyl": [5.6, 2.0], "bevel": 0.7}, {"box": [4.4, 1.0, 1.2], "cut": true, "at": [0.0, 0.0, 1.1]}, {"box": [1.0, 4.4, 1.2], "cut": true, "at": [0.0, 0.0, 1.1]}]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#8d8f92",
+   "finish": "bright zinc, Phillips cross",
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-5639034.jpg",
+     "shows": "all four",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_03_Side.jpg",
+     "shows": "feet",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    }
+   ],
+   "build": ["Pan head with a Phillips cross."],
+   "used_for": ["foot_screw_00", "foot_screw_01", "foot_screw_10", "foot_screw_11"]
+  },
+  {
+   "id": "end_screw",
+   "name": "Countersunk screw of the end plates",
+   "kind": "screw",
+   "count": 6,
+   "size": {"dia": {"v": 7.4, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "head"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "visible part of the head"}},
+   "dims": {
+    "cross_len": {"v": 4.4, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "Phillips cross"},
+    "cross_w": {"v": 1.0, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "arms"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "seat 0.2 mm above the floor of the recess",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.3,
+    "solids": [{"cyl": [7.4, 1.0], "bevel": 0.25}, {"box": [4.4, 1.0, 1.2], "cut": true, "at": [0.0, 0.0, 0.3]}, {"box": [1.0, 4.4, 1.2], "cut": true, "at": [0.0, 0.0, 0.3]}]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101011",
+   "finish": "black oxide, satin; cross worn to bare metal in places",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_03_Side.jpg",
+     "shows": "three on the left end",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_USB",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_3.jpg",
+     "shows": "one, very close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_04_Corner.jpg",
+     "shows": "two on the right end",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    }
+   ],
+   "build": ["Flat head with a Phillips cross."],
+   "used_for": ["screw_left_1", "screw_right_1", "screw_left_2", "screw_right_2", "screw_left_3", "screw_right_3"]
+  },
+  {
+   "id": "rubber_top",
+   "name": "Rubber top, one moulded sheet",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 272.5, "c": "photo", "src": "TOP", "tol": 0.5, "how": "x 3.9 to 276.4"},
+    "d": {"v": 238.3, "c": "photo", "src": "TOP", "tol": 0.4, "how": "y 10.6 to 248.9"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "hidden; the wells are 3.0 deep and end on the film"}
+   },
+   "dims": {
+    "pad_opening_w": {"v": 25.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "opening of a pad, square with cut corners"},
+    "pad_opening_cut": {"v": 3.4, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "leg of the cut corner"},
+    "web_w": {"v": 1.85, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "bar between two pads"},
+    "web_below_top": {"v": 0.4, "c": "photo", "src": "SIDE+BON", "tol": 0.3, "how": "bars lie a little lower than the panel: 0.15 and 0.5 to 0.8"},
+    "pitch_x": {"v": 27.51, "c": "photo", "src": "TOP+HERO+BON+SIDE", "tol": 0.03, "how": "pad columns"},
+    "pitch_y": {"v": 27.59, "c": "photo", "src": "TOP+HERO+BON+SIDE", "tol": 0.05, "how": "pad rows"},
+    "stud_top_side": {"v": 4.8, "c": "photo", "src": "SIDE+BON", "tol": 0.4, "how": "raised square standing on its tip at each of the 21 crossings"},
+    "stud_foot_side": {"v": 7.2, "c": "photo", "src": "SIDE+BON", "tol": 0.6, "how": "its sloped sides reach the cut corners of the pads"},
+    "stud_above_top": {"v": 0.45, "c": "photo", "src": "SIDE+BON", "tol": 0.35, "how": "0.5 in SIDE, where they stand clear of the pads; 0.0 in BON, which sees heights poorly"},
+    "stud_above_web": {"v": 0.85, "c": "photo", "src": "SIDE+BON", "tol": 0.3, "how": "sloped sides"},
+    "well_depth": {"v": 3.0, "c": "photo", "src": "TOP+BON", "tol": 0.5, "how": "rubber wall ends on the film: 2.4 to 3.3 in ten corners seen in two pictures"},
+    "well_rim_w": {"v": 24.9, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "upper edge of every well"},
+    "well_floor_w": {"v": 18.9, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible film"},
+    "touch_rim_d": {"v": 24.8, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "upper edge"},
+    "touch_floor_d": {"v": 18.8, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible film"},
+    "slider_rim_d": {"v": 68.8, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "upper edge"},
+    "slider_floor_d": {"v": 62.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible film"},
+    "well_pitch": {"v": 27.42, "c": "photo", "src": "TOP+BON", "tol": 0.05, "how": "columns; 0.09 less than the pads"},
+    "rib_w": {"v": 2.5, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "bar between two wells, at the top"},
+    "display_rim_w": {"v": 26.4, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "bevel round the window"},
+    "display_rim_d": {"v": 23.4, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "bevel round the window"},
+    "display_open_w": {"v": 21.5, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "straight opening below the bevel"},
+    "display_open_d": {"v": 18.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "straight opening below the bevel"},
+    "display_bevel_depth": {"v": 1.4, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "three corners in two pictures"},
+    "button_opening_w": {"v": 18.6, "c": "photo", "src": "BON", "tol": 0.4, "how": "x 243.3 to 261.8"},
+    "button_opening_d": {"v": 9.1, "c": "photo", "src": "BON+DW_KEYS", "tol": 0.5, "how": "narrow gap on the long sides"},
+    "button_opening_cut": {"v": 1.3, "c": "photo", "src": "BON+DW_KEYS", "tol": 0.5, "how": "corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "sheet with 32 pad and 8 button openings, 17 wells with sides sloping at 45 degrees, the bevelled display opening and 21 studs; heights count from its underside",
+    "base": "underside",
+    "c": "photo",
+    "src": "TOP+BON+SIDE",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[-136.25, -119.15], [136.25, -119.15], [136.25, 119.15], [-136.25, 119.15]],
+      "holes": [
+       [
+        [-122.016, -4.784], [-120.65, -5.35], [-103.35, -5.35], [-101.984, -4.784], [-99.716, -2.516], [-99.15, -1.15], [-99.15, 16.15], [-99.716, 17.516],
+        [-101.984, 19.784], [-103.35, 20.35], [-120.65, 20.35], [-122.016, 19.784], [-124.284, 17.516], [-124.85, 16.15], [-124.85, -1.15], [-124.284, -2.516]
+       ],
+       [
+        [-94.506, -4.784], [-93.14, -5.35], [-75.84, -5.35], [-74.474, -4.784], [-72.206, -2.516], [-71.64, -1.15], [-71.64, 16.15], [-72.206, 17.516], [-74.474, 19.784],
+        [-75.84, 20.35], [-93.14, 20.35], [-94.506, 19.784], [-96.774, 17.516], [-97.34, 16.15], [-97.34, -1.15], [-96.774, -2.516]
+       ],
+       [
+        [-66.996, -4.784], [-65.63, -5.35], [-48.33, -5.35], [-46.964, -4.784], [-44.696, -2.516], [-44.13, -1.15], [-44.13, 16.15], [-44.696, 17.516], [-46.964, 19.784],
+        [-48.33, 20.35], [-65.63, 20.35], [-66.996, 19.784], [-69.264, 17.516], [-69.83, 16.15], [-69.83, -1.15], [-69.264, -2.516]
+       ],
+       [
+        [-39.486, -4.784], [-38.12, -5.35], [-20.82, -5.35], [-19.454, -4.784], [-17.186, -2.516], [-16.62, -1.15], [-16.62, 16.15], [-17.186, 17.516], [-19.454, 19.784],
+        [-20.82, 20.35], [-38.12, 20.35], [-39.486, 19.784], [-41.754, 17.516], [-42.32, 16.15], [-42.32, -1.15], [-41.754, -2.516]
+       ],
+       [
+        [-11.976, -4.784], [-10.61, -5.35], [6.69, -5.35], [8.056, -4.784], [10.324, -2.516], [10.89, -1.15], [10.89, 16.15], [10.324, 17.516], [8.056, 19.784],
+        [6.69, 20.35], [-10.61, 20.35], [-11.976, 19.784], [-14.244, 17.516], [-14.81, 16.15], [-14.81, -1.15], [-14.244, -2.516]
+       ],
+       [
+        [15.534, -4.784], [16.9, -5.35], [34.2, -5.35], [35.566, -4.784], [37.834, -2.516], [38.4, -1.15], [38.4, 16.15], [37.834, 17.516], [35.566, 19.784], [34.2, 20.35],
+        [16.9, 20.35], [15.534, 19.784], [13.266, 17.516], [12.7, 16.15], [12.7, -1.15], [13.266, -2.516]
+       ],
+       [
+        [43.044, -4.784], [44.41, -5.35], [61.71, -5.35], [63.076, -4.784], [65.344, -2.516], [65.91, -1.15], [65.91, 16.15], [65.344, 17.516], [63.076, 19.784],
+        [61.71, 20.35], [44.41, 20.35], [43.044, 19.784], [40.776, 17.516], [40.21, 16.15], [40.21, -1.15], [40.776, -2.516]
+       ],
+       [
+        [70.554, -4.784], [71.92, -5.35], [89.22, -5.35], [90.586, -4.784], [92.854, -2.516], [93.42, -1.15], [93.42, 16.15], [92.854, 17.516], [90.586, 19.784],
+        [89.22, 20.35], [71.92, 20.35], [70.554, 19.784], [68.286, 17.516], [67.72, 16.15], [67.72, -1.15], [68.286, -2.516]
+       ],
+       [
+        [-122.016, 22.806], [-120.65, 22.24], [-103.35, 22.24], [-101.984, 22.806], [-99.716, 25.074], [-99.15, 26.44], [-99.15, 43.74], [-99.716, 45.106],
+        [-101.984, 47.374], [-103.35, 47.94], [-120.65, 47.94], [-122.016, 47.374], [-124.284, 45.106], [-124.85, 43.74], [-124.85, 26.44], [-124.284, 25.074]
+       ],
+       [
+        [-94.506, 22.806], [-93.14, 22.24], [-75.84, 22.24], [-74.474, 22.806], [-72.206, 25.074], [-71.64, 26.44], [-71.64, 43.74], [-72.206, 45.106], [-74.474, 47.374],
+        [-75.84, 47.94], [-93.14, 47.94], [-94.506, 47.374], [-96.774, 45.106], [-97.34, 43.74], [-97.34, 26.44], [-96.774, 25.074]
+       ],
+       [
+        [-66.996, 22.806], [-65.63, 22.24], [-48.33, 22.24], [-46.964, 22.806], [-44.696, 25.074], [-44.13, 26.44], [-44.13, 43.74], [-44.696, 45.106], [-46.964, 47.374],
+        [-48.33, 47.94], [-65.63, 47.94], [-66.996, 47.374], [-69.264, 45.106], [-69.83, 43.74], [-69.83, 26.44], [-69.264, 25.074]
+       ],
+       [
+        [-39.486, 22.806], [-38.12, 22.24], [-20.82, 22.24], [-19.454, 22.806], [-17.186, 25.074], [-16.62, 26.44], [-16.62, 43.74], [-17.186, 45.106], [-19.454, 47.374],
+        [-20.82, 47.94], [-38.12, 47.94], [-39.486, 47.374], [-41.754, 45.106], [-42.32, 43.74], [-42.32, 26.44], [-41.754, 25.074]
+       ],
+       [
+        [-11.976, 22.806], [-10.61, 22.24], [6.69, 22.24], [8.056, 22.806], [10.324, 25.074], [10.89, 26.44], [10.89, 43.74], [10.324, 45.106], [8.056, 47.374],
+        [6.69, 47.94], [-10.61, 47.94], [-11.976, 47.374], [-14.244, 45.106], [-14.81, 43.74], [-14.81, 26.44], [-14.244, 25.074]
+       ],
+       [
+        [15.534, 22.806], [16.9, 22.24], [34.2, 22.24], [35.566, 22.806], [37.834, 25.074], [38.4, 26.44], [38.4, 43.74], [37.834, 45.106], [35.566, 47.374], [34.2, 47.94],
+        [16.9, 47.94], [15.534, 47.374], [13.266, 45.106], [12.7, 43.74], [12.7, 26.44], [13.266, 25.074]
+       ],
+       [
+        [43.044, 22.806], [44.41, 22.24], [61.71, 22.24], [63.076, 22.806], [65.344, 25.074], [65.91, 26.44], [65.91, 43.74], [65.344, 45.106], [63.076, 47.374],
+        [61.71, 47.94], [44.41, 47.94], [43.044, 47.374], [40.776, 45.106], [40.21, 43.74], [40.21, 26.44], [40.776, 25.074]
+       ],
+       [
+        [70.554, 22.806], [71.92, 22.24], [89.22, 22.24], [90.586, 22.806], [92.854, 25.074], [93.42, 26.44], [93.42, 43.74], [92.854, 45.106], [90.586, 47.374],
+        [89.22, 47.94], [71.92, 47.94], [70.554, 47.374], [68.286, 45.106], [67.72, 43.74], [67.72, 26.44], [68.286, 25.074]
+       ],
+       [
+        [-122.016, 50.396], [-120.65, 49.83], [-103.35, 49.83], [-101.984, 50.396], [-99.716, 52.664], [-99.15, 54.03], [-99.15, 71.33], [-99.716, 72.696],
+        [-101.984, 74.964], [-103.35, 75.53], [-120.65, 75.53], [-122.016, 74.964], [-124.284, 72.696], [-124.85, 71.33], [-124.85, 54.03], [-124.284, 52.664]
+       ],
+       [
+        [-94.506, 50.396], [-93.14, 49.83], [-75.84, 49.83], [-74.474, 50.396], [-72.206, 52.664], [-71.64, 54.03], [-71.64, 71.33], [-72.206, 72.696], [-74.474, 74.964],
+        [-75.84, 75.53], [-93.14, 75.53], [-94.506, 74.964], [-96.774, 72.696], [-97.34, 71.33], [-97.34, 54.03], [-96.774, 52.664]
+       ],
+       [
+        [-66.996, 50.396], [-65.63, 49.83], [-48.33, 49.83], [-46.964, 50.396], [-44.696, 52.664], [-44.13, 54.03], [-44.13, 71.33], [-44.696, 72.696], [-46.964, 74.964],
+        [-48.33, 75.53], [-65.63, 75.53], [-66.996, 74.964], [-69.264, 72.696], [-69.83, 71.33], [-69.83, 54.03], [-69.264, 52.664]
+       ],
+       [
+        [-39.486, 50.396], [-38.12, 49.83], [-20.82, 49.83], [-19.454, 50.396], [-17.186, 52.664], [-16.62, 54.03], [-16.62, 71.33], [-17.186, 72.696], [-19.454, 74.964],
+        [-20.82, 75.53], [-38.12, 75.53], [-39.486, 74.964], [-41.754, 72.696], [-42.32, 71.33], [-42.32, 54.03], [-41.754, 52.664]
+       ],
+       [
+        [-11.976, 50.396], [-10.61, 49.83], [6.69, 49.83], [8.056, 50.396], [10.324, 52.664], [10.89, 54.03], [10.89, 71.33], [10.324, 72.696], [8.056, 74.964],
+        [6.69, 75.53], [-10.61, 75.53], [-11.976, 74.964], [-14.244, 72.696], [-14.81, 71.33], [-14.81, 54.03], [-14.244, 52.664]
+       ],
+       [
+        [15.534, 50.396], [16.9, 49.83], [34.2, 49.83], [35.566, 50.396], [37.834, 52.664], [38.4, 54.03], [38.4, 71.33], [37.834, 72.696], [35.566, 74.964], [34.2, 75.53],
+        [16.9, 75.53], [15.534, 74.964], [13.266, 72.696], [12.7, 71.33], [12.7, 54.03], [13.266, 52.664]
+       ],
+       [
+        [43.044, 50.396], [44.41, 49.83], [61.71, 49.83], [63.076, 50.396], [65.344, 52.664], [65.91, 54.03], [65.91, 71.33], [65.344, 72.696], [63.076, 74.964],
+        [61.71, 75.53], [44.41, 75.53], [43.044, 74.964], [40.776, 72.696], [40.21, 71.33], [40.21, 54.03], [40.776, 52.664]
+       ],
+       [
+        [70.554, 50.396], [71.92, 49.83], [89.22, 49.83], [90.586, 50.396], [92.854, 52.664], [93.42, 54.03], [93.42, 71.33], [92.854, 72.696], [90.586, 74.964],
+        [89.22, 75.53], [71.92, 75.53], [70.554, 74.964], [68.286, 72.696], [67.72, 71.33], [67.72, 54.03], [68.286, 52.664]
+       ],
+       [
+        [-122.016, 77.986], [-120.65, 77.42], [-103.35, 77.42], [-101.984, 77.986], [-99.716, 80.254], [-99.15, 81.62], [-99.15, 98.92], [-99.716, 100.286],
+        [-101.984, 102.554], [-103.35, 103.12], [-120.65, 103.12], [-122.016, 102.554], [-124.284, 100.286], [-124.85, 98.92], [-124.85, 81.62], [-124.284, 80.254]
+       ],
+       [
+        [-94.506, 77.986], [-93.14, 77.42], [-75.84, 77.42], [-74.474, 77.986], [-72.206, 80.254], [-71.64, 81.62], [-71.64, 98.92], [-72.206, 100.286], [-74.474, 102.554],
+        [-75.84, 103.12], [-93.14, 103.12], [-94.506, 102.554], [-96.774, 100.286], [-97.34, 98.92], [-97.34, 81.62], [-96.774, 80.254]
+       ],
+       [
+        [-66.996, 77.986], [-65.63, 77.42], [-48.33, 77.42], [-46.964, 77.986], [-44.696, 80.254], [-44.13, 81.62], [-44.13, 98.92], [-44.696, 100.286], [-46.964, 102.554],
+        [-48.33, 103.12], [-65.63, 103.12], [-66.996, 102.554], [-69.264, 100.286], [-69.83, 98.92], [-69.83, 81.62], [-69.264, 80.254]
+       ],
+       [
+        [-39.486, 77.986], [-38.12, 77.42], [-20.82, 77.42], [-19.454, 77.986], [-17.186, 80.254], [-16.62, 81.62], [-16.62, 98.92], [-17.186, 100.286], [-19.454, 102.554],
+        [-20.82, 103.12], [-38.12, 103.12], [-39.486, 102.554], [-41.754, 100.286], [-42.32, 98.92], [-42.32, 81.62], [-41.754, 80.254]
+       ],
+       [
+        [-11.976, 77.986], [-10.61, 77.42], [6.69, 77.42], [8.056, 77.986], [10.324, 80.254], [10.89, 81.62], [10.89, 98.92], [10.324, 100.286], [8.056, 102.554],
+        [6.69, 103.12], [-10.61, 103.12], [-11.976, 102.554], [-14.244, 100.286], [-14.81, 98.92], [-14.81, 81.62], [-14.244, 80.254]
+       ],
+       [
+        [15.534, 77.986], [16.9, 77.42], [34.2, 77.42], [35.566, 77.986], [37.834, 80.254], [38.4, 81.62], [38.4, 98.92], [37.834, 100.286], [35.566, 102.554],
+        [34.2, 103.12], [16.9, 103.12], [15.534, 102.554], [13.266, 100.286], [12.7, 98.92], [12.7, 81.62], [13.266, 80.254]
+       ],
+       [
+        [43.044, 77.986], [44.41, 77.42], [61.71, 77.42], [63.076, 77.986], [65.344, 80.254], [65.91, 81.62], [65.91, 98.92], [65.344, 100.286], [63.076, 102.554],
+        [61.71, 103.12], [44.41, 103.12], [43.044, 102.554], [40.776, 100.286], [40.21, 98.92], [40.21, 81.62], [40.776, 80.254]
+       ],
+       [
+        [70.554, 77.986], [71.92, 77.42], [89.22, 77.42], [90.586, 77.986], [92.854, 80.254], [93.42, 81.62], [93.42, 98.92], [92.854, 100.286], [90.586, 102.554],
+        [89.22, 103.12], [71.92, 103.12], [70.554, 102.554], [68.286, 100.286], [67.72, 98.92], [67.72, 81.62], [68.286, 80.254]
+       ],
+       [[104.3, -4.8], [120.3, -4.8], [121.6, -3.5], [121.6, 3.0], [120.3, 4.3], [104.3, 4.3], [103.0, 3.0], [103.0, -3.5]],
+       [[104.3, 9.43], [120.3, 9.43], [121.6, 10.73], [121.6, 17.23], [120.3, 18.53], [104.3, 18.53], [103.0, 17.23], [103.0, 10.73]],
+       [[104.3, 23.66], [120.3, 23.66], [121.6, 24.96], [121.6, 31.46], [120.3, 32.76], [104.3, 32.76], [103.0, 31.46], [103.0, 24.96]],
+       [[104.3, 37.89], [120.3, 37.89], [121.6, 39.19], [121.6, 45.69], [120.3, 46.99], [104.3, 46.99], [103.0, 45.69], [103.0, 39.19]],
+       [[104.3, 52.12], [120.3, 52.12], [121.6, 53.42], [121.6, 59.92], [120.3, 61.22], [104.3, 61.22], [103.0, 59.92], [103.0, 53.42]],
+       [[104.3, 66.35], [120.3, 66.35], [121.6, 67.65], [121.6, 74.15], [120.3, 75.45], [104.3, 75.45], [103.0, 74.15], [103.0, 67.65]],
+       [[104.3, 80.58], [120.3, 80.58], [121.6, 81.88], [121.6, 88.38], [120.3, 89.68], [104.3, 89.68], [103.0, 88.38], [103.0, 81.88]],
+       [[104.3, 94.81], [120.3, 94.81], [121.6, 96.11], [121.6, 102.61], [120.3, 103.91], [104.3, 103.91], [103.0, 102.61], [103.0, 96.11]]
+      ],
+      "h": 4.0
+     },
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [-111.35, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [-111.35, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [-111.35, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [-111.35, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [-83.93, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [-83.93, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [-83.93, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [-83.93, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [-56.51, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [-56.51, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [-56.51, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [-56.51, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [-29.09, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [-29.09, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [-29.09, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [-29.09, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [-1.67, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [-1.67, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [-1.67, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [-1.67, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [25.75, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [25.75, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [25.75, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [25.75, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [53.17, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [53.17, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [53.17, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [53.17, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 24.8, "r": 0.4, "cut": true, "at": [80.59, -94.15, 1.0]},
+     {"box": [18.9, 18.8, 6.0], "r": 0.4, "cut": true, "at": [80.59, -94.05, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.8, "r": 0.4, "cut": true, "at": [80.59, -44.85, 1.0]},
+     {"box": [18.9, 62.7, 6.0], "r": 0.4, "cut": true, "at": [80.59, -44.8, -1.0]},
+     {"inset": [[3.02, -0.02], [3.0, 0], [0, 3.0], [0, 4.0]], "w": 24.9, "d": 68.7, "r": 0.4, "cut": true, "at": [112.2, -71.95, 1.0]},
+     {"box": [18.7, 62.5, 6.0], "r": 0.4, "cut": true, "at": [112.2, -71.95, -1.0]},
+     {"inset": [[2.42, -0.02], [2.4, 0], [0, 1.4], [0, 2.4]], "w": 26.4, "d": 23.4, "r": 0.4, "cut": true, "at": [112.3, -21.1, 2.6]},
+     {"box": [21.5, 18.7, 6.0], "r": 0.4, "cut": true, "at": [112.3, -21.1, -1.0]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [-98.245, 48.885, 3.6]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [-70.735, 48.885, 3.6]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [-43.225, 48.885, 3.6]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [-15.715, 48.885, 3.6]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [11.795, 48.885, 3.6]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [39.305, 48.885, 3.6]},
+     {"box": [1.8, 101.6, 1], "cut": true, "at": [66.815, 48.885, 3.6]},
+     {"box": [211.5, 1.8, 1], "cut": true, "at": [-15.715, 21.295, 3.6]},
+     {"box": [211.5, 1.8, 1], "cut": true, "at": [-15.715, 48.885, 3.6]},
+     {"box": [211.5, 1.8, 1], "cut": true, "at": [-15.715, 76.475, 3.6]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-98.245, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-98.245, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-98.245, 76.475, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-70.735, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-70.735, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-70.735, 76.475, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-43.225, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-43.225, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-43.225, 76.475, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-15.715, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-15.715, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [-15.715, 76.475, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [11.795, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [11.795, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [11.795, 76.475, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [39.305, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [39.305, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [39.305, 76.475, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [66.815, 21.295, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [66.815, 48.885, 4.0]},
+     {"inset": [[0, -0.5], [0, -0.35], [1.2, 0.45]], "w": 7.2, "d": 7.2, "r": 0.4, "turn": 45, "at": [66.815, 76.475, 4.0]}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "rubber or silicone",
+   "colour": "#1d1d1e",
+   "finish": "matt, soft, very fine grain",
+   "detail": [
+    "The sides of all wells slope at about 45 degrees; the front and right sides catch the light and look lighter.",
+    "Pads lie in cut-cornered openings; the bars between them lie 0.4 below the top.",
+    "21 raised four-sided studs with sloped flanks mark the crossings of the pad field.",
+    "A thin bright line at the front edge (DW_KEYS) shows where the sheet ends in front of the rail."
+   ],
+   "printed": ["numerals 1 to 8 twice", "one diamond, two triangles", "two names: leave blank"],
+   "mount": "let in between rails and end plates",
+   "references": [
+    {
+     "source": "BON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_01_Frontal.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_04_Corner.jpg",
+     "shows": "wells and studs from the side",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_5.jpg",
+     "shows": "pad field close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "DW_NAME",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_2.jpg",
+     "shows": "grain",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029194.png",
+     "shows": "plan",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Sheet with the pad and button openings.", "Cut the 17 wells and the display opening with sloped sides.", "Lower the bars, add the 21 studs."],
+   "unknown": ["true thickness", "whether a carrier plate lies under it"],
+   "used_for": ["rubber_top"]
+  },
+  {
+   "id": "pad",
+   "name": "Pad",
+   "kind": "pad",
+   "count": 32,
+   "size": {
+    "w": {"v": 25.4, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible part; 25.3 to 25.6 on both pictures"},
+    "d": {"v": 25.4, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible part"},
+    "h": {
+     "v": 0.2,
+     "c": "photo",
+     "src": "SIDE",
+     "tol": 0.3,
+     "how": "flat middle: seen at 9 degrees the pads hide the bars behind them, so it stands at least 0.5 above the bars; MusicRadar calls the pads flush"
+    }
+   },
+   "dims": {
+    "corner_cut": {"v": 3.4, "c": "photo", "src": "TOP+BON", "tol": 0.4, "how": "leg of the cut corner, its ends softened"},
+    "rim_below_top": {"v": 0.45, "c": "photo", "src": "BON+SIDE", "tol": 0.4, "how": "the soft edge runs down into the opening; 0.8 in BON, 0.2 to 0.5 in SIDE"},
+    "edge_round_w": {"v": 1.5, "c": "photo", "src": "DW_KEYS", "tol": 0.4, "how": "soft edge"},
+    "opening_w": {"v": 25.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "in the rubber top"},
+    "opening_d": {"v": 25.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "in the rubber top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "cut-cornered block, wide soft top edge; height 0 is the rubber top, the block goes on below it",
+    "base": "rubber top",
+    "c": "photo",
+    "src": "BON+DW_KEYS",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [-9.866, -12.134], [-8.5, -12.7], [8.5, -12.7], [9.866, -12.134], [12.134, -9.866], [12.7, -8.5], [12.7, 8.5], [12.134, 9.866], [9.866, 12.134], [8.5, 12.7],
+       [-8.5, 12.7], [-9.866, 12.134], [-12.134, 9.866], [-12.7, 8.5], [-12.7, -8.5], [-12.134, -9.866]
+      ],
+      "h": 3.2,
+      "within": {"inset": [[0, 0], [0, 2.55], [0.3, 2.85], [0.8, 3.1], [1.5, 3.2]], "w": 25.4, "d": 25.4, "r": 1.2, "at": [0.0, 0.0, -3.0]},
+      "glow": 0.12,
+      "at": [0.0, 0.0, -3.0]
+     }
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb"},
+   "material": "translucent silicone",
+   "colour": "#e7eeee",
+   "finish": "milky white, satin",
+   "detail": [
+    "The four corners are cut at 45 degrees with soft ends; the sides are almost straight.",
+    "Seen from low down the soft edges hide the bars between the columns: row after row of white cushions.",
+    "Off: even milky white. On: a bright round spot in the middle, the rest glows weakly in the same colour."
+   ],
+   "light": {"colour": "#e8f4ff", "where": "one RGB light under the middle: a bright spot of about 8 mm that fades toward the edge", "off": "#e7eeee"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.0, "c": "3p", "src": "SOS", "tol": 0.2, "how": "the pads do not move, they feel pressure"}},
+   "references": [
+    {
+     "source": "DW_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_5.jpg",
+     "shows": "twelve pads, very close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "BON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_01_Frontal.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_02_LightsOn.jpg",
+     "shows": "lit in three colours",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029194.png",
+     "shows": "plan",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Extrude the cut-cornered outline.", "Round the top edge."],
+   "used_for": [
+    "pad.1_1",
+    "pad.1_2",
+    "pad.1_3",
+    "pad.1_4",
+    "pad.1_5",
+    "pad.1_6",
+    "pad.1_7",
+    "pad.1_8",
+    "pad.2_1",
+    "pad.2_2",
+    "pad.2_3",
+    "pad.2_4",
+    "pad.2_5",
+    "pad.2_6",
+    "pad.2_7",
+    "pad.2_8",
+    "pad.3_1",
+    "pad.3_2",
+    "pad.3_3",
+    "pad.3_4",
+    "pad.3_5",
+    "pad.3_6",
+    "pad.3_7",
+    "pad.3_8",
+    "pad.4_1",
+    "pad.4_2",
+    "pad.4_3",
+    "pad.4_4",
+    "pad.4_5",
+    "pad.4_6",
+    "pad.4_7",
+    "pad.4_8"
+   ]
+  },
+  {
+   "id": "button",
+   "name": "Function button",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 17.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "buttons 7 and 8, unlit"},
+    "d": {"v": 8.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "buttons 7 and 8, unlit"},
+    "h": {"v": 1.8, "c": "photo", "src": "BON+DW_KEYS", "tol": 0.5, "how": "two solved photos: 1.6 and 2.2, bevel of 0.9 allowed for"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.6, "c": "photo", "src": "BON", "tol": 0.4},
+    "opening_d": {"v": 9.1, "c": "photo", "src": "BON+DW_KEYS", "tol": 0.5},
+    "top_bevel": {"v": 0.9, "c": "photo", "src": "DW_KEYS", "tol": 0.3, "how": "sloped edge all round"},
+    "corner_cut": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "block with a bevel all round; height 0 is the rubber top",
+    "base": "rubber top",
+    "c": "photo",
+    "src": "BON+DW_KEYS",
+    "tol": 0.6,
+    "solids": [
+     {
+      "xy": [[-7.85, -4.2], [7.85, -4.2], [8.85, -3.2], [8.85, 3.2], [7.85, 4.2], [-7.85, 4.2], [-8.85, 3.2], [-8.85, -3.2]],
+      "h": 4.8,
+      "within": {"inset": [[0, 0], [0, 3.9], [0.9, 4.8]], "w": 17.7, "d": 8.4, "r": 0.8, "at": [0.0, 0.0, -3.0]},
+      "glow": 0.12,
+      "at": [0.0, 0.0, -3.0]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "lit_full", "light": "#7bff9a"},
+   "material": "translucent silicone",
+   "colour": "#d5dce1",
+   "finish": "milky, slightly bluish, satin",
+   "detail": ["A flat bar with bevelled edges and cut corners in a slightly larger opening; a dark gap shows at both ends."],
+   "light": {"colour": "#e8f4ff", "where": "two RGB lights, one under each end; the middle stays darker", "off": "#d5dce1"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "real buttons that move (SOS); a silicone dome"}},
+   "references": [
+    {
+     "source": "DW_KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_5.jpg",
+     "shows": "all eight, very close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "BON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_01_Frontal.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_02_LightsOn.jpg",
+     "shows": "both lights on",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029194.png",
+     "shows": "lit in colours",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Extrude the outline.", "Bevel the top edge."],
+   "unknown": ["true height above the rubber: read from two pictures only"],
+   "used_for": ["button.1", "button.2", "button.3", "button.4", "button.5", "button.6", "button.7", "button.8"]
+  },
+  {
+   "id": "touch_film",
+   "name": "Touch button: film on the floor of the well",
+   "kind": "strip",
+   "count": 8,
+   "size": {
+    "w": {"v": 18.9, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible between the rubber walls"},
+    "d": {"v": 18.8, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible between the rubber walls"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "a film; its edge is hidden"}
+   },
+   "profile": {"kind": "solids", "base": "underside", "c": "photo", "src": "DW_NAME+TOP+BON", "tol": 0.4, "solids": [{"box": [18.9, 18.8, 0.2], "r": 0.3, "alpha": 0.8}]},
+   "look": {"type": "touch_strip", "style": "touch button", "light": "#e8f4ff"},
+   "material": "dark translucent plastic film (est)",
+   "colour": "#202023",
+   "finish": "sparkling coarse grain",
+   "detail": ["The film itself is the touch surface; no mark, no print.", "Two lights below: one in the middle, one toward the rear right corner."],
+   "references": [
+    {
+     "source": "DW_LIT",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_4.jpg",
+     "shows": "five lit",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "BON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_01_Frontal.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_04_Corner.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029194.png",
+     "shows": "plan",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Thin dark film, half transparent, on the floor of the well."],
+   "used_for": ["touch.1", "touch.2", "touch.3", "touch.4", "touch.5", "touch.6", "touch.7", "touch.8"]
+  },
+  {
+   "id": "slider_film",
+   "name": "Touch slider: film on the floor of the well",
+   "kind": "strip",
+   "count": 9,
+   "size": {
+    "w": {"v": 18.9, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible between the rubber walls"},
+    "d": {"v": 62.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "visible between the rubber walls"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "a film; its edge is hidden"}
+   },
+   "profile": {"kind": "solids", "base": "underside", "c": "photo", "src": "DW_NAME+TOP+BON", "tol": 0.4, "solids": [{"box": [18.9, 62.7, 0.2], "r": 0.3, "alpha": 0.8}]},
+   "look": {"type": "touch_strip", "style": "sunk touch slider", "light": "#4a7dff", "leds": {"count": 8}},
+   "material": "dark translucent plastic film (est)",
+   "colour": "#202023",
+   "finish": "sparkling coarse grain",
+   "detail": ["The film itself is the touch surface; no scale, no print.", "Eight lights in one line, right of the middle."],
+   "references": [
+    {
+     "source": "STRIPS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Base2.jpg",
+     "shows": "eight strips close",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_LIT",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_4.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "DW_NAME",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_2.jpg",
+     "shows": "grain",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029194.png",
+     "shows": "plan",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Thin dark film, half transparent, on the floor of the well."],
+   "used_for": ["slider.1", "slider.2", "slider.3", "slider.4", "slider.5", "slider.6", "slider.7", "slider.8", "slider.master"]
+  },
+  {
+   "id": "led",
+   "name": "Light: RGB LED",
+   "kind": "led",
+   "count": 136,
+   "size": {
+    "w": {"v": 2.9, "c": "photo", "src": "STRIPS", "tol": 0.4, "how": "square light spot, 0.41 of the pitch"},
+    "d": {"v": 2.9, "c": "photo", "src": "STRIPS", "tol": 0.4, "how": "square light spot"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual flat LED"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "board",
+    "c": "photo",
+    "src": "STRIPS+BOARD",
+    "tol": 0.4,
+    "solids": [{"box": [3.2, 2.9, 0.9], "r": 0.2, "colour": "#d8d8d4"}, {"box": [2.6, 2.4, 0.1], "r": 0.4, "colour": "#dff1ff", "glow": 1.0, "at": [0.0, 0.0, 0.9]}]
+   },
+   "look": {"type": "led"},
+   "material": "white LED case",
+   "colour": "#d8d8d4",
+   "finish": "matt",
+   "detail": ["Through the film it shows as a small square with soft corners; when off its outline is just visible as a grey frame (DW_LIT)."],
+   "light": {"colour": "#e8f4ff", "where": "whole top; seven colours (SOS: each of the three colours on or off)"},
+   "references": [
+    {
+     "source": "STRIPS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Base2.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_LIT",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_4.jpg",
+     "shows": "lit and off",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/livid-base-circuit-board.jpg",
+     "shows": "on the bare board",
+     "found_on": "https://djtechtools.com/2013/10/01/review-livid-instruments-base-controller"
+    }
+   ],
+   "build": ["Small white block with a glowing face."],
+   "used_for": [
+    "led.pad_1_1",
+    "led.pad_1_2",
+    "led.pad_1_3",
+    "led.pad_1_4",
+    "led.pad_1_5",
+    "led.pad_1_6",
+    "led.pad_1_7",
+    "led.pad_1_8",
+    "led.pad_2_1",
+    "led.pad_2_2",
+    "led.pad_2_3",
+    "led.pad_2_4",
+    "led.pad_2_5",
+    "led.pad_2_6",
+    "led.pad_2_7",
+    "led.pad_2_8",
+    "led.pad_3_1",
+    "led.pad_3_2",
+    "led.pad_3_3",
+    "led.pad_3_4",
+    "led.pad_3_5",
+    "led.pad_3_6",
+    "led.pad_3_7",
+    "led.pad_3_8",
+    "led.pad_4_1",
+    "led.pad_4_2",
+    "led.pad_4_3",
+    "led.pad_4_4",
+    "led.pad_4_5",
+    "led.pad_4_6",
+    "led.pad_4_7",
+    "led.pad_4_8",
+    "led.touch_1_middle",
+    "led.touch_1_corner",
+    "led.slider_1_1",
+    "led.slider_1_2",
+    "led.slider_1_3",
+    "led.slider_1_4",
+    "led.slider_1_5",
+    "led.slider_1_6",
+    "led.slider_1_7",
+    "led.slider_1_8",
+    "led.touch_2_middle",
+    "led.touch_2_corner",
+    "led.slider_2_1",
+    "led.slider_2_2",
+    "led.slider_2_3",
+    "led.slider_2_4",
+    "led.slider_2_5",
+    "led.slider_2_6",
+    "led.slider_2_7",
+    "led.slider_2_8",
+    "led.touch_3_middle",
+    "led.touch_3_corner",
+    "led.slider_3_1",
+    "led.slider_3_2",
+    "led.slider_3_3",
+    "led.slider_3_4",
+    "led.slider_3_5",
+    "led.slider_3_6",
+    "led.slider_3_7",
+    "led.slider_3_8",
+    "led.touch_4_middle",
+    "led.touch_4_corner",
+    "led.slider_4_1",
+    "led.slider_4_2",
+    "led.slider_4_3",
+    "led.slider_4_4",
+    "led.slider_4_5",
+    "led.slider_4_6",
+    "led.slider_4_7",
+    "led.slider_4_8",
+    "led.touch_5_middle",
+    "led.touch_5_corner",
+    "led.slider_5_1",
+    "led.slider_5_2",
+    "led.slider_5_3",
+    "led.slider_5_4",
+    "led.slider_5_5",
+    "led.slider_5_6",
+    "led.slider_5_7",
+    "led.slider_5_8",
+    "led.touch_6_middle",
+    "led.touch_6_corner",
+    "led.slider_6_1",
+    "led.slider_6_2",
+    "led.slider_6_3",
+    "led.slider_6_4",
+    "led.slider_6_5",
+    "led.slider_6_6",
+    "led.slider_6_7",
+    "led.slider_6_8",
+    "led.touch_7_middle",
+    "led.touch_7_corner",
+    "led.slider_7_1",
+    "led.slider_7_2",
+    "led.slider_7_3",
+    "led.slider_7_4",
+    "led.slider_7_5",
+    "led.slider_7_6",
+    "led.slider_7_7",
+    "led.slider_7_8",
+    "led.touch_8_middle",
+    "led.touch_8_corner",
+    "led.slider_8_1",
+    "led.slider_8_2",
+    "led.slider_8_3",
+    "led.slider_8_4",
+    "led.slider_8_5",
+    "led.slider_8_6",
+    "led.slider_8_7",
+    "led.slider_8_8",
+    "led.master_1",
+    "led.master_2",
+    "led.master_3",
+    "led.master_4",
+    "led.master_5",
+    "led.master_6",
+    "led.master_7",
+    "led.master_8",
+    "led.button_1_l",
+    "led.button_1_r",
+    "led.button_2_l",
+    "led.button_2_r",
+    "led.button_3_l",
+    "led.button_3_r",
+    "led.button_4_l",
+    "led.button_4_r",
+    "led.button_5_l",
+    "led.button_5_r",
+    "led.button_6_l",
+    "led.button_6_r",
+    "led.button_7_l",
+    "led.button_7_r",
+    "led.button_8_l",
+    "led.button_8_r"
+   ]
+  },
+  {
+   "id": "display_window",
+   "name": "Window over the display",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.5, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "opening"},
+    "d": {"v": 18.7, "c": "photo", "src": "TOP+BON", "tol": 0.3, "how": "opening"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "clear sheet"}
+   },
+   "profile": {"kind": "solids", "base": "underside", "c": "photo", "src": "BON", "tol": 0.5, "solids": [{"box": [21.5, 18.7, 1.0], "alpha": 0.4}]},
+   "look": {"type": "display", "style": "segment", "accent": "#ff2a20"},
+   "material": "dark clear plastic (est)",
+   "colour": "#131113",
+   "finish": "gloss, black when off",
+   "detail": ["Lies 1.8 below the lower end of the bevel."],
+   "references": [
+    {
+     "source": "BON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_01_Frontal.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_FILM",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_7.jpg",
+     "shows": "off, close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "DW_LIT",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_4.jpg",
+     "shows": "showing 01",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_02_LightsOn.jpg",
+     "shows": "showing 00",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    }
+   ],
+   "build": ["Gloss dark sheet in the opening."],
+   "used_for": ["display"]
+  },
+  {
+   "id": "display_module",
+   "name": "Two-digit 7-segment module",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.0, "c": "est", "src": null, "tol": 1.0, "how": "usual module with 10 mm digits; hidden by the window frame"},
+    "d": {"v": 12.8, "c": "est", "src": null, "tol": 1.0, "how": "usual module with 10 mm digits"},
+    "h": {"v": 7.05, "c": "est", "src": null, "tol": 1.0, "how": "usual module"}
+   },
+   "dims": {
+    "digit_h": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edges of the lit 0"},
+    "digit_w": {"v": 6.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edges without the lean"},
+    "digit_pitch": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.2, "how": "0 to 1"},
+    "stroke": {"v": 1.25, "c": "photo", "src": "TOP", "tol": 0.25, "how": "lit bars"},
+    "lean_deg": {"v": 7.4, "c": "photo", "src": "TOP", "tol": 1.0, "how": "slant to the right"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "board",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [
+     {"box": [20.0, 12.8, 7.0], "r": 0.2, "colour": "#161213"},
+     {
+      "xy": [[-6.972, -4.45], [-6.341, -5.075], [-2.241, -5.075], [-1.772, -4.45], [-2.403, -3.825], [-6.503, -3.825]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {
+      "xy": [[-1.595, -4.275], [-1.041, -3.725], [-1.431, -0.725], [-2.127, -0.175], [-2.681, -0.725], [-2.291, -3.725]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {
+      "xy": [[-2.173, 0.175], [-1.619, 0.725], [-2.009, 3.725], [-2.705, 4.275], [-3.259, 3.725], [-2.869, 0.725]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {
+      "xy": [[-8.128, 4.45], [-7.497, 3.825], [-3.397, 3.825], [-2.928, 4.45], [-3.559, 5.075], [-7.659, 5.075]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {
+      "xy": [[-7.773, 0.175], [-7.219, 0.725], [-7.609, 3.725], [-8.305, 4.275], [-8.859, 3.725], [-8.469, 0.725]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {
+      "xy": [[-7.195, -4.275], [-6.641, -3.725], [-7.031, -0.725], [-7.727, -0.175], [-8.281, -0.725], [-7.891, -3.725]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {"xy": [[-7.55, 0], [-6.919, -0.625], [-2.819, -0.625], [-2.35, 0], [-2.981, 0.625], [-7.081, 0.625]], "h": 0.05, "colour": "#2a1614", "at": [0.0, 0.0, 7.0]},
+     {"xy": [[2.928, -4.45], [3.559, -5.075], [7.659, -5.075], [8.128, -4.45], [7.497, -3.825], [3.397, -3.825]], "h": 0.05, "colour": "#2a1614", "at": [0.0, 0.0, 7.0]},
+     {
+      "xy": [[8.305, -4.275], [8.859, -3.725], [8.469, -0.725], [7.773, -0.175], [7.219, -0.725], [7.609, -3.725]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {
+      "xy": [[7.727, 0.175], [8.281, 0.725], [7.891, 3.725], [7.195, 4.275], [6.641, 3.725], [7.031, 0.725]],
+      "h": 0.05,
+      "colour": "#ff4a30",
+      "glow": 1.2,
+      "at": [0.0, 0.0, 7.0]
+     },
+     {"xy": [[1.772, 4.45], [2.403, 3.825], [6.503, 3.825], [6.972, 4.45], [6.341, 5.075], [2.241, 5.075]], "h": 0.05, "colour": "#2a1614", "at": [0.0, 0.0, 7.0]},
+     {"xy": [[2.127, 0.175], [2.681, 0.725], [2.291, 3.725], [1.595, 4.275], [1.041, 3.725], [1.431, 0.725]], "h": 0.05, "colour": "#2a1614", "at": [0.0, 0.0, 7.0]},
+     {"xy": [[2.705, -4.275], [3.259, -3.725], [2.869, -0.725], [2.173, -0.175], [1.619, -0.725], [2.009, -3.725]], "h": 0.05, "colour": "#2a1614", "at": [0.0, 0.0, 7.0]},
+     {"xy": [[2.35, 0], [2.981, -0.625], [7.081, -0.625], [7.55, 0], [6.919, 0.625], [2.819, 0.625]], "h": 0.05, "colour": "#2a1614", "at": [0.0, 0.0, 7.0]}
+    ]
+   },
+   "look": {"type": "display", "style": "segment"},
+   "material": "black module, red LEDs",
+   "colour": "#161213",
+   "finish": "matt",
+   "light": {"colour": "#ff2a20", "where": "segments; shows the bank or mode, 01 after switching on"},
+   "references": [
+    {
+     "source": "DW_LIT",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_4.jpg",
+     "shows": "01",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_02_LightsOn.jpg",
+     "shows": "00",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/livid-base-circuit-board.jpg",
+     "shows": "module on the bare board",
+     "found_on": "https://djtechtools.com/2013/10/01/review-livid-instruments-base-controller"
+    },
+    {
+     "source": "TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-ii-2029194.png",
+     "shows": "01",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base-ii/"
+    }
+   ],
+   "build": ["Black block, seven slanted segments for each digit."],
+   "used_for": ["display_module"]
+  },
+  {
+   "id": "main_board",
+   "name": "Main board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 262.0, "c": "est", "src": null, "tol": 5, "how": "photo of the bare board: 9.5 times the pad pitch"},
+    "d": {"v": 226.0, "c": "est", "src": null, "tol": 6, "how": "same photo"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.2, "how": "usual board"}
+   },
+   "look": {"type": "other"},
+   "material": "fibreglass board, black mask, gold pads",
+   "colour": "#0c0d0f",
+   "finish": "satin",
+   "detail": ["Carries every light, the display, 32 gold sensor fields with cut corners (one light in the middle of each) and 8 oval button contacts."],
+   "references": [
+    {
+     "source": "BOARD",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/livid-base-circuit-board.jpg",
+     "shows": "bare board in hand",
+     "found_on": "https://djtechtools.com/2013/10/01/review-livid-instruments-base-controller"
+    },
+    {"source": "DJTT", "url": "https://djtechtools.com/2013/10/01/review-livid-instruments-base-controller", "shows": "the review with that photo"}
+   ],
+   "build": ["Plain dark board under the films; it can not be seen in the finished unit."],
+   "unknown": ["true size and height"],
+   "used_for": ["main_board"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.9, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "metal shell, y 21.35 to 33.25"},
+    "hgt": {"v": 10.75, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "metal shell"}
+   },
+   "dims": {
+    "mouth_w": {"v": 8.6, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "light opening"},
+    "mouth_h": {"v": 7.9, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "light opening"},
+    "mouth_cut": {"v": 1.6, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "two lower corners"},
+    "tongue_w": {"v": 5.8, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "white tongue"},
+    "tongue_h": {"v": 3.4, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "white tongue"},
+    "behind_face": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "black gap round it, shell just behind the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "shell with the mouth, tongue inside; x to the right and y down as you look at the wall",
+    "base": "outer face of the end plate",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[-5.95, -5.37], [5.95, -5.37], [5.95, 5.37], [-5.95, 5.37]],
+      "holes": [[[-4.3, -4.0], [4.3, -4.0], [4.3, 2.3], [2.7, 3.9], [-2.7, 3.9], [-4.3, 2.3]]],
+      "h": 8.0,
+      "at": [0.0, 0.0, -8.6]
+     },
+     {"box": [11.9, 10.7, 1.0], "colour": "#cfc9b8", "at": [0.0, 0.0, -9.6]},
+     {"box": [5.8, 3.4, 7.2], "r": 0.2, "colour": "#e4e0d2", "at": [0.0, -0.4, -8.6]}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "tinned steel shell, light inside",
+   "colour": "#b9bab8",
+   "finish": "bright metal",
+   "detail": ["Seen from outside: the tongue with the contacts hangs from the top, the two cut corners of the mouth are at the bottom."],
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/06/Livid_Instruments_Base_03_Side.jpg",
+     "shows": "square on",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/livid-instruments-base-test.html"
+    },
+    {
+     "source": "DW_USB",
+     "url": "https://djworx.com/wp-content/uploads/2014/03/livid-base-review_3.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-livid-base-grid-controller/"
+    },
+    {"source": "CDM_USB", "url": "https://cdm.link/files/2013/04/base2.jpg", "shows": "with a cable in it", "found_on": "https://cdm.link/?p=28663"}
+   ],
+   "build": ["Standard USB-B socket behind the rounded square hole, turned with its cut corners down."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["usb"]
+  },
+  {
+   "id": "label",
+   "name": "Label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 50.0, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "x 115 to 165.5"},
+    "d": {"v": 18.5, "c": "photo", "src": "BOTTOM", "tol": 1.0, "how": "distance along the depth"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "look": {"type": "label"},
+   "material": "white paper or film sticker",
+   "colour": "#dfe1ea",
+   "finish": "satin, rounded corners r 2",
+   "detail": ["Do not copy the serial number."],
+   "printed": ["four lines: maker's name (bold), serial number, town, web address"],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-5639034.jpg",
+     "shows": "in place",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/livid-instruments-base-5639033.jpg",
+     "shows": "the same unit from above",
+     "found_on": "https://en.audiofanzine.com/pad-controller/livid-instruments/base/"
+    }
+   ],
+   "build": ["White rounded sticker; four grey text lines without a real number."],
+   "used_for": ["label"]
+  }
+ ]
+}

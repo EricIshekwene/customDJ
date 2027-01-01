@@ -9,7 +9,7 @@ from math import cos
 def plate(k, drill=True):
     d = Device(k)
     arm = next((q["tonearm"] for q in d.deck if q["type"] == "tonearm"), None)
-    if arm and arm.get("headshell"):
+    if arm and (arm.get("headshell") or {}).get("plate_len_mm"):  # some decks are sold without a shell
         from headshell import shell
 
         shell(d, arm)

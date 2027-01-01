@@ -1,0 +1,2569 @@
+{
+ "schema": "parts/2.0",
+ "id": "teenage-engineering-tp-7",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "body",
+   "name": "Body, milled from one block",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 62.5, "c": "photo", "src": "TOP", "tol": 0.05, "how": "body without rocker and side keys, 1796 px at 28.74 px/mm, same in six views"},
+    "d": {
+     "v": 90.0,
+     "c": "photo",
+     "src": "TOP",
+     "tol": 0.05,
+     "how": "body without volume lever; scale of the pictures: 90 + lever 5.99 = the maker's 96 and 62.5 + rocker + keys = 68.46"
+    },
+    "h": {"v": 14.99, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "metal only: 0.40 to 15.39 above the desk"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.75, "c": "photo", "src": "TOP", "tol": 0.05, "how": "corner radius of the outline from above"},
+    "top_edge_chamfer": {"v": 0.22, "c": "photo", "src": "TOP", "tol": 0.05},
+    "bottom_edge_chamfer": {"v": 0.23, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "reel_opening_dia": {"v": 57.54, "c": "photo", "src": "TOP", "tol": 0.05, "how": "57.98 at the upper edge of its 0.22 chamfer"},
+    "reel_opening_chamfer": {"v": 0.22, "c": "photo", "src": "TOP", "tol": 0.05},
+    "display_opening_w": {"v": 13.99, "c": "photo", "src": "TOP", "tol": 0.05},
+    "display_opening_d": {"v": 7.71, "c": "photo", "src": "TOP", "tol": 0.05},
+    "display_opening_r": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outer edge"},
+    "mic_hole_dia": {"v": 0.86, "c": "photo", "src": "TOP", "tol": 0.05, "how": "upper edge about 1.0"},
+    "led_hole_dia": {"v": 0.88, "c": "photo", "src": "TOP", "tol": 0.05},
+    "lamp_hole_dia": {"v": 4.95, "c": "photo", "src": "TOP", "tol": 0.05},
+    "key_step_y": {"v": 67.55, "c": "photo", "src": "TOP", "tol": 0.05, "how": "flat top ends at 67.31, then a 0.24 chamfer"},
+    "key_floor_z": {"v": 9.06, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "above the desk"},
+    "key_floor_edge_chamfer": {"v": 0.16, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "key_well_w": {"v": 46.92, "c": "photo", "src": "TOP", "tol": 0.05},
+    "key_well_corner_r": {"v": 2.9, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "seen from the left, where step and floor meet"},
+    "key_well_inner_corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.15},
+    "plus_minus_recess_r": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.05, "how": "round both keys, one stadium outline: outer edge 3.09, inner 2.90"},
+    "plus_minus_recess_depth": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "a faint step in every picture"},
+    "user_recess_len": {"v": 19.06, "c": "photo", "src": "RIGHT", "tol": 0.05},
+    "user_recess_h": {"v": 7.82, "c": "photo", "src": "RIGHT", "tol": 0.05},
+    "user_recess_depth": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "a faint step in every picture"},
+    "slit_len": {"v": 9.18, "c": "photo", "src": "S_B", "tol": 0.2, "how": "speaker slit, y 51.6 to 60.78; laid flat with a solved camera"},
+    "slit_h": {"v": 0.92, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "its front end shows below the rocker"},
+    "slit_depth": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "black, not visible"},
+    "back_opening_w": {"v": 60.38, "c": "photo", "src": "BOTTOM", "tol": 0.07},
+    "back_opening_d": {"v": 87.8, "c": "photo", "src": "BOTTOM", "tol": 0.07},
+    "back_opening_r": {"v": 1.6, "c": "photo", "src": "BOTTOM", "tol": 0.1},
+    "back_rim": {"v": 1.07, "c": "photo", "src": "BOTTOM", "tol": 0.07}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the metal, 0.40 above the desk",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT+FRONT+BOTTOM",
+    "tol": 0.07,
+    "solids": [
+     {"inset": [[0.23, 0], [0, 0.23], [0, 14.77], [0.22, 14.99]], "w": 62.5, "d": 90.0, "r": 2.75},
+     {
+      "side": [
+       [22.31, 17.0], [22.31, 14.99], [22.55, 14.75], [22.55, 11.56], [22.594, 11.056], [22.725, 10.568], [22.939, 10.11], [23.228, 9.696], [23.586, 9.338], [24.0, 9.049],
+       [24.458, 8.835], [24.946, 8.704], [25.45, 8.66], [44.84, 8.66], [45.6, 7.9], [48, 7.9], [48, 17.0]
+      ],
+      "w": 48.92,
+      "at": [-8.79, 0, 0],
+      "cut": true
+     },
+     {"box": [43.9, 9.6, 5.4], "r": 0.3, "at": [-6.29, 20.8, 8.66], "cut": true},
+     {
+      "side": [
+       [-46.5, 1.2], [-46.5, 13.82], [-42.54, 13.82], [-41.316, 13.779], [-40.473, 13.657], [-39.762, 13.455], [-39.151, 13.173], [-38.633, 12.814], [-38.207, 12.377],
+       [-37.873, 11.862], [-37.633, 11.262], [-37.488, 10.552], [-37.44, 9.52], [-37.44, 5.5], [-37.488, 4.468], [-37.633, 3.758], [-37.873, 3.158], [-38.207, 2.643],
+       [-38.633, 2.206], [-39.151, 1.847], [-39.762, 1.565], [-40.473, 1.363], [-41.316, 1.241], [-42.54, 1.2]
+      ],
+      "w": 70,
+      "cut": true
+     },
+     {"rz": [[0, -2.2], [28.77, -2.2], [28.77, -0.22], [28.99, 0.0], [29.2, 0.21], [29.2, 1], [0, 1], [0, -2.2]], "at": [0.0, -8.723, 14.99], "cut": true},
+     {"inset": [[0.3, -1.3], [0.3, -0.28], [0.0, 0.0], [0.0, 0.6]], "w": 13.99, "d": 7.71, "r": 1.6, "at": [21.885, -38.755, 14.99], "cut": true},
+     {"rz": [[0, -2.5], [0.4, -2.5], [0.4, -0.08], [0.5, 0.02], [0.5, 1], [0, 1], [0, -2.5]], "at": [-10.01, -39.44, 14.99], "cut": true},
+     {"cyl": [0.88, 3], "at": [-0.015, -39.443, 13.39], "cut": true},
+     {"cyl": [4.95, 3], "at": [-23.66, 16.93, 13.39], "cut": true},
+     {
+      "xy": [
+       [-0.673, 4.917], [-1.127, 5.291], [-1.646, 5.568], [-2.208, 5.739], [-2.794, 5.797], [-3.379, 5.74], [-3.942, 5.569], [-4.461, 5.292], [-4.915, 4.919],
+       [-5.289, 4.465], [-5.566, 3.946], [-5.737, 3.384], [-5.795, 2.798], [-5.738, 2.213], [-5.567, 1.65], [-5.29, 1.131], [-4.917, 0.677], [0.673, -4.918], [1.127, -5.292],
+       [1.646, -5.569], [2.208, -5.74], [2.794, -5.798], [3.379, -5.741], [3.942, -5.57], [4.461, -5.293], [4.915, -4.92], [5.289, -4.466], [5.566, -3.947], [5.737, -3.385],
+       [5.795, -2.799], [5.738, -2.214], [5.567, -1.651], [5.29, -1.132], [4.917, -0.678]
+      ],
+      "h": 2,
+      "at": [23.355, 15.348, 14.89],
+      "cut": true
+     },
+     {"cyl": [5.0, 3], "at": [26.15, 12.55, 13.39], "cut": true},
+     {"cyl": [5.0, 3], "at": [20.56, 18.145, 13.39], "cut": true},
+     {"box": [0.68, 18.29, 3], "r": 0.339, "at": [21.6, 32.175, 13.39], "cut": true},
+     {"box": [0.68, 18.29, 3], "r": 0.339, "at": [25.33, 32.175, 13.39], "cut": true},
+     {"cyl": [9.46, 8], "at": [23.44, 42.0, 7.51], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.3, 36], "at": [23.44, 12.8, 7.51], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [6.1, 14], "at": [-10.05, -32.0, 7.59], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.1, 14], "at": [-0.05, -32.0, 7.59], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.1, 14], "at": [9.95, -32.0, 7.59], "axis": [0, -1, 0], "cut": true},
+     {"box": [18.7, 7.92, 6], "r": 3.955, "at": [-29.85, -8.85, 9.27], "axis": [-1, 0, 0], "cut": true},
+     {"box": [9.18, 0.92, 6], "r": 0.459, "at": [-28.25, 11.19, 6.9], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [2.75, 6], "at": [-30.05, 19.5, 10.01], "axis": [-1, 0, 0], "cut": true},
+     {"box": [13.72, 3.71, 6], "r": 1.854, "at": [-29.65, 32.04, 4.335], "axis": [-1, 0, 0], "cut": true},
+     {"box": [12.17, 7.68, 6], "r": 1.45, "at": [29.65, -26.39, 7.5], "axis": [1, 0, 0], "cut": true},
+     {"box": [18.84, 7.6, 6], "r": 3.799, "at": [31.15, -8.72, 7.5], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.97, 6], "at": [29.65, -14.35, 7.5], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [4.97, 6], "at": [29.65, -3.09, 7.5], "axis": [1, 0, 0], "cut": true},
+     {
+      "xy": [
+       [28.59, -43.9], [28.902, -43.869], [29.202, -43.778], [29.479, -43.63], [29.721, -43.431], [29.92, -43.189], [30.068, -42.912], [30.159, -42.612], [30.19, -42.3],
+       [30.19, 42.3], [30.159, 42.612], [30.068, 42.912], [29.92, 43.189], [29.721, 43.431], [29.479, 43.63], [29.202, 43.778], [28.902, 43.869], [28.59, 43.9],
+       [-28.59, 43.9], [-28.902, 43.869], [-29.202, 43.778], [-29.479, 43.63], [-29.721, 43.431], [-29.92, 43.189], [-30.068, 42.912], [-30.159, 42.612], [-30.19, 42.3],
+       [-30.19, -42.3], [-30.159, -42.612], [-30.068, -42.912], [-29.92, -43.189], [-29.721, -43.431], [-29.479, -43.63], [-29.202, -43.778], [-28.902, -43.869],
+       [-28.59, -43.9]
+      ],
+      "h": 3.1,
+      "at": [0.01, 0, -2.0],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#c4c4c6",
+   "finish": "satin, very fine blasted grain; crisp 0.22 mm chamfer on the upper edge that catches a bright line",
+   "detail": [
+    "Upper face, side walls and rim are one piece of metal: no seam on any picture.",
+    "Rear edge and both rear corners are ivory plastic, flush with the metal (rear_insert), with a thin dark seam.",
+    "Front left quarter is cut away as an open well under the three keys: open to the front and to the left, with a black opening in its rear wall behind the key arms.",
+    "Left wall, behind the rocker: hinge bracket with two screws, the speaker slit and the turned end of a pin.",
+    "Right wall: engraved approval marks in thin outline letters."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "outline, corner radius and every opening",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "height, chamfers, key well, mode opening",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://assets.teenage.engineering/_img/66f277fcbc8939145aaad5f4_4096.webp",
+     "shows": "openings and marks",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "key well from the front",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "wall behind the rocker",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "real light from the rear left",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": [
+    "Rounded box 62.5 x 90 x 14.99, r 2.75.",
+    "Chamfer the upper edge 0.22 and the lower edge 0.23.",
+    "Cut the key well: x 0 to 46.92, y 67.55 to the front, from 9.06 above the desk upward.",
+    "Bore the reel opening 57.54 with a 0.22 chamfer.",
+    "Cut the display, lamp, meter, key, socket and side openings.",
+    "Open it from below: 60.38 x 87.8, r 1.6."
+   ],
+   "unknown": ["inside of the milled block and wall thickness: no picture of an opened unit was found", "depth of the reel opening (2.2 is an estimate)"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "key_well_back",
+   "name": "Black opening behind the keys",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 43.6, "c": "est", "src": null, "tol": 1, "how": "fills the opening"},
+    "d": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "only seen as black"},
+    "hgt": {"v": 5.2, "c": "est", "src": null, "tol": 0.6, "how": "fills the opening"}
+   },
+   "profile": {"kind": "solids", "base": "its lower edge", "c": "est", "src": "FRONT", "tol": 0.6, "solids": [{"box": [43.6, 0.4, 5.2], "r": 0.1}]},
+   "look": {"type": "panel"},
+   "material": "black: inside of the unit, not visible",
+   "colour": "#0b0b0c",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "black between the key arms",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041065.jpg",
+     "shows": "real photo",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_FRONT",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_08.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "black corner behind the key",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Black plate at the rear of the opening."],
+   "unknown": ["everything: only seen as black"],
+   "used_for": ["body.key_well_back"]
+  },
+  {
+   "id": "rear_insert",
+   "name": "Rear edge insert with both rear corners",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 62.5, "c": "photo", "src": "REAR", "tol": 0.06},
+    "d": {"v": 7.56, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "how far it runs along both side walls"},
+    "h": {"v": 12.62, "c": "photo", "src": "REAR", "tol": 0.06, "how": "seams at 1.60 and 14.22 above the desk"}
+   },
+   "dims": {
+    "corner_r_plan": {"v": 2.75, "c": "photo", "src": "TOP", "tol": 0.05, "how": "corner radius of the outline from above"},
+    "end_corner_along": {"v": 5.1, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "the round corner of its end takes 5.1 along the wall"},
+    "end_corner_up": {"v": 4.3, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "and 4.3 in height; squarer than a circle"},
+    "jack_hole_dia": {"v": 3.72, "c": "photo", "src": "REAR", "tol": 0.06},
+    "jack_mouth_dia": {"v": 4.1, "c": "photo", "src": "REAR", "tol": 0.06},
+    "usb_mouth_w": {"v": 8.69, "c": "photo", "src": "REAR", "tol": 0.1},
+    "usb_mouth_h": {"v": 2.95, "c": "photo", "src": "REAR", "tol": 0.1},
+    "lever_opening_dia": {"v": 10.06, "c": "photo", "src": "REAR", "tol": 0.06},
+    "thickness": {"v": 1.9, "c": "photo", "src": "S_RL", "tol": 0.3, "how": "the ivory wall of the empty holes is about this deep; laid flat with a solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its lower seam, 1.60 above the desk; middle of the body in plan",
+    "c": "photo",
+    "src": "REAR+LEFT",
+    "tol": 0.07,
+    "solids": [
+     {
+      "xy": [
+       [28.5, -45.0], [29.036, -44.947], [29.552, -44.791], [30.028, -44.537], [30.445, -44.195], [30.787, -43.778], [31.041, -43.302], [31.197, -42.786], [31.25, -42.25],
+       [31.25, 42.25], [31.197, 42.786], [31.041, 43.302], [30.787, 43.778], [30.445, 44.195], [30.028, 44.537], [29.552, 44.791], [29.036, 44.947], [28.5, 45.0],
+       [-28.5, 45.0], [-29.036, 44.947], [-29.552, 44.791], [-30.028, 44.537], [-30.445, 44.195], [-30.787, 43.778], [-31.041, 43.302], [-31.197, 42.786], [-31.25, 42.25],
+       [-31.25, -42.25], [-31.197, -42.786], [-31.041, -43.302], [-30.787, -43.778], [-30.445, -44.195], [-30.028, -44.537], [-29.552, -44.791], [-29.036, -44.947],
+       [-28.5, -45.0]
+      ],
+      "holes": [
+       [
+        [28.45, -43.1], [28.626, -43.083], [28.794, -43.031], [28.95, -42.948], [29.086, -42.836], [29.198, -42.7], [29.281, -42.544], [29.333, -42.376], [29.35, -42.2],
+        [29.35, 42.2], [29.333, 42.376], [29.281, 42.544], [29.198, 42.7], [29.086, 42.836], [28.95, 42.948], [28.794, 43.031], [28.626, 43.083], [28.45, 43.1],
+        [-28.45, 43.1], [-28.626, 43.083], [-28.794, 43.031], [-28.95, 42.948], [-29.086, 42.836], [-29.198, 42.7], [-29.281, 42.544], [-29.333, 42.376], [-29.35, 42.2],
+        [-29.35, -42.2], [-29.333, -42.376], [-29.281, -42.544], [-29.198, -42.7], [-29.086, -42.836], [-28.95, -42.948], [-28.794, -43.031], [-28.626, -43.083],
+        [-28.45, -43.1]
+       ]
+      ],
+      "h": 20,
+      "at": [0, 0, -3],
+      "within": {
+       "side": [
+        [-46.5, 0.0], [-46.5, 12.62], [-42.54, 12.62], [-41.316, 12.579], [-40.473, 12.457], [-39.762, 12.255], [-39.151, 11.973], [-38.633, 11.614], [-38.207, 11.177],
+        [-37.873, 10.662], [-37.633, 10.062], [-37.488, 9.352], [-37.44, 8.32], [-37.44, 4.3], [-37.488, 3.268], [-37.633, 2.558], [-37.873, 1.958], [-38.207, 1.443],
+        [-38.633, 1.006], [-39.151, 0.647], [-39.762, 0.365], [-40.473, 0.163], [-41.316, 0.041], [-42.54, -0.0]
+       ],
+       "w": 70
+      }
+     },
+     {"rz": [[0, 0], [1.86, 0], [1.86, 2.3], [2.05, 2.51], [2.05, 4], [0, 4]], "at": [-10.05, -42.49, 6.39], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, 0], [1.86, 0], [1.86, 2.3], [2.05, 2.51], [2.05, 4], [0, 4]], "at": [-0.05, -42.49, 6.39], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, 0], [1.86, 0], [1.86, 2.3], [2.05, 2.51], [2.05, 4], [0, 4]], "at": [9.95, -42.49, 6.39], "axis": [0, -1, 0], "cut": true},
+     {"box": [8.31, 2.57, 6], "r": 1.28, "at": [21.9, -42.0, 6.295], "axis": [0, -1, 0], "cut": true},
+     {"inset": [[0.19, 0], [0.19, 0.4], [0, 0.6], [0, 3]], "w": 8.69, "d": 2.95, "r": 1.47, "at": [21.9, -44.4, 6.295], "axis": [0, -1, 0], "cut": true},
+     {"box": [21.24, 1.01, 6], "r": 0.5, "at": [3.51, -42.0, 10.38], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [10.06, 6], "at": [-22.783, -42.0, 6.327], "axis": [0, -1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ivory plastic (polycarbonate or ABS, est), moulded into the metal body",
+   "colour": "#dcd7d2",
+   "finish": "matt, very fine grain",
+   "detail": [
+    "Flush with the metal all round; the ends on the left and right wall are half ovals.",
+    "Holes for three 3.5 mm sockets, one USB-C socket and the disc of the volume lever.",
+    "A metal bar shows through it above the three sockets (rear_bar).",
+    "Black figures 3 2 1 below the sockets as seen from behind, USB in a black box with round corners."
+   ],
+   "printed": "1 2 3, USB",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa71_4096.webp",
+     "shows": "whole edge straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "its end on the side wall",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "MR_REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/rhFZHBBZqSWqYHzyYyCkKY.jpg",
+     "shows": "real photo",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "GN_REAR",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_06.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "real photo, corner and depth of the holes",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GUIDE_REAR",
+     "url": "https://assets.teenage.engineering/_img/66eb2564b275fe6ebee9bbf9_opt.svg",
+     "shows": "names",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": [
+    "Take the outer skin of the body between z 1.60 and 14.22 from the rear edge to y 7.56, round its ends.",
+    "Cut three socket holes, the USB slot, the bar slot and the round hole for the volume lever."
+   ],
+   "unknown": ["how it is keyed into the metal"],
+   "used_for": ["body.rear_insert"]
+  },
+  {
+   "id": "rear_bar",
+   "name": "Metal bar in the rear edge",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "REAR", "tol": 0.06},
+    "d": {"v": 1.9, "c": "est", "src": null, "tol": 0.4, "how": "as thick as the insert"},
+    "hgt": {"v": 0.97, "c": "photo", "src": "REAR", "tol": 0.06}
+   },
+   "dims": {"end_r": {"v": 0.48, "c": "photo", "src": "REAR", "tol": 0.06}},
+   "profile": {
+    "kind": "solids",
+    "base": "its own middle, on the wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.05,
+    "solids": [{"box": [21.2, 0.97, 1.9], "r": 0.484, "at": [0, 0, -1.9]}]
+   },
+   "look": {"type": "strip"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#a9a9ab",
+   "finish": "satin metal like the body, thin dark seam round it",
+   "detail": ["Both ends fully round, flush with the ivory insert. Shorter than the bar of the TX-6 (24.13)."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa71_4096.webp",
+     "shows": "place and size",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "MR_REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/rhFZHBBZqSWqYHzyYyCkKY.jpg",
+     "shows": "real photo",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "GN_REAR",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_06.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "real photo",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Bar 21.2 x 0.97 with round ends, flush."],
+   "unknown": ["what it is for (the maker does not say)"],
+   "used_for": ["body.rear_bar"]
+  },
+  {
+   "id": "main_ring",
+   "name": "Ring round the 6.35 mm main output",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.46, "c": "photo", "src": "S_FR", "tol": 0.1, "how": "four views: 9.45 to 9.47; laid flat with a solved camera"},
+    "h": {"v": 2.0, "c": "photo", "src": "S_FR", "tol": 0.4, "how": "ivory wall of the bore, then the black socket; laid flat with a solved camera"}
+   },
+   "dims": {"bore_dia": {"v": 6.42, "c": "photo", "src": "S_FR", "tol": 0.1, "how": "four views; laid flat with a solved camera"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall",
+    "c": "photo",
+    "src": "S_FR",
+    "tol": 0.12,
+    "solids": [{"rz": [[3.21, -2.0], [4.73, -2.0], [4.73, 0], [3.31, 0], [3.21, -0.1], [3.21, -2.0]]}]
+   },
+   "look": {"type": "ring"},
+   "material": "ivory plastic, moulded into the metal",
+   "colour": "#e9e4da",
+   "finish": "matt",
+   "detail": ["Flush with the front edge."],
+   "references": [
+    {
+     "source": "S_FR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041066.jpg",
+     "shows": "empty socket",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "empty socket",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "empty socket",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_FRONT",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_08.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Flat ring, 9.46 outside, 6.42 inside, flush with the front edge."],
+   "used_for": ["body.main_ring"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm TRRS socket",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 3.72, "c": "photo", "src": "REAR", "tol": 0.06, "how": "hole in the insert"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "sits behind the wall, nothing stands out"}
+   },
+   "dims": {
+    "bore_dia": {"v": 3.58, "c": "3p", "src": "std:jack_3_5_plain_samesky_sj1_353", "how": "usual bore of such a socket"},
+    "depth_seen": {"v": 12.0, "c": "est", "src": null, "tol": 2, "how": "a 3.5 mm plug is 14 mm long"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.1,
+    "solids": [{"rz": [[1.79, -12], [3.0, -12], [3.0, -1.9], [1.79, -1.9], [1.79, -12]], "colour": "#0b0b0c"}, {"cyl": [6.0, 0.4], "at": [0, 0, -12.4], "colour": "#050506"}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic socket behind the ivory hole",
+   "colour": "#0b0b0c",
+   "finish": "matt black bore",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa71_4096.webp",
+     "shows": "three sockets straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "GN_REAR",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_06.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "MR_REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/rhFZHBBZqSWqYHzyYyCkKY.jpg",
+     "shows": "real photo",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "ivory wall, black below it",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Black tube, bore 3.58, behind the ivory insert."],
+   "unknown": ["maker and type of the socket"],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["io.jack_1", "io.jack_2", "io.jack_3"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm main output socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.42, "c": "photo", "src": "S_FR", "tol": 0.1, "how": "bore in the ring; laid flat with a solved camera"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "sits behind the wall"}
+   },
+   "dims": {
+    "bore_dia": {"v": 6.35, "c": "3p", "src": "std:jack_6_35_enclosed_switchcraft_hidjax", "how": "nominal size of the plug"},
+    "depth_seen": {"v": 31.6, "c": "est", "src": null, "tol": 4, "how": "a 6.35 mm plug is 31 mm long"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "S_FR",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[3.25, -31.6], [4.6, -31.6], [4.6, -2.05], [3.25, -2.05], [3.25, -31.6]], "colour": "#0b0b0c"},
+     {"cyl": [9.0, 0.4], "at": [0, 0, -32.0], "colour": "#050506"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic socket",
+   "colour": "#0b0b0c",
+   "finish": "matt black bore",
+   "references": [
+    {
+     "source": "S_FR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041066.jpg",
+     "shows": "empty socket",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_FRONT",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_08.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "MR_ADAPT",
+     "url": "https://cdn.mos.cms.futurecdn.net/VMrvqcMYsP4niTncrh49Kb.jpg",
+     "shows": "with the adapter pulled out",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "GUIDE_FRONT",
+     "url": "https://assets.teenage.engineering/_img/66eb2564b275fe6ebee9bbf4_opt.svg",
+     "shows": "name",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Black tube behind the ring."],
+   "unknown": ["maker and type of the socket"],
+   "standard_part": "jack_6_35_enclosed_switchcraft_hidjax",
+   "used_for": ["io.main"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB-C socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.31, "c": "photo", "src": "REAR", "tol": 0.06, "how": "opening in the insert"},
+    "hgt": {"v": 2.57, "c": "photo", "src": "REAR", "tol": 0.1},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "sits behind the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.34, "c": "3p", "src": "std:usb_c_receptacle"},
+    "opening_h": {"v": 2.56, "c": "3p", "src": "std:usb_c_receptacle"},
+    "tongue_w": {"v": 6.7, "c": "3p", "src": "std:usb_c_receptacle"},
+    "tongue_h": {"v": 0.7, "c": "3p", "src": "std:usb_c_receptacle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.1,
+    "solids": [
+     {
+      "xy": [
+       [2.9, -1.58], [3.206, -1.55], [3.501, -1.46], [3.772, -1.315], [4.01, -1.12], [4.205, -0.882], [4.35, -0.611], [4.44, -0.316], [4.47, -0.01], [4.47, 0.01],
+       [4.44, 0.316], [4.35, 0.611], [4.205, 0.882], [4.01, 1.12], [3.772, 1.315], [3.501, 1.46], [3.206, 1.55], [2.9, 1.58], [-2.9, 1.58], [-3.206, 1.55], [-3.501, 1.46],
+       [-3.772, 1.315], [-4.01, 1.12], [-4.205, 0.882], [-4.35, 0.611], [-4.44, 0.316], [-4.47, 0.01], [-4.47, -0.01], [-4.44, -0.316], [-4.35, -0.611], [-4.205, -0.882],
+       [-4.01, -1.12], [-3.772, -1.315], [-3.501, -1.46], [-3.206, -1.55], [-2.9, -1.58]
+      ],
+      "holes": [
+       [
+        [2.9, -1.28], [3.148, -1.256], [3.386, -1.183], [3.606, -1.066], [3.798, -0.908], [3.956, -0.716], [4.073, -0.496], [4.146, -0.258], [4.17, -0.01], [4.17, 0.01],
+        [4.146, 0.258], [4.073, 0.496], [3.956, 0.716], [3.798, 0.908], [3.606, 1.066], [3.386, 1.183], [3.148, 1.256], [2.9, 1.28], [-2.9, 1.28], [-3.148, 1.256],
+        [-3.386, 1.183], [-3.606, 1.066], [-3.798, 0.908], [-3.956, 0.716], [-4.073, 0.496], [-4.146, 0.258], [-4.17, 0.01], [-4.17, -0.01], [-4.146, -0.258],
+        [-4.073, -0.496], [-3.956, -0.716], [-3.798, -0.908], [-3.606, -1.066], [-3.386, -1.183], [-3.148, -1.256], [-2.9, -1.28]
+       ]
+      ],
+      "h": 5.4,
+      "at": [0, 0, -7.4],
+      "colour": "#8f9093",
+      "metal": true
+     },
+     {"box": [8.9, 3.1, 0.3], "r": 1.5, "at": [0, 0, -7.6], "colour": "#0b0b0c"},
+     {"box": [6.7, 0.7, 5.0], "r": 0.1, "at": [0, 0, -7.4], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell, black tongue",
+   "colour": "#8f9093",
+   "finish": "dark inside in every picture",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa71_4096.webp",
+     "shows": "straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "MR_REAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/rhFZHBBZqSWqYHzyYyCkKY.jpg",
+     "shows": "real photo",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "GN_REAR",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_06.jpg",
+     "shows": "real photo, tongue visible",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "slot in real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Shell and tongue of the standard USB-C receptacle behind the insert."],
+   "standard_part": "usb_c_receptacle",
+   "used_for": ["io.usb"]
+  },
+  {
+   "id": "reel",
+   "name": "Motorised tape reel wheel",
+   "kind": "jog",
+   "count": 1,
+   "size": {
+    "dia": {"v": 57.12, "c": "photo", "src": "TOP", "tol": 0.05, "how": "wall of the wheel; its flat face ends at 56.66"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "only its upper 0.3 mm shows in the gap"}
+   },
+   "dims": {
+    "opening_dia": {"v": 57.54, "c": "photo", "src": "TOP", "tol": 0.05, "how": "dark gap 0.21 wide all round"},
+    "flat_dia": {"v": 56.66, "c": "photo", "src": "TOP", "tol": 0.05},
+    "edge_chamfer": {"v": 0.23, "c": "photo", "src": "TOP", "tol": 0.05},
+    "height_above_top": {
+     "v": 0.0,
+     "c": "photo",
+     "src": "S_A",
+     "tol": 0.08,
+     "how": "flush: +0.02 and +0.08 from its edges in five solved shop photos, no step in the side views; laid flat with a solved camera"
+    },
+    "disc_hole_dia": {"v": 15.2, "c": "photo", "src": "TOP", "tol": 0.08, "how": "outer side of the fine groove round the disc"},
+    "line_r0": {"v": 8.52, "c": "photo", "src": "TOP", "tol": 0.05},
+    "line_r1": {"v": 27.64, "c": "photo", "src": "TOP", "tol": 0.05},
+    "line_w": {"v": 0.08, "c": "photo", "src": "TOP", "tol": 0.03}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside, 2.0 below the top face",
+    "c": "photo",
+    "src": "TOP+S_A",
+    "tol": 0.06,
+    "solids": [{"rz": [[0, 0], [28.56, 0], [28.56, 1.77], [28.33, 2.0], [7.6, 2.0], [7.6, 1.6], [0, 1.6]]}]
+   },
+   "look": {"type": "jog_wheel", "style": "alu", "cap_color": "#c6c6c8"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#c6c6c8",
+   "finish": "satin like the top face, thin bright chamfer on its edge",
+   "detail": [
+    "Real side outline: a flat plate with a straight wall and one 0.23 mm chamfer of 45 degrees. No dish, no ribs, no knurl, no rim.",
+    "It lies flush with the top face; only the dark gap (0.21) between two chamfers separates them.",
+    "Printed on it, and turning with it: '96 / 24' and '3, two rings, M in a frame', both turned by 45 degrees, and two hairlines from the disc outward at 45 degrees (upper right and lower left).",
+    "Place of rest in the maker's pictures: as printed here."
+   ],
+   "printed": "96 / 24; 3 [two rings] M",
+   "motion": {"kind": "rotate", "axis": "z", "endless": true, "driven": "motor: turns while playing and recording; turned by hand to wind, scrub or go through menus (guide)"},
+   "mount": "on a motor below the top face (maker: motorised reel)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan, gap, lines, print",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BTOP",
+     "url": "https://assets.teenage.engineering/_img/684689e25740f25d964ac614_4096.webp",
+     "shows": "same on the black edition",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "low view of the edge",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "BCLOSE",
+     "url": "https://assets.teenage.engineering/_img/6847eb4cba47600f133d4741_5120.webp",
+     "shows": "edge and print close up",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "GN_TOP",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_03.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {"source": "GUIDE", "url": "https://teenage.engineering/guides/tp-7", "shows": "what it does"}
+   ],
+   "build": ["Turn a plate 57.12 dia with a 0.23 chamfer.", "Turn the seat 15.2 dia for the disc.", "Set it in the opening 57.54, flush.", "Print words and lines in dark grey."],
+   "unknown": ["thickness, hub and motor below the top face"],
+   "used_for": ["reel.wheel"]
+  },
+  {
+   "id": "reel_disc",
+   "name": "Mirror disc in the middle of the reel",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 15.04, "c": "photo", "src": "TOP", "tol": 0.05}, "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "only its face shows"}},
+   "dims": {
+    "groove_outer_dia": {"v": 15.2, "c": "photo", "src": "TOP", "tol": 0.08},
+    "dimple_dia": {"v": 1.13, "c": "photo", "src": "TOP", "tol": 0.05},
+    "dimple_circle_r": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.05},
+    "dimple_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.15, "how": "turned cups, shaded like a cone"},
+    "dimple_count": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0, "how": "120 degrees apart"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the seat in the reel",
+    "c": "photo",
+    "src": "TOP+S_A",
+    "tol": 0.06,
+    "solids": [
+     {"rz": [[0, 0], [7.52, 0], [7.52, 0.37], [7.49, 0.4], [0, 0.4]]},
+     {"rz": [[0, 0.1], [0.565, 0.4], [0.565, 0.8], [0, 0.8]], "at": [-1.28, -4.842, 0], "cut": true},
+     {"rz": [[0, 0.1], [0.565, 0.4], [0.565, 0.8], [0, 0.8]], "at": [4.84, 1.303, 0], "cut": true},
+     {"rz": [[0, 0.1], [0.565, 0.4], [0.565, 0.8], [0, 0.8]], "at": [-3.51, 3.539, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "other", "style": "mirror"},
+   "material": "polished metal (steel or aluminium, est)",
+   "colour": "#d4d2d2",
+   "finish": "mirror polish: it reflects the room, black or white by view",
+   "detail": ["Flush with the reel, a fine dark groove round it.", "Three turned dimples on a circle of 5.0 mm radius; fine turning rings inside them.", "Turns with the reel."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan and dimples",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "white reflection in real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "white reflection in real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "HAND",
+     "url": "https://assets.teenage.engineering/_img/645bd52238efc47f2e737d02_4096.webp",
+     "shows": "dark reflection",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BTOP",
+     "url": "https://assets.teenage.engineering/_img/684689e25740f25d964ac614_4096.webp",
+     "shows": "black edition",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Disc 15.04, mirror finish.", "Three cone dimples 1.13 dia."],
+   "unknown": ["what the dimples are for"],
+   "used_for": ["reel.disc"]
+  },
+  {
+   "id": "display_glass",
+   "name": "Display window",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.46, "c": "photo", "src": "TOP", "tol": 0.05, "how": "x 46.46 to 59.92"},
+    "d": {"v": 7.23, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 2.67 to 9.90"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "usual cover glass"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.99, "c": "photo", "src": "TOP", "tol": 0.05},
+    "opening_d": {"v": 7.71, "c": "photo", "src": "TOP", "tol": 0.05},
+    "opening_corner_r": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.2},
+    "corner_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.2},
+    "below_top": {"v": 0.28, "c": "photo", "src": "S_RL", "tol": 0.12, "how": "0.2 to 0.35: wall seen above the glass; laid flat with a solved camera"},
+    "active_x0": {"v": 47.17, "c": "photo", "src": "TOP", "tol": 0.1},
+    "active_w": {"v": 11.76, "c": "photo", "src": "TOP", "tol": 0.05, "how": "64 pixels"},
+    "active_y0": {"v": 3.3, "c": "photo", "src": "TOP", "tol": 0.15},
+    "active_d": {"v": 5.88, "c": "photo", "src": "TOP", "tol": 0.05, "how": "32 pixels"},
+    "pixel_pitch": {"v": 0.18, "c": "photo", "src": "TOP", "tol": 0.0, "how": "from the pixel pattern, both directions"},
+    "picture_seems_below_top": {
+     "v": 0.6,
+     "c": "photo",
+     "src": "S_RL",
+     "tol": 0.15,
+     "how": "shift of the picture against the frame between three views, through the glass; laid flat with a solved camera"
+    },
+    "pixels_w": {"v": 64.0, "c": "pub", "src": "PAGE"},
+    "pixels_h": {"v": 32.0, "c": "pub", "src": "PAGE"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.07,
+    "solids": [{"inset": [[0, 0], [0, 0.72], [0.08, 0.8]], "w": 13.42, "d": 7.19, "r": 1.4}]
+   },
+   "look": {"type": "display", "style": "oled", "screen": "oled_mono"},
+   "material": "black glass or clear plastic over an OLED (est)",
+   "colour": "#07080b",
+   "finish": "glossy black; light blue-white pixels when on",
+   "detail": [
+    "64 x 32 pixel monochrome, landscape. Off = plain glossy black.",
+    "Sits about 0.28 below the top face in an opening with a rounded upper edge.",
+    "Our own generic drawing goes on it, never the maker's screens."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "outline, corner and pixels",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "low view, edge of the opening",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real photo, on",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "C77",
+     "url": "https://s3files.core77.com/blog/images/1402723_81_123387_AH2pT7nsO.jpg",
+     "shows": "close-up, on",
+     "found_on": "https://www.core77.com/posts/123387/Great-Design-This-Audio-Recording-Device-with-Analog-Controls"
+    },
+    {
+     "source": "BTOP",
+     "url": "https://assets.teenage.engineering/_img/684689e25740f25d964ac614_4096.webp",
+     "shows": "black edition",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Opening 13.99 x 7.71, r 1.6, upper edge broken by 0.28.", "Glass 13.42 x 7.19, 0.28 below the top.", "Pixel field 11.76 x 5.88 from x 47.17, y 3.3."],
+   "unknown": ["type of the display"],
+   "used_for": ["display"]
+  },
+  {
+   "id": "mic_floor",
+   "name": "Bottom of the microphone hole",
+   "kind": "grille",
+   "count": 1,
+   "size": {"dia": {"v": 0.79, "c": "est", "src": null, "tol": 0.1, "how": "fills the hole"}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "not visible"}},
+   "dims": {
+    "hole_dia": {"v": 0.86, "c": "photo", "src": "TOP", "tol": 0.05},
+    "hole_upper_edge_dia": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.08},
+    "below_top": {"v": 2.2, "c": "est", "src": null, "tol": 1, "how": "black in all views, up to 50 degrees from the side the wall shows"}
+   },
+   "profile": {"kind": "solids", "base": "its underside", "c": "est", "src": "TOP", "tol": 0.3, "solids": [{"cyl": [0.79, 0.3]}]},
+   "look": {"type": "grille"},
+   "material": "black cloth or mesh of the microphone (est)",
+   "colour": "#0d0f10",
+   "finish": "matt black",
+   "detail": ["One plain hole, no grille: the internal microphone (guide)."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "hole",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "hole in real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GUIDE_REAR",
+     "url": "https://assets.teenage.engineering/_img/66eb2564b275fe6ebee9bbf9_opt.svg",
+     "shows": "name: microphone",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    },
+    {
+     "source": "BTOP",
+     "url": "https://assets.teenage.engineering/_img/684689e25740f25d964ac614_4096.webp",
+     "shows": "same on the black edition",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Hole 0.86 with a small broken edge, black at its bottom."],
+   "unknown": ["depth"],
+   "used_for": ["body.mic"]
+  },
+  {
+   "id": "status_led",
+   "name": "Status light",
+   "kind": "led",
+   "count": 1,
+   "size": {"dia": {"v": 0.86, "c": "photo", "src": "TOP", "tol": 0.05}, "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "as deep as the wall"}},
+   "dims": {"opening_dia": {"v": 0.88, "c": "photo", "src": "TOP", "tol": 0.05}},
+   "profile": {"kind": "solids", "base": "its underside; its face lies a hair below the top", "c": "photo", "src": "TOP", "tol": 0.05, "solids": [{"cyl": [0.86, 1.4]}]},
+   "look": {"type": "led"},
+   "material": "milky light guide (est)",
+   "colour": "#b9b8b8",
+   "finish": "light grey when off; white or red when lit",
+   "light": {"colour": "#f4f4f0", "off": "#b9b8b8", "also": ["#ff2a1c"], "where": "whole face"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "place, lit white",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041095.jpg",
+     "shows": "lit red",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real photo",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {"source": "GUIDE", "url": "https://teenage.engineering/guides/tp-7", "shows": "use"}
+   ],
+   "build": ["Hole 0.88, fill flush."],
+   "used_for": ["lights.status"]
+  },
+  {
+   "id": "record_lamp",
+   "name": "Record lamp",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.91, "c": "photo", "src": "TOP", "tol": 0.07, "how": "4.95 with its edge; 4.82 in the shop photos"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "as deep as the wall"}
+   },
+   "dims": {
+    "opening_dia": {"v": 4.95, "c": "photo", "src": "TOP", "tol": 0.05},
+    "above_top": {"v": 0.0, "c": "photo", "src": "S_A", "tol": 0.1, "how": "0.0 to 0.12 in five views; laid flat with a solved camera"}
+   },
+   "profile": {"kind": "solids", "base": "its underside, its face flush with the top", "c": "photo", "src": "TOP", "tol": 0.06, "solids": [{"cyl": [4.91, 1.4]}]},
+   "look": {"type": "led"},
+   "material": "translucent grey plastic (est)",
+   "colour": "#8f9092",
+   "finish": "matt grey when off, red when lit",
+   "detail": ["Flush with the top face, no key: it lights red while recording."],
+   "light": {"colour": "#ff2a1c", "off": "#8f9092", "where": "whole face"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "place and size",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BCLOSE",
+     "url": "https://assets.teenage.engineering/_img/6847eb4cba47600f133d4741_5120.webp",
+     "shows": "lit red",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BANGLE",
+     "url": "https://assets.teenage.engineering/_img/6846e19e2ab3f728bee01108_5120.webp",
+     "shows": "lit red",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "HAND",
+     "url": "https://assets.teenage.engineering/_img/645bd52238efc47f2e737d02_4096.webp",
+     "shows": "lit red in a real photo",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "off, real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Hole 4.95, fill flush."],
+   "used_for": ["lights.record"]
+  },
+  {
+   "id": "vu_bar",
+   "name": "Level meter light bar",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 0.64, "c": "photo", "src": "TOP", "tol": 0.05},
+    "d": {"v": 18.25, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 68.04 to 86.31"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "as deep as the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 0.68, "c": "photo", "src": "TOP", "tol": 0.05},
+    "opening_d": {"v": 18.27, "c": "photo", "src": "TOP", "tol": 0.05},
+    "end_r": {"v": 0.32, "c": "photo", "src": "TOP", "tol": 0.05},
+    "divider_count": {"v": 13.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted"},
+    "divider_pitch": {"v": 1.34, "c": "photo", "src": "TOP", "tol": 0.01},
+    "first_divider_y": {"v": 69.09, "c": "photo", "src": "TOP", "tol": 0.05},
+    "last_divider_y": {"v": 85.2, "c": "photo", "src": "TOP", "tol": 0.05},
+    "divider_w": {"v": 0.12, "c": "photo", "src": "TOP", "tol": 0.04}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside, its face flush with the top",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.05,
+    "solids": [
+     {"box": [0.64, 18.25, 1.4], "r": 0.319},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -8.085, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -6.742, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -5.4, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -4.057, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -2.715, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -1.372, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, -0.03, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, 1.313, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, 2.655, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, 3.998, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, 5.34, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, 6.683, 1.395], "colour": "#a9aaa8"},
+     {"box": [0.62, 0.12, 0.02], "r": 0.01, "at": [0, 8.025, 1.395], "colour": "#a9aaa8"}
+    ]
+   },
+   "look": {"type": "led"},
+   "material": "smoky translucent plastic (est)",
+   "colour": "#5f605d",
+   "finish": "dark grey when off",
+   "detail": ["14 light segments between 13 lighter dividers. The crosshair line stands at the fourth divider from the rear (y 73.18)."],
+   "light": {"colour": "#f4f4f0", "off": "#5f605d", "also": ["#ff2a1c at the peak"], "where": "fourteen segments"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "both bars, dividers",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real close-up",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "BANGLE",
+     "url": "https://assets.teenage.engineering/_img/6846e19e2ab3f728bee01108_5120.webp",
+     "shows": "lit",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Two slots 0.68 x 18.27 with round ends, fill flush.", "13 dividers, 1.343 apart."],
+   "used_for": ["lights.level_1", "lights.level_2"]
+  },
+  {
+   "id": "plus_key",
+   "name": "Plus key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 4.88, "c": "photo", "src": "TOP", "tol": 0.05}, "h": {"v": 0.45, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "above the top face"}},
+   "dims": {
+    "opening_dia": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.08},
+    "flat_dia": {"v": 4.41, "c": "photo", "src": "TOP", "tol": 0.05},
+    "edge": {"v": 0.23, "c": "photo", "src": "TOP", "tol": 0.05},
+    "sign_len": {"v": 1.95, "c": "photo", "src": "TOP", "tol": 0.05},
+    "sign_w": {"v": 0.1, "c": "photo", "src": "TOP", "tol": 0.03}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face of the unit",
+    "c": "photo",
+    "src": "LEFT+TOP",
+    "tol": 0.05,
+    "solids": [
+     {"rz": [[0, -1.0], [2.44, -1.0], [2.44, 0.22], [2.36, 0.36], [2.205, 0.45], [0, 0.45]]},
+     {"box": [1.95, 0.1, 0.02], "r": 0.01, "at": [0, 0, 0.445], "colour": "#2c3032"},
+     {"box": [0.1, 1.95, 0.02], "r": 0.01, "at": [0, 0, 0.445], "colour": "#2c3032"}
+    ]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#bdbdbf"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#bdbdbf",
+   "finish": "satin metal, soft edge",
+   "detail": ["Stands with its neighbour in one faint stadium-shaped recess that leans 45 degrees."],
+   "printed": "+",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "small dome switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan and sign",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "height",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real close-up",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Pin 4.88 dia, 0.45 out of the top, soft edge.", "Thin dark sign."],
+   "used_for": ["main.plus"]
+  },
+  {
+   "id": "minus_key",
+   "name": "Minus key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 4.88, "c": "photo", "src": "TOP", "tol": 0.05}, "h": {"v": 0.45, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "above the top face"}},
+   "dims": {
+    "opening_dia": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.08},
+    "flat_dia": {"v": 4.41, "c": "photo", "src": "TOP", "tol": 0.05},
+    "edge": {"v": 0.23, "c": "photo", "src": "TOP", "tol": 0.05},
+    "sign_len": {"v": 1.95, "c": "photo", "src": "TOP", "tol": 0.05},
+    "sign_w": {"v": 0.1, "c": "photo", "src": "TOP", "tol": 0.03}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face of the unit",
+    "c": "photo",
+    "src": "LEFT+TOP",
+    "tol": 0.05,
+    "solids": [
+     {"rz": [[0, -1.0], [2.44, -1.0], [2.44, 0.22], [2.36, 0.36], [2.205, 0.45], [0, 0.45]]},
+     {"box": [1.95, 0.1, 0.02], "r": 0.01, "at": [0, 0, 0.445], "colour": "#2c3032"}
+    ]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#bdbdbf"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#bdbdbf",
+   "finish": "satin metal, soft edge",
+   "detail": ["Stands with its neighbour in one faint stadium-shaped recess that leans 45 degrees."],
+   "printed": "-",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "small dome switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan and sign",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "height",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real close-up",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Pin 4.88 dia, 0.45 out of the top, soft edge.", "Thin dark sign."],
+   "same_as": "plus_key",
+   "used_for": ["main.minus"]
+  },
+  {
+   "id": "rec_key",
+   "name": "Record key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.1, "c": "photo", "src": "TOP", "tol": 0.05},
+    "d": {"v": 21.95, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 68.05 to 90.0"},
+    "h": {"v": 3.04, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "thickness: 12.35 to 15.39 above the desk, its face is level with the top"}
+   },
+   "dims": {
+    "rear_end_r": {"v": 1.52, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "the rear end is fully round seen from the side"},
+    "edge": {"v": 0.18, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "corner_r": {"v": 0.2, "c": "photo", "src": "TOP", "tol": 0.1, "how": "all other corners seen from above"},
+    "above_top": {"v": 0.0, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "level with the top face"},
+    "gap_to_next": {"v": 0.55, "c": "photo", "src": "TOP", "tol": 0.05, "how": "0.53, 0.57, 0.54"},
+    "gap_to_step": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.05},
+    "front_left_corner_r": {"v": 2.75, "c": "photo", "src": "TOP", "tol": 0.05, "how": "follows the body"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside, 12.35 above the desk",
+    "c": "photo",
+    "src": "LEFT+TOP+FRONT",
+    "tol": 0.05,
+    "solids": [
+     {
+      "side": [
+       [-9.455, 0.0], [-9.771, 0.033], [-10.073, 0.131], [-10.348, 0.29], [-10.585, 0.503], [-10.771, 0.76], [-10.901, 1.05], [-10.967, 1.361], [-10.967, 1.679],
+       [-10.901, 1.99], [-10.771, 2.28], [-10.585, 2.537], [-10.348, 2.75], [-10.073, 2.909], [-9.771, 3.007], [-9.455, 3.04], [10.795, 3.04], [10.975, 2.86], [10.975, 0.18],
+       [10.795, 0]
+      ],
+      "w": 15.1,
+      "within": {
+       "xy": [
+        [7.55, -11.975], [7.55, 10.985], [-4.8, 10.975], [-5.336, 10.922], [-5.852, 10.766], [-6.328, 10.512], [-6.745, 10.17], [-7.087, 9.753], [-7.341, 9.277],
+        [-7.497, 8.761], [-7.55, 8.225], [-7.55, -11.975]
+       ],
+       "h": 6,
+       "at": [0, 0, -1]
+      }
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#c2c2c4"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#c2c2c4",
+   "finish": "satin metal, 0.18 chamfer on the long edges",
+   "detail": ["Overhangs the open well below it; held by a narrower arm (key_arm).", "Sign printed flush: orange dot 2.31 mm."],
+   "printed": "record dot",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "long key tilting on its arm; free space below is 3.29"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan and sign",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "side outline of the first key",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "ends of all three",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real close-up",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "round rear end",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Bar with a round rear end, 3.04 thick.", "Chamfer the edges 0.18.", "Print the sign."],
+   "unknown": ["how it is hinged inside"],
+   "used_for": ["transport.rec"]
+  },
+  {
+   "id": "play_key",
+   "name": "Play key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.09, "c": "photo", "src": "TOP", "tol": 0.05},
+    "d": {"v": 21.95, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 68.05 to 90.0"},
+    "h": {"v": 3.04, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "thickness: 12.35 to 15.39 above the desk, its face is level with the top"}
+   },
+   "dims": {
+    "rear_end_r": {"v": 1.52, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "the rear end is fully round seen from the side"},
+    "edge": {"v": 0.18, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "corner_r": {"v": 0.2, "c": "photo", "src": "TOP", "tol": 0.1, "how": "all other corners seen from above"},
+    "above_top": {"v": 0.0, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "level with the top face"},
+    "gap_to_next": {"v": 0.55, "c": "photo", "src": "TOP", "tol": 0.05, "how": "0.53, 0.57, 0.54"},
+    "gap_to_step": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.05}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside, 12.35 above the desk",
+    "c": "photo",
+    "src": "LEFT+TOP+FRONT",
+    "tol": 0.05,
+    "solids": [
+     {
+      "side": [
+       [-9.455, 0.0], [-9.771, 0.033], [-10.073, 0.131], [-10.348, 0.29], [-10.585, 0.503], [-10.771, 0.76], [-10.901, 1.05], [-10.967, 1.361], [-10.967, 1.679],
+       [-10.901, 1.99], [-10.771, 2.28], [-10.585, 2.537], [-10.348, 2.75], [-10.073, 2.909], [-9.771, 3.007], [-9.455, 3.04], [10.795, 3.04], [10.975, 2.86], [10.975, 0.18],
+       [10.795, 0]
+      ],
+      "w": 15.09,
+      "within": {"xy": [[7.545, -11.975], [7.545, 10.985], [-7.545, 10.985], [-7.545, -11.975]], "h": 6, "at": [0, 0, -1]}
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#c2c2c4"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#c2c2c4",
+   "finish": "satin metal, 0.18 chamfer on the long edges",
+   "detail": ["Overhangs the open well below it; held by a narrower arm (key_arm).", "Sign printed flush: dark triangle 2.2 mm."],
+   "printed": "play triangle",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "long key tilting on its arm; free space below is 3.29"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan and sign",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "side outline of the first key",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "ends of all three",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real close-up",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "round rear end",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Bar with a round rear end, 3.04 thick.", "Chamfer the edges 0.18.", "Print the sign."],
+   "unknown": ["how it is hinged inside"],
+   "used_for": ["transport.play"]
+  },
+  {
+   "id": "stop_key",
+   "name": "Stop key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.09, "c": "photo", "src": "TOP", "tol": 0.05},
+    "d": {"v": 21.95, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 68.05 to 90.0"},
+    "h": {"v": 3.04, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "thickness: 12.35 to 15.39 above the desk, its face is level with the top"}
+   },
+   "dims": {
+    "rear_end_r": {"v": 1.52, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "the rear end is fully round seen from the side"},
+    "edge": {"v": 0.18, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "corner_r": {"v": 0.2, "c": "photo", "src": "TOP", "tol": 0.1, "how": "all other corners seen from above"},
+    "above_top": {"v": 0.0, "c": "photo", "src": "LEFT", "tol": 0.04, "how": "level with the top face"},
+    "gap_to_next": {"v": 0.55, "c": "photo", "src": "TOP", "tol": 0.05, "how": "0.53, 0.57, 0.54"},
+    "gap_to_step": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.05}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its underside, 12.35 above the desk",
+    "c": "photo",
+    "src": "LEFT+TOP+FRONT",
+    "tol": 0.05,
+    "solids": [
+     {
+      "side": [
+       [-9.455, 0.0], [-9.771, 0.033], [-10.073, 0.131], [-10.348, 0.29], [-10.585, 0.503], [-10.771, 0.76], [-10.901, 1.05], [-10.967, 1.361], [-10.967, 1.679],
+       [-10.901, 1.99], [-10.771, 2.28], [-10.585, 2.537], [-10.348, 2.75], [-10.073, 2.909], [-9.771, 3.007], [-9.455, 3.04], [10.795, 3.04], [10.975, 2.86], [10.975, 0.18],
+       [10.795, 0]
+      ],
+      "w": 15.09,
+      "within": {"xy": [[7.545, -11.975], [7.545, 10.985], [-7.545, 10.985], [-7.545, -11.975]], "h": 6, "at": [0, 0, -1]}
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#c2c2c4"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#c2c2c4",
+   "finish": "satin metal, 0.18 chamfer on the long edges",
+   "detail": ["Overhangs the open well below it; held by a narrower arm (key_arm).", "Sign printed flush: dark square 1.9 mm."],
+   "printed": "stop square",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "long key tilting on its arm; free space below is 3.29"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan and sign",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "side outline of the first key",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "ends of all three",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_A",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041123.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real close-up",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "round rear end",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Bar with a round rear end, 3.04 thick.", "Chamfer the edges 0.18.", "Print the sign."],
+   "unknown": ["how it is hinged inside"],
+   "same_as": "play_key",
+   "used_for": ["transport.stop"]
+  },
+  {
+   "id": "key_arm",
+   "name": "Arm under a big key",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.04, "c": "photo", "src": "FRONT", "tol": 0.06},
+    "d": {"v": 20.0, "c": "photo", "src": "LEFT", "tol": 2, "how": "front end at y 83.5; its rear end is hidden"},
+    "h": {"v": 3.29, "c": "photo", "src": "FRONT", "tol": 0.06, "how": "from the floor of the well to the key"}
+   },
+   "dims": {
+    "front_end_y": {"v": 83.5, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "edge_r": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "round vertical edges, by their shading"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "just above the floor of the well",
+    "c": "photo",
+    "src": "FRONT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [3.52, -10.0], [3.715, -9.981], [3.903, -9.924], [4.076, -9.831], [4.227, -9.707], [4.351, -9.556], [4.444, -9.383], [4.501, -9.195], [4.52, -9.0], [4.52, 9.0],
+       [4.501, 9.195], [4.444, 9.383], [4.351, 9.556], [4.227, 9.707], [4.076, 9.831], [3.903, 9.924], [3.715, 9.981], [3.52, 10.0], [-3.52, 10.0], [-3.715, 9.981],
+       [-3.903, 9.924], [-4.076, 9.831], [-4.227, 9.707], [-4.351, 9.556], [-4.444, 9.383], [-4.501, 9.195], [-4.52, 9.0], [-4.52, -9.0], [-4.501, -9.195], [-4.444, -9.383],
+       [-4.351, -9.556], [-4.227, -9.707], [-4.076, -9.831], [-3.903, -9.924], [-3.715, -9.981], [-3.52, -10.0]
+      ],
+      "h": 3.29
+     }
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#a8a8aa",
+   "finish": "satin metal, in shadow",
+   "detail": ["Seen from the front between key and floor, one under each key; black space between them."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "moves with its key"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "three arms from the front",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041065.jpg",
+     "shows": "real photo",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_FRONT",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_08.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "side view of the first",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Block 9.04 wide with round front edges, ends 6.5 behind the front edge."],
+   "unknown": ["whether it touches the floor: no gap can be seen", "rear end"],
+   "used_for": ["transport.rec_arm", "transport.play_arm", "transport.stop_arm"]
+  },
+  {
+   "id": "rocker",
+   "name": "Rocker lever on the left side",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 47.74, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 12.41 to 60.15"},
+    "hgt": {"v": 14.99, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "0.40 to 15.39 above the desk"},
+    "protrude": {"v": 5.23, "c": "photo", "src": "TOP", "tol": 0.05, "how": "out of the left wall"}
+   },
+   "dims": {
+    "thickness": {"v": 2.76, "c": "photo", "src": "TOP", "tol": 0.05, "how": "2.47 to 5.23 out of the wall"},
+    "end_r": {"v": 1.38, "c": "photo", "src": "TOP", "tol": 0.05, "how": "both ends almost fully round"},
+    "boss_r": {"v": 2.35, "c": "photo", "src": "TOP", "tol": 0.1, "how": "round boss towards the wall"},
+    "boss_reaches": {"v": 0.26, "c": "photo", "src": "TOP", "tol": 0.05, "how": "gap between boss and wall"},
+    "pivot_out_of_wall": {"v": 2.7, "c": "photo", "src": "TOP", "tol": 0.05},
+    "pivot_y": {"v": 36.24, "c": "photo", "src": "TOP", "tol": 0.05},
+    "pin_recess_top_dia": {"v": 1.7, "c": "photo", "src": "TOP", "tol": 0.05},
+    "pin_recess_bottom_dia": {"v": 3.04, "c": "photo", "src": "BBOTTOM", "tol": 0.05},
+    "edge": {"v": 0.12, "c": "photo", "src": "TOP", "tol": 0.05},
+    "upper_lug_from_z": {"v": 13.42, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "up to the top face of the rocker"},
+    "middle_lug_from_z": {"v": 8.1, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "middle_lug_to_z": {"v": 11.42, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "lower_lug_to_z": {"v": 6.05, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "from its underside"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the left wall; x toward the front, y down",
+    "c": "photo",
+    "src": "TOP+LEFT",
+    "tol": 0.08,
+    "solids": [
+     {
+      "pts": [
+       [22.529, 2.466], [22.887, 2.514], [23.22, 2.651], [23.506, 2.871], [23.725, 3.157], [23.863, 3.49], [23.91, 3.847], [23.863, 4.204], [23.725, 4.537], [23.506, 4.823],
+       [23.22, 5.043], [22.887, 5.18], [22.529, 5.228], [-22.449, 5.228], [-22.807, 5.18], [-23.14, 5.043], [-23.426, 4.823], [-23.645, 4.537], [-23.783, 4.204],
+       [-23.83, 3.847], [-23.783, 3.49], [-23.645, 3.157], [-23.426, 2.871], [-23.14, 2.651], [-22.807, 2.514], [-22.449, 2.466]
+      ],
+      "d": 14.99
+     },
+     {"cyl": [4.2, 2.0], "at": [0, -3.525, 2.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [4.2, 2.05], "at": [0, 1.845, 2.7], "axis": [0, -1, 0], "cut": true},
+     {
+      "pts": [
+       [-3.55, 2.866], [-3.45, 2.466], [-3.05, 2.28], [-2.62, 1.95], [-2.13, 1.617], [-1.925, 1.262], [-1.662, 0.948], [-1.348, 0.685], [-0.993, 0.48], [-0.608, 0.34],
+       [-0.205, 0.269], [0.205, 0.269], [0.608, 0.34], [0.993, 0.48], [1.348, 0.685], [1.662, 0.948], [1.925, 1.262], [2.13, 1.617], [2.62, 1.95], [3.05, 2.28],
+       [3.45, 2.466], [3.55, 2.866]
+      ],
+      "d": 5.59,
+      "at": [0, 4.66, 0]
+     },
+     {
+      "pts": [
+       [-3.55, 2.866], [-3.45, 2.466], [-3.05, 2.28], [-2.62, 1.95], [-2.13, 1.617], [-1.925, 1.262], [-1.662, 0.948], [-1.348, 0.685], [-0.993, 0.48], [-0.608, 0.34],
+       [-0.205, 0.269], [0.205, 0.269], [0.608, 0.34], [0.993, 0.48], [1.348, 0.685], [1.662, 0.948], [1.925, 1.262], [2.13, 1.617], [2.62, 1.95], [3.05, 2.28],
+       [3.45, 2.466], [3.55, 2.866]
+      ],
+      "d": 3.28,
+      "at": [0, -1.865, 0]
+     },
+     {
+      "pts": [
+       [-3.55, 2.866], [-3.45, 2.466], [-3.05, 2.28], [-2.62, 1.95], [-2.13, 1.617], [-1.925, 1.262], [-1.662, 0.948], [-1.348, 0.685], [-0.993, 0.48], [-0.608, 0.34],
+       [-0.205, 0.269], [0.205, 0.269], [0.608, 0.34], [0.993, 0.48], [1.348, 0.685], [1.662, 0.948], [1.925, 1.262], [2.13, 1.617], [2.62, 1.95], [3.05, 2.28],
+       [3.45, 2.466], [3.55, 2.866]
+      ],
+      "d": 1.91,
+      "at": [0, -6.5, 0]
+     },
+     {"cyl": [1.7, 2], "at": [0, -7.145, 2.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [3.04, 2], "at": [0, 7.145, 2.66], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "rocker", "cap_color": "#c4c4c6"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#c4c4c6",
+   "finish": "satin metal like the body, thin bright edges",
+   "detail": [
+    "A flat bar as high as the whole body that tilts round a standing pin in its middle: push its rear end = forward, its front end = back (printed arrows on the top).",
+    "Three lugs of the rocker and two lugs of the hinge bracket interleave on the pin.",
+    "At rest it stands parallel to the wall, 2.47 mm away from it."
+   ],
+   "motion": {
+    "kind": "tilt",
+    "axis": "z",
+    "positions": 3,
+    "throw_deg": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "either way: the ends have 2.47 mm of room over 23.9 mm, 5.9 degrees at most"},
+    "spring_return": true
+   },
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "plan, boss, pin",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "outer face",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BBOTTOM",
+     "url": "https://assets.teenage.engineering/_img/684689e2ac16a65d95b7577d_4096.webp",
+     "shows": "from below: large pin head",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "real light from the rear",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "real light from the front: boss and gap",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa71_4096.webp",
+     "shows": "lugs from behind",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "GUIDE_L",
+     "url": "https://assets.teenage.engineering/_img/66eb256ab275fe6ebee9bc15_opt.svg",
+     "shows": "name",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Bar 47.74 x 2.76 x 14.99 with round ends.", "Add the boss r 2.35 with soft fillets at three heights, leave room for the two lugs of the bracket.", "Set the pin."],
+   "unknown": ["inner side of the bar: a tan coloured glint on the wall near y 17 to 24 hints at a contact or magnet on it, no picture shows it", "tilt angle"],
+   "used_for": ["side.rocker_bar"]
+  },
+  {
+   "id": "hinge_bracket",
+   "name": "Hinge bracket of the rocker",
+   "kind": "hinge",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.6, "c": "photo", "src": "S_B", "tol": 0.2, "how": "y 26.9 to 45.4; laid flat with a solved camera"},
+    "hgt": {"v": 7.82, "c": "photo", "src": "S_B", "tol": 0.2, "how": "z 5.75 to 13.59; laid flat with a solved camera"},
+    "protrude": {"v": 4.45, "c": "est", "src": null, "tol": 0.4, "how": "its lugs reach round the pin, hidden in the rocker"}
+   },
+   "dims": {
+    "end_r": {"v": 3.91, "c": "photo", "src": "S_B", "tol": 0.15, "how": "stadium shape; laid flat with a solved camera"},
+    "lug_width": {"v": 4.99, "c": "photo", "src": "TOP", "tol": 0.05, "how": "y 33.76 to 38.75"},
+    "lug_root_fillet_r": {"v": 0.95, "c": "photo", "src": "TOP", "tol": 0.15},
+    "upper_lug_from_z": {"v": 11.42, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "upper_lug_to_z": {"v": 13.42, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "lower_lug_from_z": {"v": 6.05, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "lower_lug_to_z": {"v": 8.1, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "screw_hole_dia": {"v": 2.8, "c": "photo", "src": "S_B", "tol": 0.2, "how": "two holes; laid flat with a solved camera"},
+    "screw_spacing": {"v": 12.9, "c": "photo", "src": "S_B", "tol": 0.2, "how": "between the two screws; laid flat with a solved camera"},
+    "plate_thickness": {"v": 1.3, "c": "est", "src": null, "tol": 0.5, "how": "not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the left wall; x toward the front, y down",
+    "c": "photo",
+    "src": "S_B+TOP+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [5.39, -3.88], [6.147, -3.805], [6.875, -3.585], [7.546, -3.226], [8.134, -2.744], [8.616, -2.156], [8.975, -1.485], [9.195, -0.757], [9.27, 0.0], [9.195, 0.757],
+       [8.975, 1.485], [8.616, 2.156], [8.134, 2.744], [7.546, 3.226], [6.875, 3.585], [6.147, 3.805], [5.39, 3.88], [-5.39, 3.88], [-6.147, 3.805], [-6.875, 3.585],
+       [-7.546, 3.226], [-8.134, 2.744], [-8.616, 2.156], [-8.975, 1.485], [-9.195, 0.757], [-9.27, 0.0], [-9.195, -0.757], [-8.975, -1.485], [-8.616, -2.156],
+       [-8.134, -2.744], [-7.546, -3.226], [-6.875, -3.585], [-6.147, -3.805], [-5.39, -3.88]
+      ],
+      "h": 1.3,
+      "at": [0, 0, -1.3]
+     },
+     {"cyl": [2.8, 3], "at": [-6.45, 0, -0.95], "cut": true},
+     {"cyl": [2.8, 3], "at": [6.45, 0, -0.95], "cut": true},
+     {
+      "pts": [
+       [-3.51, -0.02], [-3.24, 0.45], [-2.81, 0.82], [-2.405, 1.0], [-2.405, 2.2], [-1.426, 3.575], [-1.147, 3.937], [-0.785, 4.216], [-0.363, 4.39], [0.09, 4.45],
+       [0.543, 4.39], [0.965, 4.216], [1.327, 3.937], [1.606, 3.575], [2.585, 2.2], [2.585, 1.0], [2.99, 0.82], [3.42, 0.45], [3.69, -0.02]
+      ],
+      "d": 1.94,
+      "at": [0, -2.75, 0]
+     },
+     {
+      "pts": [
+       [-3.51, -0.02], [-3.24, 0.45], [-2.81, 0.82], [-2.405, 1.0], [-2.405, 2.2], [-1.426, 3.575], [-1.147, 3.937], [-0.785, 4.216], [-0.363, 4.39], [0.09, 4.45],
+       [0.543, 4.39], [0.965, 4.216], [1.327, 3.937], [1.606, 3.575], [2.585, 2.2], [2.585, 1.0], [2.99, 0.82], [3.42, 0.45], [3.69, -0.02]
+      ],
+      "d": 1.99,
+      "at": [0, 2.595, 0]
+     }
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#b6b6b8",
+   "finish": "satin metal, lies in the shadow of the rocker",
+   "detail": ["Stadium plate let into the wall, flush, with a fine dark seam.", "Two lugs stand out of it and carry the pin; soft fillets where they leave the plate."],
+   "references": [
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "plate, screws, lug",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "plate and seam from behind",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "lug from above",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "lugs between the rocker lugs, end view",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BBOTTOM",
+     "url": "https://assets.teenage.engineering/_img/684689e2ac16a65d95b7577d_4096.webp",
+     "shows": "lug from below",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Stadium plate 18.6 x 7.82, flush in the wall.", "Two lugs 4.99 wide, 2.0 and 2.05 high.", "Two screws 12.9 apart."],
+   "unknown": ["shape of the lug ends inside the rocker"],
+   "used_for": ["side.bracket"]
+  },
+  {
+   "id": "bracket_screw",
+   "name": "Six-lobe screw of the hinge bracket",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 2.6, "c": "photo", "src": "S_B", "tol": 0.2, "how": "head; laid flat with a solved camera"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "head height is not visible"}
+   },
+   "dims": {
+    "drive_dia": {"v": 1.55, "c": "photo", "src": "S_B", "tol": 0.2, "how": "over the lobes; laid flat with a solved camera"},
+    "sunk": {"v": 0.15, "c": "est", "src": null, "tol": 0.15, "how": "head just below the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the plate's face",
+    "c": "photo",
+    "src": "S_B",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [2.6, 0.8], "bevel": 0.08, "at": [0, 0, -0.95]},
+     {"cyl": [0.48, 1], "at": [0.519, 0.0, -0.6], "cut": true},
+     {"cyl": [0.48, 1], "at": [0.26, 0.45, -0.6], "cut": true},
+     {"cyl": [0.48, 1], "at": [-0.26, 0.45, -0.6], "cut": true},
+     {"cyl": [0.48, 1], "at": [-0.519, 0.0, -0.6], "cut": true},
+     {"cyl": [0.48, 1], "at": [-0.26, -0.45, -0.6], "cut": true},
+     {"cyl": [0.48, 1], "at": [0.26, -0.45, -0.6], "cut": true},
+     {"cyl": [1.1, 1], "at": [0, 0, -0.6], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#8d8d90",
+   "finish": "bright satin",
+   "references": [
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "both screws",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "place",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Flat head 2.6 with a six-lobe socket."],
+   "unknown": ["thread"],
+   "used_for": ["side.bracket_screw_1", "side.bracket_screw_2"]
+  },
+  {
+   "id": "hinge_pin",
+   "name": "Hinge pin of the rocker",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 2.6, "c": "photo", "src": "BBOTTOM", "tol": 0.05, "how": "lower head"},
+    "h": {"v": 14.4, "c": "est", "src": null, "tol": 0.4, "how": "both ends lie a little below the rocker faces"}
+   },
+   "dims": {
+    "top_dia": {"v": 1.34, "c": "photo", "src": "TOP", "tol": 0.05},
+    "bottom_head_dia": {"v": 2.6, "c": "photo", "src": "BBOTTOM", "tol": 0.05},
+    "bottom_head_h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "not visible"},
+    "sunk": {"v": 0.3, "c": "est", "src": null, "tol": 0.15, "how": "shadow in the recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its lower face",
+    "c": "photo",
+    "src": "TOP+BBOTTOM",
+    "tol": 0.06,
+    "solids": [{"rz": [[0, 0], [1.26, 0], [1.3, 0.04], [1.3, 1.0], [0.67, 1.0], [0.67, 14.36], [0.63, 14.4], [0, 14.4]]}]
+   },
+   "look": {"type": "other"},
+   "material": "steel (est)",
+   "colour": "#a9a9ab",
+   "finish": "turned faces with fine rings",
+   "detail": ["Slim round end at the top, large flat head below."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "upper end",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BBOTTOM",
+     "url": "https://assets.teenage.engineering/_img/684689e2ac16a65d95b7577d_4096.webp",
+     "shows": "lower head",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "upper end, real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "upper end, real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    }
+   ],
+   "build": ["Turned pin with one head."],
+   "unknown": ["length and thread"],
+   "used_for": ["side.hinge_pin"]
+  },
+  {
+   "id": "key_pin",
+   "name": "Turned pin end in the left wall",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 2.64, "c": "photo", "src": "LEFT", "tol": 0.05}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "only its face shows"}},
+   "dims": {"hole_dia": {"v": 2.75, "c": "photo", "src": "LEFT", "tol": 0.05}, "sunk": {"v": 0.12, "c": "est", "src": null, "tol": 0.1, "how": "small shadow"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "LEFT",
+    "tol": 0.06,
+    "solids": [{"rz": [[0, -1.12], [1.32, -1.12], [1.32, -0.18], [1.26, -0.12], [0, -0.12]]}]
+   },
+   "look": {"type": "other"},
+   "material": "steel (est)",
+   "colour": "#9a9a9c",
+   "finish": "turned face with fine rings",
+   "detail": ["Between rocker and key well; probably the end of the shaft on which the three keys tilt."],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_LEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041067.jpg",
+     "shows": "real photo",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_LEFT",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_07.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Round pin 2.64 in a hole 2.75, a hair below the wall."],
+   "unknown": ["what it holds: the maker does not say"],
+   "used_for": ["side.key_pin"]
+  },
+  {
+   "id": "speaker_floor",
+   "name": "Black inside of the speaker slit",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "est", "src": null, "tol": 0.3, "how": "fills the slit"},
+    "hgt": {"v": 0.88, "c": "est", "src": null, "tol": 0.1, "how": "fills the slit"},
+    "d": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "not visible"}
+   },
+   "dims": {
+    "slit_len": {"v": 9.18, "c": "photo", "src": "S_B", "tol": 0.2, "how": "y 51.6 to 60.78; laid flat with a solved camera"},
+    "slit_h": {"v": 0.92, "c": "photo", "src": "LEFT", "tol": 0.05}
+   },
+   "profile": {"kind": "solids", "base": "the wall face", "c": "est", "src": "S_B", "tol": 0.4, "solids": [{"box": [9.0, 0.88, 0.3], "r": 0.43, "at": [0, 0, -2.8]}]},
+   "look": {"type": "grille"},
+   "material": "black cloth (est)",
+   "colour": "#0b0b0c",
+   "finish": "matt black",
+   "detail": ["The internal speaker (guide) sounds through this one slit; most of it hides behind the front end of the rocker."],
+   "references": [
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "whole slit",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "front end below the rocker",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "GUIDE_L",
+     "url": "https://assets.teenage.engineering/_img/66eb256ab275fe6ebee9bc15_opt.svg",
+     "shows": "name: internal speaker",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Slit 9.18 x 0.92 with round ends, black inside."],
+   "unknown": ["depth, cloth"],
+   "used_for": ["side.speaker"]
+  },
+  {
+   "id": "mode_button",
+   "name": "Mode button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.64, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "d": {"v": 3.63, "c": "photo", "src": "LEFT", "tol": 0.05, "how": "height on the wall"},
+    "hgt": {"v": 3.63, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "protrude": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.05}
+   },
+   "dims": {
+    "opening_w": {"v": 13.72, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "opening_h": {"v": 3.71, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "end_r": {"v": 1.81, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "edge": {"v": 0.25, "c": "photo", "src": "LEFT", "tol": 0.08}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "LEFT+TOP",
+    "tol": 0.06,
+    "solids": [{"inset": [[0, -1.0], [0, 0.72], [0.07, 0.88], [0.25, 1.0]], "w": 13.64, "d": 3.63, "r": 1.814}]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#bcbcbe"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#bcbcbe",
+   "finish": "satin metal, soft edge",
+   "detail": ["Both ends fully round. No sign on it."],
+   "motion": {"kind": "press", "axis": "x", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "small dome switch"}},
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "how far it stands out",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041124.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GUIDE_L",
+     "url": "https://assets.teenage.engineering/_img/66eb256ab275fe6ebee9bc15_opt.svg",
+     "shows": "name: mode",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Stadium 13.64 x 3.63, 1.0 out of the wall, soft edge."],
+   "used_for": ["side.mode"]
+  },
+  {
+   "id": "memo_key",
+   "name": "Memo key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.98, "c": "photo", "src": "RIGHT", "tol": 0.05},
+    "d": {"v": 7.46, "c": "photo", "src": "RIGHT", "tol": 0.05, "how": "height on the wall"},
+    "hgt": {"v": 7.46, "c": "photo", "src": "RIGHT", "tol": 0.05},
+    "protrude": {"v": 0.74, "c": "photo", "src": "TOP", "tol": 0.05}
+   },
+   "dims": {
+    "opening_w": {"v": 12.17, "c": "photo", "src": "RIGHT", "tol": 0.05},
+    "opening_h": {"v": 7.68, "c": "photo", "src": "RIGHT", "tol": 0.05},
+    "corner_r": {"v": 1.35, "c": "photo", "src": "RIGHT", "tol": 0.15},
+    "edge": {"v": 0.2, "c": "photo", "src": "RIGHT", "tol": 0.06}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "RIGHT+TOP",
+    "tol": 0.06,
+    "solids": [{"inset": [[0, -1.0], [0, 0.54], [0.06, 0.67], [0.2, 0.74]], "w": 11.98, "d": 7.46, "r": 1.35}]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#bcbcbe"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#bcbcbe",
+   "finish": "satin metal, soft edge",
+   "detail": ["The orange M box on the top face stands beside it."],
+   "motion": {"kind": "press", "axis": "x", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "small dome switch"}},
+   "references": [
+    {
+     "source": "RIGHT",
+     "url": "https://assets.teenage.engineering/_img/66f277fcbc8939145aaad5f4_4096.webp",
+     "shows": "straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "MR_RIGHT",
+     "url": "https://cdn.mos.cms.futurecdn.net/TXGy2i9iS8wmvBfKaEGiNY.jpg",
+     "shows": "real close-up",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "S_FR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041066.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_RIGHT",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_05.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "GUIDE_R",
+     "url": "https://assets.teenage.engineering/_img/66eb2568b275fe6ebee9bc0e_opt.svg",
+     "shows": "name: memo",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Block 11.98 x 7.46, r 1.35, 0.74 out of the wall."],
+   "used_for": ["side.memo"]
+  },
+  {
+   "id": "user_button",
+   "name": "User button",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 4.93, "c": "photo", "src": "RIGHT", "tol": 0.05}, "protrude": {"v": 0.74, "c": "photo", "src": "TOP", "tol": 0.05}},
+   "dims": {"hole_dia": {"v": 4.97, "c": "photo", "src": "RIGHT", "tol": 0.05}, "edge": {"v": 0.25, "c": "photo", "src": "RIGHT", "tol": 0.06}},
+   "profile": {
+    "kind": "solids",
+    "base": "the wall face",
+    "c": "photo",
+    "src": "RIGHT+TOP",
+    "tol": 0.06,
+    "solids": [{"rz": [[0, -1.0], [2.445, -1.0], [2.445, 0.5], [2.36, 0.66], [2.2, 0.74], [0, 0.74]]}]
+   },
+   "look": {"type": "button", "style": "alu", "cap_color": "#bcbcbe"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#bcbcbe",
+   "finish": "satin metal, soft edge",
+   "detail": ["Two alike in one faint stadium recess, with the dark U box between them."],
+   "motion": {"kind": "press", "axis": "x", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "small dome switch"}},
+   "references": [
+    {
+     "source": "RIGHT",
+     "url": "https://assets.teenage.engineering/_img/66f277fcbc8939145aaad5f4_4096.webp",
+     "shows": "straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "MR_RIGHT",
+     "url": "https://cdn.mos.cms.futurecdn.net/TXGy2i9iS8wmvBfKaEGiNY.jpg",
+     "shows": "real close-up",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "S_FR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041066.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GUIDE_R",
+     "url": "https://assets.teenage.engineering/_img/66eb2568b275fe6ebee9bc0e_opt.svg",
+     "shows": "name: user buttons",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Pin 4.93 dia, 0.74 out of the wall."],
+   "used_for": ["side.user_1", "side.user_2"]
+  },
+  {
+   "id": "volume_lever",
+   "name": "Volume knob: disc with a blade",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 9.96, "c": "photo", "src": "REAR", "tol": 0.06}, "h": {"v": 5.99, "c": "photo", "src": "TOP", "tol": 0.05, "how": "out of the rear edge"}},
+   "dims": {
+    "opening_dia": {"v": 10.06, "c": "photo", "src": "REAR", "tol": 0.06},
+    "blade_thickness": {"v": 1.96, "c": "photo", "src": "TOP", "tol": 0.05},
+    "blade_length": {"v": 9.52, "c": "photo", "src": "REAR", "tol": 0.06, "how": "z 3.14 to 12.66"},
+    "blade_corner_r": {"v": 1.0, "c": "photo", "src": "LEFT", "tol": 0.15, "how": "outer corners"},
+    "blade_edge": {"v": 0.2, "c": "photo", "src": "TOP", "tol": 0.06},
+    "disc_above_wall": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "flush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the rear edge",
+    "c": "photo",
+    "src": "REAR+TOP+LEFT",
+    "tol": 0.07,
+    "solids": [
+     {"cyl": [9.96, 1.6], "bevel": 0.05, "at": [0, 0, -1.6]},
+     {
+      "side": [
+       [-4.76, 0.0], [4.76, 0.0], [4.76, 4.99], [4.726, 5.249], [4.626, 5.49], [4.467, 5.697], [4.26, 5.856], [4.019, 5.956], [3.76, 5.99], [-3.76, 5.99], [-4.019, 5.956],
+       [-4.26, 5.856], [-4.467, 5.697], [-4.626, 5.49], [-4.726, 5.249], [-4.76, 4.99]
+      ],
+      "w": 1.96,
+      "at": [0, -0.03, -0.01]
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "lever", "cap_color": "#bdbdbf"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#bdbdbf",
+   "finish": "satin metal, bright edges",
+   "detail": ["One flat blade across a round disc that is flush with the ivory edge.", "The blade stands upright in the maker's pictures; turning it sets the volume."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual small pot; the maker shows no scale"}},
+   "mount": "on the shaft of a pot behind the rear edge (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa71_4096.webp",
+     "shows": "disc and blade straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "how far it stands out",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://assets.teenage.engineering/_img/66f277efbc8939145aaad5ea_4096.webp",
+     "shows": "blade from the side",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "GN_REAR",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/Angecheckt_Teenage_Engineering_TP-7_06.jpg",
+     "shows": "turned, real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "S_RL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041063.jpg",
+     "shows": "real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "C77",
+     "url": "https://s3files.core77.com/blog/images/1402723_81_123387_AH2pT7nsO.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.core77.com/posts/123387/Great-Design-This-Audio-Recording-Device-with-Analog-Controls"
+    },
+    {
+     "source": "GUIDE_REAR",
+     "url": "https://assets.teenage.engineering/_img/66eb2564b275fe6ebee9bbf9_opt.svg",
+     "shows": "name: volume",
+     "found_on": "https://teenage.engineering/guides/tp-7"
+    }
+   ],
+   "build": ["Disc 9.96 dia, flush.", "Blade 1.96 x 9.52, 5.99 out, outer corners r 1.0."],
+   "unknown": ["end stops"],
+   "used_for": ["side.volume"]
+  },
+  {
+   "id": "leather_pad",
+   "name": "Leather pad: the unit lies on it",
+   "kind": "foot",
+   "count": 1,
+   "size": {
+    "w": {"v": 54.5, "c": "photo", "src": "BOTTOM", "tol": 0.07},
+    "d": {"v": 87.5, "c": "photo", "src": "BOTTOM", "tol": 0.07},
+    "h": {"v": 1.4, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "0.40 out of the metal; the rest sits in the opening (est)"}
+   },
+   "dims": {
+    "stands_out": {"v": 0.4, "c": "photo", "src": "LEFT", "tol": 0.05},
+    "bevel_w": {"v": 2.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "slope of its edge, seen from the front"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "BOTTOM", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the desk",
+    "c": "photo",
+    "src": "BOTTOM+LEFT+FRONT",
+    "tol": 0.2,
+    "solids": [{"inset": [[2.2, 0], [0.5, 0.25], [0.05, 0.6], [0, 1.4]], "w": 54.5, "d": 87.5, "r": 1.5}]
+   },
+   "look": {"type": "foot"},
+   "material": "pu synthetic leather on a plate (guide: 'pu synthetic leather backing')",
+   "colour": "#ec4a14",
+   "finish": "matt, fine wrinkled leather grain with lighter crests, soft pillow edge",
+   "detail": ["Orange on the silver unit, black on the black edition.", "No feet: the pad itself lies on the desk."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5f9_2048.webp",
+     "shows": "outline",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041143.jpg",
+     "shows": "grain in real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_BOTTOM",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-14.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "how far it stands out",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BBOTTOM",
+     "url": "https://assets.teenage.engineering/_img/684689e2ac16a65d95b7577d_4096.webp",
+     "shows": "black edition",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    }
+   ],
+   "build": ["Pad 54.5 x 87.5, 0.40 out of the metal, soft edge."],
+   "unknown": ["thickness of the plate behind it"],
+   "used_for": ["back.leather"]
+  },
+  {
+   "id": "back_strip",
+   "name": "Metal strip of the back plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.5, "c": "photo", "src": "BOTTOM", "tol": 0.07},
+    "d": {"v": 87.6, "c": "photo", "src": "BOTTOM", "tol": 0.07},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "only its face shows"}
+   },
+   "dims": {"corner_r": {"v": 1.5, "c": "photo", "src": "BOTTOM", "tol": 0.1}, "screw_hole_dia": {"v": 2.9, "c": "photo", "src": "BOTTOM", "tol": 0.07}},
+   "profile": {
+    "kind": "solids",
+    "base": "its face, level with the underside of the metal",
+    "c": "photo",
+    "src": "BOTTOM",
+    "tol": 0.07,
+    "solids": [
+     {
+      "xy": [
+       [1.25, -43.8], [1.543, -43.771], [1.824, -43.686], [2.083, -43.547], [2.311, -43.361], [2.497, -43.133], [2.636, -42.874], [2.721, -42.593], [2.75, -42.3],
+       [2.75, 42.3], [2.721, 42.593], [2.636, 42.874], [2.497, 43.133], [2.311, 43.361], [2.083, 43.547], [1.824, 43.686], [1.543, 43.771], [1.25, 43.8], [-2.75, 43.8],
+       [-2.75, -43.8]
+      ],
+      "h": 1.0
+     },
+     {"cyl": [2.9, 3], "at": [-0.18, -32.54, -1], "cut": true},
+     {"cyl": [2.9, 3], "at": [-0.18, 32.5, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium (maker: 'durable aluminum'), milled, fine blasted and natural anodised",
+   "colour": "#b9b9bb",
+   "finish": "satin metal, dark laser print (light print on the black edition)",
+   "detail": [
+    "Lies at the unit's right side. The words run along the strip and read upright when the unit's right side is up, from the front end to the rear end.",
+    "Places (x, y on the plan, mm, 0.1): four type lines x 59.6 to 60.3, 58.6 to 59.3, 57.6 to 58.3, 56.6 to 57.3 with letters 0.72 high, y 17.2 to 27.6; data matrix x 56.5 to 60.3, y 28.2 to 32.0; 'TP-7' x 59.0 to 60.4, y 32.8 to 36.9; maker's sign y 40.2 to 49.2 = blank zone, never drawn; four maker lines at the same x, y 60.6 to 72.7.",
+    "The shop photo of a sold unit shows 'R-R-TEB' and '2023DJ14870'; the maker's picture still has 'R-C-TEB' and '2022DJ12054'. The single unit's serial is left out here."
+   ],
+   "printed": "IC: 9915A-025A; FCC ID: Z23025A; R-R-TEB-TE025AS001; CMIIT ID: 2023DJ14870; [data matrix]; TP-7; [blank zone]; TE025AS001 | [serial]; designed and engineered; by teenage engineering ab; made in malaysia",
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5f9_2048.webp",
+     "shows": "strip, screws, print",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "BBOTTOM",
+     "url": "https://assets.teenage.engineering/_img/684689e2ac16a65d95b7577d_4096.webp",
+     "shows": "black edition, print sharper",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041143.jpg",
+     "shows": "real photo, print of a sold unit",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_BOTTOM",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-14.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Strip 5.5 x 87.6, flush with the rim.", "Two holes 2.90 dia, 65.04 apart."],
+   "unknown": ["whether strip and leather plate are one plate"],
+   "used_for": ["back.strip"]
+  },
+  {
+   "id": "back_screw",
+   "name": "Six-lobe screw of the back",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 2.7, "c": "photo", "src": "BOTTOM", "tol": 0.1, "how": "head"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "head height is not visible"}
+   },
+   "dims": {
+    "drive_dia": {"v": 1.53, "c": "photo", "src": "BOTTOM", "tol": 0.1, "how": "over the lobes, about T5 to T6"},
+    "sunk": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "head below the strip, shaded"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the strip's face; the head points down",
+    "c": "photo",
+    "src": "BOTTOM",
+    "tol": 0.1,
+    "solids": [
+     {"cyl": [2.7, 1.0], "bevel": 0.08, "at": [0, 0, -1.25]},
+     {"cyl": [0.47, 1], "at": [0.513, 0.0, -0.75], "cut": true},
+     {"cyl": [0.47, 1], "at": [0.256, 0.444, -0.75], "cut": true},
+     {"cyl": [0.47, 1], "at": [-0.256, 0.444, -0.75], "cut": true},
+     {"cyl": [0.47, 1], "at": [-0.513, 0.0, -0.75], "cut": true},
+     {"cyl": [0.47, 1], "at": [-0.256, -0.444, -0.75], "cut": true},
+     {"cyl": [0.47, 1], "at": [0.256, -0.444, -0.75], "cut": true},
+     {"cyl": [1.09, 1], "at": [0, 0, -0.75], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#77777a",
+   "finish": "satin, dark in most views",
+   "detail": ["Not at the places of the TX-6: 65.04 apart here, 64.40 there."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5f9_2048.webp",
+     "shows": "both screws",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041143.jpg",
+     "shows": "real close view",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "GN_BOTTOM",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-14.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Flat head 2.7 with a six-lobe socket, a little sunk."],
+   "unknown": ["thread"],
+   "used_for": ["back.screw_1", "back.screw_2"]
+  },
+  {
+   "id": "adapter",
+   "name": "6.35 mm to 3.5 mm adapter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.46, "c": "photo", "src": "TOP", "tol": 0.05, "how": "over the knurl"},
+    "h": {"v": 12.56, "c": "photo", "src": "TOP", "tol": 0.05, "how": "how far it stands out of the front edge"}
+   },
+   "dims": {
+    "neck_dia": {"v": 8.97, "c": "photo", "src": "TOP", "tol": 0.05, "how": "smooth collar against the wall"},
+    "neck_len": {"v": 1.47, "c": "photo", "src": "TOP", "tol": 0.05},
+    "face_disc_dia": {"v": 8.68, "c": "photo", "src": "FRONT", "tol": 0.08, "how": "ivory disc in its outer face"},
+    "hole_dia": {"v": 3.68, "c": "photo", "src": "FRONT", "tol": 0.06},
+    "hole_depth": {"v": 11.0, "c": "est", "src": null, "tol": 3, "how": "black in every picture; its floor is not visible"},
+    "plug_dia": {"v": 6.35, "c": "3p", "src": "std:jack_6_35_enclosed_switchcraft_hidjax", "how": "nominal"},
+    "plug_len": {"v": 31.0, "c": "est", "src": null, "tol": 1.5, "how": "standard 6.35 mm plug"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the front edge; its plug points into the unit",
+    "c": "photo",
+    "src": "TOP+FRONT",
+    "tol": 0.06,
+    "solids": [
+     {"rz": [[0, 0], [4.485, 0], [4.485, 1.4], [0, 1.4]], "metal": true, "colour": "#bdbdbf"},
+     {
+      "rz": [
+       [4.36, 1.4], [4.4, 1.4], [5.93, 1.52], [6.14, 1.75], [6.2, 1.9], [6.23, 2.0], [6.23, 12.1], [6.155, 12.23], [6.035, 12.37], [5.86, 12.51], [4.36, 12.56], [4.36, 1.4]
+      ],
+      "metal": true,
+      "colour": "#c4c4c6"
+     },
+     {"rz": [[1.84, 1.5], [4.34, 1.5], [4.34, 12.5], [2.0, 12.5], [1.84, 12.3], [1.84, 1.5]], "colour": "#dcd7d2"},
+     {"rz": [[1.79, 1.45], [1.84, 1.45], [1.84, 11.4], [1.79, 11.4], [1.79, 1.45]], "colour": "#0c0c0d"},
+     {"cyl": [3.66, 0.1], "at": [0, 0, 1.41], "colour": "#050506"},
+     {
+      "rz": [[0, -31.0], [0.9, -30.95], [2.1, -30.0], [3.05, -28.2], [2.9, -27.2], [2.4, -26.4], [3.15, -26.0], [3.15, -21.0], [0, -21.0]],
+      "metal": true,
+      "colour": "#b5b1a8"
+     },
+     {"cyl": [6.2, 1.2], "at": [0, 0, -21.6], "colour": "#0c0c0d"},
+     {"cyl": [6.35, 5.2], "at": [0, 0, -20.4], "metal": true, "colour": "#b5b1a8"},
+     {"cyl": [6.2, 1.2], "at": [0, 0, -15.4], "colour": "#0c0c0d"},
+     {"cyl": [6.35, 14.3], "at": [0, 0, -14.2], "metal": true, "colour": "#b5b1a8"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "aluminium sleeve and neck, ivory plastic core, nickel plated plug (est)",
+   "colour": "#c4c4c6",
+   "finish": "satin metal with a crossed diamond knurl between two smooth bevels",
+   "detail": [
+    "Loose piece from the box: it plugs into the 6.35 mm main output and turns it into a 3.5 mm socket.",
+    "Knurl from 1.9 to 12.1 mm out of the wall. The outer size is that of the TX-6 adapter (12.45 there), but the neck is grey metal on this unit's photos."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://assets.teenage.engineering/_img/6458bdde70178aa19814fa76_4096.webp",
+     "shows": "face straight on",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "TOP",
+     "url": "https://assets.teenage.engineering/_img/66f277fdbc8939145aaad5fe_4096.webp",
+     "shows": "side outline",
+     "found_on": "https://teenage.engineering/products/tp-7"
+    },
+    {
+     "source": "S_C",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041096.jpg",
+     "shows": "neck and knurl in real light",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "S_SET",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19041093.jpg",
+     "shows": "pulled out, whole plug",
+     "found_on": "https://www.thomann.de/intl/teenage_engineering_tp_7.htm"
+    },
+    {
+     "source": "MR_ADAPT",
+     "url": "https://cdn.mos.cms.futurecdn.net/VMrvqcMYsP4niTncrh49Kb.jpg",
+     "shows": "pulled out",
+     "found_on": "https://musicradar.com/reviews/teenage-engineering-tp-7-review"
+    },
+    {
+     "source": "GN_KEYS",
+     "url": "https://cdn-uploads.gearnews.com/uploads/2023/07/angecheckt-teenage-engineering-tp-7-11.jpg",
+     "shows": "real photo",
+     "found_on": "https://gearnews.com/teenage-engineering-tp-7-review-studio-tech"
+    }
+   ],
+   "build": ["Turn sleeve, core and plug.", "Bore the core 3.68; the bore is black from about 1 mm below the face.", "Knurl the sleeve."],
+   "unknown": ["exact rings of the plug"],
+   "used_for": ["io.adapter"]
+  }
+ ]
+}

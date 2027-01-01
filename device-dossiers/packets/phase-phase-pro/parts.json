@@ -1,0 +1,1040 @@
+{
+ "schema": "parts/2.0",
+ "id": "phase-phase-pro",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "sleeve",
+   "name": "Metal sleeve round the receiver",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 72.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "outside of the sleeve when its length is 110 mm; the maker says 7.3 cm"},
+    "d": {"v": 110.0, "c": "pub", "src": "MAKER", "how": "11 cm"},
+    "h": {"v": 19.9, "c": "photo", "src": "SIDEV", "tol": 0.3, "how": "without the pads"}
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "photo", "src": "CUT", "tol": 0.3, "how": "thickness of the bent sheet, seen at the slanted cut"},
+    "bend_r_top": {"v": 1.4, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "outside bend at the top"},
+    "bend_r_bottom": {"v": 1.7, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "outside bend at the bottom"},
+    "rear_band_top": {"v": 15.87, "c": "photo", "src": "TOP", "tol": 0.05, "how": "length of the rear band on the upper face"},
+    "front_band_top": {"v": 7.91, "c": "photo", "src": "TOP", "tol": 0.05, "how": "length of the front band on the upper face"},
+    "window_sill": {"v": 9.55, "c": "photo", "src": "OBL", "tol": 0.2, "how": "lower edge of the side window above the desk; 9.64 on OBL, 9.45 on SIDEV"},
+    "low_cut": {"v": 4.15, "c": "photo", "src": "OBL", "tol": 0.3, "how": "upper edge of the cut along the desk; 4.15 on OBL, 4.2 on SIDEV, 3.6 on SIDE"},
+    "end_notch": {"v": 1.8, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "both ends are cut in a flat V, deepest 6.7 mm above the desk"},
+    "seam_gap": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "a hairline in the middle of the lower lip on FRONT"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "SIDEV",
+    "tol": 0.3,
+    "base": "the desk; the sleeve itself begins at the thickness of the pads",
+    "solids": [
+     {
+      "pts": [
+       [-36.4, 2.6], [-36.367, 2.268], [-36.271, 1.949], [-36.113, 1.656], [-35.902, 1.398], [-35.644, 1.187], [-35.351, 1.029], [-35.032, 0.933], [-34.7, 0.9], [34.7, 0.9],
+       [35.032, 0.933], [35.351, 1.029], [35.644, 1.187], [35.902, 1.398], [36.113, 1.656], [36.271, 1.949], [36.367, 2.268], [36.4, 2.6], [36.4, 19.4], [36.373, 19.673],
+       [36.293, 19.936], [36.164, 20.178], [35.99, 20.39], [35.778, 20.564], [35.536, 20.693], [35.273, 20.773], [35.0, 20.8], [-35.0, 20.8], [-35.273, 20.773],
+       [-35.536, 20.693], [-35.778, 20.564], [-35.99, 20.39], [-36.164, 20.178], [-36.293, 19.936], [-36.373, 19.673], [-36.4, 19.4]
+      ],
+      "d": 110.0
+     },
+     {
+      "pts": [
+       [-35.2, 2.6], [-35.176, 2.445], [-35.105, 2.306], [-34.994, 2.195], [-34.855, 2.124], [-34.7, 2.1], [34.7, 2.1], [34.855, 2.124], [34.994, 2.195], [35.105, 2.306],
+       [35.176, 2.445], [35.2, 2.6], [35.2, 19.3], [35.185, 19.393], [35.143, 19.476], [35.076, 19.543], [34.993, 19.585], [34.9, 19.6], [-34.9, 19.6], [-34.993, 19.585],
+       [-35.076, 19.543], [-35.143, 19.476], [-35.185, 19.393], [-35.2, 19.3]
+      ],
+      "d": 116.0,
+      "cut": true
+     },
+     {
+      "side": [
+       [-39.13, 23.8], [-39.13, 20.5], [-38.0, 19.0], [-31.141, 10.24], [-30.957, 10.04], [-30.746, 9.869], [-30.511, 9.732], [-30.259, 9.632], [-29.994, 9.571],
+       [-29.723, 9.55], [37.723, 9.55], [37.994, 9.571], [38.259, 9.632], [38.511, 9.732], [38.746, 9.869], [38.957, 10.04], [39.141, 10.24], [45.991, 18.989],
+       [45.994, 18.992], [45.997, 18.996], [46.0, 19.0], [46.003, 19.004], [46.006, 19.008], [46.008, 19.012], [47.09, 20.5], [47.09, 23.8]
+      ],
+      "w": 82.8,
+      "cut": true
+     },
+     {
+      "side": [
+       [-37.5, -0.1], [-37.5, 0.488], [-37.49, 0.615], [-37.46, 0.738], [-37.411, 0.854], [-37.345, 0.962], [-37.262, 1.058], [-37.165, 1.139], [-34.91, 2.75],
+       [-34.839, 2.798], [-34.767, 2.843], [-34.692, 2.885], [-34.616, 2.924], [-34.538, 2.96], [-34.459, 2.992], [-32.871, 3.597], [-32.78, 3.63], [-32.689, 3.66],
+       [-32.596, 3.687], [-32.503, 3.711], [-32.409, 3.731], [-32.314, 3.749], [-30.339, 4.091], [-30.226, 4.109], [-30.112, 4.124], [-29.999, 4.135], [-29.885, 4.143],
+       [-29.771, 4.148], [-29.656, 4.15], [39.973, 4.15], [40.148, 4.147], [40.323, 4.138], [40.497, 4.123], [40.671, 4.101], [40.843, 4.074], [41.015, 4.04],
+       [45.532, 3.078], [45.645, 3.046], [45.751, 2.997], [45.849, 2.933], [45.937, 2.856], [46.013, 2.766], [46.074, 2.667], [46.977, 0.944], [46.984, 0.929],
+       [46.99, 0.914], [46.994, 0.899], [46.997, 0.883], [46.999, 0.867], [47.0, 0.851], [47.0, -0.1]
+      ],
+      "w": 82.8,
+      "cut": true
+     },
+     {
+      "side": [
+       [-57.0, 2.0], [-55.278, 2.0], [-55.182, 2.012], [-55.091, 2.046], [-55.012, 2.102], [-54.948, 2.174], [-54.903, 2.26], [-53.32, 6.511], [-53.296, 6.586],
+       [-53.28, 6.664], [-53.271, 6.742], [-53.271, 6.821], [-53.277, 6.9], [-54.952, 19.055], [-54.984, 19.164], [-55.045, 19.261], [-55.132, 19.336], [-55.236, 19.384],
+       [-55.349, 19.4], [-57.0, 19.4]
+      ],
+      "w": 82.8,
+      "cut": true
+     },
+     {
+      "side": [
+       [57.0, 2.0], [55.278, 2.0], [55.182, 2.012], [55.091, 2.046], [55.012, 2.102], [54.948, 2.174], [54.903, 2.26], [53.32, 6.511], [53.296, 6.586], [53.28, 6.664],
+       [53.271, 6.742], [53.271, 6.821], [53.277, 6.9], [54.952, 19.055], [54.984, 19.164], [55.045, 19.261], [55.132, 19.336], [55.236, 19.384], [55.349, 19.4],
+       [57.0, 19.4]
+      ],
+      "w": 82.8,
+      "cut": true
+     },
+     {"box": [0.15, 116.0, 2.2], "at": [0, 0, 0.4], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "aluminium sheet, bent (the maker: full aluminium casing)",
+   "colour": "#4a4b50",
+   "finish": "aluminium, fine bead-blasted, anodised dark grey, half matt",
+   "detail": [
+    "One sheet bent round the body like a flat tube: both ends are open, the two edges meet in the middle of the underside in a hairline seam.",
+    "The upper face and the upper half of both sides are cut away between the two bands; the cut has slanted ends and round lower corners.",
+    "Along the desk the sheet is cut away between the feet. Seen from the side both ends have a flat V notch.",
+    "On REAL the metal looks nearly black, on REALHAND light grey: the tone depends strongly on the light."
+   ],
+   "mount": "holds the black body from outside; four corner clips of the body stand inside it (PCB)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+     "shows": "outline and both bands",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_4.jpg",
+     "shows": "left side: window, strip, lower cut, notch of the rear end",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "REAL",
+     "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg",
+     "shows": "a real one from the front right",
+     "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"
+    },
+    {
+     "source": "CUT",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94bb4/69b9754f5b7aef048a8cd490_phase%20pro.jpg",
+     "shows": "the sleeve alone with the inside",
+     "found_on": "https://www.phasedj.com/resources/articles/phase-pro-why-it-has-become-our-biggest-challenge"
+    }
+   ],
+   "build": [
+    "Draw the outer section with round corners, offset it inward by the sheet, pull it along the depth.",
+    "Cut the window through the top and both sides, the lower cut, then the V notch at both ends.",
+    "Cut the seam, bevel every edge 0.15 mm."
+   ],
+   "unknown": ["how the sleeve is fixed", "its underside"],
+   "used_for": ["sleeve"]
+  },
+  {
+   "id": "housing",
+   "name": "Black body with two docks",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 70.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "fills the sleeve from side to side"},
+    "d": {"v": 106.64, "c": "photo", "src": "SIDE", "tol": 0.8, "how": "from the rear wall to the front panel"},
+    "h": {"v": 13.6, "c": "photo", "src": "SIDEV", "tol": 0.4, "how": "from its seam to the black deck"}
+   },
+   "dims": {
+    "deck_below_sleeve": {"v": 1.8, "c": "photo", "src": "SIDEV", "tol": 0.15, "how": "the black deck lies lower than the bands"},
+    "dock_w": {"v": 27.75, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening of a dock in the deck"},
+    "dock_d": {"v": 67.75, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening of a dock in the deck"},
+    "dock_corner_r": {"v": 2.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "corners of the opening"},
+    "dock_floor_below_deck": {"v": 6.96, "c": "est", "src": null, "tol": 1.0, "how": "thickness of the remote; always covered by it, no picture of an empty dock"},
+    "channel_w": {"v": 7.5, "c": "photo", "src": "TOP", "tol": 0.1, "how": "between the docks"},
+    "channel_rear_slope": {"v": 3.55, "c": "photo", "src": "TOP", "tol": 0.1, "how": "length of the slope at the rear end of the channel, in plan"},
+    "side_opening_top": {"v": 55.4, "c": "photo", "src": "SIDEV", "tol": 0.3, "how": "length of the opening of the outer side at the deck"},
+    "side_opening_bottom": {"v": 46.0, "c": "photo", "src": "SIDE", "tol": 0.5, "how": "the same at the light bar"},
+    "rear_set_back": {"v": 0.76, "c": "photo", "src": "SIDE", "tol": 0.1, "how": "rear wall behind the edge of the sleeve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "base": "its seam with the base plate",
+    "solids": [
+     {
+      "pts": [
+       [-35.1, 0], [35.1, 0], [35.1, 4.3], [34.666, 13.267], [34.635, 13.396], [34.558, 13.503], [34.447, 13.575], [34.317, 13.6], [-34.317, 13.6], [-34.447, 13.575],
+       [-34.558, 13.503], [-34.635, 13.396], [-34.666, 13.267], [-35.1, 4.3]
+      ],
+      "d": 106.64
+     },
+     {"side": [[-22.58, 16.6], [-22.58, 13.6], [-19.03, 6.64], [29.02, 6.64], [32.52, 13.6], [32.52, 16.6]], "w": 8.5, "cut": true},
+     {
+      "xy": [
+       [-13.875, -31.575], [-13.797, -32.17], [-13.567, -32.725], [-13.201, -33.201], [-12.725, -33.567], [-12.17, -33.797], [-11.575, -33.875], [11.575, -33.875],
+       [12.17, -33.797], [12.725, -33.567], [13.201, -33.201], [13.567, -32.725], [13.797, -32.17], [13.875, -31.575], [13.875, 31.575], [13.797, 32.17], [13.567, 32.725],
+       [13.201, 33.201], [12.725, 33.567], [12.17, 33.797], [11.575, 33.875], [-11.575, 33.875], [-12.17, 33.797], [-12.725, 33.567], [-13.201, 33.201], [-13.567, 32.725],
+       [-13.797, 32.17], [-13.875, 31.575]
+      ],
+      "h": 30,
+      "at": [-17.625, 4.895, 6.64],
+      "cut": true
+     },
+     {
+      "side": [
+       [-22.78, 16.6], [-22.78, 13.774], [-22.776, 13.707], [-22.762, 13.642], [-22.74, 13.578], [-22.71, 13.519], [-22.672, 13.464], [-18.32, 7.954], [-18.221, 7.849],
+       [-18.105, 7.764], [-17.975, 7.702], [-17.836, 7.663], [-17.692, 7.65], [27.532, 7.65], [27.676, 7.663], [27.815, 7.702], [27.945, 7.764], [28.061, 7.849],
+       [28.16, 7.954], [32.512, 13.464], [32.55, 13.519], [32.58, 13.578], [32.602, 13.642], [32.616, 13.707], [32.62, 13.774], [32.62, 16.6]
+      ],
+      "w": 8,
+      "at": [-35.3, 0, 0],
+      "cut": true
+     },
+     {
+      "side": [
+       [-18.13, 7.8], [-15.61, 5.319], [-15.365, 5.107], [-15.095, 4.929], [-14.804, 4.787], [-14.497, 4.684], [-14.179, 4.621], [-13.856, 4.6], [23.696, 4.6],
+       [24.019, 4.621], [24.337, 4.684], [24.644, 4.787], [24.935, 4.929], [25.205, 5.107], [25.45, 5.319], [27.97, 7.8]
+      ],
+      "w": 4.8,
+      "at": [-34.6, 0, 0],
+      "cut": true
+     },
+     {"pts": [[-32.15, 4.6], [-34.95, 4.6], [-32.15, 7.6]], "d": 42.2, "at": [0, 4.92, 0]},
+     {
+      "xy": [
+       [-13.875, -31.575], [-13.797, -32.17], [-13.567, -32.725], [-13.201, -33.201], [-12.725, -33.567], [-12.17, -33.797], [-11.575, -33.875], [11.575, -33.875],
+       [12.17, -33.797], [12.725, -33.567], [13.201, -33.201], [13.567, -32.725], [13.797, -32.17], [13.875, -31.575], [13.875, 31.575], [13.797, 32.17], [13.567, 32.725],
+       [13.201, 33.201], [12.725, 33.567], [12.17, 33.797], [11.575, 33.875], [-11.575, 33.875], [-12.17, 33.797], [-12.725, 33.567], [-13.201, 33.201], [-13.567, 32.725],
+       [-13.797, 32.17], [-13.875, 31.575]
+      ],
+      "h": 30,
+      "at": [17.625, 4.895, 6.64],
+      "cut": true
+     },
+     {
+      "side": [
+       [-22.78, 16.6], [-22.78, 13.774], [-22.776, 13.707], [-22.762, 13.642], [-22.74, 13.578], [-22.71, 13.519], [-22.672, 13.464], [-18.32, 7.954], [-18.221, 7.849],
+       [-18.105, 7.764], [-17.975, 7.702], [-17.836, 7.663], [-17.692, 7.65], [27.532, 7.65], [27.676, 7.663], [27.815, 7.702], [27.945, 7.764], [28.061, 7.849],
+       [28.16, 7.954], [32.512, 13.464], [32.55, 13.519], [32.58, 13.578], [32.602, 13.642], [32.616, 13.707], [32.62, 13.774], [32.62, 16.6]
+      ],
+      "w": 8,
+      "at": [35.3, 0, 0],
+      "cut": true
+     },
+     {
+      "side": [
+       [-18.13, 7.8], [-15.61, 5.319], [-15.365, 5.107], [-15.095, 4.929], [-14.804, 4.787], [-14.497, 4.684], [-14.179, 4.621], [-13.856, 4.6], [23.696, 4.6],
+       [24.019, 4.621], [24.337, 4.684], [24.644, 4.787], [24.935, 4.929], [25.205, 5.107], [25.45, 5.319], [27.97, 7.8]
+      ],
+      "w": 4.8,
+      "at": [34.6, 0, 0],
+      "cut": true
+     },
+     {"pts": [[32.15, 4.6], [34.95, 4.6], [32.15, 7.6]], "d": 42.2, "at": [0, 4.92, 0]}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "plastic (est)",
+   "colour": "#161617",
+   "finish": "very fine matt grain",
+   "detail": [
+    "The deck is flush with the face of the docked remotes. A dark gap of 0.7 to 0.9 mm runs round each remote.",
+    "The outer side of each dock is open down to the light bar, with slanted ends; the channel between the docks is open too, so the names on the remotes can be read.",
+    "Inside (CUT, PCB): one circuit board on the base plate, about 14 LEDs along each long side, six round clips; not modelled."
+   ],
+   "mount": "slides into the sleeve",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+     "shows": "deck, docks and channel",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_4.jpg",
+     "shows": "outer side with its slope and the light bar",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "OBL",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_2.jpg",
+     "shows": "the same at an angle",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {"source": "REAL", "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg", "shows": "a real one", "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"}
+   ],
+   "build": [
+    "Pull the section along the depth.",
+    "Cut both docks, the channel with its sloped ends and the two side openings.",
+    "Cut the slanted seat of the light bars, round every edge 0.3 mm."
+   ],
+   "unknown": ["floor of the docks with its contacts", "wall thickness", "screws"],
+   "used_for": ["housing"]
+  },
+  {
+   "id": "base_plate",
+   "name": "Base plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 70.2, "c": "photo", "src": "CUT", "tol": 0.4, "how": "between the side strips of the sleeve"},
+    "d": {"v": 106.46, "c": "photo", "src": "SIDE", "tol": 0.8, "how": "its rear edge stands 0.94 behind the sleeve"},
+    "h": {"v": 3.95, "c": "photo", "src": "OBL", "tol": 0.3, "how": "from its underside (1.35 above the desk on OBL, 1.65 on SIDE) to the seam on the rear wall"}
+   },
+   "profile": {
+    "kind": "pts",
+    "pts": [[-34.6, 0], [34.6, 0], [35.1, 0.6], [35.1, 3.95], [-35.1, 3.95], [-35.1, 0.6]],
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.4,
+    "base": "its underside"
+   },
+   "look": {"type": "panel"},
+   "material": "plastic (est)",
+   "colour": "#131314",
+   "finish": "matt",
+   "detail": ["Seen as a black strip in the lower cut of the sleeve, down to 1.45 mm above the desk."],
+   "mount": "lies on the inside of the sleeve",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_4.jpg",
+     "shows": "its edge in the lower cut and at the rear",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "CUT",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94bb4/69b9754f5b7aef048a8cd490_phase%20pro.jpg",
+     "shows": "its edge in the lower cut",
+     "found_on": "https://www.phasedj.com/resources/articles/phase-pro-why-it-has-become-our-biggest-challenge"
+    },
+    {
+     "source": "PCB",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677ce44a84711c6affe9471c_front-PCB.webp",
+     "shows": "from above, with the board",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    }
+   ],
+   "build": ["Pull the outline along the depth."],
+   "unknown": ["underside: screws, label, vents"],
+   "used_for": ["base_plate"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Fluted front panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 70.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "between the side walls of the sleeve"},
+    "d": {"v": 1.5, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "the flutes are 1.0 deep; the rest is hidden"},
+    "h": {"v": 17.4, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "from the lower to the upper sheet"}
+   },
+   "dims": {
+    "flutes": {"v": 17.0, "c": "photo", "src": "FRONT", "tol": 0, "how": "counted"},
+    "pitch": {"v": 4.02, "c": "photo", "src": "FRONT", "tol": 0.05, "how": "read in two pictures of the film"},
+    "flute_w": {"v": 3.1, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "width of one hollow"},
+    "flute_depth": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "depth of one hollow"},
+    "set_back": {"v": 1.5, "c": "photo", "src": "SIDEV", "tol": 0.3, "how": "ridges behind the front edge of the sleeve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.3,
+    "base": "the lower sheet of the sleeve",
+    "solids": [
+     {
+      "xy": [
+       [-35.0, -1.5], [-35.0, 0], [-33.51, 0.0], [-33.249, -0.409], [-32.882, -0.728], [-32.441, -0.931], [-31.96, -1.0], [-31.479, -0.931], [-31.038, -0.728],
+       [-30.671, -0.409], [-30.41, 0.0], [-29.49, 0.0], [-29.229, -0.409], [-28.862, -0.728], [-28.421, -0.931], [-27.94, -1.0], [-27.459, -0.931], [-27.018, -0.728],
+       [-26.651, -0.409], [-26.39, 0.0], [-25.47, 0.0], [-25.209, -0.409], [-24.842, -0.728], [-24.401, -0.931], [-23.92, -1.0], [-23.439, -0.931], [-22.998, -0.728],
+       [-22.631, -0.409], [-22.37, 0.0], [-21.45, 0.0], [-21.189, -0.409], [-20.822, -0.728], [-20.381, -0.931], [-19.9, -1.0], [-19.419, -0.931], [-18.978, -0.728],
+       [-18.611, -0.409], [-18.35, 0.0], [-17.43, 0.0], [-17.169, -0.409], [-16.802, -0.728], [-16.361, -0.931], [-15.88, -1.0], [-15.399, -0.931], [-14.958, -0.728],
+       [-14.591, -0.409], [-14.33, 0.0], [-13.41, 0.0], [-13.149, -0.409], [-12.782, -0.728], [-12.341, -0.931], [-11.86, -1.0], [-11.379, -0.931], [-10.938, -0.728],
+       [-10.571, -0.409], [-10.31, 0.0], [-9.39, 0.0], [-9.129, -0.409], [-8.762, -0.728], [-8.321, -0.931], [-7.84, -1.0], [-7.359, -0.931], [-6.918, -0.728],
+       [-6.551, -0.409], [-6.29, 0.0], [-5.37, 0.0], [-5.109, -0.409], [-4.742, -0.728], [-4.301, -0.931], [-3.82, -1.0], [-3.339, -0.931], [-2.898, -0.728],
+       [-2.531, -0.409], [-2.27, 0.0], [-1.35, 0.0], [-1.089, -0.409], [-0.722, -0.728], [-0.281, -0.931], [0.2, -1.0], [0.681, -0.931], [1.122, -0.728], [1.489, -0.409],
+       [1.75, 0.0], [2.67, 0.0], [2.931, -0.409], [3.298, -0.728], [3.739, -0.931], [4.22, -1.0], [4.701, -0.931], [5.142, -0.728], [5.509, -0.409], [5.77, 0.0], [6.69, 0.0],
+       [6.951, -0.409], [7.318, -0.728], [7.759, -0.931], [8.24, -1.0], [8.721, -0.931], [9.162, -0.728], [9.529, -0.409], [9.79, 0.0], [10.71, 0.0], [10.971, -0.409],
+       [11.338, -0.728], [11.779, -0.931], [12.26, -1.0], [12.741, -0.931], [13.182, -0.728], [13.549, -0.409], [13.81, 0.0], [14.73, 0.0], [14.991, -0.409],
+       [15.358, -0.728], [15.799, -0.931], [16.28, -1.0], [16.761, -0.931], [17.202, -0.728], [17.569, -0.409], [17.83, 0.0], [18.75, 0.0], [19.011, -0.409],
+       [19.378, -0.728], [19.819, -0.931], [20.3, -1.0], [20.781, -0.931], [21.222, -0.728], [21.589, -0.409], [21.85, 0.0], [22.77, 0.0], [23.031, -0.409], [23.398, -0.728],
+       [23.839, -0.931], [24.32, -1.0], [24.801, -0.931], [25.242, -0.728], [25.609, -0.409], [25.87, 0.0], [26.79, 0.0], [27.051, -0.409], [27.418, -0.728],
+       [27.859, -0.931], [28.34, -1.0], [28.821, -0.931], [29.262, -0.728], [29.629, -0.409], [29.89, 0.0], [30.81, 0.0], [31.071, -0.409], [31.438, -0.728],
+       [31.879, -0.931], [32.36, -1.0], [32.841, -0.931], [33.282, -0.728], [33.649, -0.409], [33.91, 0.0], [35.0, 0], [35.0, -1.5]
+      ],
+      "h": 17.4
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "plastic (est)",
+   "colour": "#141415",
+   "finish": "matt",
+   "detail": ["Hollow upright flutes with flat ridges of about 0.9 mm between them, from side to side."],
+   "mount": "stands behind the front edge of the sleeve; piece of its own or one with the body",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://cdn.shopify.com/s/files/1/0617/6374/8036/files/explore-hero-poster.jpg?v=1724666662",
+     "shows": "whole panel",
+     "found_on": "https://www.phasedj.com"
+    },
+    {
+     "source": "REALLAP",
+     "url": "https://img.youtube.com/vi/u3yP5ySjmRg/maxresdefault.jpg",
+     "shows": "a real one from the front",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "REAL",
+     "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg",
+     "shows": "place of the front band above it",
+     "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"
+    }
+   ],
+   "build": ["Pull the outline up."],
+   "unknown": ["whether it is a piece of its own"],
+   "used_for": ["front_panel"]
+  },
+  {
+   "id": "light_bar_left",
+   "name": "Light bar, left side",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 1.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seen from above"},
+    "d": {"v": 41.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "tip to tip"},
+    "h": {"v": 2.5, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "11.0 to 12.9 mm above the desk, 0.6 inside"}
+   },
+   "dims": {
+    "lean_deg": {"v": 45.0, "c": "photo", "src": "SIDE", "tol": 6, "how": "its face leans outward"},
+    "tip_len": {"v": 2.2, "c": "photo", "src": "SIDEV", "tol": 0.4, "how": "pointed ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "SIDEV",
+    "tol": 0.3,
+    "base": "10.4 mm above the desk",
+    "solids": [
+     {"pts": [[-0.9, 0.6], [0.9, 2.5], [1.4, 2.0], [-0.4, 0.1]], "d": 41.7},
+     {"xy": [[-1.4, -21.85], [0, -21.85], [0, -20.85], [-0.6, -20.15], [-0.9, -18.65], [-1.4, -18.65]], "h": 5, "at": [0, 0, -1], "cut": true},
+     {"xy": [[1.4, -21.85], [0, -21.85], [0, -20.85], [0.6, -20.15], [0.9, -18.65], [1.4, -18.65]], "h": 5, "at": [0, 0, -1], "cut": true},
+     {"xy": [[-1.4, 21.85], [0, 21.85], [0, 20.85], [-0.6, 20.15], [-0.9, 18.65], [-1.4, 18.65]], "h": 5, "at": [0, 0, -1], "cut": true},
+     {"xy": [[1.4, 21.85], [0, 21.85], [0, 20.85], [0.6, 20.15], [0.9, 18.65], [1.4, 18.65]], "h": 5, "at": [0, 0, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "led", "style": "bar"},
+   "material": "milky plastic",
+   "colour": "#8f949c",
+   "finish": "satin",
+   "light": {
+    "colour": "#23b8ff",
+    "where": "the whole bar; on the maker's pictures it runs from cyan at the rear over blue to violet at the front, also orange or green; white-blue on REAL",
+    "off": "light grey, milky"
+   },
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_4.jpg",
+     "shows": "lit cyan",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "SIDEV",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677c128a263a05c051a7588a_transparent-side.avif",
+     "shows": "off, with its pointed ends",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+     "shows": "both from above",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {"source": "REAL", "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg", "shows": "lit, a real one", "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"}
+   ],
+   "build": ["Slanted bar with pointed ends in the seat of the body."],
+   "unknown": ["number of light zones (about 14 LEDs in a row on PCB)"],
+   "used_for": ["receiver.light_left"]
+  },
+  {
+   "id": "light_bar_right",
+   "name": "Light bar, right side",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 1.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seen from above"},
+    "d": {"v": 41.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "tip to tip"},
+    "h": {"v": 2.5, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "11.0 to 12.9 mm above the desk, 0.6 inside"}
+   },
+   "dims": {
+    "lean_deg": {"v": 45.0, "c": "photo", "src": "SIDE", "tol": 6, "how": "its face leans outward"},
+    "tip_len": {"v": 2.2, "c": "photo", "src": "SIDEV", "tol": 0.4, "how": "pointed ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "SIDEV",
+    "tol": 0.3,
+    "base": "10.4 mm above the desk",
+    "solids": [
+     {"pts": [[0.9, 0.6], [-0.9, 2.5], [-1.4, 2.0], [0.4, 0.1]], "d": 41.7},
+     {"xy": [[1.4, -21.85], [0, -21.85], [0, -20.85], [0.6, -20.15], [0.9, -18.65], [1.4, -18.65]], "h": 5, "at": [0, 0, -1], "cut": true},
+     {"xy": [[-1.4, -21.85], [0, -21.85], [0, -20.85], [-0.6, -20.15], [-0.9, -18.65], [-1.4, -18.65]], "h": 5, "at": [0, 0, -1], "cut": true},
+     {"xy": [[1.4, 21.85], [0, 21.85], [0, 20.85], [0.6, 20.15], [0.9, 18.65], [1.4, 18.65]], "h": 5, "at": [0, 0, -1], "cut": true},
+     {"xy": [[-1.4, 21.85], [0, 21.85], [0, 20.85], [-0.6, 20.15], [-0.9, 18.65], [-1.4, 18.65]], "h": 5, "at": [0, 0, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "led", "style": "bar"},
+   "material": "milky plastic",
+   "colour": "#8f949c",
+   "finish": "satin",
+   "light": {
+    "colour": "#23b8ff",
+    "where": "the whole bar; on the maker's pictures it runs from cyan at the rear over blue to violet at the front, also orange or green; white-blue on REAL",
+    "off": "light grey, milky"
+   },
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_4.jpg",
+     "shows": "lit cyan",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "SIDEV",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677c128a263a05c051a7588a_transparent-side.avif",
+     "shows": "off, with its pointed ends",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+     "shows": "both from above",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {"source": "REAL", "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg", "shows": "lit, a real one", "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"}
+   ],
+   "build": ["Slanted bar with pointed ends in the seat of the body."],
+   "unknown": ["number of light zones (about 14 LEDs in a row on PCB)"],
+   "used_for": ["receiver.light_right"]
+  },
+  {
+   "id": "pad_rear",
+   "name": "Pad under the rear foot",
+   "kind": "foot",
+   "count": 1,
+   "size": {
+    "w": {"v": 71.4, "c": "photo", "src": "OBL", "tol": 0.8, "how": "its left end is almost level with the metal foot; the right end is taken as the mirror image"},
+    "d": {"v": 17.0, "c": "photo", "src": "SIDEV", "tol": 0.6, "how": "length of the black strip"},
+    "h": {"v": 0.9, "c": "photo", "src": "OBL", "tol": 0.3, "how": "black strip under each foot of the sleeve: 1.1 on OBL, 0.8 on SIDEV; also seen on the real one (REALLAP)"}
+   },
+   "dims": {"corner_r": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "the corners look sharp on OBL"}},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#121213",
+   "finish": "matt",
+   "mount": "stuck on the underside of the sleeve",
+   "references": [
+    {
+     "source": "OBL",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_2.jpg",
+     "shows": "strip below the sleeve, almost level with its ends",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "SIDEV",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677c128a263a05c051a7588a_transparent-side.avif",
+     "shows": "the same",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "REALLAP",
+     "url": "https://img.youtube.com/vi/u3yP5ySjmRg/maxresdefault.jpg",
+     "shows": "black strip below a real one",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "DARK",
+     "url": "https://djlifemag.com/wp-content/uploads/2025/02/phase-pro.jpg",
+     "shows": "side view",
+     "found_on": "https://djlifemag.com/2025/02/in-phase-phase-american-music-sound-releases-phase-pro/"
+    }
+   ],
+   "build": ["Rounded plate."],
+   "unknown": ["outline from below; whether it is one strip across the foot or two pads"],
+   "used_for": ["pad_rear"]
+  },
+  {
+   "id": "pad_front",
+   "name": "Pad under the front foot",
+   "kind": "foot",
+   "count": 1,
+   "size": {
+    "w": {"v": 71.4, "c": "photo", "src": "OBL", "tol": 0.8, "how": "its left end is almost level with the metal foot; the right end is taken as the mirror image"},
+    "d": {"v": 7.7, "c": "photo", "src": "SIDEV", "tol": 0.6, "how": "length of the black strip"},
+    "h": {"v": 0.9, "c": "photo", "src": "OBL", "tol": 0.3, "how": "black strip under each foot of the sleeve: 1.1 on OBL, 0.8 on SIDEV; also seen on the real one (REALLAP)"}
+   },
+   "dims": {"corner_r": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "the corners look sharp on OBL"}},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#121213",
+   "finish": "matt",
+   "mount": "stuck on the underside of the sleeve",
+   "references": [
+    {
+     "source": "OBL",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_2.jpg",
+     "shows": "strip below the sleeve, almost level with its ends",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "SIDEV",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677c128a263a05c051a7588a_transparent-side.avif",
+     "shows": "the same",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "REALLAP",
+     "url": "https://img.youtube.com/vi/u3yP5ySjmRg/maxresdefault.jpg",
+     "shows": "black strip below a real one",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "DARK",
+     "url": "https://djlifemag.com/wp-content/uploads/2025/02/phase-pro.jpg",
+     "shows": "side view",
+     "found_on": "https://djlifemag.com/2025/02/in-phase-phase-american-music-sound-releases-phase-pro/"
+    }
+   ],
+   "build": ["Rounded plate."],
+   "unknown": ["outline from below; whether it is one strip across the foot or two pads"],
+   "used_for": ["pad_front"]
+  },
+  {
+   "id": "usb_socket",
+   "name": "USB socket in the rear wall (kind and place estimated)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 12.1,
+     "c": "est",
+     "src": null,
+     "tol": 2.0,
+     "how": "the board has a gap of 11.3 mm and the wall a frame 13.7 mm wide on PCB, which fits a USB type B socket; the socket itself is left out there"
+    },
+    "hgt": {"v": 10.9, "c": "est", "src": null, "tol": 3.0, "how": "USB type B"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.5, "how": "level with the wall"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel, nickel plated (est)",
+   "colour": "#c9c6c0",
+   "finish": "metal, nickel",
+   "detail": ["The maker names USB as the only connection of the Pro; no RCA sockets."],
+   "references": [
+    {
+     "source": "PCB",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677ce44a84711c6affe9471c_front-PCB.webp",
+     "shows": "frame in the rear wall and gap in the board",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "SHEET8",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_8.jpg",
+     "shows": "light falls through the opening",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "REALLAP",
+     "url": "https://img.youtube.com/vi/u3yP5ySjmRg/maxresdefault.jpg",
+     "shows": "cable at the rear",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "USBFOOT",
+     "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_USB.pretty/USB_B_OST_USB-B1HSxx_Horizontal.kicad_mod",
+     "shows": "size of a type B socket"
+    }
+   ],
+   "build": ["Standard socket. Check with the first picture of the rear."],
+   "unknown": ["kind of socket", "exact place"],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "remote_case",
+   "name": "Remote, metal case",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.87, "c": "photo", "src": "TOP", "tol": 0.1, "how": "outside; the shop says 25"},
+    "d": {"v": 66.04, "c": "photo", "src": "TOP", "tol": 0.15, "how": "outside; the shop says 65"},
+    "h": {"v": 6.9, "c": "photo", "src": "R1A", "tol": 0.2, "how": "underside to top face; 6.86 on R1A and R1B, 6.91 on RREC, 7.1 on the real one. The shop says 8, see gaps"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "corners in plan"},
+    "chamfer_w": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.05, "how": "bright polished chamfer round the top"},
+    "chamfer_h": {"v": 0.42, "c": "photo", "src": "R1A", "tol": 0.07, "how": "the same, height"},
+    "rear_band": {"v": 1.95, "c": "photo", "src": "R1A", "tol": 0.1, "how": "height of the metal at the rear end, with the chamfer"},
+    "side_cut_bottom": {"v": -16.0, "c": "photo", "src": "R1B", "tol": 0.15, "how": "end of the metal at the underside, from the middle of the remote toward the rear"},
+    "side_cut_top": {"v": -19.9, "c": "photo", "src": "R1B", "tol": 0.15, "how": "the same at the band"},
+    "glass_seat_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thickness of the glass is not seen"},
+    "wall": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual wall of a milled case; not seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "R1A",
+    "tol": 0.1,
+    "base": "underside of the remote",
+    "solids": [
+     {"inset": [[0.25, 0], [0, 0.25], [0, 6.48]], "w": 24.87, "d": 66.04, "r": 2.2},
+     {"inset": [[0, 0], [0.5, 0.42]], "w": 24.87, "d": 66.04, "r": 2.2, "at": [0, 0, 6.48], "colour": "#d9dadd", "metal": true},
+     {"inset": [[0, 0], [0, 0.03]], "w": 23.87, "d": 65.04, "r": 1.7, "at": [0, 0, 6.88]},
+     {"side": [[-15.5, -1], [-16.0, 0], [-19.9, 4.95], [-40, 4.95], [-40, -1]], "w": 40, "cut": true},
+     {
+      "xy": [
+       [10.1, -14.2], [10.385, -14.163], [10.65, -14.053], [10.878, -13.878], [11.053, -13.65], [11.163, -13.385], [11.2, -13.1], [11.2, 30.7], [11.163, 30.985],
+       [11.053, 31.25], [10.878, 31.478], [10.65, 31.653], [10.385, 31.763], [10.1, 31.8], [-10.1, 31.8], [-10.385, 31.763], [-10.65, 31.653], [-10.878, 31.478],
+       [-11.053, 31.25], [-11.163, 30.985], [-11.2, 30.7], [-11.2, -13.1], [-11.163, -13.385], [-11.053, -13.65], [-10.878, -13.878], [-10.65, -14.053], [-10.385, -14.163],
+       [-10.1, -14.2], [-6.25, -14.2], [-5.97, -14.16], [-5.713, -14.043], [-5.498, -13.859], [-5.344, -13.623], [-4.334, -12.758], [-3.868, -12.212], [-3.334, -11.732],
+       [-2.741, -11.327], [-2.099, -11.005], [-1.42, -10.77], [-0.717, -10.628], [0.0, -10.58], [0.717, -10.628], [1.42, -10.77], [2.099, -11.005], [2.741, -11.327],
+       [3.334, -11.732], [3.868, -12.212], [4.334, -12.758], [5.344, -13.623], [5.498, -13.859], [5.713, -14.043], [5.97, -14.16], [6.25, -14.2]
+      ],
+      "h": 3,
+      "at": [0, 0, 6.1],
+      "cut": true
+     },
+     {"cyl": [9.1, 20], "at": [0, -15.98, -5], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "aluminium (the maker: full aluminium casing)",
+   "colour": "#3b3c40",
+   "finish": "aluminium, bead-blasted, anodised graphite, half matt; chamfer cut bright and polished (#d9dadd)",
+   "detail": [
+    "Maker's name on the left long side, white, from 14.1 mm behind to 1.9 mm in front of the middle, 1.4 to 4.85 mm above the underside: blank zone.",
+    "Partner's name on the right long side, from 15.0 mm behind the middle to the middle, 1.7 to 5.3 mm above the underside: blank zone (REAL, R1A).",
+    "On REALREM the flash makes the sides light grey (#a4a2ab) while the top stays dark (#2c2d31)."
+   ],
+   "references": [
+    {
+     "source": "R1A",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf875c12997faba0c3519_1A.webp",
+     "shows": "top, right side, rear end",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "R1B",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf87534f614ce8ab56e89_1B.webp",
+     "shows": "top, left side, rear end",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "REALREM",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2025/01/24155633/phase.jpg",
+     "shows": "a real one",
+     "found_on": "https://www.digitaldjtips.com/namm-2025-new-rane-controller-phase-pro-korg-turntable/"
+    },
+    {
+     "source": "REAL",
+     "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg",
+     "shows": "two real ones in the docks",
+     "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"
+    },
+    {
+     "source": "RREC",
+     "url": "https://cdn.shopify.com/s/files/1/0617/6374/8036/files/preview_images/0ed08fb916eb454fbaca220f33d1101b.thumbnail.0000000000.jpg",
+     "shows": "on a record",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    }
+   ],
+   "build": ["Rounded box with a flat chamfer round the top.", "Cut the rear lower part away with a slanted end.", "Cut the seat of the glass and the hole."],
+   "unknown": ["underside: contacts, label, magnetic foot"],
+   "used_for": ["remote_a.case", "remote_b.case"]
+  },
+  {
+   "id": "remote_shell",
+   "name": "Remote, fluted black shell at the rear end",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 24.86, "c": "photo", "src": "R1A", "tol": 0.1, "how": "over the ridges"},
+    "d": {"v": 19.85, "c": "photo", "src": "R1A", "tol": 2.0, "how": "seen part 16.9 mm; it runs on under the metal"},
+    "h": {"v": 4.95, "c": "photo", "src": "R1A", "tol": 0.1, "how": "underside to the metal band"}
+   },
+   "dims": {
+    "side_flutes": {"v": 5.0, "c": "photo", "src": "R1A", "tol": 0, "how": "on each long side"},
+    "side_pitch": {"v": 2.87, "c": "photo", "src": "R1A", "tol": 0.05, "how": "pitch"},
+    "side_flute_depth": {"v": 0.32, "c": "photo", "src": "R1A", "tol": 0.06, "how": "depth"},
+    "rear_flutes": {"v": 7.0, "c": "photo", "src": "R1A", "tol": 0, "how": "on the rear end"},
+    "rear_pitch": {"v": 2.92, "c": "photo", "src": "R1A", "tol": 0.05, "how": "pitch"},
+    "rear_flute_depth": {"v": 0.4, "c": "photo", "src": "R1A", "tol": 0.08, "how": "depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "R1A",
+    "tol": 0.1,
+    "base": "underside of the remote",
+    "solids": [
+     {
+      "xy": [
+       [-12.43, -13.0], [-12.43, -16.75], [-12.255, -17.059], [-12.147, -17.397], [-12.11, -17.75], [-12.147, -18.103], [-12.255, -18.441], [-12.43, -18.75],
+       [-12.43, -19.62], [-12.255, -19.929], [-12.147, -20.267], [-12.11, -20.62], [-12.147, -20.973], [-12.255, -21.311], [-12.43, -21.62], [-12.43, -22.49],
+       [-12.255, -22.799], [-12.147, -23.137], [-12.11, -23.49], [-12.147, -23.843], [-12.255, -24.181], [-12.43, -24.49], [-12.43, -25.36], [-12.255, -25.669],
+       [-12.147, -26.007], [-12.11, -26.36], [-12.147, -26.713], [-12.255, -27.051], [-12.43, -27.36], [-12.43, -28.23], [-12.255, -28.539], [-12.147, -28.877],
+       [-12.11, -29.23], [-12.147, -29.583], [-12.255, -29.921], [-12.43, -30.23], [-12.35, -31.4], [-11.1, -32.75], [-9.76, -32.85], [-9.446, -32.632], [-9.089, -32.496],
+       [-8.71, -32.45], [-8.331, -32.496], [-7.974, -32.632], [-7.66, -32.85], [-6.84, -32.85], [-6.526, -32.632], [-6.169, -32.496], [-5.79, -32.45], [-5.411, -32.496],
+       [-5.054, -32.632], [-4.74, -32.85], [-3.92, -32.85], [-3.606, -32.632], [-3.249, -32.496], [-2.87, -32.45], [-2.491, -32.496], [-2.134, -32.632], [-1.82, -32.85],
+       [-1.0, -32.85], [-0.686, -32.632], [-0.329, -32.496], [0.05, -32.45], [0.429, -32.496], [0.786, -32.632], [1.1, -32.85], [1.92, -32.85], [2.234, -32.632],
+       [2.591, -32.496], [2.97, -32.45], [3.349, -32.496], [3.706, -32.632], [4.02, -32.85], [4.84, -32.85], [5.154, -32.632], [5.511, -32.496], [5.89, -32.45],
+       [6.269, -32.496], [6.626, -32.632], [6.94, -32.85], [7.76, -32.85], [8.074, -32.632], [8.431, -32.496], [8.81, -32.45], [9.189, -32.496], [9.546, -32.632],
+       [9.86, -32.85], [11.1, -32.75], [12.35, -31.4], [12.43, -30.23], [12.255, -29.921], [12.147, -29.583], [12.11, -29.23], [12.147, -28.877], [12.255, -28.539],
+       [12.43, -28.23], [12.43, -27.36], [12.255, -27.051], [12.147, -26.713], [12.11, -26.36], [12.147, -26.007], [12.255, -25.669], [12.43, -25.36], [12.43, -24.49],
+       [12.255, -24.181], [12.147, -23.843], [12.11, -23.49], [12.147, -23.137], [12.255, -22.799], [12.43, -22.49], [12.43, -21.62], [12.255, -21.311], [12.147, -20.973],
+       [12.11, -20.62], [12.147, -20.267], [12.255, -19.929], [12.43, -19.62], [12.43, -18.75], [12.255, -18.441], [12.147, -18.103], [12.11, -17.75], [12.147, -17.397],
+       [12.255, -17.059], [12.43, -16.75], [12.43, -13.0]
+      ],
+      "h": 4.95
+     },
+     {"side": [[7.725, -1], [6.925, 0], [3.025, 4.95], [3.025, 5.95], [30, 5.95], [30, -1]], "w": 40, "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "rubber or soft-touch plastic with a coarse grain (est)",
+   "colour": "#19191a",
+   "finish": "matt, coarse grain",
+   "detail": ["Hollow upright flutes with flat ridges of about 0.9 mm; both rear corners are cut flat."],
+   "references": [
+    {
+     "source": "R1A",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf875c12997faba0c3519_1A.webp",
+     "shows": "right side and rear",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "R1B",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf87534f614ce8ab56e89_1B.webp",
+     "shows": "left side and rear",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "RIN",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677ce43c825827de2f7c4a93_battery-1.avif",
+     "shows": "the shell without the metal case",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "REALREM",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2025/01/24155633/phase.jpg",
+     "shows": "a real one, the same pitch",
+     "found_on": "https://www.digitaldjtips.com/namm-2025-new-rane-controller-phase-pro-korg-turntable/"
+    }
+   ],
+   "build": ["Pull the fluted outline up, cut its front end slanted."],
+   "unknown": ["how it goes on under the metal case"],
+   "used_for": ["remote_a.shell", "remote_b.shell"]
+  },
+  {
+   "id": "remote_glass",
+   "name": "Remote, glass of the touch screen",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 22.4, "c": "photo", "src": "TOP", "tol": 0.1, "how": "outline"},
+    "d": {"v": 46.0, "c": "photo", "src": "TOP", "tol": 0.1, "how": "outline"},
+    "h": {"v": 0.78, "c": "est", "src": null, "tol": 0.4, "how": "thickness not seen"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.15, "how": "corners"},
+    "notch_r": {"v": 5.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "round notch at the hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.1,
+    "base": "0.8 mm below the top face",
+    "solids": [
+     {
+      "xy": [
+       [10.1, -14.2], [10.385, -14.163], [10.65, -14.053], [10.878, -13.878], [11.053, -13.65], [11.163, -13.385], [11.2, -13.1], [11.2, 30.7], [11.163, 30.985],
+       [11.053, 31.25], [10.878, 31.478], [10.65, 31.653], [10.385, 31.763], [10.1, 31.8], [-10.1, 31.8], [-10.385, 31.763], [-10.65, 31.653], [-10.878, 31.478],
+       [-11.053, 31.25], [-11.163, 30.985], [-11.2, 30.7], [-11.2, -13.1], [-11.163, -13.385], [-11.053, -13.65], [-10.878, -13.878], [-10.65, -14.053], [-10.385, -14.163],
+       [-10.1, -14.2], [-6.25, -14.2], [-5.97, -14.16], [-5.713, -14.043], [-5.498, -13.859], [-5.344, -13.623], [-4.334, -12.758], [-3.868, -12.212], [-3.334, -11.732],
+       [-2.741, -11.327], [-2.099, -11.005], [-1.42, -10.77], [-0.717, -10.628], [0.0, -10.58], [0.717, -10.628], [1.42, -10.77], [2.099, -11.005], [2.741, -11.327],
+       [3.334, -11.732], [3.868, -12.212], [4.334, -12.758], [5.344, -13.623], [5.498, -13.859], [5.713, -14.043], [5.97, -14.16], [6.25, -14.2]
+      ],
+      "h": 0.78
+     }
+    ]
+   },
+   "look": {"type": "lens"},
+   "material": "cover glass over an OLED screen",
+   "colour": "#050506",
+   "finish": "glossy black",
+   "detail": ["Flush with the metal; on the real ones a fine bright line runs round it.", "Round notch with small fillets round the hole."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+     "shows": "outline",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "R1A",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf875c12997faba0c3519_1A.webp",
+     "shows": "outline at an angle",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {"source": "REAL", "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg", "shows": "two real ones", "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"},
+    {
+     "source": "REALREM",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2025/01/24155633/phase.jpg",
+     "shows": "edge line",
+     "found_on": "https://www.digitaldjtips.com/namm-2025-new-rane-controller-phase-pro-korg-turntable/"
+    }
+   ],
+   "build": ["Pull the outline up."],
+   "used_for": ["remote_a.glass", "remote_b.glass"]
+  },
+  {
+   "id": "remote_screen",
+   "name": "Remote, lit field of the OLED touch screen",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.0, "c": "photo", "src": "R1A", "tol": 0.4, "how": "lit picture"},
+    "d": {"v": 37.2, "c": "photo", "src": "REALREM", "tol": 0.8, "how": "lit picture; front end from R1A, rear end from the real one"},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "seen through the glass"}
+   },
+   "dims": {"corner_r": {"v": 1.6, "c": "photo", "src": "R1A", "tol": 0.4, "how": "corners of the lit picture"}},
+   "look": {"type": "display", "style": "oled"},
+   "material": "OLED behind glass",
+   "colour": "#0a0914",
+   "finish": "glossy",
+   "detail": [
+    "Draw an own, generic picture, not the maker's. Its layout in the dock, in mm from the middle of the remote, x right, y toward the player: box with the letter A or B x -8.1 to -3.45, y 19.9 to 24.4; charge in percent x -0.9 to 5.8, y 21.0 to 23.4; bar x -8.1 to 8.4, y 25.7 to 27.0; three dots 0.7 wide at x -1.65, 0.25, 2.1, y 28.8 (TOP).",
+    "The picture turns by 180 degrees: upright for the player in the dock, upright with the hole below on the record."
+   ],
+   "light": {
+    "colour": "#5a3fd0",
+    "where": "own pictures; here the state in the dock: dark ground with a violet and blue glow, letter A or B, charge in percent, bar, three dots",
+    "off": "black, not to be told from the glass"
+   },
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/102/optim/102438_1.jpg",
+     "shows": "in the dock",
+     "found_on": "https://www.sonovente.com/en-gb/mwm-phase-pro-p102438.html"
+    },
+    {
+     "source": "REAL",
+     "url": "https://i.ytimg.com/vi/6aL-n5DOD4o/maxres2.jpg",
+     "shows": "two real ones, charging",
+     "found_on": "https://www.youtube.com/watch?v=6aL-n5DOD4o"
+    },
+    {
+     "source": "REALREM",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2025/01/24155633/phase.jpg",
+     "shows": "on the record",
+     "found_on": "https://www.digitaldjtips.com/namm-2025-new-rane-controller-phase-pro-korg-turntable/"
+    },
+    {
+     "source": "R1A",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf875c12997faba0c3519_1A.webp",
+     "shows": "own picture of a user",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    }
+   ],
+   "build": ["A thin glowing field on the glass."],
+   "unknown": ["pixels and exact size of the panel"],
+   "used_for": ["remote_a.screen", "remote_b.screen"]
+  },
+  {
+   "id": "remote_ring",
+   "name": "Remote, turning metal sleeve of the hole (rotary sensor)",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.05, "how": "outside of the bevel"},
+    "h": {"v": 6.7, "c": "photo", "src": "R1A", "tol": 0.3, "how": "through the whole remote"}
+   },
+   "dims": {
+    "hole_dia": {"v": 7.4, "c": "photo", "src": "TOP", "tol": 0.08, "how": "free hole for the spindle"},
+    "bevel_depth": {"v": 0.7, "c": "photo", "src": "R1A", "tol": 0.15, "how": "bevel toward the hole"},
+    "windows": {"v": 6.0, "c": "photo", "src": "TOP", "tol": 0, "how": "round studs in the wall of the hole"},
+    "window_dia": {"v": 1.5, "c": "photo", "src": "R1A", "tol": 0.2, "how": "one stud"},
+    "window_below_top": {"v": 2.1, "c": "photo", "src": "R1A", "tol": 0.3, "how": "their middle below the top face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "R1A",
+    "tol": 0.15,
+    "base": "underside of the remote",
+    "solids": [
+     {"rz": [[3.75, 0.2], [4.5, 0.2], [4.5, 6.88], [3.7, 6.2], [3.7, 1.0], [3.75, 0.2]]},
+     {"cyl": [1.5, 0.5], "at": [3.421, 1.975, 4.8], "axis": [-0.866, -0.5, 0], "colour": "#5c5d60"},
+     {"cyl": [1.5, 0.5], "at": [0.0, 3.95, 4.8], "axis": [-0.0, -1.0, 0], "colour": "#5c5d60"},
+     {"cyl": [1.5, 0.5], "at": [-3.421, 1.975, 4.8], "axis": [0.866, -0.5, 0], "colour": "#5c5d60"},
+     {"cyl": [1.5, 0.5], "at": [-3.421, -1.975, 4.8], "axis": [0.866, 0.5, 0], "colour": "#5c5d60"},
+     {"cyl": [1.5, 0.5], "at": [-0.0, -3.95, 4.8], "axis": [0.0, 1.0, 0], "colour": "#5c5d60"},
+     {"cyl": [1.5, 0.5], "at": [3.421, -1.975, 4.8], "axis": [-0.866, 0.5, 0], "colour": "#5c5d60"}
+    ]
+   },
+   "look": {"type": "ring"},
+   "material": "metal, polished bevel; dark wall inside",
+   "colour": "#c6c8cc",
+   "finish": "polished metal",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 360.0, "c": "est", "src": null, "tol": 0, "how": "the maker's film shows it turning freely on the spindle"}},
+   "references": [
+    {
+     "source": "R1A",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677bf875c12997faba0c3519_1A.webp",
+     "shows": "bevel, wall, studs",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "RHOLE",
+     "url": "https://img.youtube.com/vi/9H5UCBQTP-E/maxresdefault.jpg",
+     "shows": "bevel and six studs, close",
+     "found_on": "https://community.enginedj.com/t/phase-announcement-incoming/61756"
+    },
+    {
+     "source": "RING",
+     "url": "https://cdn.prod.website-files.com/66e15962b62121d8bade377d/670551153453d8ebe889c33a_sensor-rotate-poster.jpg",
+     "shows": "the ring alone",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "RIN",
+     "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/677ce43c825827de2f7c4a93_battery-1.avif",
+     "shows": "the ring with its flange",
+     "found_on": "https://www.phasedj.com/phase-pro"
+    },
+    {
+     "source": "REALREM",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2025/01/24155633/phase.jpg",
+     "shows": "with a spindle in it",
+     "found_on": "https://www.digitaldjtips.com/namm-2025-new-rane-controller-phase-pro-korg-turntable/"
+    }
+   ],
+   "build": ["Revolve the profile, add six small studs in the wall."],
+   "unknown": ["what the studs are: magnets or spring balls that hold the spindle"],
+   "used_for": ["remote_a.ring", "remote_b.ring"]
+  }
+ ]
+}

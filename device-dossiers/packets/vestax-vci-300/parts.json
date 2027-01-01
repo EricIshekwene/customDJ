@@ -1,0 +1,2303 @@
+{
+ "schema": "parts/2.0",
+ "id": "vestax-vci-300",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case, silver upper part",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 408.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "silver sides"},
+    "d": {"v": 273.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "silver sides"},
+    "h": {"v": 19.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "z 18.5 to 38.1"},
+    "corner_r": {"v": 17.0, "c": "est", "src": null, "tol": 4, "how": "its corners are hidden under the bumpers"}
+   },
+   "dims": {
+    "lower_edge_z": {"v": 18.5, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "front photo"},
+    "edge_line_z": {"v": 33.8, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "fine crease where the upright side turns into the rounded edge"},
+    "rim_w": {"v": 7.85, "c": "drw", "src": "TOP", "tol": 0.3, "how": "silver rim round the faceplate, seen from above"},
+    "rear_cutout_x0": {"v": 23.4, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "opening for the black rear panel"},
+    "rear_cutout_x1": {"v": 388.0, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "opening for the black rear panel"},
+    "rear_cutout_top_z": {"v": 26.5, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "opening for the black rear panel, upper edge"},
+    "rear_cutout_slant": {"v": 4.6, "c": "photo", "src": "WALLS", "tol": 0.6, "how": "both upper corners are cut at an angle, from z 18.6 to z 26.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0, 15.0], [0.35, 16.1], [1.3, 17.4], [2.9, 18.5], [5.0, 19.2], [7.85, 19.6]], "w": 408.5, "d": 273.5, "r": 17.0},
+     {"box": [404.5, 269.5, 2.2], "r": 15, "at": [0, 0, -0.2], "cut": true},
+     {
+      "pts": [[182.3, 0.1], [177.7, 0.1], [173.9, 8.0], [-173.5, 8.0], [-178.6, 0.1], [-182.3, 0.1], [-182.3, -1], [182.3, -1]],
+      "d": 8.0,
+      "at": [0, -136.75, 0],
+      "cut": true
+     },
+     {"box": [392.6, 257.8, 0.05], "r": 10.9, "at": [0, 0, 19.58], "colour": "#101012"}
+    ],
+    "base": "lower edge of the silver sides, 18.5 mm above the desk",
+    "c": "photo",
+    "src": "WALLS+TOP",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "metal, bent or drawn (DJWORX: a metal case)",
+   "colour": "#b9babc",
+   "finish": "silver, fine sand-blasted look, satin; the rounded upper edge catches a bright line",
+   "detail": [
+    "An upright wall 15 mm high runs round the unit and rolls over into a soft rounded edge that rises to the faceplate.",
+    "At the rear the wall has a long opening for the black socket panel; its two upper corners are cut at an angle.",
+    "Below its lower edge the darker lower case stands back: 11 mm at both ends, 2.8 mm at the front.",
+    "Two black screws in each end, four in the rear wall, none in the front."
+   ],
+   "references": [
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "front and rear straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876016716fahspb34.jpg",
+     "shows": "left end straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876275875m60axp35.jpg",
+     "shows": "right end straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "END",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-16.jpg",
+     "shows": "surface close up",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "rim from above",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    }
+   ],
+   "build": [
+    "Rounded box with the inset outline (upright wall, rounded edge).",
+    "Cut the opening for the rear panel, corners at an angle.",
+    "Lay the two faceplates on its top.",
+    "Eight black screws."
+   ],
+   "unknown": ["sheet thickness and inner ribs: no inside picture", "what lies under the faceplate: drawn as a plain dark face"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "corner_bumper",
+   "name": "Corner bumper",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "along the rear and front side"},
+    "d": {"v": 20.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "along the ends"},
+    "h": {"v": 21.8, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "z 17.2 to 39.0"}
+   },
+   "dims": {
+    "outer_r": {"v": 19.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer arc"},
+    "inner_r": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "arc along the faceplate"},
+    "end_r": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "rounded ends"},
+    "stands_out": {"v": 1.45, "c": "drw", "src": "TOP", "tol": 0.3, "how": "beyond the silver sides"},
+    "shoulder_z": {"v": 35.2, "c": "photo", "src": "WALLS", "tol": 0.6, "how": "above this the outer face rolls inward"},
+    "bottom_z": {"v": 17.2, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "1.3 mm lower than the silver sides"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [9.0, -10.4], [9.9, -9.95], [10.4, -8.9], [10.4, -1.2], [9.9, -1.1], [7.75, -0.89], [5.69, -0.26], [3.79, 0.75], [2.12, 2.12], [0.75, 3.79], [-0.26, 5.69],
+       [-0.89, 7.75], [-1.1, 9.9], [-1.2, 10.4], [-8.9, 10.4], [-9.95, 9.9], [-10.4, 9.0], [-10.23, 6.64], [-9.73, 4.13], [-8.91, 1.7], [-7.77, -0.6], [-6.35, -2.73],
+       [-4.66, -4.66], [-2.73, -6.35], [-0.6, -7.77], [1.7, -8.91], [4.13, -9.73], [6.64, -10.23]
+      ],
+      "h": 21.8,
+      "within": {"inset": [[0.25, 0], [0, 0.4], [0, 18.0], [0.5, 19.4], [1.8, 20.6], [4.2, 21.4], [8.4, 21.8]], "w": 80, "d": 80, "r": 19.6, "at": [29.6, 29.6, 0]}
+     }
+    ],
+    "base": "its lower edge, 17.2 mm above the desk",
+    "c": "photo",
+    "src": "TOP+WALLS",
+    "tol": 0.4
+   },
+   "look": {"type": "case_part"},
+   "material": "rubberised plastic (DJWORX: rounded rubberised corners)",
+   "colour": "#cbc8ba",
+   "finish": "warm off-white, matt",
+   "detail": [
+    "A quarter ring round each corner. It covers the corner of the silver case and ends in a thin dark gap line.",
+    "Rolls over at the top down to the edge of the faceplate, a trace lower than the plate.",
+    "The drawn piece is the rear left one; turn it for the other three."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline from above",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "all four from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876275875m60axp35.jpg",
+     "shows": "two from the end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "FRONTL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377722587qch43t36.jpg",
+     "shows": "front left one",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline from the front",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Pull the plan outline up.", "Round the outer and upper edge.", "Place four, turned by 90 degrees each."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["bumper_rear_left", "bumper_rear_right", "bumper_front_right", "bumper_front_left"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Case, grey lower part",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 386.4, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "x 12.5 to 398.9"},
+    "d": {"v": 269.5, "c": "photo", "src": "WALLS", "tol": 0.8, "how": "y 2.7 to 272.2"},
+    "h": {"v": 17.8, "c": "photo", "src": "WALLS", "tol": 1.0, "how": "z 2.7 to 20.5: it reaches 2 mm up into the silver part (est)"}
+   },
+   "dims": {
+    "wall_seen_h": {"v": 15.8, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "from its underside to the edge of the silver part"},
+    "door_opening_w": {"v": 115.1, "c": "photo", "src": "MK2BOTTOM", "tol": 1.0, "how": "opening for the service door, read on a MKII"},
+    "door_opening_d": {"v": 144.0, "c": "photo", "src": "MK2BOTTOM", "tol": 1.5, "how": "opening for the service door, read on a MKII"},
+    "end_slot_len": {"v": 18.5, "c": "photo", "src": "MK2BOTTOM", "tol": 2.0, "how": "two dark slots beside each end, in the ledge under the silver part, y 35 to 54 and 194 to 213"},
+    "lower_edge_r": {"v": 1.0, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "bent edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.8, 0], [0.2, 0.3], [0, 0.9], [0, 17.8]], "w": 386.4, "d": 269.5, "r": 1.2},
+     {"box": [115.1, 144.0, 1.3], "r": 0.4, "at": [0.65, 51.55, -0.1], "cut": true},
+     {"box": [3.0, 18.5, 0.3], "at": [-198.5, -92.95, 17.55], "colour": "#050506"},
+     {"box": [3.0, 18.5, 0.3], "at": [-198.5, 66.05, 17.55], "colour": "#050506"},
+     {"box": [3.0, 18.5, 0.3], "at": [198.5, -92.95, 17.55], "colour": "#050506"},
+     {"box": [3.0, 18.5, 0.3], "at": [198.5, 66.05, 17.55], "colour": "#050506"}
+    ],
+    "base": "its underside, 2.7 mm above the desk",
+    "c": "photo",
+    "src": "WALLS+MK2BOTTOM",
+    "tol": 0.6
+   },
+   "look": {"type": "case_part"},
+   "material": "bent sheet metal (est from the sharp bends)",
+   "colour": "#5f5d5b",
+   "finish": "grey-brown metallic paint, satin",
+   "detail": [
+    "A flat box that carries the front jacks and knobs; seen from below it is plain, with one large door for changing the faders.",
+    "A round quality sticker (dia about 18 mm) sits at the rear left of the underside: leave it out.",
+    "Two shallow round marks of 7 mm beside the front corners of the door."
+   ],
+   "references": [
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "front straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876016716fahspb34.jpg",
+     "shows": "end straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876275875m60axp35.jpg",
+     "shows": "end straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "MK2BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705496azso9s8.jpg",
+     "shows": "underside of the MKII, same case",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    },
+    {
+     "source": "FRONTL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377722587qch43t36.jpg",
+     "shows": "front wall at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    }
+   ],
+   "build": ["Box with small bent edges.", "Opening for the service door.", "Holes in the front wall for two jacks and three knobs."],
+   "unknown": ["the underside was only seen on a MKII", "sheet thickness"],
+   "used_for": ["lower_case"]
+  },
+  {
+   "id": "service_door",
+   "name": "Service door for the faders",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 114.5, "c": "photo", "src": "MK2BOTTOM", "tol": 1.0, "how": "read on a MKII"},
+    "d": {"v": 143.2, "c": "photo", "src": "MK2BOTTOM", "tol": 1.5, "how": "read on a MKII"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet"}
+   },
+   "dims": {
+    "gap": {"v": 0.3, "c": "photo", "src": "MK2BOTTOM", "tol": 0.2, "how": "dark line round it, wider along the front edge (0.8)"},
+    "screw_x": {"v": 102.5, "c": "photo", "src": "MK2BOTTOM", "tol": 0.8, "how": "between the left and right screws"},
+    "screw_y": {"v": 80.7, "c": "photo", "src": "MK2BOTTOM", "tol": 0.8, "how": "between the front and rear screws"}
+   },
+   "look": {"type": "panel"},
+   "material": "sheet metal (est)",
+   "colour": "#5f5d5b",
+   "finish": "as the lower case",
+   "detail": ["Four black screws. The channel faders and the crossfader sit right above it and can be changed through it."],
+   "references": [
+    {
+     "source": "MK2BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705496azso9s8.jpg",
+     "shows": "underside of the MKII",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    },
+    {"source": "NPI", "url": "https://djsound.ru/files/03313/vci-300mk2_npi.pdf", "shows": "replacement faders IF-300 and CF-300 for both versions"}
+   ],
+   "build": ["Flat sheet, level with the underside.", "Four pan-head screws."],
+   "unknown": ["only seen on a MKII; the same replacement faders are sold for both"],
+   "used_for": ["service_door"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.2, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "front photo"},
+    "h": {"v": 2.7, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "desk to the underside of the lower case, front and rear photo"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101011",
+   "finish": "matt",
+   "detail": ["Low round discs, straight sides."],
+   "references": [
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "all four from the side",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "MK2BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705496azso9s8.jpg",
+     "shows": "round, from below",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    }
+   ],
+   "build": ["Short cylinder with a 0.4 mm edge."],
+   "unknown": ["exact distance from the edges: the pictures differ by up to 4 mm, so they are glued on by hand"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear socket panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 364.6, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "x 23.4 to 388.0"},
+    "d": {"v": 21.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "z 4.9 to 26.5"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet"}
+   },
+   "dims": {
+    "notch_z": {"v": 18.6, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "foot of the slanted upper corners"},
+    "corner_r": {"v": 4.0, "c": "photo", "src": "WALLS", "tol": 1.0, "how": "lower corners"},
+    "behind_silver": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "it looks almost level with the silver wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-178.9, 10.8], [-181.2, 10.0], [-182.3, 7.8], [-182.3, -2.9], [-177.7, -2.9], [-173.9, -10.8], [173.5, -10.8], [178.6, -2.9], [182.3, -2.9], [182.3, 7.8],
+       [181.2, 10.0], [178.9, 10.8]
+      ],
+      "h": 1.0
+     }
+    ],
+    "base": "back of the sheet",
+    "c": "photo",
+    "src": "WALLS",
+    "tol": 0.5
+   },
+   "look": {"type": "panel"},
+   "material": "sheet metal (est)",
+   "colour": "#111112",
+   "finish": "black, satin, light grey print",
+   "detail": ["One long black panel with all sockets; held by five small black screws."],
+   "references": [
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "straight on (early unit)",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "whole panel of a real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "left half",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "right half",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    }
+   ],
+   "build": ["Flat sheet with two slanted corners.", "Holes for every socket of assembly.json.", "Print in light grey."],
+   "unknown": ["thickness"],
+   "used_for": ["rear_panel"]
+  },
+  {
+   "id": "faceplate_rear",
+   "name": "Faceplate, rear half",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 392.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "between the silver rims"},
+    "d": {"v": 116.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from the rim to the seam"},
+    "h": {"v": 1.2, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "dark edge of the plate above the silver rim, front photo"},
+    "corner_r": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "the two corners at the rear; the corners at the seam are square"}
+   },
+   "dims": {
+    "seam_y": {"v": 125.7, "c": "photo", "src": "REAL", "tol": 0.2, "how": "middle of the seam"},
+    "seam_gap": {"v": 0.6, "c": "photo", "src": "REAL", "tol": 0.2, "how": "dark line across the whole unit"},
+    "slot_bevel": {"v": 0.4, "c": "photo", "src": "MK2TOP", "tol": 0.2, "how": "bright bevel along the fader slots"}
+   },
+   "look": {"type": "plate"},
+   "material": "clear or smoked plastic, printed from behind (DJWORX: a split but full face plastic faceplate)",
+   "colour": "#141416",
+   "finish": "black, high gloss, mirrors like glass; white print",
+   "detail": [
+    "The upper face is a clear layer: at a low angle every printed line shows a second, darker copy below it.",
+    "Without visible screws. Two halves that meet in a straight seam across the unit.",
+    "Only its two rear corners are rounded, the two at the seam are square (the check render rounds all four)."
+   ],
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "both halves and the seam from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "gloss and seam",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "double image of the print in the depth",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "edge of the plate over the silver rim",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Flat plate, two corners rounded.", "Cut one opening for every control from assembly.json.", "Black backing and white print on its underside, clear gloss above."],
+   "unknown": ["how it is held"],
+   "used_for": ["faceplate_rear"]
+  },
+  {
+   "id": "faceplate_front",
+   "name": "Faceplate, front half",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 392.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "between the silver rims"},
+    "d": {"v": 141.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "from the rim to the seam"},
+    "h": {"v": 1.2, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "dark edge of the plate above the silver rim, front photo"},
+    "corner_r": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "the two corners at the front; the corners at the seam are square"}
+   },
+   "dims": {
+    "seam_y": {"v": 125.7, "c": "photo", "src": "REAL", "tol": 0.2, "how": "middle of the seam"},
+    "seam_gap": {"v": 0.6, "c": "photo", "src": "REAL", "tol": 0.2, "how": "dark line across the whole unit"},
+    "slot_bevel": {"v": 0.4, "c": "photo", "src": "MK2TOP", "tol": 0.2, "how": "bright bevel along the fader slots"}
+   },
+   "look": {"type": "plate"},
+   "material": "clear or smoked plastic, printed from behind (DJWORX: a split but full face plastic faceplate)",
+   "colour": "#141416",
+   "finish": "black, high gloss, mirrors like glass; white print",
+   "detail": [
+    "The upper face is a clear layer: at a low angle every printed line shows a second, darker copy below it.",
+    "Without visible screws. Two halves that meet in a straight seam across the unit.",
+    "Only its two front corners are rounded, the two at the seam are square (the check render rounds all four)."
+   ],
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "both halves and the seam from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "gloss and seam",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "double image of the print in the depth",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "edge of the plate over the silver rim",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Flat plate, two corners rounded.", "Cut one opening for every control from assembly.json.", "Black backing and white print on its underside, clear gloss above."],
+   "unknown": ["how it is held"],
+   "used_for": ["faceplate_front"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Screw of the silver case",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "rear photo and both ends"},
+    "h": {"v": 1.5, "c": "photo", "src": "STRAIGHT", "tol": 0.4, "how": "it stands out over the rear edge on the straight top picture"}
+   },
+   "dims": {"cross_w": {"v": 3.4, "c": "photo", "src": "REARR", "tol": 0.5, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.52], [2.58, 1.17], [1.65, 1.5], [0, 1.5]]},
+     {"box": [3.4, 0.9, 1.5], "r": 0.2, "at": [0, 0, 0.52], "turn": 45, "cut": true},
+     {"box": [0.9, 3.4, 1.5], "r": 0.2, "at": [0, 0, 0.52], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "REARR",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, slightly glossy",
+   "detail": ["Black, cross recess (Phillips)."],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876016716fahspb34.jpg",
+     "shows": "two in the left end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876275875m60axp35.jpg",
+     "shows": "two in the right end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "four in the rear wall",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "rear.case_screw_1",
+    "rear.case_screw_2",
+    "rear.case_screw_3",
+    "rear.case_screw_4",
+    "left.case_screw_1",
+    "left.case_screw_2",
+    "right.case_screw_1",
+    "right.case_screw_2"
+   ]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Small screw (rear panel, underside)",
+   "kind": "screw",
+   "count": 11,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "rear photo"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.6, "how": "usual height of a pan head of this width (ISO 7045)"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "REARR", "tol": 0.5, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.66], [2.41, 1.48], [1.54, 1.9], [0, 1.9]]},
+     {"box": [3.0, 0.9, 1.9], "r": 0.2, "at": [0, 0, 0.66], "turn": 45, "cut": true},
+     {"box": [0.9, 3.0, 1.9], "r": 0.2, "at": [0, 0, 0.66], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "REARR",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, slightly glossy",
+   "detail": ["Black, cross recess (Phillips)."],
+   "references": [
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "two of the rear panel",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "five of the rear panel",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "MK2BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705496azso9s8.jpg",
+     "shows": "six of the underside",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "bottom_screw_1",
+    "bottom_screw_2",
+    "bottom_screw_3",
+    "bottom_screw_4",
+    "bottom_screw_5",
+    "bottom_screw_6",
+    "rear.panel_screw_1",
+    "rear.panel_screw_2",
+    "rear.panel_screw_3",
+    "rear.panel_screw_4",
+    "rear.panel_screw_5"
+   ]
+  },
+  {
+   "id": "jog_screw",
+   "name": "Screw of the jog wheel",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.7, "c": "photo", "src": "REAL", "tol": 0.3, "how": "mean of six"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "usual height of a pan head of this width (ISO 7045)"}
+   },
+   "dims": {"cross_w": {"v": 3.2, "c": "photo", "src": "REAL", "tol": 0.5, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.85, 0], [2.85, 0.42], [2.45, 0.94], [1.57, 1.2], [0, 1.2]]},
+     {"box": [3.2, 0.9, 1.2], "r": 0.2, "at": [0, 0, 0.42], "turn": 45, "cut": true},
+     {"box": [0.9, 3.2, 1.2], "r": 0.2, "at": [0, 0, 0.42], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "REAL",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#8f9294",
+   "finish": "steel, dull silver",
+   "detail": ["Cross recess (Phillips). Three of them hold the plate and the clear disc on the turning hub (DJWORX)."],
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "three on each wheel",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "JOG",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-15.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "WHITE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f8b044ea751075da49e24bca89e9710adc6854cd93a1cc15dc1490e08a2bbc15/i-img1200x901-179697193136968e8lrz65508.jpg",
+     "shows": "the same screws on white plates",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1255842038"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": ["deck_left.jog_screw_1", "deck_left.jog_screw_2", "deck_left.jog_screw_3", "deck_right.jog_screw_1", "deck_right.jog_screw_2", "deck_right.jog_screw_3"]
+  },
+  {
+   "id": "key_small",
+   "name": "Key 15 x 8 mm",
+   "kind": "button",
+   "count": 34,
+   "size": {
+    "w": {"v": 15.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "34 keys, middle of the drawn line"},
+    "d": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "34 keys, middle of the drawn line"},
+    "h": {
+     "v": 1.0,
+     "c": "photo",
+     "src": "COVER",
+     "tol": 0.4,
+     "how": "heights swept on the solved cover picture; the marks of seven solved pictures give 0.3 to 1.3; DJWORX: ultra low profile"
+    },
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "top_bevel": {"v": 0.4, "c": "photo", "src": "MK2DETAIL", "tol": 0.2, "how": "soft edge round the top"},
+    "opening_w": {"v": 15.5, "c": "est", "src": null, "tol": 0.2, "how": "fine dark gap round the key"},
+    "opening_d": {"v": 8.5, "c": "est", "src": null, "tol": 0.2, "how": "fine dark gap round the key"}
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "translucent hard plastic",
+   "colour": "#e6e9ea",
+   "finish": "milky white, satin",
+   "detail": ["All 34 keys of the top are the same.", "Unlit they are milky white; several colours were seen while in use."],
+   "light": {
+    "colour": "white when off; lit: CUE 1 red, CUE 2 orange, CUE 3 blue or green, OUT 1 red, OUT 2 orange or green, OUT 3 green, PFL and SCROLL amber",
+    "where": "whole key"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "clicks: tact switch under the key (DJWORX: a reassuring click)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "all 34 from above",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "all 34, unlit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "MK2DETAIL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705525pd5ic78.jpg",
+     "shows": "close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    },
+    {
+     "source": "LIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-05-1.jpg",
+     "shows": "lit in several colours",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "JOG",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-15.jpg",
+     "shows": "lit red, orange, blue and green",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    }
+   ],
+   "build": ["Rounded box, 0.4 mm soft upper edge.", "Opening 0.25 mm larger all round."],
+   "used_for": [
+    "deck_left.keylock",
+    "deck_left.autotempo",
+    "deck_left.cue1",
+    "deck_left.cue2",
+    "deck_left.cue3",
+    "deck_left.out1",
+    "deck_left.out2",
+    "deck_left.out3",
+    "deck_left.scratch",
+    "deck_left.shift",
+    "deck_left.censor",
+    "deck_left.autoloop",
+    "deck_left.half",
+    "deck_left.double",
+    "deck_right.keylock",
+    "deck_right.autotempo",
+    "deck_right.cue1",
+    "deck_right.cue2",
+    "deck_right.cue3",
+    "deck_right.out1",
+    "deck_right.out2",
+    "deck_right.out3",
+    "deck_right.scratch",
+    "deck_right.shift",
+    "deck_right.censor",
+    "deck_right.autoloop",
+    "deck_right.half",
+    "deck_right.double",
+    "mixer.crates",
+    "mixer.files",
+    "mixer.browse",
+    "mixer.pfl_a",
+    "mixer.scroll",
+    "mixer.pfl_b"
+   ]
+  },
+  {
+   "id": "key_big",
+   "name": "CUE and PLAY key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 24.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "four keys, middle of the drawn line"},
+    "d": {"v": 15.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "four keys, middle of the drawn line"},
+    "h": {"v": 2.3, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "front photo 2.5, marks of two solved pictures 2.2"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "field_w": {"v": 20.5, "c": "photo", "src": "REAL", "tol": 0.3, "how": "grey field"},
+    "field_d": {"v": 12.4, "c": "photo", "src": "REAL", "tol": 0.3, "how": "grey field"},
+    "side_lean": {"v": 0.9, "c": "photo", "src": "KEYS", "tol": 0.4, "how": "the sides lean in toward the top"},
+    "opening_w": {"v": 24.5, "c": "est", "src": null, "tol": 0.2, "how": "fine dark gap"},
+    "opening_d": {"v": 15.6, "c": "est", "src": null, "tol": 0.2, "how": "fine dark gap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0, 0.9], [0.8, 2.05], [1.1, 2.3]], "w": 24.0, "d": 15.1, "r": 0.8},
+     {"box": [20.5, 12.4, 0.05], "r": 0.6, "at": [0, 0, 2.28], "colour": "#8b9293"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "WALLS+REAL+KEYS",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "framed"},
+   "material": "translucent white plastic, grey printed field",
+   "colour": "#e3e8ec",
+   "finish": "satin frame, flat grey field with a white word or sign",
+   "detail": ["The grey field leaves the word CUE or the play / pause sign and a frame of 1.4 mm free, so these glow blue."],
+   "light": {"colour": "#4f7dff", "where": "frame, word and sign glow blue"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-23.jpg",
+     "shows": "both lit, close up",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "all four, unlit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "unlit at an angle",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-05-1.jpg",
+     "shows": "all four lit",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    }
+   ],
+   "build": ["Block with leaning sides.", "Grey field on its top.", "Word or sign left free in the field."],
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_pitch",
+   "name": "PITCH SHIFT button",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 4.2, "c": "photo", "src": "MK2DETAIL", "tol": 0.4, "how": "black button in its hole"},
+    "h": {"v": 0.9, "c": "photo", "src": "MK2DETAIL", "tol": 0.6, "how": "it hardly stands out"}
+   },
+   "dims": {
+    "opening_dia": {"v": 5.0, "c": "photo", "src": "REAL", "tol": 0.4, "how": "hole in the faceplate"},
+    "drawn_ring_dia": {"v": 6.91, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer ring in the drawing, larger than the real hole"}
+   },
+   "profile": {"rz": [[0, -1], [2.1, -1], [2.1, 0.6], [1.8, 0.85], [0, 0.9]], "base": "top face", "c": "photo", "src": "MK2DETAIL", "tol": 0.5},
+   "look": {"type": "button", "style": "round", "cap_color": "#1b1b1c"},
+   "material": "black plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "MK2DETAIL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705525pd5ic78.jpg",
+     "shows": "two close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "four from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "two at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    }
+   ],
+   "build": ["Small round pin in a round hole."],
+   "used_for": ["deck_left.pitch_up", "deck_left.pitch_dn", "deck_right.pitch_up", "deck_right.pitch_dn"]
+  },
+  {
+   "id": "led_dot",
+   "name": "Round LED window",
+   "kind": "led",
+   "count": 9,
+   "size": {
+    "dia": {"v": 2.9, "c": "photo", "src": "MK2DETAIL", "tol": 0.3, "how": "seven alike"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "level with the faceplate: a clear spot in the print"}
+   },
+   "dims": {"drawn_ring_dia": {"v": 3.79, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer ring in the drawing"}},
+   "look": {"type": "led", "style": "round"},
+   "material": "clear spot in the faceplate, LED behind it",
+   "colour": "#8a6f70",
+   "finish": "dull rose when off (the two at 0: pale green)",
+   "detail": ["Off they show as dull rose spots; POWER lights red.", "Nine in all: POWER, DATA, THRU, two at each PITCH SHIFT, one at each 0."],
+   "light": {"colour": "red; at the 0 of the tempo scale green", "where": "whole spot"},
+   "references": [
+    {
+     "source": "MK2DETAIL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705525pd5ic78.jpg",
+     "shows": "POWER lit, five others off",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "all nine, off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "places",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "three of the right deck",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    }
+   ],
+   "build": ["Flat round window in the print, light from below."],
+   "used_for": [
+    "deck_left.lamp_l1",
+    "deck_left.lamp_l2",
+    "deck_left.lamp_l0",
+    "deck_right.lamp_l1",
+    "deck_right.lamp_l2",
+    "deck_right.lamp_l0",
+    "mixer.power_lamp",
+    "mixer.data_lamp",
+    "mixer.thru_lamp"
+   ]
+  },
+  {
+   "id": "meter",
+   "name": "Level meter windows",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.1, "c": "photo", "src": "REAL", "tol": 0.3, "how": "over both columns"},
+    "d": {"v": 74.1, "c": "photo", "src": "REAL", "tol": 0.4, "how": "first to last window"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "level with the faceplate"}
+   },
+   "dims": {
+    "led_w": {"v": 1.9, "c": "photo", "src": "REAL", "tol": 0.2, "how": "window"},
+    "led_d": {"v": 3.7, "c": "photo", "src": "REAL", "tol": 0.2, "how": "window"},
+    "led_pitch": {"v": 6.4, "c": "photo", "src": "REAL", "tol": 0.05, "how": "mean of 11 steps"},
+    "column_gap": {"v": 8.0, "c": "photo", "src": "REAL", "tol": 0.2, "how": "between the columns"},
+    "leds_below_window_top": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "windows in the print"}
+   },
+   "look": {"type": "led_meter", "style": "windows in the print"},
+   "material": "clear windows in the print of the faceplate",
+   "colour": "#141416",
+   "finish": "gloss like the plate; off the windows look grey-green, the upper three brown-red",
+   "light": {"colour": "three red, then nine green from the rear", "count": 24},
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "both columns, off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "MK2TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-300-mkii/gallery/top-down-flat/vestex-vci-300-mk2-top-down-flat-xl.jpg",
+     "shows": "both columns, colours seen",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-300"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "places",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "LIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-05-1.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    }
+   ],
+   "build": ["Two columns of twelve windows in the print, light from below."],
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob with a silver ring",
+   "kind": "knob",
+   "count": 11,
+   "size": {
+    "dia": {"v": 13.8, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "silver ring"},
+    "h": {"v": 16.8, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "top above the faceplate"},
+    "top_dia": {"v": 8.4, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "upper edge of the cap"}
+   },
+   "dims": {
+    "ring_h": {"v": 4.4, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "silver ring"},
+    "ring_top_dia": {"v": 11.8, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "silver ring where the cap begins"},
+    "cap_foot_dia": {"v": 10.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "small lip at the foot of the cap"},
+    "cap_dia_low": {"v": 10.1, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "cap over the lip"},
+    "flute_count": {"v": 18.0, "c": "est", "src": null, "tol": 3, "how": "about nine are seen on the near side"},
+    "flute_depth": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "soft flutes that run out under the rounded top"},
+    "pointer_w": {"v": 0.7, "c": "photo", "src": "MK2DETAIL", "tol": 0.2, "how": "red line"},
+    "pointer_len": {"v": 3.6, "c": "photo", "src": "MK2DETAIL", "tol": 0.4, "how": "red line from the edge inward"},
+    "opening_dia": {"v": 16.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "dark seat round the ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [6.9, 0], [6.9, 1.9], [6.75, 2.4], [6.35, 3.5], [5.9, 4.4], [0, 4.4]], "colour": "#b7babc", "metal": true},
+     {"rz": [[0, 4.4], [5.3, 4.4], [5.3, 4.8], [5.05, 5.1], [4.35, 15.2], [4.1, 16.0], [3.3, 16.55], [1.8, 16.8], [0, 16.8]]},
+     {"cyl": [1.3, 11.0], "at": [0.946, -5.367, 4.2], "axis": [-0.13, 0.739, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [2.725, -4.72, 4.2], "axis": [-0.375, 0.65, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [4.175, -3.503, 4.2], "axis": [-0.575, 0.482, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [5.121, -1.864, 4.2], "axis": [-0.705, 0.257, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [5.45, -0.0, 4.2], "axis": [-0.75, 0.0, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [5.121, 1.864, 4.2], "axis": [-0.705, -0.257, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [4.175, 3.503, 4.2], "axis": [-0.575, -0.482, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [2.725, 4.72, 4.2], "axis": [-0.375, -0.65, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [0.946, 5.367, 4.2], "axis": [-0.13, -0.739, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-0.946, 5.367, 4.2], "axis": [0.13, -0.739, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-2.725, 4.72, 4.2], "axis": [0.375, -0.65, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-4.175, 3.503, 4.2], "axis": [0.575, -0.482, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-5.121, 1.864, 4.2], "axis": [0.705, -0.257, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-5.45, 0.0, 4.2], "axis": [0.75, -0.0, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-5.121, -1.864, 4.2], "axis": [0.705, 0.257, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-4.175, -3.503, 4.2], "axis": [0.575, 0.482, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-2.725, -4.72, 4.2], "axis": [0.375, 0.65, 10.97], "cut": true},
+     {"cyl": [1.3, 11.0], "at": [-0.946, -5.367, 4.2], "axis": [0.13, 0.739, 10.97], "cut": true},
+     {"box": [0.7, 3.4, 0.35], "at": [0, -2.3, 16.5], "colour": "#e2472f"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "WALLS+KNOBS",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "pointer ring fluted", "cap_color": "#19191a", "body_color": "#19191a", "skirt_dia": 13.8, "pointer_color": "#e2472f", "ribs": 18},
+   "material": "rubber cap (DJWORX) over a silver ring",
+   "colour": "#19191a",
+   "finish": "matt black rubber with soft flutes, red line on the top; ring satin silver, bright at its edge",
+   "detail": [
+    "The flutes end below the domed top.",
+    "The ring has an upright foot and then leans in up to the cap.",
+    "Real units turn stiffly and do not wobble (DJWORX).",
+    "On the white version the cap is grey."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring and dot are printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-09.jpg",
+     "shows": "from the side, close up",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline over the rim",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "MK2DETAIL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/user/6e4bab8595e2da678a6d102cf55a02b61c77c13fe0d629f02ddda7b036a8b85c/i-img1200x1200-1751882072705525pd5ic78.jpg",
+     "shows": "at an angle, close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1191697722"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "eleven from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    }
+   ],
+   "build": ["Revolve the ring and the cap.", "Cut the soft flutes.", "Inlay the red line on the top."],
+   "unknown": ["exact number of flutes"],
+   "used_for": [
+    "mixer.trim_1",
+    "mixer.high_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.master",
+    "mixer.monitor_select",
+    "mixer.monitor_level",
+    "mixer.high_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.trim_2"
+   ]
+  },
+  {
+   "id": "nav_wheel",
+   "name": "Navigation disc",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 32.3, "c": "photo", "src": "REAL", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 1.4, "c": "photo", "src": "COVER", "tol": 0.4, "how": "heights swept on the solved cover picture: outer edge 0.9, middle 1.4"}
+   },
+   "dims": {
+    "opening_dia": {"v": 33.94, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seat ring"},
+    "inner_dia": {"v": 12.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "gap round the middle button"},
+    "rim": {"v": 1.2, "c": "photo", "src": "REAL", "tol": 0.4, "how": "bevelled outer edge"}
+   },
+   "profile": {
+    "rz": [[6.15, 0], [16.15, 0], [16.15, 0.7], [15.9, 0.95], [15.0, 1.4], [6.4, 1.4], [6.15, 1.2], [6.15, 0]],
+    "base": "top face",
+    "c": "photo",
+    "src": "REAL+COVER",
+    "tol": 0.5
+   },
+   "look": {"type": "button", "style": "round metal", "cap_color": "#d9dadb"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#d9dadb",
+   "finish": "light silver, fine satin; catches the light in a fan",
+   "detail": ["One disc that tips four ways: UP, DOWN, BACK, FWD (manual: works like arrow keys).", "Smooth, no print on it."],
+   "motion": {"kind": "tip four ways", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "four switches under the disc"}},
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "from above, close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2010/03/09150126/Vestax-VCI-300.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.digitaldjtips.com/vestax-vci-300-serato-itch-review/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "WHITE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f8b044ea751075da49e24bca89e9710adc6854cd93a1cc15dc1490e08a2bbc15/i-img1200x901-179697193136968e8lrz65508.jpg",
+     "shows": "the same part on the white version",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1255842038"
+    }
+   ],
+   "build": ["Flat ring with a bevelled edge."],
+   "unknown": ["exact height"],
+   "used_for": ["mixer.nav"]
+  },
+  {
+   "id": "nav_centre",
+   "name": "Navigation, middle button (TAB)",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.76, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle button"},
+    "h": {"v": 1.4, "c": "photo", "src": "COVER", "tol": 0.4, "how": "level with the disc"}
+   },
+   "dims": {"gap": {"v": 0.3, "c": "photo", "src": "REAL", "tol": 0.1, "how": "dark ring round it"}},
+   "profile": {"rz": [[0, 0], [5.88, 0], [5.88, 1.2], [5.7, 1.4], [0, 1.4]], "base": "top face", "c": "photo", "src": "REAL", "tol": 0.8},
+   "look": {"type": "button", "style": "round metal", "cap_color": "#e4e5e6"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#e4e5e6",
+   "finish": "light silver, satin",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    }
+   ],
+   "build": ["Low round button in the middle of the disc."],
+   "used_for": ["mixer.nav_tab"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap (both channel faders and the crossfader)",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "long side at its foot; the drawing has 19.4"},
+     "d": {"v": 9.4, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "short side at its foot"},
+     "h": {"v": 13.9, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "top above the faceplate"},
+     "color": "#a6a9ac",
+     "finish": "metal",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.4, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "gap under the cap, front photo of the crossfader"},
+    "top_w": {"v": 19.4, "c": "photo", "src": "REAL", "tol": 0.3, "how": "long side at the top"},
+    "top_d": {"v": 7.8, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "short side at the top"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "groove across the top and down both ends"},
+    "groove_depth": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "dark line, its floor is not visible"},
+    "stem_w": {"v": 5.8, "c": "photo", "src": "WALLS", "tol": 0.6, "how": "black foot seen under the cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-9.9, 2.4], [9.9, 2.4], [9.75, 12.6], [9.6, 13.9], [-9.6, 13.9], [-9.75, 12.6]],
+    "narrow": [[-4.7, 2.4], [4.7, 2.4], [4.35, 8.6], [4.0, 13.2], [3.85, 13.9], [0.5, 13.9], [0.5, 13.0], [-0.5, 13.0], [-0.5, 13.9], [-3.85, 13.9], [-4.0, 13.2], [-4.35, 8.6]],
+    "c": "photo",
+    "src": "WALLS+REAL",
+    "tol": 0.4,
+    "base": "top face"
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a metal-look coat (wear on the real unit shows white plastic under it)",
+   "colour": "#a6a9ac",
+   "finish": "satin silver, bright edges",
+   "detail": ["A wedge with two flat bars on top; one groove runs across the middle and down both ends.", "The crossfader has the same cap turned by 90 degrees."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "eleven lines of the channel scale; the crossfader moves 45 mm"}},
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "three caps from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "wide and narrow side over the rim",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "MK2TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-300-mkii/gallery/top-down-flat/vestex-vci-300-mk2-top-down-flat-xl.jpg",
+     "shows": "three caps from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-300"
+    },
+    {
+     "source": "RIGHT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377723338ocj7op36.jpg",
+     "shows": "side view",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2010/03/09150126/Vestax-VCI-300.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.digitaldjtips.com/vestax-vci-300-serato-itch-review/"
+    }
+   ],
+   "build": ["Body that both outlines share.", "Groove across the top and the ends.", "Black foot below."],
+   "unknown": ["lever inside"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.2, "c": "photo", "src": "REAL", "tol": 0.4, "how": "width at its foot"},
+     "d": {"v": 17.1, "c": "photo", "src": "RIGHT", "tol": 0.4, "how": "depth at its foot, end view"},
+     "h": {"v": 13.0, "c": "photo", "src": "RIGHT", "tol": 1.0, "how": "body 11.0 mm high in both end views, over a gap of 1.9; the solved MIXER picture gives 15 +-1.5"},
+     "color": "#a9adb0",
+     "finish": "metal",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.9, "c": "photo", "src": "RIGHT", "tol": 0.6, "how": "gap under the cap, end view"},
+    "ridge_w": {"v": 17.3, "c": "photo", "src": "REAL", "tol": 0.3, "how": "ridge from end to end"},
+    "ridge_d": {"v": 6.9, "c": "photo", "src": "RIGHT", "tol": 0.3, "how": "ridge front to rear"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "RIGHT", "tol": 0.2, "how": "black groove over the ridge and right down both ends"},
+    "ramp_r": {"v": 6.0, "c": "photo", "src": "RIGHT", "tol": 1.5, "how": "hollow ramps, about a quarter circle"},
+    "lip_h": {"v": 0.5, "c": "photo", "src": "RIGHT", "tol": 0.3, "how": "thin front and rear lip"},
+    "early_cap_w": {"v": 15.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "the drawing and the manual photo show an early, smaller cap 15 x 9.9 mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-8.55, 1.9], [-8.5, 2.4], [-7.3, 2.95], [-6.1, 3.7], [-5.0, 4.8], [-4.3, 6.2], [-3.85, 8.0], [-3.55, 10.2], [-3.45, 12.7], [-3.25, 13.0], [-0.5, 13.0], [-0.5, 12.0],
+       [0.5, 12.0], [0.5, 13.0], [3.25, 13.0], [3.45, 12.7], [3.55, 10.2], [3.85, 8.0], [4.3, 6.2], [5.0, 4.8], [6.1, 3.7], [7.3, 2.95], [8.5, 2.4], [8.55, 1.9]
+      ],
+      "d": 17.2,
+      "turn": 90,
+      "round": 0.2
+     },
+     {"box": [0.05, 1.0, 11.0], "at": [8.6, 0, 1.95], "colour": "#0c0c0d"},
+     {"box": [0.05, 1.0, 11.0], "at": [-8.6, 0, 1.95], "colour": "#0c0c0d"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "RIGHT+REAL",
+    "tol": 0.6
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#a9adb0",
+   "finish": "satin silver",
+   "detail": [
+    "Saddle shape: a high ridge in the middle, hollow ramps to the front and to the rear.",
+    "A black groove runs along the middle of the ridge and down both ends to the foot."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "eleven lines of the printed scale"}},
+   "references": [
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "from above, close up",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "LEFT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377723649hrjppm36.jpg",
+     "shows": "side view of the saddle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    },
+    {
+     "source": "RIGHT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377723338ocj7op36.jpg",
+     "shows": "side view of the saddle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "from above",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876275875m60axp35.jpg",
+     "shows": "outline of the saddle straight from the end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Pull the saddle outline across the width.", "Groove along the ridge.", "Round the edges 0.25 mm."],
+   "unknown": ["inside of the cap"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "jog_hub",
+   "name": "Jog wheel, hub",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 30.0, "c": "est", "src": null, "tol": 6, "how": "wide enough to carry the three screws; seen only blurred through the clear disc"},
+    "h": {"v": 2.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "from the faceplate to the clear disc"}
+   },
+   "dims": {
+    "neck_dia": {"v": 14.2, "c": "photo", "src": "WALLS", "tol": 1.0, "how": "dark neck seen under the disc"},
+    "opening_dia": {"v": 17.0, "c": "est", "src": null, "tol": 4, "how": "hole in the faceplate for the neck"}
+   },
+   "profile": {"rz": [[0, -2], [7.1, -2], [7.1, 1.4], [15.0, 1.4], [15.0, 2.6], [0, 2.6]], "base": "top face", "c": "est", "src": "WALLS", "tol": 1.0},
+   "look": {"type": "jog_part"},
+   "material": "metal (DJWORX: a brass wheel with a small spring lies under the plate)",
+   "colour": "#2a2a2b",
+   "finish": "dark, in the shade under the disc",
+   "detail": ["The wheel stands on this hub like a mushroom: the glossy faceplate goes on under the clear disc and mirrors it."],
+   "light": {"colour": "#2f55ff", "where": "blue light shines from below into the clear disc and round its edge"},
+   "references": [
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "dark neck under the disc, front photo",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "faceplate goes on under the disc",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-05-1.jpg",
+     "shows": "blue light under both wheels",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    }
+   ],
+   "build": ["Neck and flange under the disc.", "Blue light round it."],
+   "unknown": ["everything under the disc"],
+   "used_for": ["deck_left.jog_hub", "deck_right.jog_hub"]
+  },
+  {
+   "id": "jog_disc",
+   "name": "Jog wheel, clear disc",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 130.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "both wheels"},
+    "h": {"v": 7.5, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "upper edge above the faceplate"}
+   },
+   "dims": {
+    "thickness": {"v": 4.9, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "2.6 to 7.5 above the faceplate"},
+    "z_bottom": {"v": 2.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "lower edge"},
+    "rim_seen": {"v": 5.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "clear ring round the black plate"},
+    "chamfer": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "fine bright line at both edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 2.6], [64.7, 2.6], [65.0, 2.9], [65.0, 7.2], [64.7, 7.5], [0, 7.5]], "alpha": 0.35}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+WALLS",
+    "tol": 0.3
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "flat touch plate, clear rim",
+    "top_color": "#1f2022",
+    "rim_color": "#8c9294",
+    "hub_color": "#1f2022",
+    "ring_count": 16,
+    "edge": "plain",
+    "top_surface": "fine turned grooves",
+    "touch": "capacitive",
+    "light": "#2f55ff"
+   },
+   "material": "clear acrylic (Digital DJ Tips)",
+   "colour": "#9aa1a4",
+   "finish": "polished, bright lines along its edges",
+   "detail": ["Used for pitch bend: only the black plate senses the hand (DJWORX).", "Smooth edge without finger scoops."],
+   "light": {"colour": "#2f55ff", "where": "edge glows blue; red while the plate is touched was seen in one photo"},
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "brake": "torque wheel in the end wall"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "outline",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "side view, front and rear",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "edge close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "both from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "JOG",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-15.jpg",
+     "shows": "edge lit",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    }
+   ],
+   "build": ["Clear disc with fine polished edges."],
+   "unknown": ["inside of the disc under the plate"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, black touch plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 118.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "both wheels"},
+    "h": {"v": 0.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "7.5 to 8.1 above the faceplate"}
+   },
+   "dims": {
+    "groove_count": {"v": 16.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "rings in the drawing"},
+    "groove_pitch": {"v": 1.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "mean of 15 steps"},
+    "first_groove_r": {"v": 28.45, "c": "drw", "src": "TOP", "tol": 0.3, "how": "innermost ring"},
+    "last_groove_r": {"v": 57.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outermost ring"},
+    "groove_depth": {"v": 0.18, "c": "est", "src": null, "tol": 0.12, "how": "fine turned groove"}
+   },
+   "profile": {
+    "rz": [
+     [0, 0], [59.0, 0], [59.2, 0.2], [59.2, 0.45], [59.0, 0.6], [57.3, 0.6], [57.0, 0.42], [56.7, 0.6], [55.39, 0.6], [55.09, 0.42], [54.79, 0.6], [53.49, 0.6],
+     [53.19, 0.42], [52.89, 0.6], [51.59, 0.6], [51.29, 0.42], [50.99, 0.6], [49.68, 0.6], [49.38, 0.42], [49.08, 0.6], [47.78, 0.6], [47.48, 0.42], [47.18, 0.6],
+     [45.88, 0.6], [45.58, 0.42], [45.28, 0.6], [43.97, 0.6], [43.67, 0.42], [43.37, 0.6], [42.07, 0.6], [41.77, 0.42], [41.47, 0.6], [40.17, 0.6], [39.87, 0.42],
+     [39.57, 0.6], [38.27, 0.6], [37.97, 0.42], [37.67, 0.6], [36.36, 0.6], [36.06, 0.42], [35.76, 0.6], [34.46, 0.6], [34.16, 0.42], [33.86, 0.6], [32.56, 0.6],
+     [32.26, 0.42], [31.96, 0.6], [30.65, 0.6], [30.35, 0.42], [30.05, 0.6], [28.75, 0.6], [28.45, 0.42], [28.15, 0.6], [0, 0.6]
+    ],
+    "base": "upper face of the clear disc",
+    "c": "photo",
+    "src": "TOP+JOG",
+    "tol": 0.3
+   },
+   "look": {"type": "jog_part"},
+   "material": "metal (DJWORX: the metal part of the platter senses the touch)",
+   "colour": "#1f2022",
+   "finish": "matt black, fine turned grooves in the outer part, smooth middle",
+   "detail": ["The grooves only show in raking light; from straight above the plate looks plain.", "On the white version it is cream white."],
+   "references": [
+    {
+     "source": "JOG",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-15.jpg",
+     "shows": "grooves in raking light",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "rings drawn",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=9"
+    },
+    {
+     "source": "REAL",
+     "url": "https://medias.audiofanzine.com/images/normal/vestax-vci-300-6571130.jpg",
+     "shows": "both from above",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "WHITE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/f8b044ea751075da49e24bca89e9710adc6854cd93a1cc15dc1490e08a2bbc15/i-img1200x901-179697193136968e8lrz65508.jpg",
+     "shows": "white plate",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1255842038"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "thin dark line over the disc",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Thin turned plate.", "Sixteen fine grooves.", "Three screws at r 13.7."],
+   "unknown": ["exact groove section"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "torque_wheel",
+   "name": "Jog torque wheel",
+   "kind": "wheel",
+   "count": 2,
+   "size": {
+    "dia": {"v": 21.0, "c": "photo", "src": "LEFT", "tol": 1.0, "how": "chord 18.3 mm and 5.4 mm of its height seen under the silver edge, both ends alike"},
+    "h": {"v": 3.0, "c": "photo", "src": "END", "tol": 1.0, "how": "width of its rim"}
+   },
+   "dims": {
+    "knurl_pitch": {"v": 0.7, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "fine teeth on the rim"},
+    "hole_dia": {"v": 11.0, "c": "est", "src": null, "tol": 4, "how": "a dark spot at the level of the silver edge in one photo"}
+   },
+   "profile": {"kind": "solids", "solids": [{"cyl": [21.0, 3.0], "bevel": 0.3}], "base": "its inner face", "c": "photo", "src": "LEFT+RIGHT", "tol": 1.0},
+   "look": {"type": "wheel", "style": "knurled"},
+   "material": "metal or white plastic (it looks light grey in every photo)",
+   "colour": "#c9cac8",
+   "finish": "light grey, satin face with a finely knurled rim",
+   "detail": ["Its lower part shows under the edge of the silver side; you turn it with a finger from below.", "Printed on the faceplate above it: JOG TORQ ADJ."],
+   "motion": {"kind": "rotate", "axis": "x", "range_deg": null},
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876016716fahspb34.jpg",
+     "shows": "straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975876275875m60axp35.jpg",
+     "shows": "straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "END",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-16.jpg",
+     "shows": "at an angle, close up",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "RIGHT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377723338ocj7op36.jpg",
+     "shows": "from above",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    }
+   ],
+   "build": ["Flat disc with a knurled rim, face outward."],
+   "unknown": ["how thick it is behind the silver side"],
+   "used_for": ["left.torque_wheel", "right.torque_wheel"]
+  },
+  {
+   "id": "panel_knob",
+   "name": "Small knob in the front wall",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "three alike"},
+    "protrude": {"v": 4.0, "c": "photo", "src": "MK2FRONT", "tol": 1.2, "how": "tip from the front wall"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.6, "c": "photo", "src": "MK2FRONT", "tol": 0.6, "how": "dark hole round the knob"},
+    "line_w": {"v": 0.7, "c": "photo", "src": "MK2FRONT", "tol": 0.2, "how": "cut pointer line"},
+    "line_len": {"v": 2.8, "c": "photo", "src": "MK2FRONT", "tol": 0.4, "how": "pointer line from the edge inward"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [10.6, 0.05], "colour": "#040405"}, {"rz": [[0, 0], [4.0, 0], [4.0, 3.6], [3.7, 4.0], [0, 4.0]]}, {"box": [0.7, 2.8, 1], "at": [0, -2.6, 3.6], "cut": true}],
+    "base": "front wall",
+    "c": "photo",
+    "src": "MK2FRONT+WALLS",
+    "tol": 0.6
+   },
+   "look": {"type": "knob", "style": "pointer knurled", "cap_color": "#19191a", "body_color": "#141415"},
+   "material": "black plastic",
+   "colour": "#19191a",
+   "finish": "matt black, fine knurl, a cut line as pointer",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "two close up (MKII, same part)",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "FRONTL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377722587qch43t36.jpg",
+     "shows": "MIC LEVEL",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    },
+    {
+     "source": "FRONT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-1797587655885974zj3g34.jpg",
+     "shows": "all three",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "three, early unit with other places",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Short knurled cylinder in a larger round hole.", "Cut line on its face."],
+   "unknown": ["number of teeth"],
+   "used_for": ["front.mic_level", "front.cf_curve", "front.if_curve"]
+  },
+  {
+   "id": "jack_front",
+   "name": "6.35 mm jack in the front wall",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.4, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "threaded bush"},
+    "protrude": {"v": 2.5, "c": "photo", "src": "MK2FRONT", "tol": 1.0, "how": "bush beyond the wall"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.5, "c": "est", "src": null, "tol": 0.2, "how": "bore of such a jack"},
+    "opening_dia": {"v": 10.9, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "hole in the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [10.9, 0.05], "colour": "#040405"}, {"rz": [[3.25, 0], [4.7, 0], [4.7, 2.1], [4.3, 2.5], [3.25, 2.5], [3.25, 0]]}, {"cyl": [6.5, 0.1], "colour": "#030303"}],
+    "base": "front wall",
+    "c": "photo",
+    "src": "WALLS+MK2FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated metal",
+   "colour": "#b7b7b2",
+   "finish": "bright metal, threaded, dark bore",
+   "detail": ["The threaded bush stands in a slightly larger hole, without a nut."],
+   "references": [
+    {
+     "source": "FRONTL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/3641761cb5965ae1c25e46fef128dc48024c74d917fbbba78300a82a1ccb4cff/i-img900x1200-17963377722587qch43t36.jpg",
+     "shows": "MIC IN",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1254799190"
+    },
+    {
+     "source": "MK2FRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/203290/2026_11_13_14_57_51.jpg",
+     "shows": "PHONES, close up (MKII)",
+     "found_on": "https://netmall.hardoff.co.jp/product/6699464/"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "both straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "FRONT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-1797587655885974zj3g34.jpg",
+     "shows": "both",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Threaded bush with a 6.35 mm bore in a round hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.mic", "front.phones"]
+  },
+  {
+   "id": "jack_rear",
+   "name": "6.35 mm jack with nut (MASTER OUT 1)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.0, "c": "photo", "src": "WALLS", "tol": 0.5, "how": "nut from corner to corner"},
+    "protrude": {"v": 6.4, "c": "photo", "src": "MIXER", "tol": 1.5, "how": "bush beyond the rear panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.5, "c": "est", "src": null, "tol": 0.2, "how": "bore of such a jack"},
+    "bush_dia": {"v": 9.4, "c": "photo", "src": "REARL", "tol": 0.5, "how": "threaded bush"},
+    "nut_h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "usual nut"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[6.06, 3.5], [0.0, 7.0], [-6.06, 3.5], [-6.06, -3.5], [-0.0, -7.0], [6.06, -3.5]], "h": 2.2},
+     {"rz": [[3.25, 0], [4.7, 0], [4.7, 6.0], [4.3, 6.4], [3.25, 6.4], [3.25, 0]]},
+     {"cyl": [6.5, 0.3], "colour": "#030303"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "WALLS+REARL",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated metal",
+   "colour": "#b7b5ad",
+   "finish": "bright metal, dark bore",
+   "references": [
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "both at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "both straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "both",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "both from above, beyond the edge",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    }
+   ],
+   "build": ["Hexagon nut, threaded bush with a 6.35 mm bore."],
+   "unknown": ["thread pitch"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.master1_a", "rear.master1_b"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right channel)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.6, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "black sleeve"},
+    "protrude": {"v": 5.2, "c": "photo", "src": "STRAIGHT", "tol": 1.0, "how": "end of the socket from the rear panel"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "photo", "src": "REARR", "tol": 0.3, "how": "bright end ring"},
+    "hole_dia": {"v": 3.4, "c": "est", "src": null, "tol": 0.3, "how": "usual middle contact"},
+    "pitch": {"v": 14.0, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "to the other socket of the pair"},
+    "sleeve_h": {"v": 3.0, "c": "photo", "src": "REARR", "tol": 1.0, "how": "black sleeve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, 0], [5.3, 0], [5.1, 3.0], [4.1, 3.0], [4.1, 0]], "colour": "#141415"},
+     {"rz": [[3.2, 0], [4.15, 0], [4.15, 4.8], [3.9, 5.2], [3.2, 5.2], [3.2, 0]], "colour": "#d0cec8", "metal": true},
+     {"rz": [[1.7, 0], [3.2, 0], [3.2, 5.0], [1.7, 5.0], [1.7, 0]], "colour": "#c0302c"},
+     {"rz": [[0, 0], [1.7, 0], [1.7, 2.5], [0, 2.5]], "colour": "#8a6a2a"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARR+STRAIGHT",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel-plated barrel, plastic insert, brass contact, black plastic sleeve",
+   "colour": "#c0302c insert, #d0cec8 barrel",
+   "finish": "bright nickel ring",
+   "references": [
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "MASTER OUT 2, close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "INPUT, close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "all four",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Black sleeve.", "Nickel barrel.", "Coloured insert with a brass contact."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.input_r", "rear.master2_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left channel)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.6, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "black sleeve"},
+    "protrude": {"v": 5.2, "c": "photo", "src": "STRAIGHT", "tol": 1.0, "how": "end of the socket from the rear panel"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "photo", "src": "REARR", "tol": 0.3, "how": "bright end ring"},
+    "hole_dia": {"v": 3.4, "c": "est", "src": null, "tol": 0.3, "how": "usual middle contact"},
+    "pitch": {"v": 14.0, "c": "photo", "src": "WALLS", "tol": 0.2, "how": "to the other socket of the pair"},
+    "sleeve_h": {"v": 3.0, "c": "photo", "src": "REARR", "tol": 1.0, "how": "black sleeve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, 0], [5.3, 0], [5.1, 3.0], [4.1, 3.0], [4.1, 0]], "colour": "#141415"},
+     {"rz": [[3.2, 0], [4.15, 0], [4.15, 4.8], [3.9, 5.2], [3.2, 5.2], [3.2, 0]], "colour": "#d0cec8", "metal": true},
+     {"rz": [[1.7, 0], [3.2, 0], [3.2, 5.0], [1.7, 5.0], [1.7, 0]], "colour": "#e4e2dc"},
+     {"rz": [[0, 0], [1.7, 0], [1.7, 2.5], [0, 2.5]], "colour": "#8a6a2a"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARR+STRAIGHT",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated barrel, plastic insert, brass contact, black plastic sleeve",
+   "colour": "#e4e2dc insert, #d0cec8 barrel",
+   "finish": "bright nickel ring",
+   "references": [
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "MASTER OUT 2, close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "INPUT, close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "all four",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Black sleeve.", "Nickel barrel.", "Coloured insert with a brass contact."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.input_l", "rear.master2_l"]
+  },
+  {
+   "id": "level_knob",
+   "name": "Input LEVEL knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.9, "c": "photo", "src": "STRAIGHT", "tol": 0.4, "how": "seen from above beyond the edge"},
+    "protrude": {"v": 11.0, "c": "photo", "src": "STRAIGHT", "tol": 1.0, "how": "tip from the rear panel"},
+    "top_dia": {"v": 9.6, "c": "photo", "src": "STRAIGHT", "tol": 0.5, "how": "tip"}
+   },
+   "dims": {
+    "out_of_case": {"v": 10.4, "c": "photo", "src": "STRAIGHT", "tol": 0.6, "how": "beyond the silver rear wall"},
+    "flute_count": {"v": 18.0, "c": "est", "src": null, "tol": 4, "how": "looks like the caps on the top"}
+   },
+   "profile": {
+    "rz": [[0, 0], [5.45, 0], [5.45, 0.6], [5.2, 1.0], [4.85, 9.6], [4.5, 10.6], [3.6, 11.0], [0, 11.0]],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "STRAIGHT+REARL",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "fluted", "cap_color": "#171718", "body_color": "#171718"},
+   "material": "rubber (est, looks like the knobs on the top)",
+   "colour": "#171718",
+   "finish": "matt black, soft flutes, black pointer",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "STRAIGHT",
+     "url": "https://img.audiofanzine.com/img/product/normal/7/9/79113.jpg?fm=pjpg&fit=max&s=8d47599c31754cf32760b489bd491817",
+     "shows": "beyond the rear edge",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/vestax/vci-300/news/"
+    },
+    {
+     "source": "MIXER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819496943yzmh3337.jpg",
+     "shows": "beyond the rear edge",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "from the tip",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Revolve the outline.", "Soft flutes."],
+   "used_for": ["rear.input_level"]
+  },
+  {
+   "id": "ground_screw",
+   "name": "Ground screw",
+   "kind": "terminal",
+   "count": 1,
+   "size": {"dia": {"v": 6.0, "c": "photo", "src": "REARL", "tol": 0.4, "how": "head"}, "protrude": {"v": 3.4, "c": "est", "src": null, "tol": 1.0, "how": "head and washer"}},
+   "dims": {"cross_w": {"v": 3.2, "c": "photo", "src": "REARL", "tol": 0.5, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [7.2, 0.6], "colour": "#c9c7c0", "metal": true},
+     {"rz": [[0, 0.6], [3.0, 0.6], [3.0, 2.4], [2.5, 3.1], [1.7, 3.4], [0, 3.4]]},
+     {"box": [3.2, 0.9, 2], "at": [0, 0, 2.2], "cut": true},
+     {"box": [0.9, 3.2, 2], "at": [0, 0, 2.2], "cut": true}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARL",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "ground"},
+   "material": "nickel-plated steel",
+   "colour": "#c4c1b8",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "beside the word GND",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "same",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Washer and pan head with a cross recess."],
+   "unknown": ["thread"],
+   "used_for": ["rear.ground"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch (THRU, POWER)",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.8, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "opening of the power switch"},
+    "d": {"v": 3.1, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "opening of the power switch"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "REARR", "tol": 0.8, "how": "black lever"}
+   },
+   "dims": {"lever_w": {"v": 2.4, "c": "photo", "src": "REARR", "tol": 0.6, "how": "black lever"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [6.8, 3.1, 0.05], "r": 0.3, "colour": "#030304"}, {"box": [2.4, 2.5, 1.6], "r": 0.2, "bevel": 0.2}],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARR+WALLS",
+    "tol": 0.6
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": ["POWER has three places: ADAPTOR, OFF, USB. THRU has two: PC and THRU ON.", "The opening of the THRU switch was taken as large as that of the POWER switch."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "usual small slide switch"}},
+   "references": [
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "POWER switch",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "THRU switch",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "both straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    }
+   ],
+   "build": ["Dark opening with a small lever."],
+   "used_for": ["rear.thru", "rear.power"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.0, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "slot stands upright"},
+    "hgt": {"v": 7.0, "c": "photo", "src": "WALLS", "tol": 0.4, "how": "slot"},
+    "protrude": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "an opening in the panel"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "usual depth of such a slot"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [3.0, 7.0, 0.05], "r": 0.8}], "base": "rear panel", "c": "photo", "src": "REARL", "tol": 0.5},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the panel",
+   "colour": "#030304",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "beside the padlock sign",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "same",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Upright rounded slot cut through the panel."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "trimmer",
+   "name": "Touch sensor trimmer",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 6.4, "c": "photo", "src": "REARR", "tol": 0.4, "how": "cream disc, two alike"},
+    "protrude": {"v": 0.2, "c": "est", "src": null, "tol": 0.6, "how": "recessed pot (DJWORX), its face about level with the panel"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.6, "c": "photo", "src": "REARR", "tol": 0.5, "how": "cross for a screwdriver"},
+    "seat_dia": {"v": 7.2, "c": "photo", "src": "REARR", "tol": 0.5, "how": "dark hole round it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [7.2, 0.05], "colour": "#030304"},
+     {"cyl": [6.4, 0.2], "bevel": 0.05},
+     {"box": [3.6, 0.9, 0.05], "at": [0, 0, 0.18], "colour": "#4b4940"},
+     {"box": [0.9, 3.6, 0.05], "at": [0, 0, 0.18], "colour": "#4b4940"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARR+POTS",
+    "tol": 0.6
+   },
+   "look": {"type": "knob", "style": "screwdriver", "cap_color": "#cfcbbd", "body_color": "#cfcbbd"},
+   "material": "plastic",
+   "colour": "#cfcbbd",
+   "finish": "cream white, a cross cut for a screwdriver, fine teeth round the edge",
+   "motion": {
+    "kind": "rotate with a screwdriver",
+    "axis": "y",
+    "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 20, "how": "MIN and MAX are printed below, left and right"}
+   },
+   "references": [
+    {
+     "source": "POTS",
+     "url": "https://djworx.com/wp-content/uploads/2009/08/review-vestax-vci-300-controller-17.jpg",
+     "shows": "both, close up",
+     "found_on": "https://djworx.com/review-vestax-vci-300-controller/"
+    },
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "both",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "both",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Small disc in a round hole.", "Cross-shaped cut."],
+   "unknown": ["exact depth"],
+   "used_for": ["rear.touch_a", "rear.touch_b"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.7, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "face of the socket"},
+    "hgt": {"v": 10.2, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "face of the socket"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "almost level with the panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 5.8, "c": "photo", "src": "REARR", "tol": 0.4, "how": "bore"},
+    "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "usual pin (shared part dc_jack_pcb_5_5x2_1)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [8.7, 10.2, 8.4], "at": [0, 0, -8], "r": 0.5, "bevel": 0.2},
+     {"cyl": [5.8, 9], "at": [0, -0.5, -7.2], "cut": true},
+     {"cyl": [2.1, 6.4], "at": [0, -0.5, -7.2], "bevel": 0.5, "colour": "#c9cbcd", "metal": true}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARR+WALLS",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#151517",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "same",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Black block with a round bore and a pin."],
+   "standard_part": "dc_jack_pcb_5_5x2_1",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.6, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "metal shell"},
+    "hgt": {"v": 10.8, "c": "photo", "src": "WALLS", "tol": 0.3, "how": "metal shell"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.6, "how": "its face stands a trace out"}
+   },
+   "dims": {"shell_t": {"v": 0.4, "c": "est", "src": null, "tol": 0.1, "how": "sheet of such a socket"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [11.6, 10.8, 8.6], "at": [0, 0, -8], "r": 0.4, "bevel": 0.2},
+     {"box": [8.45, 7.78, 9], "at": [0, 0, -7.4], "r": 0.4, "cut": true},
+     {"box": [5.6, 3.18, 7.4], "at": [0, -0.8, -7.6], "colour": "#101012"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "WALLS+REARR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "metal shell, black tongue",
+   "colour": "#c9c8c6",
+   "finish": "light grey metal face",
+   "references": [
+    {
+     "source": "WALLS",
+     "url": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf",
+     "shows": "straight on",
+     "found_on": "https://images.thomann.de/pics/atg/atgdata/document/manual/258488.pdf#page=10"
+    },
+    {
+     "source": "REARR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497408zw5wia37.jpg",
+     "shows": "beside the POWER switch",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "same",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Shared USB-B socket."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.0, "c": "photo", "src": "REARL", "tol": 0.8, "how": "white sticker"},
+    "hgt": {"v": 7.4, "c": "photo", "src": "REARL", "tol": 0.6, "how": "white sticker"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [26.0, 7.4, 0.1], "r": 0.3}], "base": "rear panel", "c": "photo", "src": "REARL", "tol": 0.6},
+   "look": {"type": "label"},
+   "material": "film sticker",
+   "colour": "#e4e3df",
+   "finish": "white",
+   "detail": [
+    "Leave it blank or use an invented number: never copy the number of a real unit.",
+    "It lies in the lower part of a printed frame; above it two printed lines in a black field."
+   ],
+   "references": [
+    {
+     "source": "REARL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/6ffedb03cbbfdb0af875b09e6fe5b7ed865061c4b255130285e48def4de10036/i-img1200x675-17974819497246ltwkxi37.jpg",
+     "shows": "in its frame",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1256599443"
+    },
+    {
+     "source": "REARA",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17975877556468x2yxp81224.jpg",
+     "shows": "same",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/c1256777755"
+    }
+   ],
+   "build": ["Thin white label in the printed frame."],
+   "used_for": ["rear.serial"]
+  }
+ ]
+}

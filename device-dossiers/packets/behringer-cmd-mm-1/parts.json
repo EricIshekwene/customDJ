@@ -1,0 +1,1473 @@
+{
+ "schema": "parts/2.0",
+ "id": "behringer-cmd-mm-1",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_base",
+   "name": "Lower case: floor and four walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "published 6.0 in; the box in the picture is exactly 1 : 2"},
+    "d": {"v": 304.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "twice the width in the picture; the published 308 mm includes the cable clamp at the rear"},
+    "h": {"v": 34.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "underside of the case at 4.05 to the groove at 38.45"}
+   },
+   "dims": {
+    "corner_r": {"v": 4.8, "c": "photo", "src": "TOP+UNDER", "tol": 0.3, "how": "corner seen from above and from below"},
+    "width_at_bottom": {"v": 150.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "draft_each_side": {"v": 1.17, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "bottom_edge_r": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "lower corners"},
+    "groove_h": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.1, "how": "dark joint under the lid"},
+    "groove_depth": {"v": 0.65, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark joint under the lid"},
+    "bay_y0": {"v": 114.6, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.5, "how": "rear step on both end walls laid flat; the guide drawing says 114.8"},
+    "bay_y1": {"v": 191.2, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.5, "how": "front step on both end walls laid flat; the guide drawing says 190.7"},
+    "bay_depth": {"v": 5.3, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.5, "how": "edge of the bay at z 9.6 on both end walls laid flat, less a small round edge"},
+    "rear_recess_x0": {"v": 22.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "upper edge"},
+    "rear_recess_x1": {"v": 129.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "upper edge"},
+    "rear_recess_x0_bottom": {"v": 22.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "rear_recess_x1_bottom": {"v": 129.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "rear_recess_top_z": {"v": 35.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "rear_recess_depth": {"v": 2.0, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "step at the lower edge of the rear wall, allowing for perspective"},
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "usual wall of a moulded case; no picture shows the inside"}
+   },
+   "profile": {
+    "what": "tapered box with a bay across the underside and a sunk rear panel, heights from the underside of the case",
+    "c": "photo",
+    "src": "REAR+UNDER",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[2.07, 0], [1.42, 0.3], [1.14, 1.0], [0, 34.4], [0.65, 34.4], [0.65, 34.85]], "w": 152.4, "d": 304.8, "r": 4.8},
+     {"box": [156.4, 76.6, 7.3], "at": [0, 0.5, -2], "cut": true},
+     {"pts": [[-54.2, -2], [53.7, -2], [53.2, 31.85], [-53.4, 31.85]], "d": 6, "at": [0, -152.23, 0], "axis": [0, -1.17, 34.4], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est)",
+   "colour": "#3a3b3c",
+   "finish": "fine matt texture, dark grey",
+   "detail": [
+    "All walls lean 1.95 degrees inward toward the bottom.",
+    "A dark joint 0.45 mm high and 0.65 mm deep runs all round under the lid.",
+    "The middle of the underside is a bay across the whole width; the mounting plate lies in it.",
+    "The rear wall has a sunk panel for the sockets, open toward the bottom; its side walls lean, so they show as a band 0.6 mm wide below and 1.05 mm wide above.",
+    "The real unit is hollow; the solid shape here only gives the outside."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "outline of the rear wall, draft, joint, sunk panel",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "whole underside",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/4e0deda506824f57bcb0a7be0a439afa/Image_BE_0700-AAE_CMD-MM-1_Left_XL.png",
+     "shows": "left wall with the bay",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/3c7b280e81844d8aa0ae8612c14ef777/Image_BE_0700-AAE_CMD-MM-1_Right_XL.png",
+     "shows": "right wall and front",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "colour and texture on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "GUIDE10",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "drawing of the underside",
+     "pdf_page": 10
+    }
+   ],
+   "build": [
+    "Rounded box 152.4 x 304.8, corners 4.8; scale the lower edge so that each wall leans in 1.17 mm.",
+    "Round the lower edge 1 mm.",
+    "Cut the bay across the width.",
+    "Cut the sunk rear panel, parallel to the wall.",
+    "Cut the openings for the sockets and the security slot.",
+    "Hollow it out to the wall thickness."
+   ],
+   "unknown": ["wall thickness and everything inside", "whether the floor is a piece of its own"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Lid (top panel)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "published 6.0 in; the box in the picture is exactly 1 : 2"},
+    "d": {"v": 304.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "twice the width in the picture; the published 308 mm includes the cable clamp at the rear"},
+    "h": {"v": 3.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "lid from 38.9 to 42.0"}
+   },
+   "dims": {
+    "corner_r": {"v": 4.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer corner"},
+    "rim_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "from the outer edge to the fine dark line"},
+    "edge_r": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.15, "how": "upper edge"},
+    "draft_each_side": {"v": 0.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"}
+   },
+   "look": {"type": "plate"},
+   "material": "brushed metal look (metal or foil: est)",
+   "colour": "#232324",
+   "finish": "brushed, hairlines run front to back, matt; the 1 mm rim is smooth",
+   "detail": [
+    "A fine dark line runs all round 1.0 mm inside the outer edge: the brushed face ends there.",
+    "Upper edge rounded 0.5 mm.",
+    "The slots go right through, with round ends (radius 1.16); their walls are black."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "outline, rim line and every opening",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "thickness and edge",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "finish on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "hairlines close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": [
+    "Plate 152.4 x 304.8 x 3.1 with 4.8 mm corners.",
+    "Cut the slots, the meter window and the key openings.",
+    "Round the upper edge 0.5 mm; engrave the rim line 1 mm inside.",
+    "Brushed texture runs along y."
+   ],
+   "unknown": ["whether the brushed face is aluminium or a printed foil"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot pad with a screw well",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 37.7, "c": "photo", "src": "REAR", "tol": 0.1, "how": "width at the top of the foot, two feet"},
+    "d": {"v": 38.29, "c": "drw", "src": "GUIDE10", "tol": 0.4, "how": "F2 to F5"},
+    "h": {"v": 4.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "foot height"}
+   },
+   "dims": {
+    "corner_r": {"v": 9.0, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "maker underside picture"},
+    "taper_each_side": {"v": 0.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "sole_edge_r": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "lower corner of the outline"},
+    "well_dia": {"v": 8.0, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "maker underside picture"},
+    "well_from_outer_end": {"v": 8.9, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "well centre to the outer end of the pad"},
+    "well_from_near_edge": {"v": 9.3, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "well centre to the edge next to the rear or the front"},
+    "well_depth": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "through the pad; the screw head sits deeper in the case"}
+   },
+   "profile": {
+    "what": "rounded pad, heights from the desk; the well is cut near one corner",
+    "c": "photo",
+    "src": "REAR+UNDER",
+    "tol": 0.4,
+    "solids": [{"inset": [[1.1, 0], [0.6, 0.25], [0.4, 0.7], [0, 4.05]], "w": 37.7, "d": 38.3, "r": 9.0}, {"cyl": [8.0, 6], "at": [-9.95, -9.85, -1], "cut": true}]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#2c2d2e",
+   "finish": "matt",
+   "detail": ["Four alike; each is turned or mirrored so that its screw well lies toward the outer corner of the unit."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "all four from below",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "two feet from behind",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {"source": "GUIDE10", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "drawing", "pdf_page": 10},
+    {
+     "source": "REALUNDER",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "real feet at the top of the photo",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Rounded square, corners 9 mm, sides lean 0.4 mm.", "Round the lower edge 0.7 mm.", "Cut the round well for the case screw."],
+   "unknown": ["whether it is glued or held by the case screw"],
+   "used_for": ["foot_rear_left", "foot_front_left", "foot_rear_right", "foot_front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw in the foot well",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.7, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "head in the maker underside picture"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "usual pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101011",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "four heads deep in the wells",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "GUIDE10",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "the same four in the drawing",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Pan head with a cross recess at the bottom of the well."],
+   "unknown": ["thread and length"],
+   "used_for": ["case_screw_rear_left", "case_screw_front_left", "case_screw_rear_right", "case_screw_front_right"]
+  },
+  {
+   "id": "mounting_plate",
+   "name": "Mounting plate for joining modules",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 138.16, "c": "drw", "src": "GUIDE10", "tol": 0.3, "how": "F46"},
+    "d": {"v": 75.45, "c": "drw", "src": "GUIDE10", "tol": 0.3, "how": "F46"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "steel sheet, seen at an angle in the DJWORX photo"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "maker underside picture"},
+    "slot_w": {"v": 4.2, "c": "drw", "src": "GUIDE10", "tol": 0.3, "how": "F47"},
+    "slot_len": {"v": 79.9, "c": "drw", "src": "GUIDE10", "tol": 0.5, "how": "F47"},
+    "rib_len": {"v": 115.5, "c": "photo", "src": "UNDER", "tol": 1, "how": "maker underside picture, scale corrected"},
+    "rib_w": {"v": 8.4, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "maker underside picture"},
+    "rib_pitch": {"v": 40.0, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "maker underside picture"},
+    "rib_h": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "raised beads seen at an angle in the DJWORX photo"}
+   },
+   "profile": {
+    "what": "sheet with one long slot and two pressed ribs, seen from its outer side",
+    "c": "drw",
+    "src": "GUIDE10",
+    "tol": 0.5,
+    "solids": [
+     {
+      "xy": [
+       [-69.1, -32.725], [-68.879, -34.194], [-68.169, -35.631], [-67.006, -36.794], [-65.569, -37.504], [-64.1, -37.725], [64.1, -37.725], [65.569, -37.504],
+       [67.006, -36.794], [68.169, -35.631], [68.879, -34.194], [69.1, -32.725], [69.1, 32.725], [68.879, 34.194], [68.169, 35.631], [67.006, 36.794], [65.569, 37.504],
+       [64.1, 37.725], [-64.1, 37.725], [-65.569, 37.504], [-67.006, 36.794], [-68.169, 35.631], [-68.879, 34.194], [-69.1, 32.725]
+      ],
+      "holes": [
+       [
+        [-39.9, -0.1], [-39.812, -0.688], [-39.528, -1.262], [-39.062, -1.728], [-38.488, -2.012], [-37.9, -2.1], [37.9, -2.1], [38.488, -2.012], [39.062, -1.728],
+        [39.528, -1.262], [39.812, -0.688], [39.9, -0.1], [39.9, 0.1], [39.812, 0.688], [39.528, 1.262], [39.062, 1.728], [38.488, 2.012], [37.9, 2.1], [-37.9, 2.1],
+        [-38.488, 2.012], [-39.062, 1.728], [-39.528, 1.262], [-39.812, 0.688], [-39.9, 0.1]
+       ]
+      ],
+      "h": 1.2
+     },
+     {"inset": [[0, 0], [0.5, 0.9], [1.6, 1.5]], "w": 115.5, "d": 8.5, "r": 4.2, "at": [0, -20.25, 1.2]},
+     {"inset": [[0, 0], [0.5, 0.9], [1.6, 1.5]], "w": 115.5, "d": 8.5, "r": 4.2, "at": [0, 20.25, 1.2]}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#1d1e1f",
+   "finish": "black powder coat, slightly glossy",
+   "detail": [
+    "It is held by two screws that stand in one long slot, so it can be pulled out sideways to hold the next module.",
+    "Two pressed ribs with round ends run across the width.",
+    "The slot is open: the case floor shows through it."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "plate in its place on the MM-1",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALUNDER",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "two real plates close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "GUIDE10",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "drawing and how it is used",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Sheet with 5 mm corners.", "Cut the slot, press the two ribs outward."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["mounting_plate"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Screw of the mounting plate",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.5, "c": "drw", "src": "GUIDE10", "tol": 0.3, "how": "F48 and F51"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "dome head seen at an angle in the DJWORX photo"}
+   },
+   "dims": {"cross_w": {"v": 4.2, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "cross recess"}},
+   "profile": {
+    "what": "dome head with a cross recess",
+    "c": "drw",
+    "src": "GUIDE10",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[4.25, 0], [4.25, 0.6], [3.9, 1.3], [3.1, 2.0], [1.8, 2.5], [0, 2.6]]},
+     {"box": [4.2, 1.0, 2], "at": [0, 0, 1.3], "cut": true},
+     {"box": [1.0, 4.2, 2], "at": [0, 0, 1.3], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black",
+   "references": [
+    {
+     "source": "REALUNDER",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "two heads close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "both screws in place",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {"source": "GUIDE10", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "drawing", "pdf_page": 10}
+   ],
+   "build": ["Dome head with a cross recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["plate_screw_1", "plate_screw_2"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 102.68, "c": "drw", "src": "GUIDE10", "tol": 0.3, "how": "F1"},
+    "d": {"v": 64.17, "c": "drw", "src": "GUIDE10", "tol": 0.3, "how": "F1"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "printed film"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.6, "c": "photo", "src": "UNDER", "tol": 0.3, "how": "maker underside picture"},
+    "sunk": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "it lies in a shallow field of the case"}
+   },
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#141414",
+   "finish": "satin black with white print",
+   "detail": [
+    "White print. From top to bottom: maker sign and name (leave blank), \"DJ CONTROLLER CMD MM-1\", \"CONCEIVED AND DESIGNED BY BEHRINGER GERMANY\", a framed class B note, approval marks, a framed serial number and date code field, a framed maker address, \"MADE IN CHINA\"."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "whole label of the MM-1",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALUNDER",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_1.jpg",
+     "shows": "real label close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "GUIDE10",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf",
+     "shows": "same outline on the LC-1",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Flat film; leave the maker sign, the name and the approval marks blank."],
+   "used_for": ["rating_label"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob with a white dot",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.21, "c": "photo", "src": "REAR", "tol": 0.1, "how": "skirt width of four knobs"},
+    "h": {"v": 12.45, "c": "photo", "src": "REAR", "tol": 0.1, "how": "top of the dome above the lid"}
+   },
+   "dims": {
+    "skirt_above_panel": {"v": 1.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "collar_dia": {"v": 8.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark collar under the knob"},
+    "collar_h": {"v": 0.65, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark collar under the knob"},
+    "dome_h": {"v": 1.63, "c": "photo", "src": "REAR", "tol": 0.1, "how": "domed top above the edge"},
+    "edge_dia": {"v": 9.86, "c": "photo", "src": "REAR", "tol": 0.15, "how": "where the side turns into the dome"},
+    "dot_dia": {"v": 1.65, "c": "photo", "src": "REAL", "tol": 0.3, "how": "white dot of the real unit; the maker render draws it smaller, 0.92 mm"},
+    "dot_radius": {"v": 3.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white dot from the axis"}
+   },
+   "profile": {
+    "what": "turned outline from the straight rear picture, heights from the lid; the first solid is the knob",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "solids": [
+     {
+      "rz": [
+       [5.605, 1.05], [5.565, 3.31], [5.535, 4.56], [5.51, 5.81], [5.475, 6.44], [5.435, 7.06], [5.38, 7.69], [5.315, 8.31], [5.235, 8.94], [5.145, 9.56], [5.045, 10.19],
+       [4.93, 10.82], [4.6, 11.44], [4.4, 11.6], [4.05, 11.76], [3.6, 11.91], [3.05, 12.07], [2.4, 12.22], [1.4, 12.38], [0, 12.45]
+      ]
+     },
+     {"cyl": [8.8, 0.65], "at": [0, 0, 0.4], "colour": "#101011"},
+     {"cyl": [6.0, 0.4], "at": [0, 0, 0], "colour": "#101011"},
+     {"cyl": [1.65, 0.4], "at": [0, -3.308, 11.64], "axis": [0, -0.28, 1], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_dot", "cap_color": "#3b3e40", "body_color": "#36393b"},
+   "material": "rubber-like plastic",
+   "colour": "#393c3e",
+   "finish": "matt, soft",
+   "detail": ["Smooth, no grip ribs.", "The dot is a white disc flush with the dome."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual range of a potentiometer; nothing is printed round the knobs"}
+   },
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "from above with the dot",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL46",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_46.jpg",
+     "shows": "two real knobs close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "real knobs from above",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Dark collar under it.", "White dot, flush in the dome."],
+   "unknown": ["shaft bore"],
+   "used_for": ["master.out_1", "master.out_2", "master.cue_vol", "master.cue_mix"]
+  },
+  {
+   "id": "knob_browse",
+   "name": "Browse encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.21, "c": "photo", "src": "REAR", "tol": 0.1, "how": "the same outline as the small knob"},
+    "h": {"v": 12.45, "c": "photo", "src": "REAR", "tol": 0.1, "how": "top of the dome above the lid"}
+   },
+   "dims": {
+    "skirt_above_panel": {"v": 1.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "collar_dia": {"v": 8.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark collar under the knob"},
+    "collar_h": {"v": 0.65, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark collar under the knob"},
+    "dome_h": {"v": 1.63, "c": "photo", "src": "REAR", "tol": 0.1, "how": "domed top above the edge"},
+    "edge_dia": {"v": 9.86, "c": "photo", "src": "REAR", "tol": 0.15, "how": "where the side turns into the dome"}
+   },
+   "profile": {
+    "what": "turned outline from the straight rear picture, heights from the lid; the first solid is the knob",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "solids": [
+     {
+      "rz": [
+       [5.605, 1.05], [5.565, 3.31], [5.535, 4.56], [5.51, 5.81], [5.475, 6.44], [5.435, 7.06], [5.38, 7.69], [5.315, 8.31], [5.235, 8.94], [5.145, 9.56], [5.045, 10.19],
+       [4.93, 10.82], [4.6, 11.44], [4.4, 11.6], [4.05, 11.76], [3.6, 11.91], [3.05, 12.07], [2.4, 12.22], [1.4, 12.38], [0, 12.45]
+      ]
+     },
+     {"cyl": [8.8, 0.65], "at": [0, 0, 0.4], "colour": "#101011"},
+     {"cyl": [6.0, 0.4], "at": [0, 0, 0], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_plain", "cap_color": "#3b3e40", "body_color": "#36393b"},
+   "material": "rubber-like plastic",
+   "colour": "#393c3e",
+   "finish": "matt, soft",
+   "detail": ["The same shape as the small knob, without a dot."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "push_mm": null},
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "from above, no dot",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "between LEFT and RIGHT on a real unit",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Dark collar under it."],
+   "unknown": ["shaft bore", "whether it can be pushed: no source says so", "detents per turn"],
+   "used_for": ["browse.knob"]
+  },
+  {
+   "id": "knob_eq",
+   "name": "EQ / FX knob with a white dot",
+   "kind": "knob",
+   "count": 16,
+   "size": {
+    "dia": {"v": 14.35, "c": "photo", "src": "REAR", "tol": 0.1, "how": "width at the skirt, columns 2, 3 and 4"},
+    "h": {"v": 14.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "top of the dome above the lid"}
+   },
+   "dims": {
+    "skirt_above_panel": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "collar_dia": {"v": 9.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark collar under the knob"},
+    "collar_h": {"v": 0.5, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark collar under the knob"},
+    "dome_h": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "domed top above the edge"},
+    "edge_dia": {"v": 13.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "where the side turns into the dome"},
+    "dot_dia": {"v": 2.1, "c": "photo", "src": "REAL", "tol": 0.3, "how": "white dot of the real unit; the maker render draws it smaller, 1.25 mm"},
+    "dot_radius": {"v": 4.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white dot from the axis"}
+   },
+   "profile": {
+    "what": "turned outline from the straight rear picture, heights from the lid; the first solid is the knob",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "solids": [
+     {
+      "rz": [
+       [7.175, 0.5], [7.17, 2.05], [7.14, 3.6], [7.12, 5.2], [7.09, 7.5], [7.01, 9.1], [6.93, 9.9], [6.85, 10.66], [6.76, 11.44], [6.66, 12.2], [6.5, 13.0], [6.39, 13.32],
+       [6.3, 13.48], [6.17, 13.63], [6.0, 13.79], [5.84, 13.95], [5.55, 14.1], [5.0, 14.26], [4.43, 14.42], [3.87, 14.57], [2.95, 14.73], [1.5, 14.86], [0, 14.9]
+      ]
+     },
+     {"cyl": [9.7, 0.5], "at": [0, 0, 0], "colour": "#101011"},
+     {"cyl": [2.1, 0.4], "at": [0, -4.608, 14.02], "axis": [0, -0.28, 1], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_dot", "cap_color": "#3b3e40", "body_color": "#36393b"},
+   "material": "rubber-like plastic",
+   "colour": "#393c3e",
+   "finish": "matt, soft",
+   "detail": ["Smooth, no grip ribs.", "The dot is a white disc flush with the dome."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual range of a potentiometer; nothing is printed round the knobs"}
+   },
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "side outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "from above with the dot",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "sixteen real knobs",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Dark collar under it.", "White dot, flush in the dome."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "ch1.eq_1",
+    "ch1.eq_2",
+    "ch1.eq_3",
+    "ch1.eq_4",
+    "ch2.eq_1",
+    "ch2.eq_2",
+    "ch2.eq_3",
+    "ch2.eq_4",
+    "ch3.eq_1",
+    "ch3.eq_2",
+    "ch3.eq_3",
+    "ch3.eq_4",
+    "ch4.eq_1",
+    "ch4.eq_2",
+    "ch4.eq_3",
+    "ch4.eq_4"
+   ]
+  },
+  {
+   "id": "key_small",
+   "name": "Square key",
+   "kind": "button",
+   "count": 9,
+   "size": {
+    "w": {"v": 11.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "d": {"v": 11.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+    "h": {"v": 3.05, "c": "photo", "src": "REAR+LEFT+RIGHT", "tol": 0.1, "how": "3.0 seen from behind, 3.1 through both solved cameras"}
+   },
+   "dims": {
+    "top_edge_r": {"v": 0.7, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.25, "how": "round upper edge at an angle"},
+    "window_w": {"v": 7.7, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "window_d": {"v": 7.66, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "window_corner_r": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "corner"},
+    "opening_w": {"v": 11.4, "c": "est", "src": null, "tol": 0.4, "how": "key size plus 0.2 mm each side: the gap is too narrow to see in the pictures"},
+    "opening_d": {"v": 11.4, "c": "est", "src": null, "tol": 0.4, "how": "key size plus 0.2 mm each side: the gap is too narrow to see in the pictures"},
+    "opening_corner_r": {"v": 2.2, "c": "est", "src": null, "tol": 0.4, "how": "key size plus 0.2 mm each side: the gap is too narrow to see in the pictures"}
+   },
+   "profile": {
+    "what": "milky body with a round upper edge and a printed black window, heights from the lid; it goes on down into its opening",
+    "c": "photo",
+    "src": "TOP+REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [-5.5, -3.5], [-5.412, -4.088], [-5.128, -4.662], [-4.662, -5.128], [-4.088, -5.412], [-3.5, -5.5], [3.5, -5.5], [4.088, -5.412], [4.662, -5.128], [5.128, -4.662],
+       [5.412, -4.088], [5.5, -3.5], [5.5, 3.5], [5.412, 4.088], [5.128, 4.662], [4.662, 5.128], [4.088, 5.412], [3.5, 5.5], [-3.5, 5.5], [-4.088, 5.412], [-4.662, 5.128],
+       [-5.128, 4.662], [-5.412, 4.088], [-5.5, 3.5]
+      ],
+      "h": 4.55,
+      "at": [0, 0, -1.5],
+      "round": 0.7,
+      "colour": "#b9bcc4"
+     },
+     {
+      "xy": [
+       [-3.85, -3.13], [-3.819, -3.336], [-3.72, -3.537], [-3.557, -3.7], [-3.356, -3.799], [-3.15, -3.83], [3.15, -3.83], [3.356, -3.799], [3.557, -3.7], [3.72, -3.537],
+       [3.819, -3.336], [3.85, -3.13], [3.85, 3.13], [3.819, 3.336], [3.72, 3.537], [3.557, 3.7], [3.356, 3.799], [3.15, 3.83], [-3.15, 3.83], [-3.356, 3.799], [-3.557, 3.7],
+       [-3.72, 3.537], [-3.819, 3.336], [-3.85, 3.13]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 3.03],
+      "colour": "#1b1b1c"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff7a2e", "cap_color": "#1b1b1c"},
+   "material": "milky translucent silicone or plastic (est) with a printed window",
+   "colour": "#b9bcc4",
+   "finish": "satin body, flat black print",
+   "detail": [
+    "Unlit: light grey body, black window with grey lettering.",
+    "Lit: orange-red or blue; the maker pictures show the orange state.",
+    "Eight carry a 1 or a 2; the ninth, between the lowest EQ knobs, has an empty window."
+   ],
+   "light": {"colour": "#ff7a2e", "second_colour": "#2a35ff", "where": "the whole milky body and the lettering; it can also light blue", "off": "#b9bcc4"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual travel of such a key; nothing published"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "nine keys from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/4e0deda506824f57bcb0a7be0a439afa/Image_BE_0700-AAE_CMD-MM-1_Left_XL.png",
+     "shows": "shape at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "nine real keys, unlit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "REALTOP",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_mm-1.jpg",
+     "shows": "both light colours",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Pull the outline up and round the upper edge.", "Print the black window, leave the lettering clear."],
+   "unknown": ["gap between the key and its opening", "what is below the lid"],
+   "used_for": ["ch1.key_1", "ch1.key_2", "ch2.key_1", "ch2.key_2", "ch3.key_1", "ch3.key_2", "ch4.key_1", "ch4.key_2", "center.key"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 24.47, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "d": {"v": 9.53, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+    "h": {"v": 3.05, "c": "photo", "src": "REAR+LEFT+RIGHT", "tol": 0.1, "how": "3.0 seen from behind, 3.1 through both solved cameras"}
+   },
+   "dims": {
+    "top_edge_r": {"v": 0.7, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.25, "how": "round upper edge at an angle"},
+    "window_w": {"v": 20.98, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "window_d": {"v": 5.95, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "window_corner_r": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "corner"},
+    "opening_w": {"v": 24.87, "c": "est", "src": null, "tol": 0.4, "how": "key size plus 0.2 mm each side: the gap is too narrow to see in the pictures"},
+    "opening_d": {"v": 9.93, "c": "est", "src": null, "tol": 0.4, "how": "key size plus 0.2 mm each side: the gap is too narrow to see in the pictures"},
+    "opening_corner_r": {"v": 2.2, "c": "est", "src": null, "tol": 0.4, "how": "key size plus 0.2 mm each side: the gap is too narrow to see in the pictures"}
+   },
+   "profile": {
+    "what": "milky body with a round upper edge and a printed black window, heights from the lid; it goes on down into its opening",
+    "c": "photo",
+    "src": "TOP+REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [-12.235, -2.765], [-12.147, -3.353], [-11.863, -3.927], [-11.397, -4.393], [-10.823, -4.677], [-10.235, -4.765], [10.235, -4.765], [10.823, -4.677], [11.397, -4.393],
+       [11.863, -3.927], [12.147, -3.353], [12.235, -2.765], [12.235, 2.765], [12.147, 3.353], [11.863, 3.927], [11.397, 4.393], [10.823, 4.677], [10.235, 4.765],
+       [-10.235, 4.765], [-10.823, 4.677], [-11.397, 4.393], [-11.863, 3.927], [-12.147, 3.353], [-12.235, 2.765]
+      ],
+      "h": 4.55,
+      "at": [0, 0, -1.5],
+      "round": 0.7,
+      "colour": "#b9bcc4"
+     },
+     {
+      "xy": [
+       [-10.49, -2.275], [-10.459, -2.481], [-10.36, -2.682], [-10.197, -2.845], [-9.996, -2.944], [-9.79, -2.975], [9.79, -2.975], [9.996, -2.944], [10.197, -2.845],
+       [10.36, -2.682], [10.459, -2.481], [10.49, -2.275], [10.49, 2.275], [10.459, 2.481], [10.36, 2.682], [10.197, 2.845], [9.996, 2.944], [9.79, 2.975], [-9.79, 2.975],
+       [-9.996, 2.944], [-10.197, 2.845], [-10.36, 2.682], [-10.459, 2.481], [-10.49, 2.275]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 3.03],
+      "colour": "#1b1b1c"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff7a2e", "cap_color": "#1b1b1c"},
+   "material": "milky translucent silicone or plastic (est) with a printed window",
+   "colour": "#b9bcc4",
+   "finish": "satin body, flat black print",
+   "detail": ["Unlit: light grey body, black window with grey lettering.", "Lit: orange-red or blue; the maker pictures show the orange state."],
+   "light": {"colour": "#ff7a2e", "second_colour": "#2a35ff", "where": "the whole milky body and the lettering; it can also light blue", "off": "#b9bcc4"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual travel of such a key; nothing published"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "four keys from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://cdn-media.empowertribe.com/3c7b280e81844d8aa0ae8612c14ef777/Image_BE_0700-AAE_CMD-MM-1_Right_XL.png",
+     "shows": "shape at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "four real keys, unlit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "REALTOP",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_mm-1.jpg",
+     "shows": "lit",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Pull the outline up and round the upper edge.", "Print the black window, leave the lettering clear."],
+   "unknown": ["gap between the key and its opening", "what is below the lid"],
+   "used_for": ["ch1.cue", "ch2.cue", "ch3.cue", "ch4.cue"]
+  },
+  {
+   "id": "key_left",
+   "name": "LEFT key, hollowed round the browse knob",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.82, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "d": {"v": 20.17, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer corners"},
+    "h": {"v": 3.05, "c": "photo", "src": "REAR+LEFT+RIGHT", "tol": 0.1, "how": "3.0 seen from behind, 3.1 through both solved cameras"}
+   },
+   "dims": {
+    "top_edge_r": {"v": 0.7, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.25, "how": "round upper edge at an angle"},
+    "hollow_r": {"v": 7.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "round hollow, centred on the browse knob"},
+    "horn_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "round tips of the hollow"},
+    "window_w": {"v": 10.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "widest place"},
+    "window_d": {"v": 16.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "window"},
+    "window_hollow_r": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "window side of the frame"}
+   },
+   "profile": {
+    "what": "milky body with a round upper edge and a printed black window, heights from the lid; it goes on down into its opening",
+    "c": "photo",
+    "src": "TOP+REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [-7.91, -8.08], [-7.822, -8.668], [-7.538, -9.242], [-7.072, -9.708], [-6.498, -9.992], [-5.91, -10.08], [6.51, -10.08], [6.921, -10.018], [7.324, -9.819],
+       [7.649, -9.494], [7.848, -9.091], [7.91, -8.68], [7.91, -7.75], [7.895, -7.326], [7.849, -6.884], [7.772, -6.492], [7.677, -6.213], [7.581, -6.068], [7.224, -5.763],
+       [6.609, -5.101], [6.075, -4.373], [5.628, -3.588], [5.273, -2.757], [5.017, -1.891], [4.862, -1.002], [4.81, -0.1], [4.862, 0.802], [5.017, 1.691], [5.273, 2.557],
+       [5.628, 3.388], [6.075, 4.173], [6.609, 4.901], [7.224, 5.563], [7.581, 5.868], [7.677, 6.013], [7.772, 6.292], [7.849, 6.684], [7.895, 7.126], [7.91, 7.55],
+       [7.91, 8.68], [7.848, 9.091], [7.649, 9.494], [7.324, 9.819], [6.921, 10.018], [6.51, 10.08], [-5.91, 10.08], [-6.498, 9.992], [-7.072, 9.708], [-7.538, 9.242],
+       [-7.822, 8.668], [-7.91, 8.08]
+      ],
+      "h": 4.55,
+      "at": [0, 0, -1.5],
+      "round": 0.7,
+      "colour": "#b9bcc4"
+     },
+     {
+      "xy": [
+       [-5.94, -7.25], [-5.905, -7.485], [-5.791, -7.715], [-5.605, -7.901], [-5.375, -8.015], [-5.14, -8.05], [4.11, -8.05], [4.345, -8.015], [4.575, -7.904],
+       [4.761, -7.722], [4.875, -7.497], [4.91, -7.267], [4.91, -7.202], [4.899, -6.958], [4.864, -6.686], [4.807, -6.428], [4.737, -6.222], [4.665, -6.091], [4.399, -5.735],
+       [3.948, -5.008], [3.56, -4.246], [3.239, -3.454], [2.987, -2.637], [2.806, -1.802], [2.697, -0.954], [2.66, -0.1], [2.697, 0.754], [2.806, 1.602], [2.987, 2.437],
+       [3.239, 3.254], [3.56, 4.046], [3.948, 4.808], [4.399, 5.535], [4.665, 5.891], [4.737, 6.023], [4.807, 6.231], [4.864, 6.494], [4.899, 6.77], [4.91, 7.02],
+       [4.91, 7.15], [4.875, 7.385], [4.761, 7.615], [4.575, 7.801], [4.345, 7.915], [4.11, 7.95], [-5.14, 7.95], [-5.375, 7.915], [-5.605, 7.801], [-5.791, 7.615],
+       [-5.905, 7.385], [-5.94, 7.15]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 3.03],
+      "colour": "#1b1b1c"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff7a2e", "cap_color": "#1b1b1c"},
+   "material": "milky translucent silicone or plastic (est) with a printed window",
+   "colour": "#b9bcc4",
+   "finish": "satin body, flat black print",
+   "detail": [
+    "Unlit: light grey body, black window with grey lettering.",
+    "Lit: orange-red or blue; the maker pictures show the orange state.",
+    "The side next to the knob is a round hollow, concentric with the knob.",
+    "\"LEFT\" stands in the lower part of the window.",
+    "The opening in the lid follows the outline of the key."
+   ],
+   "light": {"colour": "#ff7a2e", "second_colour": "#2a35ff", "where": "the whole milky body and the lettering; it can also light blue", "off": "#b9bcc4"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual travel of such a key; nothing published"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "height and width from behind",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "real key, lit",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "real key, unlit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    }
+   ],
+   "build": ["Pull the outline up and round the upper edge.", "Print the black window, leave the lettering clear."],
+   "unknown": ["gap between the key and its opening", "what is below the lid"],
+   "used_for": ["browse.left"]
+  },
+  {
+   "id": "key_right",
+   "name": "RIGHT key, hollowed round the browse knob",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.82, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "d": {"v": 20.17, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer corners"},
+    "h": {"v": 3.05, "c": "photo", "src": "REAR+LEFT+RIGHT", "tol": 0.1, "how": "3.0 seen from behind, 3.1 through both solved cameras"}
+   },
+   "dims": {
+    "top_edge_r": {"v": 0.7, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.25, "how": "round upper edge at an angle"},
+    "hollow_r": {"v": 7.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "round hollow, centred on the browse knob"},
+    "horn_r": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "round tips of the hollow"},
+    "window_w": {"v": 10.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "widest place"},
+    "window_d": {"v": 16.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "window"},
+    "window_hollow_r": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "window side of the frame"}
+   },
+   "profile": {
+    "what": "milky body with a round upper edge and a printed black window, heights from the lid; it goes on down into its opening",
+    "c": "photo",
+    "src": "TOP+REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [7.905, -8.08], [7.817, -8.668], [7.533, -9.242], [7.067, -9.708], [6.493, -9.992], [5.905, -10.08], [-6.505, -10.08], [-6.916, -10.018], [-7.319, -9.819],
+       [-7.644, -9.494], [-7.843, -9.091], [-7.905, -8.68], [-7.905, -7.772], [-7.89, -7.349], [-7.843, -6.906], [-7.766, -6.515], [-7.67, -6.235], [-7.573, -6.091],
+       [-7.212, -5.786], [-6.592, -5.123], [-6.053, -4.393], [-5.601, -3.605], [-5.243, -2.771], [-4.984, -1.901], [-4.827, -1.006], [-4.775, -0.1], [-4.827, 0.806],
+       [-4.984, 1.701], [-5.243, 2.571], [-5.601, 3.405], [-6.053, 4.193], [-6.592, 4.923], [-7.212, 5.586], [-7.573, 5.891], [-7.67, 6.035], [-7.766, 6.315],
+       [-7.843, 6.706], [-7.89, 7.149], [-7.905, 7.572], [-7.905, 8.68], [-7.843, 9.091], [-7.644, 9.494], [-7.319, 9.819], [-6.916, 10.018], [-6.505, 10.08], [5.905, 10.08],
+       [6.493, 9.992], [7.067, 9.708], [7.533, 9.242], [7.817, 8.668], [7.905, 8.08]
+      ],
+      "h": 4.55,
+      "at": [0, 0, -1.5],
+      "round": 0.7,
+      "colour": "#b9bcc4"
+     },
+     {
+      "xy": [
+       [5.925, -7.25], [5.89, -7.485], [5.776, -7.715], [5.59, -7.901], [5.36, -8.015], [5.125, -8.05], [-4.105, -8.05], [-4.34, -8.016], [-4.57, -7.908], [-4.756, -7.73],
+       [-4.87, -7.51], [-4.905, -7.285], [-4.905, -7.221], [-4.894, -6.982], [-4.859, -6.715], [-4.801, -6.46], [-4.729, -6.257], [-4.656, -6.126], [-4.387, -5.769],
+       [-3.93, -5.039], [-3.537, -4.273], [-3.212, -3.476], [-2.957, -2.654], [-2.773, -1.814], [-2.662, -0.96], [-2.625, -0.1], [-2.662, 0.76], [-2.773, 1.614],
+       [-2.957, 2.454], [-3.212, 3.276], [-3.537, 4.073], [-3.93, 4.839], [-4.387, 5.569], [-4.656, 5.926], [-4.729, 6.059], [-4.801, 6.267], [-4.859, 6.53], [-4.894, 6.807],
+       [-4.905, 7.056], [-4.905, 7.15], [-4.87, 7.385], [-4.756, 7.615], [-4.57, 7.801], [-4.34, 7.915], [-4.105, 7.95], [5.125, 7.95], [5.36, 7.915], [5.59, 7.801],
+       [5.776, 7.615], [5.89, 7.385], [5.925, 7.15]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 3.03],
+      "colour": "#1b1b1c"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff7a2e", "cap_color": "#1b1b1c"},
+   "material": "milky translucent silicone or plastic (est) with a printed window",
+   "colour": "#b9bcc4",
+   "finish": "satin body, flat black print",
+   "detail": [
+    "Unlit: light grey body, black window with grey lettering.",
+    "Lit: orange-red or blue; the maker pictures show the orange state.",
+    "The side next to the knob is a round hollow, concentric with the knob.",
+    "\"RIGHT\" stands in the lower part of the window.",
+    "The opening in the lid follows the outline of the key."
+   ],
+   "light": {"colour": "#ff7a2e", "second_colour": "#2a35ff", "where": "the whole milky body and the lettering; it can also light blue", "off": "#b9bcc4"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual travel of such a key; nothing published"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "height and width from behind",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "real key, lit",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "real key, unlit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    }
+   ],
+   "build": ["Pull the outline up and round the upper edge.", "Print the black window, leave the lettering clear."],
+   "unknown": ["gap between the key and its opening", "what is below the lid"],
+   "used_for": ["browse.right"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 18.76, "c": "photo", "src": "REAR", "tol": 0.1, "how": "widest place, just above the lid"},
+     "d": {"v": 9.36, "c": "photo", "src": "TOP+REAR", "tol": 0.2, "how": "widest place"},
+     "h": {"v": 16.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "cap top at 58.05"},
+     "color": "#2d2e2f",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f4f4f4"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 17.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "flat top seen from the front"},
+    "top_d": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "flat top seen from the end"},
+    "shoulder_d": {"v": 6.01, "c": "photo", "src": "REAR", "tol": 0.1, "how": "below the round shoulder, 12.2 above the lid"},
+    "shoulder_r": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "round edge of the top"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.15, "how": "white line, 1.1 to 1.33"},
+    "line_d": {"v": 17.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "white line along the top"},
+    "base_above_panel": {"v": 0.5, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "lower edge against the lid through the solved camera"},
+    "line_ends_above_base": {"v": 1.2, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "white line on the end faces"},
+    "base_step_h": {"v": 0.9, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "fine step just above the lower edge of the broad faces"}
+   },
+   "profile": {
+    "what": "body shared by the front outline and the end outline, heights from the lid; the white line is an inlay along the middle",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "solids": [
+     {
+      "pts": [
+       [-9.38, 0.5], [-9.35, 3.3], [-9.25, 5.2], [-9.15, 7.7], [-9.0, 10.0], [-8.9, 12.5], [-8.75, 15.0], [-8.66, 15.8], [-8.5, 16.0], [-8.2, 16.05], [8.2, 16.05],
+       [8.5, 16.0], [8.66, 15.8], [8.75, 15.0], [8.9, 12.5], [9.0, 10.0], [9.15, 7.7], [9.25, 5.2], [9.35, 3.3], [9.38, 0.5]
+      ],
+      "d": 9.4,
+      "within": {
+       "pts": [
+        [-4.5, 0.5], [-4.6, 1.4], [-3.0, 12.2], [-2.96, 12.5], [-2.86, 13.5], [-2.81, 14.1], [-2.76, 14.73], [-2.68, 15.04], [-2.6, 15.2], [-2.4, 15.51], [-2.25, 15.67],
+        [-2.03, 15.82], [-1.65, 15.98], [-1.3, 16.05], [1.3, 16.05], [1.65, 15.98], [2.03, 15.82], [2.25, 15.67], [2.4, 15.51], [2.6, 15.2], [2.68, 15.04], [2.76, 14.73],
+        [2.81, 14.1], [2.86, 13.5], [2.96, 12.5], [3.0, 12.2], [4.6, 1.4], [4.5, 0.5]
+       ],
+       "d": 19,
+       "turn": 90
+      }
+     },
+     {
+      "pts": [
+       [-9.42, 1.7], [-9.4, 3.3], [-9.3, 5.2], [-9.2, 7.7], [-9.05, 10.0], [-8.95, 12.5], [-8.8, 15.0], [-8.71, 15.8], [-8.55, 16.05], [-8.25, 16.1], [8.25, 16.1],
+       [8.55, 16.05], [8.71, 15.8], [8.8, 15.0], [8.95, 12.5], [9.05, 10.0], [9.2, 7.7], [9.3, 5.2], [9.4, 3.3], [9.42, 1.7]
+      ],
+      "d": 1.2,
+      "colour": "#f4f4f4"
+     }
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#2d2e2f",
+   "finish": "satin, white inlay",
+   "detail": [
+    "Wedge: both broad faces lean in, the ends hardly.",
+    "A white line 1.2 mm wide runs along the middle of the top and down both ends; it stops 1.2 mm above the lower edge.",
+    "The crossfader has the same cap, turned by 90 degrees."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "pub", "src": "BROCH", "how": "channel faders; the crossfader travels 45 mm"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "front outline and end outline",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/4e0deda506824f57bcb0a7be0a439afa/Image_BE_0700-AAE_CMD-MM-1_Left_XL.png",
+     "shows": "at an angle, close up",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "five real caps",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "REAL48",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_48.jpg",
+     "shows": "real caps close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Intersect the two outlines.", "Inlay the white line."],
+   "unknown": ["size of the lever slot below"],
+   "used_for": ["ch1.fader", "ch2.fader", "ch3.fader", "ch4.fader", "crossfader"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Level meter window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.72, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "d": {"v": 59.93, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.3, "how": "the window lies level with the lid in the real photos"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+    "opening_w": {"v": 11.72, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "opening_d": {"v": 59.93, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "leds_below_window_top": {"v": 0.45, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "the lit bars lie 0.35 and 0.45 mm below the lid through the two solved cameras"},
+    "led_w": {"v": 2.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "lit bar without its glow"},
+    "led_d": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "lit bar without its glow"},
+    "led_pitch": {"v": 3.19, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"},
+    "column_gap": {"v": 5.1, "c": "photo", "src": "TOP", "tol": 0.15, "how": "read on the straight top picture"}
+   },
+   "look": {"type": "led_meter", "style": "smoked window"},
+   "material": "smoked plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss",
+   "detail": ["Two columns of 15 bars: left and right.", "Unlit it looks almost black and the bars show as dark dashes."],
+   "light": {"colour": "3 red at the rear end, 12 amber", "count": 30},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "window and 30 bars",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/4e0deda506824f57bcb0a7be0a439afa/Image_BE_0700-AAE_CMD-MM-1_Left_XL.png",
+     "shows": "window at an angle",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REAL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2013/07/Behringer_CMD_MM-1_1_Teaser.jpg",
+     "shows": "real window, unlit: two rows of small bars show through",
+     "found_on": "https://www.bonedo.de/artikel/behringer-cmd-mm-1-test"
+    },
+    {
+     "source": "REALKNOB",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_39.jpg",
+     "shows": "real window close up",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Thin window in its opening.", "30 bars behind it."],
+   "unknown": ["depth of the bars"],
+   "used_for": ["center.meter"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "w": {"v": 13.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening in the panel"},
+    "hgt": {"v": 5.95, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening in the panel"},
+    "recess": {"v": 0.2, "c": "est", "src": null, "tol": 0.4, "how": "shell level with the panel"}
+   },
+   "dims": {
+    "shell_w": {"v": 13.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "metal shell"},
+    "shell_h": {"v": 5.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "metal shell"},
+    "tongue_w": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.2, "how": "black tongue"},
+    "tongue_h": {"v": 1.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "black tongue"},
+    "tongue_z_above_middle": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "middle of the tongue"}
+   },
+   "profile": {
+    "what": "open shell with the tongue in its upper half",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {"box": [13.5, 5.95, 0.1], "r": 0.3, "colour": "#0a0a0b"},
+     {"box": [13.1, 5.6, 0.3], "r": 0.3, "colour": "#9a9a9a", "metal": true},
+     {"box": [12.3, 4.8, 1], "at": [0, 0, -0.2], "colour": "#1a1a1b", "cut": true},
+     {"box": [10.6, 1.7, 0.25], "at": [0, -1.0, 0], "colour": "#19191a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell, black tongue",
+   "colour": "#8f8f8f",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "four sockets straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_44.jpg",
+     "shows": "real sockets",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {"source": "GUIDE8", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "rear drawing", "pdf_page": 8}
+   ],
+   "build": ["Use the shared USB-A socket; tongue in the upper half."],
+   "unknown": ["depth"],
+   "standard_part": "usb-a-receptacle",
+   "used_for": ["rear.usb_1", "rear.usb_2", "rear.usb_3", "rear.usb_4"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening"},
+    "hgt": {"v": 11.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening"},
+    "recess": {"v": 0.2, "c": "est", "src": null, "tol": 0.4, "how": "shell level with the panel"}
+   },
+   "dims": {
+    "shell_w": {"v": 11.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "shell_h": {"v": 10.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "tongue_w": {"v": 5.6, "c": "est", "src": null, "tol": 0.4, "how": "usual size of this socket"},
+    "tongue_h": {"v": 3.2, "c": "est", "src": null, "tol": 0.4, "how": "usual size of this socket"}
+   },
+   "profile": {
+    "what": "shell with two sloped upper corners and a square tongue",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {"box": [12.4, 11.1, 0.1], "r": 0.3, "colour": "#0a0a0b"},
+     {"box": [11.4, 10.4, 0.3], "r": 0.4, "colour": "#9a9a9a", "metal": true},
+     {"xy": [[-4.3, 4.0], [4.3, 4.0], [4.3, -2.0], [2.6, -3.9], [-2.6, -3.9], [-4.3, -2.0]], "h": 1, "at": [0, 0, -0.2], "cut": true, "colour": "#111112"},
+     {"box": [5.6, 3.2, 0.25], "colour": "#19191a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#8f8f8f",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_44.jpg",
+     "shows": "real unit, with a cable in it",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {"source": "GUIDE8", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "rear drawing", "pdf_page": 8}
+   ],
+   "build": ["Use the shared USB-B socket."],
+   "unknown": ["depth"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.comp"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening"},
+    "hgt": {"v": 11.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening"},
+    "recess": {"v": 0.2, "c": "est", "src": null, "tol": 0.4, "how": "face level with the panel"}
+   },
+   "dims": {
+    "face_w": {"v": 9.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "face_h": {"v": 10.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "hole_dia": {"v": 6.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "pin_dia": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "centre pin"},
+    "hole_above_middle": {"v": 0.95, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"}
+   },
+   "profile": {
+    "what": "black block with a round hole and a pin",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {"box": [9.5, 11.5, 0.1], "r": 0.2, "colour": "#070708"},
+     {"box": [9.0, 10.9, 0.3], "r": 0.2, "colour": "#2b2b2c"},
+     {"cyl": [6.3, 1], "at": [0, -0.95, -0.05], "cut": true},
+     {"cyl": [6.3, 0.03], "at": [0, -0.95, 0], "colour": "#050505"},
+     {"cyl": [1.2, 0.25], "at": [0, -0.95, 0], "colour": "#b0b0b0", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc_jack"},
+   "material": "black plastic, metal pin",
+   "colour": "#2b2b2c",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_44.jpg",
+     "shows": "real unit, with the plug in it",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {"source": "GUIDE8", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "rear drawing", "pdf_page": 8}
+   ],
+   "build": ["Block in its opening, round hole above the middle, pin."],
+   "unknown": ["bore of the plug"],
+   "standard_part": "dc-barrel-jack",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "hgt": {"v": 3.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "recess": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "dims": {"corner_r": {"v": 1.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "corners"}},
+   "profile": {"what": "rounded slot", "c": "photo", "src": "REAR", "tol": 0.15, "solids": [{"box": [7.1, 3.1, 0.08], "r": 1.1, "colour": "#040404"}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "slot under the lock sign",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_44.jpg",
+     "shows": "real slot",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Rounded slot cut through the rear wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Cable clamp",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "hgt": {"v": 6.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "plate"},
+    "protrude": {"v": 6.45, "c": "photo", "src": "TOP+UNDER", "tol": 0.5, "how": "from the sunk panel to the outer face"}
+   },
+   "dims": {
+    "beyond_lid_edge": {"v": 4.1, "c": "photo", "src": "TOP+UNDER", "tol": 0.3, "how": "plate front beyond the lid edge: 4.05 from above, 4.1 from below"},
+    "plate_t": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "plate thickness from above"},
+    "hook_w": {"v": 0.95, "c": "photo", "src": "TOP", "tol": 0.15, "how": "hook at each end"},
+    "hook_reach": {"v": 3.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "from the outer face back to the end of the hook"},
+    "block_w": {"v": 6.9, "c": "photo", "src": "TOP", "tol": 0.15, "how": "block in the middle"},
+    "stem_w": {"v": 2.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "stem_z0": {"v": 21.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "stem_z1": {"v": 27.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "screw_recess_dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"}
+   },
+   "profile": {
+    "what": "plate with two hooks on a block, a narrow stem hangs down; outward is up here",
+    "c": "photo",
+    "src": "REAR+TOP+UNDER",
+    "tol": 0.3,
+    "solids": [
+     {"box": [6.9, 6.9, 5.85]},
+     {"box": [2.4, 9.0, 5.95], "r": 0.3, "at": [-0.05, 4.45, 0]},
+     {"box": [15.1, 6.9, 1.2], "r": 0.2, "at": [0, 0, 5.25]},
+     {"box": [0.95, 6.9, 3.1], "at": [-7.07, 0, 3.35]},
+     {"box": [0.95, 6.9, 3.1], "at": [7.07, 0, 3.35]},
+     {"cyl": [6.0, 3], "at": [-0.15, 0.15, 5.05], "cut": true}
+    ]
+   },
+   "look": {"type": "lever", "style": "cable clamp"},
+   "material": "black plastic",
+   "colour": "#2b2c2d",
+   "finish": "matt",
+   "detail": ["It holds the power cable: the cable runs behind the hooks."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "from behind",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/dbdf267e532144bfb5f3c12f2fc90d02/Image_BE_0700-AAE_CMD-MM-1_Top_XL.png",
+     "shows": "from above, with both hooks",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://cdn-media.empowertribe.com/9b70cd2d7b2849559083298cdb110b22/Image_BE_0700-AAE_CMD-MM-1_Rear_XL.png",
+     "shows": "from below",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_44.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    },
+    {"source": "GUIDE8", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/gettingstarted/301381.pdf", "shows": "top and rear drawing", "pdf_page": 8}
+   ],
+   "build": ["Block, plate, two hooks and the stem.", "Sink the screw."],
+   "unknown": ["whether it turns"],
+   "used_for": ["rear.clamp"]
+  },
+  {
+   "id": "clamp_screw",
+   "name": "Screw of the cable clamp",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.7, "c": "photo", "src": "REAR", "tol": 0.1, "how": "read on the straight rear picture, 12.79 px per mm"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "round head sunk in the clamp"}
+   },
+   "dims": {"cross_w": {"v": 3.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1c",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/e663179aea954f8ead474b7e5ec96b06/Image_BE_0700-AAE_CMD-MM-1_Other_XL.png",
+     "shows": "round head with a cross recess",
+     "found_on": "https://www.behringer.com/en/products/0700-AAE"
+    },
+    {
+     "source": "REALREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/08/behringer-cmd_44.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://djworx.com/review-behringer-cmd-modular-dj-controllers/"
+    }
+   ],
+   "build": ["Round head with a cross recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["rear.clamp_screw"]
+  }
+ ]
+}
