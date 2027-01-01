@@ -1,0 +1,3190 @@
+{
+ "schema": "parts/2.0",
+ "id": "behringer-ddm4000",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: folded sheet with rear, front, ends and floor",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 312.0, "c": "photo", "src": "REAR", "tol": 0.25, "how": "right end of the case - left end of the case; plate and wall on the straight rear picture"},
+    "d": {
+     "v": 374.5,
+     "c": "photo",
+     "src": "U_FRONT+U_BACK",
+     "tol": 1.0,
+     "how": "front wall; real photo 382.5 to 383.4, maker renders 384.1 to 385.3 - rear wall behind the plate edge; three real photos solved together"
+    },
+    "h": {
+     "v": 83.4,
+     "c": "photo",
+     "src": "U_BACK+REAR",
+     "tol": 0.7,
+     "how": "face of the plate 84.6 above the lower edge of the wall (three real photos solved together, 900 marks) plus the feet - edge of the plate on the straight rear picture - rubber feet under the case on the straight rear picture; the underside photo agrees within 0.4"
+    }
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "usual steel sheet of a mixer this size"},
+    "bend_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "soft lower edges on the photos, not measured"},
+    "phono_hole_dia": {"v": 11.0, "c": "photo", "src": "K_REAR", "tol": 0.4, "how": "dark ring round the phono sockets"},
+    "slit_w": {"v": 19.0, "c": "photo", "src": "K_BOTTOM2", "tol": 0.6, "how": "four small slits in the floor"},
+    "slit_l": {"v": 2.7, "c": "photo", "src": "K_BOTTOM2", "tol": 0.8, "how": "same"},
+    "well_w": {"v": 17.8, "c": "photo", "src": "K_BOTTOM2", "tol": 1, "how": "two long recesses in the floor"},
+    "well_l": {"v": 57.2, "c": "photo", "src": "K_BOTTOM2", "tol": 1, "how": "same"},
+    "well_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "pressed into the sheet; the shadow shows the way but not the depth"},
+    "dimple_dia": {"v": 19.0, "c": "photo", "src": "K_BOTTOM", "tol": 1, "how": "round dimple with the bright screw"},
+    "end_hole_dia": {"v": 3.4, "c": "photo", "src": "U_ENDR", "tol": 0.6, "how": "small round holes in the end walls"}
+   },
+   "profile": {
+    "what": "open box of sheet with socket holes in the rear wall, pressed recesses and slits in the floor; heights from the lower face of the floor",
+    "c": "photo",
+    "src": "K_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0.8, 0], [0.23, 0.23], [0, 0.8], [0, 83.4]], "w": 312.0, "d": 374.5, "r": 0.9},
+     {"box": [309.6, 372.1, 100], "at": [0, 0, 1.2], "r": 0.4, "cut": true},
+     {"inset": [[0, 0.6], [0, 3.2]], "w": 18.2, "d": 57.6, "r": 8.8, "at": [118.1, 111.15, 0]},
+     {"inset": [[0, 0.6], [0, 3.2]], "w": 18.2, "d": 57.6, "r": 8.8, "at": [36.4, 110.25, 0]},
+     {"cyl": [19.5, 3.2], "at": [117.0, -152.75, 0]},
+     {"inset": [[-0.02, -0.1], [0, 0], [3.0, 2.0]], "w": 17.8, "d": 57.2, "r": 8.7, "at": [118.1, 111.15, 0], "cut": true},
+     {"inset": [[-0.02, -0.1], [0, 0], [3.0, 2.0]], "w": 17.8, "d": 57.2, "r": 8.7, "at": [36.4, 110.25, 0], "cut": true},
+     {"rz": [[0, -0.1], [9.5, -0.1], [9.5, 0], [8.3, 1.0], [6.0, 2.0], [0, 2.0]], "at": [117.0, -152.75, 0], "cut": true},
+     {"box": [19, 2.7, 6], "at": [-76.0, -138.45, -1], "cut": true},
+     {"box": [19, 2.7, 6], "at": [-76.3, -109.95, -1], "cut": true},
+     {"box": [19, 2.7, 6], "at": [96.4, -27.25, -1], "cut": true},
+     {"box": [19, 2.7, 6], "at": [96.5, 20.55, -1], "cut": true},
+     {"cyl": [11.0, 8], "at": [84.1, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [84.1, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [70.0, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [70.0, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [43.3, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [43.3, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [29.2, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [29.2, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [2.6, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [2.6, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-11.5, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-11.5, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-37.9, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-37.9, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-52.0, -184.25, 57.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-52.0, -184.25, 43.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-24.0, -184.25, 24.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-24.0, -184.25, 10.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-38.1, -184.25, 24.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-38.1, -184.25, 10.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-51.8, -184.25, 24.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-51.8, -184.25, 10.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [-67.3, -184.25, 15.1], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.5, 8], "at": [-98.7, -184.25, 50.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.5, 8], "at": [-128.2, -184.25, 50.6], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.5, 8], "at": [63.1, -184.25, 17.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.5, 8], "at": [36.2, -184.25, 17.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.5, 8], "at": [9.1, -184.25, 17.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [16.8, 8], "at": [-90.0, -184.25, 17.5], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [16.8, 8], "at": [-111.4, -184.25, 17.5], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [16.8, 8], "at": [-132.8, -184.25, 17.5], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.6, 5.7, 8], "at": [57.4, -184.25, 57.5], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.6, 5.7, 8], "at": [16.9, -184.25, 57.5], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.6, 5.7, 8], "at": [-23.6, -184.25, 57.5], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.6, 5.7, 8], "at": [-64.3, -184.25, 57.5], "axis": [0, -1, 0], "cut": true},
+     {"box": [27, 30, 8], "at": [132.6, -184.25, 25.7], "axis": [0, -1, 0], "cut": true},
+     {"box": [19.4, 13.0, 8], "at": [132.8, -184.25, 60.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [-153.0, -150.05, 55.8], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [-153.0, -54.35, 34.8], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [-153.0, 51.15, 35.0], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [-153.0, 147.15, 54.8], "axis": [-1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [153.0, -150.05, 55.8], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [153.0, -54.35, 34.8], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [153.0, 51.15, 35.0], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [153.0, 147.15, 54.8], "axis": [1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet metal, painted",
+   "colour": "#19191b",
+   "finish": "black, smooth satin coat",
+   "detail": [
+    "The plate stands over the case on all sides: 9.5 mm at the rear, 7.3 mm at the front, 4.0 mm at the ends.",
+    "Rear, front, ends and floor carry the same smooth satin coat; the plate has a coarser sparkling one.",
+    "The floor is one piece with the walls: two long recesses with two black screws each near the front, a round dimple with a bright screw near the mains inlet, four small slits.",
+    "Something light grey is seen through the slits (a clip or a pin inside).",
+    "The front wall carries no print, no controls and no screws.",
+    "Small round holes in each end wall take the screws of the rack ears that come in the box."
+   ],
+   "references": [
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "rear wall straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "K_BOTTOM",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/05102539-f480-4c7f-bc94-512182f4cfb4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "floor with recesses, slits and label",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/00faf2db-b981-405b-b90d-cccc21e46825.jpg?v=1780401338",
+     "shows": "front wall",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "rear right corner and end wall",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_ENDL",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/cb7acf63-6a04-4f8c-ab73-1278d77b537d.jpg?v=1780401344",
+     "shows": "left end wall",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": [
+    "Box with soft bends, open on top.",
+    "Cut the holes of the sockets into the rear wall.",
+    "Press the two long recesses and the dimple into the floor, cut the four slits.",
+    "Drill the holes of the rack ears into the ends."
+   ],
+   "unknown": ["sheet thickness", "depth of the recesses in the floor", "what the slits are for", "inside: boards and wiring, no open unit was found"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "face_plate",
+   "name": "Face plate (top cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.0, "c": "pub", "src": "QS"},
+    "d": {"v": 391.32, "c": "drw", "src": "Q7", "tol": 0.15, "how": "F0.h"},
+    "h": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "edge of the plate on the straight rear picture"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.5, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F0"},
+    "overhang_rear": {"v": 9.5, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "rear wall behind the plate edge; three real photos solved together"},
+    "overhang_front": {"v": 7.32, "c": "photo", "src": "Q7+U_FRONT", "tol": 1.0, "how": "F0.h - front wall; real photo 382.5 to 383.4, maker renders 384.1 to 385.3"},
+    "overhang_side": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.25, "how": "left end of the case; plate and wall on the straight rear picture"}
+   },
+   "look": {"type": "plate"},
+   "material": "sheet steel (not stated)",
+   "colour": "#232425",
+   "finish": "black powder coat, finely grained like orange peel, with small silvery flakes; semi gloss. Screen print in light grey, fields in smooth blue-grey",
+   "detail": [
+    "In side light the coat sparkles and looks brown-black; straight on it is black.",
+    "The edge of the plate is coated as well and a little rounded, about 0.4 mm.",
+    "The printed fields are smoother than the coat round them."
+   ],
+   "references": [
+    {
+     "source": "Q7",
+     "url": "https://cdn-media.empowertribe.com/ee9c8da3e4ac478e9ddfac32d87cd156/QSG_BE_0701-AAK_DDM4000_WW.pdf",
+     "shows": "outline and every opening, true to scale",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK",
+     "pdf_page": 7
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "coat and corner close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "front right corner close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_WHOLE",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/263fe7f6-1afd-4e92-9538-0818bd41cb69.jpg?v=1780401316",
+     "shows": "whole plate of a used unit",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Flat plate with 5.5 mm corners.", "Cut one opening for each control.", "Fine bump and a flake layer.", "Print as one layer."],
+   "unknown": ["steel or aluminium"],
+   "used_for": ["plate"]
+  },
+  {
+   "id": "xf_plate",
+   "name": "Crossfader plate (a small cover of its own)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 99.8, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "outer edge, three real photos laid flat"},
+    "d": {"v": 25.1, "c": "photo", "src": "U_FL", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "edge of the plate on the straight rear picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 100.6, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "dark joint round the plate"},
+    "opening_d": {"v": 25.9, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "same"},
+    "opening_corner_r": {"v": 0.5, "c": "photo", "src": "B_XF1", "tol": 0.3, "how": "nearly sharp corners"},
+    "corner_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "nearly sharp corners"},
+    "joint_w": {"v": 0.4, "c": "photo", "src": "B_XF1", "tol": 0.15, "how": "dark joint"},
+    "slot_w": {"v": 3.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "slot"},
+    "slot_l": {"v": 56.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "slot"}
+   },
+   "profile": {
+    "what": "separate plate level with the face plate, with the slot of the crossfader and four screws; height 0 is its underside",
+    "c": "photo",
+    "src": "U_FL",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [49.9, 12.15], [49.886, 12.254], [49.846, 12.35], [49.783, 12.433], [49.7, 12.496], [49.604, 12.536], [49.5, 12.55], [-49.5, 12.55], [-49.604, 12.536],
+       [-49.7, 12.496], [-49.783, 12.433], [-49.846, 12.35], [-49.886, 12.254], [-49.9, 12.15], [-49.9, -12.15], [-49.886, -12.254], [-49.846, -12.35], [-49.783, -12.433],
+       [-49.7, -12.496], [-49.604, -12.536], [-49.5, -12.55], [49.5, -12.55], [49.604, -12.536], [49.7, -12.496], [49.783, -12.433], [49.846, -12.35], [49.886, -12.254],
+       [49.9, -12.15]
+      ],
+      "holes": [
+       [
+        [28.15, -0.3], [28.097, 0.101], [27.942, 0.475], [27.696, 0.796], [27.375, 1.042], [27.001, 1.197], [26.6, 1.25], [-26.6, 1.25], [-27.001, 1.197], [-27.375, 1.042],
+        [-27.696, 0.796], [-27.942, 0.475], [-28.097, 0.101], [-28.15, -0.3], [-28.15, -0.4], [-28.097, -0.801], [-27.942, -1.175], [-27.696, -1.496], [-27.375, -1.742],
+        [-27.001, -1.897], [-26.6, -1.95], [26.6, -1.95], [27.001, -1.897], [27.375, -1.742], [27.696, -1.496], [27.942, -1.175], [28.097, -0.801], [28.15, -0.4]
+       ],
+       [
+        [-43.2, -0.25], [-43.292, 0.449], [-43.562, 1.1], [-43.991, 1.659], [-44.55, 2.088], [-45.201, 2.358], [-45.9, 2.45], [-46.599, 2.358], [-47.25, 2.088],
+        [-47.809, 1.659], [-48.238, 1.1], [-48.508, 0.449], [-48.6, -0.25], [-48.508, -0.949], [-48.238, -1.6], [-47.809, -2.159], [-47.25, -2.588], [-46.599, -2.858],
+        [-45.9, -2.95], [-45.201, -2.858], [-44.55, -2.588], [-43.991, -2.159], [-43.562, -1.6], [-43.292, -0.949]
+       ],
+       [
+        [-29.9, -0.25], [-29.992, 0.449], [-30.262, 1.1], [-30.691, 1.659], [-31.25, 2.088], [-31.901, 2.358], [-32.6, 2.45], [-33.299, 2.358], [-33.95, 2.088],
+        [-34.509, 1.659], [-34.938, 1.1], [-35.208, 0.449], [-35.3, -0.25], [-35.208, -0.949], [-34.938, -1.6], [-34.509, -2.159], [-33.95, -2.588], [-33.299, -2.858],
+        [-32.6, -2.95], [-31.901, -2.858], [-31.25, -2.588], [-30.691, -2.159], [-30.262, -1.6], [-29.992, -0.949]
+       ],
+       [
+        [35.3, -0.25], [35.208, 0.449], [34.938, 1.1], [34.509, 1.659], [33.95, 2.088], [33.299, 2.358], [32.6, 2.45], [31.901, 2.358], [31.25, 2.088], [30.691, 1.659],
+        [30.262, 1.1], [29.992, 0.449], [29.9, -0.25], [29.992, -0.949], [30.262, -1.6], [30.691, -2.159], [31.25, -2.588], [31.901, -2.858], [32.6, -2.95], [33.299, -2.858],
+        [33.95, -2.588], [34.509, -2.159], [34.938, -1.6], [35.208, -0.949]
+       ],
+       [
+        [48.5, -0.25], [48.408, 0.449], [48.138, 1.1], [47.709, 1.659], [47.15, 2.088], [46.499, 2.358], [45.8, 2.45], [45.101, 2.358], [44.45, 2.088], [43.891, 1.659],
+        [43.462, 1.1], [43.192, 0.449], [43.1, -0.25], [43.192, -0.949], [43.462, -1.6], [43.891, -2.159], [44.45, -2.588], [45.101, -2.858], [45.8, -2.95], [46.499, -2.858],
+        [47.15, -2.588], [47.709, -2.159], [48.138, -1.6], [48.408, -0.949]
+       ]
+      ],
+      "h": 1.2,
+      "colour": "#232425"
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "sheet steel, coated as the face plate",
+   "colour": "#232425",
+   "finish": "as the face plate",
+   "detail": [
+    "A plate of its own: take out the two outer screws and the crossfader comes out with it.",
+    "It lies level with the face plate, with a dark joint all round.",
+    "The two inner screws hold the crossfader below."
+   ],
+   "mount": "two outer countersunk screws",
+   "references": [
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "plate and joint close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FL",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/732618d9-100c-48ef-9161-3f81d23909a0.jpg?v=1780401335",
+     "shows": "left half",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/00faf2db-b981-405b-b90d-cccc21e46825.jpg?v=1780401338",
+     "shows": "from the front",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "Q7",
+     "url": "https://cdn-media.empowertribe.com/ee9c8da3e4ac478e9ddfac32d87cd156/QSG_BE_0701-AAK_DDM4000_WW.pdf",
+     "shows": "outline F3",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Rectangle with the slot and four countersunk holes.", "Leave a 0.4 mm dark joint to the face plate."],
+   "unknown": ["thickness (taken as the face plate)"],
+   "used_for": ["plate.crossfader_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 13.0, "c": "photo", "src": "REAR", "tol": 1.0, "how": "upper edge of the foot"},
+    "d": {"v": 13.0, "c": "photo", "src": "REAR", "tol": 1.0, "how": "upper edge of the foot"},
+    "h": {"v": 4.2, "c": "photo", "src": "REAR", "tol": 0.6, "how": "rubber feet under the case on the straight rear picture; the underside photo agrees within 0.4"}
+   },
+   "dims": {"sole_w": {"v": 7.6, "c": "photo", "src": "REAR", "tol": 1.0, "how": "lower edge of the foot"}},
+   "profile": {
+    "what": "square block that tapers to the desk; heights from the desk",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.6,
+    "inset": [[2.7, 0], [0.7, 3.02], [0.25, 3.78], [0, 4.2]]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0e0e0f",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "K_BOTTOM2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2dee682-156b-4a40-9833-f6fdaf7086e7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2472977145-behringer-ddm4000-digitale-4-kanaals-dj-mixer"
+    },
+    {
+     "source": "K_BOTTOM",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/05102539-f480-4c7f-bc94-512182f4cfb4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/083004dd1391472eb9802822f3bfeae2/Image_BE_0701-AAK_DDM4000_Rear_XL.png",
+     "shows": "outline from behind",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Square block.", "Taper it toward the desk."],
+   "unknown": ["whether it is glued or pushed in"],
+   "used_for": ["case.foot_1", "case.foot_2", "case.foot_3", "case.foot_4"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Countersunk screw of the face plate",
+   "kind": "screw",
+   "count": 22,
+   "size": {
+    "dia": {"v": 4.45, "c": "photo", "src": "TOP", "tol": 0.15, "how": "head, mean of 22"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.3, "how": "head of a countersunk screw this size"}
+   },
+   "dims": {
+    "opening_dia": {"v": 5.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "edge of the countersink, mean of 22"},
+    "recess_w": {"v": 2.8, "c": "photo", "src": "U_RR", "tol": 0.3, "how": "Phillips cross, tip to tip"}
+   },
+   "profile": {
+    "what": "flat head a trace below the plate, in its cone; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "U_RR",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, -2.2], [2.9, -2.2], [2.9, 0], [2.72, 0], [1.5, -1.35], [0, -1.35]], "colour": "#26272a"},
+     {"rz": [[0, -1.5], [1.4, -1.5], [2.2, -0.32], [2.25, -0.2], [2.15, -0.14], [0, -0.14]], "colour": "#1c1d1f", "metal": true},
+     {"box": [2.8, 0.7, 2.0], "at": [0, 0, -1.14], "cut": true, "turn": 45},
+     {"box": [2.8, 0.7, 2.0], "at": [0, 0, -1.14], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1d1f",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "two heads close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_RR",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/087366dc-6968-41d0-87bd-575d83185169.jpg?v=1780401319",
+     "shows": "head beside the LOAD key",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "all of them from above",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Cone and flat head.", "Phillips cross, turned at will."],
+   "unknown": ["thread"],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": [
+    "plate.screw_1",
+    "plate.screw_2",
+    "plate.screw_3",
+    "plate.screw_4",
+    "plate.screw_5",
+    "plate.screw_6",
+    "plate.screw_7",
+    "plate.screw_8",
+    "plate.screw_9",
+    "plate.screw_10",
+    "plate.screw_11",
+    "plate.screw_12",
+    "plate.screw_13",
+    "plate.screw_14",
+    "plate.screw_15",
+    "plate.screw_16",
+    "plate.screw_17",
+    "plate.screw_18",
+    "plate.screw_19",
+    "plate.screw_20",
+    "plate.screw_21",
+    "plate.screw_22"
+   ]
+  },
+  {
+   "id": "xf_screw",
+   "name": "Countersunk screw of the crossfader plate",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 4.45, "c": "photo", "src": "U_FL", "tol": 0.2, "how": "head"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.3, "how": "as the screws of the face plate"}
+   },
+   "dims": {
+    "opening_dia": {"v": 5.3, "c": "photo", "src": "U_FL", "tol": 0.2, "how": "edge of the countersink"},
+    "recess_w": {"v": 2.8, "c": "photo", "src": "U_FL", "tol": 0.3, "how": "Phillips cross"}
+   },
+   "profile": {
+    "what": "flat head in its cone; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "U_FL",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, -1.15], [2.65, -1.15], [2.65, 0], [2.6, 0], [1.6, -1.1], [0, -1.1]], "colour": "#26272a"},
+     {"rz": [[0, -1.5], [1.4, -1.5], [2.2, -0.32], [2.25, -0.2], [2.15, -0.14], [0, -0.14]], "colour": "#1c1d1f", "metal": true},
+     {"box": [2.8, 0.7, 2.0], "at": [0, 0, -1.14], "cut": true, "turn": 45},
+     {"box": [2.8, 0.7, 2.0], "at": [0, 0, -1.14], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1d1f",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "U_FL",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/732618d9-100c-48ef-9161-3f81d23909a0.jpg?v=1780401335",
+     "shows": "two heads close up",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "heads close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/00faf2db-b981-405b-b90d-cccc21e46825.jpg?v=1780401338",
+     "shows": "all four",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["As the screw of the face plate."],
+   "unknown": ["thread"],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "same_as": "plate_screw",
+   "used_for": ["plate.crossfader_screw_1", "plate.crossfader_screw_2", "plate.crossfader_screw_3", "plate.crossfader_screw_4"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Screw of the rear wall",
+   "kind": "screw",
+   "count": 22,
+   "size": {
+    "dia": {"v": 5.4, "c": "drw", "src": "M6", "tol": 0.2, "how": "20 heads"},
+    "h": {"v": 1.9, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "pan head; outlines at trial heights drawn on solved real photos: rim at 1"}
+   },
+   "dims": {"recess_w": {"v": 3.1, "c": "photo", "src": "K_REAR", "tol": 0.3, "how": "Phillips cross"}},
+   "profile": {
+    "what": "pan head; height 0 is the wall",
+    "c": "photo",
+    "src": "B_MIC",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [2.67, 0], [2.7, 0.3], [2.65, 0.87], [2.38, 1.39], [1.84, 1.75], [1.03, 1.9], [0, 1.9]], "colour": "#121314", "metal": true},
+     {"box": [3.1, 0.75, 2.2], "at": [0, 0, 0.7], "cut": true, "turn": 45},
+     {"box": [3.1, 0.75, 2.2], "at": [0, 0, 0.7], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#131416",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "heads close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "all of them straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "U_BACK4",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/fe4153ef-2bbe-4813-b8fc-1c3b6cab495e.jpg?v=1780401349",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Pan head on the wall.", "Phillips cross."],
+   "unknown": ["thread"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "case.rear_screw_1",
+    "case.rear_screw_2",
+    "case.rear_screw_3",
+    "case.rear_screw_4",
+    "case.rear_screw_5",
+    "case.rear_screw_6",
+    "case.rear_screw_7",
+    "case.rear_screw_8",
+    "case.rear_screw_9",
+    "case.rear_screw_10",
+    "case.rear_screw_11",
+    "case.rear_screw_12",
+    "case.rear_screw_13",
+    "case.rear_screw_14",
+    "case.rear_screw_15",
+    "case.rear_screw_16",
+    "case.rear_screw_17",
+    "case.rear_screw_18",
+    "case.rear_screw_19",
+    "case.rear_screw_20",
+    "case.inlet_screw_1",
+    "case.inlet_screw_2"
+   ]
+  },
+  {
+   "id": "bottom_screw",
+   "name": "Black screw in the floor",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "K_BOTTOM", "tol": 0.7, "how": "black head"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "low head: it does not reach out of the recess"}
+   },
+   "dims": {"recess_w": {"v": 3.2, "c": "photo", "src": "K_BOTTOM", "tol": 0.6, "how": "cross"}},
+   "profile": {
+    "what": "round head",
+    "c": "photo",
+    "src": "K_BOTTOM",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0], [2.72, 0], [2.75, 0.3], [2.7, 0.74], [2.42, 1.17], [1.87, 1.47], [1.04, 1.6], [0, 1.6]], "colour": "#121314", "metal": true},
+     {"box": [3.16, 0.75, 2.2], "at": [0, 0, 0.4], "cut": true, "turn": 45},
+     {"box": [3.16, 0.75, 2.2], "at": [0, 0, 0.4], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121314",
+   "finish": "black",
+   "references": [
+    {
+     "source": "K_BOTTOM",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/05102539-f480-4c7f-bc94-512182f4cfb4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "two in each long recess",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "K_BOTTOM2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2dee682-156b-4a40-9833-f6fdaf7086e7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2472977145-behringer-ddm4000-digitale-4-kanaals-dj-mixer"
+    }
+   ],
+   "build": ["Round head with a cross."],
+   "unknown": ["what it holds (by its place the board of the crossfader and the faders)"],
+   "used_for": ["case.bottom_screw_1", "case.bottom_screw_2", "case.bottom_screw_3", "case.bottom_screw_4"]
+  },
+  {
+   "id": "bottom_screw_bright",
+   "name": "Bright earth screw with toothed washer in the dimple",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.0, "c": "photo", "src": "K_BOTTOM", "tol": 1, "how": "tips of the washer"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.5, "how": "it does not reach out of the dimple"}
+   },
+   "dims": {
+    "head_dia": {"v": 6.6, "c": "photo", "src": "K_BOTTOM", "tol": 0.8, "how": "bright head"},
+    "recess_w": {"v": 3.6, "c": "photo", "src": "K_BOTTOM", "tol": 0.8, "how": "cross"},
+    "washer_teeth": {"v": 10.0, "c": "photo", "src": "K_BOTTOM", "tol": 2, "how": "about ten teeth seen"}
+   },
+   "profile": {
+    "what": "toothed washer and round head",
+    "c": "photo",
+    "src": "K_BOTTOM",
+    "tol": 0.8,
+    "solids": [
+     {
+      "xy": [
+       [5.0, 0.0], [3.709, 1.205], [4.045, 2.939], [2.292, 3.155], [1.545, 4.755], [0.0, 3.9], [-1.545, 4.755], [-2.292, 3.155], [-4.045, 2.939], [-3.709, 1.205],
+       [-5.0, 0.0], [-3.709, -1.205], [-4.045, -2.939], [-2.292, -3.155], [-1.545, -4.755], [-0.0, -3.9], [1.545, -4.755], [2.292, -3.155], [4.045, -2.939], [3.709, -1.205]
+      ],
+      "h": 0.5,
+      "colour": "#aeb1b3",
+      "metal": true
+     },
+     {"rz": [[0, 0.45], [3.3, 0.45], [3.3, 0.8], [2.9, 1.4], [1.9, 1.85], [0, 1.9]], "colour": "#c3c6c8", "metal": true},
+     {"box": [3.6, 0.9, 2.0], "at": [0, 0, 0.9], "cut": true, "turn": 45},
+     {"box": [3.6, 0.9, 2.0], "at": [0, 0, 0.9], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, zinc plated",
+   "colour": "#c3c6c8",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "K_BOTTOM",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/05102539-f480-4c7f-bc94-512182f4cfb4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "close enough to see the teeth",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "K_BOTTOM2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2dee682-156b-4a40-9833-f6fdaf7086e7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "second unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2472977145-behringer-ddm4000-digitale-4-kanaals-dj-mixer"
+    }
+   ],
+   "build": ["Toothed washer.", "Round head with a cross."],
+   "unknown": ["what it holds (by its look the earth wire)"],
+   "used_for": ["case.bottom_screw_bright"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label on the floor",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 105.0, "c": "photo", "src": "K_BOTTOM2", "tol": 1, "how": "label"},
+    "d": {"v": 66.8, "c": "photo", "src": "K_BOTTOM2", "tol": 1, "how": "label"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "plastic film"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "soft corners"}},
+   "profile": {"what": "thin label", "c": "photo", "src": "K_BOTTOM", "tol": 1, "solids": [{"box": [105, 66.8, 0.1], "r": 1.0, "colour": "#17181a"}]},
+   "look": {"type": "label"},
+   "material": "plastic film",
+   "colour": "#17181a",
+   "finish": "satin black with light print",
+   "detail": ["The maker's wordmark on top and the approval signs in the middle stay blank zones.", "Show no real serial number.", "It reads upright when the rear edge is on top."],
+   "printed": "DIGITAL PRO MIXER DDM4000 / CONCEIVED AND DESIGNED BY BEHRINGER GERMANY. MADE IN CHINA; FCC and class B notes, CAUTION / ATTENTION in a white field, SERIAL NUMBER, DATE CODE, approval signs",
+   "references": [
+    {
+     "source": "K_BOTTOM",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/05102539-f480-4c7f-bc94-512182f4cfb4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "readable",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "K_BOTTOM2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2dee682-156b-4a40-9833-f6fdaf7086e7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2472977145-behringer-ddm4000-digitale-4-kanaals-dj-mixer"
+    }
+   ],
+   "build": ["Thin black label with light print."],
+   "used_for": ["case.rating_label"]
+  },
+  {
+   "id": "knob_grey",
+   "name": "Gain knob, grey",
+   "kind": "knob",
+   "count": 5,
+   "size": {
+    "dia": {"v": 15.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "flared foot, mean of 28"},
+    "h": {"v": 19.6, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "top of the knob; rim met on three real photos and one render"},
+    "top_dia": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "flat top"}
+   },
+   "dims": {
+    "skirt_dia": {"v": 15.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "flared foot, mean of 28"},
+    "skirt_h": {"v": 2.17, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upright edge of the foot"},
+    "body_dia_bottom": {"v": 13.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "above the foot"},
+    "body_dia_top": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "below the round edge"},
+    "top_dia": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "flat top"},
+    "underside_above_plate": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "gap under the knob"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "white line"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "B_KILL", "tol": 0, "how": "places at 30 degree steps, one of them carries the pointer"},
+    "groove_w": {"v": 2.2, "c": "photo", "src": "B_KILL", "tol": 0.5, "how": "width at the surface"},
+    "groove_start_above_plate": {"v": 5.33, "c": "photo", "src": "REAR", "tol": 0.5, "how": "round lower ends of the grooves"}
+   },
+   "profile": {
+    "what": "fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [
+       [0, 1.18], [7.6, 1.18], [7.88, 1.38], [7.9, 2.12], [7.75, 2.47], [7.05, 3.36], [6.9, 3.75], [6.86, 4.25], [6.0, 17.97], [5.88, 18.66], [5.5, 19.16], [4.0, 19.5],
+       [0, 19.6]
+      ],
+      "colour": "#aca8a2"
+     },
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [3.6, -6.235, 5.2], "axis": [-0.335, 0.58, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [6.235, -3.6, 5.2], "axis": [-0.58, 0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [7.2, -0.0, 5.2], "axis": [-0.67, 0.0, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [6.235, 3.6, 5.2], "axis": [-0.58, -0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [3.6, 6.235, 5.2], "axis": [-0.335, -0.58, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [0.0, 7.2, 5.2], "axis": [-0.0, -0.67, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-3.6, 6.235, 5.2], "axis": [0.335, -0.58, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-6.235, 3.6, 5.2], "axis": [0.58, -0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-7.2, 0.0, 5.2], "axis": [0.67, -0.0, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-6.235, -3.6, 5.2], "axis": [0.58, 0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-3.6, -6.235, 5.2], "axis": [0.335, 0.58, 13.17], "cut": true},
+     {
+      "pts": [[-0.9, 19.25], [-0.9, 19.73], [-4.2, 19.68], [-5.6, 19.25], [-6.02, 18.66], [-6.16, 17.97], [-6.95, 5.13], [-6.3, 5.13], [-5.5, 17.97], [-4.9, 18.86]],
+      "d": 1.4,
+      "turn": 90,
+      "colour": "#f2f3f4"
+     },
+     {"cyl": [6.2, 9.0], "at": [0, 0, -6.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted skirt", "cap_color": "#aca8a2", "body_color": "#aca8a2", "pointer_color": "#f2f3f4", "ribs": 12},
+   "material": "rubber coated plastic",
+   "colour": "#aca8a2",
+   "finish": "satin, finely grained; the foot shines a little more",
+   "detail": [
+    "Used for the five GAIN controls.",
+    "Eleven grooves with round lower ends run out at the top edge, so that the edge looks scalloped.",
+    "The white line starts near the middle of the top, bends over the edge and runs down the side to just above the foot.",
+    "Its foot flares out in a soft hollow."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 5, "how": "first and last printed mark"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "B_KILL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Killbuttons_Behringer_DDM4000.jpg",
+     "shows": "knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "white line in front, close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "grey and black knobs side by side",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/083004dd1391472eb9802822f3bfeae2/Image_BE_0701-AAK_DDM4000_Rear_XL.png",
+     "shows": "outline from the side",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Turn the body with its flared foot.", "Cut 11 grooves at 30 degree steps.", "Lay the white line over top and side."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mic.gain", "mixer.gain_1", "mixer.gain_2", "mixer.gain_3", "mixer.gain_4"]
+  },
+  {
+   "id": "knob_black",
+   "name": "Knob, black",
+   "kind": "knob",
+   "count": 23,
+   "size": {
+    "dia": {"v": 15.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "flared foot, mean of 28"},
+    "h": {"v": 19.6, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "top of the knob; rim met on three real photos and one render"},
+    "top_dia": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "flat top"}
+   },
+   "dims": {
+    "skirt_dia": {"v": 15.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "flared foot, mean of 28"},
+    "skirt_h": {"v": 2.17, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upright edge of the foot"},
+    "body_dia_bottom": {"v": 13.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "above the foot"},
+    "body_dia_top": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "below the round edge"},
+    "top_dia": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "flat top"},
+    "underside_above_plate": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "gap under the knob"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "white line"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "B_KILL", "tol": 0, "how": "places at 30 degree steps, one of them carries the pointer"},
+    "groove_w": {"v": 2.2, "c": "photo", "src": "B_KILL", "tol": 0.5, "how": "width at the surface"},
+    "groove_start_above_plate": {"v": 5.33, "c": "photo", "src": "REAR", "tol": 0.5, "how": "round lower ends of the grooves"}
+   },
+   "profile": {
+    "what": "fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "rz": [
+       [0, 1.18], [7.6, 1.18], [7.88, 1.38], [7.9, 2.12], [7.75, 2.47], [7.05, 3.36], [6.9, 3.75], [6.86, 4.25], [6.0, 17.97], [5.88, 18.66], [5.5, 19.16], [4.0, 19.5],
+       [0, 19.6]
+      ],
+      "colour": "#17181a"
+     },
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [3.6, -6.235, 5.2], "axis": [-0.335, 0.58, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [6.235, -3.6, 5.2], "axis": [-0.58, 0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [7.2, -0.0, 5.2], "axis": [-0.67, 0.0, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [6.235, 3.6, 5.2], "axis": [-0.58, -0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [3.6, 6.235, 5.2], "axis": [-0.335, -0.58, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [0.0, 7.2, 5.2], "axis": [-0.0, -0.67, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-3.6, 6.235, 5.2], "axis": [0.335, -0.58, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-6.235, 3.6, 5.2], "axis": [0.58, -0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-7.2, 0.0, 5.2], "axis": [0.67, -0.0, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-6.235, -3.6, 5.2], "axis": [0.58, 0.335, 13.17], "cut": true},
+     {"rz": [[0, 0], [0.44, 0.09], [0.82, 0.33], [1.06, 0.71], [1.15, 1.15], [1.15, 17], [0, 17]], "at": [-3.6, -6.235, 5.2], "axis": [0.335, 0.58, 13.17], "cut": true},
+     {
+      "pts": [[-0.9, 19.25], [-0.9, 19.73], [-4.2, 19.68], [-5.6, 19.25], [-6.02, 18.66], [-6.16, 17.97], [-6.95, 5.13], [-6.3, 5.13], [-5.5, 17.97], [-4.9, 18.86]],
+      "d": 1.4,
+      "turn": 90,
+      "colour": "#f2f3f4"
+     },
+     {"cyl": [6.2, 9.0], "at": [0, 0, -6.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted skirt", "cap_color": "#17181a", "body_color": "#17181a", "pointer_color": "#f2f3f4", "ribs": 12},
+   "material": "rubber coated plastic",
+   "colour": "#17181a",
+   "finish": "matt black, finely grained; the edge of the foot shines",
+   "detail": [
+    "Used for EQ, outputs, balance, phones, DEPTH and VOLUME/MIX.",
+    "Eleven grooves with round lower ends run out at the top edge, so that the edge looks scalloped.",
+    "The white line starts near the middle of the top, bends over the edge and runs down the side to just above the foot.",
+    "Its foot flares out in a soft hollow."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 5, "how": "first and last printed mark"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "B_KILL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Killbuttons_Behringer_DDM4000.jpg",
+     "shows": "knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "white line in front, close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "grey and black knobs side by side",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/083004dd1391472eb9802822f3bfeae2/Image_BE_0701-AAK_DDM4000_Rear_XL.png",
+     "shows": "outline from the side",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Turn the body with its flared foot.", "Cut 11 grooves at 30 degree steps.", "Lay the white line over top and side."],
+   "unknown": ["shaft bore"],
+   "same_as": "knob_grey",
+   "used_for": [
+    "mic.eq_high",
+    "mic.eq_mid",
+    "mic.eq_low",
+    "mixer.eq_high_1",
+    "mixer.eq_mid_1",
+    "mixer.eq_low_1",
+    "mixer.eq_high_2",
+    "mixer.eq_mid_2",
+    "mixer.eq_low_2",
+    "mixer.eq_high_3",
+    "mixer.eq_mid_3",
+    "mixer.eq_low_3",
+    "mixer.eq_high_4",
+    "mixer.eq_mid_4",
+    "mixer.eq_low_4",
+    "mixer.output_a",
+    "mixer.balance_a",
+    "mixer.output_b",
+    "mixer.phones_level",
+    "mixer.phones_mix",
+    "fx.depth_1",
+    "fx.depth_2",
+    "sampler.volume"
+   ]
+  },
+  {
+   "id": "encoder",
+   "name": "Encoder knob (PARAM and CONSOLE SETUP)",
+   "kind": "encoder",
+   "count": 3,
+   "size": {
+    "dia": {"v": 12.3, "c": "photo", "src": "TOP", "tol": 0.25, "how": "flared foot"},
+    "h": {"v": 14.4, "c": "photo", "src": "U_BACK2", "tol": 0.5, "how": "top; rim at 13.5 on the real photo, 14 on the render"},
+    "top_dia": {"v": 8.8, "c": "photo", "src": "U_L", "tol": 0.5, "how": "flat top"}
+   },
+   "dims": {
+    "body_dia_bottom": {"v": 10.7, "c": "photo", "src": "B_FXKNOB", "tol": 0.5, "how": "above the foot"},
+    "body_dia_top": {"v": 9.4, "c": "photo", "src": "B_FXKNOB", "tol": 0.5, "how": "below the edge"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "B_FXKNOB", "tol": 1, "how": "six seen on the near half"}
+   },
+   "profile": {
+    "what": "slim fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "B_FXKNOB",
+    "tol": 0.4,
+    "solids": [
+     {
+      "rz": [[0, 1.2], [6.0, 1.2], [6.15, 1.4], [6.15, 2.3], [5.95, 2.6], [5.45, 3.4], [5.35, 3.8], [4.75, 13.0], [4.6, 13.7], [4.2, 14.1], [2.5, 14.32], [0, 14.4]],
+      "colour": "#17181a"
+     },
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [0.0, -5.6, 4.6], "axis": [-0.0, 0.55, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [2.8, -4.85, 4.6], "axis": [-0.275, 0.476, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [4.85, -2.8, 4.6], "axis": [-0.476, 0.275, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [5.6, -0.0, 4.6], "axis": [-0.55, 0.0, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [4.85, 2.8, 4.6], "axis": [-0.476, -0.275, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [2.8, 4.85, 4.6], "axis": [-0.275, -0.476, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [0.0, 5.6, 4.6], "axis": [-0.0, -0.55, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [-2.8, 4.85, 4.6], "axis": [0.275, -0.476, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [-4.85, 2.8, 4.6], "axis": [0.476, -0.275, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [-5.6, 0.0, 4.6], "axis": [0.55, -0.0, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [-4.85, -2.8, 4.6], "axis": [0.476, 0.275, 8.9], "cut": true},
+     {"rz": [[0, 0], [0.36, 0.08], [0.67, 0.28], [0.87, 0.59], [0.95, 0.95], [0.95, 16], [0, 16]], "at": [-2.8, -4.85, 4.6], "axis": [0.275, 0.476, 8.9], "cut": true},
+     {"cyl": [6.2, 9.0], "at": [0, 0, -6.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder fluted no_pointer", "cap_color": "#17181a", "body_color": "#17181a", "ribs": 12},
+   "material": "rubber coated plastic",
+   "colour": "#17181a",
+   "finish": "matt black, finely grained",
+   "detail": ["The same family as the big knobs but slimmer and without a pointer.", "Twelve grooves scallop the top edge.", "Turn for the value, press for OK."],
+   "motion": {
+    "kind": "rotate and push",
+    "axis": "z",
+    "range_deg": null,
+    "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of an encoder with a switch"}
+   },
+   "references": [
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "left encoder close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_BACK2",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2f0be84a-6bae-45b5-8046-d9b8272788aa.jpg?v=1780401352",
+     "shows": "middle encoder from behind",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "all three from above",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Turn the body with its foot.", "Cut 12 grooves."],
+   "unknown": ["shaft bore", "clicks per turn"],
+   "used_for": ["fx.console_setup", "fx.param_1", "fx.param_2"]
+  },
+  {
+   "id": "knob_curve",
+   "name": "Crossfader CURVE knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "body from above"},
+    "h": {"v": 6.4, "c": "photo", "src": "U_FRONT", "tol": 0.5, "how": "top; rim at 6 on the real photo, 6.3 on the render"},
+    "top_dia": {"v": 8.0, "c": "photo", "src": "U_FR", "tol": 0.4, "how": "flat top inside the notches"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "hole in the plate"},
+    "notch_count": {"v": 15.0, "c": "photo", "src": "U_FR", "tol": 2, "how": "notches counted round the edge"},
+    "mark_l": {"v": 2.8, "c": "photo", "src": "U_FR", "tol": 0.4, "how": "drop-shaped mark"}
+   },
+   "profile": {
+    "what": "short round knob with notches round its upper edge and a drop-shaped mark on top; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_XF2",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, -2.5], [4.95, -2.5], [4.85, 5.5], [4.6, 6.1], [4.2, 6.4], [0, 6.4]], "colour": "#141517"},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [0.0, -5.05, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [2.054, -4.613, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [3.753, -3.379, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [4.803, -1.561, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [5.022, 0.528, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [4.373, 2.525, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [2.968, 4.086, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [1.05, 4.94, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-1.05, 4.94, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-2.968, 4.086, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-4.373, 2.525, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-5.022, 0.528, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-4.803, -1.561, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-3.753, -3.379, 2.2], "cut": true},
+     {"rz": [[0, 0], [0.21, 0.04], [0.39, 0.16], [0.51, 0.34], [0.55, 0.55], [0.55, 9], [0, 9]], "at": [-2.054, -4.613, 2.2], "cut": true},
+     {"xy": [[-0.45, -0.3], [-0.3, 0.05], [0, 0.2], [0.3, 0.05], [0.45, -0.3], [0.12, -2.5], [-0.12, -2.5]], "h": 0.3, "at": [0, 0, 6.3], "colour": "#24262a"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted trim", "cap_color": "#141517", "body_color": "#141517", "ribs": 15},
+   "material": "plastic",
+   "colour": "#141517",
+   "finish": "glossy black",
+   "detail": ["Smooth below, notched above; the notches catch the light as short bright lines.", "No white pointer: a raised drop on the top shows the way."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 10, "how": "three printed marks, outer ones at about 150 degrees"}},
+   "references": [
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FR",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2adb3b92-3b19-4383-b3a4-60a9bd60ea27.jpg?v=1780401333",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Turn the body.", "Cut 15 notches into the upper half.", "Add the drop on top."],
+   "unknown": ["how deep it goes"],
+   "used_for": ["mixer.xf_curve"]
+  },
+  {
+   "id": "key_big",
+   "name": "Big white key",
+   "kind": "button",
+   "count": 21,
+   "size": {
+    "w": {"v": 14.9, "c": "photo", "src": "TOP", "tol": 0.2, "how": "key, mean of all"},
+    "d": {"v": 11.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "key, mean of all"},
+    "h": {"v": 1.7, "c": "photo", "src": "U_FRONT", "tol": 0.4, "how": "top of the key; outlines at trial heights drawn on solved real photos: rear edge at 1.5"},
+    "corner_r": {"v": 1.3, "c": "photo", "src": "B_KILL", "tol": 0.4, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.4, "c": "photo", "src": "U_FL", "tol": 0.25, "how": "hole in the plate: narrow dark gap"},
+    "opening_d": {"v": 11.8, "c": "photo", "src": "U_FL", "tol": 0.25, "how": "same"},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "corners of the hole"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "B_KILL", "tol": 0.3, "how": "round upper edge"}
+   },
+   "profile": {
+    "what": "rounded bar with a soft upper edge; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_KILL",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -2.4], [0, 0.6], [0.1, 1.05], [0.35, 1.42], [0.75, 1.64], [1.3, 1.7]], "w": 14.9, "d": 11.3, "r": 1.3, "colour": "#e3e4e6", "glow": 0.0}]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#e3e4e6", "light": "#ff9a3c", "hole": {"w": 15.4, "d": 11.8}},
+   "material": "translucent plastic",
+   "colour": "#e3e4e6",
+   "finish": "glossy milk white",
+   "detail": ["Glossy milk white; a soft grey shade in the middle shows the switch below.", "The top is flat, all upper edges are round."],
+   "light": {
+    "colour": "#ff9a3c",
+    "where": "the whole key from below: orange-yellow with a redder rim; PFL, RECORD, MIDI START, BASS, SPLIT and CF ON shine light blue (#5cc4ff)",
+    "off": "milk white with a grey shade in the middle"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a small tact switch"}},
+   "references": [
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "FX ON and PFL keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "sampler keys, one lit blue",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_RR",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/087366dc-6968-41d0-87bd-575d83185169.jpg?v=1780401319",
+     "shows": "ULTRAMIZE and LOAD keys from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Bar with round corners that passes through its hole in the plate.", "Round the upper edge in one soft bend.", "Leave a narrow dark gap to the hole."],
+   "used_for": [
+    "mic.on",
+    "mixer.pfl_1",
+    "mixer.pfl_2",
+    "mixer.pfl_3",
+    "mixer.pfl_4",
+    "mixer.ultramize",
+    "mixer.user_settings_load",
+    "mixer.punch_snare",
+    "mixer.punch_bass",
+    "mixer.phones_split",
+    "fx.midi_start",
+    "fx.on_1",
+    "fx.on_2",
+    "sampler.pfl",
+    "sampler.record",
+    "sampler.play_1",
+    "sampler.play_2",
+    "sampler.fx_on",
+    "mixer.cf_bounce",
+    "mixer.cf_reverse_tap",
+    "mixer.cf_reverse_hold"
+   ]
+  },
+  {
+   "id": "key_small",
+   "name": "Small white key",
+   "kind": "button",
+   "count": 40,
+   "size": {
+    "w": {"v": 8.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "key, mean of all"},
+    "d": {"v": 8.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "key, mean of all"},
+    "h": {"v": 2.2, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "top of the key; outlines at trial heights drawn on solved real photos: rear edge between 1.5 and 2.5"},
+    "corner_r": {"v": 1.3, "c": "photo", "src": "B_KILL", "tol": 0.4, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.9, "c": "photo", "src": "U_FL", "tol": 0.25, "how": "hole in the plate: narrow dark gap"},
+    "opening_d": {"v": 8.9, "c": "photo", "src": "U_FL", "tol": 0.25, "how": "same"},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "corners of the hole"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "B_KILL", "tol": 0.3, "how": "round upper edge"}
+   },
+   "profile": {
+    "what": "rounded bar with a soft upper edge; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_KILL",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -2.4], [0, 1.1], [0.1, 1.55], [0.35, 1.92], [0.75, 2.14], [1.3, 2.2]], "w": 8.4, "d": 8.4, "r": 1.3, "colour": "#e3e4e6", "glow": 0.0}]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#e3e4e6", "light": "#ff9a3c", "hole": {"w": 8.9, "d": 8.9}},
+   "material": "translucent plastic",
+   "colour": "#e3e4e6",
+   "finish": "glossy milk white",
+   "detail": ["Glossy milk white with a shallow round dish in the top (clear on P1 to P3, hardly seen on the others)."],
+   "light": {
+    "colour": "#ff9a3c",
+    "where": "the whole key from below: orange-yellow with a redder rim; PFL, RECORD, MIDI START, BASS, SPLIT and CF ON shine light blue (#5cc4ff)",
+    "off": "milk white with a grey shade in the middle"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a small tact switch"}},
+   "references": [
+    {
+     "source": "B_KILL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Killbuttons_Behringer_DDM4000.jpg",
+     "shows": "program keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "effect keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "MODE and kill keys, some lit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    }
+   ],
+   "build": ["Bar with round corners that passes through its hole in the plate.", "Round the upper edge in one soft bend.", "Leave a narrow dark gap to the hole."],
+   "used_for": [
+    "mic.setup",
+    "mic.xmc_on",
+    "mic.fx_on",
+    "mic.talk_on",
+    "mixer.eq_preset_1_1",
+    "mixer.eq_preset_1_2",
+    "mixer.eq_preset_1_3",
+    "mixer.eq_preset_2_1",
+    "mixer.eq_preset_2_2",
+    "mixer.eq_preset_2_3",
+    "mixer.eq_preset_3_1",
+    "mixer.eq_preset_3_2",
+    "mixer.eq_preset_3_3",
+    "mixer.eq_preset_4_1",
+    "mixer.eq_preset_4_2",
+    "mixer.eq_preset_4_3",
+    "fx.tap_1",
+    "fx.select_1",
+    "fx.band_param_1",
+    "fx.default_1",
+    "fx.assign_1",
+    "fx.tap_2",
+    "fx.select_2",
+    "fx.band_param_2",
+    "fx.default_2",
+    "fx.assign_2",
+    "sampler.insert",
+    "sampler.mode_1",
+    "sampler.mode_2",
+    "sampler.select",
+    "sampler.cf_start",
+    "mixer.kill_high_a",
+    "mixer.kill_full_a",
+    "mixer.kill_mid_a",
+    "mixer.kill_low_a",
+    "mixer.kill_high_b",
+    "mixer.kill_full_b",
+    "mixer.kill_mid_b",
+    "mixer.kill_low_b",
+    "mixer.cf_on"
+   ]
+  },
+  {
+   "id": "key_black",
+   "name": "Small black key",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 8.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "key, mean of all"},
+    "d": {"v": 8.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "key, mean of all"},
+    "h": {"v": 3.1, "c": "photo", "src": "U_BACK4", "tol": 0.4, "how": "top of the key; outlines at trial heights drawn on solved real photos: rear edge between 2.5 and 3.5"},
+    "corner_r": {"v": 1.3, "c": "photo", "src": "B_KILL", "tol": 0.4, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.9, "c": "photo", "src": "U_FL", "tol": 0.25, "how": "hole in the plate: narrow dark gap"},
+    "opening_d": {"v": 8.9, "c": "photo", "src": "U_FL", "tol": 0.25, "how": "same"},
+    "opening_corner_r": {"v": 1.4, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "corners of the hole"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "B_KILL", "tol": 0.3, "how": "round upper edge"}
+   },
+   "profile": {
+    "what": "rounded bar with a soft upper edge; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_KILL",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -2.4], [0, 2.0], [0.1, 2.45], [0.35, 2.82], [0.75, 3.04], [1.3, 3.1]], "w": 8.4, "d": 8.4, "r": 1.3, "colour": "#1a1b1d", "glow": 0.0}]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#1a1b1d", "hole": {"w": 8.9, "d": 8.9}},
+   "material": "plastic",
+   "colour": "#1a1b1d",
+   "finish": "satin black",
+   "detail": ["The same shape as the small white key in black, not lit."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a small tact switch"}},
+   "references": [
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "input and MODE keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_KILL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Killbuttons_Behringer_DDM4000.jpg",
+     "shows": "MODE key close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "BANK ASSIGN key",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    }
+   ],
+   "build": ["Bar with round corners that passes through its hole in the plate.", "Round the upper edge in one soft bend.", "Leave a narrow dark gap to the hole."],
+   "same_as": "key_small",
+   "used_for": [
+    "mic.vu_select",
+    "mixer.source_1",
+    "mixer.eq_mode_1",
+    "mixer.source_2",
+    "mixer.eq_mode_2",
+    "mixer.source_3",
+    "mixer.eq_mode_3",
+    "mixer.source_4",
+    "mixer.eq_mode_4",
+    "sampler.bank_assign"
+   ]
+  },
+  {
+   "id": "key_round",
+   "name": "Round black key",
+   "kind": "button",
+   "count": 17,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "U_L", "tol": 0.3, "how": "body"},
+    "h": {"v": 1.6, "c": "photo", "src": "U_FRONT", "tol": 0.5, "how": "top of the key; real photo 1.4, render 1.8"}
+   },
+   "dims": {
+    "opening_dia": {"v": 5.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "hole in the plate, mean of 17"},
+    "top_dia": {"v": 3.7, "c": "photo", "src": "B_FXKNOB", "tol": 0.4, "how": "flat top"}
+   },
+   "profile": {
+    "what": "round pin with a wide round edge; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_FXKNOB",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, -2.4], [2.5, -2.4], [2.48, 0.6], [2.35, 1.1], [2.1, 1.45], [1.8, 1.6], [0, 1.6]], "colour": "#151618"}]
+   },
+   "look": {"type": "button", "style": "round rubber", "cap_color": "#151618", "hole_dia": 5.8},
+   "material": "plastic",
+   "colour": "#151618",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "small tact switch"}},
+   "references": [
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "BEAT keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "BEAT and CF ASSIGN keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_L",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/baa01713-ce41-4d4b-b5ec-253c60894ae7.jpg?v=1780401327",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Turned pin with a round edge in a 5.8 mm hole."],
+   "used_for": [
+    "mixer.cf_assign_1",
+    "mixer.cf_assign_2",
+    "mixer.cf_assign_3",
+    "mixer.cf_assign_4",
+    "fx.bpm_adjust_down",
+    "fx.bpm_adjust_up",
+    "fx.beat_down_1",
+    "fx.beat_up_1",
+    "fx.beat_down_2",
+    "fx.beat_up_2",
+    "sampler.source_down",
+    "sampler.source_up",
+    "sampler.length_down",
+    "sampler.length_up",
+    "sampler.cf_assign",
+    "mixer.cf_beat_down",
+    "mixer.cf_beat_up"
+   ]
+  },
+  {
+   "id": "led_yellow",
+   "name": "Yellow LED",
+   "kind": "led",
+   "count": 38,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "dome, mean of 49"},
+    "h": {"v": 1.5, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "top of the dome; outlines at trial heights drawn on solved real photos: between 1 and 2"}
+   },
+   "dims": {"opening_dia": {"v": 3.7, "c": "photo", "src": "B_XF1", "tol": 0.3, "how": "hole in the plate"}},
+   "profile": {
+    "what": "3 mm LED in a slightly wider hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_XF1",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, -2.2], [1.5, -2.2], [1.5, 0.05], [1.4, 0.6], [1.13, 1.08], [0.65, 1.4], [0, 1.5]], "colour": "#b7a51e", "glow": 0.2}]
+   },
+   "look": {"type": "lamp", "style": "dome", "light": "#ffb52e", "off_color": "#b7a51e"},
+   "material": "coloured epoxy",
+   "colour": "#b7a51e",
+   "finish": "clear gloss",
+   "detail": ["Dark it is olive yellow (#b7a51e), lit it is orange-yellow (#ffb52e)."],
+   "light": {"colour": "#ffb52e", "where": "the whole dome", "off": "#b7a51e"},
+   "references": [
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "row of sample lamps close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "lit and unlit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "crossfader lamps",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    }
+   ],
+   "build": ["3 mm dome in a 3.7 mm hole."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "mic.xmc_vu_lamp",
+    "mixer.source_1_phono_lamp",
+    "mixer.eq_multi_1_lamp",
+    "mixer.cf_assign_1_a_lamp",
+    "mixer.cf_assign_1_b_lamp",
+    "mixer.source_2_phono_lamp",
+    "mixer.eq_multi_2_lamp",
+    "mixer.cf_assign_2_a_lamp",
+    "mixer.cf_assign_2_b_lamp",
+    "mixer.source_3_phono_lamp",
+    "mixer.eq_multi_3_lamp",
+    "mixer.cf_assign_3_a_lamp",
+    "mixer.cf_assign_3_b_lamp",
+    "mixer.source_4_phono_lamp",
+    "mixer.eq_multi_4_lamp",
+    "mixer.cf_assign_4_a_lamp",
+    "mixer.cf_assign_4_b_lamp",
+    "sampler.source_1_lamp",
+    "sampler.source_2_lamp",
+    "sampler.source_3_lamp",
+    "sampler.source_4_lamp",
+    "sampler.source_5_lamp",
+    "sampler.source_6_lamp",
+    "sampler.length_1_lamp",
+    "sampler.length_2_lamp",
+    "sampler.length_3_lamp",
+    "sampler.length_4_lamp",
+    "sampler.length_5_lamp",
+    "sampler.length_6_lamp",
+    "sampler.loop_1_lamp",
+    "sampler.loop_2_lamp",
+    "sampler.cf_a_lamp",
+    "sampler.cf_b_lamp",
+    "mixer.cf_beat_1_lamp",
+    "mixer.cf_beat_2_lamp",
+    "mixer.cf_beat_3_lamp",
+    "mixer.cf_beat_4_lamp",
+    "mixer.cf_beat_5_lamp"
+   ]
+  },
+  {
+   "id": "led_red",
+   "name": "Red LED",
+   "kind": "led",
+   "count": 7,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "dome, mean of 49"},
+    "h": {"v": 1.5, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "top of the dome; outlines at trial heights drawn on solved real photos: between 1 and 2"}
+   },
+   "dims": {"opening_dia": {"v": 3.7, "c": "photo", "src": "B_XF1", "tol": 0.3, "how": "hole in the plate"}},
+   "profile": {
+    "what": "3 mm LED in a slightly wider hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_XF1",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, -2.2], [1.5, -2.2], [1.5, 0.05], [1.4, 0.6], [1.13, 1.08], [0.65, 1.4], [0, 1.5]], "colour": "#9c1a20", "glow": 0.2}]
+   },
+   "look": {"type": "lamp", "style": "dome", "light": "#ff2a24", "off_color": "#9c1a20"},
+   "material": "coloured epoxy",
+   "colour": "#9c1a20",
+   "finish": "clear gloss",
+   "detail": ["Dark it is deep red (#9c1a20), lit it is bright red (#ff2a24)."],
+   "light": {"colour": "#ff2a24", "where": "the whole dome", "off": "#9c1a20"},
+   "references": [
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "red lamps of the inputs",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "REVERSE lamps close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FL",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/732618d9-100c-48ef-9161-3f81d23909a0.jpg?v=1780401335",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["3 mm dome in a 3.7 mm hole."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "mic.in_vu_lamp",
+    "mixer.source_1_line_lamp",
+    "mixer.source_2_line_lamp",
+    "mixer.source_3_line_lamp",
+    "mixer.source_4_line_lamp",
+    "sampler.reverse_1_lamp",
+    "sampler.reverse_2_lamp"
+   ]
+  },
+  {
+   "id": "led_green",
+   "name": "Green LED",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "dome, mean of 49"},
+    "h": {"v": 1.5, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "top of the dome; outlines at trial heights drawn on solved real photos: between 1 and 2"}
+   },
+   "dims": {"opening_dia": {"v": 3.7, "c": "photo", "src": "B_XF1", "tol": 0.3, "how": "hole in the plate"}},
+   "profile": {
+    "what": "3 mm LED in a slightly wider hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_XF1",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, -2.2], [1.5, -2.2], [1.5, 0.05], [1.4, 0.6], [1.13, 1.08], [0.65, 1.4], [0, 1.5]], "colour": "#4f9a63", "glow": 0.2}]
+   },
+   "look": {"type": "lamp", "style": "dome", "light": "#8dff5a", "off_color": "#4f9a63"},
+   "material": "coloured epoxy",
+   "colour": "#4f9a63",
+   "finish": "clear gloss",
+   "detail": ["Dark it is dull green (#4f9a63), lit it is yellow-green (#8dff5a)."],
+   "light": {"colour": "#8dff5a", "where": "the whole dome", "off": "#4f9a63"},
+   "references": [
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "SINGLE lamps close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_KILL",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Killbuttons_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_RM",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/9967b074-14ff-4c1d-b3c8-167dc7f2b403.jpg?v=1780401322",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["3 mm dome in a 3.7 mm hole."],
+   "standard_part": "led_3mm",
+   "used_for": ["mixer.eq_single_1_lamp", "mixer.eq_single_2_lamp", "mixer.eq_single_3_lamp", "mixer.eq_single_4_lamp"]
+  },
+  {
+   "id": "meter_channel",
+   "name": "Channel level meter with seven cells",
+   "kind": "lens",
+   "count": 5,
+   "size": {
+    "w": {"v": 8.75, "c": "photo", "src": "U_RM", "tol": 0.25, "how": "window"},
+    "d": {"v": 25.0, "c": "photo", "src": "U_RM", "tol": 0.25, "how": "window"},
+    "h": {"v": 0.1, "c": "photo", "src": "B_EQ", "tol": 0.3, "how": "level with the plate"},
+    "corner_r": {"v": 1.3, "c": "photo", "src": "U_RM", "tol": 0.3, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.1, "c": "photo", "src": "U_RM", "tol": 0.3, "how": "opening in the plate"},
+    "opening_d": {"v": 25.4, "c": "photo", "src": "U_RM", "tol": 0.3, "how": "same"},
+    "opening_corner_r": {"v": 1.5, "c": "photo", "src": "U_RM", "tol": 0.3, "how": "same"},
+    "cell_w": {"v": 4.6, "c": "drw", "src": "Q7", "tol": 0.2, "how": "cells"},
+    "cell_d": {"v": 1.6, "c": "drw", "src": "Q7", "tol": 0.2, "how": "cells"},
+    "cell_pitch": {"v": 3.18, "c": "drw", "src": "Q7", "tol": 0.03, "how": "first to last cell / 6"}
+   },
+   "profile": {
+    "what": "dark clear window, level with the plate, over seven cells; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_EQ",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0], [0.1, 0.1]], "w": 8.75, "d": 25.0, "r": 1.3, "colour": "#141517"},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, -9.55, 0.08], "colour": "#5e5146", "glow": 0.1},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, -6.37, 0.08], "colour": "#5e5146", "glow": 0.1},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, -3.18, 0.08], "colour": "#5e5146", "glow": 0.1},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, 0.0, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, 3.18, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, 6.37, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.6, 1.6, 0.06], "r": 0.2, "at": [0, 9.55, 0.08], "colour": "#6d6550", "glow": 0.1}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "segments", "cap_color": "#101113"},
+   "material": "smoked acrylic",
+   "colour": "#141517",
+   "finish": "gloss, dark",
+   "detail": ["Seven cells: +9, +6, +3, 0, -3, -7, -20; the figures stand on the plate to the left of the window.", "New units carry a clear film with a pull tab over it."],
+   "light": {"colour": "#ffb347", "where": "each cell orange-yellow, the three upper ones redder on real units"},
+   "references": [
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "five meters close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_RM",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/9967b074-14ff-4c1d-b3c8-167dc7f2b403.jpg?v=1780401322",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "three cells dark, four lit",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Dark window in the opening.", "Seven glowing cells below its face."],
+   "used_for": ["mic.level_meter", "mixer.level_meter_1", "mixer.level_meter_2", "mixer.level_meter_3", "mixer.level_meter_4"]
+  },
+  {
+   "id": "meter_main",
+   "name": "Main level meter, two rows of 22 cells",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.4, "c": "photo", "src": "U_RR", "tol": 0.3, "how": "window"},
+    "d": {"v": 74.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "window"},
+    "h": {"v": 0.1, "c": "photo", "src": "B_EQ", "tol": 0.3, "how": "level with the plate"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.8, "c": "photo", "src": "U_RR", "tol": 0.3, "how": "opening in the plate"},
+    "opening_d": {"v": 74.6, "c": "photo", "src": "TOP", "tol": 0.4, "how": "same"},
+    "opening_corner_r": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "same"},
+    "cell_w": {"v": 4.6, "c": "drw", "src": "Q7", "tol": 0.2, "how": "cells"},
+    "cell_d": {"v": 1.6, "c": "drw", "src": "Q7", "tol": 0.2, "how": "cells"},
+    "cell_pitch": {"v": 3.18, "c": "drw", "src": "Q7", "tol": 0.03, "how": "first to last cell / 21"},
+    "row_spread": {"v": 11.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "left to right row"}
+   },
+   "profile": {
+    "what": "dark clear window, level with the plate, over two rows of cells; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_EQ",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.6], [0, 0], [0.1, 0.1]], "w": 18.4, "d": 74.2, "r": 1.0, "colour": "#141517"},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -33.57, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -33.57, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -30.39, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -30.39, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -27.21, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -27.21, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -24.02, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -24.02, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -20.84, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -20.84, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -17.66, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -17.66, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -14.47, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -14.47, 0.08], "colour": "#5e4a44", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -11.29, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -11.29, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -8.11, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -8.11, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -4.92, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -4.92, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, -1.74, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, -1.74, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 1.44, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 1.44, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 4.62, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 4.62, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 7.81, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 7.81, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 10.99, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 10.99, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 14.17, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 14.17, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 17.36, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 17.36, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 20.54, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 20.54, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 23.72, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 23.72, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 26.91, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 26.91, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 30.09, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 30.09, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [-5.5, 33.27, 0.08], "colour": "#6d6550", "glow": 0.1},
+     {"box": [4.3, 1.6, 0.06], "r": 0.2, "at": [5.5, 33.27, 0.08], "colour": "#6d6550", "glow": 0.1}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "segments", "cap_color": "#101113"},
+   "material": "smoked acrylic",
+   "colour": "#141517",
+   "finish": "gloss, dark",
+   "detail": [
+    "22 steps: CLIP, +12, +10, +8, +6, +4, +2, 0, -1, -2, -3, -4, -5, -6, -8, -10, -12, -14, -16, -18, -20, -24.",
+    "The light figures stand between the rows, behind the window."
+   ],
+   "light": {"colour": "#ffb347", "where": "each cell orange-yellow; CLIP to +2 redder"},
+   "references": [
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/EQ_Sektionen_Behringer_DDM4000.jpg",
+     "shows": "upper part close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_RR",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/087366dc-6968-41d0-87bd-575d83185169.jpg?v=1780401319",
+     "shows": "lower end from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "whole",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Dark window in the opening.", "Two rows of 22 cells below its face."],
+   "used_for": ["mixer.master_meter"]
+  },
+  {
+   "id": "lcd_window",
+   "name": "Display window",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "dark window"},
+    "d": {"v": 23.1, "c": "photo", "src": "Q7", "tol": 0.3, "how": "bar without its tab"},
+    "h": {"v": 1.0, "c": "photo", "src": "B_FXKNOB", "tol": 0.4, "how": "its face lies a little below the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 152.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "opening in the plate"},
+    "opening_d": {"v": 23.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "bar without the tab"},
+    "opening_corner_r": {"v": 6.0, "c": "photo", "src": "Q7", "tol": 0.4, "how": "round corners"},
+    "depth_with_tab": {"v": 26.2, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F65"},
+    "opening_outline": [
+     [224.06, 179.32], [224.87, 179.26], [225.65, 179.1], [226.39, 178.85], [227.08, 178.5], [227.72, 178.07], [228.3, 177.56], [228.81, 176.98], [229.24, 176.34],
+     [229.59, 175.65], [229.85, 174.91], [230.01, 174.13], [230.06, 173.32], [230.06, 162.27], [230.01, 161.45], [229.85, 160.68], [229.59, 159.94], [229.24, 159.24],
+     [228.81, 158.6], [228.3, 158.03], [227.72, 157.52], [227.08, 157.09], [226.39, 156.74], [225.65, 156.48], [224.87, 156.32], [224.06, 156.26], [83.99, 156.26],
+     [83.17, 156.32], [82.39, 156.48], [81.65, 156.74], [80.96, 157.09], [80.32, 157.52], [79.75, 158.03], [79.24, 158.6], [78.81, 159.24], [78.46, 159.94], [78.2, 160.68],
+     [78.04, 161.45], [77.98, 162.27], [77.98, 173.32], [78.04, 174.13], [78.2, 174.91], [78.46, 175.65], [78.81, 176.34], [79.24, 176.98], [79.75, 177.56], [80.32, 178.07],
+     [80.96, 178.5], [81.65, 178.85], [82.39, 179.1], [83.17, 179.26], [83.99, 179.32], [136.47, 179.32], [136.74, 179.34], [137.0, 179.39], [137.25, 179.48],
+     [137.48, 179.59], [137.69, 179.74], [137.89, 179.91], [138.06, 180.1], [138.2, 180.31], [138.32, 180.54], [138.4, 180.79], [138.46, 181.05], [138.47, 181.32],
+     [138.47, 182.48], [169.57, 182.48], [169.57, 181.32], [169.59, 181.05], [169.64, 180.79], [169.73, 180.54], [169.84, 180.31], [169.99, 180.1], [170.16, 179.91],
+     [170.35, 179.74], [170.56, 179.59], [170.79, 179.48], [171.04, 179.39], [171.3, 179.34], [171.57, 179.32]
+    ],
+    "lcd_w": {"v": 145.0, "c": "photo", "src": "U_WHOLE", "tol": 0.8, "how": "light field of the LCD"},
+    "lcd_d": {"v": 19.3, "c": "photo", "src": "U_WHOLE", "tol": 0.5, "how": "same"},
+    "face_below_plate": {"v": 0.6, "c": "photo", "src": "B_FXKNOB", "tol": 0.4, "how": "plate edge seen above the window"},
+    "pixels_w": {"v": 320.0, "c": "pub", "src": "MS"},
+    "pixels_h": {"v": 40.0, "c": "pub", "src": "MS"}
+   },
+   "profile": {
+    "what": "clear window with a black border; the LCD shows through it; height 0 is 1.6 mm below the face of the plate",
+    "c": "photo",
+    "src": "B_FXKNOB",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [70.04, 11.72], [70.85, 11.66], [71.63, 11.5], [72.37, 11.25], [73.06, 10.9], [73.7, 10.47], [74.28, 9.96], [74.79, 9.38], [75.22, 8.74], [75.57, 8.05], [75.83, 7.31],
+       [75.99, 6.53], [76.04, 5.72], [76.04, -5.33], [75.99, -6.15], [75.83, -6.92], [75.57, -7.66], [75.22, -8.36], [74.79, -9.0], [74.28, -9.57], [73.7, -10.08],
+       [73.06, -10.51], [72.37, -10.86], [71.63, -11.12], [70.85, -11.28], [70.04, -11.34], [-70.03, -11.34], [-70.85, -11.28], [-71.63, -11.12], [-72.37, -10.86],
+       [-73.06, -10.51], [-73.7, -10.08], [-74.27, -9.57], [-74.78, -9.0], [-75.21, -8.36], [-75.56, -7.66], [-75.82, -6.92], [-75.98, -6.15], [-76.04, -5.33],
+       [-76.04, 5.72], [-75.98, 6.53], [-75.82, 7.31], [-75.56, 8.05], [-75.21, 8.74], [-74.78, 9.38], [-74.27, 9.96], [-73.7, 10.47], [-73.06, 10.9], [-72.37, 11.25],
+       [-71.63, 11.5], [-70.85, 11.66], [-70.03, 11.72]
+      ],
+      "h": 1.0,
+      "colour": "#0c0d0f"
+     },
+     {"box": [145.0, 19.3, 0.05], "r": 0.2, "at": [0, 0.1, 1.0], "colour": "#8ea4c4", "glow": 0.25}
+    ]
+   },
+   "look": {"type": "display", "segment": "lcd", "style": "gloss window", "color": "#ffb21e", "off_color": "#8ea4c4"},
+   "material": "clear acrylic with black print, LCD behind",
+   "colour": "#0c0d0f",
+   "finish": "gloss",
+   "detail": [
+    "The window is a long bar with big round corners and a tab in the middle toward the player, black behind the glass. Bar and tab (piece lcd_tab) are one sheet; opening_outline is the whole edge.",
+    "The light field of the LCD measures 145 x 19.3 mm; its 320 x 40 pixels make a picture of about 144 x 18 mm.",
+    "Under the tab the black border runs on into the grey field round CONSOLE SETUP."
+   ],
+   "light": {
+    "colour": "#ffb21e",
+    "where": "the maker's picture shows amber figures on dark; the used and the reviewed units show a pale blue-grey field when off",
+    "off": "#8ea4c4"
+   },
+   "references": [
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "left end close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_FXBANK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektbank_Behringer_DDM4000.jpg",
+     "shows": "whole display",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "lit, straight on",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    },
+    {
+     "source": "U_WHOLE",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/263fe7f6-1afd-4e92-9538-0818bd41cb69.jpg?v=1780401316",
+     "shows": "off, from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Black window in the opening, 0.6 mm below the face.", "Pale LCD field behind it.", "Lit picture as in the printing list."],
+   "unknown": ["how deep the LCD lies under the window"],
+   "used_for": ["fx.display"]
+  },
+  {
+   "id": "lcd_tab",
+   "name": "Tab of the display window (one sheet with the window)",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.1, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F65"},
+    "d": {"v": 3.1, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F65"},
+    "h": {"v": 1.0, "c": "photo", "src": "B_FXKNOB", "tol": 0.4, "how": "as the window"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.1, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F65"},
+    "opening_d": {"v": 3.1, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F65"},
+    "opening_corner_r": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "sharp lower corners on the drawing"},
+    "hollow_r": {"v": 2.0, "c": "drw", "src": "Q7", "tol": 0.3, "how": "F65: hollow corners where bar and tab meet"}
+   },
+   "profile": {
+    "what": "black tab that runs on from the lower edge of the window; height 0 is 1.6 mm below the face of the plate",
+    "c": "drw",
+    "src": "Q7",
+    "tol": 0.3,
+    "solids": [{"box": [31.1, 3.4, 1.0], "at": [0, -0.15, 0], "colour": "#0c0d0f"}]
+   },
+   "look": {"type": "display", "style": "gloss window", "color": "#0c0d0f"},
+   "material": "clear acrylic with black print",
+   "colour": "#0c0d0f",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "straight on",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    },
+    {
+     "source": "B_FXBANK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektbank_Behringer_DDM4000.jpg",
+     "shows": "whole display",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_WHOLE",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/263fe7f6-1afd-4e92-9538-0818bd41cb69.jpg?v=1780401316",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Make it in one sheet with the window, by the outline opening_outline of lcd_window.", "Round the two inner corners with a radius of 2 mm."],
+   "used_for": ["fx.display_tab"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 20.4, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "widest edge"},
+     "d": {"v": 13.5, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "widest edge"},
+     "h": {
+      "v": 14.6,
+      "c": "photo",
+      "src": "U_BACK",
+      "tol": 0.6,
+      "how": "ridge; outlines at trial heights drawn on solved real photos: real crossfader 15 to 15.5, three maker renders 14 to 14.5"
+     },
+     "color": "#17181a",
+     "line": true,
+     "line_color": "#eceeef"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 18.2, "c": "photo", "src": "U_FL", "tol": 0.5, "how": "narrow top face"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "U_FRONT", "tol": 0.6, "how": "narrow top face"},
+    "underside_above_plate": {"v": 1.6, "c": "est", "src": null, "tol": 0.8, "how": "dark gap under the cap"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "U_FL", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "what": "tall wedge seen from the front and from the end, with a white line over the ridge and down both ends; heights from the plate",
+    "c": "photo",
+    "src": "B_XF1",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[-10.2, 1.6], [10.2, 1.6], [9.4, 14.1], [9.1, 14.6], [-9.1, 14.6], [-9.4, 14.1]],
+      "d": 13.6,
+      "within": {"pts": [[-6.75, 1.6], [6.75, 1.6], [2.7, 14.2], [2.3, 14.6], [-2.3, 14.6], [-2.7, 14.2]], "d": 24, "turn": 90},
+      "colour": "#17181a"
+     },
+     {"pts": [[-10.27, 1.6], [10.27, 1.6], [9.47, 14.14], [9.14, 14.66], [-9.14, 14.66], [-9.47, 14.14]], "d": 1.0, "colour": "#eceeef"},
+     {"box": [1.2, 4.2, 14], "at": [0, 0, -12], "colour": "#7b7d80", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, white line",
+   "detail": ["Two long sloping faces, steep ends and a narrow ridge with a white line.", "The faces are flat, the edges sharp."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "first to last printed mark"}},
+   "mount": "pushed on the flat lever of the fader",
+   "references": [
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "channel and crossfader caps close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FL",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/732618d9-100c-48ef-9161-3f81d23909a0.jpg?v=1780401335",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/00faf2db-b981-405b-b90d-cccc21e46825.jpg?v=1780401338",
+     "shows": "from the front",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "U_BACK",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/a42bc490-32e3-4333-beab-7af40f4eaec1.jpg?v=1780401347",
+     "shows": "from behind",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Body shared by the front and the end outline.", "White band 1 mm wide over the ridge and down both end faces.", "Metal lever down into the slot."],
+   "unknown": ["width of the lever under the cap"],
+   "used_for": ["mixer.channel_fader_1", "mixer.channel_fader_2", "mixer.channel_fader_3", "mixer.channel_fader_4"]
+  },
+  {
+   "id": "xfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 20.4, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "widest edge"},
+     "d": {"v": 13.5, "c": "photo", "src": "U_FL", "tol": 0.4, "how": "widest edge"},
+     "h": {
+      "v": 14.6,
+      "c": "photo",
+      "src": "U_BACK",
+      "tol": 0.6,
+      "how": "ridge; outlines at trial heights drawn on solved real photos: real crossfader 15 to 15.5, three maker renders 14 to 14.5"
+     },
+     "color": "#17181a",
+     "line": true,
+     "line_color": "#eceeef"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 18.2, "c": "photo", "src": "U_FL", "tol": 0.5, "how": "narrow top face"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "U_FRONT", "tol": 0.6, "how": "narrow top face"},
+    "underside_above_plate": {"v": 1.6, "c": "est", "src": null, "tol": 0.8, "how": "dark gap under the cap"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "U_FL", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "what": "tall wedge seen from the front and from the end, with a white line over the ridge and down both ends; heights from the plate",
+    "c": "photo",
+    "src": "B_XF1",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [[-10.2, 1.6], [10.2, 1.6], [9.4, 14.1], [9.1, 14.6], [-9.1, 14.6], [-9.4, 14.1]],
+      "d": 13.6,
+      "within": {"pts": [[-6.75, 1.6], [6.75, 1.6], [2.7, 14.2], [2.3, 14.6], [-2.3, 14.6], [-2.7, 14.2]], "d": 24, "turn": 90},
+      "colour": "#17181a"
+     },
+     {"pts": [[-10.27, 1.6], [10.27, 1.6], [9.47, 14.14], [9.14, 14.66], [-9.14, 14.66], [-9.47, 14.14]], "d": 1.0, "colour": "#eceeef"},
+     {"box": [1.2, 4.2, 14], "at": [0, 0, -12], "colour": "#7b7d80", "metal": true}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black, white line",
+   "detail": ["The same cap as on the channel faders, turned by 90 degrees."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "first to last printed mark"}},
+   "mount": "pushed on the flat lever of the fader",
+   "references": [
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/00faf2db-b981-405b-b90d-cccc21e46825.jpg?v=1780401338",
+     "shows": "from the front",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "U_BACK",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/a42bc490-32e3-4333-beab-7af40f4eaec1.jpg?v=1780401347",
+     "shows": "from behind",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Body shared by the front and the end outline.", "White band 1 mm wide over the ridge and down both end faces.", "Metal lever down into the slot."],
+   "unknown": ["width of the lever under the cap"],
+   "same_as": "fader_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "curve_window",
+   "name": "Window of a CURVE switch",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "window"},
+    "d": {"v": 11.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "window"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 1, "how": "black ground just below the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "window"},
+    "opening_d": {"v": 11.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "window"},
+    "opening_corner_r": {"v": 0.3, "c": "photo", "src": "B_XF2", "tol": 0.2, "how": "corners"}
+   },
+   "profile": {
+    "what": "black ground under the window; height 0 is the face of the plate",
+    "c": "est",
+    "src": null,
+    "tol": 1,
+    "solids": [{"box": [7.0, 13.6, 0.5], "at": [0, 0, -3.1], "colour": "#0c0c0d"}]
+   },
+   "look": {"type": "label"},
+   "material": "opening in the plate, black below",
+   "colour": "#0c0c0d",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Rectangular window.", "Black ground 2.6 mm below."],
+   "unknown": ["the switch below the window"],
+   "used_for": ["mixer.fader_curve_1_window", "mixer.fader_curve_2_window", "mixer.fader_curve_3_window", "mixer.fader_curve_4_window"]
+  },
+  {
+   "id": "curve_slider",
+   "name": "Slider of a CURVE switch",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "w": {"v": 4.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "across"},
+    "d": {"v": 5.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "along its travel"},
+    "h": {"v": 1.3, "c": "photo", "src": "TOPFRONT", "tol": 0.7, "how": "top of the slider; its place along the window is not certain"}
+   },
+   "dims": {
+    "rib_count": {"v": 6.0, "c": "photo", "src": "TOP", "tol": 1, "how": "ridges counted"},
+    "rib_pitch": {"v": 0.95, "c": "photo", "src": "TOP", "tol": 0.12, "how": "ridge to ridge"}
+   },
+   "profile": {
+    "what": "block with ridges across its travel; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "B_XF2",
+    "tol": 0.5,
+    "solids": [
+     {"box": [4.6, 5.9, 3.3], "r": 0.2, "at": [0, 0, -2.6], "colour": "#121315"},
+     {"box": [4.5, 0.5, 0.7], "bevel": 0.15, "at": [0, -2.38, 0.65], "colour": "#191a1d"},
+     {"box": [4.5, 0.5, 0.7], "bevel": 0.15, "at": [0, -1.42, 0.65], "colour": "#191a1d"},
+     {"box": [4.5, 0.5, 0.7], "bevel": 0.15, "at": [0, -0.47, 0.65], "colour": "#191a1d"},
+     {"box": [4.5, 0.5, 0.7], "bevel": 0.15, "at": [0, 0.47, 0.65], "colour": "#191a1d"},
+     {"box": [4.5, 0.5, 0.7], "bevel": 0.15, "at": [0, 1.42, 0.65], "colour": "#191a1d"},
+     {"box": [4.5, 0.5, 0.7], "bevel": 0.15, "at": [0, 2.38, 0.65], "colour": "#191a1d"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#121315"},
+   "material": "plastic",
+   "colour": "#121315",
+   "finish": "satin black",
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 5.6, "c": "photo", "src": "TOP", "tol": 0.5, "how": "window less slider"}},
+   "references": [
+    {
+     "source": "B_XF2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion2_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_FXKNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Effektregler_Behringer_DDM4000.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn-media.empowertribe.com/802bfcd22760400a995045472d14886c/Image_BE_0701-AAK_DDM4000_Top_XL.png",
+     "shows": "from above",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Block in the window.", "Six ridges on top."],
+   "standard_part": "slide_switch_small",
+   "used_for": ["mixer.fader_curve_1_slider", "mixer.fader_curve_2_slider", "mixer.fader_curve_3_slider", "mixer.fader_curve_4_slider"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "U_RR", "tol": 0.5, "how": "dark barrel in the hole"},
+    "h": {"v": 1.3, "c": "photo", "src": "U_FRONT", "tol": 0.5, "how": "rim of the bright ring; outlines at trial heights drawn on solved real photos: between 1 and 2"}
+   },
+   "dims": {
+    "opening_dia": {"v": 12.0, "c": "photo", "src": "U_RR", "tol": 0.4, "how": "hole in the plate"},
+    "ring_dia": {"v": 8.6, "c": "photo", "src": "U_RR", "tol": 0.2, "how": "bright ring, outside; two photos"},
+    "hole_dia": {"v": 6.6, "c": "photo", "src": "U_RR", "tol": 0.2, "how": "hole"}
+   },
+   "profile": {
+    "what": "dark barrel with a bright metal ring that stands out of the hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "U_RR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[3.6, -9], [5.2, -9], [5.2, -0.4], [5.0, -0.2], [3.6, -0.2], [3.6, -9]], "colour": "#1c1d1f"},
+     {"rz": [[3.3, -9.0], [4.3, -9.0], [4.3, 1.05], [4.05, 1.3], [3.5, 1.3], [3.3, 1.05], [3.3, -9.0]], "colour": "#d2cfc6", "metal": true},
+     {"cyl": [8.0, 0.4], "at": [0, 0, -9.4], "colour": "#08080a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 metal ring"},
+   "material": "plastic barrel, nickel plated ring",
+   "colour": "#1c1d1f",
+   "finish": "satin black, polished ring",
+   "detail": ["No nut: the ring stands loose in a wider hole of the plate.", "It leans a little on the used unit."],
+   "references": [
+    {
+     "source": "U_RR",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/087366dc-6968-41d0-87bd-575d83185169.jpg?v=1780401319",
+     "shows": "close up from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "U_FR",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2adb3b92-3b19-4383-b3a4-60a9bd60ea27.jpg?v=1780401333",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_BACK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Backpanel_Behringer_DDM4000.jpg",
+     "shows": "from behind, the ring stands out",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    }
+   ],
+   "build": ["Dark barrel.", "Bright ring 8.6 / 6.6 mm.", "Black inside."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "jack_6_35_pcb",
+   "used_for": ["phones.jack"]
+  },
+  {
+   "id": "inner_board",
+   "name": "Dark ground below the plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 306.0, "c": "est", "src": null, "tol": 4, "how": "fills the case"},
+    "d": {"v": 366.5, "c": "est", "src": null, "tol": 4, "how": "fills the case"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "usual board thickness"}
+   },
+   "profile": {
+    "what": "plain sheet that closes the view through the openings",
+    "c": "est",
+    "src": null,
+    "tol": 5,
+    "solids": [{"box": [306, 366.5, 1.6], "r": 0.5, "colour": "#0a0b0a"}]
+   },
+   "look": {"type": "label"},
+   "material": "stands for the circuit boards",
+   "colour": "#0a0b0a",
+   "finish": "matt",
+   "detail": ["Stands for the boards of the unit: no picture of an open unit was found. Only its darkness is seen through slots and holes."],
+   "references": [
+    {
+     "source": "B_XF1",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Crossfadersektion1_Behringer_DDM4000.jpg",
+     "shows": "black behind the fader slots",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_FL",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/732618d9-100c-48ef-9161-3f81d23909a0.jpg?v=1780401335",
+     "shows": "black behind the crossfader slot",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Dark sheet 18 mm below the plate."],
+   "unknown": ["the boards themselves: no open unit was found"],
+   "used_for": ["case.inner_board"]
+  },
+  {
+   "id": "rca_white",
+   "name": "Phono socket, white (left)",
+   "kind": "socket",
+   "count": 11,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "M6", "tol": 0.3, "how": "black foot"},
+    "protrude": {"v": 6.6, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "front of the metal ring; outlines at trial heights drawn on solved real photos: 6.4 and 6.8"}
+   },
+   "dims": {
+    "foot_protrude": {"v": 0.9, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "foot step of the black sleeve; outlines at trial heights drawn on solved real photos: at 1"},
+    "ring_dia": {"v": 7.9, "c": "photo", "src": "U_BACK", "tol": 0.3, "how": "metal ring at the front"},
+    "sleeve_dia_bottom": {"v": 9.1, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "black sleeve above its foot"},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "U_BACK", "tol": 0.3, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "photo", "src": "B_MIC", "tol": 0.3, "how": "middle hole"}
+   },
+   "profile": {
+    "what": "black tapered sleeve on a stepped foot, a narrow metal ring at the front, coloured insert; height 0 is the wall",
+    "c": "photo",
+    "src": "U_BACK",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 6.3], [2.8, 6.45], [1.75, 6.1], [1.6, 5.8], [1.6, 2], [0, 2]], "colour": "#e8e8e4"},
+     {"rz": [[3.05, -1], [3.7, -1], [3.7, 5.85], [3.95, 5.95], [3.95, 6.3], [3.7, 6.6], [3.25, 6.6], [3.05, 6.4], [3.05, -1]], "colour": "#c9c9c6", "metal": true},
+     {
+      "rz": [[3.72, -1], [5.05, -1], [5.05, 0.8], [4.95, 0.9], [4.75, 0.9], [4.75, 1.4], [4.55, 1.45], [4.1, 5.8], [4.0, 5.92], [3.72, 5.92], [3.72, -1]],
+      "colour": "#141517"
+     }
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "black plastic sleeve, nickel plated ring, plastic insert",
+   "colour": "#c9c9c6",
+   "finish": "polished metal, black parts satin",
+   "detail": ["Seen from the side the socket is black: only the narrow ring at the front is metal.", "White on top (left), red below (right)."],
+   "references": [
+    {
+     "source": "U_BACK4",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/fe4153ef-2bbe-4813-b8fc-1c3b6cab495e.jpg?v=1780401349",
+     "shows": "sleeve and ring close up",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "U_BACK2",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2f0be84a-6bae-45b5-8046-d9b8272788aa.jpg?v=1780401352",
+     "shows": "from above and behind",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": [
+    "Black sleeve with two steps at the wall, a little narrower toward the front.",
+    "Metal ring 7.9 mm that stands 0.7 mm out of the sleeve.",
+    "Coloured insert, hollow toward its 3.2 mm hole."
+   ],
+   "standard_part": "rca_jack_pcb",
+   "used_for": [
+    "io.ch4_line_l",
+    "io.ch4_phono_l",
+    "io.ch3_line_l",
+    "io.ch3_phono_l",
+    "io.ch2_line_l",
+    "io.ch2_phono_l",
+    "io.ch1_line_l",
+    "io.ch1_phono_l",
+    "io.main_a_l",
+    "io.main_b_l",
+    "io.tape_l"
+   ]
+  },
+  {
+   "id": "rca_red",
+   "name": "Phono socket, red (right)",
+   "kind": "socket",
+   "count": 11,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "M6", "tol": 0.3, "how": "black foot"},
+    "protrude": {"v": 6.6, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "front of the metal ring; outlines at trial heights drawn on solved real photos: 6.4 and 6.8"}
+   },
+   "dims": {
+    "foot_protrude": {"v": 0.9, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "foot step of the black sleeve; outlines at trial heights drawn on solved real photos: at 1"},
+    "ring_dia": {"v": 7.9, "c": "photo", "src": "U_BACK", "tol": 0.3, "how": "metal ring at the front"},
+    "sleeve_dia_bottom": {"v": 9.1, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "black sleeve above its foot"},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "U_BACK", "tol": 0.3, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "photo", "src": "B_MIC", "tol": 0.3, "how": "middle hole"}
+   },
+   "profile": {
+    "what": "black tapered sleeve on a stepped foot, a narrow metal ring at the front, coloured insert; height 0 is the wall",
+    "c": "photo",
+    "src": "U_BACK",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 6.3], [2.8, 6.45], [1.75, 6.1], [1.6, 5.8], [1.6, 2], [0, 2]], "colour": "#c4202a"},
+     {"rz": [[3.05, -1], [3.7, -1], [3.7, 5.85], [3.95, 5.95], [3.95, 6.3], [3.7, 6.6], [3.25, 6.6], [3.05, 6.4], [3.05, -1]], "colour": "#c9c9c6", "metal": true},
+     {
+      "rz": [[3.72, -1], [5.05, -1], [5.05, 0.8], [4.95, 0.9], [4.75, 0.9], [4.75, 1.4], [4.55, 1.45], [4.1, 5.8], [4.0, 5.92], [3.72, 5.92], [3.72, -1]],
+      "colour": "#141517"
+     }
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "black plastic sleeve, nickel plated ring, plastic insert",
+   "colour": "#c9c9c6",
+   "finish": "polished metal, black parts satin",
+   "detail": ["The same socket with a red insert."],
+   "references": [
+    {
+     "source": "U_BACK4",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/fe4153ef-2bbe-4813-b8fc-1c3b6cab495e.jpg?v=1780401349",
+     "shows": "sleeve and ring close up",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "U_BACK2",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2f0be84a-6bae-45b5-8046-d9b8272788aa.jpg?v=1780401352",
+     "shows": "from above and behind",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": [
+    "Black sleeve with two steps at the wall, a little narrower toward the front.",
+    "Metal ring 7.9 mm that stands 0.7 mm out of the sleeve.",
+    "Coloured insert, hollow toward its 3.2 mm hole."
+   ],
+   "standard_part": "rca_jack_pcb",
+   "same_as": "rca_white",
+   "used_for": [
+    "io.ch4_line_r",
+    "io.ch4_phono_r",
+    "io.ch3_line_r",
+    "io.ch3_phono_r",
+    "io.ch2_line_r",
+    "io.ch2_phono_r",
+    "io.ch1_line_r",
+    "io.ch1_phono_r",
+    "io.main_a_r",
+    "io.main_b_r",
+    "io.tape_r"
+   ]
+  },
+  {
+   "id": "rca_gold",
+   "name": "S/PDIF phono socket, gold",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "M6", "tol": 0.3, "how": "black foot"},
+    "protrude": {"v": 6.6, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "front of the metal ring; outlines at trial heights drawn on solved real photos: 6.4 and 6.8"}
+   },
+   "dims": {
+    "foot_protrude": {"v": 0.9, "c": "photo", "src": "U_BACK", "tol": 0.5, "how": "foot step of the black sleeve; outlines at trial heights drawn on solved real photos: at 1"},
+    "ring_dia": {"v": 8.3, "c": "photo", "src": "U_BACK", "tol": 0.3, "how": "metal ring at the front"},
+    "sleeve_dia_bottom": {"v": 8.7, "c": "photo", "src": "U_BACK", "tol": 0.4, "how": "gold barrel at the wall"},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "U_BACK", "tol": 0.3, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "photo", "src": "B_MIC", "tol": 0.3, "how": "middle hole"}
+   },
+   "profile": {
+    "what": "gold barrel in a low black foot, black insert; height 0 is the wall",
+    "c": "photo",
+    "src": "U_BACK",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 6.3], [2.8, 6.45], [1.75, 6.1], [1.6, 5.8], [1.6, 2], [0, 2]], "colour": "#18191b"},
+     {"rz": [[3.05, -1], [4.35, -1], [4.15, 6.1], [4.05, 6.45], [3.8, 6.6], [3.25, 6.6], [3.05, 6.4], [3.05, -1]], "colour": "#c9a24e", "metal": true},
+     {"rz": [[4.4, -1], [5.05, -1], [5.05, 0.25], [4.9, 0.4], [4.4, 0.4], [4.4, -1]], "colour": "#141517"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_gold"},
+   "material": "gold plated metal, black insert and foot",
+   "colour": "#c9a24e",
+   "finish": "polished metal, black parts satin",
+   "detail": ["Gold plated barrel with a black insert."],
+   "references": [
+    {
+     "source": "U_BACK4",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/fe4153ef-2bbe-4813-b8fc-1c3b6cab495e.jpg?v=1780401349",
+     "shows": "sleeve and ring close up",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "U_BACK2",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2f0be84a-6bae-45b5-8046-d9b8272788aa.jpg?v=1780401352",
+     "shows": "from above and behind",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    }
+   ],
+   "build": ["Gold barrel, a little narrower toward the front.", "Black insert with a hole."],
+   "standard_part": "rca_jack_pcb",
+   "used_for": ["io.spdif_out"]
+  },
+  {
+   "id": "ground_nut",
+   "name": "Ground nut for a turntable",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.1, "c": "drw", "src": "M6", "tol": 0.2, "how": "nut"},
+    "protrude": {"v": 7.7, "c": "photo", "src": "U_BACK2", "tol": 0.4, "how": "face of the nut on two real photos"}
+   },
+   "dims": {
+    "rib_count": {"v": 24.0, "c": "est", "src": null, "tol": 4, "how": "fine ribs, about as many as on the DJX900USB of the same maker, where 24 were counted"},
+    "root_dia": {"v": 7.45, "c": "est", "src": null, "tol": 0.2, "how": "as on the DJX900USB"}
+   },
+   "profile": {
+    "what": "nut with triangular ribs over its whole length; height 0 is the wall",
+    "c": "photo",
+    "src": "U_BACK2",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [4.05, 0.0], [3.688, 0.486], [3.912, 1.048], [3.437, 1.424], [3.507, 2.025], [2.951, 2.265], [2.864, 2.864], [2.265, 2.951], [2.025, 3.507], [1.424, 3.437],
+       [1.048, 3.912], [0.486, 3.688], [0.0, 4.05], [-0.486, 3.688], [-1.048, 3.912], [-1.424, 3.437], [-2.025, 3.507], [-2.265, 2.951], [-2.864, 2.864], [-2.951, 2.265],
+       [-3.507, 2.025], [-3.437, 1.424], [-3.912, 1.048], [-3.688, 0.486], [-4.05, 0.0], [-3.688, -0.486], [-3.912, -1.048], [-3.437, -1.424], [-3.507, -2.025],
+       [-2.951, -2.265], [-2.864, -2.864], [-2.265, -2.951], [-2.025, -3.507], [-1.424, -3.437], [-1.048, -3.912], [-0.486, -3.688], [-0.0, -4.05], [0.486, -3.688],
+       [1.048, -3.912], [1.424, -3.437], [2.025, -3.507], [2.265, -2.951], [2.864, -2.864], [2.951, -2.265], [3.507, -2.025], [3.437, -1.424], [3.912, -1.048],
+       [3.688, -0.486]
+      ],
+      "h": 7.3,
+      "colour": "#c79a4b",
+      "metal": true
+     },
+     {"rz": [[0, 7.25], [3.72, 7.25], [3.6, 7.55], [3.4, 7.7], [0, 7.7]], "colour": "#c79a4b", "metal": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "knurled brass"},
+   "material": "brass",
+   "colour": "#c79a4b",
+   "finish": "bare brass, fine turning marks on the face",
+   "motion": {"kind": "rotate", "axis": "out of the wall", "note": "unscrews to clamp the earth wire"},
+   "references": [
+    {
+     "source": "U_BACK2",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2f0be84a-6bae-45b5-8046-d9b8272788aa.jpg?v=1780401352",
+     "shows": "two nuts from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "U_BACK3",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/6aca5bc2-6ddf-4e8f-8d99-7cddec86f7c9.jpg?v=1780401355",
+     "shows": "one close up",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_BACK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Backpanel_Behringer_DDM4000.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Star outline with 24 ribs.", "Slightly smaller flat face."],
+   "unknown": ["thread"],
+   "standard_part": "ground_terminal_knurled_din464_m4",
+   "used_for": ["io.ground_4", "io.ground_2"]
+  },
+  {
+   "id": "push_key",
+   "name": "PHONO/LINE key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 8.8, "c": "drw", "src": "M6", "tol": 0.2, "how": "key"},
+    "hgt": {"v": 4.9, "c": "drw", "src": "M6", "tol": 0.2, "how": "height on the wall"},
+    "protrude": {"v": 4.9, "c": "photo", "src": "U_BACK", "tol": 0.6, "how": "face of the key of input 3 standing out"}
+   },
+   "dims": {
+    "hole_w": {"v": 9.6, "c": "photo", "src": "K_REAR", "tol": 0.4, "how": "hole in the wall"},
+    "hole_h": {"v": 5.7, "c": "photo", "src": "K_REAR", "tol": 0.4, "how": "hole in the wall"},
+    "mark_w": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "raised triangle"},
+    "mark_h": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "raised triangle"}
+   },
+   "profile": {
+    "what": "plain block with a raised triangle; height 0 is the wall when the key stands out",
+    "c": "photo",
+    "src": "U_BACK3",
+    "tol": 0.4,
+    "solids": [
+     {"box": [8.8, 4.9, 10.9], "r": 0.25, "bevel": 0.2, "at": [0, 0, -6]},
+     {"xy": [[0, -1.6], [1.85, 1.5], [-1.85, 1.5]], "h": 0.12, "at": [0, 0, 4.88], "colour": "#1d1f22"}
+    ]
+   },
+   "look": {"type": "button", "style": "push latch", "d": 4.9, "cap_color": "#141517"},
+   "material": "plastic",
+   "colour": "#141517",
+   "finish": "satin black",
+   "detail": ["The face carries a triangle in relief that points up.", "Out = PHONO, in = LINE, as the arrows beside it say. All four stand out on the photos."],
+   "motion": {"kind": "press and latch", "axis": "out of the wall", "travel_mm": {"v": 1.8, "c": "est", "src": null, "tol": 0.6, "how": "as on the DJX900USB of the same maker"}},
+   "references": [
+    {
+     "source": "U_BACK3",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/6aca5bc2-6ddf-4e8f-8d99-7cddec86f7c9.jpg?v=1780401355",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Block 8.8 x 4.9 mm in a slightly larger hole.", "Triangle on the face."],
+   "used_for": ["io.phono_line_4", "io.phono_line_3", "io.phono_line_2", "io.phono_line_1"]
+  },
+  {
+   "id": "knob_level",
+   "name": "MIC 2 LEVEL knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.6, "c": "drw", "src": "M6", "tol": 0.3, "how": "knob"},
+    "protrude": {"v": 9.6, "c": "photo", "src": "U_BACK4", "tol": 0.6, "how": "flat top; outlines at trial heights drawn on solved real photos: between 8 and 10"}
+   },
+   "dims": {
+    "top_dia": {"v": 8.6, "c": "photo", "src": "B_MIC", "tol": 0.5, "how": "flat top"},
+    "groove_count": {"v": 18.0, "c": "photo", "src": "B_MIC", "tol": 3, "how": "grooves on the near half counted"},
+    "pointer_l": {"v": 4.0, "c": "photo", "src": "B_MIC", "tol": 0.6, "how": "fine sunk line on the top"}
+   },
+   "profile": {
+    "what": "fluted knob with a flat top and a sunk line; height 0 is the wall",
+    "c": "photo",
+    "src": "B_MIC",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0.5], [5.2, 0.5], [5.3, 0.7], [5.0, 8.0], [4.6, 9.1], [4.3, 9.6], [0, 9.6]], "colour": "#17181a"},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [0.0, -5.25, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [1.796, -4.933, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [3.375, -4.022, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [4.547, -2.625, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [5.17, -0.912, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [5.17, 0.912, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [4.547, 2.625, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [3.375, 4.022, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [1.796, 4.933, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [0.0, 5.25, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-1.796, 4.933, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-3.375, 4.022, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-4.547, 2.625, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-5.17, 0.912, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-5.17, -0.912, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-4.547, -2.625, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-3.375, -4.022, 2.0], "cut": true},
+     {"rz": [[0, 0], [0.15, 0.03], [0.28, 0.12], [0.37, 0.25], [0.4, 0.4], [0.4, 14], [0, 14]], "at": [-1.796, -4.933, 2.0], "cut": true},
+     {"box": [0.45, 4.2, 1.0], "at": [0, -2.4, 9.35], "cut": true},
+     {"cyl": [6, 6], "at": [0, 0, -4]}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#17181a", "body_color": "#17181a", "ribs": 18},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "out of the wall", "range_deg": {"v": 300.0, "c": "photo", "src": "REAR", "tol": 10, "how": "printed end marks"}},
+   "references": [
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_BACK4",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/fe4153ef-2bbe-4813-b8fc-1c3b6cab495e.jpg?v=1780401349",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Turn the body.", "Cut fine grooves round it.", "Sink the pointer line."],
+   "unknown": ["shaft"],
+   "used_for": ["mic.level_2"]
+  },
+  {
+   "id": "midi_socket",
+   "name": "MIDI socket, 5-pin DIN, sunk behind a round hole",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 17.5, "c": "drw", "src": "M6", "tol": 0.3, "how": "metal shell; its edge lies behind the hole of the wall"},
+    "protrude": {"v": 0.0, "c": "photo", "src": "U_BACK2", "tol": 0.3, "how": "nothing stands out: shell and insert lie behind the wall"}
+   },
+   "dims": {
+    "opening_dia": {"v": 16.8, "c": "photo", "src": "K_REAR", "tol": 0.3, "how": "round hole in the wall, on two real photos laid flat"},
+    "shell_inner_dia": {"v": 13.8, "c": "photo", "src": "B_BACK", "tol": 0.3, "how": "front edge of the opening in the metal shell"},
+    "shell_flat": {"v": 7.1, "c": "photo", "src": "B_BACK", "tol": 0.4, "how": "straight lower edge of the shell below the centre of the hole"},
+    "shell_below_wall": {"v": 1.9, "c": "photo", "src": "U_BACK2", "tol": 0.6, "how": "shift between two real photos taken from different heights"},
+    "insert_dia": {"v": 11.8, "c": "photo", "src": "B_BACK", "tol": 0.3, "how": "round insert"},
+    "insert_below_wall": {"v": 2.6, "c": "photo", "src": "U_BACK2", "tol": 0.6, "how": "shift between two real photos taken from different heights"},
+    "insert_up": {"v": 0.8, "c": "photo", "src": "B_BACK", "tol": 0.3, "how": "insert and shell sit this much above the centre of the hole"},
+    "pin_circle_dia": {"v": 6.9, "c": "photo", "src": "B_BACK", "tol": 0.3, "how": "five holes"},
+    "key_w": {"v": 2.4, "c": "photo", "src": "B_BACK", "tol": 0.3, "how": "notch on top"},
+    "key_h": {"v": 1.7, "c": "photo", "src": "B_BACK", "tol": 0.3, "how": "notch on top"},
+    "slot_l": {"v": 3.4, "c": "photo", "src": "B_BACK", "tol": 0.4, "how": "slot through each hole, end to end"}
+   },
+   "profile": {
+    "what": "sunk metal shell with a straight lower edge, gap and round insert with five holes; height 0 is the wall, all of it lies below",
+    "c": "photo",
+    "src": "B_BACK",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [-3.87, 7.9], [-4.89, 7.31], [-5.83, 6.59], [-6.66, 5.75], [-7.37, 4.81], [-7.95, 3.78], [-8.38, 2.68], [-8.67, 1.53], [-8.79, 0.36], [-8.76, -0.82], [-8.57, -1.99],
+       [-8.23, -3.12], [-7.74, -4.19], [-7.11, -5.19], [-6.35, -6.09], [-5.48, -6.89], [-4.5, -7.56], [-3.45, -8.1], [-2.34, -8.48], [-1.18, -8.72], [-0.0, -8.8],
+       [1.18, -8.72], [2.34, -8.48], [3.45, -8.1], [4.5, -7.56], [5.48, -6.89], [6.35, -6.09], [7.11, -5.19], [7.74, -4.19], [8.23, -3.12], [8.57, -1.99], [8.76, -0.82],
+       [8.79, 0.36], [8.67, 1.53], [8.38, 2.68], [7.95, 3.78], [7.37, 4.81], [6.66, 5.75], [5.83, 6.59], [4.89, 7.31], [3.87, 7.9]
+      ],
+      "h": 7.1,
+      "at": [0, -0.8, -9],
+      "colour": "#c4c4c2",
+      "metal": true
+     },
+     {"cyl": [13.8, 9], "at": [0, -0.8, -8.6], "cut": true},
+     {"cyl": [17, 0.5], "at": [0, 0, -9.6], "colour": "#08080a"},
+     {"cyl": [11.8, 6.4], "at": [0, -0.8, -9], "colour": "#17181a"},
+     {"box": [2.4, 2.4, 6], "at": [0, -6.2, -5.0], "cut": true},
+     {"cyl": [1.6, 6], "at": [3.45, -0.8, -6.2], "cut": true},
+     {"cyl": [1.6, 6], "at": [2.44, 1.64, -6.2], "cut": true},
+     {"cyl": [1.6, 6], "at": [0.0, 2.65, -6.2], "cut": true},
+     {"cyl": [1.6, 6], "at": [-2.44, 1.64, -6.2], "cut": true},
+     {"cyl": [1.6, 6], "at": [-3.45, -0.8, -6.2], "cut": true},
+     {"box": [0.6, 3.4, 6], "at": [3.45, -0.8, -6.2], "turn": -40, "cut": true},
+     {"box": [0.6, 3.4, 6], "at": [2.44, 1.64, -6.2], "turn": -40, "cut": true},
+     {"box": [0.6, 3.4, 6], "at": [0.0, 2.65, -6.2], "turn": 0, "cut": true},
+     {"box": [0.6, 3.4, 6], "at": [-2.44, 1.64, -6.2], "turn": 40, "cut": true},
+     {"box": [0.6, 3.4, 6], "at": [-3.45, -0.8, -6.2], "turn": 40, "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "din_5"},
+   "material": "nickel plated steel, black plastic",
+   "colour": "#17181a",
+   "finish": "bright shell, satin insert",
+   "detail": [
+    "The wall has a plain round hole; shell and insert sit behind it, nothing stands out.",
+    "The shell is cut straight along the bottom: a dark gap shows below it, with the edge of the circuit board far behind.",
+    "Notch on top, five holes on a half circle below.",
+    "Each hole is round with a thin slot through it; the slots of the four outer holes lean about 40 degrees.",
+    "The maker render shows a full ring in front of the wall; four real photos show the sunk shell, and they were followed."
+   ],
+   "references": [
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "three close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "B_BACK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Backpanel_Behringer_DDM4000.jpg",
+     "shows": "nearly straight, sharp",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_BACK2",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/2f0be84a-6bae-45b5-8046-d9b8272788aa.jpg?v=1780401352",
+     "shows": "from above, board visible in the gap",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Round hole in the wall.", "Bright shell behind it with a straight lower edge.", "Black insert with a notch and five slotted holes."],
+   "standard_part": "din_5_midi",
+   "used_for": ["io.midi_out", "io.midi_thru", "io.midi_in"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "Microphone socket, XLR female",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 23.3, "c": "drw", "src": "M6", "tol": 0.3, "how": "ring"},
+    "protrude": {"v": 2.0, "c": "photo", "src": "U_BACK4", "tol": 0.6, "how": "crest of the ring; outlines at trial heights drawn on solved real photos: at 2"}
+   },
+   "dims": {
+    "ring_inner_dia": {"v": 19.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "inner edge of the ring"},
+    "insert_dia": {"v": 15.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "round insert"},
+    "pin_hole_dia": {"v": 2.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "three holes"},
+    "pin_spread": {"v": 8.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "left to right hole"},
+    "pin_row": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "third hole below the others"},
+    "gap_depth": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "XLR contacts need 12 mm; the ground stays black"}
+   },
+   "profile": {
+    "what": "raised ring, deep gap and round insert with three holes; height 0 is the wall",
+    "c": "photo",
+    "src": "B_MIC",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[9.8, -12], [10.6, -12], [10.6, 0], [11.65, 0], [11.65, 1.5], [11.3, 2.0], [10.3, 2.0], [9.9, 1.6], [9.8, 1.2], [9.8, -12]], "colour": "#17181a"},
+     {"rz": [[0, -12], [7.6, -12], [7.6, 1.1], [7.35, 1.4], [0, 1.4]], "colour": "#1a1b1d"},
+     {"box": [1.4, 1.6, 12], "r": 0.5, "at": [-4.9, -6.2, -12.1], "turn": -40, "colour": "#1a1b1d"},
+     {"cyl": [2.6, 11], "at": [-4.05, 0, -8], "cut": true},
+     {"cyl": [2.6, 11], "at": [4.05, 0, -8], "cut": true},
+     {"cyl": [2.6, 11], "at": [0, 4.0, -8], "cut": true},
+     {"cyl": [21, 0.5], "at": [0, 0, -12.3], "colour": "#070708"},
+     {"box": [4.4, 1.2, 6], "at": [0, -8.9, -6.4], "colour": "#26282b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "black plastic",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "detail": ["A relief of the socket maker lies between the two upper holes: leave it blank.", "Small key bump at the upper left of the insert, latch at the top of the gap."],
+   "mount": "two black pan head screws, 19 x 24 mm pattern",
+   "references": [
+    {
+     "source": "B_MIC",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Mikrofon-in_Behringer_DDM4000.jpg",
+     "shows": "both close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_BACK4",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/fe4153ef-2bbe-4813-b8fc-1c3b6cab495e.jpg?v=1780401349",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Ring round a deep gap.", "Insert 15.2 mm with three holes.", "Latch at the top."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "xlr_female_d",
+   "used_for": ["io.mic_2", "io.mic_1"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "Output socket, XLR male",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 22.7, "c": "drw", "src": "M6", "tol": 0.3, "how": "ring"},
+    "protrude": {"v": 1.5, "c": "photo", "src": "U_BACK", "tol": 0.7, "how": "crest of the ring; outlines at trial heights drawn on solved real photos: between 1 and 2"}
+   },
+   "dims": {
+    "opening_inner_dia": {"v": 18.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "hollow"},
+    "pin_dia": {"v": 2.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "gold pins"},
+    "pin_spread": {"v": 7.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "left to right pin"},
+    "pin_row": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "third pin below the others"},
+    "hollow_depth": {"v": 14.0, "c": "est", "src": null, "tol": 3, "how": "usual depth of an XLR hollow"}
+   },
+   "profile": {
+    "what": "raised ring round a hollow with three gold pins; height 0 is the wall",
+    "c": "photo",
+    "src": "B_BACK",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[9.4, -14], [10.6, -14], [10.6, 0], [11.35, 0], [11.35, 1.0], [11.0, 1.5], [9.8, 1.5], [9.4, 1.0], [9.4, -14]], "colour": "#17181a"},
+     {"cyl": [21, 0.6], "at": [0, 0, -14.4], "colour": "#08080a"},
+     {"box": [7.0, 0.5, 9], "at": [0, -9.05, -7.9], "colour": "#c9cbcc", "metal": true},
+     {"rz": [[0, 0], [1.15, 0], [1.15, 10.6], [0.7, 11.6], [0, 11.8]], "at": [-3.95, 0, -13.8], "colour": "#d9b45a", "metal": true},
+     {"rz": [[0, 0], [1.15, 0], [1.15, 10.6], [0.7, 11.6], [0, 11.8]], "at": [3.95, 0, -13.8], "colour": "#d9b45a", "metal": true},
+     {"rz": [[0, 0], [1.15, 0], [1.15, 10.6], [0.7, 11.6], [0, 11.8]], "at": [0, 4.0, -13.8], "colour": "#d9b45a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold plated pins, bright latch strip",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "detail": ["A bright metal strip lies at the top of the hollow.", "Three gold pins, the third one below the two others."],
+   "mount": "two black pan head screws, 19 x 24 mm pattern",
+   "references": [
+    {
+     "source": "B_BACK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Backpanel_Behringer_DDM4000.jpg",
+     "shows": "three close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "U_BACK3",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/6aca5bc2-6ddf-4e8f-8d99-7cddec86f7c9.jpg?v=1780401355",
+     "shows": "from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Ring round a hollow.", "Three gold pins and the bright strip."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "xlr_male_d",
+   "used_for": ["io.out_a_left", "io.out_a_right", "io.out_a_sub"]
+  },
+  {
+   "id": "mains_inlet",
+   "name": "Mains inlet IEC C14 with fuse drawer",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 43.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "flange with its two ears"},
+    "hgt": {"v": 32.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "flange"},
+    "protrude": {"v": 4.5, "c": "photo", "src": "U_BACK3", "tol": 1.2, "how": "raised face; outlines at trial heights drawn on solved real photos: 4 to 5"}
+   },
+   "dims": {
+    "flange_t": {"v": 2.4, "c": "est", "src": null, "tol": 0.8, "how": "step round the face, seen but not measured"},
+    "face_w": {"v": 28.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "raised face"},
+    "hollow_w": {"v": 24.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "hollow for the plug"},
+    "hollow_h": {"v": 16.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "same"},
+    "corner_cut": {"v": 4.5, "c": "photo", "src": "REAR", "tol": 0.5, "how": "two upper corners"},
+    "drawer_w": {"v": 24.2, "c": "photo", "src": "REAR", "tol": 0.5, "how": "fuse drawer"},
+    "screw_spread": {"v": 36.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "screws in the ears"},
+    "pin_spread": {"v": 14.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "outer pins"},
+    "hollow_depth": {"v": 16.0, "c": "est", "src": null, "tol": 1, "how": "IEC 60320 C14"}
+   },
+   "profile": {
+    "what": "flange with two ears, raised face with the hollow of a C14 inlet on top and the fuse drawer below; height 0 is the wall",
+    "c": "photo",
+    "src": "U_BACK3",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [-14.2, -13.6], [-12.0, -16.1], [12.0, -16.1], [14.2, -13.6], [21.3, -2.6], [21.7, 0], [21.3, 2.6], [14.2, 13.6], [12.0, 16.1], [-12.0, 16.1], [-14.2, 13.6],
+       [-21.3, 2.6], [-21.7, 0], [-21.3, -2.6]
+      ],
+      "h": 2.4
+     },
+     {"inset": [[0, 2.3], [0, 4.1], [0.4, 4.5]], "w": 28.4, "d": 32.0, "r": 2.4},
+     {"xy": [[12.1, 2.6], [-12.1, 2.6], [-12.1, -8.9], [-7.6, -13.4], [7.6, -13.4], [12.1, -8.9]], "h": 8.5, "at": [0, 0, -1.0], "cut": true},
+     {
+      "xy": [
+       [13.0, 13.5], [12.966, 13.759], [12.866, 14.0], [12.707, 14.207], [12.5, 14.366], [12.259, 14.466], [12.0, 14.5], [-12.0, 14.5], [-12.259, 14.466], [-12.5, 14.366],
+       [-12.707, 14.207], [-12.866, 14.0], [-12.966, 13.759], [-13.0, 13.5], [-13.0, -13.5], [-12.966, -13.759], [-12.866, -14.0], [-12.707, -14.207], [-12.5, -14.366],
+       [-12.259, -14.466], [-12.0, -14.5], [12.0, -14.5], [12.259, -14.466], [12.5, -14.366], [12.707, -14.207], [12.866, -14.0], [12.966, -13.759], [13.0, -13.5]
+      ],
+      "holes": [[[12.1, 2.6], [-12.1, 2.6], [-12.1, -8.9], [-7.6, -13.4], [7.6, -13.4], [12.1, -8.9]]],
+      "h": 15.4,
+      "at": [0, 0, -15.0]
+     },
+     {"box": [26, 18, 0.5], "at": [0, -5.4, -15.5], "colour": "#0a0a0b"},
+     {"box": [2.0, 4.0, 13.5], "bevel": 0.4, "at": [-7.0, -3.4, -15.0], "colour": "#c4c5c6", "metal": true},
+     {"box": [2.0, 4.0, 13.5], "bevel": 0.4, "at": [7.0, -3.4, -15.0], "colour": "#c4c5c6", "metal": true},
+     {"box": [2.0, 4.0, 13.5], "bevel": 0.4, "at": [0, -7.6, -15.0], "colour": "#c4c5c6", "metal": true},
+     {
+      "xy": [
+       [12.3, 13.5], [12.28, 13.655], [12.22, 13.8], [12.124, 13.924], [12.0, 14.02], [11.855, 14.08], [11.7, 14.1], [-11.7, 14.1], [-11.855, 14.08], [-12.0, 14.02],
+       [-12.124, 13.924], [-12.22, 13.8], [-12.28, 13.655], [-12.3, 13.5], [-12.3, 3.7], [-12.28, 3.545], [-12.22, 3.4], [-12.124, 3.276], [-12.0, 3.18], [-11.855, 3.12],
+       [-11.7, 3.1], [11.7, 3.1], [11.855, 3.12], [12.0, 3.18], [12.124, 3.276], [12.22, 3.4], [12.28, 3.545], [12.3, 3.7]
+      ],
+      "holes": [
+       [
+        [12.05, 13.35], [12.033, 13.479], [11.983, 13.6], [11.904, 13.704], [11.8, 13.783], [11.679, 13.833], [11.55, 13.85], [-11.55, 13.85], [-11.679, 13.833],
+        [-11.8, 13.783], [-11.904, 13.704], [-11.983, 13.6], [-12.033, 13.479], [-12.05, 13.35], [-12.05, 3.85], [-12.033, 3.721], [-11.983, 3.6], [-11.904, 3.496],
+        [-11.8, 3.417], [-11.679, 3.367], [-11.55, 3.35], [11.55, 3.35], [11.679, 3.367], [11.8, 3.417], [11.904, 3.496], [11.983, 3.6], [12.033, 3.721], [12.05, 3.85]
+       ]
+      ],
+      "h": 0.06,
+      "at": [0, 0, 4.48],
+      "colour": "#050506"
+     },
+     {
+      "xy": [
+       [6.9, 9.5], [6.866, 9.759], [6.766, 10.0], [6.607, 10.207], [6.4, 10.366], [6.159, 10.466], [5.9, 10.5], [-5.9, 10.5], [-6.159, 10.466], [-6.4, 10.366],
+       [-6.607, 10.207], [-6.766, 10.0], [-6.866, 9.759], [-6.9, 9.5], [-6.9, 7.3], [-6.866, 7.041], [-6.766, 6.8], [-6.607, 6.593], [-6.4, 6.434], [-6.159, 6.334],
+       [-5.9, 6.3], [5.9, 6.3], [6.159, 6.334], [6.4, 6.434], [6.607, 6.593], [6.766, 6.8], [6.866, 7.041], [6.9, 7.3]
+      ],
+      "holes": [
+       [
+        [6.6, 9.4], [6.573, 9.607], [6.493, 9.8], [6.366, 9.966], [6.2, 10.093], [6.007, 10.173], [5.8, 10.2], [-5.8, 10.2], [-6.007, 10.173], [-6.2, 10.093],
+        [-6.366, 9.966], [-6.493, 9.8], [-6.573, 9.607], [-6.6, 9.4], [-6.6, 7.4], [-6.573, 7.193], [-6.493, 7.0], [-6.366, 6.834], [-6.2, 6.707], [-6.007, 6.627],
+        [-5.8, 6.6], [5.8, 6.6], [6.007, 6.627], [6.2, 6.707], [6.366, 6.834], [6.493, 7.0], [6.573, 7.193], [6.6, 7.4]
+       ]
+      ],
+      "h": 0.12,
+      "at": [0, 0, 4.48]
+     }
+    ]
+   },
+   "look": {"type": "socket", "style": "iec_c14 fuse"},
+   "material": "black plastic, tin plated pins",
+   "colour": "#17181a",
+   "finish": "satin, fine grain",
+   "detail": [
+    "On current units the hollow is on top and the fuse drawer below; the maker's picture and the first units show the same part turned by 180 degrees.",
+    "On the drawer in relief: USE ONLY WITH A 250V FUSE and the sign of a fuse.",
+    "Two black screws hold the ears."
+   ],
+   "references": [
+    {
+     "source": "U_BACK3",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/6aca5bc2-6ddf-4e8f-8d99-7cddec86f7c9.jpg?v=1780401355",
+     "shows": "close up from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "B_BACK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Backpanel_Behringer_DDM4000.jpg",
+     "shows": "first unit, turned round",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-media.empowertribe.com/083004dd1391472eb9802822f3bfeae2/Image_BE_0701-AAK_DDM4000_Rear_XL.png",
+     "shows": "maker picture, turned round",
+     "found_on": "https://www.behringer.com/en/products/0701-AAK"
+    }
+   ],
+   "build": ["Flange with two ears, then the raised face.", "Hollow with two cut corners on top, three pins.", "Fuse drawer below with its joint line and relief."],
+   "unknown": ["maker of the inlet"],
+   "standard_part": "iec_c14_fused",
+   "used_for": ["io.mains"]
+  },
+  {
+   "id": "power_rocker",
+   "name": "Power switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "frame"},
+    "hgt": {"v": 14.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "frame"},
+    "protrude": {"v": 5.5, "c": "photo", "src": "U_BACK3", "tol": 1.2, "how": "high end of the rocker; outlines at trial heights drawn on solved real photos: at about 5"}
+   },
+   "dims": {
+    "frame_t": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "as on the DJX900USB of the same maker"},
+    "window_w": {"v": 16.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "window for the rocker"},
+    "window_h": {"v": 11.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "same"},
+    "mark_h": {"v": 3.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white I"},
+    "mark_w": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "white I"}
+   },
+   "profile": {
+    "what": "frame and a rocker with a ridge; height 0 is the wall",
+    "c": "photo",
+    "src": "U_BACK3",
+    "tol": 0.6,
+    "solids": [
+     {
+      "xy": [
+       [10.5, 6.65], [10.48, 6.805], [10.42, 6.95], [10.324, 7.074], [10.2, 7.17], [10.055, 7.23], [9.9, 7.25], [-9.9, 7.25], [-10.055, 7.23], [-10.2, 7.17],
+       [-10.324, 7.074], [-10.42, 6.95], [-10.48, 6.805], [-10.5, 6.65], [-10.5, -6.65], [-10.48, -6.805], [-10.42, -6.95], [-10.324, -7.074], [-10.2, -7.17],
+       [-10.055, -7.23], [-9.9, -7.25], [9.9, -7.25], [10.055, -7.23], [10.2, -7.17], [10.324, -7.074], [10.42, -6.95], [10.48, -6.805], [10.5, -6.65]
+      ],
+      "holes": [
+       [
+        [8.4, 5.55], [8.39, 5.628], [8.36, 5.7], [8.312, 5.762], [8.25, 5.81], [8.178, 5.84], [8.1, 5.85], [-8.1, 5.85], [-8.178, 5.84], [-8.25, 5.81], [-8.312, 5.762],
+        [-8.36, 5.7], [-8.39, 5.628], [-8.4, 5.55], [-8.4, -5.55], [-8.39, -5.628], [-8.36, -5.7], [-8.312, -5.762], [-8.25, -5.81], [-8.178, -5.84], [-8.1, -5.85],
+        [8.1, -5.85], [8.178, -5.84], [8.25, -5.81], [8.312, -5.762], [8.36, -5.7], [8.39, -5.628], [8.4, -5.55]
+       ]
+      ],
+      "h": 2.0
+     },
+     {"box": [17.2, 12.1, 0.5], "at": [0, 0, -3.4], "colour": "#08080a"},
+     {
+      "pts": [[-8.05, -3], [8.05, -3], [8.05, 2.09], [3.55, 5.39], [3.1, 5.5], [2.6, 5.27], [0.4, 4.13], [-2.0, 3.19], [-4.5, 2.5], [-6.6, 2.16], [-8.05, 2.09]],
+      "d": 11.3,
+      "colour": "#161719"
+     },
+     {"box": [0.8, 3.9, 0.08], "at": [-5.0, 0, 2.43], "colour": "#e8ecee"}
+    ]
+   },
+   "look": {"type": "switch", "style": "rocker", "cap_color": "#141517"},
+   "material": "black plastic",
+   "colour": "#141517",
+   "finish": "frame satin, rocker finely grained",
+   "detail": ["The half with the white I lies on the side of the end wall.", "The other half faces away."],
+   "motion": {"kind": "rocker", "axis": "upright", "positions": 2},
+   "references": [
+    {
+     "source": "U_BACK3",
+     "url": "https://www.audiotrader.co.uk/cdn/shop/files/6aca5bc2-6ddf-4e8f-8d99-7cddec86f7c9.jpg?v=1780401355",
+     "shows": "close up from above",
+     "found_on": "https://www.audiotrader.co.uk/products/behringer-ddm4000-mixer-good"
+    },
+    {
+     "source": "B_BACK",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Backpanel_Behringer_DDM4000.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    },
+    {
+     "source": "K_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d351328a-9e31-4d2f-85f3-e6c046c75211?rule=ecg_mp_eps$_87.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    }
+   ],
+   "build": ["Frame 21 x 14.5 mm, 2 mm high.", "Rocker with a ridge.", "White I."],
+   "unknown": ["mark on the half that faces away"],
+   "standard_part": "rocker_13x19",
+   "used_for": ["io.power"]
+  },
+  {
+   "id": "power_cord",
+   "name": "Mains cord (loose)",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 170.0, "c": "est", "src": null, "tol": 40, "how": "coil as it lies in the carton"},
+    "d": {"v": 120.0, "c": "est", "src": null, "tol": 40, "how": "same"},
+    "h": {"v": 24.0, "c": "est", "src": null, "tol": 6, "how": "thickness of the plug"}
+   },
+   "dims": {"cable_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1, "how": "usual cord with three wires"}},
+   "profile": {
+    "what": "coil of round cable; only for a picture of the whole set",
+    "c": "est",
+    "src": null,
+    "tol": 30,
+    "solids": [
+     {
+      "path": [
+       [70.0, 0.0, 4.0], [65.78, 15.39, 4.4], [53.62, 28.93, 4.8], [35.0, 38.97, 5.2], [12.16, 44.32, 5.6], [-12.16, 44.32, 6.0], [-35.0, 38.97, 6.4], [-53.62, 28.93, 6.8],
+       [-65.78, 15.39, 7.2], [-70.0, 0.0, 7.6], [-65.78, -15.39, 8.0], [-53.62, -28.93, 8.4], [-35.0, -38.97, 8.8], [-12.16, -44.32, 9.2], [12.16, -44.32, 9.6],
+       [35.0, -38.97, 10.0], [53.62, -28.93, 10.4], [65.78, -15.39, 10.8], [70.0, -0.0, 11.2], [65.78, 15.39, 11.6], [53.62, 28.93, 12.0], [35.0, 38.97, 12.4],
+       [12.16, 44.32, 12.8], [-12.16, 44.32, 13.2], [-35.0, 38.97, 13.6], [-53.62, 28.93, 14.0], [-65.78, 15.39, 14.4], [-70.0, 0.0, 14.8], [-65.78, -15.39, 15.2],
+       [-53.62, -28.93, 15.6], [-35.0, -38.97, 16.0], [-12.16, -44.32, 16.4], [12.16, -44.32, 16.8], [35.0, -38.97, 17.2], [53.62, -28.93, 17.6], [65.78, -15.39, 18.0],
+       [70.0, -0.0, 18.4]
+      ],
+      "dia": 7.0,
+      "colour": "#141414"
+     }
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "black PVC",
+   "colour": "#141414",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "K_EARS",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b41c4597-b080-4ab8-9e7b-566fc232f4bc?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cord beside the rack ears",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "B_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2010/09/Lieferumfang_Behringer_DDM4000.jpg",
+     "shows": "everything in the carton",
+     "found_on": "https://www.bonedo.de/artikel/behringer-ddm4000"
+    }
+   ],
+   "build": ["Only needed for a picture of the whole set."],
+   "unknown": ["length"],
+   "used_for": ["box.power_cord"]
+  },
+  {
+   "id": "rack_ear",
+   "name": "Rack ear (loose, in the box)",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 81.0, "c": "est", "src": null, "tol": 8, "how": "read on one angled photo, scaled by the mixer"},
+    "d": {"v": 390.0, "c": "est", "src": null, "tol": 15, "how": "same"},
+    "h": {"v": 30.0, "c": "est", "src": null, "tol": 8, "how": "same"}
+   },
+   "dims": {"sheet": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual steel of a rack ear"}},
+   "profile": {
+    "what": "angle of sheet; only for a picture of the whole set",
+    "c": "est",
+    "src": null,
+    "tol": 10,
+    "solids": [{"box": [81, 390, 2.0], "r": 1.0, "colour": "#17181a"}, {"box": [2.0, 390, 30], "at": [-39.5, 0, 0], "colour": "#17181a"}]
+   },
+   "look": {"type": "label"},
+   "material": "sheet steel, painted black",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "K_EARS",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b41c4597-b080-4ab8-9e7b-566fc232f4bc?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both ears",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2452772332-behringer-ddm4000-digitale-dj-mixer"
+    },
+    {
+     "source": "K_BOTTOM2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2dee682-156b-4a40-9833-f6fdaf7086e7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "ears in their bags beside the mixer",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2472977145-behringer-ddm4000-digitale-4-kanaals-dj-mixer"
+    }
+   ],
+   "build": ["Only needed for a picture of the whole set."],
+   "unknown": ["true size and holes: no straight picture was found"],
+   "used_for": ["box.rack_ear_1", "box.rack_ear_2"]
+  }
+ ]
+}

@@ -1,0 +1,1674 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-mixtrack-pro-ii",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Silver case: walls, shoulder and curved underside in one",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 464.8, "c": "pub", "src": "SPEC", "tol": 1.3, "how": "18.3 inches"},
+    "d": {"v": 263.3, "c": "drw", "src": "TOP", "tol": 0.6, "how": "case outline without sockets, scaled to the width; published 10.4 inches"},
+    "h": {"v": 31.3, "c": "est", "src": null, "tol": 1.0, "how": "lowest level to the black top"}
+   },
+   "dims": {
+    "corner_r": {"v": 22.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "case outline"},
+    "wall_h": {"v": 18.0, "c": "photo", "src": "REAR", "tol": 0.6, "how": "shoulder edge to the lower edge of the wall (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "shoulder_run": {"v": 1.85, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outer line to the inner line of the bevel"},
+    "shoulder_h": {"v": 2.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "bright bevel over the wall (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "underside_curve_run": {"v": 24.0, "c": "photo", "src": "REAR", "tol": 2, "how": "the ends curve in below the wall (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "underside_curve_h": {"v": 10.8, "c": "photo", "src": "REAR", "tol": 0.8, "how": "lower edge of the wall above the lowest level (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "apron_w": {"v": 69.0, "c": "photo", "src": "REAR", "tol": 1.5, "how": "flat lower edge behind the sockets (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "apron_total_w": {"v": 114.0, "c": "photo", "src": "REAR", "tol": 3, "how": "with both S-curves (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "jack_plate_y0": {"v": 149.0, "c": "photo", "src": "SIDE", "tol": 2, "how": "fine joint line behind the MIC GAIN knob"},
+    "jack_plate_y1": {"v": 238.0, "c": "photo", "src": "SIDE", "tol": 2, "how": "fine joint line before the small jack"},
+    "socket_plate_x0": {"v": 192.0, "c": "photo", "src": "REAR", "tol": 1.5, "how": "fine joint line (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "socket_plate_x1": {"v": 266.0, "c": "photo", "src": "REAR", "tol": 1.5, "how": "fine joint line (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "screw_hole_dia": {"v": 8.0, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "mean of 15; camera solved from the case outline and nine mirrored pairs, 1 px"},
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "the black top sits in it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the lowest level of the case",
+    "c": "photo",
+    "src": "REAR+TOP",
+    "tol": 0.8,
+    "solids": [
+     {
+      "inset": [[30, 0], [24, 0.7], [15.2, 2.5], [9.9, 4.2], [4.4, 6.8], [1.3, 9.2], [0, 10.8], [0, 28.8], [0.3, 29.3], [1.6, 31.0], [1.95, 31.3]],
+      "w": 464.8,
+      "d": 263.3,
+      "r": 22.1
+     },
+     {
+      "pts": [[-58, 11.2], [-52, 10.4], [-46.5, 8.0], [-41.5, 4.6], [-37, 2.6], [-34.5, 2.2], [34.5, 2.2], [37, 2.6], [41.5, 4.6], [46.5, 8.0], [52, 10.4], [58, 11.2]],
+      "d": 19,
+      "at": [0, -122.15, 0],
+      "within": {"side": [[-131.65, 2.2], [-131.65, 12], [-112.6, 12], [-112.6, 0.4], [-122, 2.2]], "w": 140}
+     },
+     {"box": [452, 250.5, 40], "r": 16, "at": [0, 0, 13.5], "cut": true},
+     {"cyl": [8.0, 6], "at": [-189.9, -122.95, 3.6], "cut": true},
+     {"cyl": [8.0, 6], "at": [-54.0, -122.95, 3.6], "cut": true},
+     {"cyl": [8.0, 6], "at": [54.0, -122.95, 3.6], "cut": true},
+     {"cyl": [8.0, 6], "at": [189.9, -122.95, 3.6], "cut": true},
+     {"cyl": [8.0, 6], "at": [-122.3, -68.75, -3.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [122.3, -68.75, -3.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [-212.0, 1.85, -1.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [0.0, 3.05, -3.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [212.0, 1.85, -1.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [-140.9, 56.45, -3.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [140.9, 56.45, -3.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [-212.3, 119.15, 2.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [-65.5, 118.45, 1.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [65.5, 118.45, 1.2], "cut": true},
+     {"cyl": [8.0, 6], "at": [212.3, 119.15, 2.2], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS, silver paint (est)",
+   "colour": "#b4b6b9",
+   "finish": "satin silver, fine sparkle",
+   "detail": [
+    "Upright wall 18 mm high; over it a bright bevel, below it the underside curves in to the flat bottom.",
+    "At the rear the wall runs down behind the sockets between x 198 and 267 and rises on both sides in an S-shaped curve.",
+    "The jacks on the right end and the sockets at the rear sit in flush plates with a hair-fine joint line.",
+    "White rating label on the underside at x 191 to 273, y 57 to 128; barcode at x 203 to 273, y 143 to 159; date at x 243 to 273, y 163 to 172.",
+    "Black maker lettering on the front, the rear and both ends: leave blank."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "rear wall, apron and underside curve",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_54.jpg",
+     "shows": "right end with the jacks",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_38_08.jpg",
+     "shows": "left end",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/35ee59c7-87e9-4dad-9164-2621a53a25cb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473922565-numark-mixtrack-pro-ii-dj-controller"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/numark-mixtrack-pro-ii-side.jpg",
+     "shows": "right end straight on",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "D1",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_1.png",
+     "shows": "left end wall",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    }
+   ],
+   "build": ["Rounded box from the inset profile.", "Add the rear apron with its S-curves.", "Hollow it for the black top.", "Fifteen round screw holes in the underside."],
+   "unknown": ["wall thickness and ribs inside", "whether wall and bottom are one moulding"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_frame",
+   "name": "Black edge of the top",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 460.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "line 2.15 mm inside the case"},
+    "d": {"v": 259.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "line 2.15 mm inside the case"},
+    "h": {"v": 2.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "black band under the top face (3.56 px a mm at the rear wall, corrected for the depth)"}
+   },
+   "dims": {
+    "corner_r": {"v": 19.95, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"},
+    "bevel_run": {"v": 2.87, "c": "drw", "src": "TOP", "tol": 0.2, "how": "line 2.15 to line 5.02"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR+TOP",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -0.2], [0, 1.2], [2.4, 2.6], [2.86, 2.7]], "w": 460.5, "d": 259.0, "r": 19.95},
+     {"box": [454.8, 253.3, 10], "r": 17.1, "at": [0, 0, 1.7], "cut": true},
+     {"box": [446, 245, 10], "r": 12, "at": [0, 0, -4], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#111113",
+   "finish": "satin black, smooth",
+   "references": [
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_54.jpg",
+     "shows": "step and bevel at the edge",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_2.png",
+     "shows": "black edge from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "two lines round the top",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_38_08.jpg",
+     "shows": "corner",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    }
+   ],
+   "build": ["Ring with an upright foot and a bevel up to the top face."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["top_frame"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate, brushed black",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 454.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "line 5.02 mm inside the case"},
+    "d": {"v": 253.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "line 5.02 mm inside the case"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "thin sheet or film on a plate"}
+   },
+   "dims": {"corner_r": {"v": 17.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "plate corners"}},
+   "look": {"type": "plate"},
+   "material": "brushed film or thin sheet (est)",
+   "colour": "#1b1b1d",
+   "finish": "satin black with fine brushed lines from left to right; white, silver-white and red print",
+   "references": [
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "brushed grain close up",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "brushed grain and print",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/top-down-flat/numark-mixtrack-proII-top-down-flat-xl.jpg",
+     "shows": "whole top",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "left deck of a used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    }
+   ],
+   "build": ["Flat plate, corner radius 17.1.", "One opening for every control, see assembly.json.", "Anisotropic grain along x."],
+   "unknown": ["true thickness"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Round rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 21.9, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "black pad; camera solved from the case outline and nine mirrored pairs, 1 px"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "pad in its sunk ring; it stands about 1.5 mm out"}
+   },
+   "dims": {
+    "ring_dia": {"v": 24.0, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "silver ring round the pad; camera solved from the case outline and nine mirrored pairs, 1 px"},
+    "stand_out": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "pad below the ring"}
+   },
+   "profile": {
+    "what": "heights from the desk",
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.8,
+    "solids": [
+     {"rz": [[0, 0], [10.6, 0], [10.95, 0.4], [10.95, 3.0], [0, 3.0]]},
+     {"rz": [[10.95, 1.2], [11.7, 1.2], [12.0, 1.6], [12.0, 3.0], [10.95, 3.0], [10.95, 1.2]], "colour": "#c3c5c8", "metal": true}
+    ]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101011",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/35ee59c7-87e9-4dad-9164-2621a53a25cb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four pads",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473922565-numark-mixtrack-pro-ii-dj-controller"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/numark-mixtrack-pro-ii-side.jpg",
+     "shows": "case close to the desk",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    }
+   ],
+   "build": ["Flat round pad in a fine silver ring."],
+   "unknown": ["how far it stands out"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw in its hole",
+   "kind": "screw",
+   "count": 15,
+   "size": {
+    "dia": {"v": 5.5, "c": "est", "src": null, "tol": 1, "how": "a pan head that fits the 8 mm hole"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "dims": {"hole_dia": {"v": 8.0, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "mean of 15; camera solved from the case outline and nine mirrored pairs, 1 px"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/35ee59c7-87e9-4dad-9164-2621a53a25cb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "15 holes; a dark cross head shows in the front ones",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473922565-numark-mixtrack-pro-ii-dj-controller"
+    }
+   ],
+   "build": ["Pan head with a cross recess, deep in its hole."],
+   "unknown": ["head size"],
+   "used_for": [
+    "case_screw_1",
+    "case_screw_2",
+    "case_screw_3",
+    "case_screw_4",
+    "case_screw_5",
+    "case_screw_6",
+    "case_screw_7",
+    "case_screw_8",
+    "case_screw_9",
+    "case_screw_10",
+    "case_screw_11",
+    "case_screw_12",
+    "case_screw_13",
+    "case_screw_14",
+    "case_screw_15"
+   ]
+  },
+  {
+   "id": "knob",
+   "name": "Mixer knob with a pointer line",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 10.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F14348.w"},
+    "skirt_dia": {"v": 12.07, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F14350.w"},
+    "h": {"v": 15.7, "c": "photo", "src": "HERO2+SHERO", "tol": 0.5, "how": "top of the knobs on the solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 13.08, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11829.w"},
+    "top_rim_dia": {"v": 7.89, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F13934.w"},
+    "top_dish_dia": {"v": 6.97, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F14005.w"},
+    "foot_h": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight foot (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "flare_h": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "top of the cone (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "flute_count": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0, "how": "flutes counted: one every 32.7 degrees"},
+    "flute_w": {"v": 1.3, "c": "photo", "src": "D3", "tol": 0.4, "how": "against the top width"},
+    "pointer_w": {"v": 0.5, "c": "photo", "src": "D3", "tol": 0.2, "how": "cut line on the top"},
+    "pointer_len": {"v": 4.2, "c": "photo", "src": "D3", "tol": 0.5, "how": "from the edge toward the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline, 11 flutes cut in the side",
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR+D3",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.05, -1], [6.05, 1.5], [5.75, 2.3], [5.15, 3.6], [5.05, 15.2], [4.75, 15.7], [4.0, 15.7], [3.8, 15.4], [0, 15.4]]},
+     {"cyl": [1.7, 12.8], "at": [1.578, 5.373, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [4.232, 3.667, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [5.543, 0.797, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [5.094, -2.326, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [3.028, -4.711, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [0.0, -5.6, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-3.028, -4.711, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-5.094, -2.326, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-5.543, 0.797, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-4.232, 3.667, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-1.578, 5.373, 3.9], "cut": true},
+     {"box": [0.5, 4.2, 0.5], "at": [0, -2.4, 15.35], "cut": true},
+     {"box": [0.7, 1.2, 14.7], "at": [0, -5.5, 0.8], "colour": "#8f9193"}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted metal", "cap_color": "#c6c8ca", "body_color": "#b9bbbd", "ribs": 11},
+   "material": "plastic, metallic paint",
+   "colour": "#b9bbbd",
+   "finish": "satin silver body, bright turned edge round a flat, finely blasted top",
+   "detail": [
+    "Wide foot 12.1 mm, a short cone, then a straight body with 11 shallow flutes.",
+    "It stands in a 13.1 mm round opening, black inside.",
+    "The pointer is a fine rib down the side and a cut line on the top."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 290.0, "c": "photo", "src": "TOP", "tol": 8, "how": "end marks at about 215 and 145 degrees"}},
+   "references": [
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "knobs close up from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "tops and pointer lines",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "RMIX",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-2-mixing-section.jpg",
+     "shows": "mixer knobs in a review photo",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "KNOBSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379677/111933/knob-medv-painting-2__65302.1544686550.jpg",
+     "shows": "the spare knob on its own",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379677/111933/knob-medv-painting-2__65302.1544686550.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part PT1110646401: mixer knob: foot, flutes, cut pointer line"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 flutes.", "Rib and cut line as pointer."],
+   "maker_part_no": "PT1110646401",
+   "used_for": ["mixer.treble_1", "mixer.mid_1", "mixer.bass_1", "mixer.treble_2", "mixer.mid_2", "mixer.bass_2", "mixer.cue_gain", "mixer.cue_mix"]
+  },
+  {
+   "id": "fx_knob",
+   "name": "Effect knob, endless, no pointer",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 10.13, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F14348.w"},
+    "skirt_dia": {"v": 12.07, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F14350.w"},
+    "h": {"v": 15.7, "c": "photo", "src": "HERO2+SHERO", "tol": 0.5, "how": "top of the knobs on the solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 13.08, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11829.w"},
+    "top_rim_dia": {"v": 7.89, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F13934.w"},
+    "top_dish_dia": {"v": 6.97, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F14005.w"},
+    "foot_h": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight foot (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "flare_h": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "top of the cone (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "flute_count": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0, "how": "flutes counted: one every 32.7 degrees"},
+    "flute_w": {"v": 1.3, "c": "photo", "src": "D3", "tol": 0.4, "how": "against the top width"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline, 11 flutes cut in the side",
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR+D3",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[6.05, -1], [6.05, 1.5], [5.75, 2.3], [5.15, 3.6], [5.05, 15.2], [4.75, 15.7], [4.0, 15.7], [3.8, 15.4], [0, 15.4]]},
+     {"cyl": [1.7, 12.8], "at": [1.578, 5.373, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [4.232, 3.667, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [5.543, 0.797, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [5.094, -2.326, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [3.028, -4.711, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [0.0, -5.6, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-3.028, -4.711, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-5.094, -2.326, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-5.543, 0.797, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-4.232, 3.667, 3.9], "cut": true},
+     {"cyl": [1.7, 12.8], "at": [-1.578, 5.373, 3.9], "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "fluted metal no_pointer", "cap_color": "#c6c8ca", "body_color": "#b9bbbd", "ribs": 11},
+   "material": "plastic, metallic paint",
+   "colour": "#b9bbbd",
+   "finish": "satin silver body, bright turned edge round a flat, finely blasted top",
+   "detail": ["Wide foot 12.1 mm, a short cone, then a straight body with 11 shallow flutes.", "It stands in a 13.1 mm round opening, black inside."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_2.png",
+     "shows": "four knobs from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan with 11 flutes",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "knobs of a used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 flutes."],
+   "used_for": [
+    "deck_left.fx1_knob",
+    "deck_left.fx2_knob",
+    "deck_left.fx3_knob",
+    "deck_left.beats",
+    "deck_right.fx1_knob",
+    "deck_right.fx2_knob",
+    "deck_right.fx3_knob",
+    "deck_right.beats"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "BROWSE knob, endless, press",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.72, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F20926.w"},
+    "skirt_dia": {"v": 19.62, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F20928.w"},
+    "h": {"v": 17.4, "c": "photo", "src": "HERO2+SHERO", "tol": 0.5, "how": "top of the knob on the solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.73, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11839.w"},
+    "top_rim_dia": {"v": 13.25, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F20267.w"},
+    "top_dish_dia": {"v": 11.91, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F20270.w"},
+    "foot_h": {"v": 2.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "straight foot (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "flute_count": {"v": 18.0, "c": "drw", "src": "TOP", "tol": 0, "how": "flutes counted: one every 20 degrees"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "REAR+D4",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[9.8, -1], [9.8, 2.6], [9.2, 3.5], [8.5, 5.0], [7.9, 16.8], [7.3, 17.4], [6.6, 17.4], [6.3, 17.0], [0, 17.0]]},
+     {"cyl": [1.6, 13.0], "at": [1.519, 8.617, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [4.375, 7.578, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [6.703, 5.624, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [8.222, 2.993, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [8.75, 0.0, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [8.222, -2.993, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [6.703, -5.624, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [4.375, -7.578, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [1.519, -8.617, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-1.519, -8.617, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-4.375, -7.578, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-6.703, -5.624, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-8.222, -2.993, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-8.75, -0.0, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-8.222, 2.993, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-6.703, 5.624, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-4.375, 7.578, 5.4], "cut": true},
+     {"cyl": [1.6, 13.0], "at": [-1.519, 8.617, 5.4], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large metal", "cap_color": "#c6c8ca", "ribs": 18},
+   "material": "plastic, metallic paint",
+   "colour": "#b9bbbd",
+   "finish": "satin silver, flat blasted top inside a bright rim",
+   "detail": ["Built like the small knobs, 1.65 times as wide."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "knob close up",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan with 18 flutes",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "RBROWSE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/browse-section-mixtrack-pro-ii.jpg",
+     "shows": "browse section",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 18 flutes."],
+   "unknown": ["detents per turn"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "pad",
+   "name": "Square pad with a lit body",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 28.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle outline of the pad"},
+    "d": {"v": 28.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle outline of the pad"},
+    "h": {"v": 4.1, "c": "photo", "src": "HERO2+SHERO", "tol": 0.4, "how": "top edge of the pads on the solved pictures"},
+    "corner_r": {"v": 1.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 29.18, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11844.w"},
+    "opening_d": {"v": 29.14, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11844.h"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 26.86, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11980.w"},
+    "top_d": {"v": 26.83, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11980.h"},
+    "travel": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber dome or tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "D2+D3",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 3.6], [0.35, 4.0], [0.56, 4.05]], "w": 28.0, "d": 28.0, "r": 1.6, "colour": "#8fa3b3", "glow": 0.2},
+     {"box": [26.85, 26.8, 0.06], "r": 1.0, "at": [0, 0, 4.04], "colour": "#2b2c2e"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "hole": {"w": 29.2, "d": 29.1}},
+   "material": "translucent grey-blue plastic with a matt black top layer",
+   "colour": "#8fa3b3",
+   "finish": "matt dark grey top, milky grey-blue sides",
+   "detail": ["Off, the sides are milky grey-blue; lit, they glow amber-yellow and light the plate round them."],
+   "light": {"colour": "amber-yellow", "where": "the sides and a fine line round the top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "rubber dome or tact switch"}},
+   "references": [
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_2.png",
+     "shows": "pads close up, off",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "pads lit and off",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "pads of a used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "RJOG",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-ii-jog-and-pads.jpg",
+     "shows": "pads beside the wheel",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    }
+   ],
+   "build": ["Rounded block of milky plastic.", "Matt black layer on top, 0.6 mm in from the edge."],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad5",
+    "deck_left.pad2",
+    "deck_left.pad6",
+    "deck_left.pad3",
+    "deck_left.pad7",
+    "deck_left.pad4",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad5",
+    "deck_right.pad2",
+    "deck_right.pad6",
+    "deck_right.pad3",
+    "deck_right.pad7",
+    "deck_right.pad4",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "Transport key (SYNC, CUE, PLAY, STUTTER)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 21.9, "c": "drw", "src": "TOP", "tol": 0.4, "how": "middle outline"},
+    "d": {"v": 12.1, "c": "drw", "src": "TOP", "tol": 0.4, "how": "middle outline"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO2+SHERO", "tol": 0.4, "how": "top of the keys on the solved pictures"},
+    "corner_r": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.34, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11854.w"},
+    "opening_d": {"v": 13.54, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11854.h"},
+    "opening_corner_r": {"v": 1.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "label_w": {"v": 20.81, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1008.w"},
+    "label_d": {"v": 10.76, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1008.h"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "HERO2+SHERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.3], [0.4, 1.7], [0.55, 1.75]], "w": 21.9, "d": 12.1, "r": 1.2, "colour": "#77838e", "glow": 0.2},
+     {"box": [20.8, 10.76, 0.06], "r": 0.5, "at": [0, 0, 1.74], "colour": "#161718"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed lit_text", "hole": {"w": 23.3, "d": 13.5}, "light": "#22d650"},
+   "material": "translucent grey plastic with a black printed top",
+   "colour": "#77838e",
+   "finish": "satin; the frame and the lettering are clear and light up",
+   "detail": ["Off, frame and lettering are smoky grey-blue."],
+   "light": {"colour": "SYNC amber, CUE red, PLAY green, STUTTER yellow-green", "where": "edge frame and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero.jpg",
+     "shows": "keys off and PLAY lit",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/top-down-angle/numark-mixtrack-proII-top-down-angle-xl.jpg",
+     "shows": "all lit",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/top-down-flat/numark-mixtrack-proII-top-down-flat-xl.jpg",
+     "shows": "colours of the four keys",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "UFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_20.jpg",
+     "shows": "keys of a used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/376821/111060/yhst-15436568105612_2268_7664421__81345.1544686135.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part PT1110622701: the four transport keys on one milky strip"
+    }
+   ],
+   "build": ["Rounded block of smoky plastic.", "Black field on top, lettering cut out."],
+   "maker_part_no": "PT1110622701",
+   "used_for": ["deck_left.sync", "deck_left.cue", "deck_left.play", "deck_left.stutter", "deck_right.sync", "deck_right.cue", "deck_right.play", "deck_right.stutter"]
+  },
+  {
+   "id": "key_black",
+   "name": "Black oblong key (LOAD A, BACK, LOAD B, SHIFT)",
+   "kind": "button",
+   "count": 5,
+   "size": {
+    "w": {"v": 15.4, "c": "drw", "src": "TOP", "tol": 0.4, "how": "middle outline"},
+    "d": {"v": 7.5, "c": "drw", "src": "TOP", "tol": 0.4, "how": "middle outline"},
+    "h": {"v": 0.7, "c": "photo", "src": "HERO2+SHERO", "tol": 0.4, "how": "top of the keys on the solved pictures"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11859.w"},
+    "opening_d": {"v": 8.34, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11859.h"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "corner of the opening"},
+    "top_w": {"v": 14.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner outline"},
+    "travel": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}
+   },
+   "profile": {"kind": "solids", "c": "photo", "src": "D4", "tol": 0.4, "solids": [{"inset": [[0, -1.5], [0, 0.2], [0.3, 0.58], [0.65, 0.7]], "w": 15.4, "d": 7.5, "r": 0.7}]},
+   "look": {"type": "button", "style": "plain", "hole": {"w": 16.4, "d": 8.3}, "cap_color": "#1c1c1e"},
+   "material": "black plastic",
+   "colour": "#1c1c1e",
+   "finish": "satin black, no print, no light",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "LOAD, BACK and SHIFT keys close up",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "RMIX",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-2-mixing-section.jpg",
+     "shows": "keys in a review photo",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    }
+   ],
+   "build": ["Low rounded block with a soft edge."],
+   "used_for": ["deck_left.shift", "deck_right.shift", "mixer.load_1", "mixer.load_2", "mixer.back"]
+  },
+  {
+   "id": "key_round",
+   "name": "Round key with a lit ring (headphone CUE, SCRATCH)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F21216.w"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO2+SHERO", "tol": 0.5, "how": "top of the keys on the solved pictures"}
+   },
+   "dims": {"opening_dia": {"v": 9.26, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11833.w"}, "top_dia": {"v": 7.04, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F21215.w"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "D4+D2",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[4.0, -1.5], [4.0, 0.9], [3.7, 1.4], [3.1, 1.7], [2.9, 1.7]], "colour": "#77838e", "glow": 0.2},
+     {"cyl": [5.8, 0.08], "at": [0, 0, 1.7], "colour": "#141415"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 9.26, "cap_color": "#77838e", "light": "#ff3b30"},
+   "material": "smoky translucent plastic with a black dot printed on top",
+   "colour": "#77838e",
+   "finish": "satin",
+   "light": {"colour": "#ff3b30", "where": "the outer ring"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "CUE keys close up",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "CUE key from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero.jpg",
+     "shows": "SCRATCH lit red",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "SCRATCH key off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/376839/111075/yhst-15436568105612_2272_9823006__40827.1544686140.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part PT1110631601: round key: milky body with a black dot"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "maker_part_no": "PT1110631601",
+   "used_for": ["deck_left.scratch", "deck_right.scratch", "mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "key_bend",
+   "name": "Black round key (PITCH BEND)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F21228.w"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO2+SHERO", "tol": 0.5, "how": "the same height as the round keys; black in the rear view"}
+   },
+   "dims": {"opening_dia": {"v": 9.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11827.w"}, "top_dia": {"v": 7.04, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F21227.w"}},
+   "profile": {"kind": "solids", "c": "photo", "src": "D4+D2", "tol": 0.4, "solids": [{"rz": [[4.0, -1.5], [4.0, 1.2], [3.8, 1.65], [3.4, 1.8], [0, 1.8]], "colour": "#161617"}]},
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 9.05, "cap_color": "#161617"},
+   "material": "black plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_2.png",
+     "shows": "two keys from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_38_08.jpg",
+     "shows": "two keys close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_54.jpg",
+     "shows": "right deck",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    }
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "used_for": ["deck_left.pitch_bend_minus", "deck_left.pitch_bend_plus", "deck_right.pitch_bend_minus", "deck_right.pitch_bend_plus"]
+  },
+  {
+   "id": "led",
+   "name": "Round lamp window",
+   "kind": "led",
+   "count": 10,
+   "size": {
+    "dia": {"v": 3.02, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11801.w"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "level with the plate or a hair above"}
+   },
+   "dims": {"hole_dia": {"v": 3.12, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11902.w"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "TOP", "tol": 0.2, "solids": [{"rz": [[1.5, -1], [1.5, 0.15], [1.2, 0.28], [0, 0.3]], "colour": "#74818d", "glow": 0.2}]},
+   "look": {"type": "led"},
+   "material": "smoky lens",
+   "colour": "#74818d",
+   "finish": "satin",
+   "light": {"colour": "#ffb020", "where": "whole window"},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "FILE lamp close up",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "lamps of a used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "places",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero.jpg",
+     "shows": "lamps lit amber",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    }
+   ],
+   "build": ["Small round window."],
+   "used_for": [
+    "deck_left.lamp_loop",
+    "deck_left.lamp_sample",
+    "deck_left.lamp_cue",
+    "deck_left.lamp_pitch",
+    "deck_right.lamp_loop",
+    "deck_right.lamp_sample",
+    "deck_right.lamp_cue",
+    "deck_right.lamp_pitch",
+    "mixer.lamp_folder",
+    "mixer.lamp_file"
+   ]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel body with 24 scallops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 129.72, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1945.w"},
+    "h": {"v": 7.4, "c": "photo", "src": "HERO2+SHERO", "tol": 0.7, "how": "upper edge of the wheel; the front view gives 7.4, the view from the right 6.6"},
+    "hub_dia": {"v": 36.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle field"},
+    "recess_dia": {"v": 131.0, "c": "est", "src": null, "tol": 0.6, "how": "dark gap round the wheel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 131.0, "c": "est", "src": null, "tol": 0.6, "how": "dark gap round the wheel"},
+    "ring_line_dia": {"v": 108.66, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11300.w"},
+    "scallop_count": {"v": 24.0, "c": "drw", "src": "TOP", "tol": 0, "how": "hollows counted: one every 15 degrees"},
+    "hollow_w": {"v": 8.5, "c": "drw", "src": "TOP", "tol": 0.5, "how": "hollow at the outer edge, half of the period"},
+    "first_mark_deg": {"v": 1.4, "c": "drw", "src": "TOP", "tol": 0.5, "how": "from +x toward the player"},
+    "skew_deg": {"v": 16.0, "c": "drw", "src": "TOP", "tol": 3, "how": "each hollow leans over toward the inside"},
+    "slope_run": {"v": 7.2, "c": "drw", "src": "TOP", "tol": 0.6, "how": "outer edge to the upper edge"},
+    "hollow_depth": {"v": 1.0, "c": "photo", "src": "D2", "tol": 0.5, "how": "against the hollow width"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "D2+TOP",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[64.85, 0.6], [64.85, 1.6], [64.3, 2.4], [57.6, 6.9], [56.6, 7.3], [55.2, 7.4], [54.5, 7.3], [54.33, 6.85], [0, 6.85]]},
+     {"cyl": [19.0, 14], "at": [70.808, -8.302, 7.803], "axis": [-0.773, 0.303, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [66.247, -26.346, 7.803], "axis": [-0.668, 0.493, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [57.17, -42.594, 7.803], "axis": [-0.518, 0.649, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [44.198, -55.939, 7.803], "axis": [-0.332, 0.761, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [28.214, -65.473, 7.803], "axis": [-0.124, 0.821, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [10.307, -70.544, 7.803], "axis": [0.093, 0.825, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-8.302, -70.808, 7.803], "axis": [0.303, 0.773, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-26.346, -66.247, 7.803], "axis": [0.493, 0.668, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-42.594, -57.17, 7.803], "axis": [0.649, 0.518, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-55.939, -44.198, 7.803], "axis": [0.761, 0.332, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-65.473, -28.214, 7.803], "axis": [0.821, 0.124, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-70.544, -10.307, 7.803], "axis": [0.825, -0.093, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-70.808, 8.302, 7.803], "axis": [0.773, -0.303, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-66.247, 26.346, 7.803], "axis": [0.668, -0.493, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-57.17, 42.594, 7.803], "axis": [0.518, -0.649, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-44.198, 55.939, 7.803], "axis": [0.332, -0.761, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-28.214, 65.473, 7.803], "axis": [0.124, -0.821, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [-10.307, 70.544, 7.803], "axis": [-0.093, -0.825, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [8.302, 70.808, 7.803], "axis": [-0.303, -0.773, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [26.346, 66.247, 7.803], "axis": [-0.493, -0.668, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [42.594, 57.17, 7.803], "axis": [-0.649, -0.518, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [55.939, 44.198, 7.803], "axis": [-0.761, -0.332, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [65.473, 28.214, 7.803], "axis": [-0.821, -0.124, 0.558], "cut": true},
+     {"cyl": [19.0, 14], "at": [70.544, 10.307, 7.803], "axis": [-0.825, 0.093, 0.558], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "scalloped metal",
+    "top_finish": "vinyl",
+    "top_color": "#17171a",
+    "rim_color": "#c0c2c5",
+    "hub_color": "#17171a",
+    "scallops": 24,
+    "scallop_len_mm": 8.5
+   },
+   "material": "plastic, metallic silver paint",
+   "colour": "#c0c2c5",
+   "finish": "satin silver",
+   "detail": [
+    "The sloping side carries 24 soft hollows that lean over like blades; between them flat ridges of the same width. The upper edge of the slope is wavy for that reason.",
+    "Inside the upper edge a red ring lights up, then comes the black plate."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "the plate senses the hand"},
+   "references": [
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_2.png",
+     "shows": "wheel side close up",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "hollows and lit ring",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan with 24 hollows",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "wheel from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "RJOG",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-ii-jog-and-pads.jpg",
+     "shows": "wheel edge",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero.jpg",
+     "shows": "wheel at an angle",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    }
+   ],
+   "build": ["Revolve the outline.", "Model 24 leaning hollows on the slope, 1 mm deep, soft edges.", "Lay the lit ring and the black plate into the top."],
+   "unknown": ["how deep it goes below the panel"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_light_ring",
+   "name": "Lit ring in the wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 108.66, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F11300.w"}, "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "level with the plate"}},
+   "dims": {"inner_dia": {"v": 104.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge of the grooved plate"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [{"rz": [[52.3, 0], [54.25, 0], [54.25, 0.4], [53.9, 0.6], [52.3, 0.6], [52.3, 0]], "colour": "#a9b7c4", "glow": 0.5}]
+   },
+   "look": {"type": "ring"},
+   "material": "translucent plastic",
+   "colour": "#a9b7c4",
+   "finish": "satin; pale grey-blue when off",
+   "light": {"colour": "#ff2a24", "where": "the whole ring"},
+   "references": [
+    {
+     "source": "D4",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_4.png",
+     "shows": "ring lit red",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "ring off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero.jpg",
+     "shows": "ring lit",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "circles 108.7 and 104.6",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Flat ring, emissive red."],
+   "used_for": ["deck_left.jog_light", "deck_right.jog_light"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Touch plate, grooved like a record",
+   "kind": "jog",
+   "count": 2,
+   "size": {"dia": {"v": 104.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "edge of the grooves"}, "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "thin plate"}},
+   "dims": {
+    "hub_dia": {"v": 36.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle field"},
+    "groove_ring_r": [43.2, 34.6, 27.5, 22.6],
+    "blade_count": {"v": 180.0, "c": "drw", "src": "TOP", "tol": 6, "how": "curved fine ridges round the plate, one every 2 degrees"},
+    "blade_depth": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "fine relief"},
+    "sign_hole_dia": {"v": 6.61, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F7290.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [52.2, 0], [52.2, 1.0], [52.0, 1.2], [18.5, 1.2], [18.3, 0.9], [0, 0.9]], "colour": "#17171a"},
+     {"rz": [[42.7, 0.95], [43.7, 0.95], [43.7, 2], [42.7, 2], [42.7, 0.95]], "cut": true},
+     {"rz": [[34.1, 0.95], [35.1, 0.95], [35.1, 2], [34.1, 2], [34.1, 0.95]], "cut": true},
+     {"rz": [[27.0, 0.95], [28.0, 0.95], [28.0, 2], [27.0, 2], [27.0, 0.95]], "cut": true},
+     {"rz": [[22.1, 0.95], [23.1, 0.95], [23.1, 2], [22.1, 2], [22.1, 0.95]], "cut": true}
+    ]
+   },
+   "look": {"type": "jog_plate", "style": "vinyl"},
+   "material": "hard black plastic",
+   "colour": "#17171a",
+   "finish": "satin black; fine curved ridges catch the light in fans",
+   "detail": [
+    "About 180 fine ridges bow from the middle field to the edge; four smooth rings at radius 43.2, 34.6, 27.5 and 22.6 break them like the bands of a record.",
+    "In the middle a field 36.6 mm wide with the round maker sign in polished metal look: leave the sign blank."
+   ],
+   "references": [
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "plate from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "RJOG",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-ii-jog-and-pads.jpg",
+     "shows": "ridges close up",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_2.png",
+     "shows": "plate at an angle",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "every ridge drawn",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Flat disc.", "Bump map: curved ridges, 2 degrees apart, broken by four rings.", "Leave the middle sign blank."],
+   "unknown": ["thickness", "depth of the ridges"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jog_well",
+   "name": "Dark floor under the jog",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "dia": {"v": 131.5, "c": "est", "src": null, "tol": 1, "how": "closes the opening of the jog"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "not visible"}
+   },
+   "look": {"type": "plate"},
+   "material": "not seen",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "dark gap round the wheel",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "place",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Only a dark disc below the wheel."],
+   "used_for": ["deck_left.jog_well", "deck_right.jog_well"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, silver (pitch, channel, master, crossfader)",
+   "kind": "fader_cap",
+   "count": 6,
+   "size": {
+    "cap": {
+     "w": {"v": 20.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, x 13.45 to 33.6"},
+     "d": {"v": 9.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap outline, y 65.85 to 74.9"},
+     "h": {"v": 15.3, "c": "photo", "src": "HERO2+SHERO", "tol": 0.5, "how": "top of the caps on the solved pictures"},
+     "color": "#b9bbbd",
+     "finish": "metallic",
+     "shape": "fin",
+     "line": true,
+     "line_color": "#8f9193"
+    }
+   },
+   "dims": {
+    "top_d": {"v": 6.4, "c": "drw", "src": "TOP", "tol": 0.4, "how": "top edges, y 67.18 to 73.57"},
+    "groove_w": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "hollow between the two edges, y 69.4 to 71.4"},
+    "notch_len": {"v": 4.5, "c": "drw", "src": "TOP", "tol": 0.4, "how": "round-ended notch that runs in from each end"},
+    "notch_w": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "notch"},
+    "clearance": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "gap to the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "end outline pulled along the width",
+    "c": "photo",
+    "src": "REAR+TOP",
+    "tol": 0.5,
+    "solids": [
+     {
+      "side": [
+       [-4.5, 0.6], [-4.5, 1.5], [-3.9, 6], [-3.35, 14.1], [-2.9, 15.2], [-2.6, 15.3], [-1.15, 15.3], [-0.95, 14.5], [0.95, 14.5], [1.15, 15.3], [2.6, 15.3], [2.9, 15.2],
+       [3.35, 14.1], [3.9, 6], [4.5, 1.5], [4.5, 0.6]
+      ],
+      "w": 20.0,
+      "round": 0.25
+     },
+     {"box": [4.5, 1.0, 17.3], "at": [8.3, 0, -0.5], "cut": true},
+     {"box": [4.5, 1.0, 17.3], "at": [-8.3, 0, -0.5], "cut": true}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "metal"},
+   "material": "plastic, metallic silver paint",
+   "colour": "#b9bbbd",
+   "finish": "satin silver",
+   "detail": [
+    "Block that narrows upward; a hollow runs along the top between two rounded edges.",
+    "At each end a round-ended notch 4.5 mm long marks the middle line and runs down the end face."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "est", "src": null, "tol": 1, "how": "usual 45 mm slider; the scale is 45 mm long"}},
+   "references": [
+    {
+     "source": "ULEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_38_08.jpg",
+     "shows": "pitch cap from its end",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "UFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_20.jpg",
+     "shows": "crossfader cap from its end",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "UDECK",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_36_54.jpg",
+     "shows": "pitch cap from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_DetailShot_3.png",
+     "shows": "caps from behind",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "CAPSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379675/111931/vr-knob-chxf-painting-2__87017.1544686549.jpg",
+     "shows": "the spare cap on its own",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/"
+    },
+    {
+     "source": "POTSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379791/111960/channel-pitch-slide-pot-2__64566.1544686568.jpg",
+     "shows": "the slider under it",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379676/111932/vr-crossfader-knob-3__94708.1544686549.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part PT1110646301: crossfader cap: notches at both ends"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379675/111931/vr-knob-chxf-painting-2__87017.1544686549.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part PT1110646201: channel fader cap: slanting sides, hollow top, notch down the end"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/379791/111960/channel-pitch-slide-pot-2__64566.1544686568.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part VRS10304525: the slider under the channel and pitch caps"
+    }
+   ],
+   "build": ["Pull the end outline along 20 mm.", "Cut the notches at both ends.", "Round all edges 0.25 mm."],
+   "unknown": ["stem under the cap"],
+   "maker_part_no": "PT1110646301, PT1110646201, VRS10304525",
+   "used_for": ["deck_left.pitch", "deck_right.pitch", "mixer.fader_1", "mixer.fader_2", "mixer.master", "mixer.crossfader"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.35, "c": "drw", "src": "TOP", "tol": 0.3, "how": "barrel, seen from above"},
+    "protrude": {"v": 5.73, "c": "drw", "src": "TOP", "tol": 0.3, "how": "out of the rear wall"}
+   },
+   "dims": {
+    "pitch": {"v": 14.09, "c": "drw", "src": "TOP", "tol": 0.1, "how": "245.52 to 259.61"},
+    "bush_dia": {"v": 9.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "black ring round the barrel (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "pin_hole_dia": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark hole (3.56 px a mm at the rear wall, corrected for the depth)"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "red R, white L",
+   "finish": "nickel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "both sockets",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "RSOCK",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-2-audio-output-usb.jpg",
+     "shows": "sockets in a review photo",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_39.jpg",
+     "shows": "they stand out of the wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "barrels from above",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Black bush, nickel barrel, coloured ring, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.out_r", "rear.out_l"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw of the RCA block",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "head (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "round head"}
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#b5b7b9",
+   "finish": "nickel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "cross-head screw between the sockets",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_39.jpg",
+     "shows": "the same screw",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    }
+   ],
+   "build": ["Round head with a cross recess, on the wall."],
+   "used_for": ["rear.rca_screw"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "black frame (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "hgt": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "black frame (3.56 px a mm at the rear wall, corrected for the depth)"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "nearly level with the wall"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black plastic tongue",
+   "colour": "#b9bbbd",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixtrack-pro-ii/gallery/reverse/numark-mixtrack-proII-reverse-xl.jpg",
+     "shows": "socket straight on",
+     "found_on": "https://serato.com/dj/hardware/numark-mixtrack-pro-ii"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_39.jpg",
+     "shows": "plated shell",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "RSOCK",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/mixtrack-pro-2-audio-output-usb.jpg",
+     "shows": "review photo",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "SIDEP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "drawing of the rear panel",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shared USB-B socket with a black tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.8, "c": "drw", "src": "SIDEP", "tol": 0.6, "how": "outer ring"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "ring in front of the wall"}
+   },
+   "dims": {
+    "bush_dia": {"v": 9.0, "c": "photo", "src": "URIGHT", "tol": 0.5, "how": "metal cone against the ring"},
+    "hole_dia": {"v": 6.35, "c": "pub", "src": "SPEC", "how": "1/4 inch"}
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel bush, black ring",
+   "colour": "#cfc7ae",
+   "finish": "bright metal cone",
+   "references": [
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_54.jpg",
+     "shows": "both jacks close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/numark-mixtrack-pro-ii-side.jpg",
+     "shows": "right end straight on",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "SIDEP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "drawing of the side panel",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero2.jpg",
+     "shows": "right end",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    },
+    {
+     "source": "JACKBOARD",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/377144/111142/sb-pcb-assembly-headphone-board-numark-3__52121.1544686179.jpg",
+     "shows": "the jacks on their board",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/377144/111142/sb-pcb-assembly-headphone-board-numark-3__52121.1544686179.jpg",
+     "found_on": "https://instrumentalparts.com/numark-spare-parts/all-numark-units-spare-parts/numark-mixtrack-pro-ii-v2-spare-parts/",
+     "shows": "spare part TWPC12C014B11: board with the headphone and microphone jacks and the MIC GAIN control"
+    }
+   ],
+   "build": ["Black ring, metal cone, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "maker_part_no": "TWPC12C014B11",
+   "used_for": ["right.phones_635", "right.mic"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.3, "c": "drw", "src": "SIDEP", "tol": 0.8, "how": "silver dish round the jack"},
+    "protrude": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "level with the wall"}
+   },
+   "dims": {
+    "bush_dia": {"v": 6.8, "c": "photo", "src": "URIGHT", "tol": 0.5, "how": "black ring against the dish"},
+    "hole_dia": {"v": 3.5, "c": "pub", "src": "SPEC", "how": "1/8 inch"}
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic in a silver dish",
+   "colour": "#0f0f10",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_54.jpg",
+     "shows": "small jack close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/numark-mixtrack-pro-ii-side.jpg",
+     "shows": "right end straight on",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "SIDEP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "drawing of the side panel",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Silver dish, black ring, dark hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["right.phones_35"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "MIC GAIN knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.55, "c": "drw", "src": "TOP", "tol": 0.3, "how": "y 161.54 to 172.09"},
+    "protrude": {"v": 7.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "out of the right end"}
+   },
+   "dims": {
+    "chamfer": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "front edge"},
+    "clearance_hole_dia": {"v": 11.8, "c": "photo", "src": "URIGHT", "tol": 0.6, "how": "dark gap round the knob"},
+    "notch_w": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "pointer notch in the face"},
+    "notch_depth": {"v": 0.75, "c": "drw", "src": "TOP", "tol": 0.2, "how": "pointer notch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.4,
+    "solids": [{"rz": [[5.27, -1], [5.27, 5.85], [4.3, 6.95], [0, 6.95]]}, {"box": [1.0, 3.2, 1.5], "at": [0, -2.9, 6.2], "cut": true}]
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#a4a7ab"},
+   "material": "plastic",
+   "colour": "#a4a7ab",
+   "finish": "satin light grey, finely ribbed side, smooth chamfer",
+   "motion": {"kind": "rotate", "axis": "x", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 15, "how": "usual potentiometer"}},
+   "references": [
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201026/2026_12_24_18_37_54.jpg",
+     "shows": "knob close up",
+     "found_on": "https://netmall.hardoff.co.jp/product/6846583/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.numark.com/images/product_downloads/Mixtrack_Pro_II_-_User_Guide_-_v1.0.pdf",
+     "shows": "outline from above",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii",
+     "pdf_page": 4
+    },
+    {
+     "source": "SIDE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/numark-mixtrack-pro-ii-side.jpg",
+     "shows": "face straight on",
+     "found_on": "https://djtechtools.com/2013/03/18/review-numark-mixtrack-pro-ii-controller-for-serato-djdj-intro/"
+    },
+    {
+     "source": "HERO2",
+     "url": "https://www.numark.com/images/product_large/Mixtrack_Pro_II_Hero2.jpg",
+     "shows": "right end",
+     "found_on": "https://www.numark.com/product/mixtrack-pro-ii"
+    }
+   ],
+   "build": ["Ribbed cylinder with a chamfer, pointer notch in the face."],
+   "used_for": ["right.mic_gain"]
+  }
+ ]
+}

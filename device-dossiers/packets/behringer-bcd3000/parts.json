@@ -1,0 +1,1862 @@
+{
+ "schema": "parts/2.0",
+ "id": "behringer-bcd3000",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_cover",
+   "name": "Top shell: hood and control panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 295.39, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam of the right cheek - seam of the left cheek"},
+    "d": {"v": 263.5, "c": "drw", "src": "TOP", "tol": 0.4, "how": "rear wall to the apron seam"},
+    "h": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded shell; not visible"}
+   },
+   "dims": {
+    "seam_x0": {"v": 17.17, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam of the left cheek"},
+    "seam_x1": {"v": 312.56, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam of the right cheek"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#202124",
+   "finish": "fine matt grain, dark charcoal",
+   "detail": [
+    "One moulding with the apron and the rear strip of the hood; here they are separate pieces only because they face other ways.",
+    "Seams of 0.4 mm to both cheeks at x 17.2 and 312.6, straight from rear to front."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "outline, seams and openings",
+     "pdf_page": 6
+    },
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole face",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "B2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839928zlo0oj8.jpg",
+     "shows": "slope, step and round edges",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "A1",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-178961515171360nytg016940.jpg",
+     "shows": "front panel",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    }
+   ],
+   "build": [
+    "Bend a plate along the top line of the body.",
+    "Round the rear edge (9 mm) and the front edge of the hood (6 mm).",
+    "Cut the openings of knobs, keys, jogs, faders and lamps."
+   ],
+   "unknown": ["wall thickness", "screw posts inside"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "apron",
+   "name": "Ribbed front apron with the headphone recess",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 295.39, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam of the right cheek - seam of the left cheek"},
+    "d": {"v": 27.0, "c": "photo", "src": "ABOVE", "tol": 0.6, "how": "seam to front edge"},
+    "h": {"v": 32.5, "c": "photo", "src": "A0+B2+B0", "tol": 0.8, "how": "seam to the lower edge"}
+   },
+   "dims": {
+    "grooves": 7,
+    "groove_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "from the light on the lines in A0 and B0"},
+    "recess_w_front": {"v": 64.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "F728"},
+    "recess_w_rear": {"v": 44.3, "c": "photo", "src": "ABOVE+A0", "tol": 1, "how": "floor at the back wall"},
+    "recess_floor_z": {"v": 11.2, "c": "photo", "src": "ABOVE+A0", "tol": 0.8, "how": "floor"},
+    "recess_back_y": {"v": 279.6, "c": "photo", "src": "ABOVE+A0", "tol": 0.8, "how": "back wall at the floor"},
+    "recess_wall_lean_deg": {"v": 14.0, "c": "photo", "src": "A0+ABOVE", "tol": 4, "how": "back wall leans back on its way up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B2+A0+B0",
+    "tol": 0.6,
+    "base": "desk",
+    "solids": [
+     {
+      "side": [
+       [-12.5, 38.434], [-6.206, 34.031], [-6.086, 32.677], [-5.332, 32.94], [-2.829, 31.602], [-2.684, 30.275], [-1.941, 30.528], [0.899, 28.818], [0.997, 27.49],
+       [1.747, 27.714], [4.958, 25.512], [4.932, 24.256], [5.667, 24.338], [8.248, 21.43], [7.975, 20.117], [8.763, 20.135], [11.374, 17.107], [11.042, 15.872],
+       [11.791, 15.793], [13.848, 12.22], [13.286, 11.104], [13.98, 10.857], [14.4, 8.4], [13.6, 6.0], [-4.4, 6.0], [-4.4, 9.0], [-12.5, 9.0]
+      ],
+      "w": 295.39
+     },
+     {"side": [[3.6, 11.2], [-1.4, 31], [-2.6, 42], [22, 42], [22, 9.6], [14.0, 9.9]], "w": 46, "at": [101.535, 0, 0], "cut": true},
+     {
+      "xy": [[-23, 3.4], [23, 3.4], [29, 5.0], [31.4, 7.6], [32, 10], [32, 22], [-32, 22], [-32, 10], [-31.4, 7.6], [-29, 5.0]],
+      "h": 40,
+      "at": [101.535, 0, 10.9],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1e1f22",
+   "finish": "as the top shell",
+   "detail": [
+    "Seven sharp grooves run over the whole width between the cheeks, 3.5 to 5 mm apart on the curve.",
+    "Shovel shaped recess with rounded ends for the headphone jack; its back wall faces the player and slightly up."
+   ],
+   "references": [
+    {
+     "source": "A0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151516586vqxbg741312.jpg",
+     "shows": "grooves and recess",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "B2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839928zlo0oj8.jpg",
+     "shows": "grooves at the left seam",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "recess and jack",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "recess from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "recess outline",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Pull the end profile over the width.", "Cut the recess, round its corners 6 mm."],
+   "unknown": ["shape of the inside"],
+   "used_for": ["apron"]
+  },
+  {
+   "id": "hood_back",
+   "name": "Rear strip of the hood",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 295.39, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam of the right cheek - seam of the left cheek"},
+    "d": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "wall as top shell"},
+    "h": {"v": 12.9, "c": "photo", "src": "RE_S", "tol": 1, "how": "seam over the rear wall to the start of the round"}
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#202124",
+   "finish": "as the top shell",
+   "detail": ["Upright face over the steel rear wall; its lower edge is the seam at z 61.6."],
+   "references": [
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "strip and seam",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "RE_A",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/57f9162b-2c7e-411c-87cf-aa70fce672fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "strip at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "B3",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839953ptxxvr8.jpg",
+     "shows": "round edge",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    }
+   ],
+   "build": ["Upright strip, meets the round of the hood."],
+   "used_for": ["hood_back"]
+  },
+  {
+   "id": "cheek",
+   "name": "End cheek with the end of the hood",
+   "kind": "chassis",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.18, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F724"},
+    "d": {"v": 289.6, "c": "drw", "src": "TOP", "tol": 0.5, "how": "F724"},
+    "h": {"v": 76.0, "c": "photo", "src": "RE_S+B3", "tol": 1.2, "how": "lower edge to the top of the hood end"}
+   },
+   "dims": {
+    "shelf_z_rear": {"v": 61.4, "c": "photo", "src": "RE_S", "tol": 0.6, "how": "top of the cheek at the rear"},
+    "shoulder_r": {"v": 7.0, "c": "photo", "src": "B2+B3+ABOVE", "tol": 2, "how": "round between top and side"},
+    "tuck_in_bottom": {"v": 4.0, "c": "photo", "src": "RE_S", "tol": 1, "how": "the side runs inward below z 34"},
+    "bow": {"v": 6.3, "c": "drw", "src": "TOP", "tol": 0.4, "how": "the outline is widest at y 140, 6.3 mm narrower at the rear and front corners"},
+    "screw_holes": 2
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "TOP+RE_S+B2+B3+ABOVE",
+    "tol": 1.0,
+    "base": "desk",
+    "solids": [
+     {
+      "xy": [
+       [8.585, -144.8], [0.315, -144.5], [-0.785, -143.6], [-1.485, -141.8], [-2.185, -130.6], [-3.885, -116.6], [-5.185, -97.7], [-6.785, -68.1], [-8.185, -35.4],
+       [-8.485, -5.1], [-7.885, 13.0], [-7.085, 51.9], [-5.385, 94.4], [-3.985, 110.7], [-3.185, 123.4], [-1.785, 133.7], [-0.685, 140.8], [-0.085, 143.7], [2.115, 144.6],
+       [4.615, 144.7], [8.585, 144.7]
+      ],
+      "h": 60,
+      "at": [0, 0, 6],
+      "within": [
+       {"side": [[-144.8, 6.0], [-144.8, 61.39], [118.5, 38.334], [125.3, 33.2], [132.4, 28.0], [139.5, 20.5], [142.6, 16.2], [144.9, 10.0], [144.5, 6.0]], "w": 40},
+       {
+        "pts": [[8.7, -70], [8.7, 0], [0.8, 0], [-1.8, -0.25], [-4.2, -1.0], [-6.3, -2.4], [-7.8, -4.2], [-8.6, -6.5], [-8.6, -70]],
+        "d": 420,
+        "at": [0, 0, 48.803],
+        "axis": [0, 0.087, 0.996]
+       },
+       {
+        "pts": [
+         [200.0, 3.9], [200.0, 70.0], [6.231, 70.0], [6.231, 33.0], [6.581, 28.0], [6.881, 25.0], [7.531, 20.0], [8.131, 16.0], [8.731, 12.0], [9.531, 8.0], [10.331, 4.0]
+        ],
+        "d": 620,
+        "at": [-8.585, -145.0, 0],
+        "turn": 3.5
+       },
+       {
+        "pts": [[200.0, 3.9], [200.0, 70.0], [0.05, 70.0], [0.05, 33.0], [0.4, 28.0], [0.7, 25.0], [1.35, 20.0], [1.95, 16.0], [2.55, 12.0], [3.35, 8.0], [4.15, 4.0]],
+        "d": 620,
+        "at": [-8.585, -145.0, 0],
+        "turn": 0
+       },
+       {
+        "pts": [
+         [200.0, 3.9], [200.0, 70.0], [-5.766, 70.0], [-5.766, 33.0], [-5.521, 28.0], [-5.311, 25.0], [-4.856, 20.0], [-4.436, 16.0], [-4.016, 12.0], [-3.456, 8.0],
+         [-2.896, 4.0]
+        ],
+        "d": 620,
+        "at": [-8.585, -145.0, 0],
+        "turn": -2.1
+       },
+       {
+        "pts": [
+         [200.0, 3.9], [200.0, 70.0], [-31.62, 70.0], [-31.62, 33.0], [-31.463, 28.0], [-31.328, 25.0], [-31.035, 20.0], [-30.765, 16.0], [-30.495, 12.0], [-30.135, 8.0],
+         [-29.775, 4.0]
+        ],
+        "d": 620,
+        "at": [-8.585, -145.0, 0],
+        "turn": -7.9
+       }
+      ]
+     },
+     {
+      "xy": [
+       [8.585, -144.8], [4.715, -144.8], [2.815, -144.5], [1.515, -143.4], [0.615, -141.3], [0.215, -137.4], [-0.185, -133.2], [-0.885, -122.3], [-1.385, -114.0],
+       [-1.985, -102.3], [-1.985, -93.0], [-1.585, -77.3], [-1.085, -60.2], [-0.385, -46.7], [-0.085, -43.0], [0.615, -40.3], [1.515, -39.1], [3.015, -38.1], [5.115, -37.5],
+       [8.585, -37.5]
+      ],
+      "h": 40,
+      "at": [0, 0, 49],
+      "within": [
+       {
+        "side": [
+         [-144.8, 58.0], [-144.8, 74.45], [-143.7, 78.35], [-141.0, 80.85], [-136.5, 81.45], [-87.79, 72.24], [-42.8, 63.75], [-38.6, 61.95], [-36.3, 58.75], [-36.0, 56.5],
+         [-35.6, 50.0]
+        ],
+        "w": 40
+       },
+       {
+        "pts": [[8.7, -60], [8.7, 0], [7.0, -0.1], [5.6, -0.6], [4.4, -1.6], [3.4, -3.2], [-2.0, -15], [-2.6, -60]],
+        "d": 420,
+        "at": [0, -87.79, 72.29],
+        "axis": [0, 0.186, 0.983]
+       },
+       {"pts": [[300.0, 45.0], [300.0, 95.0], [17.2, 85.0], [16.3, 81.0], [14.6, 77.0], [11.0, 62.0], [9.0, 45.0]], "d": 620, "at": [-8.585, -145.0, 0], "turn": 45},
+       {"pts": [[300.0, 45.0], [300.0, 95.0], [21.0, 85.0], [19.4, 81.0], [17.5, 77.0], [12.7, 62.0], [10.5, 45.0]], "d": 620, "at": [-8.585, -145.0, 0], "turn": 22}
+      ]
+     },
+     {"cyl": [8.4, 6], "at": [-10.6, -103.0, 40.0], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [8.4, 6], "at": [-9.6, 97.0, 25.5], "axis": [1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#202124",
+   "finish": "fine matt grain",
+   "detail": [
+    "Boat shaped: widest at y 140, tucked in toward the desk.",
+    "The rounded end of the hood stands on the cheek and is part of the same moulding (seam to the shell at x 17.2).",
+    "The maker's name is pressed into the side in letters about 17 mm high: leave that field plain.",
+    "Two round holes with a cross-head screw at the bottom of each."
+   ],
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839928zlo0oj8.jpg",
+     "shows": "left cheek from the side",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "B3",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839953ptxxvr8.jpg",
+     "shows": "right cheek from the rear",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "outline F724",
+     "pdf_page": 6
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "end of the cheek and of the hood",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "M_LEFT",
+     "url": "https://cdn-media.empowertribe.com/7de988ed8e2a478abcd37a54d2900b88/Image_BE_0700-AAB_BCD3000_Left_XL.png",
+     "shows": "whole left side",
+     "found_on": "https://www.behringer.com/en/products/0700-AAB"
+    },
+    {
+     "source": "M_RIGHT",
+     "url": "https://cdn-media.empowertribe.com/fff3ca6f7c934b389c84d26f328b9597/Image_BE_0700-AAB_BCD3000_Right_XL.png",
+     "shows": "whole right side",
+     "found_on": "https://www.behringer.com/en/products/0700-AAB"
+    }
+   ],
+   "build": [
+    "Outline from above, cut to the falling top line.",
+    "Round the shoulder, draw the lower side in.",
+    "Add the hood end with its large outer round.",
+    "Drill the two screw holes."
+   ],
+   "unknown": ["how deep the pressed letters are (est 0.6 mm)", "exact cross section between y 60 and 240: read on shaded photos only"],
+   "used_for": ["cheek_left", "cheek_right"]
+  },
+  {
+   "id": "tray",
+   "name": "Bottom tray with the rear wall",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 294.89, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam of the right cheek - seam of the left cheek - 0.5"},
+    "d": {"v": 271.4, "c": "photo", "src": "UNDER", "tol": 0.8, "how": "rear edge to the seam before the front strip"},
+    "h": {"v": 55.3, "c": "photo", "src": "RE_S", "tol": 0.7, "how": "lower edge to the seam under the hood"}
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "usual sheet of a unit this size"},
+    "pockets": 4,
+    "pocket_w": {"v": 11.6, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "pressed pocket"},
+    "pocket_d": {"v": 20.0, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "pressed pocket"},
+    "pocket_deep": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "shade on the walls of the pockets"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER+RE_S",
+    "tol": 0.8,
+    "base": "desk",
+    "solids": [
+     {"box": [294.89, 271.4, 1.2], "at": [0, -0.3, 6.0]},
+     {"box": [12, 20, 4], "at": [-87.265, -34.0, 5.0], "cut": true},
+     {"box": [12, 20, 4], "at": [-85.365, 120.4, 5.0], "cut": true},
+     {"box": [12, 20, 4], "at": [-16.865, 120.0, 5.0], "cut": true},
+     {"box": [12, 20, 4], "at": [68.335, 120.2, 5.0], "cut": true},
+     {"box": [294.89, 1.2, 55.3], "at": [0, -135.4, 6.0]},
+     {"box": [25.4, 8, 19.3], "at": [117.335, -136.0, 31.25], "cut": true},
+     {"box": [20.2, 8, 12.8], "at": [117.335, -136.0, 13.6], "cut": true},
+     {"box": [11.8, 8, 10.6], "at": [66.135, -136.0, 13.4], "cut": true},
+     {"cyl": [22, 8], "at": [-120.065, -140, 27.4], "axis": [0, 1, 0], "cut": true},
+     {"box": [13, 21, 1.0], "at": [-87.265, -34.0, 10.0]},
+     {"box": [0.6, 21, 4], "at": [-93.465, -34.0, 6.3]},
+     {"box": [0.6, 21, 4], "at": [-81.065, -34.0, 6.3]},
+     {"box": [13, 0.6, 4], "at": [-87.265, -44.2, 6.3]},
+     {"box": [13, 0.6, 4], "at": [-87.265, -23.8, 6.3]},
+     {"box": [13, 21, 1.0], "at": [-85.365, 120.4, 10.0]},
+     {"box": [0.6, 21, 4], "at": [-91.565, 120.4, 6.3]},
+     {"box": [0.6, 21, 4], "at": [-79.165, 120.4, 6.3]},
+     {"box": [13, 0.6, 4], "at": [-85.365, 110.2, 6.3]},
+     {"box": [13, 0.6, 4], "at": [-85.365, 130.6, 6.3]},
+     {"box": [13, 21, 1.0], "at": [-16.865, 120.0, 10.0]},
+     {"box": [0.6, 21, 4], "at": [-23.065, 120.0, 6.3]},
+     {"box": [0.6, 21, 4], "at": [-10.665, 120.0, 6.3]},
+     {"box": [13, 0.6, 4], "at": [-16.865, 109.8, 6.3]},
+     {"box": [13, 0.6, 4], "at": [-16.865, 130.2, 6.3]},
+     {"box": [13, 21, 1.0], "at": [68.335, 120.2, 10.0]},
+     {"box": [0.6, 21, 4], "at": [62.135, 120.2, 6.3]},
+     {"box": [0.6, 21, 4], "at": [74.535, 120.2, 6.3]},
+     {"box": [13, 0.6, 4], "at": [68.335, 110.0, 6.3]},
+     {"box": [13, 0.6, 4], "at": [68.335, 130.4, 6.3]}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel (est)",
+   "colour": "#1c1d1f",
+   "finish": "black paint, matt, white printing on the rear wall",
+   "detail": ["Four pressed pockets, each with a cross-head screw.", "Two small holes at (162.4, 110.4) and (162.4, 118).", "Two bright rivets at the rear under the mains inlet."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928400064jhmmk8.jpg",
+     "shows": "floor, pockets, rivets",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "rear wall",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "RE_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3753f7ed-4ef5-4d9a-a205-e28d066e96bb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "rear wall, cable side",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "rear wall, socket side",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    }
+   ],
+   "build": ["Floor plate and upright rear wall, folded.", "Press the pockets, cut the wall openings."],
+   "unknown": ["bend radius", "inside of the unit"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "foot",
+   "name": "Wedge foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 6.2, "c": "photo", "src": "M_REAR+UNDER", "tol": 0.6, "how": "width"},
+    "d": {"v": 19.5, "c": "photo", "src": "UNDER", "tol": 1, "how": "length"},
+    "h": {"v": 6.0, "c": "photo", "src": "M_REAR+UNDER", "tol": 1.0, "how": "5.5 mm in the squashed maker render, 6.1 when put right"}
+   },
+   "profile": {"kind": "solids", "c": "photo", "src": "UNDER", "tol": 0.8, "base": "desk", "solids": [{"side": [[-6.5, 0], [6.5, 0], [9.7, 6.0], [-9.7, 6.0]], "w": 6.2}]},
+   "look": {"type": "foot"},
+   "material": "plastic of the cheek with a felt or rubber face (est)",
+   "colour": "#232427",
+   "finish": "matt",
+   "detail": ["Long wedge with sloping ends, one at each corner on the seam between cheek and floor."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928400064jhmmk8.jpg",
+     "shows": "three of the four feet",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "M_REAR",
+     "url": "https://cdn-media.empowertribe.com/7fe1691eeeb74eb295dda5e61cec7fa0/Image_BE_0700-AAB_BCD3000_Rear_XL.png",
+     "shows": "height at the rear",
+     "found_on": "https://www.behringer.com/en/products/0700-AAB"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "stands on the desk",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    }
+   ],
+   "build": ["Trapezoid 19.5 long at the top, about 13 at the desk."],
+   "unknown": ["face material"],
+   "used_for": ["foot_rl", "foot_rr", "foot_fr", "foot_fl"]
+  },
+  {
+   "id": "screw_wall",
+   "name": "Black cross-head screw of the rear wall",
+   "kind": "screw",
+   "count": 5,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "RE_R", "tol": 0.4, "how": "five heads"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "pan head, seen at an angle"}
+   },
+   "dims": {"cross": "Phillips"},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_R",
+    "tol": 0.4,
+    "base": "surface",
+    "solids": [
+     {"rz": [[2.75, 0], [2.75, 0.56], [2.09, 1.36], [1.1, 1.6], [0, 1.6]]},
+     {"box": [3.025, 0.7, 1.4], "at": [0, 0, 0.8], "cut": true},
+     {"box": [0.7, 3.025, 1.4], "at": [0, 0, 0.8], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#26272a",
+   "finish": "metal",
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "screws by the sockets",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "all five",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    }
+   ],
+   "build": ["Turned head, cross cut in."],
+   "used_for": ["screw_wall_1", "screw_wall_2", "screw_wall_3", "screw_wall_4", "screw_wall_5"]
+  },
+  {
+   "id": "screw_floor",
+   "name": "Cross-head screw in a pocket of the floor",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 5.6, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "four heads"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "pan head"}},
+   "dims": {"cross": "Phillips"},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.4,
+    "base": "surface",
+    "solids": [
+     {"rz": [[2.8, 0], [2.8, 0.63], [2.128, 1.53], [1.12, 1.8], [0, 1.8]]},
+     {"box": [3.08, 0.7, 1.4], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.7, 3.08, 1.4], "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#3a3b3d",
+   "finish": "metal",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928400064jhmmk8.jpg",
+     "shows": "four pockets",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "M_REAR",
+     "url": "https://cdn-media.empowertribe.com/7fe1691eeeb74eb295dda5e61cec7fa0/Image_BE_0700-AAB_BCD3000_Rear_XL.png",
+     "shows": "same kind at the rear",
+     "found_on": "https://www.behringer.com/en/products/0700-AAB"
+    }
+   ],
+   "build": ["Turned head, cross cut in."],
+   "used_for": ["screw_floor_1", "screw_floor_2", "screw_floor_3", "screw_floor_4"]
+  },
+  {
+   "id": "screw_strip",
+   "name": "Bright cross-head screw of the front strip and the cheeks",
+   "kind": "screw",
+   "count": 7,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "three heads in the front strip"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "pan head"}
+   },
+   "dims": {"cross": "Phillips"},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.4,
+    "base": "surface",
+    "solids": [
+     {"rz": [[3.0, 0], [3.0, 0.56], [2.28, 1.36], [1.2, 1.6], [0, 1.6]]},
+     {"box": [3.3, 0.7, 1.4], "at": [0, 0, 0.8], "cut": true},
+     {"box": [0.7, 3.3, 1.4], "at": [0, 0, 0.8], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#8f9092",
+   "finish": "metal",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928400064jhmmk8.jpg",
+     "shows": "front strip",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "B2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839928zlo0oj8.jpg",
+     "shows": "holes in the cheek",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    }
+   ],
+   "build": ["Turned head, cross cut in."],
+   "used_for": ["screw_strip_1", "screw_strip_2", "screw_strip_3", "screw_left_1", "screw_left_2", "screw_right_1", "screw_right_2"]
+  },
+  {
+   "id": "rivet",
+   "name": "Bright rivet of the floor",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 6.2, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "two heads"}, "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "flat head"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#c4c5c6",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928400064jhmmk8.jpg",
+     "shows": "two rivets at the rear",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "M_REAR",
+     "url": "https://cdn-media.empowertribe.com/7fe1691eeeb74eb295dda5e61cec7fa0/Image_BE_0700-AAB_BCD3000_Rear_XL.png",
+     "shows": "seen under the case",
+     "found_on": "https://www.behringer.com/en/products/0700-AAB"
+    }
+   ],
+   "build": ["Flat round head."],
+   "unknown": ["what it holds inside: probably the mains socket board"],
+   "used_for": ["rivet_1", "rivet_2"]
+  },
+  {
+   "id": "dial_ring",
+   "name": "Sunk scale ring round a knob",
+   "kind": "dial",
+   "count": 18,
+   "size": {
+    "dia": {"v": 27.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer ring"},
+    "h": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "floor about 1 to 1.2 mm below the panel in B0, C1 and A0"}
+   },
+   "dims": {
+    "opening_dia": {"v": 27.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer ring"},
+    "inner_ring_dia": {"v": 20.4, "c": "drw", "src": "TOP", "tol": 0.3, "how": "inner ring"},
+    "ticks": 16,
+    "tick_step_deg": {"v": 20.0, "c": "photo", "src": "B1", "tol": 1, "how": "from 210 round to 150 degrees"},
+    "depth": {"v": 1.1, "c": "est", "src": null, "tol": 0.4, "how": "shift of the ring in three photos"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B1+B0+TOP",
+    "tol": 0.4,
+    "base": "floor of the ring",
+    "solids": [
+     {"rz": [[0, 0], [13.85, 0], [13.85, 1.3], [13.35, 1.3], [13.1, 0.45], [10.3, 0.45], [10.1, 0.2], [0, 0.2]]},
+     {"box": [0.35, 3.0, 0.12], "at": [-5.85, 10.132, 0.42], "turn": 210, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-8.963, 7.521, 0.42], "turn": 230, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-10.994, 4.002, 0.42], "turn": 250, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-11.7, 0.0, 0.42], "turn": 270, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-10.994, -4.002, 0.42], "turn": 290, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-8.963, -7.521, 0.42], "turn": 310, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-5.85, -10.132, 0.42], "turn": 330, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [-2.032, -11.522, 0.42], "turn": 350, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [2.032, -11.522, 0.42], "turn": 370, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [5.85, -10.132, 0.42], "turn": 390, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [8.963, -7.521, 0.42], "turn": 410, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [10.994, -4.002, 0.42], "turn": 430, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [11.7, -0.0, 0.42], "turn": 450, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [10.994, 4.002, 0.42], "turn": 470, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [8.963, 7.521, 0.42], "turn": 490, "colour": "#77766f"},
+     {"box": [0.35, 3.0, 0.12], "at": [5.85, 10.132, 0.42], "turn": 510, "colour": "#77766f"}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "part of the top shell",
+   "colour": "#1b1c1f",
+   "finish": "satin, a little smoother than the shell",
+   "detail": ["16 fine radial marks, 20 degrees apart, none in the 60 degree gap toward the player; worn units show them light grey, new ones nearly black."],
+   "references": [
+    {
+     "source": "B1",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839900kdr22b8.jpg",
+     "shows": "ring and marks close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "UPR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-178961515184565m2f8i67294.jpg",
+     "shows": "ring and marks, second unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "all 15",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "both ring diameters",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Turn the shallow dish.", "Sixteen fine marks 3 mm long."],
+   "used_for": [
+    "ring.mic.high",
+    "ring.mic.level",
+    "ring.mic.low",
+    "ring.fx.knob_1",
+    "ring.fx.knob_2",
+    "ring.fx.knob_3",
+    "ring.fx.knob_4",
+    "ring.output.master",
+    "ring.output.phones_vol",
+    "ring.output.phones_mix",
+    "ring.deck_a.low",
+    "ring.deck_a.mid",
+    "ring.deck_a.high",
+    "ring.deck_a.gain",
+    "ring.deck_b.gain",
+    "ring.deck_b.low",
+    "ring.deck_b.mid",
+    "ring.deck_b.high"
+   ]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 18,
+   "size": {
+    "dia": {"v": 15.1, "c": "photo", "src": "B0+B2+ABOVE", "tol": 0.4, "how": "over the ribs at the bottom; the drawing has 14.7"},
+    "h": {"v": 17.0, "c": "photo", "src": "B0+A0+ABOVE", "tol": 0.5, "how": "0.8 below the panel to the top"},
+    "top_dia": {"v": 10.6, "c": "photo", "src": "B0+A0+FR_R", "tol": 0.3, "how": "edge of the flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 27.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "ring"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "B1", "tol": 0.2, "how": "ridge"},
+    "pointer_len": {"v": 3.0, "c": "photo", "src": "B1", "tol": 0.4, "how": "ridge on the top"},
+    "ribs": 10,
+    "top_disc_dia": {"v": 6.2, "c": "photo", "src": "B0+FR_R", "tol": 0.4, "how": "round field in the middle"},
+    "top_above_panel": {"v": 16.2, "c": "photo", "src": "B0+A0+ABOVE", "tol": 0.5, "how": "highest point over the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B0+A0+FR_R+B1",
+    "tol": 0.4,
+    "base": "lower edge of the knob, 0.8 below the panel",
+    "solids": [
+     {"rz": [[0, 0], [7.5, 0], [7.55, 0.5], [6.9, 6], [6.1, 12], [5.45, 16.1], [5.1, 16.6], [3.1, 17.0], [3.05, 16.75], [0, 16.75]]},
+     {"path": [[2.781, -8.56, -1], [2.117, -6.515, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[7.281, -5.29, -1], [5.542, -4.026, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[9.0, -0.0, -1], [6.85, -0.0, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[7.281, 5.29, -1], [5.542, 4.026, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[2.781, 8.56, -1], [2.117, 6.515, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[-2.781, 8.56, -1], [-2.117, 6.515, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[-7.281, 5.29, -1], [-5.542, 4.026, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[-9.0, 0.0, -1], [-6.85, 0.0, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[-7.281, -5.29, -1], [-5.542, -4.026, 17.6]], "dia": 3.4, "cut": true},
+     {"path": [[-2.781, -8.56, -1], [-2.117, -6.515, 17.6]], "dia": 3.4, "cut": true},
+     {"box": [1.1, 3.0, 1.0], "at": [0, -4.6, 16.2]}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#c9cac8", "body_color": "#c9cac8", "pointer_color": "#c9cac8"},
+   "material": "ABS (est)",
+   "colour": "#c9cac8",
+   "finish": "satin silver paint",
+   "detail": [
+    "Ten broad ribs with hollows between them, deeper at the bottom.",
+    "Flat bevelled top with a slightly sunk round field.",
+    "The pointer is a raised ridge that runs over the edge of the top and sticks out 0.8 mm; it has no colour of its own."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "marks of the ring from 210 to 150 degrees"}},
+   "mount": "push fit on a pot shaft (est)",
+   "references": [
+    {
+     "source": "B1",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839900kdr22b8.jpg",
+     "shows": "top, ribs and pointer close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "UPR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-178961515184565m2f8i67294.jpg",
+     "shows": "side and top close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "eight knobs",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "FXC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928399804nueus8.jpg",
+     "shows": "FX knobs",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    }
+   ],
+   "build": ["Turn the cone.", "Cut ten hollows.", "Bevel the top, sink the middle field, add the ridge."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "mic.high",
+    "mic.level",
+    "mic.low",
+    "fx.knob_1",
+    "fx.knob_2",
+    "fx.knob_3",
+    "fx.knob_4",
+    "output.master",
+    "output.phones_vol",
+    "output.phones_mix",
+    "deck_a.low",
+    "deck_a.mid",
+    "deck_a.high",
+    "deck_a.gain",
+    "deck_b.gain",
+    "deck_b.low",
+    "deck_b.mid",
+    "deck_b.high"
+   ]
+  },
+  {
+   "id": "key_led",
+   "name": "Small key with a lamp window",
+   "kind": "button",
+   "count": 21,
+   "size": {
+    "w": {"v": 15.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "d": {"v": 9.79, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "h": {"v": 2.1, "c": "photo", "src": "B0+B2+FR_R+A0", "tol": 0.4, "how": "rear edge of the cap over the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "front_edge_h": {"v": 0.8, "c": "photo", "src": "B0+B2+FR_R+A0", "tol": 0.4, "how": "front edge of the cap over the panel"},
+    "opening_w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.3, "how": "opening"},
+    "opening_d": {"v": 10.35, "c": "drw", "src": "TOP", "tol": 0.3, "how": "opening"},
+    "opening_r": {"v": 3.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "opening"},
+    "window_w": {"v": 5.04, "c": "drw", "src": "TOP", "tol": 0.2, "how": "window"},
+    "window_d": {"v": 2.02, "c": "drw", "src": "TOP", "tol": 0.2, "how": "window"},
+    "window_y": {"v": 2.55, "c": "photo", "src": "ABOVE", "tol": 0.2, "how": "window centre before the middle of the key"},
+    "well_w": {"v": 17.47, "c": "drw", "src": "TOP", "tol": 0.3, "how": "shallow well"},
+    "well_d": {"v": 12.16, "c": "drw", "src": "TOP", "tol": 0.3, "how": "shallow well"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B0+B2+FR_R",
+    "tol": 0.4,
+    "base": "panel",
+    "solids": [
+     {
+      "inset": [[0, 0], [0, 1.2], [0.35, 1.85], [0.9, 2.15]],
+      "w": 15.05,
+      "d": 9.79,
+      "r": 3.1,
+      "within": {"side": [[-5.095, 0], [-5.095, 1.75], [-3.995, 2.1], [0, 1.95], [3.695, 1.1], [5.095, 0.45], [5.095, 0]], "w": 40}
+     },
+     {"inset": [[0, 0], [0, 1.5]], "w": 5.04, "d": 2.02, "r": 1.0, "at": [0, 2.55, 0.15], "colour": "#4a1a1c"}
+    ]
+   },
+   "look": {"type": "button", "style": "led_window", "cap_color": "#c9cac8", "light": "#ff2a2a"},
+   "material": "ABS (est)",
+   "colour": "#c9cac8",
+   "finish": "satin silver paint",
+   "detail": ["The lamp window is a small lying oval close to the front edge of the cap."],
+   "light": {"colour": "#ff2a2a", "where": "small window in the cap; dark grey when off"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short travel of a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "outline and opening",
+     "pdf_page": 6
+    },
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "cap close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cap from the side",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "FXC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928399804nueus8.jpg",
+     "shows": "FX keys close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    }
+   ],
+   "build": ["Rounded cap, its top falls toward the player.", "Black gap round it.", "Let the window in near the front edge."],
+   "unknown": ["switch below"],
+   "used_for": [
+    "output.key_lock",
+    "fx.on",
+    "fx.down",
+    "fx.up",
+    "fx.action",
+    "mic.ext_in_a",
+    "mic.ext_in_b",
+    "output.cue_a",
+    "output.cue_b",
+    "deck_a.low_kill",
+    "deck_a.mid_kill",
+    "deck_a.high_kill",
+    "deck_b.low_kill",
+    "deck_b.mid_kill",
+    "deck_b.high_kill",
+    "deck_a.reloop",
+    "deck_a.sync",
+    "deck_a.scratch",
+    "deck_b.reloop",
+    "deck_b.sync",
+    "deck_b.scratch"
+   ]
+  },
+  {
+   "id": "key_plain",
+   "name": "Small key without a lamp",
+   "kind": "button",
+   "count": 12,
+   "size": {
+    "w": {"v": 15.05, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "d": {"v": 9.79, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "h": {"v": 2.1, "c": "photo", "src": "B0+B2+FR_R+A0", "tol": 0.4, "how": "rear edge of the cap over the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.1, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "front_edge_h": {"v": 0.8, "c": "photo", "src": "B0+B2+FR_R+A0", "tol": 0.4, "how": "front edge of the cap over the panel"},
+    "opening_w": {"v": 15.75, "c": "drw", "src": "TOP", "tol": 0.3, "how": "opening"},
+    "opening_d": {"v": 10.35, "c": "drw", "src": "TOP", "tol": 0.3, "how": "opening"},
+    "opening_r": {"v": 3.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "opening"},
+    "well_w": {"v": 17.47, "c": "drw", "src": "TOP", "tol": 0.3, "how": "shallow well"},
+    "well_d": {"v": 12.16, "c": "drw", "src": "TOP", "tol": 0.3, "how": "shallow well"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B0+B2+FR_R",
+    "tol": 0.4,
+    "base": "panel",
+    "solids": [
+     {
+      "inset": [[0, 0], [0, 1.2], [0.35, 1.85], [0.9, 2.15]],
+      "w": 15.05,
+      "d": 9.79,
+      "r": 3.1,
+      "within": {"side": [[-5.095, 0], [-5.095, 1.75], [-3.995, 2.1], [0, 1.95], [3.695, 1.1], [5.095, 0.45], [5.095, 0]], "w": 40}
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "plain", "cap_color": "#c9cac8"},
+   "material": "ABS (est)",
+   "colour": "#c9cac8",
+   "finish": "satin silver paint",
+   "detail": ["Same cap without a window: SET CUE and SET LOOP plain, SEARCH and BEND with a dark printed sign."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short travel of a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "outline and opening",
+     "pdf_page": 6
+    },
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "cap close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cap from the side",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "FXC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928399804nueus8.jpg",
+     "shows": "FX keys close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    }
+   ],
+   "build": ["Rounded cap, its top falls toward the player.", "Black gap round it."],
+   "unknown": ["switch below"],
+   "used_for": [
+    "deck_a.set_cue",
+    "deck_a.set_loop",
+    "deck_a.search_back",
+    "deck_a.search_forward",
+    "deck_a.bend_minus",
+    "deck_a.bend_plus",
+    "deck_b.set_cue",
+    "deck_b.set_loop",
+    "deck_b.search_back",
+    "deck_b.search_forward",
+    "deck_b.bend_minus",
+    "deck_b.bend_plus"
+   ]
+  },
+  {
+   "id": "key_big",
+   "name": "PLAY and CUE key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.16, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "d": {"v": 13.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "h": {"v": 2.5, "c": "photo", "src": "B0+B2+FR_R+A0", "tol": 0.4, "how": "rear edge of the cap over the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cap"},
+    "front_edge_h": {"v": 1.0, "c": "photo", "src": "B0+B2+FR_R+A0", "tol": 0.4, "how": "front edge of the cap over the panel"},
+    "opening_w": {"v": 21.2, "c": "drw", "src": "TOP", "tol": 0.5, "how": "between cap and black ring"},
+    "opening_d": {"v": 14.6, "c": "drw", "src": "TOP", "tol": 0.5, "how": "between cap and black ring"},
+    "opening_r": {"v": 5.4, "c": "drw", "src": "TOP", "tol": 0.4, "how": "opening"},
+    "well_w": {"v": 23.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "shallow well"},
+    "well_d": {"v": 17.25, "c": "drw", "src": "TOP", "tol": 0.3, "how": "shallow well"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B0+B2+FR_R",
+    "tol": 0.4,
+    "base": "panel",
+    "solids": [
+     {
+      "inset": [[0, 0], [0, 1.6], [0.35, 2.25], [0.9, 2.55]],
+      "w": 20.16,
+      "d": 13.7,
+      "r": 5.0,
+      "within": {"side": [[-7.05, 0], [-7.05, 2.15], [-5.95, 2.5], [0, 2.35], [5.65, 1.3], [7.05, 0.65], [7.05, 0]], "w": 40}
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "plain", "cap_color": "#c9cac8"},
+   "material": "ABS (est)",
+   "colour": "#c9cac8",
+   "finish": "satin silver paint",
+   "detail": ["Plain cap with a dark grey sign; its lamp is a separate window in the panel above it."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short travel of a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "outline",
+     "pdf_page": 6
+    },
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "cap and sign",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "B2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839928zlo0oj8.jpg",
+     "shows": "cap from the left",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cap from the front",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    }
+   ],
+   "build": ["Rounded cap, its top falls toward the player.", "Black gap round it."],
+   "unknown": ["switch below"],
+   "used_for": ["deck_a.play", "deck_a.cue", "deck_b.play", "deck_b.cue"]
+  },
+  {
+   "id": "lamp",
+   "name": "Lamp window in the panel",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "w": {"v": 7.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "dish"},
+    "d": {"v": 4.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "dish"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "depth of the dish, from its shade"}
+   },
+   "dims": {
+    "opening_w": {"v": 7.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "dish"},
+    "opening_d": {"v": 4.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "dish"},
+    "opening_r": 1.6,
+    "lens_w": {"v": 4.9, "c": "photo", "src": "B0+ABOVE", "tol": 0.3, "how": "slit"},
+    "lens_d": {"v": 1.5, "c": "photo", "src": "B0+ABOVE", "tol": 0.2, "how": "slit"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B0+ABOVE",
+    "tol": 0.4,
+    "base": "floor of the dish, 0.9 below the panel",
+    "solids": [
+     {"inset": [[0, 0], [0, 0.25]], "w": 7.9, "d": 4.9, "r": 1.6, "colour": "#17181a"},
+     {"inset": [[0, 0], [0, 0.35], [0.2, 0.5]], "w": 4.9, "d": 1.5, "r": 0.7, "at": [0, 0, 0.25], "colour": "#7a2326"},
+     {"inset": [[0, 0], [0, 0.9]], "w": 7.8, "d": 0.5, "r": 0.2, "at": [0, -2.2, 0], "colour": "#1d1e20"}
+    ]
+   },
+   "look": {"type": "led", "color": "#ff2a2a"},
+   "material": "clear plastic in the shell",
+   "colour": "#6e2023",
+   "finish": "glossy",
+   "light": {"colour": "#ff2a2a", "where": "slit in the dish; POWER and CLIP red, PLAY and CUE red or green (see gaps)"},
+   "references": [
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "lamp over PLAY close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "UPR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-178961515184565m2f8i67294.jpg",
+     "shows": "POWER lamp lit red",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "all six",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "dish outline",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shallow oval dish with sloping walls.", "Slit with a clear lens in its floor."],
+   "used_for": ["deck_a.play_lamp", "deck_a.cue_lamp", "deck_b.play_lamp", "deck_b.cue_lamp", "mic.clip", "output.power"]
+  },
+  {
+   "id": "jog",
+   "name": "Scratch wheel",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 60.7, "c": "drw", "src": "TOP", "tol": 0.3, "how": "wheel; B0, B2 and A0 agree within 0.3"},
+    "h": {"v": 5.4, "c": "photo", "src": "B2+FR_R+A0", "tol": 0.6, "how": "middle over the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 61.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "well"},
+    "rim_h": {"v": 2.4, "c": "photo", "src": "B0+B2+A0", "tol": 0.4, "how": "rim over the panel"},
+    "flat_dia": {"v": 40.0, "c": "photo", "src": "B2+FR_R+A0", "tol": 1, "how": "flat middle, 5 mm over the panel"},
+    "slots": 12,
+    "slot_w": {"v": 0.95, "c": "photo", "src": "B0", "tol": 0.2, "how": "slot"},
+    "slot_r0": {"v": 19.4, "c": "photo", "src": "B0+ABOVE", "tol": 0.4, "how": "inner end"},
+    "slot_r1": {"v": 27.8, "c": "photo", "src": "B0+ABOVE", "tol": 0.5, "how": "outer end"},
+    "hollows": 12,
+    "hollow_w": {"v": 6.5, "c": "photo", "src": "ABOVE", "tol": 0.6, "how": "finger hollow at the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B2+FR_R+A0+ABOVE",
+    "tol": 0.5,
+    "base": "panel",
+    "solids": [
+     {"rz": [[0, 0], [30.35, 0], [30.35, 2.1], [30.0, 2.6], [28, 3.05], [24, 4.0], [20.5, 4.9], [18, 5.15], [10, 5.3], [0, 5.35]]},
+     {"box": [0.95, 8.6, 3], "at": [6.108, -22.796, 3.2], "axis": [0.055, -0.204, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [16.688, -16.688, 3.2], "axis": [0.149, -0.149, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [22.796, -6.108, 3.2], "axis": [0.204, -0.055, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [22.796, 6.108, 3.2], "axis": [0.204, 0.055, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [16.688, 16.688, 3.2], "axis": [0.149, 0.149, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [6.108, 22.796, 3.2], "axis": [0.055, 0.204, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [-6.108, 22.796, 3.2], "axis": [-0.055, 0.204, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [-16.688, 16.688, 3.2], "axis": [-0.149, 0.149, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [-22.796, 6.108, 3.2], "axis": [-0.204, 0.055, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [-22.796, -6.108, 3.2], "axis": [-0.204, -0.055, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [-16.688, -16.688, 3.2], "axis": [-0.149, -0.149, 0.977], "cut": true},
+     {"box": [0.95, 8.6, 3], "at": [-6.108, -22.796, 3.2], "axis": [-0.055, -0.204, 0.977], "cut": true},
+     {"path": [[0.0, -17.0, 12.45], [0.0, -34.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[8.5, -14.722, 12.45], [17.0, -29.445, 7.6]], "dia": 14, "cut": true},
+     {"path": [[14.722, -8.5, 12.45], [29.445, -17.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[17.0, -0.0, 12.45], [34.0, -0.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[14.722, 8.5, 12.45], [29.445, 17.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[8.5, 14.722, 12.45], [17.0, 29.445, 7.6]], "dia": 14, "cut": true},
+     {"path": [[0.0, 17.0, 12.45], [0.0, 34.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[-8.5, 14.722, 12.45], [-17.0, 29.445, 7.6]], "dia": 14, "cut": true},
+     {"path": [[-14.722, 8.5, 12.45], [-29.445, 17.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[-17.0, 0.0, 12.45], [-34.0, 0.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[-14.722, -8.5, 12.45], [-29.445, -17.0, 7.6]], "dia": 14, "cut": true},
+     {"path": [[-8.5, -14.722, 12.45], [-17.0, -29.445, 7.6]], "dia": 14, "cut": true}
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "solid", "cap_color": "#26282b"},
+   "material": "ABS (est)",
+   "colour": "#26282b",
+   "finish": "satin black, brighter than the shell",
+   "detail": [
+    "One piece, no display and no touch plate: flat middle, sloping edge zone with 12 cut slots and 12 tongue shaped finger hollows between them (the manual draws the hollows only).",
+    "Turns without end, so the slots stand at any angle."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true},
+   "references": [
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "slots and hollows",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "left wheel close",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "A0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151516586vqxbg741312.jpg",
+     "shows": "height of the rim",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "diameter",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Turn the disc.", "Cut the 12 slots and 12 hollows.", "Leave a 0.5 mm dark gap to the well."],
+   "unknown": ["bearing and encoder below"],
+   "used_for": ["deck_a.jog", "deck_b.jog"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 17.1, "c": "drw", "src": "TOP", "tol": 0.4, "how": "over the base"},
+     "d": {"v": 13.9, "c": "photo", "src": "B0+B2", "tol": 0.5, "how": "over the base"},
+     "h": {"v": 12.9, "c": "photo", "src": "B0+B2", "tol": 0.5, "how": "top over the panel"},
+     "color": "#c9cac8",
+     "line": false
+    }
+   },
+   "dims": {
+    "ridge_w": {"v": 15.7, "c": "photo", "src": "B0+B2", "tol": 0.3, "how": "top ridge"},
+    "ridge_d": {"v": 5.6, "c": "photo", "src": "ABOVE", "tol": 0.3, "how": "6.0 at its ends, 5.2 in the middle"},
+    "groove_w": {"v": 0.4, "c": "photo", "src": "B0", "tol": 0.15, "how": "line on the ridge"},
+    "under_edge": {"v": 1.3, "c": "est", "src": null, "tol": 0.5, "how": "gap under the cap in B0 and FR_R"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B0+B2+ABOVE+FR_R",
+    "tol": 0.5,
+    "base": "panel",
+    "solids": [
+     {
+      "pts": [[-8.3, 1.3], [-8.55, 2.2], [-8.4, 6], [-8.05, 10.5], [-7.85, 12.4], [-7.4, 12.9], [7.4, 12.9], [7.85, 12.4], [8.05, 10.5], [8.4, 6], [8.55, 2.2], [8.3, 1.3]],
+      "d": 30,
+      "within": {
+       "side": [
+        [-6.7, 1.3], [-6.95, 2.2], [-6.3, 4.2], [-5.0, 7.2], [-3.9, 10], [-3.1, 12], [-2.7, 12.75], [-0.3, 12.9], [-0.2, 12.3], [0.2, 12.3], [0.3, 12.9], [2.7, 12.75],
+        [3.1, 12], [3.9, 10], [5.0, 7.2], [6.3, 4.2], [6.95, 2.2], [6.7, 1.3]
+       ],
+       "w": 40
+      }
+     },
+     {"box": [1.6, 6.5, 2.2], "at": [0, 0, 0], "colour": "#17181a"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "ABS (est)",
+   "colour": "#c9cac8",
+   "finish": "satin silver paint",
+   "detail": [
+    "Tent with hollow long sides and a narrow top ridge; a fine groove runs over the middle of the ridge.",
+    "The same cap on all five faders; on the crossfader it is turned by 90 degrees."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 59.8, "c": "drw", "src": "TOP", "tol": 0.4, "how": "scale from end to end"}},
+   "mount": "push fit on the fader lever (est)",
+   "references": [
+    {
+     "source": "B0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839819zl53v98.jpg",
+     "shows": "cap from the front",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "B2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-1783058392839928zlo0oj8.jpg",
+     "shows": "cap from the left",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cap from the front right",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "ridge from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "outline",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Shape the front outline and the end outline, keep what they share.", "Cut the 0.4 mm groove."],
+   "unknown": ["lever inside"],
+   "used_for": ["deck_a.pitch", "deck_b.pitch", "deck_a.volume", "deck_b.volume", "mixer.crossfader"]
+  },
+  {
+   "id": "switch_well",
+   "name": "Power switch well",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 25.3, "c": "photo", "src": "RE_L+RE_S", "tol": 0.5, "how": "outer edge"},
+    "hgt": {"v": 19.4, "c": "photo", "src": "RE_L+RE_S", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "sloping walls seen from both sides"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_L+RE_S",
+    "tol": 0.6,
+    "base": "4 mm behind the wall",
+    "solids": [{"box": [25.3, 19.4, 4]}, {"inset": [[4.8, 0], [4.8, 0.6], [0.4, 5]], "w": 25.3, "d": 19.4, "r": 0.6, "at": [0, 0, 0.5], "cut": true}]
+   },
+   "look": {"type": "label"},
+   "material": "ABS (est)",
+   "colour": "#232427",
+   "finish": "matt",
+   "detail": ["Square funnel sunk into the wall round the switch key; the walls slope inward."],
+   "references": [
+    {
+     "source": "RE_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3753f7ed-4ef5-4d9a-a205-e28d066e96bb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "well close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_A",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/57f9162b-2c7e-411c-87cf-aa70fce672fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "sloping walls",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    }
+   ],
+   "build": ["Frame with sloping inner walls."],
+   "used_for": ["switch_well"]
+  },
+  {
+   "id": "power_key",
+   "name": "POWER push switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.4, "c": "photo", "src": "RE_L+RE_S", "tol": 0.6, "how": "key"},
+    "hgt": {"v": 14.4, "c": "photo", "src": "RE_L+RE_S", "tol": 0.6, "how": "key"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "stands a little out of the wall when off"}
+   },
+   "look": {"type": "switch", "style": "push"},
+   "material": "plastic",
+   "colour": "#1a1b1d",
+   "finish": "matt",
+   "detail": ["Plain square key with a slightly rounded edge. Off = out."],
+   "motion": {"kind": "press latch", "axis": "y", "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "manual: out = off"}},
+   "references": [
+    {
+     "source": "RE_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3753f7ed-4ef5-4d9a-a205-e28d066e96bb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "key close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "key straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "CTRL",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "OFF position is out",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Rounded block in the well."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "inlet",
+   "name": "Mains inlet, two-pole",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.2, "c": "photo", "src": "RE_L+RE_S", "tol": 0.5, "how": "face"},
+    "hgt": {"v": 12.8, "c": "photo", "src": "RE_L+RE_S", "tol": 0.4, "how": "face"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "face almost level with the wall"}
+   },
+   "dims": {
+    "opening": {"v": 16.2, "c": "photo", "src": "RE_S", "tol": 0.5, "how": "figure-eight hole, wide"},
+    "opening_h": {"v": 7.7, "c": "photo", "src": "RE_S", "tol": 0.5, "how": "figure-eight hole, high"},
+    "pin_pitch": {"v": 8.5, "c": "photo", "src": "RE_S", "tol": 0.3, "how": "two pins"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_L+RE_S",
+    "tol": 0.4,
+    "base": "wall",
+    "solids": [
+     {"inset": [[0, -9], [0, 0.5], [0.4, 0.6]], "w": 20.2, "d": 12.8, "r": 2},
+     {"cyl": [7.7, 9], "at": [-4.25, 0, -8], "cut": true},
+     {"cyl": [7.7, 9], "at": [4.25, 0, -8], "cut": true},
+     {"box": [8, 5, 9], "at": [0, 0, -8], "cut": true},
+     {"cyl": [2.4, 6.5], "at": [-4.25, 0, -8], "colour": "#d5d5d2", "metal": true},
+     {"cyl": [2.4, 6.5], "at": [4.25, 0, -8], "colour": "#d5d5d2", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "iec_c8"},
+   "material": "black plastic, nickel pins",
+   "colour": "#121314",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "RE_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3753f7ed-4ef5-4d9a-a205-e28d066e96bb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "inlet close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place, pins",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "SPEC",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "standard IEC receptacle",
+     "pdf_page": 15
+    }
+   ],
+   "build": ["Block with a figure-eight hole and two pins."],
+   "standard_part": "iec-c8-inlet",
+   "used_for": ["rear.mains"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.8, "c": "photo", "src": "RE_L+RE_S", "tol": 0.4, "how": "shell"},
+    "hgt": {"v": 10.6, "c": "photo", "src": "RE_L+RE_S", "tol": 0.4, "how": "shell"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "level with the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_L+RE_S",
+    "tol": 0.4,
+    "base": "wall",
+    "solids": [
+     {"box": [11.8, 10.6, 8.3], "at": [0, 0, -8]},
+     {"pts": [[-4.2, -3.9], [4.2, -3.9], [4.2, 2.2], [2.6, 3.9], [-2.6, 3.9], [-4.2, 2.2]], "d": 20, "at": [0, 0, 3], "axis": [0, -1, 0], "cut": true},
+     {"box": [5.6, 3.2, 7], "at": [0, 0, -8], "colour": "#1a1a1b"},
+     {"box": [11.2, 10, 0.8], "at": [0, 0, -8], "colour": "#101011"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel plated steel, black insert",
+   "colour": "#cfc7ae",
+   "finish": "metal",
+   "references": [
+    {
+     "source": "RE_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3753f7ed-4ef5-4d9a-a205-e28d066e96bb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "socket close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "RE_A",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/57f9162b-2c7e-411c-87cf-aa70fce672fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "socket at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    }
+   ],
+   "build": ["Metal shell with the two cut corners on top.", "Black tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "rca_white",
+   "name": "Phono socket, white",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "RE_R+RE_S", "tol": 0.3, "how": "gold shell: 98 px where 14.0 mm between two sockets are 165 px (RE_S); 8.1 in RE_R"},
+    "protrude": {"v": 8.8, "c": "photo", "src": "RE_S+RE_A", "tol": 1.5, "how": "case 290.5 plus this gives the published 300"}
+   },
+   "dims": {"insert_colour": "#f1efe8", "wall_hole_dia": {"v": 10.9, "c": "photo", "src": "RE_R", "tol": 0.4, "how": "dark hole round it"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_R+RE_S",
+    "tol": 0.5,
+    "base": "wall",
+    "solids": [
+     {"rz": [[4.15, 0], [4.15, 8.5], [3.9, 8.8], [0, 8.8]]},
+     {"cyl": [6.6, 5], "at": [0, 0, 7.4], "cut": true},
+     {"cyl": [6.5, 0.9], "at": [0, 0, 7.2], "colour": "#f1efe8"},
+     {"cyl": [3.4, 1.0], "at": [0, 0, 7.15], "colour": "#1b1b1b"},
+     {"cyl": [10.9, 0.12], "at": [0, 0, 0], "colour": "#0a0a0b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold coloured metal, plastic insert",
+   "colour": "#c9ad6a",
+   "finish": "gold metal",
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "socket close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "RE_A",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/57f9162b-2c7e-411c-87cf-aa70fce672fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "how far it stands out",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    }
+   ],
+   "build": ["Gold tube with a coloured insert and a centre hole."],
+   "standard_part": "rca-phono-socket",
+   "used_for": ["rear.master_l", "rear.in_b_l", "rear.in_a_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "Phono socket, red",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "RE_R+RE_S", "tol": 0.3, "how": "gold shell: 98 px where 14.0 mm between two sockets are 165 px (RE_S); 8.1 in RE_R"},
+    "protrude": {"v": 8.8, "c": "photo", "src": "RE_S+RE_A", "tol": 1.5, "how": "case 290.5 plus this gives the published 300"}
+   },
+   "dims": {"insert_colour": "#d9303a", "wall_hole_dia": {"v": 10.9, "c": "photo", "src": "RE_R", "tol": 0.4, "how": "dark hole round it"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_R+RE_S",
+    "tol": 0.5,
+    "base": "wall",
+    "solids": [
+     {"rz": [[4.15, 0], [4.15, 8.5], [3.9, 8.8], [0, 8.8]]},
+     {"cyl": [6.6, 5], "at": [0, 0, 7.4], "cut": true},
+     {"cyl": [6.5, 0.9], "at": [0, 0, 7.2], "colour": "#d9303a"},
+     {"cyl": [3.4, 1.0], "at": [0, 0, 7.15], "colour": "#1b1b1b"},
+     {"cyl": [10.9, 0.12], "at": [0, 0, 0], "colour": "#0a0a0b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold coloured metal, plastic insert",
+   "colour": "#c9ad6a",
+   "finish": "gold metal",
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "socket close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "RE_A",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/57f9162b-2c7e-411c-87cf-aa70fce672fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "how far it stands out",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    }
+   ],
+   "build": ["Gold tube with a coloured insert and a centre hole."],
+   "standard_part": "rca-phono-socket",
+   "used_for": ["rear.master_r", "rear.in_b_r", "rear.in_a_r"]
+  },
+  {
+   "id": "rca_washer",
+   "name": "Metal ring round the foot of the two output sockets",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.6, "c": "photo", "src": "RE_R", "tol": 0.4, "how": "fills the 10.9 mm hole of the wall"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "thin sheet, about level with the wall"}
+   },
+   "profile": {"kind": "rz", "c": "photo", "src": "RE_R+RE_S", "tol": 0.5, "base": "wall", "rz": [[4.2, 0], [5.3, 0], [5.3, 0.3], [4.2, 0.3], [4.2, 0]]},
+   "look": {"type": "ring"},
+   "material": "nickel plated steel (est)",
+   "colour": "#cfcbb8",
+   "finish": "bright metal",
+   "detail": ["Only at MASTER OUTPUT L and R: the hole shows bright metal with small slits; round the four inputs it is dark."],
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "bright ring in the hole, close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "ring round both output sockets",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    }
+   ],
+   "build": ["Thin ring round the foot of the socket."],
+   "used_for": ["rca_washer_l", "rca_washer_r"]
+  },
+  {
+   "id": "line_switch",
+   "name": "PHONO / LINE slide or push switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.3, "c": "photo", "src": "RE_R+RE_S", "tol": 0.4, "how": "cap"},
+    "hgt": {"v": 5.4, "c": "photo", "src": "RE_R+RE_S", "tol": 0.4, "how": "cap"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "seen at an angle in RE_A"}
+   },
+   "look": {"type": "switch", "style": "push"},
+   "material": "plastic",
+   "colour": "#121314",
+   "finish": "satin",
+   "detail": ["A triangle outline that points up is moulded in the middle of the cap."],
+   "motion": {"kind": "press latch", "axis": "y", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "push switch"}},
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cap close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "CTRL",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "what it does",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Small rounded block in a tight opening."],
+   "unknown": ["pressed = LINE or PHONO: the arrows say up and down"],
+   "used_for": ["rear.phono_line"]
+  },
+  {
+   "id": "xlr",
+   "name": "Microphone socket, XLR female",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.6, "c": "photo", "src": "RE_R+RE_S", "tol": 0.6, "how": "outer ring"},
+    "protrude": {"v": 2.2, "c": "est", "src": null, "tol": 1, "how": "round collar seen at an angle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_R+RE_S",
+    "tol": 0.6,
+    "base": "wall",
+    "solids": [
+     {"rz": [[0, -9], [11.8, -9], [11.8, 1.4], [11.0, 2.2], [9.6, 2.2], [9.6, -4], [8.1, -4], [8.1, 1.2], [0, 1.2]]},
+     {"cyl": [2.9, 14], "at": [-3.9, -0.6, -8.7], "cut": true},
+     {"cyl": [2.9, 14], "at": [3.9, -0.6, -8.7], "cut": true},
+     {"cyl": [2.9, 14], "at": [0, 3.4, -8.7], "cut": true},
+     {"cyl": [2.0, 5], "at": [-3.9, -0.6, -8.6], "colour": "#c8b26a", "metal": true},
+     {"cyl": [2.0, 5], "at": [3.9, -0.6, -8.6], "colour": "#c8b26a", "metal": true},
+     {"cyl": [2.0, 5], "at": [0, 3.4, -8.6], "colour": "#c8b26a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_f"},
+   "material": "black plastic",
+   "colour": "#121314",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "socket close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "RE_A",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/57f9162b-2c7e-411c-87cf-aa70fce672fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "collar at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    }
+   ],
+   "build": ["Collar, ring gap, insert with three holes; no release lever seen."],
+   "standard_part": "xlr-female-round",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "gnd",
+   "name": "GND knurled screw",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.7, "c": "photo", "src": "RE_R+RE_S", "tol": 0.4, "how": "head: 7.5 in RE_R, 7.8 in RE_S"},
+    "protrude": {"v": 8.0, "c": "photo", "src": "RE_S+UNDER", "tol": 1.5, "how": "stands out of the wall"}
+   },
+   "dims": {"knurl": "fine straight"},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "RE_R+UNDER",
+    "tol": 0.6,
+    "base": "wall",
+    "solids": [{"cyl": [4, 3]}, {"rz": [[0, 2.5], [3.6, 2.5], [3.85, 2.8], [3.85, 7.7], [3.6, 8.0], [0, 8.0]]}]
+   },
+   "look": {"type": "terminal"},
+   "material": "brass",
+   "colour": "#a8965c",
+   "finish": "brushed brass",
+   "references": [
+    {
+     "source": "RE_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1097be9e-da32-415c-9893-6b18de437ea5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "head close",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "RE_S",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151517464qes23i615.jpg",
+     "shows": "place",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/3d2954f55227cad8c46b1cb559cff7a66afed9bc1e66084125cd8ef206ac5731/i-img1200x1200-17830583928400064jhmmk8.jpg",
+     "shows": "how far it stands out",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/t1235780330"
+    }
+   ],
+   "build": ["Knurled head on a short thread."],
+   "used_for": ["rear.gnd"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone jack, 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.6, "c": "photo", "src": "A0+B0+FR_R", "tol": 0.5, "how": "threaded tube"},
+    "h": {"v": 6.0, "c": "photo", "src": "ABOVE+A0+B0", "tol": 1, "how": "back wall to the mouth of the tube"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 12.7, "c": "photo", "src": "A0+B0+FR_R", "tol": 0.8, "how": "hexagonal nut"},
+    "nut_h": {"v": 2.2, "c": "est", "src": null, "tol": 0.5, "how": "seen at an angle"},
+    "hole_dia": {"v": 6.35, "c": "pub", "src": "SPEC", "how": "1/4 inch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "A0+B0+FR_R",
+    "tol": 0.6,
+    "base": "back wall of the recess",
+    "solids": [
+     {"cyl": [14.6, 0.5]},
+     {"xy": [[7.3, 0.0], [3.65, 6.322], [-3.65, 6.322], [-7.3, 0.0], [-3.65, -6.322], [3.65, -6.322]], "h": 2.3, "at": [0, 0, 0.4]},
+     {"rz": [[4.8, 0], [4.8, 5.6], [4.4, 6.0], [0, 6.0]]},
+     {"cyl": [6.4, 7], "at": [0, 0, 0.6], "cut": true},
+     {"cyl": [6.3, 0.3], "at": [0, 0, 0.5], "colour": "#0a0a0a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "trs"},
+   "material": "nickel plated brass",
+   "colour": "#c2bfae",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "A0",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/7bcda4a9eb4ba158f52839f175093320ae9a08ab0cc2cc644f11ca1303465cfa/i-img1200x900-17896151516586vqxbg741312.jpg",
+     "shows": "jack from the front",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1244905128"
+    },
+    {
+     "source": "FR_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e429151c-b1fd-46b6-bf5b-526c37bc6653?rule=ecg_mp_eps$_87.jpg",
+     "shows": "jack from the right",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2481261705-behringer-b-control-deejay-bcd3000-dj-controller"
+    },
+    {
+     "source": "ABOVE",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/c4f4400b-bead-4628-b4b6-d46cf07104a7?rule=ecg_mp_eps$_87.jpg",
+     "shows": "jack from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2474231064-behringer-b-control-deejay-bcd3000"
+    },
+    {
+     "source": "SPEC",
+     "url": "https://www.allfordj.ru/upload/iblock/f63/rukovodstvo_polzovatelya_behringer_bcd_3000_b_control_deejay.pdf",
+     "shows": "1/4 inch stereo",
+     "pdf_page": 15
+    }
+   ],
+   "build": ["Washer, hexagonal nut, threaded tube with the hole."],
+   "standard_part": "jack-6-35-panel",
+   "used_for": ["phones_jack"]
+  }
+ ]
+}

@@ -342,7 +342,9 @@ def pivot(p, c, w, h, z, spec, rear, metal):
         rod(yoke, (sign * (r - 1), 0, z), (sign * (r + 1.02), 0, z), 1.12, S.recess)
     S.cyl(yoke, 0, 0, h - 1.8, 4, 0.99, S.poly)
     S.screw(yoke, 0, 0, h - 0.51, 2.55)
-    stub = spec["rear_stub"]
+    stub = spec.get("rear_stub")
+    if not stub:
+        return
     rod(
         p,
         (0, 0, z),
@@ -367,7 +369,10 @@ def mechanism(p, q, w, d, h):
         a = radians(f("headshell_axis_deg", 0))
         u = Vector((sin(a), -cos(a), 0))
     names = [x for x in S.dev.deck if x["type"] == "counterweight"]
-    rear = Vector((names[0]["x"] - c["x"], c["y"] - names[0]["y"], 0)).normalized()
+    if names:
+        rear = Vector((names[0]["x"] - c["x"], c["y"] - names[0]["y"], 0)).normalized()
+    else:  # no counterweight: straight on behind the tube
+        rear = Vector((path[0][0] - path[1][0], path[1][1] - path[0][1], 0)).normalized()
     if t == "turntable_platter":
         base(p, q, w, h)
     elif t == "tonearm":
@@ -419,7 +424,7 @@ def mechanism(p, q, w, d, h):
                 not sleeve,
             )
     elif t == "locking_nut":
-        coupling(p, Vector((0, 0, z)), u, spec["headshell"], metal)
+        coupling(p, Vector((0, 0, z)), u, spec.get("headshell") or {}, metal)
     elif t == "arm_height_ring":
         r = w / 2
         inner = v((spec.get("height_ring") or {}).get("inner_dia_mm"), 2 * r - 16) / 2

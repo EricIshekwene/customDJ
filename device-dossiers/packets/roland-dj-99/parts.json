@@ -1,0 +1,1800 @@
+{
+ "schema": "parts/2.0",
+ "id": "roland-dj-99",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: olive sheet metal tray",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 217.1, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "x 3.4 to 220.5"},
+    "d": {"v": 292.8, "c": "est", "src": null, "tol": 1.0, "how": "front wall 295.6 (measured), rear wall 2.8 (est)"},
+    "h": {"v": 82.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "z 3.2 to 85.8, up to the underside of the plate"}
+   },
+   "dims": {
+    "thickness": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "cut edges are not visible; usual for a case of this size"},
+    "lower_bend_r": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "light band along the lower edge of front and rear"},
+    "dish_dia": {"v": 12.4, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "pressed round dish at each wall screw, outer edge (11.7 to 12.5)"},
+    "dish_floor_dia": {"v": 10.2, "c": "photo", "src": "A1+A2", "tol": 0.5, "how": "flat floor of the dish"},
+    "dish_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "shadow of the dish in the angled pictures; not measured directly"},
+    "notch_w": {"v": 11.8, "c": "photo", "src": "B_SOCK", "tol": 0.4, "how": "opening under the plate edge above each front and rear screw"},
+    "notch_hgt": {"v": 1.4, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "the same"},
+    "wall_screw_below_top": {"v": 12.9, "c": "photo", "src": "A1+A2", "tol": 0.7, "how": "12.3 to 13.4 on front, rear and both ends"}
+   },
+   "profile": {
+    "kind": "tray",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "base": "lower edge of the case, 3.2 above the desk; x and y from the middle of the case",
+    "solids": [
+     {"inset": [[1.2, 0], [0.75, 0.09], [0.35, 0.35], [0.09, 0.75], [0, 1.2], [0, 82.6]], "w": 217.1, "d": 292.8, "r": 1.0},
+     {"box": [215.1, 290.8, 90], "at": [0, 0, 1.0], "cut": true},
+     {"cyl": [14.0, 2.4], "at": [-70.85, 143.5, 71.4], "axis": [0, 1, 0]},
+     {"cyl": [14.0, 2.4], "at": [70.95, 143.5, 71.4], "axis": [0, 1, 0]},
+     {"cyl": [14.0, 2.4], "at": [-70.85, -143.5, 71.4], "axis": [0, -1, 0]},
+     {"cyl": [14.0, 2.4], "at": [70.95, -143.5, 71.4], "axis": [0, -1, 0]},
+     {"cyl": [14.0, 2.4], "at": [105.65, -111.7, 71.4], "axis": [1, 0, 0]},
+     {"cyl": [14.0, 2.4], "at": [105.65, -0.0, 71.4], "axis": [1, 0, 0]},
+     {"cyl": [14.0, 2.4], "at": [105.65, 111.2, 71.4], "axis": [1, 0, 0]},
+     {"cyl": [14.0, 2.4], "at": [-105.65, -111.7, 71.4], "axis": [-1, 0, 0]},
+     {"cyl": [14.0, 2.4], "at": [-105.65, -0.0, 71.4], "axis": [-1, 0, 0]},
+     {"cyl": [14.0, 2.4], "at": [-105.65, 111.2, 71.4], "axis": [-1, 0, 0]},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [-70.85, 146.4, 71.4], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [70.95, 146.4, 71.4], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [-70.85, -146.4, 71.4], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [70.95, -146.4, 71.4], "axis": [0, -1, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [108.55, -111.7, 71.4], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [108.55, -0.0, 71.4], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [108.55, 111.2, 71.4], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [-108.55, -111.7, 71.4], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [-108.55, -0.0, 71.4], "axis": [-1, 0, 0], "cut": true},
+     {"rz": [[0, -1.0], [4.9, -1.0], [5.2, -0.85], [5.75, -0.2], [6.2, 0.0], [6.2, 1.0], [0, 1.0]], "at": [-108.55, 111.2, 71.4], "axis": [-1, 0, 0], "cut": true},
+     {"box": [11.8, 6.0, 3.0], "at": [-70.85, 146.4, 81.2], "cut": true},
+     {"box": [11.8, 6.0, 3.0], "at": [-70.85, -146.4, 81.2], "cut": true},
+     {"box": [11.8, 6.0, 3.0], "at": [70.95, 146.4, 81.2], "cut": true},
+     {"box": [11.8, 6.0, 3.0], "at": [70.95, -146.4, 81.2], "cut": true},
+     {"box": [9, 8, 9], "at": [31.95, -146.4, 25.7], "cut": true},
+     {"box": [9, 8, 9], "at": [31.95, -146.4, 7.3], "cut": true},
+     {"box": [27.5, 8, 28.5], "at": [66.95, -146.4, 10.65], "cut": true},
+     {"box": [12.5, 8, 18.5], "at": [95.0, -146.4, 15.75], "cut": true},
+     {"box": [5.1, 8, 10.0], "at": [-46.55, -146.4, 14.75], "cut": true},
+     {"box": [5.1, 8, 10.0], "at": [-97.05, -146.4, 14.75], "cut": true},
+     {"cyl": [9.0, 8], "at": [-70.75, 142.4, 24.9], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.0, 8], "at": [70.75, 142.4, 24.9], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [6.0, 8], "at": [88.95, 142.4, 25.5], "axis": [0, 1, 0], "cut": true},
+     {"box": [10.4, 6.4, 8], "r": 3.19, "at": [37.65, 142.4, 25.65], "axis": [0, 1, 0], "cut": true},
+     {"box": [14.0, 0.8, 6.0], "at": [-70.85, 144.9, 76.4], "colour": "#c9cacb", "metal": true},
+     {"box": [14.0, 0.8, 6.0], "at": [-70.85, -144.9, 76.4], "colour": "#c9cacb", "metal": true},
+     {"box": [14.0, 0.8, 6.0], "at": [70.95, 144.9, 76.4], "colour": "#c9cacb", "metal": true},
+     {"box": [14.0, 0.8, 6.0], "at": [70.95, -144.9, 76.4], "colour": "#c9cacb", "metal": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel (est), painted",
+   "colour": "#86836a",
+   "finish": "olive grey, satin, very fine texture",
+   "detail": [
+    "Ten screws hold it to the plate: two in front, two at the rear, three at each end, each in a round pressed dish.",
+    "Above each front and rear screw a flat notch shows bare bright metal under the plate.",
+    "The lower edges are bent round.",
+    "No vents, no seams on the visible faces."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://r2.gear4music.com/media/106/1067914/1200/preview.jpg",
+     "shows": "front wall, lower bend, dishes",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "notch, dish and paint",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "front dishes from above",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "E_R",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x846-17942926244849d5v7dj34.jpg",
+     "shows": "right end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "U_1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201002/IMG_20240921_151304.jpg",
+     "shows": "bottom",
+     "found_on": "https://netmall.hardoff.co.jp/product/4547378/"
+    }
+   ],
+   "build": [
+    "Make the tray with round lower edges, wall 1.0.",
+    "Press ten round dishes, cut four notches under the plate, put a bright strip 1.5 behind each.",
+    "Cut the socket and switch openings in front and rear."
+   ],
+   "unknown": ["sheet thickness", "how the corners are joined (no seam visible)", "inside of the unit"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top cover plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 224.0, "c": "pub", "src": "SPEC", "how": "overall width = width of the top plate"},
+    "d": {"v": 298.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "height of the plate at the scale of its published width; the two pictures give 298.6 and 298.2"},
+    "h": {"v": 1.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "8.7 px at 5.06 px per mm along the front edge"}
+   },
+   "dims": {
+    "corner_r": {"v": 4.2, "c": "photo", "src": "TOP", "tol": 0.6, "how": "round corners"},
+    "edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "upper edge is rounded: a soft light line in A2 and in the tester's photos"},
+    "slot_end_r": {"v": 1.45, "c": "photo", "src": "TOP", "tol": 0.25, "how": "both ends of all three fader slots are full half circles"},
+    "screw_sink_dia": {"v": 6.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "countersinks of the six top screws"}
+   },
+   "profile": {"kind": "plate", "c": "photo", "src": "TOP", "tol": 0.3, "base": "underside of the plate, 85.8 above the desk", "inset": [[0, 0], [0, 1.2], [0.15, 1.55], [0.5, 1.7]]},
+   "look": {"type": "plate"},
+   "material": "sheet steel (est), painted",
+   "colour": "#e6e4df",
+   "finish": "off-white, half gloss",
+   "detail": [
+    "One single plate from edge to edge: there are no separate fader plates. All three fader slots are cut into it and their cut edges are painted white.",
+    "The slot ends are half circles (r 1.45).",
+    "The print keeps about 0.3 away from the edge of the crossfader slot."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "outline, openings and print",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/08_Roland_DJ-99.jpg",
+     "shows": "front half at 8 px per mm",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/07_Roland_DJ-99.jpg",
+     "shows": "cut edges of the slots and gloss",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "front edge",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": [
+    "Cut the outline with r 4.2 corners, 1.7 thick, upper edge rounded 0.5.",
+    "Cut 12 knob holes 17.6, 3 small holes 7.6, 13 light holes, 5 key openings, 3 switch slots and 3 fader slots with round ends.",
+    "Countersink six screw holes.",
+    "Then print."
+   ],
+   "unknown": ["brackets below the plate that take the wall screws"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 15.0, "c": "photo", "src": "U_1+FRONT", "tol": 0.9, "how": "14.5 in the straight pictures, 15.5 to 16.5 from below"},
+    "h": {
+     "v": 3.2,
+     "c": "est",
+     "src": null,
+     "tol": 1.0,
+     "how": "104.0 published minus 16.5 (highest piece above the top face) minus 84.3 (top face to case bottom); the solved cameras gave up to 4.7"
+    }
+   },
+   "profile": {"kind": "revolve", "c": "photo", "src": "FRONT", "tol": 0.8, "base": "the desk", "rz": [[6.9, 0], [7.35, 0.35], [7.5, 0.8], [7.5, 3.2]]},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#17181a",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "U_1",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201002/IMG_20240921_151304.jpg",
+     "shows": "places and size from below",
+     "found_on": "https://netmall.hardoff.co.jp/product/4547378/"
+    },
+    {
+     "source": "U_3",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897654880ng26yf787.jpg",
+     "shows": "the same, seen at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://r2.gear4music.com/media/106/1067914/1200/preview.jpg",
+     "shows": "both front feet under the case",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Short cylinder with a rounded sole."],
+   "unknown": ["glued or screwed: no screw is visible"],
+   "used_for": ["foot_front_left", "foot_front_right", "foot_rear_left", "foot_rear_right"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Countersunk screw of the top plate",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "flat head"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "flush head in a countersink; its seat is hidden"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.2, "how": "width of its arms"},
+    "opening_dia": {"v": 6.1, "c": "photo", "src": "TOP", "tol": 0.25, "how": "countersink at the surface"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [1.6, 0], [2.95, 1.1], [3.0, 1.2], [0, 1.2]],
+    "solids": [
+     {"rz": [[0, 0], [1.6, 0], [2.95, 1.1], [3.0, 1.2], [0, 1.2]], "metal": true},
+     {"box": [3.4, 0.9, 1.9], "at": [0, 0, 0.3], "turn": 20, "cut": true},
+     {"box": [0.9, 3.4, 1.9], "at": [0, 0, 0.3], "turn": 20, "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, dark nickel plated (est)",
+   "colour": "#8d8c86",
+   "finish": "dark bright metal",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "all six",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/07_Roland_DJ-99.jpg",
+     "shows": "front left and front right",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "one beside CF REVERSE",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_top_1", "screw_top_2", "screw_top_3", "screw_top_4", "screw_top_5", "screw_top_6"]
+  },
+  {
+   "id": "screw_wall",
+   "name": "Pan head screw with a collar, in a dish",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 6.7, "c": "photo", "src": "A2", "tol": 0.4, "how": "dark collar"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "domed head on a flat collar, not seen from the side"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.3, "c": "photo", "src": "A2", "tol": 0.4, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.9, "c": "photo", "src": "A2", "tol": 0.2, "how": "width of its arms"},
+    "head_dia": {"v": 5.3, "c": "photo", "src": "A1+A2", "tol": 0.4, "how": "domed part"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "A2",
+    "tol": 0.3,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [3.35, 0], [3.35, 0.6], [2.75, 0.7], [2.65, 1.3], [2.1, 1.9], [1.2, 2.15], [0, 2.2]],
+    "solids": [
+     {"rz": [[0, 0], [3.35, 0], [3.35, 0.6], [2.75, 0.7], [2.65, 1.3], [2.1, 1.9], [1.2, 2.15], [0, 2.2]], "metal": true},
+     {"box": [3.3, 0.9, 1.9], "at": [0, 0, 1.3], "turn": 20, "cut": true},
+     {"box": [0.9, 3.3, 1.9], "at": [0, 0, 1.3], "turn": 20, "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, dark nickel plated (est)",
+   "colour": "#8d8c86",
+   "finish": "dark bright metal",
+   "references": [
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "both in front",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "one at the rear",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "E_R",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x846-17942926244849d5v7dj34.jpg",
+     "shows": "three at the right end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "E_L",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x847-17942926499834cxul6236.jpg",
+     "shows": "three at the left end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/07_Roland_DJ-99.jpg",
+     "shows": "front and right end close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": [
+    "screw_front_left",
+    "screw_rear_left",
+    "screw_front_right",
+    "screw_rear_right",
+    "screw_right_1",
+    "screw_left_1",
+    "screw_right_2",
+    "screw_left_2",
+    "screw_right_3",
+    "screw_left_3"
+   ]
+  },
+  {
+   "id": "screw_panel",
+   "name": "Small pan head screw",
+   "kind": "screw",
+   "count": 11,
+   "size": {
+    "dia": {"v": 5.05, "c": "photo", "src": "B_SOCK", "tol": 0.2, "how": "round head at 17.4 px per mm"},
+    "h": {"v": 1.5, "c": "photo", "src": "A1+A2", "tol": 0.5, "how": "highlight on the head lies 1.4 in front of the wall"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.0, "c": "photo", "src": "B_SOCK", "tol": 0.4, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.85, "c": "photo", "src": "B_SOCK", "tol": 0.2, "how": "width of its arms"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "B_SOCK",
+    "tol": 0.3,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [2.52, 0], [2.52, 0.4], [2.2, 1.0], [1.4, 1.4], [0, 1.5]],
+    "solids": [
+     {"rz": [[0, 0], [2.52, 0], [2.52, 0.4], [2.2, 1.0], [1.4, 1.4], [0, 1.5]], "metal": true},
+     {"box": [3.0, 0.85, 1.9], "at": [0, 0, 0.6], "turn": 20, "cut": true},
+     {"box": [0.85, 3.0, 1.9], "at": [0, 0, 0.6], "turn": 20, "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, dark nickel plated (est)",
+   "colour": "#8d8c86",
+   "finish": "dark bright metal",
+   "references": [
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "beside the RCA sockets",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://r2.gear4music.com/media/106/1067914/1200/preview.jpg",
+     "shows": "beside the CUE / MIX / MASTER switch",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "the same from above",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "U_2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/ae892ef9cac082ebce2541c9233b7deb7c7b36fc761788b394e481f4f88924b3/i-img900x1200-178764423402536lbcsi130690.jpg",
+     "shows": "two on the bottom",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1242035052"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": [
+    "screw_panel_rear_edge",
+    "screw_panel_booth_1",
+    "screw_panel_booth_2",
+    "screw_panel_ch2_dvs",
+    "screw_panel_ch2_in",
+    "screw_panel_ch1_dvs",
+    "screw_panel_ch1_in",
+    "screw_switch_left",
+    "screw_switch_right",
+    "screw_bottom_1",
+    "screw_bottom_2"
+   ]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob, the same for all twelve",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 16.0, "c": "photo", "src": "B_KNOB", "tol": 0.3, "how": "base ring inside its 17.6 hole"},
+    "h": {"v": 16.5, "c": "photo", "src": "B_MID+B_KNOB", "tol": 0.8, "how": "top of the orange pointer; six readings between 14.9 and 17.4"}
+   },
+   "dims": {
+    "opening_dia": {"v": 17.62, "c": "photo", "src": "TOP", "tol": 0.25, "how": "hole in the plate, twelve holes within 0.05"},
+    "cap_h": {"v": 16.1, "c": "photo", "src": "B_MID", "tol": 0.8, "how": "flat top"},
+    "cap_dia": {"v": 11.5, "c": "photo", "src": "B_KNOB", "tol": 0.4, "how": "flat top across the ribs"},
+    "stem_foot_dia": {"v": 13.5, "c": "photo", "src": "B_KNOB", "tol": 0.4, "how": "above the ring"},
+    "ring_top_h": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "the ring stands a little above the plate in the close-ups; not measured"},
+    "pointer_w": {"v": 1.28, "c": "photo", "src": "B_KNOB", "tol": 0.2, "how": "orange bar"},
+    "pointer_len": {"v": 5.4, "c": "photo", "src": "B_KNOB", "tol": 0.4, "how": "from the edge almost to the middle"},
+    "pointer_rises": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "it stands above the flat top; shadow line only"},
+    "flute_pitch_deg": {"v": 22.5, "c": "photo", "src": "B_KNOB", "tol": 1.5, "how": "groove ends seen every 22.5 degrees: 16 places, 15 grooves and the pointer"},
+    "flute_w": {"v": 1.5, "c": "photo", "src": "B_KNOB", "tol": 0.3, "how": "groove at its lower end"},
+    "flute_foot_h": {"v": 2.4, "c": "est", "src": null, "tol": 0.6, "how": "round lower ends just above the ring"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "B_KNOB",
+    "tol": 0.5,
+    "base": "the top face",
+    "rz": [[7.7, -2.5], [8.0, -2.3], [8.0, 0.9], [7.75, 1.35], [7.2, 1.5], [6.75, 1.7], [6.55, 2.6], [6.2, 8.0], [5.9, 15.6], [5.65, 16.1]],
+    "solids": [
+     {"rz": [[0, 1.0], [6.75, 1.0], [6.75, 1.7], [6.55, 2.6], [6.2, 8.0], [5.9, 15.6], [5.65, 16.1], [0, 16.1]]},
+     {"ball": 1.5, "at": [2.722, -6.573, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [2.722, -6.573, 3.15], "axis": [-0.025, 0.06, 1.0], "cut": true},
+     {"ball": 1.5, "at": [5.03, -5.03, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [5.03, -5.03, 3.15], "axis": [-0.046, 0.046, 1.0], "cut": true},
+     {"ball": 1.5, "at": [6.573, -2.722, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [6.573, -2.722, 3.15], "axis": [-0.06, 0.025, 1.0], "cut": true},
+     {"ball": 1.5, "at": [7.114, -0.0, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [7.114, -0.0, 3.15], "axis": [-0.065, 0.0, 1.0], "cut": true},
+     {"ball": 1.5, "at": [6.573, 2.722, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [6.573, 2.722, 3.15], "axis": [-0.06, -0.025, 1.0], "cut": true},
+     {"ball": 1.5, "at": [5.03, 5.03, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [5.03, 5.03, 3.15], "axis": [-0.046, -0.046, 1.0], "cut": true},
+     {"ball": 1.5, "at": [2.722, 6.573, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [2.722, 6.573, 3.15], "axis": [-0.025, -0.06, 1.0], "cut": true},
+     {"ball": 1.5, "at": [0.0, 7.114, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [0.0, 7.114, 3.15], "axis": [-0.0, -0.065, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-2.722, 6.573, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-2.722, 6.573, 3.15], "axis": [0.025, -0.06, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-5.03, 5.03, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-5.03, 5.03, 3.15], "axis": [0.046, -0.046, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-6.573, 2.722, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-6.573, 2.722, 3.15], "axis": [0.06, -0.025, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-7.114, 0.0, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-7.114, 0.0, 3.15], "axis": [0.065, -0.0, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-6.573, -2.722, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-6.573, -2.722, 3.15], "axis": [0.06, 0.025, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-5.03, -5.03, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-5.03, -5.03, 3.15], "axis": [0.046, 0.046, 1.0], "cut": true},
+     {"ball": 1.5, "at": [-2.722, -6.573, 2.4], "cut": true},
+     {"cyl": [1.5, 14.98], "at": [-2.722, -6.573, 3.15], "axis": [0.025, 0.06, 1.0], "cut": true},
+     {"rz": [[0, -2.5], [7.7, -2.5], [8.0, -2.3], [8.0, 0.9], [7.75, 1.35], [7.2, 1.5], [6.7, 1.7], [0, 1.7]]},
+     {"cyl": [17.5, 0.3], "at": [0, 0, -5.0], "colour": "#050505"},
+     {
+      "pts": [[-0.45, 15.5], [-0.45, 16.4], [-0.6, 16.5], [-5.4, 16.5], [-5.95, 16.15], [-6.85, 2.0], [-5.8, 2.0], [-5.0, 15.3]],
+      "d": 1.28,
+      "turn": 90,
+      "colour": "#f0843f",
+      "round": 0.15
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer", "cap_color": "#57564d", "body_color": "#57564d"},
+   "material": "plastic",
+   "colour": "#57564d; pointer #f0843f",
+   "finish": "taupe grey, satin with a fine grain on the flat top; orange raised pointer",
+   "detail": [
+    "15 round grooves with round lower ends; the 16th place carries the orange pointer, which runs over the edge and down to the ring.",
+    "The rim of the flat top is scalloped by the grooves.",
+    "A wide smooth ring at the foot stands in the hole with a dark gap of 0.8 all round.",
+    "The black disc 5 mm below the plate only stands for the dark inside; it is no real piece."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 2, "how": "end ticks at 150 degrees left and right of the rear edge"}},
+   "mount": "pushed on the shaft of a rotary control (hidden)",
+   "references": [
+    {
+     "source": "B_KNOB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/10_Roland_DJ-99.jpg",
+     "shows": "shape, grooves and pointer",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "eight more, with the pointer from the side",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "plan of all twelve",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "E_R",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x846-17942926244849d5v7dj34.jpg",
+     "shows": "side outline",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    }
+   ],
+   "build": [
+    "Turn the ring and the leaning stem.",
+    "Cut 15 round grooves, cutter 1.5, every 22.5 degrees, none under the pointer.",
+    "Add the orange pointer with its leg down the side."
+   ],
+   "unknown": ["bore for the shaft", "exact height of the ring"],
+   "used_for": [
+    "mic.level",
+    "phones.level",
+    "master.level",
+    "booth.level",
+    "mixer.trim_1",
+    "mixer.hi_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.trim_2",
+    "mixer.hi_2",
+    "mixer.mid_2",
+    "mixer.low_2"
+   ]
+  },
+  {
+   "id": "knob_mini",
+   "name": "Small black knob of the curve controls",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 6.4, "c": "photo", "src": "B_KEY", "tol": 0.4, "how": "foot inside its 7.6 hole"},
+    "h": {"v": 4.6, "c": "photo", "src": "B_KEY", "tol": 0.9, "how": "flat top; readings 3.5 to 5.1"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.58, "c": "photo", "src": "TOP", "tol": 0.25, "how": "hole in the plate"},
+    "cap_dia": {"v": 5.8, "c": "photo", "src": "B_KEY", "tol": 0.3, "how": "flat top"},
+    "slot_w": {"v": 1.1, "c": "photo", "src": "B_KEY", "tol": 0.2, "how": "slot in the top"},
+    "slot_len": {"v": 4.4, "c": "photo", "src": "B_KEY", "tol": 0.4, "how": "from the rim over the middle"},
+    "slot_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "dark inside"},
+    "flute_count": {"v": 18.0, "c": "est", "src": null, "tol": 3, "how": "fine grooves, about seven visible on the front half"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "B_KEY",
+    "tol": 0.5,
+    "base": "the top face",
+    "rz": [[3.2, -4.0], [3.2, 0.5], [2.95, 4.3], [2.75, 4.6]],
+    "solids": [
+     {"rz": [[0, -4.0], [3.2, -4.0], [3.2, 0.5], [2.95, 4.3], [2.75, 4.6], [0, 4.6]]},
+     {"cyl": [0.5, 12], "at": [0.0, -3.3, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [1.129, -3.101, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [2.121, -2.528, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [2.858, -1.65, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [3.25, -0.573, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [3.25, 0.573, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [2.858, 1.65, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [2.121, 2.528, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [1.129, 3.101, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [0.0, 3.3, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-1.129, 3.101, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-2.121, 2.528, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-2.858, 1.65, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-3.25, 0.573, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-3.25, -0.573, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-2.858, -1.65, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-2.121, -2.528, -5], "cut": true},
+     {"cyl": [0.5, 12], "at": [-1.129, -3.101, -5], "cut": true},
+     {"box": [1.1, 4.4, 2.0], "at": [0, -0.8, 3.6], "cut": true},
+     {"cyl": [7.5, 0.3], "at": [0, 0, -5.0], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_small_slot", "cap_color": "#1b1c1f", "body_color": "#141517"},
+   "material": "plastic",
+   "colour": "#17181b",
+   "finish": "black, satin",
+   "detail": ["A slot runs from the rim over the middle: it shows the setting and takes a screwdriver.", "Fine grooves round the side."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual range; three dots at 0, 150 and 210 degrees round CF CURVE"}
+   },
+   "references": [
+    {
+     "source": "B_KEY",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/13_Roland_DJ-99.jpg",
+     "shows": "CH2 CURVE close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "CF CURVE close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "plan of all three",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Turn the body, cut 18 fine grooves and the slot."],
+   "unknown": ["exact number of grooves"],
+   "used_for": ["mixer.ch1_curve", "mixer.cf_curve", "mixer.ch2_curve"]
+  },
+  {
+   "id": "switch_3",
+   "name": "Input selector with a round pin, three positions",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 10.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "d": {"v": 6.39, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "h": {"v": 4.6, "c": "photo", "src": "A1+B_MID", "tol": 1.2, "how": "4.1 to 6.8 on B_MID; the same pin at the front stands 4.4 out"}
+   },
+   "dims": {
+    "pin_dia": {"v": 4.95, "c": "photo", "src": "TOP", "tol": 0.25, "how": "round metal pin"},
+    "pin_chamfer": {"v": 0.35, "c": "photo", "src": "B_MID", "tol": 0.15, "how": "polished edge round the flat end"},
+    "slot_end_r": {"v": 3.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "half round ends of the opening"},
+    "shutter_depth": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "black inside right below the plate"},
+    "opening_w": {"v": 10.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "opening_d": {"v": 6.39, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "opening_corner_r": {"v": 3.19, "c": "photo", "src": "TOP", "tol": 0.1, "how": "half round ends"}
+   },
+   "profile": {
+    "kind": "lever",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.5,
+    "base": "the top face",
+    "solids": [
+     {"rz": [[0, -2.6], [2.48, -2.6], [2.48, 4.25], [2.13, 4.6], [0, 4.6]], "at": [-2.25, 0, 0], "metal": true, "colour": "#d4d6da"},
+     {"box": [13.0, 8.4, 0.4], "r": 2.0, "at": [0, 0, -3.0], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 3, "slider": {"w": 5.0, "d": 5.0, "x": -2.25}, "frame": {"w": 10.15, "d": 6.39}},
+   "material": "turned aluminium pin (est), black slide behind the opening",
+   "colour": "#d4d6da",
+   "finish": "bright metal, end face turned with fine rings",
+   "detail": ["Three positions: PH/LN left, DVS in the middle, CD right. Shown at PH/LN.", "Round pin with a narrow polished chamfer, matt side."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.5, "c": "est", "src": null, "tol": 0.6, "how": "opening 10.2 long minus the 5.0 pin and a small gap at each end"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "both",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "the same pin at the PFL switch",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "B_HERO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/06_Roland_DJ-99.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Cut a stadium-shaped opening.", "Bright round pin with a 0.35 chamfer, black behind it."],
+   "unknown": ["switch body behind the plate"],
+   "used_for": ["mixer.input_1", "mixer.input_2"]
+  },
+  {
+   "id": "switch_2",
+   "name": "PFL / MASTER switch with a round pin, two positions",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "d": {"v": 6.39, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "h": {"v": 4.6, "c": "photo", "src": "A1+B_MID", "tol": 1.2, "how": "4.1 to 6.8 on B_MID; the same pin at the front stands 4.4 out"}
+   },
+   "dims": {
+    "pin_dia": {"v": 4.95, "c": "photo", "src": "TOP", "tol": 0.25, "how": "round metal pin"},
+    "pin_chamfer": {"v": 0.35, "c": "photo", "src": "B_MID", "tol": 0.15, "how": "polished edge round the flat end"},
+    "slot_end_r": {"v": 3.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "half round ends of the opening"},
+    "shutter_depth": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "black inside right below the plate"},
+    "opening_w": {"v": 10.15, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "opening_d": {"v": 6.39, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "opening_corner_r": {"v": 3.19, "c": "photo", "src": "TOP", "tol": 0.1, "how": "half round ends"}
+   },
+   "profile": {
+    "kind": "lever",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.5,
+    "base": "the top face",
+    "solids": [
+     {"rz": [[0, -2.6], [2.48, -2.6], [2.48, 4.25], [2.13, 4.6], [0, 4.6]], "at": [2.25, 0, 0], "metal": true, "colour": "#d4d6da"},
+     {"box": [13.0, 8.4, 0.4], "r": 2.0, "at": [0, 0, -3.0], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 2, "slider": {"w": 5.0, "d": 5.0, "x": 2.25}, "frame": {"w": 10.15, "d": 6.39}},
+   "material": "turned aluminium pin (est), black slide behind the opening",
+   "colour": "#d4d6da",
+   "finish": "bright metal, end face turned with fine rings",
+   "detail": ["Two positions: PFL left, MASTER right. Shown at MASTER.", "Round pin with a narrow polished chamfer, matt side."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.5, "c": "est", "src": null, "tol": 0.6, "how": "opening 10.2 long minus the 5.0 pin and a small gap at each end"}},
+   "references": [
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "plan",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "from the front",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Cut a stadium-shaped opening.", "Bright round pin with a 0.35 chamfer, black behind it."],
+   "unknown": ["switch body behind the plate"],
+   "used_for": ["mixer.meter_source"]
+  },
+  {
+   "id": "switch_front",
+   "name": "CUE / MIX / MASTER switch in the front wall",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "opening, x 144.4 to 154.7"},
+    "hgt": {"v": 6.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "opening, z 25.6 to 32.1"},
+    "protrude": {"v": 4.4, "c": "photo", "src": "A1+A2", "tol": 0.6, "how": "end of the pin at y 300.0"}
+   },
+   "dims": {
+    "pin_dia": {"v": 4.95, "c": "photo", "src": "FRONT", "tol": 0.25, "how": "round metal pin"},
+    "pin_chamfer": {"v": 0.35, "c": "photo", "src": "B_MID", "tol": 0.15, "how": "polished edge round the flat end"},
+    "slot_end_r": {"v": 3.2, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "half round ends of the opening"},
+    "shutter_depth": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "black inside right below the plate"}
+   },
+   "profile": {
+    "kind": "lever",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "base": "the front wall",
+    "solids": [
+     {"rz": [[0, -2.6], [2.48, -2.6], [2.48, 4.05], [2.13, 4.4], [0, 4.4]], "at": [-2.6, 0, 0], "metal": true, "colour": "#d4d6da"},
+     {"box": [13.0, 8.4, 0.4], "r": 2.0, "at": [0, 0, -3.0], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 3, "slider": {"w": 5.0, "d": 5.0, "x": -2.6}, "frame": {"w": 10.4, "d": 6.4}},
+   "material": "turned aluminium pin (est), black slide behind the opening",
+   "colour": "#d4d6da",
+   "finish": "bright metal, end face turned with fine rings",
+   "detail": ["Three positions: CUE left, MIX in the middle, MASTER right. Shown at CUE.", "Round pin with a narrow polished chamfer, matt side."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.5, "c": "est", "src": null, "tol": 0.6, "how": "opening 10.2 long minus the 5.0 pin and a small gap at each end"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://r2.gear4music.com/media/106/1067914/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "the pin from above",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A1",
+     "url": "https://r2.gear4music.com/media/106/1067916/1200/preview.jpg",
+     "shows": "the pin from the side",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Cut a stadium-shaped opening.", "Bright round pin with a 0.35 chamfer, black behind it."],
+   "unknown": ["switch body behind the plate"],
+   "used_for": ["front.cue_mix"]
+  },
+  {
+   "id": "key",
+   "name": "REVERSE or CUE key with a red light",
+   "kind": "button",
+   "count": 5,
+   "size": {
+    "w": {"v": 15.6, "c": "photo", "src": "TOP+B_KEY", "tol": 0.3, "how": "key inside its opening"},
+    "d": {"v": 7.4, "c": "photo", "src": "TOP+B_KEY", "tol": 0.3, "how": "key inside its opening"},
+    "h": {"v": 5.0, "c": "photo", "src": "A1+A2", "tol": 0.7, "how": "crest of the arched top"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.48, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "opening_d": {"v": 8.39, "c": "photo", "src": "TOP", "tol": 0.25, "how": "opening"},
+    "opening_corner_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "nearly sharp corners"},
+    "edge_h": {"v": 4.2, "c": "photo", "src": "A1+A2", "tol": 0.7, "how": "long front and rear edges"},
+    "light_dia": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "round light below the surface"},
+    "light_x": {"v": -4.8, "c": "photo", "src": "TOP", "tol": 0.25, "how": "light left of the middle"}
+   },
+   "profile": {
+    "kind": "key",
+    "c": "photo",
+    "src": "B_KEY",
+    "tol": 0.5,
+    "base": "the top face",
+    "solids": [
+     {
+      "side": [[-3.7, -4.0], [-3.7, 4.0], [-3.55, 4.35], [-2.8, 4.65], [-1.5, 4.92], [0, 5.0], [1.5, 4.92], [2.8, 4.65], [3.55, 4.35], [3.7, 4.0], [3.7, -4.0]],
+      "w": 15.6,
+      "round": 0.25
+     },
+     {"cyl": [2.0, 0.08], "at": [-4.8, 0, 4.95], "colour": "#5a5d66", "alpha": 0.6},
+     {"box": [16.4, 8.3, 0.3], "at": [0, 0, -5.0], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "light": "#ff2a1a", "cap_color": "#17181a"},
+   "material": "smoked plastic (est)",
+   "colour": "#17181a",
+   "finish": "black, high gloss",
+   "detail": ["The top is arched from front to rear and straight from left to right.", "Lit photos show a small red dot at the left."],
+   "light": {
+    "colour": "#ff2a1a",
+    "where": "round dot, 2.0 wide, 4.8 left of the middle",
+    "off": {"v": 0.0, "c": "photo", "src": "TOP", "tol": 0, "how": "a faint grey dot under the gloss when it is off"}
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "a push key, not measured"}},
+   "references": [
+    {
+     "source": "B_KEY",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/13_Roland_DJ-99.jpg",
+     "shows": "shape and gloss",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "places and light dot",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "LIT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653972s98clx787.jpg",
+     "shows": "the red dot lit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "height",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Pull the arched end outline 15.6 long, edges 0.25.", "Put the light dot just below the gloss."],
+   "unknown": ["does it latch"],
+   "used_for": ["mixer.reverse_1", "mixer.cue_1", "mixer.cf_reverse", "mixer.cue_2", "mixer.reverse_2"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, the same on both channel faders and the crossfader",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.6, "c": "photo", "src": "A1+A2", "tol": 0.5, "how": "long side at the foot"},
+     "d": {"v": 9.8, "c": "photo", "src": "A1+A2", "tol": 0.5, "how": "short side at the foot"},
+     "h": {"v": 16.9, "c": "photo", "src": "A1+A2", "tol": 0.8, "how": "top of the cap, gap below it included (16.6 to 17.6)"},
+     "color": "#57564d",
+     "finish": "satin taupe",
+     "shape": "flat",
+     "line": true,
+     "line_color": "#ef5a36"
+    }
+   },
+   "dims": {
+    "foot_h": {"v": 2.3, "c": "photo", "src": "A1+A2", "tol": 0.6, "how": "lower edge above the plate (1.6 to 2.7)"},
+    "top_w": {"v": 19.9, "c": "photo", "src": "A1+A2", "tol": 0.5, "how": "long side near the top"},
+    "top_d": {"v": 6.6, "c": "photo", "src": "A1+A2", "tol": 0.6, "how": "short side where the round top begins"},
+    "top_edge_r": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "round shoulders along both long sides, seen on the crossfader close-up"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "TOP+B_XF", "tol": 0.2, "how": "orange line, slightly sunk"},
+    "stem_w": {"v": 3.6, "c": "photo", "src": "A1+A2", "tol": 0.6, "how": "dark lever seen under the cap"}
+   },
+   "profile": {
+    "kind": "cap",
+    "c": "photo",
+    "src": "B_XF",
+    "tol": 0.5,
+    "base": "the top face",
+    "wide": [[-10.3, 2.3], [-10.3, 2.9], [-9.95, 16.75], [-9.8, 16.9], [9.8, 16.9], [9.95, 16.75], [10.3, 2.9], [10.3, 2.3]],
+    "narrow": [[-4.9, 2.3], [-4.85, 2.7], [-3.75, 13.5], [-3.35, 15.5], [-2.6, 16.6], [-1.6, 16.9], [1.6, 16.9], [2.6, 16.6], [3.35, 15.5], [3.75, 13.5], [4.85, 2.7], [4.9, 2.3]],
+    "solids": [
+     {
+      "pts": [[-10.3, 2.3], [-10.3, 2.9], [-9.95, 16.75], [-9.8, 16.9], [9.8, 16.9], [9.95, 16.75], [10.3, 2.9], [10.3, 2.3]],
+      "d": 14,
+      "within": {
+       "pts": [
+        [-4.9, 2.3], [-4.85, 2.7], [-3.75, 13.5], [-3.35, 15.5], [-2.6, 16.6], [-1.6, 16.9], [1.6, 16.9], [2.6, 16.6], [3.35, 15.5], [3.75, 13.5], [4.85, 2.7], [4.9, 2.3]
+       ],
+       "d": 40,
+       "turn": 90
+      },
+      "round": 0.3
+     },
+     {"box": [24, 1.0, 20], "at": [0, 0, 2.0], "cut": true},
+     {"pts": [[-10.1, 2.1], [-10.1, 2.7], [-9.75, 16.55], [-9.6, 16.7], [9.6, 16.7], [9.75, 16.55], [10.1, 2.7], [10.1, 2.1]], "d": 1.02, "colour": "#ef5a36"},
+     {"box": [3.6, 1.2, 12.0], "at": [0, 0, -6.0], "colour": "#101010"}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "channel_fader", "shape": "slot"},
+   "material": "plastic, two colours",
+   "colour": "#57564d; line #ef5a36",
+   "finish": "satin taupe grey with a fine grain; orange line",
+   "detail": [
+    "The orange line runs along the long way over the top and down both short sides.",
+    "All four sides lean inward; the long sides end in round shoulders.",
+    "On the channel faders the long side runs from left to right. On the crossfader it points toward the player, across its slot."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.3, "c": "photo", "src": "TOP", "tol": 0.4, "how": "11 scale lines, 4.53 apart"}},
+   "mount": "pushed on the lever of the fader (hidden); the maker names Innofader mini for the crossfader",
+   "references": [
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/07_Roland_DJ-99.jpg",
+     "shows": "crossfader cap close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "all three, heights",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A1",
+     "url": "https://r2.gear4music.com/media/106/1067916/1200/preview.jpg",
+     "shows": "all three from the side",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "plan",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/08_Roland_DJ-99.jpg",
+     "shows": "plan of a real unit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "E_R",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x846-17942926244849d5v7dj34.jpg",
+     "shows": "side outline",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    }
+   ],
+   "build": [
+    "Draw it with the long side along x: pull the front outline, keep what the side outline shares.",
+    "Cut a 1.0 groove along the long way and fill it with the orange line, 0.2 lower.",
+    "For the crossfader turn the same piece by 90 degrees."
+   ],
+   "unknown": ["lever inside the cap"],
+   "used_for": ["mixer.channel_fader_1", "mixer.channel_fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "slot_strip",
+   "name": "Dark strip under a fader slot",
+   "kind": "strip",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.0, "c": "est", "src": null, "tol": 3, "how": "wider than the slot; its edges are hidden"},
+    "d": {"v": 62.0, "c": "est", "src": null, "tol": 5, "how": "longer than the slot; its ends are hidden"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "not seen"}
+   },
+   "dims": {"below_top": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "the white cut edge of the plate shows, black starts right below it"}},
+   "profile": {
+    "kind": "strip",
+    "c": "photo",
+    "src": "B_XF",
+    "tol": 0.6,
+    "base": "its underside",
+    "solids": [
+     {
+      "xy": [
+       [4.5, 30.5], [4.483, 30.629], [4.433, 30.75], [4.354, 30.854], [4.25, 30.933], [4.129, 30.983], [4.0, 31.0], [-4.0, 31.0], [-4.129, 30.983], [-4.25, 30.933],
+       [-4.354, 30.854], [-4.433, 30.75], [-4.483, 30.629], [-4.5, 30.5], [-4.5, -30.5], [-4.483, -30.629], [-4.433, -30.75], [-4.354, -30.854], [-4.25, -30.933],
+       [-4.129, -30.983], [-4.0, -31.0], [4.0, -31.0], [4.129, -30.983], [4.25, -30.933], [4.354, -30.854], [4.433, -30.75], [4.483, -30.629], [4.5, -30.5]
+      ],
+      "h": 0.6
+     }
+    ]
+   },
+   "look": {"type": "strip"},
+   "material": "dust cover or dark inside",
+   "colour": "#0a0a0a",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/07_Roland_DJ-99.jpg",
+     "shows": "crossfader slot",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "B_HALF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/08_Roland_DJ-99.jpg",
+     "shows": "all three slots",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Flat black strip under the plate."],
+   "unknown": ["whether it is a cover or just the dark inside"],
+   "used_for": ["slot_strip_1", "slot_strip_2", "slot_strip_x"]
+  },
+  {
+   "id": "led_red",
+   "name": "Round red light of the level indicator and POWER",
+   "kind": "led",
+   "count": 3,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "B_MID", "tol": 0.2, "how": "round LED in a 3.55 hole, dark crescent at one side"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "dome stands a little above the plate in the close-up"}
+   },
+   "dims": {"opening_dia": {"v": 3.55, "c": "photo", "src": "TOP", "tol": 0.15, "how": "hole in the plate; 3.48 at POWER"}},
+   "profile": {"kind": "dome", "c": "photo", "src": "B_MID", "tol": 0.4, "base": "the top face", "rz": [[1.5, -3.0], [1.5, -0.6], [1.3, 0.15], [0.75, 0.75], [0, 0.9]]},
+   "look": {"type": "led", "style": "round", "light": "#ff2a1a"},
+   "material": "tinted clear plastic LED",
+   "colour": "#7a1414",
+   "finish": "glossy dome, tinted red, seen here unlit",
+   "light": {"colour": "#ff2a1a", "where": "the whole dome"},
+   "references": [
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "ten of twelve, unlit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "places",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "LIT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653972s98clx787.jpg",
+     "shows": "POWER lit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    }
+   ],
+   "build": ["Dome of a 3 mm LED, foot below the plate."],
+   "unknown": ["colour of the lit yellow and green lights: only POWER was seen lit"],
+   "used_for": ["meter_l_CLIP", "meter_r_CLIP", "mixer.power_light"]
+  },
+  {
+   "id": "led_yellow",
+   "name": "Round yellow light of the level indicator",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "B_MID", "tol": 0.2, "how": "round LED in a 3.55 hole, dark crescent at one side"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "dome stands a little above the plate in the close-up"}
+   },
+   "dims": {"opening_dia": {"v": 3.55, "c": "photo", "src": "TOP", "tol": 0.15, "how": "hole in the plate; 3.48 at POWER"}},
+   "profile": {"kind": "dome", "c": "photo", "src": "B_MID", "tol": 0.4, "base": "the top face", "rz": [[1.5, -3.0], [1.5, -0.6], [1.3, 0.15], [0.75, 0.75], [0, 0.9]]},
+   "look": {"type": "led", "style": "round", "light": "#ffd21a"},
+   "material": "tinted clear plastic LED",
+   "colour": "#8f8a22",
+   "finish": "glossy dome, tinted yellow, seen here unlit",
+   "light": {"colour": "#ffd21a", "where": "the whole dome"},
+   "references": [
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "ten of twelve, unlit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "places",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "LIT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653972s98clx787.jpg",
+     "shows": "POWER lit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    }
+   ],
+   "build": ["Dome of a 3 mm LED, foot below the plate."],
+   "unknown": ["colour of the lit yellow and green lights: only POWER was seen lit"],
+   "used_for": ["meter_l_+6", "meter_r_+6"]
+  },
+  {
+   "id": "led_green",
+   "name": "Round green light of the level indicator",
+   "kind": "led",
+   "count": 8,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "B_MID", "tol": 0.2, "how": "round LED in a 3.55 hole, dark crescent at one side"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "dome stands a little above the plate in the close-up"}
+   },
+   "dims": {"opening_dia": {"v": 3.55, "c": "photo", "src": "TOP", "tol": 0.15, "how": "hole in the plate; 3.48 at POWER"}},
+   "profile": {"kind": "dome", "c": "photo", "src": "B_MID", "tol": 0.4, "base": "the top face", "rz": [[1.5, -3.0], [1.5, -0.6], [1.3, 0.15], [0.75, 0.75], [0, 0.9]]},
+   "look": {"type": "led", "style": "round", "light": "#38e06a"},
+   "material": "tinted clear plastic LED",
+   "colour": "#6fae86",
+   "finish": "glossy dome, tinted green, seen here unlit",
+   "light": {"colour": "#38e06a", "where": "the whole dome"},
+   "references": [
+    {
+     "source": "B_MID",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/11_Roland_DJ-99.jpg",
+     "shows": "ten of twelve, unlit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "places",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "LIT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653972s98clx787.jpg",
+     "shows": "POWER lit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    }
+   ],
+   "build": ["Dome of a 3 mm LED, foot below the plate."],
+   "unknown": ["colour of the lit yellow and green lights: only POWER was seen lit"],
+   "used_for": ["meter_l_+3", "meter_r_+3", "meter_l_0", "meter_r_0", "meter_l_-3", "meter_r_-3", "meter_l_-6", "meter_r_-6"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left)",
+   "kind": "socket",
+   "count": 9,
+   "size": {
+    "dia": {"v": 11.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "black flange, 16 discs"},
+    "protrude": {"v": 7.0, "c": "photo", "src": "TOP+E_L", "tol": 1.2, "how": "seen just behind the plate edge from above; about 8 in the end photo"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.6, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "metal barrel at its front end"},
+    "step_dia": {"v": 9.6, "c": "photo", "src": "B_SOCK", "tol": 0.5, "how": "black collar at the foot of the barrel"},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "coloured insert"},
+    "hole_dia": {"v": 3.45, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "centre hole"},
+    "flange_h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "thickness of the black flange, not seen from the side"},
+    "rim_r": {"v": 0.6, "c": "photo", "src": "B_SOCK", "tol": 0.2, "how": "round front edge of the barrel"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "B_SOCK",
+    "tol": 0.4,
+    "base": "the rear wall",
+    "solids": [
+     {"rz": [[1.72, 1.4], [3.05, 1.4], [3.05, 6.3], [2.7, 6.55], [1.9, 6.5], [1.72, 6.3], [1.72, 1.4]], "colour": "#efeeea"},
+     {"rz": [[0, 0], [5.75, 0], [5.75, 1.0], [5.55, 1.2], [4.8, 1.2], [4.8, 2.4], [4.6, 2.6], [0, 2.6]], "colour": "#141516"},
+     {"rz": [[0, 1.0], [4.3, 1.0], [4.3, 6.4], [4.1, 6.82], [3.7, 7.0], [3.25, 6.75], [3.05, 6.2], [3.05, 1.4], [0, 1.4]], "metal": true, "colour": "#c3c4c6"},
+     {"rz": [[1.62, 1.4], [1.74, 1.4], [1.74, 6.0], [1.62, 6.0], [1.62, 1.4]], "colour": "#0d0d0d"},
+     {"cyl": [3.4, 0.3], "at": [0, 0, 1.4], "colour": "#0d0d0d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "black plastic flange, nickel plated barrel, plastic insert",
+   "colour": "#efeeea; barrel #c3c4c6; flange #141516",
+   "finish": "bright metal, glossy insert",
+   "references": [
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "sixteen of eighteen, close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "R_L",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x847-17942926499998vkytec36.jpg",
+     "shows": "from the left",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/04_Roland_DJ-99.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Black flange disc with a collar.", "Metal barrel with a round front edge.", "Coloured ring insert, 0.5 inside the mouth."],
+   "unknown": ["how far it stands out: only seen from above and from the end"],
+   "used_for": [
+    "rear.booth_l",
+    "rear.ch2_dvs_send_l",
+    "rear.ch2_dvs_return_l",
+    "rear.ch2_cd_l",
+    "rear.ch2_ln_ph_l",
+    "rear.ch1_dvs_send_l",
+    "rear.ch1_dvs_return_l",
+    "rear.ch1_cd_l",
+    "rear.ch1_ln_ph_l"
+   ]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right)",
+   "kind": "socket",
+   "count": 9,
+   "size": {
+    "dia": {"v": 11.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "black flange, 16 discs"},
+    "protrude": {"v": 7.0, "c": "photo", "src": "TOP+E_L", "tol": 1.2, "how": "seen just behind the plate edge from above; about 8 in the end photo"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.6, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "metal barrel at its front end"},
+    "step_dia": {"v": 9.6, "c": "photo", "src": "B_SOCK", "tol": 0.5, "how": "black collar at the foot of the barrel"},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "coloured insert"},
+    "hole_dia": {"v": 3.45, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "centre hole"},
+    "flange_h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "thickness of the black flange, not seen from the side"},
+    "rim_r": {"v": 0.6, "c": "photo", "src": "B_SOCK", "tol": 0.2, "how": "round front edge of the barrel"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "B_SOCK",
+    "tol": 0.4,
+    "base": "the rear wall",
+    "solids": [
+     {"rz": [[1.72, 1.4], [3.05, 1.4], [3.05, 6.3], [2.7, 6.55], [1.9, 6.5], [1.72, 6.3], [1.72, 1.4]], "colour": "#d8382c"},
+     {"rz": [[0, 0], [5.75, 0], [5.75, 1.0], [5.55, 1.2], [4.8, 1.2], [4.8, 2.4], [4.6, 2.6], [0, 2.6]], "colour": "#141516"},
+     {"rz": [[0, 1.0], [4.3, 1.0], [4.3, 6.4], [4.1, 6.82], [3.7, 7.0], [3.25, 6.75], [3.05, 6.2], [3.05, 1.4], [0, 1.4]], "metal": true, "colour": "#c3c4c6"},
+     {"rz": [[1.62, 1.4], [1.74, 1.4], [1.74, 6.0], [1.62, 6.0], [1.62, 1.4]], "colour": "#0d0d0d"},
+     {"cyl": [3.4, 0.3], "at": [0, 0, 1.4], "colour": "#0d0d0d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "black plastic flange, nickel plated barrel, plastic insert",
+   "colour": "#d8382c; barrel #c3c4c6; flange #141516",
+   "finish": "bright metal, glossy insert",
+   "references": [
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "sixteen of eighteen, close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "R_L",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x847-17942926499998vkytec36.jpg",
+     "shows": "from the left",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/04_Roland_DJ-99.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Black flange disc with a collar.", "Metal barrel with a round front edge.", "Coloured ring insert, 0.5 inside the mouth."],
+   "unknown": ["how far it stands out: only seen from above and from the end"],
+   "used_for": [
+    "rear.booth_r",
+    "rear.ch2_dvs_send_r",
+    "rear.ch2_dvs_return_r",
+    "rear.ch2_cd_r",
+    "rear.ch2_ln_ph_r",
+    "rear.ch1_dvs_send_r",
+    "rear.ch1_dvs_return_r",
+    "rear.ch1_cd_r",
+    "rear.ch1_ln_ph_r"
+   ]
+  },
+  {
+   "id": "jack_rear",
+   "name": "MASTER socket, 6.35 mm",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.4, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "nut across its corners"},
+    "protrude": {
+     "v": 5.0,
+     "c": "est",
+     "src": null,
+     "tol": 1.8,
+     "how": "hidden below the plate edge from above, so less than 9; the threaded end stands well above the nut in the close-up"
+    }
+   },
+   "dims": {
+    "washer_dia": {"v": 14.0, "c": "photo", "src": "B_SOCK", "tol": 0.4, "how": "round washer or the turned edge of the nut"},
+    "nut_flats": {"v": 12.5, "c": "photo", "src": "B_SOCK", "tol": 0.5, "how": "across the flats"},
+    "sleeve_dia": {"v": 9.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "threaded sleeve"},
+    "hole_dia": {"v": 7.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "opening"},
+    "washer_h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "flat washer, not seen from the side"},
+    "nut_h": {"v": 2.4, "c": "est", "src": null, "tol": 0.6, "how": "usual height of such a nut"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "B_SOCK",
+    "tol": 0.4,
+    "base": "the rear wall",
+    "solids": [
+     {"cyl": [14.0, 0.6], "bevel": 0.1, "metal": true, "colour": "#c3c4c6"},
+     {
+      "xy": [[7.091, 1.25], [2.463, 6.766], [-4.628, 5.516], [-7.091, -1.25], [-2.463, -6.766], [4.628, -5.516]],
+      "h": 2.4,
+      "at": [0, 0, 0.6],
+      "metal": true,
+      "colour": "#d2d3d4",
+      "within": {"rz": [[0, 0.5], [7.25, 0.5], [7.25, 2.1], [6.2, 3.0], [0, 3.0]]}
+     },
+     {"cyl": [9.2, 30], "at": [0, 0, -15], "cut": true},
+     {"rz": [[3.6, -10], [4.7, -10], [4.7, 4.6], [4.4, 5.0], [4.0, 5.0], [3.6, 4.5], [3.6, -10]], "metal": true, "colour": "#dcdddd"},
+     {"cyl": [7.2, 0.3], "at": [0, 0, -9.8], "colour": "#0c0d0d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35_nickel_hex"},
+   "material": "nickel plated metal",
+   "colour": "#c3c4c6",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "both, close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "R_C",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653219zidnbo787.jpg",
+     "shows": "one from the left",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    },
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Washer, chamfered hexagon nut, bright sleeve, dark hole."],
+   "unknown": ["heights of nut and sleeve"],
+   "used_for": ["rear.master_l", "rear.master_r"]
+  },
+  {
+   "id": "jack_front",
+   "name": "MIC or PHONES socket, 6.35 mm",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.9, "c": "photo", "src": "A1+A2", "tol": 0.4, "how": "round washer"},
+    "protrude": {"v": 6.9, "c": "photo", "src": "A1+A2", "tol": 1.0, "how": "end faces at y 301.6 and 303.4"}
+   },
+   "dims": {
+    "nut_corners": {"v": 15.7, "c": "photo", "src": "A1+A2", "tol": 0.4, "how": "across the corners"},
+    "nut_flats": {"v": 13.6, "c": "photo", "src": "A1+A2", "tol": 0.4, "how": "across the flats"},
+    "thread_dia": {"v": 11.8, "c": "photo", "src": "A1+A2", "tol": 0.4, "how": "black threaded body"},
+    "nose_dia": {"v": 9.3, "c": "photo", "src": "A1+A2", "tol": 0.3, "how": "black end"},
+    "ring_dia": {"v": 8.7, "c": "photo", "src": "A1+A2", "tol": 0.3, "how": "bright cone"},
+    "hole_dia": {"v": 6.35, "c": "photo", "src": "A1+A2", "tol": 0.25, "how": "opening"},
+    "washer_h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "flat washer"},
+    "nut_h": {"v": 2.3, "c": "est", "src": null, "tol": 0.6, "how": "read off the angled picture, not solved"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "A2",
+    "tol": 0.5,
+    "base": "the front wall",
+    "solids": [
+     {"cyl": [15.9, 0.6], "bevel": 0.1, "metal": true, "colour": "#c9cac8"},
+     {
+      "xy": [[6.798, 3.925], [0.0, 7.85], [-6.798, 3.925], [-6.798, -3.925], [-0.0, -7.85], [6.798, -3.925]],
+      "h": 2.3,
+      "at": [0, 0, 0.6],
+      "metal": true,
+      "colour": "#bdb9b0"
+     },
+     {"cyl": [8.7, 30], "at": [0, 0, -15], "cut": true},
+     {"rz": [[4.3, 1.0], [5.9, 1.0], [5.9, 3.6], [5.6, 4.0], [4.65, 4.3], [4.65, 6.6], [4.4, 6.9], [4.3, 6.9], [4.3, 1.0]], "colour": "#141416"},
+     {"rz": [[3.18, 4.7], [4.36, 4.7], [4.36, 6.88], [4.2, 6.88], [3.18, 5.7], [3.18, 4.7]], "metal": true, "colour": "#e3e3e0"},
+     {"rz": [[3.2, -10], [4.32, -10], [4.32, 4.75], [3.2, 4.75], [3.2, -10]], "colour": "#121213"},
+     {"cyl": [6.3, 0.3], "at": [0, 0, -9.8], "colour": "#0b0b0b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35_black_hex"},
+   "material": "black plastic body, nickel plated nut, washer and mouth",
+   "colour": "#141416; metal #c9cac8",
+   "finish": "satin black, bright metal",
+   "references": [
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "both from above",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A1",
+     "url": "https://r2.gear4music.com/media/106/1067916/1200/preview.jpg",
+     "shows": "both from the side",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://r2.gear4music.com/media/106/1067914/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/07_Roland_DJ-99.jpg",
+     "shows": "MIC on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    }
+   ],
+   "build": ["Round washer, plain hexagon nut, stepped black body, bright cone in its mouth.", "One corner of the nut points up at MIC; at PHONES a flat lies on top."],
+   "unknown": ["depth of the opening"],
+   "used_for": ["front.mic", "front.phones_6_35"]
+  },
+  {
+   "id": "jack_mini",
+   "name": "PHONES socket, 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.6, "c": "photo", "src": "A1+A2", "tol": 0.3, "how": "black body"},
+    "protrude": {"v": 2.4, "c": "photo", "src": "A1+A2", "tol": 0.6, "how": "face at y 297.5 to 298.1"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "A1+A2", "tol": 0.3, "how": "opening"},
+    "edge": {"v": 0.5, "c": "photo", "src": "A1+A2", "tol": 0.2, "how": "round edge of the face"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "A2",
+    "tol": 0.4,
+    "base": "the front wall",
+    "solids": [{"rz": [[0, -8], [3.0, -8], [3.0, 0], [3.8, 0], [3.8, 1.7], [3.55, 2.2], [3.1, 2.4], [1.8, 2.4], [1.8, -7.6], [0, -7.6]], "colour": "#1c1d20"}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5_black"},
+   "material": "plastic",
+   "colour": "#1c1d20",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "A2",
+     "url": "https://r2.gear4music.com/media/106/1067913/1200/preview.jpg",
+     "shows": "from above",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "A1",
+     "url": "https://r2.gear4music.com/media/106/1067916/1200/preview.jpg",
+     "shows": "from the side",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://r2.gear4music.com/media/106/1067914/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Short round body with a rounded edge and a 3.6 hole."],
+   "used_for": ["front.phones_3_5"]
+  },
+  {
+   "id": "gnd_terminal",
+   "name": "Ground terminal",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "knurled nut"},
+    "protrude": {"v": 10.1, "c": "photo", "src": "E_L+TOP", "tol": 1.0, "how": "9.5 to 10.6 behind the rear wall"}
+   },
+   "dims": {
+    "inner_ring_dia": {"v": 4.1, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "ring in the end face"},
+    "chamfer": {"v": 0.7, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "polished edge"},
+    "neck_from": {"v": 2.0, "c": "photo", "src": "E_L", "tol": 0.8, "how": "dark gap between the wall and the nut"},
+    "neck_to": {"v": 4.3, "c": "photo", "src": "E_L", "tol": 0.8, "how": "the same"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "B_SOCK",
+    "tol": 0.5,
+    "base": "the rear wall",
+    "rz": [[3.6, 0], [3.6, 2.0], [2.3, 2.0], [2.3, 4.3], [4.0, 4.3], [4.15, 4.6], [4.15, 9.4], [3.45, 10.1]],
+    "solids": [
+     {"rz": [[0, 0], [3.6, 0], [3.6, 2.0], [2.3, 2.0], [2.3, 4.6], [0, 4.6]], "metal": true, "colour": "#b9babb"},
+     {
+      "xy": [
+       [3.98, 0.0], [4.137, 0.326], [3.931, 0.623], [4.035, 0.969], [3.785, 1.23], [3.834, 1.588], [3.546, 1.807], [3.538, 2.168], [3.22, 2.339], [3.156, 2.695],
+       [2.814, 2.814], [2.695, 3.156], [2.339, 3.22], [2.168, 3.538], [1.807, 3.546], [1.588, 3.834], [1.23, 3.785], [0.969, 4.035], [0.623, 3.931], [0.326, 4.137],
+       [0.0, 3.98], [-0.326, 4.137], [-0.623, 3.931], [-0.969, 4.035], [-1.23, 3.785], [-1.588, 3.834], [-1.807, 3.546], [-2.168, 3.538], [-2.339, 3.22], [-2.695, 3.156],
+       [-2.814, 2.814], [-3.156, 2.695], [-3.22, 2.339], [-3.538, 2.168], [-3.546, 1.807], [-3.834, 1.588], [-3.785, 1.23], [-4.035, 0.969], [-3.931, 0.623], [-4.137, 0.326],
+       [-3.98, 0.0], [-4.137, -0.326], [-3.931, -0.623], [-4.035, -0.969], [-3.785, -1.23], [-3.834, -1.588], [-3.546, -1.807], [-3.538, -2.168], [-3.22, -2.339],
+       [-3.156, -2.695], [-2.814, -2.814], [-2.695, -3.156], [-2.339, -3.22], [-2.168, -3.538], [-1.807, -3.546], [-1.588, -3.834], [-1.23, -3.785], [-0.969, -4.035],
+       [-0.623, -3.931], [-0.326, -4.137], [-0.0, -3.98], [0.326, -4.137], [0.623, -3.931], [0.969, -4.035], [1.23, -3.785], [1.588, -3.834], [1.807, -3.546],
+       [2.168, -3.538], [2.339, -3.22], [2.695, -3.156], [2.814, -2.814], [3.156, -2.695], [3.22, -2.339], [3.538, -2.168], [3.546, -1.807], [3.834, -1.588], [3.785, -1.23],
+       [4.035, -0.969], [3.931, -0.623], [4.137, -0.326]
+      ],
+      "h": 5.0,
+      "at": [0, 0, 4.4],
+      "metal": true,
+      "colour": "#d6d7d7"
+     },
+     {"rz": [[0, 9.35], [4.1, 9.35], [3.45, 10.1], [2.05, 10.1], [2.0, 9.95], [0, 9.95]], "metal": true, "colour": "#dedfdf"}
+    ]
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "nickel plated metal",
+   "colour": "#d6d7d7",
+   "finish": "bright metal, fine knurl on the side, polished chamfer",
+   "motion": {"kind": "rotate", "axis": "out", "range_deg": {"v": 720.0, "c": "est", "src": null, "tol": 360, "how": "a nut on a thread"}},
+   "references": [
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "both, close up",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "E_L",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x847-17942926499834cxul6236.jpg",
+     "shows": "from the end: neck and head",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/106/1067912/1200/preview.jpg",
+     "shows": "behind the plate edge",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Foot, thin neck, knurled head with a chamfer and a small round in its end."],
+   "unknown": ["number of the knurls (40 taken)", "exact shape of the neck"],
+   "used_for": ["rear.gnd_2", "rear.gnd_1"]
+  },
+  {
+   "id": "switch_lnph",
+   "name": "LN / PH slide switch",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "opening"},
+    "hgt": {"v": 10.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "opening"},
+    "protrude": {"v": 4.0, "c": "photo", "src": "E_L", "tol": 1.2, "how": "black lever seen behind the rear wall"}
+   },
+   "dims": {
+    "lever_w": {"v": 4.2, "c": "photo", "src": "B_SOCK", "tol": 0.3, "how": "ribbed lever"},
+    "lever_hgt": {"v": 5.5, "c": "photo", "src": "B_SOCK", "tol": 0.4, "how": "ribbed lever"},
+    "rib_count": {"v": 4.0, "c": "photo", "src": "B_SOCK", "tol": 1, "how": "cross ribs"},
+    "rib_depth": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "shadow lines only"}
+   },
+   "profile": {
+    "kind": "lever",
+    "c": "photo",
+    "src": "B_SOCK",
+    "tol": 0.5,
+    "base": "the rear wall",
+    "solids": [
+     {"box": [7.5, 12.5, 0.4], "at": [0, 0, -2.4], "colour": "#070707"},
+     {"box": [4.2, 5.5, 6.2], "at": [0, -1.9, -2.2], "bevel": 0.4, "colour": "#232426"},
+     {"box": [5.0, 0.45, 2.0], "at": [0, -3.55, 3.6], "cut": true},
+     {"box": [5.0, 0.45, 2.0], "at": [0, -2.45, 3.6], "cut": true},
+     {"box": [5.0, 0.45, 2.0], "at": [0, -1.35, 3.6], "cut": true},
+     {"box": [5.0, 0.45, 2.0], "at": [0, -0.25, 3.6], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 2, "slider": {"w": 4.2, "d": 5.5, "y": -1.9}, "frame": {"w": 5.1, "d": 10.0}},
+   "material": "plastic",
+   "colour": "#232426",
+   "finish": "satin black",
+   "detail": ["Up: LN, down: PH. Shown at LN.", "Four grooves run across the lever."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 3.8, "c": "photo", "src": "REAR", "tol": 0.7, "how": "lever 5.5 in a 10.0 opening, seen at both ends"}},
+   "references": [
+    {
+     "source": "B_SOCK",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2017/03/15_Roland_DJ-99.jpg",
+     "shows": "both, one up and one down",
+     "found_on": "https://www.bonedo.de/artikel/roland-dj-99-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    }
+   ],
+   "build": ["Upright opening, black inside.", "Lever block with four cross grooves."],
+   "unknown": ["how far the lever stands out"],
+   "used_for": ["rear.ln_ph_2", "rear.ln_ph_1"]
+  },
+  {
+   "id": "rocker",
+   "name": "Power rocker switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "frame"},
+    "hgt": {"v": 21.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "frame"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "E_R", "tol": 1.5, "how": "tip of the rocker behind the rear wall, seen from the end"}
+   },
+   "dims": {
+    "rocker_w": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "rocker"},
+    "rocker_hgt": {"v": 15.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "rocker"},
+    "frame_h": {"v": 1.8, "c": "est", "src": null, "tol": 0.6, "how": "not seen from the side"},
+    "mark_hgt": {"v": 2.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white upright line on the upper half"},
+    "mark_w": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "the same"}
+   },
+   "profile": {
+    "kind": "rocker",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "base": "the rear wall",
+    "solids": [
+     {"box": [15.0, 21.0, 1.8], "r": 0.6, "bevel": 0.4, "colour": "#1c1d21"},
+     {"box": [10.8, 15.9, 8.0], "at": [0, 0, -4.0], "cut": true},
+     {"side": [[-7.8, -4.0], [-7.8, 1.0], [-0.5, 2.4], [7.2, 5.0], [7.8, 4.7], [7.8, -4.0]], "w": 10.6, "round": 0.2, "colour": "#24252a"},
+     {"side": [[-3.05, 1.8], [-3.05, 1.97], [-0.5, 2.46], [-0.15, 2.58], [-0.15, 2.2]], "w": 0.8, "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "switch", "style": "rocker", "shape": "rocker", "positions": 2},
+   "material": "plastic",
+   "colour": "#1c1d21",
+   "finish": "satin black",
+   "detail": ["ON is above, OFF below. Shown pressed at its upper half.", "A white upright line marks ON."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "rocker, not measured"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "R_C",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653219zidnbo787.jpg",
+     "shows": "close-up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    },
+    {
+     "source": "R_L",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x847-17942926499998vkytec36.jpg",
+     "shows": "close-up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    },
+    {
+     "source": "E_R",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x846-17942926244849d5v7dj34.jpg",
+     "shows": "from the end",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    }
+   ],
+   "build": ["Frame with a window, rocker with two leaning halves."],
+   "unknown": ["angle of the rocker"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "ac_inlet",
+   "name": "AC inlet with fuse drawer",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 30.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "flange"},
+    "hgt": {"v": 33.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "flange"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "thickness of the flange, not seen from the side"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "round corners of the flange"},
+    "mouth_w": {"v": 24.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "opening"},
+    "mouth_hgt": {"v": 16.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "opening"},
+    "mouth_corner_cut": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "two slanted upper corners"},
+    "drawer_w": {"v": 24.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "fuse drawer"},
+    "drawer_hgt": {"v": 9.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "its lower part"},
+    "pin_w": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "bright end of a blade"},
+    "pin_hgt": {"v": 2.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "the same"},
+    "pin_spacing": {"v": 14.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "left and right blade"},
+    "depth": {"v": 16.0, "c": "est", "src": null, "tol": 3, "how": "dark room behind the opening, not measured"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "base": "the rear wall",
+    "solids": [
+     {"box": [30.8, 33.0, 3.0], "r": 3.0, "bevel": 0.7, "colour": "#1d1e22"},
+     {"box": [27.0, 28.0, 16.5], "at": [0, 0, -16.4], "colour": "#17181b"},
+     {"xy": [[-12.4, 2.7], [-12.4, -8.3], [-7.4, -13.7], [7.4, -13.7], [12.4, -8.3], [12.4, 2.7]], "h": 20, "at": [0, 0, -15.0], "cut": true},
+     {
+      "xy": [[-12.4, 4.7], [-5.0, 4.7], [-5.0, 2.95], [5.0, 2.95], [5.0, 4.7], [12.4, 4.7], [12.4, 13.8], [-12.4, 13.8]],
+      "holes": [[[-12.1, 5.0], [-4.7, 5.0], [-4.7, 3.2], [4.7, 3.2], [4.7, 5.0], [12.1, 5.0], [12.1, 13.5], [-12.1, 13.5]]],
+      "h": 2.0,
+      "at": [0, 0, 2.6],
+      "cut": true
+     },
+     {"box": [1.3, 2.7, 12.0], "at": [-7.1, -3.9, -15.0], "metal": true, "colour": "#d9dadb"},
+     {"box": [1.3, 2.7, 12.0], "at": [7.0, -3.9, -15.0], "metal": true, "colour": "#d9dadb"},
+     {"box": [1.3, 2.7, 12.0], "at": [0, -8.0, -15.0], "metal": true, "colour": "#d9dadb"}
+    ]
+   },
+   "look": {"type": "socket", "style": "iec_c14_fused"},
+   "material": "plastic, nickel plated blades",
+   "colour": "#1d1e22",
+   "finish": "satin black, fine grain",
+   "detail": ["A shallow joint shows the fuse drawer below the opening; a fuse sign and small raised letters are moulded on it."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/106/1067915/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/G4M/Roland-DJ-99-DJ-Scratch-Mixer/6D1Q"
+    },
+    {
+     "source": "R_C",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/06a8846597379c22a8b6b03b8956df5d606fefd730685b48e6bd018bc6baf50c/i-img1200x900-17888897653219zidnbo787.jpg",
+     "shows": "close-up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1243833371"
+    },
+    {
+     "source": "R_L",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/d009ad3917e71216a5955c2cecc464f99398444eea56a04f39f3251af178c280/i-img1200x847-17942926499998vkytec36.jpg",
+     "shows": "close-up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/w1251796905"
+    }
+   ],
+   "build": ["Flange with round corners.", "Mains opening with two slanted upper corners and three blades.", "Joint line of the drawer 0.4 deep."],
+   "unknown": ["thickness of the flange", "length of the blades"],
+   "standard_part": "IEC 60320 C14 with fuse drawer",
+   "used_for": ["rear.ac_in"]
+  }
+ ]
+}

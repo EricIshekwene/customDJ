@@ -26,7 +26,7 @@ def shell(d, spec):
     blank = cq.Workplane("XY").polyline(outline).close().extrude(-t).edges("|Z").fillet(0.88)
     # Sliding 1/2" cartridge pattern and the lightening holes.
     holes = []
-    for sign in (-1, 1):
+    for sign in (-1, 1) if e > 8.3 else ():  # a narrow moulded head has no slots
         holes.append(
             cq.Workplane("XY")
             .center(6.35 * sign, -length + 8.6)
@@ -37,10 +37,13 @@ def shell(d, spec):
     if d.id.startswith(("sl-", "technics-")):
         for row in [13, 20.25, 27.5]:
             holes.append(cq.Workplane("XY").center(0, -row).circle(2.12).extrude(-2 * t).val())
-    else:
+    elif e > 8.3:
         holes.append(cq.Workplane("XY").center(0, -19.5).slot2D(19, 4.35, 90).extrude(-2 * t).val())
-    solid = blank.val().cut(*holes)
-    solid = cq.Workplane(obj=solid).edges(">Z").fillet(0.19).val()
+    solid = blank.val().cut(*holes) if holes else blank.val()
+    try:
+        solid = cq.Workplane(obj=solid).edges(">Z").fillet(0.19).val()
+    except Exception as error:  # the small rounding does not fit every outline
+        print(d.id, "headshell edge left sharp:", error, flush=True)
     assert solid.isValid() and len(solid.Solids()) == 1
     path = d.home / "headshell.step"
     cq.exporters.export(solid, str(path))

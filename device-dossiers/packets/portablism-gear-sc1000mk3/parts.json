@@ -1,0 +1,1833 @@
+{
+ "schema": "parts/2.0",
+ "id": "portablism-gear-sc1000mk3",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "shell",
+   "name": "Printed shell: two side walls and the front wall in one piece",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 131.0, "c": "pub", "src": "PAGE", "tol": 0.5, "how": "stated 198 x 131 x 35 mm; the scale of all photo numbers"},
+    "d": {"v": 196.0, "c": "photo", "src": "B1+B2+B3+T1+T2+T3", "tol": 0.3, "how": "behind the rear plate"},
+    "h": {"v": 21.3, "c": "photo", "src": "B1+T1+T3", "tol": 0.8, "how": "between the two plates"}
+   },
+   "dims": {
+    "corner_r": {"v": 12.1, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.2, "how": "both front corners"},
+    "side_wall": {"v": 9.0, "c": "photo", "src": "T3+T1", "tol": 0.8, "how": "side wall of the printed shell, seen through the clear plate"},
+    "front_wall": {"v": 12.0, "c": "photo", "src": "T3+T1", "tol": 1.2, "how": "front wall of the printed shell, seen through the clear plate"},
+    "front_opening_w": {"v": 13.2, "c": "photo", "src": "T3+T1+B1", "tol": 0.8, "how": "openings of the two front buttons"},
+    "front_opening_h": {"v": 13.5, "c": "photo", "src": "T3+T1+B1", "tol": 1.0, "how": "openings of the two front buttons"},
+    "layer_height": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "usual layer of a printer; the lines show on the black unit but can not be counted"}
+   },
+   "profile": {
+    "kind": "U-shaped wall, open to the rear, with two square openings in the front",
+    "base": "its lower face, on the bottom plate, 2.2 above the underside",
+    "c": "photo",
+    "src": "T3",
+    "tol": 0.8,
+    "solids": [
+     {
+      "xy": [
+       [-65.5, -98.01], [-56.5, -98.01], [-56.5, 86.01], [56.5, 86.01], [56.5, -98.01], [65.5, -98.01], [65.5, 85.91], [65.424, 87.265], [65.197, 88.603], [64.821, 89.906],
+       [64.302, 91.16], [63.645, 92.348], [62.86, 93.454], [61.956, 94.466], [60.944, 95.37], [59.838, 96.155], [58.65, 96.812], [57.396, 97.331], [56.093, 97.707],
+       [54.755, 97.934], [53.4, 98.01], [-53.4, 98.01], [-54.755, 97.934], [-56.093, 97.707], [-57.396, 97.331], [-58.65, 96.812], [-59.838, 96.155], [-60.944, 95.37],
+       [-61.956, 94.466], [-62.86, 93.454], [-63.645, 92.348], [-64.302, 91.16], [-64.821, 89.906], [-65.197, 88.603], [-65.424, 87.265], [-65.5, 85.91]
+      ],
+      "h": 21.3
+     },
+     {"box": [13.2, 30, 13.5], "r": 0.4, "at": [-48.1, 98.01, 4.6], "cut": true},
+     {"box": [13.2, 30, 13.5], "r": 0.4, "at": [48.2, 98.01, 4.6], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "3D printed plastic (est PLA, as the maker's printed shell of the older MK2)",
+   "colour": "#1c1c1e",
+   "finish": "matt; the walls show fine level printing lines. Transparent unit: white, translucent, frosted",
+   "detail": [
+    "Level layer lines run round the walls; the top of the walls shows the zigzag of the print through the clear plate of the transparent unit.",
+    "Open toward the rear: the clear rear plate closes it.",
+    "Inside of the front wall: a shallow recess for the fader, about x 30 to 101 (transparent unit).",
+    "Two square openings in the front wall for the start/stop buttons."
+   ],
+   "mount": "clamped between top and bottom plate by six screws",
+   "references": [
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "front and right wall",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "walls seen through the clear plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "front wall and openings",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": [
+    "Pull the U outline up between the plates.",
+    "Round both front corners with 12.1.",
+    "Cut the two front openings.",
+    "Give the walls a very fine level relief of layer lines."
+   ],
+   "unknown": ["exact wall thickness", "screw bosses inside", "vents"],
+   "used_for": ["shell"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 131.0, "c": "pub", "src": "PAGE", "tol": 0.5, "how": "stated 198 x 131 x 35 mm; the scale of all photo numbers"},
+    "d": {"v": 196.0, "c": "photo", "src": "B1+B2+B3+T1+T2+T3", "tol": 0.3, "how": "behind the rear plate"},
+    "h": {"v": 2.8, "c": "photo", "src": "B1+T1+T3", "tol": 0.5, "how": "edge of the top plate: 2.5 on the clear unit, 3.3 on the black one; 3 mm sheet is likely"}
+   },
+   "dims": {
+    "corner_r": {"v": 12.1, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.2, "how": "both front corners"},
+    "slot_length": {"v": 55.8, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.4, "how": "fader slot"},
+    "slot_w": {"v": 4.0, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.3, "how": "width"},
+    "cue_opening_w": {"v": 13.2, "c": "photo", "src": "B3+T3+T1", "tol": 0.3, "how": "openings of the cue buttons"},
+    "cue_opening_d": {"v": 13.7, "c": "photo", "src": "B3+T3+T1", "tol": 0.3, "how": "openings of the cue buttons"},
+    "window_w": {"v": 27.9, "c": "photo", "src": "B3+B1", "tol": 0.4, "how": "square window for the display, black unit"},
+    "window_d": {"v": 27.6, "c": "photo", "src": "B3+B1", "tol": 0.4, "how": "square window for the display, black unit"}
+   },
+   "profile": {
+    "kind": "flat plate",
+    "base": "its lower face",
+    "c": "photo",
+    "src": "B3",
+    "tol": 0.3,
+    "xy": [
+     [-65.5, -98.01], [65.5, -98.01], [65.5, 85.91], [65.424, 87.265], [65.197, 88.603], [64.821, 89.906], [64.302, 91.16], [63.645, 92.348], [62.86, 93.454],
+     [61.956, 94.466], [60.944, 95.37], [59.838, 96.155], [58.65, 96.812], [57.396, 97.331], [56.093, 97.707], [54.755, 97.934], [53.4, 98.01], [-53.4, 98.01],
+     [-54.755, 97.934], [-56.093, 97.707], [-57.396, 97.331], [-58.65, 96.812], [-59.838, 96.155], [-60.944, 95.37], [-61.956, 94.466], [-62.86, 93.454], [-63.645, 92.348],
+     [-64.302, 91.16], [-64.821, 89.906], [-65.197, 88.603], [-65.424, 87.265], [-65.5, 85.91]
+    ],
+    "holes": [
+     [
+      [28.0, 84.71], [27.973, 84.917], [27.893, 85.11], [27.766, 85.276], [27.6, 85.403], [27.407, 85.483], [27.2, 85.51], [-27.0, 85.51], [-27.207, 85.483], [-27.4, 85.403],
+      [-27.566, 85.276], [-27.693, 85.11], [-27.773, 84.917], [-27.8, 84.71], [-27.8, 82.31], [-27.773, 82.103], [-27.693, 81.91], [-27.566, 81.744], [-27.4, 81.617],
+      [-27.207, 81.537], [-27.0, 81.51], [27.2, 81.51], [27.407, 81.537], [27.6, 81.617], [27.766, 81.744], [27.893, 81.91], [27.973, 82.103], [28.0, 82.31]
+     ],
+     [
+      [14.05, 54.81], [13.996, 55.01], [13.85, 55.156], [13.65, 55.21], [-13.45, 55.21], [-13.65, 55.156], [-13.796, 55.01], [-13.85, 54.81], [-13.85, 28.01],
+      [-13.796, 27.81], [-13.65, 27.664], [-13.45, 27.61], [13.65, 27.61], [13.85, 27.664], [13.996, 27.81], [14.05, 28.01]
+     ],
+     [
+      [-42.05, 27.91], [-42.104, 28.11], [-42.25, 28.256], [-42.45, 28.31], [-54.85, 28.31], [-55.05, 28.256], [-55.196, 28.11], [-55.25, 27.91], [-55.25, 15.01],
+      [-55.196, 14.81], [-55.05, 14.664], [-54.85, 14.61], [-42.45, 14.61], [-42.25, 14.664], [-42.104, 14.81], [-42.05, 15.01]
+     ],
+     [
+      [-41.7, -83.44], [-41.754, -83.24], [-41.9, -83.094], [-42.1, -83.04], [-54.5, -83.04], [-54.7, -83.094], [-54.846, -83.24], [-54.9, -83.44], [-54.9, -96.34],
+      [-54.846, -96.54], [-54.7, -96.686], [-54.5, -96.74], [-42.1, -96.74], [-41.9, -96.686], [-41.754, -96.54], [-41.7, -96.34]
+     ],
+     [
+      [55.0, -83.34], [54.946, -83.14], [54.8, -82.994], [54.6, -82.94], [42.2, -82.94], [42.0, -82.994], [41.854, -83.14], [41.8, -83.34], [41.8, -96.24], [41.854, -96.44],
+      [42.0, -96.586], [42.2, -96.64], [54.6, -96.64], [54.8, -96.586], [54.946, -96.44], [55.0, -96.24]
+     ],
+     [
+      [55.4, 28.01], [55.346, 28.21], [55.2, 28.356], [55.0, 28.41], [42.6, 28.41], [42.4, 28.356], [42.254, 28.21], [42.2, 28.01], [42.2, 15.11], [42.254, 14.91],
+      [42.4, 14.764], [42.6, 14.71], [55.0, 14.71], [55.2, 14.764], [55.346, 14.91], [55.4, 15.11]
+     ]
+    ],
+    "h": 2.8
+   },
+   "look": {"type": "plate"},
+   "material": "acrylic sheet (est)",
+   "colour": "#1b1a1b",
+   "finish": "matt black, white print; transparent unit: clear and polished, white print on its lower face",
+   "detail": [
+    "The openings of the cue buttons have small teeth at two sides (snap-in marks of the switch), about 0.5 deep.",
+    "White dust and hair-fine scratches show on the maker's photos; the edge is a little lighter than the face.",
+    "Rear edge square and straight, it butts against the clear rear plate."
+   ],
+   "mount": "six black button-head screws",
+   "references": [
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "plan, openings and print",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "edge and finish",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "clear plate of the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Plate 131 x 196 with R 12.1 at the two front corners, square at the rear.", "Cut slot, display window and four square openings.", "White print on top."],
+   "unknown": ["exact thickness (2.5 to 3.3 read)", "material"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 131.0, "c": "pub", "src": "PAGE", "tol": 0.5, "how": "stated 198 x 131 x 35 mm; the scale of all photo numbers"},
+    "d": {"v": 196.0, "c": "photo", "src": "B1+T1+T3", "tol": 0.6, "how": "same outline as the top plate"},
+    "h": {"v": 2.2, "c": "photo", "src": "B1+B2+T1", "tol": 0.6, "how": "joint above the underside"}
+   },
+   "dims": {"corner_r": {"v": 12.1, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.2, "how": "both front corners"}},
+   "profile": {
+    "kind": "flat plate",
+    "base": "its lower face",
+    "c": "photo",
+    "src": "B1",
+    "tol": 0.6,
+    "xy": [
+     [-65.5, -98.01], [65.5, -98.01], [65.5, 85.91], [65.424, 87.265], [65.197, 88.603], [64.821, 89.906], [64.302, 91.16], [63.645, 92.348], [62.86, 93.454],
+     [61.956, 94.466], [60.944, 95.37], [59.838, 96.155], [58.65, 96.812], [57.396, 97.331], [56.093, 97.707], [54.755, 97.934], [53.4, 98.01], [-53.4, 98.01],
+     [-54.755, 97.934], [-56.093, 97.707], [-57.396, 97.331], [-58.65, 96.812], [-59.838, 96.155], [-60.944, 95.37], [-61.956, 94.466], [-62.86, 93.454], [-63.645, 92.348],
+     [-64.302, 91.16], [-64.821, 89.906], [-65.197, 88.603], [-65.424, 87.265], [-65.5, 85.91]
+    ],
+    "h": 2.2
+   },
+   "look": {"type": "plate"},
+   "material": "acrylic sheet (est)",
+   "colour": "#171718",
+   "finish": "matt black; clear on the transparent unit",
+   "detail": ["Only its edge can be seen: a dark joint runs round the unit about 2.2 mm above the desk."],
+   "mount": "screwed from below (not shown)",
+   "references": [
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "joint line on the front and right wall",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "clear edge of the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "seen through the unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Same outline as the top plate."],
+   "unknown": ["underside: feet, screws, label, vents (no photo)"],
+   "used_for": ["bottom_plate"]
+  },
+  {
+   "id": "rear_plate",
+   "name": "Clear rear plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 130.9, "c": "photo", "src": "B2+B3+B1", "tol": 0.3, "how": "clear rear plate, edge to edge"},
+    "d": {"v": 26.3, "c": "photo", "src": "B2+B1", "tol": 0.5, "how": "from the underside to the top face"},
+    "h": {"v": 1.98, "c": "photo", "src": "B1+B2+B3+T1", "tol": 0.2, "how": "edge of the clear rear plate seen from above"}
+   },
+   "dims": {
+    "power_button_hole_dia": {"v": 10.8, "c": "photo", "src": "B2", "tol": 0.4, "how": "bright ring round the power button"},
+    "jack_hole_dia": {"v": 7.4, "c": "photo", "src": "B2", "tol": 0.4, "how": "bright ring round the jack"},
+    "volume_hole_dia": {"v": 7.8, "c": "photo", "src": "B2", "tol": 0.4, "how": "bright rings round the volume knobs"},
+    "usb_c_opening_w": {"v": 12.5, "c": "photo", "src": "B2+T2", "tol": 0.4, "how": "long hole with round ends"},
+    "usb_c_opening_h": {"v": 6.4, "c": "photo", "src": "B2", "tol": 0.7, "how": "long hole with round ends"},
+    "usb_a_opening_w": {"v": 9.1, "c": "photo", "src": "B2+T2", "tol": 0.4, "how": "upright opening"},
+    "usb_a_opening_h": {"v": 16.7, "c": "photo", "src": "B2", "tol": 0.9, "how": "upright opening; its lower end is behind the stick"},
+    "switch_hole_w": {"v": 4.0, "c": "photo", "src": "B2+T2", "tol": 0.5, "how": "upright long holes round the switch keys"},
+    "switch_hole_h": {"v": 10.4, "c": "photo", "src": "B2", "tol": 1.0, "how": "upright long holes round the switch keys"},
+    "screw_hole_dia": {"v": 3.5, "c": "photo", "src": "B2", "tol": 0.3, "how": "empty hole, lower left on the black unit"},
+    "refraction_index": {"v": 1.49, "c": "est", "src": null, "tol": 0.02, "how": "usual value of acrylic; the double view of the letters on B2 fits it"}
+   },
+   "profile": {
+    "kind": "flat clear plate with its holes, as seen from the rear",
+    "base": "its inner face, 2.0 behind the outside",
+    "c": "photo",
+    "src": "B2",
+    "tol": 0.6,
+    "solids": [
+     {
+      "xy": [[65.45, 13.05], [65.35, 13.15], [-65.35, 13.15], [-65.45, 13.05], [-65.45, -13.05], [-65.35, -13.15], [65.35, -13.15], [65.45, -13.05]],
+      "holes": [
+       [
+        [-23.38, -0.65], [-23.426, 0.055], [-23.564, 0.748], [-23.791, 1.416], [-24.103, 2.05], [-24.496, 2.637], [-24.962, 3.168], [-25.493, 3.634], [-26.08, 4.027],
+        [-26.714, 4.339], [-27.382, 4.566], [-28.075, 4.704], [-28.78, 4.75], [-29.485, 4.704], [-30.178, 4.566], [-30.846, 4.339], [-31.48, 4.027], [-32.067, 3.634],
+        [-32.598, 3.168], [-33.064, 2.637], [-33.457, 2.05], [-33.769, 1.416], [-33.996, 0.748], [-34.134, 0.055], [-34.18, -0.65], [-34.134, -1.355], [-33.996, -2.048],
+        [-33.769, -2.716], [-33.457, -3.35], [-33.064, -3.937], [-32.598, -4.468], [-32.067, -4.934], [-31.48, -5.327], [-30.846, -5.639], [-30.178, -5.866],
+        [-29.485, -6.004], [-28.78, -6.05], [-28.075, -6.004], [-27.382, -5.866], [-26.714, -5.639], [-26.08, -5.327], [-25.493, -4.934], [-24.962, -4.468],
+        [-24.496, -3.937], [-24.103, -3.35], [-23.791, -2.716], [-23.564, -2.048], [-23.426, -1.355]
+       ],
+       [
+        [-11.78, 2.55], [-11.812, 3.033], [-11.906, 3.508], [-12.062, 3.966], [-12.276, 4.4], [-12.545, 4.802], [-12.864, 5.166], [-13.228, 5.485], [-13.63, 5.754],
+        [-14.064, 5.968], [-14.522, 6.124], [-14.997, 6.218], [-15.48, 6.25], [-15.963, 6.218], [-16.438, 6.124], [-16.896, 5.968], [-17.33, 5.754], [-17.732, 5.485],
+        [-18.096, 5.166], [-18.415, 4.802], [-18.684, 4.4], [-18.898, 3.966], [-19.054, 3.508], [-19.148, 3.033], [-19.18, 2.55], [-19.148, 2.067], [-19.054, 1.592],
+        [-18.898, 1.134], [-18.684, 0.7], [-18.415, 0.298], [-18.096, -0.066], [-17.732, -0.385], [-17.33, -0.654], [-16.896, -0.868], [-16.438, -1.024], [-15.963, -1.118],
+        [-15.48, -1.15], [-14.997, -1.118], [-14.522, -1.024], [-14.064, -0.868], [-13.63, -0.654], [-13.228, -0.385], [-12.864, -0.066], [-12.545, 0.298], [-12.276, 0.7],
+        [-12.062, 1.134], [-11.906, 1.592], [-11.812, 2.067]
+       ],
+       [
+        [24.82, -3.75], [24.787, -3.241], [24.687, -2.741], [24.523, -2.258], [24.297, -1.8], [24.014, -1.376], [23.678, -0.992], [23.294, -0.656], [22.87, -0.373],
+        [22.412, -0.147], [21.929, 0.017], [21.429, 0.117], [20.92, 0.15], [20.411, 0.117], [19.911, 0.017], [19.428, -0.147], [18.97, -0.373], [18.546, -0.656],
+        [18.162, -0.992], [17.826, -1.376], [17.543, -1.8], [17.317, -2.258], [17.153, -2.741], [17.053, -3.241], [17.02, -3.75], [17.053, -4.259], [17.153, -4.759],
+        [17.317, -5.242], [17.543, -5.7], [17.826, -6.124], [18.162, -6.508], [18.546, -6.844], [18.97, -7.127], [19.428, -7.353], [19.911, -7.517], [20.411, -7.617],
+        [20.92, -7.65], [21.429, -7.617], [21.929, -7.517], [22.412, -7.353], [22.87, -7.127], [23.294, -6.844], [23.678, -6.508], [24.014, -6.124], [24.297, -5.7],
+        [24.523, -5.242], [24.687, -4.759], [24.787, -4.259]
+       ],
+       [
+        [39.52, -3.75], [39.487, -3.241], [39.387, -2.741], [39.223, -2.258], [38.997, -1.8], [38.714, -1.376], [38.378, -0.992], [37.994, -0.656], [37.57, -0.373],
+        [37.112, -0.147], [36.629, 0.017], [36.129, 0.117], [35.62, 0.15], [35.111, 0.117], [34.611, 0.017], [34.128, -0.147], [33.67, -0.373], [33.246, -0.656],
+        [32.862, -0.992], [32.526, -1.376], [32.243, -1.8], [32.017, -2.258], [31.853, -2.741], [31.753, -3.241], [31.72, -3.75], [31.753, -4.259], [31.853, -4.759],
+        [32.017, -5.242], [32.243, -5.7], [32.526, -6.124], [32.862, -6.508], [33.246, -6.844], [33.67, -7.127], [34.128, -7.353], [34.611, -7.517], [35.111, -7.617],
+        [35.62, -7.65], [36.129, -7.617], [36.629, -7.517], [37.112, -7.353], [37.57, -7.127], [37.994, -6.844], [38.378, -6.508], [38.714, -6.124], [38.997, -5.7],
+        [39.223, -5.242], [39.387, -4.759], [39.487, -4.259]
+       ],
+       [
+        [-37.63, 4.051], [-37.657, 4.469], [-37.739, 4.879], [-37.874, 5.275], [-38.059, 5.65], [-38.291, 5.998], [-38.567, 6.313], [-38.882, 6.589], [-39.229, 6.821],
+        [-39.605, 7.006], [-40.001, 7.141], [-40.411, 7.223], [-40.829, 7.25], [-46.931, 7.25], [-47.349, 7.223], [-47.759, 7.141], [-48.155, 7.006], [-48.53, 6.821],
+        [-48.878, 6.589], [-49.193, 6.313], [-49.469, 5.998], [-49.701, 5.65], [-49.886, 5.275], [-50.021, 4.879], [-50.103, 4.469], [-50.13, 4.051], [-50.13, 4.049],
+        [-50.103, 3.631], [-50.021, 3.221], [-49.886, 2.825], [-49.701, 2.449], [-49.469, 2.102], [-49.193, 1.787], [-48.878, 1.511], [-48.531, 1.279], [-48.155, 1.094],
+        [-47.759, 0.959], [-47.349, 0.877], [-46.931, 0.85], [-40.829, 0.85], [-40.411, 0.877], [-40.001, 0.959], [-39.605, 1.094], [-39.229, 1.279], [-38.882, 1.511],
+        [-38.567, 1.787], [-38.291, 2.102], [-38.059, 2.449], [-37.874, 2.825], [-37.739, 3.221], [-37.657, 3.631], [-37.63, 4.049]
+       ],
+       [
+        [10.72, 3.151], [10.703, 3.412], [10.652, 3.668], [10.568, 3.916], [10.452, 4.15], [10.307, 4.368], [10.135, 4.565], [9.938, 4.737], [9.721, 4.882], [9.486, 4.998],
+        [9.238, 5.082], [8.982, 5.133], [8.721, 5.15], [8.719, 5.15], [8.458, 5.133], [8.202, 5.082], [7.954, 4.998], [7.72, 4.882], [7.502, 4.737], [7.305, 4.565],
+        [7.133, 4.368], [6.988, 4.15], [6.872, 3.916], [6.788, 3.668], [6.737, 3.412], [6.72, 3.151], [6.72, -3.251], [6.737, -3.512], [6.788, -3.768], [6.872, -4.016],
+        [6.988, -4.25], [7.133, -4.468], [7.305, -4.665], [7.502, -4.837], [7.719, -4.982], [7.954, -5.098], [8.202, -5.182], [8.458, -5.233], [8.719, -5.25], [8.721, -5.25],
+        [8.982, -5.233], [9.238, -5.182], [9.486, -5.098], [9.721, -4.982], [9.938, -4.837], [10.135, -4.665], [10.307, -4.468], [10.452, -4.251], [10.568, -4.016],
+        [10.652, -3.768], [10.703, -3.512], [10.72, -3.251]
+       ],
+       [
+        [48.62, 3.151], [48.603, 3.412], [48.552, 3.668], [48.468, 3.916], [48.352, 4.15], [48.207, 4.368], [48.035, 4.565], [47.838, 4.737], [47.621, 4.882],
+        [47.386, 4.998], [47.138, 5.082], [46.882, 5.133], [46.621, 5.15], [46.619, 5.15], [46.358, 5.133], [46.102, 5.082], [45.854, 4.998], [45.62, 4.882], [45.402, 4.737],
+        [45.205, 4.565], [45.033, 4.368], [44.888, 4.15], [44.772, 3.916], [44.688, 3.668], [44.637, 3.412], [44.62, 3.151], [44.62, -3.251], [44.637, -3.512],
+        [44.688, -3.768], [44.772, -4.016], [44.888, -4.25], [45.033, -4.468], [45.205, -4.665], [45.402, -4.837], [45.619, -4.982], [45.854, -5.098], [46.102, -5.182],
+        [46.358, -5.233], [46.619, -5.25], [46.621, -5.25], [46.882, -5.233], [47.138, -5.182], [47.386, -5.098], [47.621, -4.982], [47.838, -4.837], [48.035, -4.665],
+        [48.207, -4.468], [48.352, -4.251], [48.468, -4.016], [48.552, -3.768], [48.603, -3.512], [48.62, -3.251]
+       ],
+       [
+        [0.97, 6.1], [0.936, 6.359], [0.836, 6.6], [0.677, 6.807], [0.47, 6.966], [0.229, 7.066], [-0.03, 7.1], [-7.13, 7.1], [-7.389, 7.066], [-7.63, 6.966],
+        [-7.837, 6.807], [-7.996, 6.6], [-8.096, 6.359], [-8.13, 6.1], [-8.13, -8.6], [-8.096, -8.859], [-7.996, -9.1], [-7.837, -9.307], [-7.63, -9.466], [-7.389, -9.566],
+        [-7.13, -9.6], [-0.03, -9.6], [0.229, -9.566], [0.47, -9.466], [0.677, -9.307], [0.836, -9.1], [0.936, -8.859], [0.97, -8.6]
+       ],
+       [
+        [-56.73, -6.55], [-56.79, -6.097], [-56.964, -5.675], [-57.243, -5.313], [-57.605, -5.034], [-58.027, -4.86], [-58.48, -4.8], [-58.933, -4.86], [-59.355, -5.034],
+        [-59.717, -5.313], [-59.996, -5.675], [-60.17, -6.097], [-60.23, -6.55], [-60.17, -7.003], [-59.996, -7.425], [-59.717, -7.787], [-59.355, -8.066], [-58.933, -8.24],
+        [-58.48, -8.3], [-58.027, -8.24], [-57.605, -8.066], [-57.243, -7.787], [-56.964, -7.425], [-56.79, -7.003]
+       ],
+       [
+        [-56.73, 6.75], [-56.79, 7.203], [-56.964, 7.625], [-57.243, 7.987], [-57.605, 8.266], [-58.027, 8.44], [-58.48, 8.5], [-58.933, 8.44], [-59.355, 8.266],
+        [-59.717, 7.987], [-59.996, 7.625], [-60.17, 7.203], [-60.23, 6.75], [-60.17, 6.297], [-59.996, 5.875], [-59.717, 5.513], [-59.355, 5.234], [-58.933, 5.06],
+        [-58.48, 5.0], [-58.027, 5.06], [-57.605, 5.234], [-57.243, 5.513], [-56.964, 5.875], [-56.79, 6.297]
+       ],
+       [
+        [61.17, -6.45], [61.11, -5.997], [60.936, -5.575], [60.657, -5.213], [60.295, -4.934], [59.873, -4.76], [59.42, -4.7], [58.967, -4.76], [58.545, -4.934],
+        [58.183, -5.213], [57.904, -5.575], [57.73, -5.997], [57.67, -6.45], [57.73, -6.903], [57.904, -7.325], [58.183, -7.687], [58.545, -7.966], [58.967, -8.14],
+        [59.42, -8.2], [59.873, -8.14], [60.295, -7.966], [60.657, -7.687], [60.936, -7.325], [61.11, -6.903]
+       ],
+       [
+        [61.27, 6.95], [61.21, 7.403], [61.036, 7.825], [60.757, 8.187], [60.395, 8.466], [59.973, 8.64], [59.52, 8.7], [59.067, 8.64], [58.645, 8.466], [58.283, 8.187],
+        [58.004, 7.825], [57.83, 7.403], [57.77, 6.95], [57.83, 6.497], [58.004, 6.075], [58.283, 5.713], [58.645, 5.434], [59.067, 5.26], [59.52, 5.2], [59.973, 5.26],
+        [60.395, 5.434], [60.757, 5.713], [61.036, 6.075], [61.21, 6.497]
+       ]
+      ],
+      "h": 1.98,
+      "alpha": 0.22,
+      "colour": "#e9eef0"
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "clear acrylic (est)",
+   "colour": "#e9eef0",
+   "finish": "polished and clear, edges bright; the hole walls shine as white rings",
+   "detail": [
+    "Clear on BOTH versions. Everything behind it can be seen, and pieces show a second time in its upper edge.",
+    "The white print lies on its INNER face: B2 and T2 show the upper words a second time through the upper edge of the plate, which only that face allows.",
+    "It covers the whole rear: shell, both plates and the inside end behind it."
+   ],
+   "mount": "four black Phillips screws into the ends of the side walls",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "its edge from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": [
+    "Clear plate 130.9 x 26.3 x 2.0 as real glass with n = 1.49, not as plain see-through: refraction moves all that lies behind it by up to 1.6 mm on the photos.",
+    "Cut the holes; keep their walls polished.",
+    "White print on the inner face."
+   ],
+   "unknown": ["word under the jack, hidden by the bush"],
+   "used_for": ["rear_plate"]
+  },
+  {
+   "id": "rear_backing",
+   "name": "Grey fine-grained layer behind the clear rear plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 104.0, "c": "photo", "src": "B2+T2", "tol": 1.5, "how": "grey field between the side walls"},
+    "d": {"v": 21.0, "c": "photo", "src": "B2+T2", "tol": 1.5, "how": "from the bottom plate to the top plate"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "only its face is seen; it may be a film, paper or a sheet"}
+   },
+   "profile": {
+    "kind": "thin sheet with the same openings",
+    "base": "its inner face",
+    "c": "photo",
+    "src": "B2",
+    "tol": 1.0,
+    "xy": [[52.0, 10.3], [51.8, 10.5], [-51.8, 10.5], [-52.0, 10.3], [-52.0, -10.3], [-51.8, -10.5], [51.8, -10.5], [52.0, -10.3]],
+    "holes": [
+     [
+      [-22.9, -0.65], [-22.946, 0.055], [-23.084, 0.748], [-23.311, 1.416], [-23.623, 2.05], [-24.016, 2.637], [-24.482, 3.168], [-25.013, 3.634], [-25.6, 4.027],
+      [-26.234, 4.339], [-26.902, 4.566], [-27.595, 4.704], [-28.3, 4.75], [-29.005, 4.704], [-29.698, 4.566], [-30.366, 4.339], [-31.0, 4.027], [-31.587, 3.634],
+      [-32.118, 3.168], [-32.584, 2.637], [-32.977, 2.05], [-33.289, 1.416], [-33.516, 0.748], [-33.654, 0.055], [-33.7, -0.65], [-33.654, -1.355], [-33.516, -2.048],
+      [-33.289, -2.716], [-32.977, -3.35], [-32.584, -3.937], [-32.118, -4.468], [-31.587, -4.934], [-31.0, -5.327], [-30.366, -5.639], [-29.698, -5.866], [-29.005, -6.004],
+      [-28.3, -6.05], [-27.595, -6.004], [-26.902, -5.866], [-26.234, -5.639], [-25.6, -5.327], [-25.013, -4.934], [-24.482, -4.468], [-24.016, -3.937], [-23.623, -3.35],
+      [-23.311, -2.716], [-23.084, -2.048], [-22.946, -1.355]
+     ],
+     [
+      [-11.3, 2.55], [-11.332, 3.033], [-11.426, 3.508], [-11.582, 3.966], [-11.796, 4.4], [-12.065, 4.802], [-12.384, 5.166], [-12.748, 5.485], [-13.15, 5.754],
+      [-13.584, 5.968], [-14.042, 6.124], [-14.517, 6.218], [-15.0, 6.25], [-15.483, 6.218], [-15.958, 6.124], [-16.416, 5.968], [-16.85, 5.754], [-17.252, 5.485],
+      [-17.616, 5.166], [-17.935, 4.802], [-18.204, 4.4], [-18.418, 3.966], [-18.574, 3.508], [-18.668, 3.033], [-18.7, 2.55], [-18.668, 2.067], [-18.574, 1.592],
+      [-18.418, 1.134], [-18.204, 0.7], [-17.935, 0.298], [-17.616, -0.066], [-17.252, -0.385], [-16.85, -0.654], [-16.416, -0.868], [-15.958, -1.024], [-15.483, -1.118],
+      [-15.0, -1.15], [-14.517, -1.118], [-14.042, -1.024], [-13.584, -0.868], [-13.15, -0.654], [-12.748, -0.385], [-12.384, -0.066], [-12.065, 0.298], [-11.796, 0.7],
+      [-11.582, 1.134], [-11.426, 1.592], [-11.332, 2.067]
+     ],
+     [
+      [25.3, -3.75], [25.267, -3.241], [25.167, -2.741], [25.003, -2.258], [24.777, -1.8], [24.494, -1.376], [24.158, -0.992], [23.774, -0.656], [23.35, -0.373],
+      [22.892, -0.147], [22.409, 0.017], [21.909, 0.117], [21.4, 0.15], [20.891, 0.117], [20.391, 0.017], [19.908, -0.147], [19.45, -0.373], [19.026, -0.656],
+      [18.642, -0.992], [18.306, -1.376], [18.023, -1.8], [17.797, -2.258], [17.633, -2.741], [17.533, -3.241], [17.5, -3.75], [17.533, -4.259], [17.633, -4.759],
+      [17.797, -5.242], [18.023, -5.7], [18.306, -6.124], [18.642, -6.508], [19.026, -6.844], [19.45, -7.127], [19.908, -7.353], [20.391, -7.517], [20.891, -7.617],
+      [21.4, -7.65], [21.909, -7.617], [22.409, -7.517], [22.892, -7.353], [23.35, -7.127], [23.774, -6.844], [24.158, -6.508], [24.494, -6.124], [24.777, -5.7],
+      [25.003, -5.242], [25.167, -4.759], [25.267, -4.259]
+     ],
+     [
+      [40.0, -3.75], [39.967, -3.241], [39.867, -2.741], [39.703, -2.258], [39.477, -1.8], [39.194, -1.376], [38.858, -0.992], [38.474, -0.656], [38.05, -0.373],
+      [37.592, -0.147], [37.109, 0.017], [36.609, 0.117], [36.1, 0.15], [35.591, 0.117], [35.091, 0.017], [34.608, -0.147], [34.15, -0.373], [33.726, -0.656],
+      [33.342, -0.992], [33.006, -1.376], [32.723, -1.8], [32.497, -2.258], [32.333, -2.741], [32.233, -3.241], [32.2, -3.75], [32.233, -4.259], [32.333, -4.759],
+      [32.497, -5.242], [32.723, -5.7], [33.006, -6.124], [33.342, -6.508], [33.726, -6.844], [34.15, -7.127], [34.608, -7.353], [35.091, -7.517], [35.591, -7.617],
+      [36.1, -7.65], [36.609, -7.617], [37.109, -7.517], [37.592, -7.353], [38.05, -7.127], [38.474, -6.844], [38.858, -6.508], [39.194, -6.124], [39.477, -5.7],
+      [39.703, -5.242], [39.867, -4.759], [39.967, -4.259]
+     ],
+     [
+      [-37.15, 4.051], [-37.177, 4.469], [-37.259, 4.879], [-37.394, 5.275], [-37.579, 5.65], [-37.811, 5.998], [-38.087, 6.313], [-38.402, 6.589], [-38.749, 6.821],
+      [-39.125, 7.006], [-39.521, 7.141], [-39.931, 7.223], [-40.349, 7.25], [-46.451, 7.25], [-46.869, 7.223], [-47.279, 7.141], [-47.675, 7.006], [-48.05, 6.821],
+      [-48.398, 6.589], [-48.713, 6.313], [-48.989, 5.998], [-49.221, 5.65], [-49.406, 5.275], [-49.541, 4.879], [-49.623, 4.469], [-49.65, 4.051], [-49.65, 4.049],
+      [-49.623, 3.631], [-49.541, 3.221], [-49.406, 2.825], [-49.221, 2.449], [-48.989, 2.102], [-48.713, 1.787], [-48.398, 1.511], [-48.051, 1.279], [-47.675, 1.094],
+      [-47.279, 0.959], [-46.869, 0.877], [-46.451, 0.85], [-40.349, 0.85], [-39.931, 0.877], [-39.521, 0.959], [-39.125, 1.094], [-38.749, 1.279], [-38.402, 1.511],
+      [-38.087, 1.787], [-37.811, 2.102], [-37.579, 2.449], [-37.394, 2.825], [-37.259, 3.221], [-37.177, 3.631], [-37.15, 4.049]
+     ],
+     [
+      [1.45, 4.8], [1.404, 5.03], [1.274, 5.224], [1.08, 5.354], [0.85, 5.4], [-7.05, 5.4], [-7.28, 5.354], [-7.474, 5.224], [-7.604, 5.03], [-7.65, 4.8], [-7.65, -9.0],
+      [-7.604, -9.23], [-7.474, -9.424], [-7.28, -9.554], [-7.05, -9.6], [0.85, -9.6], [1.08, -9.554], [1.274, -9.424], [1.404, -9.23], [1.45, -9.0]
+     ],
+     [
+      [12.6, 4.6], [12.541, 4.741], [12.4, 4.8], [5.8, 4.8], [5.659, 4.741], [5.6, 4.6], [5.6, -5.0], [5.659, -5.141], [5.8, -5.2], [12.4, -5.2], [12.541, -5.141],
+      [12.6, -5.0]
+     ],
+     [
+      [50.6, 4.6], [50.541, 4.741], [50.4, 4.8], [43.8, 4.8], [43.659, 4.741], [43.6, 4.6], [43.6, -5.0], [43.659, -5.141], [43.8, -5.2], [50.4, -5.2], [50.541, -5.141],
+      [50.6, -5.0]
+     ]
+    ],
+    "h": 0.5
+   },
+   "look": {"type": "plate"},
+   "material": "unknown",
+   "colour": "#8a9198",
+   "finish": "reads grey with a fine leather-like grain on both versions; on B2 the ends of the BLACK side walls beside it read just as grey, so it is probably black printed plastic with light on the clear plate in front",
+   "detail": [
+    "Seen through the clear plate on both units. The light edge of the main board crosses in front of it as a beige line, 7.5 above the underside.",
+    "Under each pair of keys a white field of 7 x 10 with tiny dark marks shows instead."
+   ],
+   "mount": "behind the clear plate",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Thin grey sheet just behind the clear plate, with the openings of the sockets."],
+   "unknown": ["what it is: film, printed part or the frosted inner face of the plate itself"],
+   "used_for": ["rear_backing"]
+  },
+  {
+   "id": "cover_screw",
+   "name": "Black button-head screw with hexagon socket (top plate)",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.65, "c": "photo", "src": "B3+T3+T1", "tol": 0.2, "how": "head"},
+    "h": {"v": 1.7, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.25, "how": "head above the plate"}
+   },
+   "dims": {
+    "socket_af": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "usual hexagon of an M3 button head of this size; it reads 1.9 to 2.3 on the photos"},
+    "thread": "M3 (est, from the head)"
+   },
+   "profile": {
+    "kind": "button head",
+    "base": "top face of the plate",
+    "c": "photo",
+    "src": "T1",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, 0], [2.825, 0], [2.825, 0.25], [2.684, 0.765], [2.373, 1.275], [1.949, 1.598], [1.582, 1.7], [0, 1.7]]},
+     {"xy": [[1.155, 0.0], [0.577, 1.0], [-0.577, 1.0], [-1.155, 0.0], [-0.577, -1.0], [0.577, -1.0]], "h": 3, "at": [0, 0, 0.6], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "black steel",
+   "colour": "#242426",
+   "finish": "black, satin gloss",
+   "mount": "through the top plate into the shell",
+   "references": [
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "heads on the clear plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "places",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "heads on the black plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Turn the head.", "Cut a 2 mm hexagon 1.1 deep."],
+   "unknown": ["length", "what it is screwed into"],
+   "used_for": ["cover_screw_rear_left", "cover_screw_rear_right", "cover_screw_mid_left", "cover_screw_mid_right", "cover_screw_front_left", "cover_screw_front_right"]
+  },
+  {
+   "id": "display_screw",
+   "name": "Gold button-head screw (display cover)",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.73, "c": "photo", "src": "B3+T3+T1", "tol": 0.15, "how": "head"},
+    "h": {"v": 2.0, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.3, "how": "head above the cover"}
+   },
+   "dims": {"socket_af": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "usual hexagon of an M3 button head of this size"}, "thread": "M3 (est, from the head)"},
+   "profile": {
+    "kind": "button head",
+    "base": "upper face of the display cover",
+    "c": "photo",
+    "src": "T3",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [2.865, 0], [2.865, 0.25], [2.722, 0.9], [2.407, 1.5], [1.977, 1.88], [1.604, 2.0], [0, 2.0]]},
+     {"xy": [[1.155, 0.0], [0.577, 1.0], [-0.577, 1.0], [-1.155, 0.0], [-0.577, -1.0], [0.577, -1.0]], "h": 3, "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel or brass, gold coloured",
+   "colour": "#c9962f",
+   "finish": "shiny gold",
+   "mount": "through the clear cover and the top plate into the display board",
+   "references": [
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "four gold heads",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "on the black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "with the hexagon pillars under them",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Same head as cover_screw, 0.3 higher, gold."],
+   "unknown": ["length"],
+   "used_for": ["display_screw_rear_left", "display_screw_rear_right", "display_screw_front_left", "display_screw_front_right"]
+  },
+  {
+   "id": "fader_screw",
+   "name": "Countersunk Phillips screw (fader)",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "B1+B3+T3", "tol": 0.3, "how": "head"},
+    "h": {"v": 0.3, "c": "photo", "src": "B1+B3+T1+T3", "tol": 0.25, "how": "head above the plate"}
+   },
+   "dims": {
+    "countersink_dia": {"v": 6.2, "c": "photo", "src": "B1+T3+T1", "tol": 0.4, "how": "rim of the countersink in the plate"},
+    "cross_w": {"v": 2.8, "c": "est", "src": null, "tol": 0.5, "how": "cross of a PH1 screw of this size"}
+   },
+   "profile": {
+    "kind": "flat head with a cross",
+    "base": "top face of the plate",
+    "c": "photo",
+    "src": "B1",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -1.5], [1.3, -1.5], [2.75, -0.1], [2.75, 0.1], [2.5, 0.3], [0, 0.3]]},
+     {"box": [2.8, 0.6, 2], "at": [0, 0, -0.9], "cut": true},
+     {"box": [0.6, 2.8, 2], "at": [0, 0, -0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "black steel",
+   "colour": "#3a3839",
+   "finish": "black, worn to grey",
+   "mount": "holds the fader from above",
+   "references": [
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "both screws beside the slot",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "on the clear plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "countersink in the clear plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Countersunk head level with the plate, cross slot."],
+   "unknown": ["length"],
+   "used_for": ["fader_screw_1", "fader_screw_2"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Pan-head Phillips screw (rear plate)",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "B2+T2", "tol": 0.3, "how": "head"},
+    "h": {"v": 2.0, "c": "photo", "src": "B2", "tol": 0.4, "how": "head in front of the plate"}
+   },
+   "dims": {"cross_w": {"v": 2.6, "c": "est", "src": null, "tol": 0.5, "how": "cross of a PH1 screw of this size"}},
+   "profile": {
+    "kind": "pan head with a cross",
+    "base": "outside of the rear plate",
+    "c": "photo",
+    "src": "B2",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.7], [2.55, 1.3], [1.9, 1.75], [1.0, 1.96], [0, 2.0]]},
+     {"box": [2.6, 0.6, 2], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.6, 2.6, 2], "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "black steel",
+   "colour": "#2b2a2c",
+   "finish": "black, shiny, mirrored in the clear plate",
+   "mount": "through the clear plate into the ends of the side walls",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "three screws, one empty hole",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "all four screws",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Pan head 5.6 x 2.0 with a cross."],
+   "unknown": ["thread and length"],
+   "used_for": ["rear_screw_upper_right", "rear_screw_lower_right", "rear_screw_upper_left", "rear_screw_lower_left"]
+  },
+  {
+   "id": "jog_disc",
+   "name": "Jog disc",
+   "kind": "jog",
+   "count": 1,
+   "size": {
+    "dia": {"v": 120.5, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.2, "how": "rim fitted in five photos"},
+    "h": {"v": 7.2, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.3, "how": "upper face over the top plate"}
+   },
+   "dims": {
+    "thickness": {"v": 0.9, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.5, "how": "bright edge of the disc; 0.6 in the fit of its two rims, about 1 by eye"},
+    "gap_under_it": {"v": 6.3, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.6, "how": "from the top plate to its lower face"},
+    "post_dia": {"v": 16.0, "c": "est", "src": null, "tol": 6, "how": "bearing post under the disc: never seen; a bearing kit with a post is sold for the older versions"}
+   },
+   "profile": {
+    "kind": "flat disc on a post",
+    "base": "top face of the plate; the post up to 6.3 is an estimate",
+    "c": "photo",
+    "src": "B3",
+    "tol": 0.3,
+    "rz": [[0, 0], [8.0, 0], [8.0, 6.3], [60.05, 6.3], [60.25, 6.45], [60.25, 7.05], [60.1, 7.2], [0, 7.2]]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "black plastic or anodised aluminium, not stated",
+   "colour": "#0f0f10",
+   "finish": "high gloss, plain: no print, no mark, no dimples; shows dust and soft reflections; the rim is a thin bright line",
+   "detail": [
+    "It hides the rear edge of the display cover and part of the words CUE 2 and CUE 3.",
+    "It is smaller than the unit is wide: 5.1 mm stay free at the left, 5.4 at the right."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "note": "turns without end, touch sensitive"},
+   "mount": "one bolt in the middle, on a bearing",
+   "references": [
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "height and bright rim",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "on the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "BEARING",
+     "url": "https://www.portablismgear.com/cdn/shop/files/bearing_kit.jpg",
+     "shows": "bearing kit of the older versions",
+     "found_on": "https://www.portablismgear.com/products/sc1000-sc1000mk2-bearing-kit"
+    }
+   ],
+   "build": ["Flat disc 120.5 wide, its upper face 7.2 over the plate.", "Tiny bevel at the rim for the bright line."],
+   "unknown": ["exact thickness", "material", "bearing and post under it (no photo)", "how the touch is read"],
+   "used_for": ["jog"]
+  },
+  {
+   "id": "jog_bolt",
+   "name": "Jog bolt with a wide flat head",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "B1+B3+T1+T3", "tol": 0.3, "how": "lower rim of the head"},
+    "h": {"v": 1.2, "c": "photo", "src": "B1+B2+B3+T1+T3", "tol": 0.3, "how": "head above the disc"}
+   },
+   "dims": {
+    "top_dia": {"v": 11.3, "c": "photo", "src": "B3+T3", "tol": 0.3, "how": "flat top inside the bevel"},
+    "socket_af": {"v": 4.0, "c": "photo", "src": "B3+T3+T1", "tol": 0.3, "how": "hexagon socket"},
+    "socket_ring_dia": {"v": 5.1, "c": "photo", "src": "B3+T3", "tol": 0.3, "how": "sunk ring round the hexagon"}
+   },
+   "profile": {
+    "kind": "low flat head with a bevel",
+    "base": "upper face of the disc",
+    "c": "photo",
+    "src": "T3",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [6.5, 0], [6.5, 0.45], [5.65, 1.2], [2.55, 1.2], [2.3, 0.9], [0, 0.9]]},
+     {"xy": [[2.309, 0.0], [1.155, 2.0], [-1.155, 2.0], [-2.309, 0.0], [-1.155, -2.0], [1.155, -2.0]], "h": 3, "at": [0, 0, 0.05], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "black steel",
+   "colour": "#4a494b",
+   "finish": "satin dark grey, fine turned look",
+   "mount": "holds the disc on its bearing",
+   "references": [
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "head from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "head from the side",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "head from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Turn the low head, bevel 0.85 x 0.75.", "Hexagon 4.0 across flats."],
+   "unknown": ["thread"],
+   "used_for": ["jog_bolt"]
+  },
+  {
+   "id": "cue_button",
+   "name": "Cue button: square cap",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.75, "c": "photo", "src": "B3+T3+T1", "tol": 0.2, "how": "cap"},
+    "d": {"v": 9.75, "c": "photo", "src": "B3+T3+T1", "tol": 0.2, "how": "cap"},
+    "h": {"v": 4.4, "c": "photo", "src": "B1+B3+T1+T3", "tol": 0.4, "how": "top of the cap over the plate"}
+   },
+   "dims": {
+    "cap_corner_r": {"v": 0.8, "c": "photo", "src": "B3+T3", "tol": 0.3, "how": "corner of the cap"},
+    "dish_dia": {"v": 7.7, "c": "photo", "src": "B3+T3+T1", "tol": 0.4, "how": "round hollow in the top"},
+    "dish_depth": {"v": 0.35, "c": "est", "src": null, "tol": 0.25, "how": "seen as a soft shade only"},
+    "skirt_w": {"v": 12.35, "c": "photo", "src": "B3+B2+B1", "tol": 0.4, "how": "black frame round the cap"},
+    "skirt_h": {"v": 1.5, "c": "photo", "src": "B1+T1", "tol": 0.6, "how": "frame over the plate"},
+    "opening_w": {"v": 13.2, "c": "photo", "src": "B3+T3+T1", "tol": 0.3, "how": "opening in the plate"},
+    "opening_d": {"v": 13.7, "c": "photo", "src": "B3+T3+T1", "tol": 0.3, "how": "opening in the plate"}
+   },
+   "profile": {
+    "kind": "square cap with a round hollow on a square frame",
+    "base": "top face of the plate",
+    "c": "photo",
+    "src": "B3",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.6], [0, 1.2], [0.25, 1.5]], "w": 12.35, "d": 12.35, "r": 0.5},
+     {"inset": [[0, 1.4], [0, 4.1], [0.3, 4.4]], "w": 9.75, "d": 9.75, "r": 0.8},
+     {"rz": [[0, 4.05], [1.9, 4.1], [3.1, 4.25], [3.85, 4.4], [3.85, 5.2], [0, 5.2]], "cut": true}
+    ]
+   },
+   "look": {"type": "button", "style": "unlit", "cap_color": "#303033"},
+   "material": "black plastic (est ABS)",
+   "colour": "#303033",
+   "finish": "satin black, fine grain, soft light in the round hollow; no print, no lamp",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "usual travel of a 12 mm tact switch"}},
+   "mount": "pressed on a square tact switch that is snapped into the plate",
+   "references": [
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "from the side",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "with the switch under the clear plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "from the rear",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Frame 12.35 square, 1.5 over the plate.", "Cap 9.75 square to 4.4, edges rounded 0.3.", "Press a round hollow of 7.7 mm into the top."],
+   "unknown": ["maker and type of the switch"],
+   "used_for": ["cue_1", "cue_2", "cue_3", "cue_4"]
+  },
+  {
+   "id": "tact_switch",
+   "name": "Square tact switch under a cue or front button",
+   "kind": "switch",
+   "count": 6,
+   "size": {
+    "w": {"v": 12.0, "c": "est", "src": null, "tol": 0.5, "how": "a switch of the 12 mm kind fits the 13.2 x 13.7 opening and the 9.75 cap"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 0.5, "how": "see w"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "body under the cap"}
+   },
+   "profile": {
+    "kind": "box with a bright metal cover",
+    "base": "its lower face",
+    "c": "est",
+    "src": null,
+    "tol": 1,
+    "solids": [{"box": [12, 12, 3.6], "r": 0.3, "colour": "#19191a"}, {"box": [12.2, 12.2, 0.4], "r": 0.3, "at": [0, 0, 3.6], "colour": "#c8c9cb", "metal": true}]
+   },
+   "look": {"type": "switch"},
+   "material": "black plastic, steel cover",
+   "colour": "#c8c9cb",
+   "finish": "bright metal frame, seen at the front edge of each cap on the transparent unit",
+   "mount": "snapped or glued into the opening, wires soldered to it",
+   "references": [
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "metal frame and wires at CUE 1 and CUE 4",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "metal frame under the caps",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "CUE 2 and CUE 3 from the rear",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Plain switch body under each cap."],
+   "unknown": ["exact type and size"],
+   "used_for": ["tact_cue_1", "tact_cue_2", "tact_cue_3", "tact_cue_4", "tact_front_left", "tact_front_right"]
+  },
+  {
+   "id": "front_button",
+   "name": "Start / stop button in the front wall",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.75, "c": "photo", "src": "T3+T1+B1+B3", "tol": 0.4, "how": "cap, 9.6 to 10.1 read"},
+    "hgt": {"v": 9.75, "c": "photo", "src": "T1+B1", "tol": 0.6, "how": "same cap as the cue buttons"},
+    "protrude": {"v": 2.3, "c": "photo", "src": "T3+T1+B1+B3", "tol": 0.6, "how": "face of the cap in front of the wall: 2.0 on the clear unit, 2.6 on the black one"}
+   },
+   "dims": {
+    "opening_front_w": {"v": 13.2, "c": "photo", "src": "T3+T1", "tol": 0.8, "how": "opening in the wall"},
+    "opening_front_h": {"v": 13.5, "c": "photo", "src": "T1+B1", "tol": 1.0, "how": "opening in the wall"},
+    "dish_dia": {"v": 7.7, "c": "photo", "src": "B3+T3", "tol": 0.5, "how": "round hollow, as on the cue buttons"}
+   },
+   "profile": {
+    "kind": "same cap as cue_button, set 2.1 deeper",
+    "base": "outside of the front wall",
+    "c": "photo",
+    "src": "T1",
+    "tol": 0.8,
+    "solids": [
+     {"inset": [[0, -5.0], [0, -0.9], [0.25, -0.6]], "w": 12.35, "d": 12.35, "r": 0.5},
+     {"inset": [[0, -0.7], [0, 2.0], [0.3, 2.3]], "w": 9.75, "d": 9.75, "r": 0.8},
+     {"rz": [[0, 1.95], [1.9, 2.0], [3.1, 2.15], [3.85, 2.3], [3.85, 3.1], [0, 3.1]], "cut": true}
+    ]
+   },
+   "look": {"type": "button", "style": "unlit", "cap_color": "#303033"},
+   "material": "black plastic (est ABS)",
+   "colour": "#303033",
+   "finish": "satin black, as the cue buttons",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "usual travel of a 12 mm tact switch"}},
+   "mount": "tact switch behind the front wall",
+   "references": [
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "both buttons in the front wall",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "separate start/stop for sample and beat"}
+   ],
+   "build": ["Use cue_button, 2.1 deeper, facing the player."],
+   "unknown": ["which one is SAMPLE and which one BEAT (no word is printed)"],
+   "used_for": ["front.start_stop_left", "front.start_stop_right"]
+  },
+  {
+   "id": "display_cover",
+   "name": "Clear display cover",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 46.5, "c": "photo", "src": "B3+T3+T1", "tol": 0.4, "how": "edge to edge"},
+    "d": {"v": 40.3, "c": "photo", "src": "B3+T3+T1", "tol": 0.5, "how": "edge to edge"},
+    "h": {"v": 1.5, "c": "photo", "src": "B1+T1+T3", "tol": 0.3, "how": "clear cover on the top plate"}
+   },
+   "dims": {"corner_r": {"v": 3.0, "c": "photo", "src": "B1+T3", "tol": 0.5, "how": "corners"}},
+   "profile": {
+    "kind": "clear plate",
+    "base": "top face of the plate",
+    "c": "photo",
+    "src": "B3",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [23.25, 17.15], [23.192, 17.735], [23.022, 18.298], [22.744, 18.817], [22.371, 19.271], [21.917, 19.644], [21.398, 19.922], [20.835, 20.092], [20.25, 20.15],
+       [-20.25, 20.15], [-20.835, 20.092], [-21.398, 19.922], [-21.917, 19.644], [-22.371, 19.271], [-22.744, 18.817], [-23.022, 18.298], [-23.192, 17.735], [-23.25, 17.15],
+       [-23.25, -17.15], [-23.192, -17.735], [-23.022, -18.298], [-22.744, -18.817], [-22.371, -19.271], [-21.917, -19.644], [-21.398, -19.922], [-20.835, -20.092],
+       [-20.25, -20.15], [20.25, -20.15], [20.835, -20.092], [21.398, -19.922], [21.917, -19.644], [22.371, -19.271], [22.744, -18.817], [23.022, -18.298], [23.192, -17.735],
+       [23.25, -17.15]
+      ],
+      "h": 1.5,
+      "colour": "#eef2f4",
+      "alpha": 0.12
+     }
+    ]
+   },
+   "look": {"type": "lens"},
+   "material": "clear acrylic (est)",
+   "colour": "#eef2f4",
+   "finish": "polished, bright edges, SC1000MK3 printed white near its front edge",
+   "mount": "four gold screws",
+   "references": [
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "cover on the black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "cover with its print",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "from above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Clear plate 46.5 x 40.3 x 1.5, R 3.", "Four gold screws 39.9 x 32.4 apart."],
+   "unknown": ["exact thickness"],
+   "used_for": ["display_cover"]
+  },
+  {
+   "id": "oled_glass",
+   "name": "OLED display",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 33.0, "c": "drw", "src": "OLEDSIZE", "tol": 0.2, "how": "glass 33.00 x 32.80"},
+    "d": {"v": 32.8, "c": "drw", "src": "OLEDSIZE", "tol": 0.2, "how": "glass"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "usual glass of a small OLED"}
+   },
+   "dims": {
+    "active_w": {"v": 26.86, "c": "drw", "src": "OLEDSIZE", "tol": 0.05, "how": "lit field, 128 pixels"},
+    "active_d": {"v": 26.86, "c": "drw", "src": "OLEDSIZE", "tol": 0.05, "how": "lit field, 128 pixels"},
+    "opening_w": {"v": 27.9, "c": "photo", "src": "B3+B1", "tol": 0.4, "how": "square window in the black top plate"},
+    "opening_d": {"v": 27.6, "c": "photo", "src": "B3+B1", "tol": 0.4, "how": "square window in the black top plate"},
+    "behind_top_face": {"v": 3.2, "c": "est", "src": null, "tol": 1.0, "how": "the glass lies right under the top plate"}
+   },
+   "profile": {
+    "kind": "glass with the lit field",
+    "base": "its lower face",
+    "c": "drw",
+    "src": "OLEDSIZE",
+    "tol": 0.4,
+    "solids": [{"box": [33.0, 32.8, 1.4], "r": 0.2, "colour": "#08080c"}, {"box": [26.86, 26.86, 0.02], "at": [0, 0, 1.4], "colour": "#05060a"}]
+   },
+   "look": {"type": "display", "style": "oled", "accent": "#8fb4f5", "screen": {"w": 26.86, "d": 26.86}},
+   "material": "glass",
+   "colour": "#08080c",
+   "finish": "gloss, black with a violet sheen when off",
+   "detail": [
+    "Lit picture on B3, from the rear to the front. Sample: dark S on a light square, 0, -- BPM; next line P +0.0%, --:--. Then a filled waveform over the whole width with one thicker upright line just left of the middle. Beat: dark B on a light square, EAZYCUT, 89 BPM; next line P +0.0%, -2:06. All in one fixed-width pixel font."
+   ],
+   "light": {
+    "colour": "#8fb4f5",
+    "where": "pixels",
+    "note": "light blue on black, the upright line nearly white; 128 x 128 pixels of 0.185 mm; upper part text of the sample, middle the waveform with an upright line, lower part text of the beat"
+   },
+   "mount": "on the display board, behind a square window in the black plate",
+   "references": [
+    {
+     "source": "OLEDSIZE",
+     "url": "https://www.waveshare.com/img/devkit/LCD/1.5inch-OLED-Module/1.5inch-OLED-Module-details-size.jpg",
+     "shows": "sizes",
+     "found_on": "https://www.waveshare.com/1.5inch-oled-module.htm"
+    },
+    {
+     "source": "B3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_3.png?v=1793712936",
+     "shows": "lit in the black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "in the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "OLEDPIC",
+     "url": "https://www.waveshare.com/media/catalog/product/1/_/1.5inch-oled-module-1_4.jpg",
+     "shows": "module on its own",
+     "found_on": "https://www.waveshare.com/1.5inch-oled-module.htm"
+    }
+   ],
+   "build": ["Glass under the window; emission texture with the text and waveform in pixels of 0.185 mm."],
+   "unknown": ["exact depth under the plate"],
+   "used_for": ["display"]
+  },
+  {
+   "id": "oled_board",
+   "name": "Display board: Waveshare 1.5inch OLED Module",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 44.5, "c": "drw", "src": "OLEDSIZE", "tol": 0.2, "how": "board"},
+    "d": {"v": 37.0, "c": "drw", "src": "OLEDSIZE", "tol": 0.2, "how": "board"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.2, "how": "usual board thickness"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.5, "c": "drw", "src": "OLEDSIZE", "tol": 0.1, "how": "corners"},
+    "hole_pitch_w": {"v": 39.6, "c": "drw", "src": "OLEDSIZE", "tol": 0.3, "how": "read from the pixels of the drawing"},
+    "hole_pitch_d": {"v": 31.9, "c": "drw", "src": "OLEDSIZE", "tol": 0.3, "how": "read from the pixels of the drawing"},
+    "hole_dia": {"v": 3.0, "c": "est", "src": null, "tol": 0.3, "how": "for the M3 screws"}
+   },
+   "profile": {
+    "kind": "blue circuit board",
+    "base": "its lower face",
+    "c": "drw",
+    "src": "OLEDSIZE",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [22.25, 16.0], [22.202, 16.488], [22.06, 16.957], [21.829, 17.389], [21.518, 17.768], [21.139, 18.079], [20.707, 18.31], [20.238, 18.452], [19.75, 18.5],
+       [-19.75, 18.5], [-20.238, 18.452], [-20.707, 18.31], [-21.139, 18.079], [-21.518, 17.768], [-21.829, 17.389], [-22.06, 16.957], [-22.202, 16.488], [-22.25, 16.0],
+       [-22.25, -16.0], [-22.202, -16.488], [-22.06, -16.957], [-21.829, -17.389], [-21.518, -17.768], [-21.139, -18.079], [-20.707, -18.31], [-20.238, -18.452],
+       [-19.75, -18.5], [19.75, -18.5], [20.238, -18.452], [20.707, -18.31], [21.139, -18.079], [21.518, -17.768], [21.829, -17.389], [22.06, -16.957], [22.202, -16.488],
+       [22.25, -16.0]
+      ],
+      "holes": [
+       [
+        [-18.3, -15.95], [-18.373, -15.486], [-18.586, -15.068], [-18.918, -14.736], [-19.336, -14.523], [-19.8, -14.45], [-20.264, -14.523], [-20.682, -14.736],
+        [-21.014, -15.068], [-21.227, -15.486], [-21.3, -15.95], [-21.227, -16.414], [-21.014, -16.832], [-20.682, -17.164], [-20.264, -17.377], [-19.8, -17.45],
+        [-19.336, -17.377], [-18.918, -17.164], [-18.586, -16.832], [-18.373, -16.414]
+       ],
+       [
+        [-18.3, 15.95], [-18.373, 16.414], [-18.586, 16.832], [-18.918, 17.164], [-19.336, 17.377], [-19.8, 17.45], [-20.264, 17.377], [-20.682, 17.164], [-21.014, 16.832],
+        [-21.227, 16.414], [-21.3, 15.95], [-21.227, 15.486], [-21.014, 15.068], [-20.682, 14.736], [-20.264, 14.523], [-19.8, 14.45], [-19.336, 14.523], [-18.918, 14.736],
+        [-18.586, 15.068], [-18.373, 15.486]
+       ],
+       [
+        [21.3, -15.95], [21.227, -15.486], [21.014, -15.068], [20.682, -14.736], [20.264, -14.523], [19.8, -14.45], [19.336, -14.523], [18.918, -14.736], [18.586, -15.068],
+        [18.373, -15.486], [18.3, -15.95], [18.373, -16.414], [18.586, -16.832], [18.918, -17.164], [19.336, -17.377], [19.8, -17.45], [20.264, -17.377], [20.682, -17.164],
+        [21.014, -16.832], [21.227, -16.414]
+       ],
+       [
+        [21.3, 15.95], [21.227, 16.414], [21.014, 16.832], [20.682, 17.164], [20.264, 17.377], [19.8, 17.45], [19.336, 17.377], [18.918, 17.164], [18.586, 16.832],
+        [18.373, 16.414], [18.3, 15.95], [18.373, 15.486], [18.586, 15.068], [18.918, 14.736], [19.336, 14.523], [19.8, 14.45], [20.264, 14.523], [20.682, 14.736],
+        [21.014, 15.068], [21.227, 15.486]
+       ]
+      ],
+      "h": 1.6
+     },
+     {"cyl": [1.6, 0.1], "at": [-19.6, -8.9, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, -6.36, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, -3.82, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, -1.28, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, 1.26, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, 3.8, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, 6.34, 1.6], "colour": "#cfcfcf", "metal": true},
+     {"cyl": [1.6, 0.1], "at": [-19.6, 8.88, 1.6], "colour": "#cfcfcf", "metal": true}
+    ]
+   },
+   "look": {"type": "board"},
+   "material": "fibreglass board, blue",
+   "colour": "#1f4f86",
+   "finish": "blue solder mask, white words, a row of seven or eight solder points at the left",
+   "detail": [
+    "White words along its right edge: 1.5inch OLED Module (reads from the front to the rear).",
+    "Seen only on the transparent unit; the black plate hides it.",
+    "The name on the board and the pitch of the screws show that it is this module."
+   ],
+   "mount": "hexagon pillars under the top plate",
+   "references": [
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "in the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "with its wires",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "OLEDPIC",
+     "url": "https://www.waveshare.com/media/catalog/product/1/_/1.5inch-oled-module-1_4.jpg",
+     "shows": "module on its own",
+     "found_on": "https://www.waveshare.com/1.5inch-oled-module.htm"
+    },
+    {
+     "source": "OLEDPIC2",
+     "url": "https://www.waveshare.com/media/catalog/product/1/_/1.5inch-oled-module-2_4.jpg",
+     "shows": "other side",
+     "found_on": "https://www.waveshare.com/1.5inch-oled-module.htm"
+    },
+    {
+     "source": "OLEDSIZE",
+     "url": "https://www.waveshare.com/img/devkit/LCD/1.5inch-OLED-Module/1.5inch-OLED-Module-details-size.jpg",
+     "shows": "sizes",
+     "found_on": "https://www.waveshare.com/1.5inch-oled-module.htm"
+    }
+   ],
+   "build": ["Board 44.5 x 37.0 with R 2.5.", "Wires leave to the right: blue, green, white, orange, yellow, red, black."],
+   "unknown": ["exact depth in the unit"],
+   "used_for": ["oled_board"]
+  },
+  {
+   "id": "pillar",
+   "name": "Gold hexagon pillar at the display board",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.0, "c": "est", "src": null, "tol": 0.7, "how": "usual hexagon of an M3 pillar; gold corners show under the cover on the transparent unit"},
+    "d": {"v": 5.0, "c": "est", "src": null, "tol": 0.7, "how": "see w"},
+    "h": {"v": 8.0, "c": "est", "src": null, "tol": 4, "how": "seen only as a gold shade under the board"}
+   },
+   "profile": {
+    "kind": "hexagon",
+    "base": "its lower end",
+    "c": "est",
+    "src": null,
+    "tol": 1,
+    "xy": [[2.887, 0.0], [1.443, 2.5], [-1.443, 2.5], [-2.887, 0.0], [-1.443, -2.5], [1.443, -2.5]],
+    "h": 8.0
+   },
+   "look": {"type": "standoff"},
+   "material": "brass (est)",
+   "colour": "#b98a35",
+   "finish": "gold, bright",
+   "mount": "under the display board",
+   "references": [
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "front right pillar under the cover",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "under the front right screw",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Hexagon 5 mm across flats."],
+   "unknown": ["length"],
+   "used_for": ["pillar_rear_left", "pillar_rear_right", "pillar_front_left", "pillar_front_right"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Crossfader cap, gold chrome",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 11.9, "c": "photo", "src": "T1+T3+B1+B3", "tol": 0.4, "how": "foot of the cap along the slot"},
+     "d": {"v": 21.2, "c": "photo", "src": "T1+T3+B1+B3", "tol": 0.4, "how": "foot of the cap across the slot"},
+     "h": {"v": 17.0, "c": "photo", "src": "T1+T3+B1+B3", "tol": 0.8, "how": "top of the cap over the plate"},
+     "color": "#c98a2e",
+     "line": true,
+     "line_color": "#17120c"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 8.9, "c": "photo", "src": "T1+T3+B3", "tol": 0.3, "how": "top face along the slot"},
+    "top_d": {"v": 20.6, "c": "photo", "src": "T1+T3+B3", "tol": 0.3, "how": "top face across the slot"},
+    "own_h": {"v": 14.4, "c": "photo", "src": "T1+T3", "tol": 1.0, "how": "foot to top"},
+    "gap_under_it": {"v": 2.6, "c": "photo", "src": "T1+T3+B1", "tol": 0.7, "how": "foot over the plate"},
+    "line_w": {"v": 1.45, "c": "photo", "src": "T3+B3+B1", "tol": 0.2, "how": "black inlaid line"},
+    "line_len": {"v": 18.2, "c": "photo", "src": "T3+B3+B1", "tol": 0.4, "how": "black inlaid line"},
+    "foot_notch": {"v": 1.5, "c": "photo", "src": "T3+B1", "tol": 0.6, "how": "small black notch in the middle of the foot, front and rear"}
+   },
+   "profile": {
+    "kind": "cap with leaning sides",
+    "base": "top face of the plate",
+    "c": "photo",
+    "src": "T3",
+    "tol": 0.6,
+    "solids": [
+     {
+      "pts": [[-5.95, 2.6], [5.95, 2.6], [5.95, 3.4], [4.65, 16.6], [4.45, 17.0], [-4.45, 17.0], [-4.65, 16.6], [-5.95, 3.4]],
+      "d": 30,
+      "within": {"w": 30, "side": [[-10.6, 2.6], [10.6, 2.6], [10.4, 16.6], [10.3, 17.0], [-10.3, 17.0], [-10.4, 16.6]]}
+     },
+     {"box": [1.45, 18.2, 0.12], "r": 0.7, "at": [0, 0, 16.94], "colour": "#17120c"},
+     {"box": [1.5, 21.6, 1.3], "at": [0, 0, 2.6], "colour": "#0c0a08", "within": {"box": [1.5, 21.6, 1.3], "at": [0, 0, 2.6]}},
+     {"box": [3.0, 1.2, 5.6], "at": [0, 0, -1.5], "colour": "#9b9ca0", "metal": true}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic with gold chrome (est)",
+   "colour": "#c98a2e",
+   "finish": "mirror gold, throws a warm light on the black plate; black line let into the top",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 43.9, "c": "photo", "src": "B1+B3+T3", "tol": 3, "how": "slot length less the foot of the cap"}},
+   "mount": "push fit on the flat metal lever of the fader",
+   "references": [
+    {
+     "source": "CAPMK2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/chrome_caps_2_1.jpg",
+     "shows": "caps of this kind on their own",
+     "found_on": "https://www.portablismgear.com/products/chrome-fader-cap-mk2"
+    },
+    {
+     "source": "CAPGOLD",
+     "url": "https://www.portablismgear.com/cdn/shop/files/gold_chroma_cap_1_1_e1841aea-8b32-462e-b565-e603521708dc.jpg",
+     "shows": "gold cap",
+     "found_on": "https://www.portablismgear.com/products/chrome-fader-cap-mk2"
+    },
+    {
+     "source": "B1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_1.png?v=1793712935",
+     "shows": "on the black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "on the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "side view",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Body with leaning ends: 11.9 at the foot, 8.9 at the top.", "Long sides nearly upright: 21.2 to 20.6.", "Black line 1.45 x 18.2 let into the top."],
+   "unknown": ["bore", "whether the sides are flat or slightly curved"],
+   "used_for": ["crossfader"]
+  },
+  {
+   "id": "fader_body",
+   "name": "Crossfader: mini innoFADER ULTRA LITE",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 72.0, "c": "photo", "src": "T3+T1", "tol": 1.2, "how": "black body under the clear plate"},
+    "d": {"v": 16.0, "c": "photo", "src": "T3+T1", "tol": 1.2, "how": "black body under the clear plate"},
+    "h": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "its depth can not be seen; it has to fit in the 21 mm between the plates"}
+   },
+   "profile": {
+    "kind": "box with a slot",
+    "base": "its lower face",
+    "c": "photo",
+    "src": "T3",
+    "tol": 1.2,
+    "solids": [{"box": [72, 16, 12], "r": 0.4}, {"box": [56, 2.4, 6], "at": [0, -0.4, 9], "cut": true}]
+   },
+   "look": {"type": "fader_body"},
+   "material": "black metal plate on a small board (est)",
+   "colour": "#131314",
+   "finish": "black gloss; the fader maker's name is printed on its front half (leave blank)",
+   "detail": [
+    "Seen only on the transparent unit; on the black one only the slot shows it.",
+    "A white line runs beside its slot under the clear plate: the polished wall of the slot in the plate."
+   ],
+   "mount": "two countersunk screws from above, 65.3 apart",
+   "references": [
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "in the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T1",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_1.png?v=1793712935",
+     "shows": "in the transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "INNOU",
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/75693412/products/811704919/5550400660.jpg",
+     "shows": "fader on its own",
+     "found_on": "https://store.innofader.com/products/mini-Innofader-Ultra-Lite-p811704919"
+    },
+    {
+     "source": "INNO",
+     "url": "https://www.portablismgear.com/cdn/shop/files/innofader_sc1000.jpg",
+     "shows": "fader for the older versions",
+     "found_on": "https://www.portablismgear.com/products/mini-innofader-pro-for-sc1000-sc500"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "names the type"}
+   ],
+   "build": ["Black box under the slot."],
+   "unknown": ["depth", "board under it"],
+   "used_for": ["fader_body"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button: round push knob",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.8, "c": "photo", "src": "B2+T2", "tol": 0.25, "how": "knob"},
+    "protrude": {"v": 4.2, "c": "photo", "src": "B2", "tol": 0.6, "how": "in front of the rear plate"}
+   },
+   "dims": {
+    "hole_dia": {"v": 10.8, "c": "photo", "src": "B2", "tol": 0.4, "how": "hole in the clear plate"},
+    "length_seen": {"v": 8.0, "c": "photo", "src": "B2+T2", "tol": 2.0, "how": "it goes on behind the plate"}
+   },
+   "profile": {"kind": "revolve", "base": "outside of the rear plate", "c": "photo", "src": "B2", "tol": 0.6, "rz": [[0, -5.0], [4.4, -5.0], [4.4, 4.05], [4.25, 4.2], [0, 4.2]]},
+   "look": {"type": "button", "style": "round", "cap_color": "#0e0e10"},
+   "material": "plastic",
+   "colour": "#0e0e10",
+   "finish": "side gloss black, end face satin and flat",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "usual travel of a latching push switch"}},
+   "mount": "on a push switch on the main board",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "power input beside it"}
+   ],
+   "build": ["Plain round knob 8.8 wide, 4.2 in front of the plate."],
+   "unknown": ["whether it is out or in when on (photos show one position)"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "volume_knob",
+   "name": "Volume knob: narrow ribbed shaft knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.9, "c": "photo", "src": "B2+T2", "tol": 0.25, "how": "ribbed body"},
+    "protrude": {"v": 5.5, "c": "photo", "src": "B2+B3", "tol": 0.4, "how": "in front of the rear plate: 5.2 on B2, 5.7 on B3"}
+   },
+   "dims": {
+    "hole_dia": {"v": 7.8, "c": "photo", "src": "B2", "tol": 0.4, "how": "hole in the clear plate"},
+    "pointer_w": {"v": 0.6, "c": "photo", "src": "B2", "tol": 0.2, "how": "dark groove across half of the end face"},
+    "rib_count": {"v": 18.0, "c": "est", "src": null, "tol": 3, "how": "as many as the visible ones suggest; the far side is not seen"}
+   },
+   "profile": {
+    "kind": "ribbed round shaft with a groove as pointer",
+    "base": "outside of the rear plate",
+    "c": "photo",
+    "src": "B2",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, -5.0], [2.75, -5.0], [2.75, 4.9], [2.6, 5.5], [0, 5.5]]},
+     {"cyl": [0.62, 10.0], "at": [2.66, 0.0, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [2.5, 0.91, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [2.038, 1.71, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [1.33, 2.304, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [0.462, 2.62, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-0.462, 2.62, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-1.33, 2.304, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-2.038, 1.71, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-2.5, 0.91, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-2.66, 0.0, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-2.5, -0.91, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-2.038, -1.71, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-1.33, -2.304, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [-0.462, -2.62, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [0.462, -2.62, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [1.33, -2.304, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [2.038, -1.71, -5.0]},
+     {"cyl": [0.62, 10.0], "at": [2.5, -0.91, -5.0]},
+     {"box": [0.6, 5.0, 1.0], "at": [0, -0.6, 5.0], "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#1a1a1c", "body_color": "#0e0e10"},
+   "material": "black plastic",
+   "colour": "#0e0e10",
+   "finish": "ribs satin black, end face grey-black with a dark pointer groove",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 30, "how": "usual turn of a small potentiometer"}},
+   "mount": "shaft of a small upright potentiometer on the main board (metal housings show on the transparent unit)",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "both knobs",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "both knobs and the metal housings behind the plate",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "separate volume for samples and beats"}
+   ],
+   "build": ["Round body with 18 fine ribs.", "Groove as pointer in the end face."],
+   "unknown": ["maker of the potentiometer", "pointer angle at zero"],
+   "used_for": ["rear.beat_vol", "rear.sample_vol"]
+  },
+  {
+   "id": "switch_field",
+   "name": "White body of the next / previous keys",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 7.0, "c": "photo", "src": "B2+T2", "tol": 0.4, "how": "white field behind the clear plate"},
+    "d": {"v": 10.0, "c": "photo", "src": "B2", "tol": 0.8, "how": "white field behind the clear plate"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 2, "how": "only its face is seen"}
+   },
+   "profile": {"kind": "flat white box", "base": "its inner side", "c": "photo", "src": "B2", "tol": 0.8, "solids": [{"box": [7.0, 10.0, 3.0], "r": 0.2}]},
+   "look": {"type": "switch"},
+   "material": "white plastic or white print on a small board, not sure",
+   "colour": "#e8eaec",
+   "finish": "matt white with tiny dark marks at the edges",
+   "mount": "behind the rear plate",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "both fields",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "both fields",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["White field right behind the clear plate, two keys in its middle line."],
+   "unknown": ["what the small marks are"],
+   "used_for": ["rear.beat_field", "rear.sample_field"]
+  },
+  {
+   "id": "switch_key",
+   "name": "Next / previous key: thin round plunger",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 2.7, "c": "photo", "src": "B2+T2", "tol": 0.25, "how": "plunger"},
+    "protrude": {"v": 2.0, "c": "photo", "src": "B2", "tol": 0.7, "how": "in front of the rear plate"}
+   },
+   "profile": {"kind": "revolve", "base": "outside of the rear plate", "c": "photo", "src": "B2", "tol": 0.6, "rz": [[0, -2.4], [1.35, -2.4], [1.35, 1.8], [1.15, 2.0], [0, 2.0]]},
+   "look": {"type": "button", "style": "round", "cap_color": "#1b1b1d"},
+   "material": "black plastic",
+   "colour": "#1b1b1d",
+   "finish": "gloss side, satin end face",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "usual travel of a small tact switch"}},
+   "mount": "plunger of a small tact switch",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "both pairs",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "both pairs",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "keys for next and previous sample or beat, pitch mode and recording"}
+   ],
+   "build": ["Two plungers one above the other, 4.0 apart, in one upright long hole."],
+   "unknown": ["which of the two is next and which is previous"],
+   "used_for": ["rear.beat_sw_upper", "rear.beat_sw_lower", "rear.sample_sw_upper", "rear.sample_sw_lower"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm stereo jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "B2", "tol": 0.4, "how": "threaded metal bush"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "B2", "tol": 0.6, "how": "bush in front of the plate"}
+   },
+   "dims": {
+    "bore_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.2, "how": "for the stated 3.5 mm plug, with a little play"},
+    "plate_hole_dia": {"v": 7.4, "c": "photo", "src": "B2", "tol": 0.4, "how": "hole in the clear plate"}
+   },
+   "profile": {
+    "kind": "threaded bush",
+    "base": "outside of the rear plate",
+    "c": "photo",
+    "src": "B2",
+    "tol": 0.5,
+    "solids": [
+     {
+      "rz": [
+       [1.8, -5], [2.5, -5], [2.5, -4.6], [2.34, -4.25], [2.5, -3.9], [2.34, -3.55], [2.5, -3.2], [2.34, -2.85], [2.5, -2.5], [2.34, -2.15], [2.5, -1.8], [2.34, -1.45],
+       [2.5, -1.1], [2.34, -0.75], [2.5, -0.4], [2.34, -0.05], [2.5, 0.3], [2.34, 0.65], [2.5, 1.0], [2.35, 1.4], [2.15, 1.6], [1.8, 1.6], [1.8, -5]
+      ]
+     },
+     {"cyl": [3.6, 0.3], "at": [0, 0, -5.2], "colour": "#060607"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel-plated metal",
+   "colour": "#c7c9cc",
+   "finish": "bright chrome with a fine thread",
+   "mount": "on the main board, stands free in its hole",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "black unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "transparent unit",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "3.5 mm stereo jack"}
+   ],
+   "build": ["Bush 5.0 wide with a fine thread, bore 3.6."],
+   "unknown": ["maker of the jack"],
+   "used_for": ["rear.audio"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket, upright",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.72, "c": "3p", "src": "std:usb_a_receptacle", "tol": 0.3, "how": "standing on its side: opening 5.12 and the shell"},
+    "hgt": {"v": 13.1, "c": "3p", "src": "std:usb_a_receptacle", "tol": 0.3, "how": "opening 12.5 and the shell"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 1.0, "how": "its front lies about level with the clear plate"}
+   },
+   "dims": {
+    "plate_opening_w": {"v": 9.1, "c": "photo", "src": "B2+T2", "tol": 0.4, "how": "opening in the clear plate"},
+    "plate_opening_h": {"v": 16.7, "c": "photo", "src": "B2", "tol": 0.9, "how": "opening in the clear plate"},
+    "inner_w": {"v": 5.12, "c": "3p", "src": "std:usb_a_receptacle", "tol": 0.1, "how": "USB standard"},
+    "inner_h": {"v": 12.5, "c": "3p", "src": "std:usb_a_receptacle", "tol": 0.1, "how": "USB standard"}
+   },
+   "profile": {
+    "kind": "metal box standing on its side",
+    "base": "outside of the rear plate",
+    "c": "3p",
+    "src": "std:usb_a_receptacle",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [2.86, 6.15], [2.852, 6.228], [2.83, 6.303], [2.793, 6.372], [2.743, 6.433], [2.682, 6.483], [2.613, 6.52], [2.538, 6.542], [2.46, 6.55], [-2.46, 6.55],
+       [-2.538, 6.542], [-2.613, 6.52], [-2.682, 6.483], [-2.743, 6.433], [-2.793, 6.372], [-2.83, 6.303], [-2.852, 6.228], [-2.86, 6.15], [-2.86, -6.15], [-2.852, -6.228],
+       [-2.83, -6.303], [-2.793, -6.372], [-2.743, -6.433], [-2.682, -6.483], [-2.613, -6.52], [-2.538, -6.542], [-2.46, -6.55], [2.46, -6.55], [2.538, -6.542],
+       [2.613, -6.52], [2.682, -6.483], [2.743, -6.433], [2.793, -6.372], [2.83, -6.303], [2.852, -6.228], [2.86, -6.15]
+      ],
+      "holes": [
+       [
+        [2.56, 5.95], [2.554, 6.009], [2.537, 6.065], [2.509, 6.117], [2.472, 6.162], [2.427, 6.199], [2.375, 6.227], [2.319, 6.244], [2.26, 6.25], [-2.26, 6.25],
+        [-2.319, 6.244], [-2.375, 6.227], [-2.427, 6.199], [-2.472, 6.162], [-2.509, 6.117], [-2.537, 6.065], [-2.554, 6.009], [-2.56, 5.95], [-2.56, -5.95],
+        [-2.554, -6.009], [-2.537, -6.065], [-2.509, -6.117], [-2.472, -6.162], [-2.427, -6.199], [-2.375, -6.227], [-2.319, -6.244], [-2.26, -6.25], [2.26, -6.25],
+        [2.319, -6.244], [2.375, -6.227], [2.427, -6.199], [2.472, -6.162], [2.509, -6.117], [2.537, -6.065], [2.554, -6.009], [2.56, -5.95]
+       ]
+      ],
+      "h": 13,
+      "at": [0, 0, -13],
+      "metal": true
+     },
+     {"box": [5.12, 12.5, 0.4], "at": [0, 0, -13], "colour": "#050506"},
+     {"box": [1.9, 11.1, 9.0], "at": [-1.3, 0, -10], "colour": "#f2f2f2"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell, plastic tongue",
+   "colour": "#c4c5c8",
+   "finish": "bright metal",
+   "detail": ["On the maker's photos a black USB stick is plugged in; it is an extra and is not modelled."],
+   "mount": "upright on the main board",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "with a stick in it",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "with a stick in it, metal shell above",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "USB-A for a stick or a hub"}
+   ],
+   "build": ["Standard socket turned on its side, long side upright, in an opening of 9.1 x 16.7."],
+   "unknown": ["which way the tongue faces", "colour of the tongue"],
+   "standard_part": "usb_a_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB type C power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.94, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.1, "how": "shell of the standard part"},
+    "hgt": {"v": 3.16, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.1, "how": "shell of the standard part"},
+    "protrude": {"v": -3.0, "c": "est", "src": null, "tol": 1.5, "how": "it lies behind the clear plate; only a shadow is seen in the opening"}
+   },
+   "dims": {
+    "plate_opening_w": {"v": 12.5, "c": "photo", "src": "B2+T2", "tol": 0.4, "how": "long hole in the clear plate"},
+    "plate_opening_h": {"v": 6.4, "c": "photo", "src": "B2", "tol": 0.7, "how": "long hole in the clear plate"},
+    "inner_w": {"v": 8.34, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05, "how": "USB standard"},
+    "inner_h": {"v": 2.56, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05, "how": "USB standard"},
+    "tongue_w": {"v": 6.7, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05, "how": "USB standard"},
+    "tongue_h": {"v": 0.7, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05, "how": "USB standard"}
+   },
+   "profile": {
+    "kind": "flat metal ring with a tongue",
+    "base": "outside of the rear plate",
+    "c": "3p",
+    "src": "std:usb_c_receptacle",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [4.47, 0.01], [4.44, 0.316], [4.35, 0.611], [4.205, 0.882], [4.01, 1.12], [3.772, 1.315], [3.501, 1.46], [3.206, 1.55], [2.9, 1.58], [-2.9, 1.58], [-3.206, 1.55],
+       [-3.501, 1.46], [-3.772, 1.315], [-4.01, 1.12], [-4.205, 0.882], [-4.35, 0.611], [-4.44, 0.316], [-4.47, 0.01], [-4.47, -0.01], [-4.44, -0.316], [-4.35, -0.611],
+       [-4.205, -0.882], [-4.01, -1.12], [-3.772, -1.315], [-3.501, -1.46], [-3.206, -1.55], [-2.9, -1.58], [2.9, -1.58], [3.206, -1.55], [3.501, -1.46], [3.772, -1.315],
+       [4.01, -1.12], [4.205, -0.882], [4.35, -0.611], [4.44, -0.316], [4.47, -0.01]
+      ],
+      "holes": [
+       [
+        [4.17, 0.01], [4.146, 0.258], [4.073, 0.496], [3.956, 0.716], [3.798, 0.908], [3.606, 1.066], [3.386, 1.183], [3.148, 1.256], [2.9, 1.28], [-2.9, 1.28],
+        [-3.148, 1.256], [-3.386, 1.183], [-3.606, 1.066], [-3.798, 0.908], [-3.956, 0.716], [-4.073, 0.496], [-4.146, 0.258], [-4.17, 0.01], [-4.17, -0.01],
+        [-4.146, -0.258], [-4.073, -0.496], [-3.956, -0.716], [-3.798, -0.908], [-3.606, -1.066], [-3.386, -1.183], [-3.148, -1.256], [-2.9, -1.28], [2.9, -1.28],
+        [3.148, -1.256], [3.386, -1.183], [3.606, -1.066], [3.798, -0.908], [3.956, -0.716], [4.073, -0.496], [4.146, -0.258], [4.17, -0.01]
+       ]
+      ],
+      "h": 7,
+      "at": [0, 0, -10],
+      "metal": true
+     },
+     {"box": [8.3, 2.5, 0.3], "r": 1.2, "at": [0, 0, -10], "colour": "#050506"},
+     {"box": [6.7, 0.7, 5], "at": [0, 0, -9.5], "colour": "#151517"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell",
+   "colour": "#b9bbbe",
+   "finish": "metal",
+   "mount": "on the main board",
+   "references": [
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "opening over the word POWER",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "opening and the shell above it",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {"source": "PAGE", "url": "https://www.portablismgear.com/products/sc1000mk3", "shows": "USB-C 5 V / 2 A"}
+   ],
+   "build": ["Standard socket 3 mm behind the outside of the clear plate."],
+   "unknown": ["exact depth"],
+   "standard_part": "usb_c_receptacle",
+   "used_for": ["rear.power_in"]
+  },
+  {
+   "id": "main_board",
+   "name": "Main board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 105.5, "c": "photo", "src": "B2+T2", "tol": 1.0, "how": "its light edge behind the rear plate, x 13.5 to 119"},
+    "d": {"v": 60.0, "c": "est", "src": null, "tol": 25, "how": "its front end lies under the disc; the board is seen at the rear corners of the transparent unit"},
+    "h": {"v": 1.6, "c": "photo", "src": "B2", "tol": 0.4, "how": "light edge behind the rear plate"}
+   },
+   "profile": {
+    "kind": "flat board",
+    "base": "its lower face",
+    "c": "photo",
+    "src": "B2",
+    "tol": 1,
+    "solids": [{"box": [105.5, 60, 1.6]}, {"box": [105.5, 0.05, 1.6], "at": [0, -30, 0], "colour": "#c9c2a4"}]
+   },
+   "look": {"type": "board"},
+   "material": "fibreglass board",
+   "colour": "#14161a",
+   "finish": "black solder mask, white part numbers, light beige edge",
+   "detail": [
+    "Seen on the transparent unit at the rear: small parts with numbers such as R19, R37, R39, C118, metal housings of the two potentiometers.",
+    "A second, red board shows under CUE 2."
+   ],
+   "mount": "inside, level",
+   "references": [
+    {
+     "source": "T2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/transparent_2.png?v=1793712936",
+     "shows": "board between CUE 3 and the disc",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "B2",
+     "url": "https://www.portablismgear.com/cdn/shop/files/black_2.png?v=1793712935",
+     "shows": "its edge as a beige line",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    },
+    {
+     "source": "T3",
+     "url": "https://www.portablismgear.com/cdn/shop/files/trans_3.png?v=1793712936",
+     "shows": "at the rear corners",
+     "found_on": "https://www.portablismgear.com/products/sc1000mk3"
+    }
+   ],
+   "build": ["Black board, its upper face 8.3 above the underside; needed for the transparent unit."],
+   "unknown": ["depth, mounting, second board, all wiring"],
+   "used_for": ["main_board"]
+  }
+ ]
+}

@@ -1,0 +1,2835 @@
+{
+ "schema": "parts/2.0",
+ "id": "denon-dj-dn-mc2000",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "frame",
+   "name": "Silver frame round the top",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 400.0, "c": "3p", "src": "SIZE", "tol": 0.5, "how": "width; the drawings are scaled to it"},
+    "d": {"v": 240.0, "c": "drw", "src": "M23", "tol": 0.3, "how": "case outline, with the width at 400"},
+    "h": {"v": 28.0, "c": "drw", "src": "M26f", "tol": 0.2, "how": "desk to the top edge of the frame - lower edge"}
+   },
+   "dims": {
+    "corner_r": {"v": 10.0, "c": "drw", "src": "M23", "tol": 0.3, "how": "outer corner"},
+    "rim_step_1": {"v": 1.45, "c": "drw", "src": "M23", "tol": 0.1, "how": "first line on the rim"},
+    "rim_step_2": {"v": 3.96, "c": "drw", "src": "M23", "tol": 0.1, "how": "second line on the rim: from here it drops to the faceplate"},
+    "wall": {"v": 4.7, "c": "drw", "src": "M23", "tol": 0.15, "how": "faceplate edge from the case edge, all four sides"},
+    "wall_draft_per_side": {"v": 0.45, "c": "drw", "src": "M26f", "tol": 0.15, "how": "x 0.0 at z 22, 0.45 at z 49"},
+    "rear_opening_x0": {"v": 20.0, "c": "drw", "src": "M26r", "tol": 0.4, "how": "left edge of the cut-out"},
+    "rear_opening_x1": {"v": 380.0, "c": "drw", "src": "M26r", "tol": 0.4, "how": "right edge of the cut-out"},
+    "rear_opening_top_z": {"v": 39.0, "c": "drw", "src": "M26r", "tol": 0.4, "how": "upper edge of the cut-out"},
+    "rear_opening_corner_r": {"v": 3.8, "c": "drw", "src": "M26r", "tol": 0.5, "how": "upper corners"},
+    "lower_edge_bevel": {"v": 1.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "line at z 23.0"}
+   },
+   "profile": {
+    "kind": "frame",
+    "what": "ring that leans in by 0.45 mm on its way up, top edge rounded about 1 mm; heights from the lower edge of the frame; the rear wall is cut out for the black connector panel",
+    "base": "lower edge of the frame, 22.0 mm above the desk",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0.5, 0], [0, 1.0], [0.45, 27.0], [0.8, 27.7], [1.45, 28.0]], "w": 400, "d": 240, "r": 10},
+     {"inset": [[0.74, -1], [0.74, 27.0], [0, 28.0], [0, 30]], "w": 392.08, "d": 232.08, "r": 6.5, "cut": true},
+     {"box": [360, 12, 14.2], "at": [0, -118, -1.0], "cut": true},
+     {"box": [352.4, 12, 18.0], "at": [0, -118, -1.0], "cut": true},
+     {"cyl": [7.6, 12], "at": [-176.2, -124, 13.2], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.6, 12], "at": [176.2, -124, 13.2], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded plastic (est)",
+   "colour": "#b9babb",
+   "finish": "silver paint with a fine metallic grain, slightly bright top edge",
+   "detail": [
+    "Broad silver band, 28 mm high, all round.",
+    "The black faceplate lies inside it; a fine dark gap runs round the plate.",
+    "At the rear the band is cut out from x 20 to x 380 up to z 39; the black connector panel shows there."
+   ],
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "front view: band and draft", "pdf_page": 26},
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "rear view: cut-out", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "rim lines and corners", "pdf_page": 23},
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "front left corner close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "B3Q",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_DJ-MC2000_4.jpg",
+     "shows": "left end and front",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_6.jpg",
+     "shows": "frame with the faceplate off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    }
+   ],
+   "build": ["Rounded ring 400 x 240, 28 high, with the draft and a soft top edge.", "Cut the rear opening."],
+   "unknown": ["how thick the frame is below the faceplate", "how it is held to the chassis"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "faceplate",
+   "name": "Black faceplate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 390.6, "c": "3p", "src": "SIZE+M23", "tol": 0.5, "how": "width; the drawings are scaled to it - faceplate edge from the case edge, all four sides x 2"},
+    "d": {"v": 230.6, "c": "drw", "src": "M23", "tol": 0.3, "how": "case outline, with the width at 400 - faceplate edge from the case edge, all four sides x 2"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual steel plate"}
+   },
+   "dims": {"corner_r": {"v": 5.75, "c": "drw", "src": "M23", "tol": 0.2, "how": "F317"}},
+   "look": {"type": "plate"},
+   "material": "steel (est)",
+   "colour": "#141415",
+   "finish": "satin black paint, white screen print",
+   "detail": [
+    "One flat plate for both decks and the mixer, held by 14 black countersunk cross-head screws.",
+    "Its face lies 1.0 mm below the rim of the frame; the inner edge of the rim is bevelled down to it."
+   ],
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "outline and openings", "pdf_page": 23},
+    {
+     "source": "QSG",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_QuickSetupGuide_IM_v00.pdf",
+     "shows": "openings of the right half",
+     "pdf_page": 2
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "print and screws",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_6.jpg",
+     "shows": "the unit with the plate taken off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    }
+   ],
+   "build": ["Flat plate with one opening for every control in assembly.json.", "Countersink the 14 screw places."],
+   "unknown": ["true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "subframe",
+   "name": "Black subframe under the faceplate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 388.0, "c": "est", "src": null, "tol": 2, "how": "fills the frame"},
+    "d": {"v": 228.0, "c": "est", "src": null, "tol": 2, "how": "fills the frame"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual moulded wall"}
+   },
+   "look": {"type": "plate"},
+   "material": "moulded plastic (est)",
+   "colour": "#0b0b0c",
+   "finish": "matt black",
+   "detail": [
+    "Seen only through the gaps round the keys and through the slots.",
+    "With the faceplate off it shows screw posts with brass inserts, key frames and the ring round each jog."
+   ],
+   "references": [
+    {
+     "source": "OPEN",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_6.jpg",
+     "shows": "faceplate off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    }
+   ],
+   "build": ["Plain black floor 6 mm below the faceplate, so that no light shows through the gaps."],
+   "unknown": ["everything that the photo does not show"],
+   "used_for": ["subframe"]
+  },
+  {
+   "id": "lower_chassis",
+   "name": "Black steel chassis below the frame",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 377.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "width at the frame: 11.5 to 388.5"},
+    "d": {
+     "v": 235.8,
+     "c": "photo",
+     "src": "M23+BREAR+BFRONT",
+     "tol": 0.6,
+     "how": "case outline, with the width at 400 - rear wall 2.2 mm behind the frame edge, front wall about 1.6 (washer face 0.6): both fitted together with the camera x 2"
+    },
+    "h": {"v": 20.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "z 2.0 to 22.0"}
+   },
+   "dims": {
+    "bottom_w": {"v": 357.6, "c": "drw", "src": "M26f", "tol": 0.15, "how": "flat underside"},
+    "end_slope_run": {"v": 10.1, "c": "drw", "src": "M26f", "tol": 0.15, "how": "each end leans in"},
+    "end_slope_rise": {"v": 20.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "over this height"},
+    "sheet": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "usual sheet"},
+    "wall_behind_frame_edge": {
+     "v": 2.1,
+     "c": "photo",
+     "src": "BREAR+BFRONT",
+     "tol": 0.6,
+     "how": "rear wall 2.2 mm behind the frame edge, front wall about 1.6 (washer face 0.6): both fitted together with the camera"
+    }
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "front outline, pulled along the depth; heights above the desk",
+    "pts": [[0.0, 22.0], [9.3, 2.9], [10.1, 2.0], [366.9, 2.0], [367.7, 2.9], [377.0, 22.0]],
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet",
+   "colour": "#17171a",
+   "finish": "fine matt black powder coat",
+   "detail": ["Both ends lean in towards the desk, so the unit seems to float.", "Folded from one sheet: bottom, front and rear are one piece, the leaning ends are flaps."],
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "outline", "pdf_page": 26},
+    {
+     "source": "FRONT",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183058.jpg",
+     "shows": "lower panel with a screw at each end",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ae78f400-fb59-49f0-bd12-e19d3aafe525?rule=ecg_mp_eps$_87.jpg",
+     "shows": "underside and folded ends",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    },
+    {
+     "source": "B3Q",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_DJ-MC2000_4.jpg",
+     "shows": "left end",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Prism from the outline.", "The bottom pattern is the piece underside."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["chassis"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Black connector panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 360.0, "c": "drw", "src": "M26r", "tol": 0.4, "how": "x 20 to 380"},
+    "hgt": {"v": 17.0, "c": "drw", "src": "M26r", "tol": 0.4, "how": "z 22 to 39"},
+    "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet"}
+   },
+   "dims": {"corner_r": {"v": 3.8, "c": "drw", "src": "M26r", "tol": 0.5, "how": "upper corners"}},
+   "profile": {
+    "what": "sheet seen from behind: x from its middle, y down from its middle, height = out of the wall",
+    "c": "drw",
+    "src": "M26r",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [180, 8.5], [-180, 8.5], [-180.0, -4.7], [-179.942, -5.36], [-179.771, -6.0], [-179.491, -6.6], [-179.111, -7.143], [-178.643, -7.611], [-178.1, -7.991],
+       [-177.5, -8.271], [-176.86, -8.442], [-176.2, -8.5], [176.2, -8.5], [176.86, -8.442], [177.5, -8.271], [178.1, -7.991], [178.643, -7.611], [179.111, -7.143],
+       [179.491, -6.6], [179.771, -6.0], [179.942, -5.36], [180.0, -4.7]
+      ],
+      "h": 1.0
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#17171a",
+   "finish": "fine matt black powder coat, white print",
+   "detail": ["Its face lies about 2 mm behind the edge of the frame.", "Runs on into the rear wall of the chassis without a joint: sockets sit between z 5 and z 36."],
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "panel outline", "pdf_page": 26},
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "the panel straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_3_Backpanel-2048x1205.jpg",
+     "shows": "panel from slightly above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Flat sheet in the cut-out of the frame, level with the rear wall of the chassis."],
+   "unknown": ["exact step to the frame"],
+   "used_for": ["rear_panel"]
+  },
+  {
+   "id": "underside",
+   "name": "Underside with pressed pattern",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 357.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "flat part between the folds"},
+    "d": {
+     "v": 234.8,
+     "c": "est",
+     "src": "M23+BREAR+BFRONT",
+     "tol": 0.6,
+     "how": "case outline, with the width at 400 - rear wall 2.2 mm behind the frame edge, front wall about 1.6 (washer face 0.6): both fitted together with the camera x 2 - fold radius"
+    },
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "depth of the pressed cones"}
+   },
+   "dims": {
+    "screw_well_dia": {"v": 17.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "rim of the 14 dished wells"},
+    "screw_well_floor_dia": {"v": 8.5, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "flat floor round the screw head"},
+    "screw_well_depth": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "shading of the dish"},
+    "cone_dia": {"v": 30.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "two larger dishes with a screw in the middle"},
+    "cone_depth": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "shading of the dish"},
+    "rib_w": {"v": 19.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "five pressed bars"},
+    "rib_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "narrow highlight along the edge"},
+    "rib_x": [
+     {"v": 95.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "pressed bar"},
+     {"v": 200.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "pressed bar"},
+     {"v": 305.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "pressed bar"}
+    ],
+    "rib_x_y0": {"v": 32.3, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "rear end"},
+    "rib_x_y1": {"v": 208.3, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "front end"},
+    "rib_y": [{"v": 65.8, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "pressed bar"}, {"v": 174.5, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "pressed bar"}],
+    "rib_y_x0": {"v": 60.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "left end"},
+    "rib_y_x1": {"v": 340.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "right end"},
+    "small_hole_dia": {"v": 4.2, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "three round holes"}
+   },
+   "profile": {
+    "what": "plate with pressed wells, seen from above; height 0 = the lowest face, 2.0 mm above the desk",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 1.0,
+    "solids": [
+     {"inset": [[0, 0], [0, 5.0]], "w": 357, "d": 234.8, "r": 1},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-167.8, -108.0, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [167.8, -108.0, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-49.0, -94.4, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [49.0, -94.4, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-168.0, -35.8, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [168.0, -35.8, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-167.6, 32.3, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [167.6, 32.3, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-47.7, 22.4, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [47.7, 22.4, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-167.6, 93.8, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [167.6, 93.8, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [-49.4, 93.9, 0], "cut": true},
+     {"rz": [[0, -0.5], [8.85, -0.5], [8.5, 0], [7.324, 0.75], [5.98, 2.0], [4.3, 2.5], [0, 2.5]], "at": [49.4, 93.9, 0], "cut": true},
+     {"rz": [[0, -0.5], [15.35, -0.5], [15.0, 0], [12.06, 1.2], [8.7, 3.2], [4.5, 4.0], [0, 4.0]], "at": [-29.8, -25.3, 0], "cut": true},
+     {"rz": [[0, -0.5], [15.35, -0.5], [15.0, 0], [12.06, 1.2], [8.7, 3.2], [4.5, 4.0], [0, 4.0]], "at": [-133.5, -25.3, 0], "cut": true},
+     {"inset": [[0, -0.5], [0, 0], [0.9, 0.8]], "w": 19, "d": 176, "r": 9.49, "at": [-105.0, 0.3, 0], "cut": true},
+     {"inset": [[0, -0.5], [0, 0], [0.9, 0.8]], "w": 19, "d": 176, "r": 9.49, "at": [0.0, 0.3, 0], "cut": true},
+     {"inset": [[0, -0.5], [0, 0], [0.9, 0.8]], "w": 19, "d": 176, "r": 9.49, "at": [105.0, 0.3, 0], "cut": true},
+     {"inset": [[0, -0.5], [0, 0], [0.9, 0.8]], "w": 280, "d": 19, "r": 9.49, "at": [0.0, -54.2, 0], "cut": true},
+     {"inset": [[0, -0.5], [0, 0], [0.9, 0.8]], "w": 280, "d": 19, "r": 9.49, "at": [0.0, 54.5, 0], "cut": true},
+     {"cyl": [4.2, 4.5], "at": [135.2, -84.3, -0.5], "cut": true},
+     {"cyl": [4.2, 4.5], "at": [135.2, 84.7, -0.5], "cut": true},
+     {"cyl": [4.2, 4.5], "at": [-156.9, 0.3, -0.5], "cut": true},
+     {"cyl": [2.8, 4.5], "at": [-72.5, -113.4, -0.5], "cut": true},
+     {"cyl": [2.8, 4.5], "at": [-128.4, -113.4, -0.5], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#17171a",
+   "finish": "fine matt black powder coat, white print",
+   "detail": [
+    "Three pressed bars front to rear and two across, all with round ends, make a lattice.",
+    "14 screws stand in round dished wells; two larger dishes near the middle and at the left hold a screw each.",
+    "White print: the zones are listed under printed, x and y as on the top, +-1 mm; every maker name stays blank."
+   ],
+   "printed": [
+    "All print is white (#e9e9e7); x and y as on the top.",
+    "rating label with the maker name and the model number: leave blank: x 231.5 to 269.5, y 95.0 to 114.5",
+    "approval signs: x 238.0 to 264.5, y 81.5 to 92.0",
+    "serial number label, white, with a bar code: x 225.0 to 280.5, y 115.5 to 125.5",
+    "MADE IN CHINA / FABRIQUE EN CHINE: x 221.5 to 282.0, y 126.5 to 131.0",
+    "letter strip, white label, two rows: x 122.5 to 175.5, y 119.5 to 130.0",
+    "year label, white: x 124.0 to 149.5, y 106.0 to 115.5",
+    "approval text, four lines: x 259.0 to 327.5, y 218.5 to 235.0",
+    "CAUTION box between two warning triangles, two lines of text below: x 165.0 to 230.0, y 213.0 to 236.0",
+    "waste bin sign: x 122.0 to 135.0, y 215.0 to 235.0",
+    "approval sign: x 103.5 to 117.5, y 224.0 to 235.0",
+    "approval sign and number: x 72.0 to 98.5, y 225.5 to 235.0"
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ae78f400-fb59-49f0-bd12-e19d3aafe525?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    },
+    {
+     "source": "LABEL",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/bd4f83ce-84fa-4c33-9eda-d27f0f45a7c6?rule=ecg_mp_eps$_87.jpg",
+     "shows": "print close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    }
+   ],
+   "build": ["Plate with cut dishes and bars.", "White print in the zones listed under printed."],
+   "unknown": ["whether the bars are pressed in or out; the shading fits both, they are built pressed in", "depth of the dishes"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "foot",
+   "name": "Round rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 15.0, "c": "drw", "src": "M26f", "tol": 0.4, "how": "x 39.0 to 54.0"}, "h": {"v": 2.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "foot"}},
+   "profile": {"kind": "revolve", "rz": [[7.1, 0], [7.5, 0.4], [7.5, 2.0]], "base": "desk", "c": "drw", "src": "M26f", "tol": 0.2},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101011",
+   "finish": "matt",
+   "detail": ["Flat round pad glued on; a ring about 17 mm wide shows round it in the sheet."],
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "width and height", "pdf_page": 26},
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ae78f400-fb59-49f0-bd12-e19d3aafe525?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four round feet",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183058.jpg",
+     "shows": "feet from the front",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    }
+   ],
+   "build": ["Low cylinder with a small bevel."],
+   "used_for": ["foot_lrear", "foot_rrear", "foot_lfront", "foot_rfront"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Faceplate screw, countersunk",
+   "kind": "screw",
+   "count": 14,
+   "size": {
+    "dia": {"v": 4.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "mean of 14 heads, alike within 0.1"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "head stands a hair below the plate"}
+   },
+   "dims": {
+    "opening_dia": {"v": 5.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "countersink: bright ring round the head"},
+    "cross_w": {"v": 2.6, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "cross recess"},
+    "thread_dia": {"v": 3.0, "c": "est", "src": null, "tol": 0.3, "how": "usual size for this head"}
+   },
+   "profile": {
+    "what": "low head in its countersink",
+    "c": "photo",
+    "src": "FLAT",
+    "tol": 0.3,
+    "base": "0.3 mm below the face of the plate",
+    "solids": [
+     {"rz": [[2.75, -0.1], [2.75, 0.28], [2.65, 0.3], [2.3, 0.05], [2.3, -0.1], [2.75, -0.1]]},
+     {"rz": [[0, -0.1], [2.3, -0.1], [2.3, 0.12], [2.0, 0.25], [0, 0.28]]},
+     {"box": [2.6, 0.75, 0.25], "at": [0, 0, 0.04], "turn": 45, "cut": true},
+     {"box": [0.75, 2.6, 0.25], "at": [0, 0, 0.04], "turn": 45, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1c",
+   "finish": "black oxide, satin",
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "14 heads from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "one head close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_11_Faders-2048x1205.jpg",
+     "shows": "one head close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "screws taken out",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    }
+   ],
+   "build": ["Countersunk head with a cross recess, just below the plate."],
+   "unknown": ["thread length"],
+   "used_for": [
+    "plate_screw_1",
+    "plate_screw_2",
+    "plate_screw_3",
+    "plate_screw_4",
+    "plate_screw_5",
+    "plate_screw_6",
+    "plate_screw_7",
+    "plate_screw_8",
+    "plate_screw_9",
+    "plate_screw_10",
+    "plate_screw_11",
+    "plate_screw_12",
+    "plate_screw_13",
+    "plate_screw_14"
+   ]
+  },
+  {
+   "id": "case_screw",
+   "name": "Screw in the underside",
+   "kind": "screw",
+   "count": 16,
+   "size": {
+    "dia": {"v": 7.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "head width, mean of 14"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.6, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "cross recess"}},
+   "profile": {
+    "what": "pan head with a cross recess",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 1.0,
+    "solids": [
+     {"rz": [[3.5, 0], [3.5, 0.5], [3.0, 1.3], [1.8, 1.75], [0, 1.8]]},
+     {"box": [3.6, 0.75, 1.1], "at": [0, 0, 0.71], "turn": 45, "cut": true},
+     {"box": [0.75, 3.6, 1.1], "at": [0, 0, 0.71], "turn": 45, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, slightly glossy",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ae78f400-fb59-49f0-bd12-e19d3aafe525?rule=ecg_mp_eps$_87.jpg",
+     "shows": "14 screws in dished wells, two in cones",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    },
+    {
+     "source": "LABEL",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/bd4f83ce-84fa-4c33-9eda-d27f0f45a7c6?rule=ecg_mp_eps$_87.jpg",
+     "shows": "one head close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    }
+   ],
+   "build": ["Pan head with a cross recess on the floor of its well."],
+   "unknown": ["thread length"],
+   "used_for": [
+    "case_screw_1",
+    "case_screw_2",
+    "case_screw_3",
+    "case_screw_4",
+    "case_screw_5",
+    "case_screw_6",
+    "case_screw_7",
+    "case_screw_8",
+    "case_screw_9",
+    "case_screw_10",
+    "case_screw_11",
+    "case_screw_12",
+    "case_screw_13",
+    "case_screw_14",
+    "cone_screw_1",
+    "cone_screw_2"
+   ]
+  },
+  {
+   "id": "wall_screw",
+   "name": "Screw in the front and rear wall",
+   "kind": "screw",
+   "count": 7,
+   "size": {
+    "dia": {"v": 5.4, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "head width, both ends"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual low pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "what": "pan head with a cross recess",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[2.7, 0], [2.7, 0.4], [2.3, 1.1], [1.4, 1.45], [0, 1.5]]},
+     {"box": [3.0, 0.75, 0.9], "at": [0, 0, 0.61], "turn": 45, "cut": true},
+     {"box": [0.75, 3.0, 0.9], "at": [0, 0, 0.61], "turn": 45, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, slightly glossy",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183058.jpg",
+     "shows": "one at each end of the lower panel",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "seven on the rear wall",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_4_Frontpanel-2048x1204.jpg",
+     "shows": "left one close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread length"],
+   "used_for": ["front_screw_l", "front_screw_r", "rear_screw_l", "rear_screw_r", "rear_screw_usb", "rear_screw_master", "rear_screw_aux"]
+  },
+  {
+   "id": "knob",
+   "name": "FX and EQ knob",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 10.96, "c": "drw", "src": "M26f", "tol": 0.15, "how": "body at the skirt"},
+    "skirt_dia": {"v": 13.6, "c": "drw", "src": "M26f", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 20.97, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top of the pointer"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 0.6, "c": "drw", "src": "M26f", "tol": 0.15, "how": "skirt starts above the plate"},
+    "skirt_h": {"v": 1.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "step at 2.1"},
+    "body_dia_top": {"v": 10.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "at 18.7"},
+    "body_top": {"v": 20.6, "c": "drw", "src": "M26f", "tol": 0.2, "how": "without the pointer"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "two lines"},
+    "pointer_inner_radius": {"v": 2.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "inner end"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M23", "tol": 0, "how": "shapes counted"},
+    "flute_pitch_deg": {"v": 30.0, "c": "drw", "src": "M23", "tol": 0.2, "how": "first one under the pointer"},
+    "flute_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "10.5 degrees wide"},
+    "flute_depth": {"v": 0.4, "c": "drw", "src": "M23", "tol": 0.1, "how": "radius 5.5 to 5.1"}
+   },
+   "profile": {
+    "what": "turned body with 12 flutes and a raised pointer; heights above the faceplate",
+    "base": "top face; the skirt starts 0.6 mm above it",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.0, 4.0], "at": [0, 0, -1.0], "colour": "#2a2a2b"},
+     {"rz": [[6.8, 0.6], [6.75, 2.1], [5.48, 2.1], [5.25, 18.73], [5.2, 19.08], [4.85, 19.75], [4.07, 20.18], [0, 20.6]], "at": [0, 0, 0.0]},
+     {"box": [1.02, 0.8, 16.6], "at": [0.0, -5.5, 2.1], "turn": 0.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [2.75, -4.763, 2.1], "turn": 30.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [4.763, -2.75, 2.1], "turn": 60.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [5.5, -0.0, 2.1], "turn": 90.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [4.763, 2.75, 2.1], "turn": 120.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [2.75, 4.763, 2.1], "turn": 150.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [0.0, 5.5, 2.1], "turn": 180.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-2.75, 4.763, 2.1], "turn": 210.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-4.763, 2.75, 2.1], "turn": 240.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-5.5, 0.0, 2.1], "turn": 270.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-4.763, -2.75, 2.1], "turn": 300.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-2.75, -4.763, 2.1], "turn": 330.0, "cut": true},
+     {"box": [1.0, 4.15, 0.55], "at": [0, -3.5, 20.42], "colour": "#f2f2f0"},
+     {"pts": [[-0.5, 2.1], [0.5, 2.1], [0.5, 20.9], [-0.5, 20.9]], "d": 0.9, "at": [0, -5.05, 0.0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1c1c1d", "body_color": "#1c1c1d", "ribs": 12},
+   "material": "soft-touch plastic (est)",
+   "colour": "#1c1c1d, pointer #f2f2f0",
+   "finish": "satin, softly rounded top",
+   "detail": ["Black. The white pointer is a raised rib that runs from the top down the whole side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M23", "tol": 3, "how": "end dots at 150 degrees either side"}},
+   "mount": "push fit on the shaft of a pot",
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side profile", "pdf_page": 26},
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan with flutes and pointer",
+     "pdf_page": 23
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "all knobs taken off and laid out",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_4_Frontpanel-2048x1204.jpg",
+     "shows": "side with the white pointer",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "on the unit",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/381023/112232/rotary-vr-dnsc6000-7__30035.1544686773.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941671004550P: rotary pot under the FX knobs: shaft"
+    }
+   ],
+   "build": [
+    "Revolve the profile.",
+    "Cut 12 straight flutes at 30 degree steps from the skirt to the edge of the top.",
+    "White pointer rib from the middle of the top, over the edge and down to the skirt."
+   ],
+   "unknown": ["shaft bore", "draft of the flutes"],
+   "maker_part_no": "941671004550P",
+   "used_for": [
+    "deck_left.fx_knob_1",
+    "deck_left.fx_knob_2",
+    "deck_left.fx_knob_3",
+    "deck_right.fx_knob_1",
+    "deck_right.fx_knob_2",
+    "deck_right.fx_knob_3",
+    "mixer.hi_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.hi_2",
+    "mixer.mid_2",
+    "mixer.low_2"
+   ]
+  },
+  {
+   "id": "phones_knob",
+   "name": "PHONES knob, grey",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.96, "c": "drw", "src": "M26f", "tol": 0.15, "how": "body at the skirt"},
+    "skirt_dia": {"v": 13.6, "c": "drw", "src": "M26f", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 20.97, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top of the pointer"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 0.6, "c": "drw", "src": "M26f", "tol": 0.15, "how": "skirt starts above the plate"},
+    "skirt_h": {"v": 1.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "step at 2.1"},
+    "body_dia_top": {"v": 10.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "at 18.7"},
+    "body_top": {"v": 20.6, "c": "drw", "src": "M26f", "tol": 0.2, "how": "without the pointer"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "two lines"},
+    "pointer_inner_radius": {"v": 2.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "inner end"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M23", "tol": 0, "how": "shapes counted"},
+    "flute_pitch_deg": {"v": 30.0, "c": "drw", "src": "M23", "tol": 0.2, "how": "first one under the pointer"},
+    "flute_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "10.5 degrees wide"},
+    "flute_depth": {"v": 0.4, "c": "drw", "src": "M23", "tol": 0.1, "how": "radius 5.5 to 5.1"}
+   },
+   "profile": {
+    "what": "turned body with 12 flutes and a raised pointer; heights above the faceplate",
+    "base": "top face; the skirt starts 0.6 mm above it",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.0, 4.0], "at": [0, 0, -1.0], "colour": "#2a2a2b"},
+     {"rz": [[6.8, 0.6], [6.75, 2.1], [5.48, 2.1], [5.25, 18.73], [5.2, 19.08], [4.85, 19.75], [4.07, 20.18], [0, 20.6]], "at": [0, 0, 0.0]},
+     {"box": [1.02, 0.8, 16.6], "at": [0.0, -5.5, 2.1], "turn": 0.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [2.75, -4.763, 2.1], "turn": 30.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [4.763, -2.75, 2.1], "turn": 60.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [5.5, -0.0, 2.1], "turn": 90.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [4.763, 2.75, 2.1], "turn": 120.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [2.75, 4.763, 2.1], "turn": 150.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [0.0, 5.5, 2.1], "turn": 180.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-2.75, 4.763, 2.1], "turn": 210.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-4.763, 2.75, 2.1], "turn": 240.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-5.5, 0.0, 2.1], "turn": 270.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-4.763, -2.75, 2.1], "turn": 300.0, "cut": true},
+     {"box": [1.02, 0.8, 16.6], "at": [-2.75, -4.763, 2.1], "turn": 330.0, "cut": true},
+     {"box": [1.0, 4.15, 0.55], "at": [0, -3.5, 20.42], "colour": "#f2f2f0"},
+     {"pts": [[-0.5, 2.1], [0.5, 2.1], [0.5, 20.9], [-0.5, 20.9]], "d": 0.9, "at": [0, -5.05, 0.0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#6c6d6f", "body_color": "#6c6d6f", "ribs": 12},
+   "material": "soft-touch plastic (est)",
+   "colour": "#6c6d6f, pointer #f2f2f0",
+   "finish": "satin, softly rounded top",
+   "detail": ["Same shape as the FX and EQ knob, but in grey."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M23", "tol": 3, "how": "end dots at 150 degrees either side"}},
+   "mount": "push fit on the shaft of a pot",
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side profile", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan", "pdf_page": 23},
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "grey knob close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "the grey knob taken off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "B3Q",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_DJ-MC2000_4.jpg",
+     "shows": "white pointer on the side",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/381034/112241/vr-20ka-2-rd902f2016mwa20k0cdj8-l-16-denon-mc2000-2__47215.1544686777.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941671100450P: double rotary pot 20 k, shaft 16 mm long (which knob it belongs to is not said)"
+    }
+   ],
+   "build": [
+    "Revolve the profile.",
+    "Cut 12 straight flutes at 30 degree steps from the skirt to the edge of the top.",
+    "White pointer rib from the middle of the top, over the edge and down to the skirt."
+   ],
+   "unknown": ["shaft bore", "draft of the flutes"],
+   "maker_part_no": "941671100450P",
+   "used_for": ["mixer.phones"]
+  },
+  {
+   "id": "level_knob",
+   "name": "Channel LEVEL knob, grey with a white cap",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "body"},
+    "skirt_dia": {"v": 14.0, "c": "drw", "src": "M26f", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 17.3, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top of the pointer"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 0.6, "c": "drw", "src": "M26f", "tol": 0.15, "how": "skirt starts above the plate"},
+    "skirt_h": {"v": 3.2, "c": "drw", "src": "M26f", "tol": 0.15, "how": "step at 3.8"},
+    "body_dia_top": {"v": 10.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "at 16.1"},
+    "body_top": {"v": 16.6, "c": "drw", "src": "M26f", "tol": 0.2, "how": "grey body"},
+    "cap_dia_bottom": {"v": 7.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "white cap"},
+    "cap_dia_top": {"v": 6.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "white cap"},
+    "cap_top": {"v": 17.1, "c": "drw", "src": "M26f", "tol": 0.2, "how": "white cap"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "two lines"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M23", "tol": 0, "how": "shapes counted"},
+    "flute_w": {"v": 1.28, "c": "drw", "src": "M23", "tol": 0.1, "how": "13.4 degrees wide"},
+    "flute_depth": {"v": 0.75, "c": "drw", "src": "M23", "tol": 0.1, "how": "radius 5.5 to 4.75"}
+   },
+   "profile": {
+    "what": "turned body with 12 flutes, white cap and white pointer; heights above the faceplate",
+    "base": "top face; the skirt starts 0.6 mm above it",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.0, 4.0], "at": [0, 0, -1.0], "colour": "#2a2a2b"},
+     {"rz": [[7.0, 0.6], [6.89, 3.51], [6.59, 3.8], [5.5, 3.8], [5.43, 5.1], [5.2, 10.82], [4.99, 16.12], [4.72, 16.56], [0, 16.6]], "at": [0, 0, 0.0]},
+     {"box": [1.2, 1.44, 12.1], "at": [0.0, -5.5, 4.6], "turn": 0.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [2.75, -4.763, 4.6], "turn": 30.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [4.763, -2.75, 4.6], "turn": 60.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [5.5, -0.0, 4.6], "turn": 90.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [4.763, 2.75, 4.6], "turn": 120.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [2.75, 4.763, 4.6], "turn": 150.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [0.0, 5.5, 4.6], "turn": 180.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [-2.75, 4.763, 4.6], "turn": 210.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [-4.763, 2.75, 4.6], "turn": 240.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [-5.5, 0.0, 4.6], "turn": 270.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [-4.763, -2.75, 4.6], "turn": 300.0, "cut": true},
+     {"box": [1.2, 1.44, 12.1], "at": [-2.75, -4.763, 4.6], "turn": 330.0, "cut": true},
+     {"rz": [[3.5, 16.5], [3.5, 16.6], [3.0, 17.1], [0, 17.1]], "colour": "#f2f2f0", "at": [0, 0, 0.0]},
+     {"box": [1.0, 2.3, 0.8], "at": [0, -4.05, 16.4], "bevel": 0.15, "colour": "#f2f2f0"},
+     {"pts": [[-0.5, 3.8], [0.5, 3.8], [0.5, 16.9], [-0.5, 16.9]], "d": 1.0, "at": [0, -5.0, 0.0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted grey", "cap_color": "#f4f4f2", "body_color": "#6c6d6f", "ribs": 12},
+   "material": "plastic",
+   "colour": "#6c6d6f, cap and pointer #f4f4f2",
+   "finish": "satin",
+   "detail": ["High grey skirt, grey fluted body, white round cap with a white line down one side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M23", "tol": 3, "how": "end dots at 150 degrees either side"}},
+   "mount": "push fit on the shaft of a pot",
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side profile", "pdf_page": 26},
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan with flutes and pointer",
+     "pdf_page": 23
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "all knobs taken off and laid out",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "the knob from behind",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/381036/112243/vr-20k-a-rd901f20125fa20k00dj8-l-12-5-denon-mc2000-6__72198.1544686777.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941671100470P: rotary pot 20 k, shaft 12.5 mm long"
+    }
+   ],
+   "build": ["Revolve the body, cut 12 flutes.", "White cap 0.5 mm high and the white rib."],
+   "unknown": ["shaft bore"],
+   "maker_part_no": "941671100470P",
+   "used_for": ["mixer.level_1", "mixer.level_2"]
+  },
+  {
+   "id": "pan_knob",
+   "name": "MONITOR PAN knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "body"},
+    "skirt_dia": {"v": 14.0, "c": "drw", "src": "M26f", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 19.6, "c": "drw", "src": "M26f", "tol": 0.5, "how": "top of the pointer"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 0.6, "c": "drw", "src": "M26f", "tol": 0.15, "how": "skirt starts above the plate"},
+    "skirt_h": {"v": 2.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "step at 2.6"},
+    "body_top": {"v": 19.1, "c": "drw", "src": "M26f", "tol": 0.5, "how": "partly hidden in the drawing"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "two lines"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "M23", "tol": 0, "how": "shapes counted"},
+    "flute_w": {"v": 1.28, "c": "drw", "src": "M23", "tol": 0.1, "how": "13.4 degrees wide"},
+    "flute_depth": {"v": 0.75, "c": "drw", "src": "M23", "tol": 0.1, "how": "radius 5.5 to 4.75"}
+   },
+   "profile": {
+    "what": "turned body with 12 flutes and a white pointer; heights above the faceplate",
+    "base": "top face; the skirt starts 0.6 mm above it",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [6.0, 4.0], "at": [0, 0, -1.0], "colour": "#2a2a2b"},
+     {"rz": [[7.0, 0.6], [6.94, 2.6], [5.5, 2.6], [5.43, 5.1], [5.2, 10.82], [5.0, 16.4], [4.8, 18.3], [4.3, 18.95], [0, 19.1]], "at": [0, 0, 0.0]},
+     {"box": [1.2, 1.44, 14.0], "at": [0.0, -5.5, 4.0], "turn": 0.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [2.75, -4.763, 4.0], "turn": 30.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [4.763, -2.75, 4.0], "turn": 60.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [5.5, -0.0, 4.0], "turn": 90.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [4.763, 2.75, 4.0], "turn": 120.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [2.75, 4.763, 4.0], "turn": 150.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [0.0, 5.5, 4.0], "turn": 180.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [-2.75, 4.763, 4.0], "turn": 210.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [-4.763, 2.75, 4.0], "turn": 240.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [-5.5, 0.0, 4.0], "turn": 270.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [-4.763, -2.75, 4.0], "turn": 300.0, "cut": true},
+     {"box": [1.2, 1.44, 14.0], "at": [-2.75, -4.763, 4.0], "turn": 330.0, "cut": true},
+     {"box": [1.0, 5.2, 0.7], "at": [0, -2.9, 18.9], "colour": "#f2f2f0"},
+     {"pts": [[-0.5, 2.6], [0.5, 2.6], [0.5, 19.5], [-0.5, 19.5]], "d": 1.0, "at": [0, -5.0, 0.0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1c1c1d", "body_color": "#1c1c1d", "ribs": 12},
+   "material": "plastic",
+   "colour": "#1c1c1d, pointer #f2f2f0",
+   "finish": "satin",
+   "detail": ["The pointer is notched down at the rear edge of the top on the photo from the front."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M23", "tol": 3, "how": "end dots at 150 degrees either side"}},
+   "mount": "push fit on the shaft of a pot",
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side profile", "pdf_page": 26},
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan with flutes and pointer",
+     "pdf_page": 23
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "all knobs taken off and laid out",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_4_Frontpanel-2048x1204.jpg",
+     "shows": "black knob behind the grey one",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "ENDL",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/88f6d88a-f68d-4fb8-97df-bf2b93d6bd50?rule=ecg_mp_eps$_87.jpg",
+     "shows": "side view",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    }
+   ],
+   "build": ["Revolve the profile, cut 12 flutes, add the white rib."],
+   "unknown": ["shaft bore", "exact top edge: the PHONES knob stands before it in the front drawing"],
+   "used_for": ["mixer.monitor_pan"]
+  },
+  {
+   "id": "master_knob",
+   "name": "MASTER LEVEL knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 14.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "body at the skirt"},
+    "skirt_dia": {"v": 16.6, "c": "drw", "src": "M26f", "tol": 0.1, "how": "skirt"},
+    "h": {"v": 21.25, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top of the pointer"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 0.6, "c": "drw", "src": "M26f", "tol": 0.15, "how": "skirt starts above the plate"},
+    "skirt_h": {"v": 1.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "step at 2.1"},
+    "body_dia_mid": {"v": 13.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "at 12.6"},
+    "body_dia_top": {"v": 11.3, "c": "drw", "src": "M26f", "tol": 0.15, "how": "at 19.0"},
+    "body_top": {"v": 20.6, "c": "drw", "src": "M26f", "tol": 0.2, "how": "without the pointer"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "QSG", "tol": 0.1, "how": "two lines"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "QSG", "tol": 0, "how": "shapes counted"},
+    "flute_w": {"v": 1.55, "c": "drw", "src": "QSG", "tol": 0.15, "how": "13 to 15 degrees wide"},
+    "flute_depth": {"v": 0.5, "c": "drw", "src": "QSG", "tol": 0.1, "how": "radius 7.0 to 6.55 below, 5.72 to 5.09 above"}
+   },
+   "profile": {
+    "what": "turned body with 12 flutes and a white pointer; heights above the faceplate",
+    "base": "top face; the skirt starts 0.6 mm above it",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.0, 4.0], "at": [0, 0, -1.0], "colour": "#2a2a2b"},
+     {"rz": [[8.3, 0.6], [8.25, 2.1], [7.0, 2.1], [6.51, 12.6], [6.36, 14.77], [6.13, 16.55], [5.67, 19.03], [5.1, 19.96], [4.51, 20.19], [0, 20.6]], "at": [0, 0, 0.0]},
+     {"box": [1.55, 2.4, 19.0], "at": [0.0, -7.35, 2.1], "axis": [-0.0, 0.06, 1], "turn": 0, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [3.675, -6.365, 2.1], "axis": [-0.03, 0.052, 1], "turn": 30, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [6.365, -3.675, 2.1], "axis": [-0.052, 0.03, 1], "turn": 60, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [7.35, -0.0, 2.1], "axis": [-0.06, 0.0, 1], "turn": 90, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [6.365, 3.675, 2.1], "axis": [-0.052, -0.03, 1], "turn": 120, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [3.675, 6.365, 2.1], "axis": [-0.03, -0.052, 1], "turn": 150, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [0.0, 7.35, 2.1], "axis": [-0.0, -0.06, 1], "turn": 180, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [-3.675, 6.365, 2.1], "axis": [0.03, -0.052, 1], "turn": 210, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [-6.365, 3.675, 2.1], "axis": [0.052, -0.03, 1], "turn": 240, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [-7.35, 0.0, 2.1], "axis": [0.06, -0.0, 1], "turn": 270, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [-6.365, -3.675, 2.1], "axis": [0.052, 0.03, 1], "turn": 300, "cut": true},
+     {"box": [1.55, 2.4, 19.0], "at": [-3.675, -6.365, 2.1], "axis": [0.03, 0.052, 1], "turn": 330, "cut": true},
+     {"box": [1.2, 4.2, 0.75], "at": [0, -4.0, 20.4], "colour": "#f2f2f0"},
+     {"pts": [[-0.6, 2.1], [0.6, 2.1], [0.6, 20.9], [-0.6, 20.9]], "d": 1.5, "at": [0, -5.75, 0.0], "colour": "#f2f2f0"},
+     {"pts": [[-0.6, 2.1], [0.6, 2.1], [0.6, 14.5], [-0.6, 14.5]], "d": 0.7, "at": [0, -6.4, 0.0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1c1c1d", "body_color": "#1c1c1d", "ribs": 12},
+   "material": "plastic",
+   "colour": "#1c1c1d, pointer #f2f2f0",
+   "finish": "satin, top slightly domed",
+   "detail": ["The largest knob; its side leans in more towards the top."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M23", "tol": 3, "how": "end dots at 150 degrees either side"}},
+   "mount": "push fit on the shaft of a pot",
+   "references": [
+    {
+     "source": "M26f",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "side profile at the right end",
+     "pdf_page": 26
+    },
+    {"source": "QSG", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_QuickSetupGuide_IM_v00.pdf", "shows": "plan", "pdf_page": 2},
+    {
+     "source": "ENDR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/73ef45d8-bb0d-4f9c-958a-da7e79f49c7a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "close view from the right end",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "taken off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/381035/112242/vr-20ka-2-rd902f20125fa20k0cdj8-l-12-5-denon-mc2000-6__49782.1544686777.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941671100460P: double rotary pot 20 k, shaft 12.5 mm long (which knob it belongs to is not said)"
+    }
+   ],
+   "build": ["Revolve the profile, cut 12 flutes that follow the lean of the side, add the white rib."],
+   "unknown": ["shaft bore"],
+   "maker_part_no": "941671100460P",
+   "used_for": ["mixer.master"]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "BEATS and SEL encoder knob",
+   "kind": "encoder",
+   "count": 3,
+   "size": {"dia": {"v": 13.8, "c": "drw", "src": "M26f", "tol": 0.1, "how": "body"}, "h": {"v": 12.9, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top rim"}},
+   "dims": {
+    "opening_dia": {"v": 16.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "inner ring round the knob"},
+    "opening_rim_dia": {"v": 17.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "outer ring"},
+    "top_rim_dia": {"v": 10.9, "c": "drw", "src": "M26f", "tol": 0.15, "how": "flat rim"},
+    "dish_dia": {"v": 9.9, "c": "drw", "src": "M23", "tol": 0.1, "how": "edge of the dish"},
+    "dish_depth": {"v": 0.65, "c": "est", "src": null, "tol": 0.3, "how": "soft shade in the dish"},
+    "groove_count": {"v": 18.0, "c": "drw", "src": "M23", "tol": 0, "how": "shapes counted"},
+    "groove_pitch_deg": {"v": 20.0, "c": "drw", "src": "M23", "tol": 0.2, "how": "first one at the rear"},
+    "groove_w": {"v": 0.95, "c": "drw", "src": "M23", "tol": 0.1, "how": "8.2 degrees wide"},
+    "groove_depth": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "radius 6.87 to 6.36"}
+   },
+   "profile": {
+    "what": "turned body with 18 grooves and a dished top; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[7.0, -1.6], [6.92, 1.4], [6.86, 2.0], [6.33, 12.05], [5.82, 12.83], [5.46, 12.9], [4.95, 12.9], [4.7, 12.6], [2.5, 12.3], [0, 12.25]], "at": [0, 0, 0.0]},
+     {"box": [0.95, 1.0, 11.4], "at": [0.0, -6.75, 1.4], "axis": [-0.0, 0.05, 1], "turn": 0, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [2.309, -6.343, 1.4], "axis": [-0.017, 0.047, 1], "turn": 20, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [4.339, -5.171, 1.4], "axis": [-0.032, 0.038, 1], "turn": 40, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [5.846, -3.375, 1.4], "axis": [-0.043, 0.025, 1], "turn": 60, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [6.647, -1.172, 1.4], "axis": [-0.049, 0.009, 1], "turn": 80, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [6.647, 1.172, 1.4], "axis": [-0.049, -0.009, 1], "turn": 100, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [5.846, 3.375, 1.4], "axis": [-0.043, -0.025, 1], "turn": 120, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [4.339, 5.171, 1.4], "axis": [-0.032, -0.038, 1], "turn": 140, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [2.309, 6.343, 1.4], "axis": [-0.017, -0.047, 1], "turn": 160, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [0.0, 6.75, 1.4], "axis": [-0.0, -0.05, 1], "turn": 180, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-2.309, 6.343, 1.4], "axis": [0.017, -0.047, 1], "turn": 200, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-4.339, 5.171, 1.4], "axis": [0.032, -0.038, 1], "turn": 220, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-5.846, 3.375, 1.4], "axis": [0.043, -0.025, 1], "turn": 240, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-6.647, 1.172, 1.4], "axis": [0.049, -0.009, 1], "turn": 260, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-6.647, -1.172, 1.4], "axis": [0.049, 0.009, 1], "turn": 280, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-5.846, -3.375, 1.4], "axis": [0.043, 0.025, 1], "turn": 300, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-4.339, -5.171, 1.4], "axis": [0.032, 0.038, 1], "turn": 320, "cut": true},
+     {"box": [0.95, 1.0, 11.4], "at": [-2.309, -6.343, 1.4], "axis": [0.017, 0.047, 1], "turn": 340, "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#161617", "ribs": 18},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black, no pointer",
+   "detail": [
+    "18 straight grooves with flat lands between them; each groove ends in a small round just above the plate.",
+    "The knob stands in a round opening with a fine ring of shade round it."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact travel"}},
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side profile", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan with grooves and rings", "pdf_page": 23},
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "SEL knob close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "OFFKNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_2.jpg",
+     "shows": "taken off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    }
+   ],
+   "build": ["Revolve the profile with its dished top.", "Cut 18 grooves.", "Round opening in the plate."],
+   "unknown": ["detents per turn"],
+   "used_for": ["deck_left.beats", "deck_right.beats", "mixer.select"]
+  },
+  {
+   "id": "key_blue",
+   "name": "Key with blue light (FX ON, LOOP IN and OUT)",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 17.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 7.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 15.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 6.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 17.03, "d": 7.53, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 15.53, "d": 6.03, "r": 0.5, "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2f7bff"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black top",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd)."],
+   "light": {"colour": "#2f7bff", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: opening, key and print",
+     "pdf_page": 23
+    },
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "height", "pdf_page": 26},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/08/09151235/denon-mc2000-6.jpeg",
+     "shows": "lit blue",
+     "found_on": "https://www.digitaldjtips.com/review-video-denon-mc2000-serato-dj-intro-dj-controller/"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "used_for": [
+    "deck_left.fx_on_1",
+    "deck_left.fx_on_2",
+    "deck_left.fx_on_3",
+    "deck_left.loop_in",
+    "deck_left.loop_out",
+    "deck_right.fx_on_1",
+    "deck_right.fx_on_2",
+    "deck_right.fx_on_3",
+    "deck_right.loop_in",
+    "deck_right.loop_out"
+   ]
+  },
+  {
+   "id": "key_red",
+   "name": "Key with red light (HOT CUE 1 to 4, AUTO/EXIT)",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 17.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 7.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 15.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 6.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 17.03, "d": 7.53, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 15.53, "d": 6.03, "r": 0.5, "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff2a35"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black top",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd)."],
+   "light": {"colour": "#ff2a35", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: opening, key and print",
+     "pdf_page": 23
+    },
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "height", "pdf_page": 26},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/08/09151235/denon-mc2000-6.jpeg",
+     "shows": "lit red",
+     "found_on": "https://www.digitaldjtips.com/review-video-denon-mc2000-serato-dj-intro-dj-controller/"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "used_for": [
+    "deck_left.loop_auto",
+    "deck_left.hot_cue_1",
+    "deck_left.hot_cue_2",
+    "deck_left.hot_cue_3",
+    "deck_left.hot_cue_4",
+    "deck_right.loop_auto",
+    "deck_right.hot_cue_1",
+    "deck_right.hot_cue_2",
+    "deck_right.hot_cue_3",
+    "deck_right.hot_cue_4"
+   ]
+  },
+  {
+   "id": "key_cue_mon",
+   "name": "CUE key of a channel",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 7.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 15.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 6.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 17.03, "d": 7.53, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 15.53, "d": 6.03, "r": 0.5, "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff2a35"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black top with red letters",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd)."],
+   "light": {"colour": "#ff2a35", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: opening, key and print",
+     "pdf_page": 23
+    },
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "height", "pdf_page": 26},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_11_Faders-2048x1205.jpg",
+     "shows": "the same key type close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "used_for": ["mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 7.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 15.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 6.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 17.03, "d": 7.53, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 15.53, "d": 6.03, "r": 0.5, "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff9a1c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black top with amber letters",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd)."],
+   "light": {"colour": "#ff9a1c", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: opening, key and print",
+     "pdf_page": 23
+    },
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "height", "pdf_page": 26},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_11_Faders-2048x1205.jpg",
+     "shows": "unlit, close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 7.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 15.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 6.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 17.03, "d": 7.53, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 15.53, "d": 6.03, "r": 0.5, "colour": "#e4eaf0", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffffff"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, white top with black letters",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd).", "The only key with a white top; the letters are black."],
+   "light": {"colour": "#ffffff", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan", "pdf_page": 23},
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "white key close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "used_for": ["mixer.shift"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 13.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 14.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 19.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 11.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 21.03, "d": 13.03, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 19.53, "d": 11.53, "r": 0.5, "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff2a35"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black top with red letters",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd)."],
+   "light": {"colour": "#ff2a35", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: opening, key and print",
+     "pdf_page": 23
+    },
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "height", "pdf_page": 26},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "LIT_KEYS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/08/09151237/denon-mc2000-4.jpeg",
+     "shows": "lit, close up",
+     "found_on": "https://www.digitaldjtips.com/review-video-denon-mc2000-serato-dj-intro-dj-controller/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/380861/112175/button-for-dj-controller-denon-mc2000-45__07935.1544686742.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941411102000P: button for the MC2000"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "maker_part_no": "941411102000P",
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "d": {"v": 13.03, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "photo", "src": "BFRONT", "tol": 0.4, "how": "top above the faceplate: height of the visible front face, 29 keys; the front drawing shows 1.5"},
+    "corner_r": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.2, "how": "key corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_d": {"v": 14.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "opening_corner_r": {"v": 1.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_w": {"v": 19.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_d": {"v": 11.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "print_corner_r": {"v": 0.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "dark top print"},
+    "top_bevel": {"v": 0.48, "c": "drw", "src": "M26f", "tol": 0.15, "how": "bevelled edge, 0.48 high"}
+   },
+   "profile": {
+    "what": "rounded block with a bevelled top edge; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.02], [0.42, 1.5]], "w": 21.03, "d": 13.03, "r": 0.9, "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"inset": [[0, 1.48], [0, 1.53]], "w": 19.53, "d": 11.53, "r": 0.5, "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#3ddc4a"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black top with a green sign",
+   "finish": "satin, light edge 0.75 mm wide all round",
+   "detail": ["Off, the edge is a cool light grey (about #b4b7bd)."],
+   "light": {"colour": "#3ddc4a", "where": "edge all round and the letters; the dark print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: opening, key and print",
+     "pdf_page": 23
+    },
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "height", "pdf_page": 26},
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "LIT_KEYS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2012/08/09151237/denon-mc2000-4.jpeg",
+     "shows": "lit, close up",
+     "found_on": "https://www.digitaldjtips.com/review-video-denon-mc2000-serato-dj-intro-dj-controller/"
+    }
+   ],
+   "build": ["Rounded block with a small bevel.", "Dark print 0.75 mm in from the edge.", "Opening in the plate 0.6 mm larger on every side."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_minus",
+   "name": "Round key with a minus sign",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "as drawn (1.5) plus the 0.5 that the square keys show on the photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "sign_w": {"v": 2.75, "c": "drw", "src": "M23", "tol": 0.1, "how": "minus"},
+    "sign_line": {"v": 0.62, "c": "drw", "src": "M23", "tol": 0.1, "how": "line width"}
+   },
+   "profile": {
+    "what": "round key; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [{"rz": [[4.0, -1.5], [4.0, 0.75], [3.7, 1.2], [3.1, 1.45], [0, 1.52]], "at": [0, 0, 0.5]}, {"box": [2.75, 0.62, 0.05], "at": [0, 0, 2.0], "colour": "#f2f2f0"}]
+   },
+   "look": {"type": "button", "style": "rubber round", "hole_dia": 8.7},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin",
+   "detail": ["Black with a white minus."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: opening and key", "pdf_page": 23},
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "pitch bend keys close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Low round key with a soft top edge in a round opening."],
+   "used_for": ["deck_left.loop_minus", "deck_left.bend_minus", "deck_right.loop_minus", "deck_right.bend_minus"]
+  },
+  {
+   "id": "key_plus",
+   "name": "Round key with a plus sign",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "as drawn (1.5) plus the 0.5 that the square keys show on the photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "sign_w": {"v": 2.76, "c": "drw", "src": "M23", "tol": 0.1, "how": "plus"},
+    "sign_d": {"v": 2.48, "c": "drw", "src": "M23", "tol": 0.1, "how": "plus"},
+    "sign_line": {"v": 0.62, "c": "drw", "src": "M23", "tol": 0.1, "how": "line width"}
+   },
+   "profile": {
+    "what": "round key; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[4.0, -1.5], [4.0, 0.75], [3.7, 1.2], [3.1, 1.45], [0, 1.52]], "at": [0, 0, 0.5]},
+     {"box": [2.75, 0.62, 0.05], "at": [0, 0, 2.0], "colour": "#f2f2f0"},
+     {"box": [0.62, 2.5, 0.05], "at": [0, 0, 2.0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber round", "hole_dia": 8.7},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin",
+   "detail": ["Black with a white plus."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: opening and key", "pdf_page": 23},
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "pitch bend keys close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Low round key with a soft top edge in a round opening."],
+   "used_for": ["deck_left.loop_plus", "deck_left.bend_plus", "deck_right.loop_plus", "deck_right.bend_plus"]
+  },
+  {
+   "id": "key_round",
+   "name": "Small black round key (BACK, FWD, BROWSE 1 and 2, SAMPLE MODE)",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "dia": {"v": 7.06, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "as drawn (1.5) plus the 0.5 that the square keys show on the photo"}
+   },
+   "dims": {"opening_dia": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"}},
+   "profile": {
+    "what": "round key; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [{"rz": [[3.53, -1.5], [3.53, 0.75], [3.23, 1.2], [2.63, 1.45], [0, 1.52]], "at": [0, 0, 0.5]}]
+   },
+   "look": {"type": "button", "style": "rubber round", "hole_dia": 8.7},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin",
+   "detail": ["Plain black, no light, top slightly domed."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: opening and key", "pdf_page": 23},
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Low round key with a soft top edge in a round opening."],
+   "used_for": ["deck_left.sample_mode", "deck_right.sample_mode", "mixer.back", "mixer.browse_1", "mixer.fwd", "mixer.browse_2"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key, larger black round key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "as drawn (1.5) plus the 0.5 that the square keys show on the photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "flange_dia": {"v": 10.02, "c": "drw", "src": "M26f", "tol": 0.15, "how": "step 0.74 below the top"}
+   },
+   "profile": {
+    "what": "round key; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [{"rz": [[5.01, -1.5], [5.01, 0.7], [4.76, 0.76], [4.76, 1.1], [4.5, 1.4], [3.9, 1.5], [0, 1.52]], "at": [0, 0, 0.5]}]
+   },
+   "look": {"type": "button", "style": "rubber round", "hole_dia": 11.2},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin",
+   "detail": ["Plain black, no light."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: opening and key", "pdf_page": 23},
+    {
+     "source": "BKNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_8_Navigation-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Low round key with a soft top edge in a round opening."],
+   "used_for": ["mixer.load_1", "mixer.load_2"]
+  },
+  {
+   "id": "key_lock",
+   "name": "KEY LOCK key with a note",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "as drawn (1.5) plus the 0.5 that the square keys show on the photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_dia": {"v": 6.53, "c": "drw", "src": "M23", "tol": 0.1, "how": "black disc"},
+    "note_h": {"v": 3.75, "c": "drw", "src": "M23", "tol": 0.2, "how": "note sign"}
+   },
+   "profile": {
+    "what": "round key; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[4.0, -1.5], [4.0, 1.0], [3.62, 1.5], [0, 1.5]], "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"rz": [[3.27, 1.48], [3.27, 1.53], [0, 1.53]], "colour": "#101011", "at": [0, 0, 0.5]},
+     {
+      "xy": [
+       [-0.52, 0.98], [-0.98, 0.62], [-1.32, 0.75], [-1.42, 1.15], [-1.12, 1.52], [-0.6, 1.5], [-0.24, 1.1], [-0.02, -1.35], [0.75, -1.05], [1.12, -0.45], [1.02, 0.3],
+       [1.38, -0.4], [1.12, -1.35], [0.25, -1.95], [-0.18, -2.05]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 2.03],
+      "colour": "#c9b2ac"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 8.7, "light": "#ff7a5a"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black disc with a note",
+   "finish": "satin",
+   "detail": ["Lit it shows a warm red ring and note."],
+   "light": {"colour": "#ff7a5a", "where": "ring round the dark top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan with the note", "pdf_page": 23},
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "close up, lit",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BRIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_15_Seite_rechts-1383x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Low round key with a soft top edge in a round opening."],
+   "used_for": ["deck_left.key_lock", "deck_right.key_lock"]
+  },
+  {
+   "id": "key_vinyl",
+   "name": "VINYL MODE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.06, "c": "drw", "src": "M23", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "as drawn (1.5) plus the 0.5 that the square keys show on the photo"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.7, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"},
+    "print_dia": {"v": 5.65, "c": "drw", "src": "M23", "tol": 0.1, "how": "black disc"}
+   },
+   "profile": {
+    "what": "round key; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[3.53, -1.5], [3.53, 1.0], [3.2, 1.5], [0, 1.5]], "colour": "#b4b7bd", "at": [0, 0, 0.5]},
+     {"rz": [[2.82, 1.48], [2.82, 1.53], [0, 1.53]], "colour": "#101011", "at": [0, 0, 0.5]}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 8.7, "light": "#ff9a1c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "light grey edge, black disc",
+   "finish": "satin",
+   "detail": ["Lit it shows an amber ring."],
+   "light": {"colour": "#ff9a1c", "where": "ring round the dark top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan with the black disc", "pdf_page": 23},
+    {
+     "source": "BFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_11_Faders-2048x1205.jpg",
+     "shows": "unlit, close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/denon/mc2000/gallery/top-down-flat/denon-dj-mc2000-top-down-flat-xl.jpg",
+     "shows": "lit amber",
+     "found_on": "https://serato.com/dj/hardware/denon-dj-mc2000"
+    }
+   ],
+   "build": ["Low round key with a soft top edge in a round opening."],
+   "used_for": ["deck_left.vinyl", "deck_right.vinyl"]
+  },
+  {
+   "id": "led",
+   "name": "Round indicator lamp",
+   "kind": "led",
+   "count": 3,
+   "size": {"dia": {"v": 2.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"}, "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.15, "how": "about level with the plate"}},
+   "dims": {"opening_dia": {"v": 2.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "opening"}, "lens_dia": {"v": 2.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "lens"}},
+   "profile": {"kind": "revolve", "rz": [[1.0, -1.0], [1.0, 0.05], [0.7, 0.1], [0, 0.12]], "base": "top face", "c": "drw", "src": "M23", "tol": 0.2},
+   "look": {"type": "led", "color": "#ff9a1c"},
+   "material": "clear plastic",
+   "colour": "#3a3a3c, smoky when off",
+   "finish": "gloss",
+   "light": {"colour": "#ff9a1c", "where": "whole lens"},
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "three circles", "pdf_page": 23},
+    {
+     "source": "BRIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_15_Seite_rechts-1383x2048.jpg",
+     "shows": "lamp beside SAMPLE MODE",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_14_Seite_links-1365x2048.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Small lens in a 2.3 mm hole."],
+   "unknown": ["light colour: no photo shows it lit; amber is an assumption"],
+   "used_for": ["deck_left.sample_led", "deck_right.sample_led", "mixer.lock_led"]
+  },
+  {
+   "id": "jog_base",
+   "name": "Fixed ring round the jog",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 110.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "outer edge at the plate"},
+    "h": {"v": 4.8, "c": "drw", "src": "M26f", "tol": 0.2, "how": "inner edge"}
+   },
+   "dims": {
+    "opening_dia": {"v": 111.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "hole in the faceplate"},
+    "top_outer_dia": {"v": 110.3, "c": "drw", "src": "M26f", "tol": 0.15, "how": "2.48 above the faceplate"},
+    "top_inner_dia": {"v": 105.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "4.8 above the faceplate"},
+    "wall_h": {"v": 2.48, "c": "drw", "src": "M26f", "tol": 0.2, "how": "upright side"},
+    "slope_h": {"v": 2.3, "c": "drw", "src": "M26f", "tol": 0.15, "how": "2.48 to 4.8"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[51.9, -1.0], [55.25, -1.0], [55.25, 0.0], [55.16, 2.48], [53.65, 4.5], [53.1, 4.75], [52.5, 4.8], [51.9, 4.7], [51.9, -1.0]],
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": ["Low black collar with a sloping top; the wheel turns inside it above a dark gap.", "It belongs to the subframe and stays on the unit when the faceplate comes off."],
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side outline", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan", "pdf_page": 23},
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "collar and gap close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_6.jpg",
+     "shows": "collar with the faceplate off",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    }
+   ],
+   "build": ["Revolve the ring."],
+   "unknown": ["depth of the gap"],
+   "used_for": ["deck_left.jog_base", "deck_right.jog_base"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 103.2, "c": "drw", "src": "M26f", "tol": 0.15, "how": "lower edge"},
+    "top_dia": {"v": 89.9, "c": "drw", "src": "M26f", "tol": 0.15, "how": "flat top"},
+    "h": {"v": 14.51, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top above the faceplate"},
+    "recess_dia": {"v": 111.1, "c": "drw", "src": "M23", "tol": 0.1, "how": "hole in the faceplate"},
+    "hub_dia": {"v": 81.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "black plate"}
+   },
+   "dims": {
+    "wheel_bottom": {"v": 4.81, "c": "drw", "src": "M26f", "tol": 0.2, "how": "lower edge above the faceplate"},
+    "dimple_count": {"v": 16.0, "c": "drw", "src": "M23", "tol": 0, "how": "eight pairs"},
+    "dimple_first_deg": {"v": 25.0, "c": "drw", "src": "M23", "tol": 0.3, "how": "from +x toward the player; then 35, 70, 80 and so on"},
+    "dimple_pair_deg": {"v": 10.0, "c": "drw", "src": "M23", "tol": 0.3, "how": "between the two of a pair"},
+    "dimple_pitch_deg": {"v": 45.0, "c": "drw", "src": "M23", "tol": 0.3, "how": "pair to pair"},
+    "dimple_radius": {"v": 48.76, "c": "drw", "src": "M23", "tol": 0.1, "how": "centre"},
+    "dimple_dia": {"v": 3.6, "c": "drw", "src": "M23", "tol": 0.3, "how": "4.0 degrees wide, 1.9 mm in plan on the slope"},
+    "dimple_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "shade in the close-up"},
+    "dimple_centre_z": {"v": 9.47, "c": "drw", "src": "M26f", "tol": 0.2, "how": "above the faceplate"},
+    "flame_count": {"v": 8.0, "c": "drw", "src": "M23", "tol": 0, "how": "counted"},
+    "flame_pitch_deg": {"v": 45.0, "c": "drw", "src": "M23", "tol": 0.3, "how": "pitch"},
+    "flame_groove_w": {"v": 0.5, "c": "est", "src": null, "tol": 0.25, "how": "fine crease in the close-up"},
+    "flame_groove_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "fine crease in the close-up"},
+    "flame_outline_deg_r": [
+     [23.3, 46.7], [35.5, 47.1], [45.0, 47.9], [46.4, 48.3], [47.2, 48.8], [46.7, 49.2], [45.0, 49.8], [41.9, 50.4], [45.0, 50.35], [49.0, 50.1], [53.3, 49.75], [57.8, 49.0],
+     [59.3, 48.4], [59.4, 48.0], [57.1, 47.2], [51.0, 46.6], [45.2, 46.3]
+    ]
+   },
+   "profile": {
+    "what": "turned wheel with 16 round dimples and 8 flame-shaped creases; heights above the faceplate",
+    "base": "top face",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [
+       [0, 4.81], [51.6, 4.81], [51.6, 5.09], [51.44, 5.33], [50.78, 6.35], [50.4, 6.8], [49.75, 7.9], [47.95, 10.7], [46.2, 12.8], [45.8, 14.05], [45.33, 14.4],
+       [44.95, 14.51], [42.9, 14.51], [42.75, 14.1], [0, 14.1]
+      ],
+      "at": [0, 0, 0.0]
+     },
+     {"ball": 4.24, "at": [45.045, 21.005, 7.956], "cut": true},
+     {"ball": 4.24, "at": [40.713, 28.508, 7.956], "cut": true},
+     {"ball": 4.24, "at": [16.999, 46.705, 7.956], "cut": true},
+     {"ball": 4.24, "at": [8.631, 48.947, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-21.005, 45.045, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-28.508, 40.713, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-46.705, 16.999, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-48.947, 8.631, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-45.045, -21.005, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-40.713, -28.508, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-16.999, -46.705, 7.956], "cut": true},
+     {"ball": 4.24, "at": [-8.631, -48.947, 7.956], "cut": true},
+     {"ball": 4.24, "at": [21.005, -45.045, 7.956], "cut": true},
+     {"ball": 4.24, "at": [28.508, -40.713, 7.956], "cut": true},
+     {"ball": 4.24, "at": [46.705, -16.999, 7.956], "cut": true},
+     {"ball": 4.24, "at": [48.947, -8.631, 7.956], "cut": true},
+     {
+      "path": [
+       [42.891, 18.472, 12.2], [38.345, 27.351, 11.72], [33.87, 33.87, 10.76], [33.309, 34.978, 10.156], [33.157, 35.806, 9.378], [33.742, 35.806, 8.756],
+       [35.214, 35.214, 7.815], [37.513, 33.659, 6.8], [35.603, 35.603, 6.885], [32.869, 37.811, 7.308], [29.732, 39.888, 7.9], [26.111, 41.463, 9.067],
+       [24.71, 41.617, 10.0], [24.434, 41.316, 10.622], [25.638, 39.63, 11.6], [29.326, 36.215, 12.32], [32.625, 32.853, 12.68], [42.891, 18.472, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [17.267, 43.39, 12.2], [7.774, 46.454, 11.72], [0.0, 47.9, 10.76], [-1.18, 48.286, 10.156], [-1.873, 48.764, 9.378], [-1.46, 49.178, 8.756], [0.0, 49.8, 7.815],
+       [2.726, 50.326, 6.8], [0.0, 50.35, 6.885], [-3.495, 49.978, 7.308], [-7.182, 49.229, 7.9], [-10.856, 47.782, 9.067], [-11.955, 46.9, 10.0], [-11.937, 46.492, 10.622],
+       [-9.894, 46.151, 11.6], [-4.871, 46.345, 12.32], [-0.162, 46.3, 12.68], [17.267, 43.39, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [-18.472, 42.891, 12.2], [-27.351, 38.345, 11.72], [-33.87, 33.87, 10.76], [-34.978, 33.309, 10.156], [-35.806, 33.157, 9.378], [-35.806, 33.742, 8.756],
+       [-35.214, 35.214, 7.815], [-33.659, 37.513, 6.8], [-35.603, 35.603, 6.885], [-37.811, 32.869, 7.308], [-39.888, 29.732, 7.9], [-41.463, 26.111, 9.067],
+       [-41.617, 24.71, 10.0], [-41.316, 24.434, 10.622], [-39.63, 25.638, 11.6], [-36.215, 29.326, 12.32], [-32.853, 32.625, 12.68], [-18.472, 42.891, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [-43.39, 17.267, 12.2], [-46.454, 7.774, 11.72], [-47.9, 0.0, 10.76], [-48.286, -1.18, 10.156], [-48.764, -1.873, 9.378], [-49.178, -1.46, 8.756], [-49.8, 0.0, 7.815],
+       [-50.326, 2.726, 6.8], [-50.35, 0.0, 6.885], [-49.978, -3.495, 7.308], [-49.229, -7.182, 7.9], [-47.782, -10.856, 9.067], [-46.9, -11.955, 10.0],
+       [-46.492, -11.937, 10.622], [-46.151, -9.894, 11.6], [-46.345, -4.871, 12.32], [-46.3, -0.162, 12.68], [-43.39, 17.267, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [-42.891, -18.472, 12.2], [-38.345, -27.351, 11.72], [-33.87, -33.87, 10.76], [-33.309, -34.978, 10.156], [-33.157, -35.806, 9.378], [-33.742, -35.806, 8.756],
+       [-35.214, -35.214, 7.815], [-37.513, -33.659, 6.8], [-35.603, -35.603, 6.885], [-32.869, -37.811, 7.308], [-29.732, -39.888, 7.9], [-26.111, -41.463, 9.067],
+       [-24.71, -41.617, 10.0], [-24.434, -41.316, 10.622], [-25.638, -39.63, 11.6], [-29.326, -36.215, 12.32], [-32.625, -32.853, 12.68], [-42.891, -18.472, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [-17.267, -43.39, 12.2], [-7.774, -46.454, 11.72], [-0.0, -47.9, 10.76], [1.18, -48.286, 10.156], [1.873, -48.764, 9.378], [1.46, -49.178, 8.756],
+       [-0.0, -49.8, 7.815], [-2.726, -50.326, 6.8], [-0.0, -50.35, 6.885], [3.495, -49.978, 7.308], [7.182, -49.229, 7.9], [10.856, -47.782, 9.067], [11.955, -46.9, 10.0],
+       [11.937, -46.492, 10.622], [9.894, -46.151, 11.6], [4.871, -46.345, 12.32], [0.162, -46.3, 12.68], [-17.267, -43.39, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [18.472, -42.891, 12.2], [27.351, -38.345, 11.72], [33.87, -33.87, 10.76], [34.978, -33.309, 10.156], [35.806, -33.157, 9.378], [35.806, -33.742, 8.756],
+       [35.214, -35.214, 7.815], [33.659, -37.513, 6.8], [35.603, -35.603, 6.885], [37.811, -32.869, 7.308], [39.888, -29.732, 7.9], [41.463, -26.111, 9.067],
+       [41.617, -24.71, 10.0], [41.316, -24.434, 10.622], [39.63, -25.638, 11.6], [36.215, -29.326, 12.32], [32.853, -32.625, 12.68], [18.472, -42.891, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     },
+     {
+      "path": [
+       [43.39, -17.267, 12.2], [46.454, -7.774, 11.72], [47.9, -0.0, 10.76], [48.286, 1.18, 10.156], [48.764, 1.873, 9.378], [49.178, 1.46, 8.756], [49.8, -0.0, 7.815],
+       [50.326, -2.726, 6.8], [50.35, -0.0, 6.885], [49.978, 3.495, 7.308], [49.229, 7.182, 7.9], [47.782, 10.856, 9.067], [46.9, 11.955, 10.0], [46.492, 11.937, 10.622],
+       [46.151, 9.894, 11.6], [46.345, 4.871, 12.32], [46.3, 0.162, 12.68], [43.39, -17.267, 12.2]
+      ],
+      "dia": 0.6,
+      "cut": true,
+      "at": [0, 0, 0.0]
+     }
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "jog_compact", "top_finish": "matte", "top_color": "#1a1a1b", "rim_color": "#1d1d1e", "hub_color": "#161617"},
+   "material": "plastic",
+   "colour": "#1d1d1e",
+   "finish": "satin black, fine grain",
+   "detail": ["Sloping side with pairs of round dimples and a curved flame line between the pairs.", "The top edge is a narrow satin ring 1.3 mm wide round the silver ring."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch_press_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "touch top"}},
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "side outline and dimples", "pdf_page": 26},
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan with dimples and flame lines",
+     "pdf_page": 23
+    },
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "side close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "whole wheel",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "ENDR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/73ef45d8-bb0d-4f9c-958a-da7e79f49c7a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "wheel from the end",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    }
+   ],
+   "build": [
+    "Revolve the profile.",
+    "Cut 16 round dimples on the slope.",
+    "Cut eight flame lines as fine creases (points are degrees from +x toward the player and radius).",
+    "Let the plate into the top."
+   ],
+   "unknown": ["depth of dimples and creases"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog top: silver ring with a black disc",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 85.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "outer edge of the silver ring"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "thin plate let into the top"}
+   },
+   "dims": {
+    "silver_ring_inner_dia": {"v": 81.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "edge of the black disc"},
+    "ring_groove_dias": [
+     {"v": 84.24, "c": "drw", "src": "M23", "tol": 0.1, "how": "fine line"},
+     {"v": 83.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "fine line"},
+     {"v": 82.37, "c": "drw", "src": "M23", "tol": 0.1, "how": "fine line"}
+    ]
+   },
+   "profile": {
+    "what": "flat disc; heights from its underside",
+    "c": "drw",
+    "src": "M23",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[42.75, 0], [42.75, 0.36], [42.6, 0.4], [40.5, 0.4], [40.5, 0], [42.75, 0]], "colour": "#c9cacb", "metal": true},
+     {"rz": [[0, 0], [40.5, 0], [40.5, 0.38], [0, 0.38]], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "aluminium ring, printed or coated black disc (est)",
+   "colour": "#1a1a1b disc, #c9cacb ring",
+   "finish": "disc: matt black with a very fine grain; ring: bright, turned, with fine circular lines",
+   "references": [
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "circles", "pdf_page": 23},
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "ring and disc close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "BRIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_15_Seite_rechts-1383x2048.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Black disc 81 mm wide with a fine grain.", "Bright ring 2.25 mm wide with three fine circular lines."],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "F678.w"},
+     "d": {"v": 12.47, "c": "drw", "src": "M23", "tol": 0.1, "how": "F678.h"},
+     "h": {"v": 13.5, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top above the faceplate"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.91, "c": "drw", "src": "M26f", "tol": 0.2, "how": "lower edge"},
+    "top_w": {"v": 14.65, "c": "drw", "src": "M26f", "tol": 0.15, "how": "just below the top corner"},
+    "top_corner_r": {"v": 0.5, "c": "drw", "src": "M26f", "tol": 0.15, "how": "upper corner"},
+    "top_d": {"v": 7.6, "c": "drw", "src": "M23", "tol": 0.8, "how": "between the two step lines of the plan less the lean"},
+    "foot_step_z": [
+     {"v": 1.76, "c": "drw", "src": "M26f", "tol": 0.2, "how": "line on the side"},
+     {"v": 2.69, "c": "drw", "src": "M26f", "tol": 0.2, "how": "line on the side"},
+     {"v": 6.0, "c": "drw", "src": "M26f", "tol": 0.2, "how": "line on the side"}
+    ],
+    "line_w": {"v": 0.9, "c": "drw", "src": "M23", "tol": 0.1, "how": "white line"},
+    "plan_line_1": {"v": 0.86, "c": "drw", "src": "M23", "tol": 0.1, "how": "line from the rear edge"},
+    "plan_line_2": {"v": 11.62, "c": "drw", "src": "M23", "tol": 0.1, "how": "line from the rear edge"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-7.75, 0.91], [-7.33, 13.02], [-6.85, 13.5], [6.85, 13.5], [7.33, 13.02], [7.75, 0.91]],
+    "narrow": [[-6.23, 0.91], [-6.23, 1.76], [-5.4, 2.69], [-4.6, 6.0], [-4.1, 12.9], [-3.5, 13.5], [3.5, 13.5], [4.1, 12.9], [4.6, 6.0], [5.4, 2.69], [6.23, 1.76], [6.23, 0.91]],
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.4
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line across the top and down both ends",
+   "detail": ["Broad cap with a foot that flares out to the front and the rear.", "White line runs left to right over the top and down both short ends."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.0, "c": "drw", "src": "QSG", "tol": 1, "how": "first to last scale line 60.0; a test gives a 60 mm slider"}},
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "front elevation", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan", "pdf_page": 23},
+    {
+     "source": "BKEY",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_21_Keylock-2048x1205.jpg",
+     "shows": "cap close up: line, flare and end",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "B3Q",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_DJ-MC2000_4.jpg",
+     "shows": "side of the cap",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "ENDR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/73ef45d8-bb0d-4f9c-958a-da7e79f49c7a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "cap from the end",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473984243-denon-dj-mc2000-dj-controller"
+    }
+   ],
+   "build": ["Body that both outlines share.", "White inlay 0.9 mm wide."],
+   "unknown": ["exact side outline: only photos show it (est from BKEY)", "fork that holds the lever"],
+   "used_for": ["deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.33, "c": "drw", "src": "M23", "tol": 0.1, "how": "F681.w"},
+     "d": {"v": 11.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "F681.h"},
+     "h": {"v": 14.91, "c": "drw", "src": "M26f", "tol": 0.2, "how": "top above the faceplate"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 0.91, "c": "drw", "src": "M26f", "tol": 0.2, "how": "lower edge"},
+    "top_w": {"v": 18.04, "c": "drw", "src": "M26f", "tol": 0.15, "how": "long side at the top"},
+    "top_d": {"v": 5.3, "c": "drw", "src": "M26f", "tol": 0.15, "how": "short side at the top"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "two lines, 1.0 apart"},
+    "side_break_z": {"v": 13.56, "c": "drw", "src": "M26f", "tol": 0.2, "how": "short side breaks to the top"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-10.17, 0.91], [-9.2, 13.9], [-8.6, 14.6], [-8.2, 14.91], [8.2, 14.91], [8.6, 14.6], [9.2, 13.9], [10.17, 0.91]],
+    "narrow": [[-5.5, 0.91], [-4.14, 13.56], [-3.4, 14.5], [-2.65, 14.91], [2.65, 14.91], [3.4, 14.5], [4.14, 13.56], [5.5, 0.91]],
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.2
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line over the top and down both ends",
+   "detail": ["Wedge with a flat top; the white line is a thin inlay that runs over the top and down both short ends."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.0, "c": "pub", "src": "M27", "how": "channel fader and crossfader 45 mm"}},
+   "references": [
+    {
+     "source": "M26f",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "both elevations: channel cap and crossfader cap",
+     "pdf_page": 26
+    },
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan", "pdf_page": 23},
+    {
+     "source": "BFAD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_11_Faders-2048x1205.jpg",
+     "shows": "three caps close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "RULER",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_10.jpg",
+     "shows": "crossfader cap beside a steel ruler",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "CARRIER",
+     "url": "https://djworx.com/wp-content/uploads/2014/05/mini-innofader-denon-mc2000_3.jpg",
+     "shows": "the fader under it",
+     "found_on": "https://djworx.com/test-mini-innofader-denon-mc2000/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/381046/112251/yhst-15436568105612_2267_947613__33163.1544686781.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941674004630P: the slide pot under the channel fader cap: lever and slot"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/381047/112252/yhst-15436568105612_2267_534404__21906.1544686781.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941674005060P: the slide pot under the crossfader cap"
+    }
+   ],
+   "build": ["Body that both outlines share.", "White inlay 1.0 mm wide."],
+   "unknown": ["fork that holds the lever"],
+   "maker_part_no": "941674004630P, 941674005060P",
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.9, "c": "drw", "src": "M26r", "tol": 0.15, "how": "flange"},
+    "protrude": {"v": 3.55, "c": "drw", "src": "M23", "tol": 0.1, "how": "end of the barrel behind the rear edge"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "M26r", "tol": 0.15, "how": "barrel"},
+    "barrel_end_dia": {"v": 6.3, "c": "drw", "src": "M26r", "tol": 0.15, "how": "chamfered end"},
+    "pin_hole_dia": {"v": 3.5, "c": "drw", "src": "M26r", "tol": 0.15, "how": "hole"},
+    "pitch": {"v": 14.0, "c": "drw", "src": "M26r", "tol": 0.15, "how": "R to L"},
+    "barrel_straight": {"v": 2.55, "c": "drw", "src": "M23", "tol": 0.1, "how": "before the chamfer"}
+   },
+   "profile": {
+    "what": "barrel with a chamfered end; heights out of the wall, counted from the rear or front edge of the frame",
+    "c": "drw",
+    "src": "M26r",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[5.45, -2.1], [5.45, -1.5], [4.6, -1.1], [4.15, -1.1], [4.15, 2.55], [3.15, 3.55], [1.75, 3.5], [1.75, -1.0], [0, -1.0]], "metal": true, "colour": "#c8c8c6"},
+     {"rz": [[1.75, 0.2], [2.95, 3.6], [1.9, 3.65], [1.75, 0.2]], "colour": "#d8d8d4"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "nickel; insert red on R, white on L",
+   "finish": "bright nickel",
+   "detail": [
+    "Barrel and flange are bright nickel; only the ring inside the barrel is red (R) or white (L).",
+    "The flange has one narrow slot at its upper side, about 45 degrees toward the screw between the pair (BREAR photo)."
+   ],
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "four circles", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: stands 3.55 mm out", "pdf_page": 23},
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "red and white inserts",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_3_Backpanel-2048x1205.jpg",
+     "shows": "sockets at an angle",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/380983/112218/2p-rca-jack-rj-1078b-10-0320a-denon-mc2000-2__40167.1544686765.jpg",
+     "found_on": "https://instrumentalparts.com/denon-audio-and-dj-parts/denon-dn-mc2000-spare-parts-mc2000/",
+     "shows": "spare part 941643102290P: double RCA jack RJ-1078B"
+    }
+   ],
+   "build": ["Flange, barrel, coloured insert, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "maker_part_no": "941643102290P",
+   "used_for": ["rear.master_r", "rear.master_l", "rear.aux_r", "rear.aux_l"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.3, "c": "drw", "src": "M26r", "tol": 0.3, "how": "cut-out in the panel"},
+    "hgt": {"v": 11.6, "c": "drw", "src": "M26r", "tol": 0.3, "how": "cut-out in the panel"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "the socket sits just inside the wall"}
+   },
+   "dims": {
+    "shell_w": {"v": 12.0, "c": "est", "src": null, "tol": 0.2, "how": "standard part"},
+    "shell_h": {"v": 10.9, "c": "est", "src": null, "tol": 0.2, "how": "standard part"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, light insert",
+   "colour": "#d9d9d4",
+   "finish": "plated",
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "cut-out and socket", "pdf_page": 26},
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_3_Backpanel-2048x1205.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Use the shared USB-B socket in a rectangular cut-out."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "mic_jack",
+   "name": "6.35 mm MIC jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "M26r", "tol": 0.15, "how": "washer"},
+    "protrude": {
+     "v": 6.3,
+     "c": "photo",
+     "src": "BREAR",
+     "tol": 0.5,
+     "how": "end of the bush outside the frame edge, read in the solved photo: 6.5 and 6.4 at the front, 6.0 at the rear; the plan drawing shows 4.6"
+    }
+   },
+   "dims": {
+    "nut_af": {"v": 14.0, "c": "drw", "src": "M26r", "tol": 0.4, "how": "hexagon nut across the flats"},
+    "collar_dia": {"v": 12.0, "c": "drw", "src": "M26r", "tol": 0.1, "how": "black collar next to the nut"},
+    "bush_dia": {"v": 10.4, "c": "drw", "src": "M26r", "tol": 0.1, "how": "bush in front of the collar"},
+    "bush_end_dia": {"v": 9.0, "c": "drw", "src": "M26r", "tol": 0.1, "how": "end of the bush"},
+    "hole_dia": {"v": 7.4, "c": "drw", "src": "M26r", "tol": 0.2, "how": "hole"},
+    "bush_bevel": {"v": 0.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "bevel at the end"},
+    "collar_end": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "top of the collar outside the frame edge, from the HERO photo"},
+    "washer_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.3, "how": "usual washer"},
+    "nut_h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "visible side of the nut on the HERO photo"},
+    "wall_behind_frame_edge": {
+     "v": 2.1,
+     "c": "photo",
+     "src": "BREAR+BFRONT",
+     "tol": 0.6,
+     "how": "rear wall 2.2 mm behind the frame edge, front wall about 1.6 (washer face 0.6): both fitted together with the camera"
+    }
+   },
+   "profile": {
+    "what": "washer, hexagon nut and bush; heights out of the wall, counted from the rear or front edge of the frame",
+    "c": "drw",
+    "src": "M26r",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[4.0, -2.1], [9.0, -2.1], [9.0, -1.4], [8.8, -1.2], [4.0, -1.2]], "metal": true, "colour": "#c4c5c4"},
+     {
+      "xy": [[8.05, 0.0], [4.025, 6.972], [-4.025, 6.972], [-8.05, 0.0], [-4.025, -6.972], [4.025, -6.972]],
+      "h": 2.0,
+      "at": [0, 0, -1.2],
+      "metal": true,
+      "colour": "#cfd0cf"
+     },
+     {"rz": [[3.3, -1.0], [6.0, -1.0], [6.0, 2.3], [5.7, 2.5], [5.2, 2.7], [5.2, 6.0], [4.5, 6.3], [3.3, 6.3], [3.3, -1.0]], "colour": "#0f0f10"},
+     {"rz": [[3.3, 3.0], [4.45, 3.0], [4.45, 6.35], [3.7, 6.35], [3.3, 6.0], [3.3, 3.0]], "metal": true, "colour": "#d5d6d5"},
+     {"cyl": [6.6, 0.5], "at": [0, 0, -1.0], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex"},
+   "material": "nickel washer and nut, black bush with a bright inner ring",
+   "colour": "#c4c5c4 metal, #0f0f10 bush",
+   "finish": "bright nickel",
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "five circles and the nut", "pdf_page": 26},
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: 4.6 mm outside the frame; the photos show more",
+     "pdf_page": 23
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_3_Backpanel-2048x1205.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Washer, hexagon nut, black threaded bush, bright inner ring, dark hole."],
+   "unknown": ["turn of the nut: it differs from unit to unit"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "6.35 mm PHONES jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "M26f", "tol": 0.15, "how": "washer"},
+    "protrude": {
+     "v": 6.3,
+     "c": "photo",
+     "src": "HERO",
+     "tol": 0.5,
+     "how": "end of the bush outside the frame edge, read in the solved photo: 6.5 and 6.4 at the front, 6.0 at the rear; the plan drawing shows 4.6"
+    }
+   },
+   "dims": {
+    "nut_af": {"v": 14.0, "c": "drw", "src": "M26f", "tol": 0.4, "how": "hexagon nut across the flats"},
+    "collar_dia": {"v": 12.0, "c": "drw", "src": "M26f", "tol": 0.1, "how": "black collar next to the nut"},
+    "bush_dia": {"v": 10.4, "c": "drw", "src": "M26f", "tol": 0.1, "how": "bush in front of the collar"},
+    "bush_end_dia": {"v": 9.0, "c": "drw", "src": "M26f", "tol": 0.1, "how": "end of the bush"},
+    "hole_dia": {"v": 7.4, "c": "drw", "src": "M26f", "tol": 0.2, "how": "hole"},
+    "bush_bevel": {"v": 0.3, "c": "drw", "src": "M23", "tol": 0.1, "how": "bevel at the end"},
+    "collar_end": {"v": 2.9, "c": "est", "src": null, "tol": 0.7, "how": "top of the collar outside the frame edge, from the HERO photo"},
+    "washer_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.3, "how": "usual washer"},
+    "nut_h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "visible side of the nut on the HERO photo"},
+    "wall_behind_frame_edge": {
+     "v": 2.1,
+     "c": "photo",
+     "src": "BREAR+BFRONT",
+     "tol": 0.6,
+     "how": "rear wall 2.2 mm behind the frame edge, front wall about 1.6 (washer face 0.6): both fitted together with the camera"
+    }
+   },
+   "profile": {
+    "what": "washer, hexagon nut and bush; heights out of the wall, counted from the rear or front edge of the frame",
+    "c": "drw",
+    "src": "M26f",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[4.0, -1.7], [9.0, -1.7], [9.0, -1.0], [8.8, -0.8], [4.0, -0.8]], "metal": true, "colour": "#c4c5c4"},
+     {
+      "xy": [[8.05, 0.0], [4.025, 6.972], [-4.025, 6.972], [-8.05, 0.0], [-4.025, -6.972], [4.025, -6.972]],
+      "h": 2.0,
+      "at": [0, 0, -0.8],
+      "metal": true,
+      "colour": "#cfd0cf"
+     },
+     {"rz": [[3.3, -1.0], [6.0, -1.0], [6.0, 2.7], [5.7, 2.9], [5.2, 3.1], [5.2, 6.0], [4.5, 6.3], [3.3, 6.3], [3.3, -1.0]], "colour": "#0f0f10"},
+     {"rz": [[3.3, 3.0], [4.45, 3.0], [4.45, 6.35], [3.7, 6.35], [3.3, 6.0], [3.3, 3.0]], "metal": true, "colour": "#d5d6d5"},
+     {"cyl": [6.6, 0.5], "at": [0, 0, -1.0], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex"},
+   "material": "nickel washer and nut, black bush with a bright inner ring",
+   "colour": "#c4c5c4 metal, #0f0f10 bush",
+   "finish": "bright nickel",
+   "references": [
+    {"source": "M26f", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "circles and the nut", "pdf_page": 26},
+    {
+     "source": "M23",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "plan: 4.6 mm outside the frame; the photos show more",
+     "pdf_page": 23
+    },
+    {
+     "source": "FRONT",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183058.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BJOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_9_Jogwheel-2048x1205.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Washer, hexagon nut, black threaded bush, bright inner ring, dark hole."],
+   "unknown": ["turn of the nut: it differs from unit to unit"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "rear_knob",
+   "name": "AUX LEVEL and MIC LEVEL knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.4, "c": "drw", "src": "M26r", "tol": 0.15, "how": "knob"},
+    "protrude": {"v": 10.55, "c": "drw", "src": "M23", "tol": 0.1, "how": "end behind the rear edge"}
+   },
+   "dims": {
+    "end_dia": {"v": 7.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "flat end"},
+    "end_edge_r": {"v": 1.0, "c": "drw", "src": "M23", "tol": 0.1, "how": "rounded edge"},
+    "body_end_dia": {"v": 9.5, "c": "drw", "src": "M23", "tol": 0.1, "how": "before the rounded edge"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "M23", "tol": 0.1, "how": "white line"},
+    "pointer_len": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "white line on the end face"}
+   },
+   "profile": {
+    "what": "knob with a rounded end and a white line; heights out of the wall, counted from the rear or front edge of the frame",
+    "c": "drw",
+    "src": "M23",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.0, 4.0], "at": [0, 0, -2.1], "colour": "#2a2a2b"},
+     {"rz": [[5.2, 0.0], [4.75, 9.55], [4.45, 10.25], [3.75, 10.55], [0, 10.55]]},
+     {"box": [1.2, 3.6, 0.1], "at": [0, -2.6, 10.52], "colour": "#f2f2f0"},
+     {"pts": [[-0.6, 9.0], [0.6, 9.0], [0.6, 10.4], [-0.6, 10.4]], "d": 0.5, "at": [0, -4.45, 0], "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer smooth", "body_color": "#151516", "cap_color": "#151516"},
+   "material": "plastic",
+   "colour": "#151516, line #f2f2f0",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 270.0, "c": "drw", "src": "M26r", "tol": 10, "how": "end dots"}},
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "circle and dots", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: stands 10.55 mm out", "pdf_page": 23},
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/11/DENON_MC2000_3_Backpanel-2048x1205.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.bonedo.de/artikel/denon-dj-mc2000-test/"
+    }
+   ],
+   "build": ["Slightly tapered round knob with a rounded end.", "White line from the middle to the edge."],
+   "unknown": ["fine ribs along its side: the plan shows close lines, no photo shows them clearly"],
+   "used_for": ["rear.aux_level", "rear.mic_level"]
+  },
+  {
+   "id": "trim_knob",
+   "name": "AUX MONITOR LEVEL knob, small",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "M26r", "tol": 0.15, "how": "knob"},
+    "protrude": {"v": 3.35, "c": "drw", "src": "M23", "tol": 0.1, "how": "end behind the rear edge"}
+   },
+   "dims": {
+    "end_dia": {"v": 6.2, "c": "drw", "src": "M26r", "tol": 0.15, "how": "end face"},
+    "slot_w": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "dark line across the end on the photo"}
+   },
+   "profile": {
+    "what": "low black button; heights out of the wall, counted from the rear or front edge of the frame",
+    "c": "drw",
+    "src": "M23",
+    "tol": 0.2,
+    "solids": [{"rz": [[3.5, -2.1], [3.4, 2.4], [2.9, 2.95], [2.5, 3.35], [0, 3.35]]}]
+   },
+   "look": {"type": "knob", "style": "smooth no_pointer", "body_color": "#121213", "cap_color": "#121213"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 240.0, "c": "drw", "src": "M26r", "tol": 10, "how": "end dots"}},
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "two circles and dots", "pdf_page": 26},
+    {"source": "M23", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "plan: stands 3.35 mm out", "pdf_page": 23},
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    }
+   ],
+   "build": ["Low round button with a bevelled end."],
+   "unknown": ["pointer: none is seen"],
+   "used_for": ["rear.aux_monitor"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 3.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "slot"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the panel",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "M26r",
+     "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf",
+     "shows": "slot below two small circles",
+     "pdf_page": 26
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    }
+   ],
+   "build": ["Rounded slot cut into the wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "rivet",
+   "name": "Small rivet above the security slot",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 3.0, "c": "drw", "src": "M26r", "tol": 0.15, "how": "circle"}, "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "round shade on the photo"}},
+   "profile": {"kind": "revolve", "rz": [[1.5, 0], [1.35, 0.4], [0.8, 0.75], [0, 0.8]], "base": "rear wall", "c": "drw", "src": "M26r", "tol": 0.2},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black",
+   "references": [
+    {"source": "M26r", "url": "https://cdn.inmusicbrands.com/denondj/legacy/mc2000/MC2000EM_ENG_CD-ROM_IM_v00.pdf", "shows": "two circles 12.5 mm apart", "pdf_page": 26},
+    {
+     "source": "REAR",
+     "url": "https://images.expertreviews.co.uk/wp-content/uploads/images/dir_366/er_photo_183061.jpg",
+     "shows": "two round heads",
+     "found_on": "https://www.expertreviews.co.uk/denon/52373/denon-mc-2000-review"
+    }
+   ],
+   "build": ["Low round head."],
+   "unknown": ["whether it is a rivet head or the end of a stud"],
+   "used_for": ["rivet_l", "rivet_r"]
+  }
+ ]
+}

@@ -1985,7 +1985,7 @@ for ch, x, fx, fy in (("a", 179.25, (169.67, 188.95), 215.1), ("b", 258.62, (249
         f"Level, channel {CHN}",
         label=CHN,
         leds=dict(
-            columns=[mx], count=5, pitch=7.04, y0=189.39, w=1.33, d=5.02, colors=["#ff8a2a"] + ["#2fb4f0"] * 4, shape="rect"
+            columns=[mx], count=5, pitch=7.04, y0=191.9, w=1.33, d=5.02, colors=["#ff8a2a"] + ["#2fb4f0"] * 4, shape="rect"
         ),
     )
 P.put(

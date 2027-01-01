@@ -1,0 +1,3201 @@
+{
+ "schema": "parts/2.0",
+ "id": "vestax-vci-400",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case, metal chassis",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 454.0, "c": "photo", "src": "FRONT+REAR", "tol": 1.5, "how": "just under the faceplate; the guards hide its corners"},
+    "d": {"v": 306.7, "c": "photo", "src": "REAR+FRONT", "tol": 1.0, "how": "rear steel panel to the upper edge of the front wall"},
+    "h": {"v": 37.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.8, "how": "desk to the lower face of the faceplate"}
+   },
+   "dims": {
+    "front_wall_behind_plate_edge": {"v": 4.9, "c": "photo", "src": "FRONT+LEFT+USEDFRONT", "tol": 0.6, "how": "front wall, from two pictures of the same knob holes"},
+    "rear_wall_behind_plate_edge": {"v": 2.8, "c": "photo", "src": "REAR+REARSTR", "tol": 1.4, "how": "rear steel panel"},
+    "end_wall_behind_plate_edge": {"v": 4.5, "c": "est", "src": null, "tol": 2.0, "how": "taken as at the front; the only end pictures look along the wall"},
+    "front_wall_z0": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "lower edge of the upright front wall"},
+    "front_wall_z1": {"v": 31.7, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "a bright slanted band runs above it, up to the faceplate"},
+    "underside_front_z": {"v": 5.7, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "underside in front of the step"},
+    "underside_rear_z": {"v": 1.9, "c": "photo", "src": "REAR+REARSTR", "tol": 0.8, "how": "lower edge of the rear frame"},
+    "step_y0": {"v": 99.7, "c": "photo", "src": "UNDER", "tol": 2.0, "how": "slanted step across the underside"},
+    "step_y1": {"v": 109.9, "c": "photo", "src": "UNDER", "tol": 2.0, "how": "slanted step across the underside"},
+    "end_recess_z0": {"v": 11.2, "c": "photo", "src": "LEFT", "tol": 1.5, "how": "long recess in each end wall"},
+    "end_recess_z1": {"v": 30.2, "c": "photo", "src": "LEFT", "tol": 1.5, "how": "long recess in each end wall"},
+    "end_recess_y0": {"v": 29.7, "c": "photo", "src": "LEFT", "tol": 3.0, "how": "rear upper corner of the recess; its rear edge is slanted"},
+    "end_recess_y1": {"v": 286.0, "c": "photo", "src": "LEFT", "tol": 3.0, "how": "front end of the recess"},
+    "field_outer_r": {"v": 52.5, "c": "photo", "src": "UNDER+UNDER2+HATCH", "tol": 1.5, "how": "pressed field under each jog wheel, outer edge"},
+    "field_inner_r": {"v": 33.8, "c": "photo", "src": "UNDER+UNDER2", "tol": 1.5, "how": "its inner edge; the round middle lies level with the underside again"},
+    "field_centres": {"v": 319.0, "c": "photo", "src": "UNDER+UNDER2+HATCH", "tol": 1.5, "how": "from one field to the other, middles at x 69.0 and 388.0, y 212.7"},
+    "field_hole_dia": {"v": 7.0, "c": "photo", "src": "UNDER+UNDER2", "tol": 1.0, "how": "four holes in each field, about 45 from its middle"},
+    "band_y0": {"v": 154.5, "c": "photo", "src": "UNDER+UNDER2", "tol": 2.0, "how": "a pressed band joins both fields"},
+    "band_y1": {"v": 172.5, "c": "photo", "src": "UNDER+UNDER2", "tol": 2.0, "how": "a pressed band joins both fields"},
+    "long_field_w": {"v": 368.0, "c": "photo", "src": "UNDER+UNDER2", "tol": 2.0, "how": "long pressed field with round ends, x 47.5 to 415.5"},
+    "long_field_d": {"v": 19.0, "c": "photo", "src": "UNDER+UNDER2", "tol": 1.5, "how": "y 122.5 to 141.5"},
+    "press_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "narrow bright and dark edges"},
+    "end_recess_depth": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "dark band under a bright slanted edge"},
+    "wall_t": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet metal of a full metal chassis"},
+    "pocket_w": {"v": 446.0, "c": "est", "src": null, "tol": 4, "how": "open inside under the faceplate"},
+    "pocket_d": {"v": 296.0, "c": "est", "src": null, "tol": 4, "how": "open inside under the faceplate"},
+    "pocket_depth": {"v": 27.0, "c": "est", "src": null, "tol": 4, "how": "room for the boards"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the desk",
+    "c": "photo",
+    "src": "FRONT+REAR+LEFT+UNDER",
+    "tol": 1.0,
+    "solids": [
+     {
+      "pts": [[-210.5, 1.9], [210.5, 1.9], [214.5, 5.7], [223.5, 11.2], [223.5, 31.7], [227.0, 37.2], [-227.0, 37.2], [-223.5, 31.7], [-223.5, 11.2], [-214.5, 5.7]],
+      "d": 400,
+      "within": {"side": [[-151.9, 1.9], [-56.5, 1.9], [-46.3, 5.7], [145.8, 5.7], [150.8, 11.2], [150.8, 31.7], [154.8, 37.2], [-151.9, 37.2]], "w": 457.0}
+     },
+     {"side": [[-126.5, 30.2], [125.8, 30.2], [127.8, 28.2], [127.8, 13.2], [129.8, 11.2], [-114.2, 11.2]], "w": 5.0, "at": [-223.5, 0, 0], "cut": true},
+     {"side": [[-126.5, 30.2], [125.8, 30.2], [127.8, 28.2], [127.8, 13.2], [129.8, 11.2], [-114.2, 11.2]], "w": 5.0, "at": [223.5, 0, 0], "cut": true},
+     {"cyl": [22.0, 20], "at": [-100.7, -134.2, 22.2], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [22.0, 20], "at": [-128.4, -134.2, 22.2], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.7, 20], "at": [22.9, -134.2, 15.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.7, 20], "at": [8.2, -134.2, 15.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.7, 20], "at": [-24.6, -134.2, 15.8], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.7, 20], "at": [-39.4, -134.2, 15.8], "axis": [0, -1, 0], "cut": true},
+     {
+      "xy": [
+       [-107.0, 56.3], [-107.29, 61.79], [-108.15, 67.22], [-109.57, 72.52], [-111.54, 77.65], [-114.03, 82.55], [-117.03, 87.16], [-120.48, 91.43], [-124.37, 95.32],
+       [-128.64, 98.77], [-133.25, 101.77], [-138.15, 104.26], [-143.28, 106.23], [-148.58, 107.65], [-154.01, 108.51], [-159.5, 108.8], [-164.99, 108.51], [-170.42, 107.65],
+       [-175.72, 106.23], [-180.85, 104.26], [-185.75, 101.77], [-190.36, 98.77], [-194.63, 95.32], [-198.52, 91.43], [-201.97, 87.16], [-204.97, 82.55], [-207.46, 77.65],
+       [-209.43, 72.52], [-210.85, 67.22], [-211.71, 61.79], [-212.0, 56.3], [-211.71, 50.81], [-210.85, 45.38], [-209.43, 40.08], [-207.46, 34.95], [-204.97, 30.05],
+       [-201.97, 25.44], [-198.52, 21.17], [-194.63, 17.28], [-190.36, 13.83], [-185.75, 10.83], [-180.85, 8.34], [-175.72, 6.37], [-170.42, 4.95], [-164.99, 4.09],
+       [-159.5, 3.8], [-154.01, 4.09], [-148.58, 4.95], [-143.28, 6.37], [-138.15, 8.34], [-133.25, 10.83], [-128.64, 13.83], [-124.37, 17.28], [-120.48, 21.17],
+       [-117.03, 25.44], [-114.03, 30.05], [-111.54, 34.95], [-109.57, 40.08], [-108.15, 45.38], [-107.29, 50.81]
+      ],
+      "holes": [
+       [
+        [-125.7, 56.3], [-125.89, 59.83], [-126.44, 63.33], [-127.35, 66.74], [-128.62, 70.05], [-130.23, 73.2], [-132.16, 76.17], [-134.38, 78.92], [-136.88, 81.42],
+        [-139.63, 83.64], [-142.6, 85.57], [-145.75, 87.18], [-149.06, 88.45], [-152.47, 89.36], [-155.97, 89.91], [-159.5, 90.1], [-163.03, 89.91], [-166.53, 89.36],
+        [-169.94, 88.45], [-173.25, 87.18], [-176.4, 85.57], [-179.37, 83.64], [-182.12, 81.42], [-184.62, 78.92], [-186.84, 76.17], [-188.77, 73.2], [-190.38, 70.05],
+        [-191.65, 66.74], [-192.56, 63.33], [-193.11, 59.83], [-193.3, 56.3], [-193.11, 52.77], [-192.56, 49.27], [-191.65, 45.86], [-190.38, 42.55], [-188.77, 39.4],
+        [-186.84, 36.43], [-184.62, 33.68], [-182.12, 31.18], [-179.37, 28.96], [-176.4, 27.03], [-173.25, 25.42], [-169.94, 24.15], [-166.53, 23.24], [-163.03, 22.69],
+        [-159.5, 22.5], [-155.97, 22.69], [-152.47, 23.24], [-149.06, 24.15], [-145.75, 25.42], [-142.6, 27.03], [-139.63, 28.96], [-136.88, 31.18], [-134.38, 33.68],
+        [-132.16, 36.43], [-130.23, 39.4], [-128.62, 42.55], [-127.35, 45.86], [-126.44, 49.27], [-125.89, 52.77]
+       ]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 4.7],
+      "cut": true
+     },
+     {
+      "xy": [
+       [212.0, 56.8], [211.71, 62.29], [210.85, 67.72], [209.43, 73.02], [207.46, 78.15], [204.97, 83.05], [201.97, 87.66], [198.52, 91.93], [194.63, 95.82], [190.36, 99.27],
+       [185.75, 102.27], [180.85, 104.76], [175.72, 106.73], [170.42, 108.15], [164.99, 109.01], [159.5, 109.3], [154.01, 109.01], [148.58, 108.15], [143.28, 106.73],
+       [138.15, 104.76], [133.25, 102.27], [128.64, 99.27], [124.37, 95.82], [120.48, 91.93], [117.03, 87.66], [114.03, 83.05], [111.54, 78.15], [109.57, 73.02],
+       [108.15, 67.72], [107.29, 62.29], [107.0, 56.8], [107.29, 51.31], [108.15, 45.88], [109.57, 40.58], [111.54, 35.45], [114.03, 30.55], [117.03, 25.94], [120.48, 21.67],
+       [124.37, 17.78], [128.64, 14.33], [133.25, 11.33], [138.15, 8.84], [143.28, 6.87], [148.58, 5.45], [154.01, 4.59], [159.5, 4.3], [164.99, 4.59], [170.42, 5.45],
+       [175.72, 6.87], [180.85, 8.84], [185.75, 11.33], [190.36, 14.33], [194.63, 17.78], [198.52, 21.67], [201.97, 25.94], [204.97, 30.55], [207.46, 35.45], [209.43, 40.58],
+       [210.85, 45.88], [211.71, 51.31]
+      ],
+      "holes": [
+       [
+        [193.3, 56.8], [193.11, 60.33], [192.56, 63.83], [191.65, 67.24], [190.38, 70.55], [188.77, 73.7], [186.84, 76.67], [184.62, 79.42], [182.12, 81.92], [179.37, 84.14],
+        [176.4, 86.07], [173.25, 87.68], [169.94, 88.95], [166.53, 89.86], [163.03, 90.41], [159.5, 90.6], [155.97, 90.41], [152.47, 89.86], [149.06, 88.95], [145.75, 87.68],
+        [142.6, 86.07], [139.63, 84.14], [136.88, 81.92], [134.38, 79.42], [132.16, 76.67], [130.23, 73.7], [128.62, 70.55], [127.35, 67.24], [126.44, 63.83],
+        [125.89, 60.33], [125.7, 56.8], [125.89, 53.27], [126.44, 49.77], [127.35, 46.36], [128.62, 43.05], [130.23, 39.9], [132.16, 36.93], [134.38, 34.18], [136.88, 31.68],
+        [139.63, 29.46], [142.6, 27.53], [145.75, 25.92], [149.06, 24.65], [152.47, 23.74], [155.97, 23.19], [159.5, 23.0], [163.03, 23.19], [166.53, 23.74], [169.94, 24.65],
+        [173.25, 25.92], [176.4, 27.53], [179.37, 29.46], [182.12, 31.68], [184.62, 34.18], [186.84, 36.93], [188.77, 39.9], [190.38, 43.05], [191.65, 46.36],
+        [192.56, 49.77], [193.11, 53.27]
+       ]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 4.7],
+      "cut": true
+     },
+     {"xy": [[-130.0, -1.7], [130.0, -1.7], [115.0, 16.3], [-115.0, 16.3]], "h": 2.0, "at": [0, 0, 4.7], "cut": true},
+     {
+      "xy": [
+       [177.5, -33.7], [179.96, -33.38], [182.25, -32.43], [184.22, -30.92], [185.73, -28.95], [186.68, -26.66], [187.0, -24.2], [186.68, -21.74], [185.73, -19.45],
+       [184.22, -17.48], [182.25, -15.97], [179.96, -15.02], [177.5, -14.7], [-171.5, -14.7], [-173.96, -15.02], [-176.25, -15.97], [-178.22, -17.48], [-179.73, -19.45],
+       [-180.68, -21.74], [-181.0, -24.2], [-180.68, -26.66], [-179.73, -28.95], [-178.22, -30.92], [-176.25, -32.43], [-173.96, -33.38], [-171.5, -33.7]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 4.7],
+      "cut": true
+     },
+     {"cyl": [7.0, 6.0], "at": [-144.0, 11.8, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [-112.0, 50.3, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [-150.0, 100.3, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [-195.8, 62.3, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [169.0, 12.3, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [116.0, 63.3, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [167.0, 103.3, 4.7], "cut": true},
+     {"cyl": [7.0, 6.0], "at": [204.3, 50.9, 4.7], "cut": true},
+     {"cyl": [5.5, 1.0], "at": [79.0, -72.2, 1.5]},
+     {"cyl": [5.5, 1.0], "at": [-80.0, -71.7, 1.5]},
+     {"cyl": [5.5, 1.0], "at": [-141.0, 129.3, 5.3]}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet metal (review: full metal chassis)",
+   "colour": "#2c2d30",
+   "finish": "black-grey, matt paint, faint grain",
+   "detail": [
+    "Front wall upright with a slanted band to the faceplate above and a slanted foot below.",
+    "Each end wall has a long shallow recess with a slanted rear end.",
+    "The rear third of the underside stands 3.8 mm lower than the rest; a slanted step leads up.",
+    "Pressed fields on the underside: a ring under each jog wheel with four round holes, a band that joins the two rings in front of the step, and a long one with round ends."
+   ],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Seitenansicht_Vestax_VCI_40021.jpg",
+     "shows": "left end wall",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_44.jpg",
+     "shows": "right end wall and front corner",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "HATCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul1_Vestax_VCI_40024.jpg",
+     "shows": "front wall and underside",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/1e98dff26b1e349478e513c64d56b924663744d7df2524b136f726af910700fc/i-img1200x1097-17889487026804mm7lhb59655.jpg",
+     "shows": "whole underside",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/g1243942028"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "open case from above",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": [
+    "Body that the front and the end outline share.",
+    "Cut the recess in both ends.",
+    "Hollow it under the faceplate.",
+    "Press the fields of the underside about 1 mm deep, with soft edges."
+   ],
+   "unknown": ["wall thickness and ribs", "exact place of the end walls"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "faceplate",
+   "name": "Faceplate (upper chassis)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 456.0, "c": "photo", "src": "TOPFAR", "tol": 0.8, "how": "edge to edge"},
+    "d": {"v": 311.4, "c": "photo", "src": "TOPFAR", "tol": 0.6, "how": "edge to edge"},
+    "h": {"v": 3.0, "c": "pub", "src": "DJWORX", "how": "3 mm thick upper chassis; the straight rear picture gives 3.4"},
+    "corner_r": {"v": 8.5, "c": "photo", "src": "TOPFAR", "tol": 0.5, "how": "corner"}
+   },
+   "dims": {
+    "edge_bevel": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "bright bevel along the edge"},
+    "screw_count": {"v": 14.0, "c": "photo", "src": "TOPLIT", "tol": 0, "how": "4 at the corners, 10 black ones"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium, 3 mm",
+   "colour": "#17171a",
+   "finish": "black, matt to satin, slightly reflecting at low angles; print in white, grey and red",
+   "detail": [
+    "One flat plate over the whole top; it stands out over all four walls.",
+    "Four bright socket head screws at the corners go through the plate into the corner guards.",
+    "Ten black countersunk screws."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "outline, screws, printing",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "the same, lit",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "its edge from behind",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "unit without it",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Flat plate with corner radius and bevel.", "Openings for every control.", "Screen print."],
+   "unknown": ["back side"],
+   "used_for": ["faceplate"]
+  },
+  {
+   "id": "rear_frame",
+   "name": "Frame round the rear panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 412.0, "c": "photo", "src": "REARSTR", "tol": 1.0, "how": "upper edge, outside"},
+    "d": {"v": 35.3, "c": "photo", "src": "REARSTR+REAR", "tol": 0.8, "how": "height"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "it stands a trace out over the panel"}
+   },
+   "dims": {
+    "end_slant": {"v": 6.5, "c": "photo", "src": "REARSTR", "tol": 1.0, "how": "both ends lean inward toward the desk by this much"},
+    "bar_h": {"v": 3.5, "c": "photo", "src": "REARSTR", "tol": 0.5, "how": "bar under the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[206.0, -17.2], [-206.0, -17.2], [-199.0, 18.1], [199.4, 18.1]], "holes": [[[202.7, -16.8], [-202.9, -16.8], [-197.1, 14.6], [197.2, 14.6]]], "h": 1.6}],
+    "base": "rear wall of the shell",
+    "c": "photo",
+    "src": "REARSTR",
+    "tol": 0.6
+   },
+   "look": {"type": "panel"},
+   "material": "part of the metal case",
+   "colour": "#34353a",
+   "finish": "black-grey, matt",
+   "references": [
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "frame and panel straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "slanted end of the frame",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "frame from behind",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Trapezoid ring, one piece with the shell."],
+   "unknown": ["how far it stands out"],
+   "used_for": ["rear_frame"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 405.6, "c": "photo", "src": "REARSTR", "tol": 1.0, "how": "upper edge"},
+    "d": {"v": 31.4, "c": "photo", "src": "REARSTR", "tol": 0.6, "how": "height, z 5.4 to 36.8"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "usual sheet"}
+   },
+   "dims": {"lower_edge_w": {"v": 394.3, "c": "photo", "src": "REARSTR", "tol": 1.0, "how": "lower edge"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[202.7, -16.8], [-202.9, -16.8], [-197.1, 14.6], [197.2, 14.6]],
+      "holes": [
+       [
+        [112.8, -2.2], [112.63, -0.29], [112.14, 1.56], [111.33, 3.3], [110.23, 4.87], [108.87, 6.23], [107.3, 7.33], [105.56, 8.14], [103.71, 8.63], [101.8, 8.8],
+        [99.89, 8.63], [98.04, 8.14], [96.3, 7.33], [94.73, 6.23], [93.37, 4.87], [92.27, 3.3], [91.46, 1.56], [90.97, -0.29], [90.8, -2.2], [90.97, -4.11], [91.46, -5.96],
+        [92.27, -7.7], [93.37, -9.27], [94.73, -10.63], [96.3, -11.73], [98.04, -12.54], [99.89, -13.03], [101.8, -13.2], [103.71, -13.03], [105.56, -12.54], [107.3, -11.73],
+        [108.87, -10.63], [110.23, -9.27], [111.33, -7.7], [112.14, -5.96], [112.63, -4.11]
+       ],
+       [
+        [140.5, -2.2], [140.33, -0.29], [139.84, 1.56], [139.03, 3.3], [137.93, 4.87], [136.57, 6.23], [135.0, 7.33], [133.26, 8.14], [131.41, 8.63], [129.5, 8.8],
+        [127.59, 8.63], [125.74, 8.14], [124.0, 7.33], [122.43, 6.23], [121.07, 4.87], [119.97, 3.3], [119.16, 1.56], [118.67, -0.29], [118.5, -2.2], [118.67, -4.11],
+        [119.16, -5.96], [119.97, -7.7], [121.07, -9.27], [122.43, -10.63], [124.0, -11.73], [125.74, -12.54], [127.59, -13.03], [129.5, -13.2], [131.41, -13.03],
+        [133.26, -12.54], [135.0, -11.73], [136.57, -10.63], [137.93, -9.27], [139.03, -7.7], [139.84, -5.96], [140.33, -4.11]
+       ],
+       [
+        [-15.95, 4.2], [-16.04, 5.22], [-16.3, 6.2], [-16.73, 7.12], [-17.32, 7.96], [-18.04, 8.68], [-18.88, 9.27], [-19.8, 9.7], [-20.78, 9.96], [-21.8, 10.05],
+        [-22.82, 9.96], [-23.8, 9.7], [-24.73, 9.27], [-25.56, 8.68], [-26.28, 7.96], [-26.87, 7.12], [-27.3, 6.2], [-27.56, 5.22], [-27.65, 4.2], [-27.56, 3.18],
+        [-27.3, 2.2], [-26.87, 1.27], [-26.28, 0.44], [-25.56, -0.28], [-24.73, -0.87], [-23.8, -1.3], [-22.82, -1.56], [-21.8, -1.65], [-20.78, -1.56], [-19.8, -1.3],
+        [-18.88, -0.87], [-18.04, -0.28], [-17.32, 0.44], [-16.73, 1.27], [-16.3, 2.2], [-16.04, 3.18]
+       ],
+       [
+        [-1.25, 4.2], [-1.34, 5.22], [-1.6, 6.2], [-2.03, 7.12], [-2.62, 7.96], [-3.34, 8.68], [-4.17, 9.27], [-5.1, 9.7], [-6.08, 9.96], [-7.1, 10.05], [-8.12, 9.96],
+        [-9.1, 9.7], [-10.02, 9.27], [-10.86, 8.68], [-11.58, 7.96], [-12.17, 7.12], [-12.6, 6.2], [-12.86, 5.22], [-12.95, 4.2], [-12.86, 3.18], [-12.6, 2.2],
+        [-12.17, 1.27], [-11.58, 0.44], [-10.86, -0.28], [-10.02, -0.87], [-9.1, -1.3], [-8.12, -1.56], [-7.1, -1.65], [-6.08, -1.56], [-5.1, -1.3], [-4.17, -0.87],
+        [-3.34, -0.28], [-2.62, 0.44], [-2.03, 1.27], [-1.6, 2.2], [-1.34, 3.18]
+       ],
+       [
+        [31.55, 4.2], [31.46, 5.22], [31.2, 6.2], [30.77, 7.12], [30.18, 7.96], [29.46, 8.68], [28.62, 9.27], [27.7, 9.7], [26.72, 9.96], [25.7, 10.05], [24.68, 9.96],
+        [23.7, 9.7], [22.77, 9.27], [21.94, 8.68], [21.22, 7.96], [20.63, 7.12], [20.2, 6.2], [19.94, 5.22], [19.85, 4.2], [19.94, 3.18], [20.2, 2.2], [20.63, 1.27],
+        [21.22, 0.44], [21.94, -0.28], [22.77, -0.87], [23.7, -1.3], [24.68, -1.56], [25.7, -1.65], [26.72, -1.56], [27.7, -1.3], [28.62, -0.87], [29.46, -0.28],
+        [30.18, 0.44], [30.77, 1.27], [31.2, 2.2], [31.46, 3.18]
+       ],
+       [
+        [46.35, 4.2], [46.26, 5.22], [46.0, 6.2], [45.57, 7.12], [44.98, 7.96], [44.26, 8.68], [43.42, 9.27], [42.5, 9.7], [41.52, 9.96], [40.5, 10.05], [39.48, 9.96],
+        [38.5, 9.7], [37.58, 9.27], [36.74, 8.68], [36.02, 7.96], [35.43, 7.12], [35.0, 6.2], [34.74, 5.22], [34.65, 4.2], [34.74, 3.18], [35.0, 2.2], [35.43, 1.27],
+        [36.02, 0.44], [36.74, -0.28], [37.57, -0.87], [38.5, -1.3], [39.48, -1.56], [40.5, -1.65], [41.52, -1.56], [42.5, -1.3], [43.42, -0.87], [44.26, -0.28],
+        [44.98, 0.44], [45.57, 1.27], [46.0, 2.2], [46.26, 3.18]
+       ]
+      ],
+      "h": 1.0
+     }
+    ],
+    "base": "rear wall of the shell",
+    "c": "photo",
+    "src": "REARSTR",
+    "tol": 0.6
+   },
+   "look": {"type": "panel"},
+   "material": "metal sheet (est)",
+   "colour": "#18181b",
+   "finish": "black, satin, light grey print",
+   "detail": ["Four screws along its upper edge; the sockets have their own."],
+   "references": [
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "all sockets",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "left part as seen from behind",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "middle",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    }
+   ],
+   "build": ["Trapezoid sheet inside the frame.", "Holes for every socket."],
+   "unknown": ["thickness"],
+   "used_for": ["rear_panel"]
+  },
+  {
+   "id": "corner_guard",
+   "name": "Corner guard with foot ring",
+   "kind": "panel",
+   "count": 4,
+   "size": {
+    "w": {"v": 47.0, "c": "photo", "src": "UNDER2", "tol": 2.0, "how": "outer edge to the far side of its foot ring"},
+    "d": {"v": 47.0, "c": "photo", "src": "UNDER2", "tol": 2.0, "how": "the same along the other wall"},
+    "h": {"v": 36.9, "c": "photo", "src": "FRONT+REAR", "tol": 0.8, "how": "foot ring to the faceplate"}
+   },
+   "dims": {
+    "wide_top": {"v": 10.0, "c": "photo", "src": "FRONT+REAR", "tol": 0.6, "how": "width on the wall under the faceplate"},
+    "wide_low": {"v": 16.0, "c": "photo", "src": "FRONT+REAR", "tol": 0.8, "how": "width on the wall 10 mm above the desk; the inner edge is slanted"},
+    "outer_r": {"v": 9.0, "c": "photo", "src": "TOPFAR", "tol": 1.0, "how": "round upright corner"},
+    "foot_chamfer": {"v": 11.0, "c": "photo", "src": "FRONT+REAR", "tol": 1.5, "how": "its lower end is cut away at an angle"},
+    "ring_across": {"v": 30.0, "c": "photo", "src": "UNDER2+UNDER", "tol": 1.0, "how": "octagon ring, flat to flat"},
+    "ring_hole": {"v": 24.0, "c": "photo", "src": "UNDER2+UNDER", "tol": 1.0, "how": "rubber pad inside it"},
+    "ring_centre_from_edge": {"v": 32.0, "c": "photo", "src": "UNDER2+UNDER", "tol": 1.5, "how": "from both outer edges"},
+    "screw_from_edge": {"v": 19.5, "c": "photo", "src": "UNDER2", "tol": 1.5, "how": "one screw between corner and ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "0.0 = the desk",
+    "c": "photo",
+    "src": "FRONT+REAR+UNDER2",
+    "tol": 1.0,
+    "solids": [
+     {
+      "inset": [[11.0, 1.0], [0.6, 9.5], [0, 14], [0, 36.9]],
+      "w": 457.0,
+      "d": 312.4,
+      "r": 9.0,
+      "at": [205.0, 132.7, 0],
+      "within": {"pts": [[-24.5, 36.9], [-13.5, 36.9], [-7.5, 10.2], [-1.0, 6.0], [-1.0, 0], [-24.5, 0]], "d": 26, "at": [0, -23.5, 0]}
+     },
+     {
+      "inset": [[11.0, 1.0], [0.6, 9.5], [0, 14], [0, 36.9]],
+      "w": 457.0,
+      "d": 312.4,
+      "r": 9.0,
+      "at": [205.0, 132.7, 0],
+      "within": {"side": [[-24.5, 36.9], [-13.5, 36.9], [-7.5, 10.2], [-1.0, 6.0], [-1.0, 0], [-24.5, 0]], "w": 26, "at": [-23.5, 0, 0]}
+     },
+     {"xy": [[-15.5, -9.5], [-9.5, -15.5], [3.5, -2.5], [-2.5, 3.5]], "h": 2.6, "at": [0, 0, 1.6]},
+     {
+      "xy": [[-6.21, -15.0], [6.21, -15.0], [15.0, -6.21], [15.0, 6.21], [6.21, 15.0], [-6.21, 15.0], [-15.0, 6.21], [-15.0, -6.21]],
+      "holes": [[[-4.97, -12.0], [4.97, -12.0], [12.0, -4.97], [12.0, 4.97], [4.97, 12.0], [-4.97, 12.0], [-12.0, 4.97], [-12.0, -4.97]]],
+      "h": 2.9,
+      "at": [8.5, 8.5, 1.3]
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "die-cast metal",
+   "colour": "#cbbfae",
+   "finish": "champagne, satin",
+   "detail": [
+    "One piece: it wraps the upright corner, bends under the case and ends in an octagon ring that holds a rubber pad.",
+    "The bright socket head screw of the faceplate goes into it from above, a Phillips screw from below."
+   ],
+   "references": [
+    {
+     "source": "UNDER2",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_15.jpg",
+     "shows": "guard from below",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    },
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "guard beside the rear panel",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_44.jpg",
+     "shows": "guard at the front right",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "both front guards",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "USEDFRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ceda2ba4-bee2-4a30-a3d6-9d7bdbbd89f0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both front guards",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2441785600-vestax-vci-400-dj-controller-nieuw-in-doos"
+    }
+   ],
+   "build": ["Rounded corner with the slanted inner edges.", "Cut the lower end away at an angle.", "Bent arm and octagon ring below."],
+   "unknown": ["wall thickness (hidden behind the visible faces)"],
+   "used_for": ["guard_rear_left", "guard_rear_right", "guard_front_right", "guard_front_left"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, octagon",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 24.0, "c": "photo", "src": "UNDER2+UNDER", "tol": 1.0, "how": "flat to flat"},
+    "d": {"v": 24.0, "c": "photo", "src": "UNDER2+UNDER", "tol": 1.0, "how": "flat to flat"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "sits in the ring of the corner guard"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[-4.95, -11.95], [4.95, -11.95], [11.95, -4.95], [11.95, 4.95], [4.95, 11.95], [-4.95, 11.95], [-11.95, 4.95], [-11.95, -4.95]], "h": 4.0}],
+    "base": "the desk",
+    "c": "photo",
+    "src": "UNDER2+UNDER",
+    "tol": 1.0
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#17171a",
+   "finish": "matt, fine grain",
+   "references": [
+    {
+     "source": "UNDER2",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_15.jpg",
+     "shows": "front right foot from below",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/1e98dff26b1e349478e513c64d56b924663744d7df2524b136f726af910700fc/i-img1200x1097-17889487026804mm7lhb59655.jpg",
+     "shows": "two feet from below",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/g1243942028"
+    },
+    {
+     "source": "USEDFRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ceda2ba4-bee2-4a30-a3d6-9d7bdbbd89f0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "stand on the table",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2441785600-vestax-vci-400-dj-controller-nieuw-in-doos"
+    }
+   ],
+   "build": ["Octagon pad inside the metal ring."],
+   "unknown": ["its full thickness"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_right", "foot_front_left"]
+  },
+  {
+   "id": "service_hatch",
+   "name": "Service hatch",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 199.5, "c": "photo", "src": "UNDER+HATCH", "tol": 1.5, "how": "x 130 to 329.5"},
+    "d": {"v": 116.3, "c": "photo", "src": "UNDER+HATCH", "tol": 1.5, "how": "y 185.5 to the front foot of the case"},
+    "h": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "its face lies level with the underside"}
+   },
+   "dims": {
+    "tongue_w": {"v": 114.5, "c": "photo", "src": "FRONT+HATCH", "tol": 1.0, "how": "the part that reaches the front wall"},
+    "front_lip_top_z": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "the lip on the front wall"},
+    "corner_r": {"v": 10.0, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "rear corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[-99.75, -58.15], [99.75, -58.15], [99.75, 48.85], [56.25, 48.85], [56.25, 58.15], [-58.25, 58.15], [-58.25, 48.85], [-99.75, 48.85]], "h": 2.5}],
+    "base": "0.3 mm under the underside",
+    "c": "photo",
+    "src": "UNDER+HATCH",
+    "tol": 1.5
+   },
+   "look": {"type": "panel"},
+   "material": "sheet metal",
+   "colour": "#2e2f33",
+   "finish": "as the case",
+   "detail": [
+    "Five Phillips screws in countersunk rings.",
+    "A small notch in the middle of its rear edge.",
+    "It carries both channel fader boards; the crossfader sits in the bay behind its tongue.",
+    "Its tongue bends up the slanted foot of the front wall."
+   ],
+   "references": [
+    {
+     "source": "HATCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul1_Vestax_VCI_40024.jpg",
+     "shows": "closed",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HATCHIN",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul2_Vestax_VCI_40025.jpg",
+     "shows": "open",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/1e98dff26b1e349478e513c64d56b924663744d7df2524b136f726af910700fc/i-img1200x1097-17889487026804mm7lhb59655.jpg",
+     "shows": "from below",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/g1243942028"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "its lip in the front wall",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Flat cover with a tongue to the front.", "0.3 mm gap all round."],
+   "unknown": ["thickness"],
+   "used_for": ["service_hatch"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 90.0, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "x 181.5 to 271.5"},
+    "d": {"v": 52.0, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "y 47.5 to 99.5"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "look": {"type": "label"},
+   "material": "film sticker",
+   "colour": "#1b1b1d",
+   "finish": "black with white print",
+   "detail": ["Model name, licence marks and warnings. Leave the logos and the maker's name out."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/1e98dff26b1e349478e513c64d56b924663744d7df2524b136f726af910700fc/i-img1200x1097-17889487026804mm7lhb59655.jpg",
+     "shows": "label",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/g1243942028"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_15.jpg",
+     "shows": "label",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Thin black label with plain grey lines."],
+   "used_for": ["rating_label"]
+  },
+  {
+   "id": "corner_screw",
+   "name": "Corner screw, socket head",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 6.8, "c": "photo", "src": "TOP+LEFT", "tol": 0.3, "how": "head"},
+    "h": {"v": 2.3, "c": "photo", "src": "TOP+LEFT+HERO", "tol": 0.3, "how": "head above the faceplate"}
+   },
+   "dims": {
+    "socket_af": {"v": 3.1, "c": "photo", "src": "TOP", "tol": 0.4, "how": "hexagon socket"},
+    "seat_dia": {"v": 8.4, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "dark round seat in the faceplate"},
+    "opening_dia": {"v": 8.4, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "seat"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.4, 0], [3.4, 1.6], [3.0, 2.1], [2.5, 2.3], [0, 2.3]]},
+     {"xy": [[1.52, 0.87], [0.0, 1.75], [-1.52, 0.87], [-1.52, -0.88], [-0.0, -1.75], [1.52, -0.88]], "h": 2, "at": [0, 0, 0.8], "cut": true}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+LEFT",
+    "tol": 0.3
+   },
+   "look": {"type": "screw", "style": "hex_socket"},
+   "material": "nickel-plated steel",
+   "colour": "#b9b6b0",
+   "finish": "bright, fine straight knurl round its side",
+   "detail": ["Knurled cylinder head with a rounded edge, half sunk in a round seat."],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Seitenansicht_Vestax_VCI_40021.jpg",
+     "shows": "front left one from the side",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_44.jpg",
+     "shows": "front right one",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    }
+   ],
+   "build": ["Cylinder head with knurl and hexagon socket."],
+   "unknown": ["thread"],
+   "used_for": ["corner_screw_1", "corner_screw_2", "corner_screw_3", "corner_screw_4"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Faceplate screw",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "head in its seat"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "sunk in a round seat, almost level"}
+   },
+   "dims": {"cross_w": {"v": 3.2, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.14], [2.41, 0.31], [1.54, 0.4], [0, 0.4]]},
+     {"box": [3.2, 0.9, 0.4], "r": 0.2, "at": [0, 0, 0.16], "turn": 45, "cut": true},
+     {"box": [0.9, 3.2, 0.4], "r": 0.2, "at": [0, 0, 0.16], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "TOP+TOPLIT",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2c",
+   "finish": "black zinc, slightly glossy",
+   "detail": ["Black, Phillips, in a round seat 7 mm wide."],
+   "references": [
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "ten screws",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "MODE",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modeselect_VCI_400.jpg",
+     "shows": "one close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FILTER",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterpoti_Vestax_VCI_40015.jpg",
+     "shows": "one close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Head with a cross recess.", "Turn each one to another angle."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "panel_screw_1",
+    "panel_screw_2",
+    "panel_screw_3",
+    "panel_screw_4",
+    "panel_screw_5",
+    "panel_screw_6",
+    "panel_screw_7",
+    "panel_screw_8",
+    "panel_screw_9",
+    "panel_screw_10"
+   ]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Rear panel screw",
+   "kind": "screw",
+   "count": 12,
+   "size": {"dia": {"v": 5.6, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "head"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 3.2, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.63], [2.41, 1.4], [1.54, 1.8], [0, 1.8]]},
+     {"box": [3.2, 0.9, 1.8], "r": 0.2, "at": [0, 0, 0.72], "turn": 45, "cut": true},
+     {"box": [0.9, 3.2, 1.8], "r": 0.2, "at": [0, 0, 0.72], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "REARSTR",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#3a3a3e",
+   "finish": "dark zinc",
+   "detail": ["Four hold the panel, eight the XLR sockets."],
+   "references": [
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "twelve screws",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Head with a cross recess.", "Turn each one to another angle."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "rear_screw_1",
+    "rear_screw_2",
+    "rear_screw_3",
+    "rear_screw_4",
+    "rear_screw_5",
+    "rear_screw_6",
+    "rear_screw_7",
+    "rear_screw_8",
+    "rear_screw_9",
+    "rear_screw_10",
+    "rear_screw_11",
+    "rear_screw_12"
+   ]
+  },
+  {
+   "id": "bottom_screw",
+   "name": "Underside screw",
+   "kind": "screw",
+   "count": 12,
+   "size": {
+    "dia": {"v": 6.5, "c": "photo", "src": "UNDER+HATCH", "tol": 0.8, "how": "head"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "sunk in a countersunk ring"}
+   },
+   "dims": {"cross_w": {"v": 3.6, "c": "photo", "src": "UNDER+HATCH", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.25, 0], [3.25, 0.21], [2.79, 0.47], [1.79, 0.6], [0, 0.6]]},
+     {"box": [3.6, 0.9, 0.6], "r": 0.2, "at": [0, 0, 0.24], "turn": 45, "cut": true},
+     {"box": [0.9, 3.6, 0.6], "r": 0.2, "at": [0, 0, 0.24], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "UNDER+HATCH",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#38383a",
+   "finish": "black zinc",
+   "detail": ["Phillips."],
+   "references": [
+    {
+     "source": "HATCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul1_Vestax_VCI_40024.jpg",
+     "shows": "five in the hatch",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/1e98dff26b1e349478e513c64d56b924663744d7df2524b136f726af910700fc/i-img1200x1097-17889487026804mm7lhb59655.jpg",
+     "shows": "five in the hatch, three at the rear edge",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/g1243942028"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_15.jpg",
+     "shows": "one in the corner guard",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Head with a cross recess.", "Turn each one to another angle."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "guard_screw_rear_left",
+    "guard_screw_rear_right",
+    "guard_screw_front_right",
+    "guard_screw_front_left",
+    "hatch_screw_1",
+    "hatch_screw_2",
+    "hatch_screw_3",
+    "hatch_screw_4",
+    "hatch_screw_5",
+    "rear_edge_screw_1",
+    "rear_edge_screw_2",
+    "rear_edge_screw_3"
+   ]
+  },
+  {
+   "id": "key_small",
+   "name": "Small square key",
+   "kind": "button",
+   "count": 32,
+   "size": {
+    "w": {"v": 8.5, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "d": {"v": 8.4, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "h": {"v": 0.9, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "top above the faceplate, box laid over five pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.0, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_d": {"v": 8.9, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_corner_r": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "follows the key"},
+    "top_edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 0.4], [0.17, 0.75], [0.5, 0.9]], "w": 8.5, "d": 8.4, "r": 1.0}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "hard translucent plastic, milky (DJ WORX review)",
+   "colour": "#e9ebec",
+   "finish": "matt, milky white",
+   "light": {"colour": "#f6f2ea", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "key over a small switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all of them",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FILTER",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterpoti_Vestax_VCI_40015.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "white key bodies on the board",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "Opening 0.25 mm larger all round."],
+   "used_for": [
+    "deck_left.fx_select_up",
+    "deck_left.fx_select_down",
+    "deck_left.fx_key_1",
+    "deck_left.fx_key_2",
+    "deck_left.fx_key_3",
+    "deck_left.fx_key_4",
+    "deck_left.shift",
+    "deck_left.vinyl",
+    "deck_right.fx_select_up",
+    "deck_right.fx_select_down",
+    "deck_right.fx_key_1",
+    "deck_right.fx_key_2",
+    "deck_right.fx_key_3",
+    "deck_right.fx_key_4",
+    "deck_right.shift",
+    "deck_right.vinyl",
+    "mixer.load_c",
+    "mixer.fx1_c",
+    "mixer.fx2_c",
+    "mixer.load_a",
+    "mixer.fx1_a",
+    "mixer.fx2_a",
+    "mixer.load_b",
+    "mixer.fx1_b",
+    "mixer.fx2_b",
+    "mixer.load_d",
+    "mixer.fx1_d",
+    "mixer.fx2_d",
+    "mixer.key_1",
+    "mixer.key_2",
+    "mixer.key_3",
+    "mixer.key_4"
+   ]
+  },
+  {
+   "id": "key_wide",
+   "name": "Wide key (SYNC, PFL, MASTER CUE, lower pads)",
+   "kind": "button",
+   "count": 17,
+   "size": {
+    "w": {"v": 15.3, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "d": {"v": 8.2, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "h": {"v": 1.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "top above the faceplate, box laid over five pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.8, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_d": {"v": 8.7, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_corner_r": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "follows the key"},
+    "top_edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 0.5], [0.17, 0.85], [0.5, 1.0]], "w": 15.3, "d": 8.2, "r": 1.0}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "hard translucent plastic, milky (DJ WORX review)",
+   "colour": "#e9ebec",
+   "finish": "matt, milky white",
+   "light": {"colour": "#f6f2ea", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "key over a small switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all of them",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FILTER",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterpoti_Vestax_VCI_40015.jpg",
+     "shows": "SYNC and PFL close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "lower pads",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "Opening 0.25 mm larger all round."],
+   "used_for": [
+    "deck_left.low_1",
+    "deck_left.low_2",
+    "deck_left.low_3",
+    "deck_left.low_4",
+    "deck_right.low_1",
+    "deck_right.low_2",
+    "deck_right.low_3",
+    "deck_right.low_4",
+    "mixer.sync_c",
+    "mixer.pfl_c",
+    "mixer.sync_a",
+    "mixer.pfl_a",
+    "mixer.sync_b",
+    "mixer.pfl_b",
+    "mixer.sync_d",
+    "mixer.pfl_d",
+    "mixer.master_cue"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 18.2, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "d": {"v": 16.0, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "h": {"v": 1.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "top above the faceplate, box laid over five pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.7, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_d": {"v": 16.5, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.4, "how": "follows the key"},
+    "top_edge_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 0.7], [0.17, 1.05], [0.5, 1.2]], "w": 18.2, "d": 16.0, "r": 0.9}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#e9ebec"},
+   "material": "hard translucent plastic, milky (DJ WORX review)",
+   "colour": "#e9ebec",
+   "finish": "matt, milky white",
+   "detail": ["Lights in several colours; pink and white on the maker's picture."],
+   "light": {"colour": "#f9c9cf", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "key over a small switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "sixteen pads",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "lit, right deck pink",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "from the front",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "pads on the board",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "Opening 0.25 mm larger all round."],
+   "used_for": [
+    "deck_left.pad_1",
+    "deck_left.pad_2",
+    "deck_left.pad_3",
+    "deck_left.pad_4",
+    "deck_left.pad_5",
+    "deck_left.pad_6",
+    "deck_left.pad_7",
+    "deck_left.pad_8",
+    "deck_right.pad_1",
+    "deck_right.pad_2",
+    "deck_right.pad_3",
+    "deck_right.pad_4",
+    "deck_right.pad_5",
+    "deck_right.pad_6",
+    "deck_right.pad_7",
+    "deck_right.pad_8"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "Transport key",
+   "kind": "button",
+   "count": 12,
+   "size": {
+    "w": {"v": 18.6, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "d": {"v": 16.0, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "mean of all keys of this kind on two pictures"},
+    "h": {"v": 1.6, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "top above the faceplate, box laid over five pictures"},
+    "corner_r": {"v": 2.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.1, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_d": {"v": 16.5, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "dark gap round the key"},
+    "opening_corner_r": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "follows the key"},
+    "top_edge_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 0.8], [0.28, 1.36], [0.8, 1.6]], "w": 18.6, "d": 16.0, "r": 2.8}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "soft translucent rubber, milky (DJ WORX review, bonedo)",
+   "colour": "#e9ebec",
+   "finish": "matt, milky white",
+   "detail": ["Larger corner radius than the pads, slightly domed.", "Soft rubber feel, a muted click."],
+   "light": {"colour": "#f6f2ea", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "key over a small switch"}},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Tastenreihe_Vestax_VCI_40017.jpg",
+     "shows": "six keys close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "twelve keys",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "MODE",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modeselect_VCI_400.jpg",
+     "shows": "two keys close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "keys on the board",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Rounded box with a soft top edge.", "Opening 0.25 mm larger all round."],
+   "used_for": [
+    "deck_left.transport_1",
+    "deck_left.transport_2",
+    "deck_left.transport_3",
+    "deck_left.transport_4",
+    "deck_left.transport_5",
+    "deck_left.transport_6",
+    "deck_right.transport_1",
+    "deck_right.transport_2",
+    "deck_right.transport_3",
+    "deck_right.transport_4",
+    "deck_right.transport_5",
+    "deck_right.transport_6"
+   ]
+  },
+  {
+   "id": "knob_eq",
+   "name": "HI, MID, LOW, MASTER and effect knob",
+   "kind": "knob",
+   "count": 19,
+   "size": {
+    "dia": {"v": 14.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.2, "how": "white collar"},
+    "h": {"v": 18.3, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.5, "how": "flat top above the faceplate"},
+    "top_dia": {"v": 10.3, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "flat top with its rounded edge"}
+   },
+   "dims": {
+    "ring_dia": {"v": 14.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.2, "how": "white collar"},
+    "ring_h": {"v": 2.4, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "white collar"},
+    "body_dia_low": {"v": 11.5, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "body 6.5 mm above the faceplate"},
+    "body_dia_mid": {"v": 10.9, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "body at 11 mm"},
+    "facet_count": {"v": 10.0, "c": "photo", "src": "MINI", "tol": 0, "how": "flat faces round the body, as on the VCI-380 knob"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.2, "how": "white line on the top and down one side"},
+    "pointer_len_top": {"v": 6.8, "c": "photo", "src": "TOPLIT", "tol": 0.5, "how": "on the top face"},
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "usual pot shaft with a flat, seen with the knob taken off"},
+    "opening_dia": {"v": 15.5, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.2, "how": "round hole in the faceplate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [7.1, 0], [7.1, 1.9], [6.9, 2.4], [0, 2.4]], "colour": "#eceeec"},
+     {
+      "rz": [[0, 2.4], [6.55, 2.4], [6.3, 3.4], [5.75, 6.5], [5.45, 11.0], [5.3, 16.0], [5.15, 17.4], [4.6, 18.2], [0, 18.3]],
+      "within": {
+       "xy": [[0.0, -6.75], [3.968, -5.461], [6.42, -2.086], [6.42, 2.086], [3.968, 5.461], [0.0, 6.75], [-3.968, 5.461], [-6.42, 2.086], [-6.42, -2.086], [-3.968, -5.461]],
+       "h": 6.2
+      }
+     },
+     {
+      "rz": [[0, 2.4], [6.55, 2.4], [6.3, 3.4], [5.75, 6.5], [5.45, 11.0], [5.3, 16.0], [5.15, 17.4], [4.6, 18.2], [0, 18.3]],
+      "within": {
+       "xy": [[0.0, -5.7], [3.35, -4.611], [5.421, -1.761], [5.421, 1.761], [3.35, 4.611], [0.0, 5.7], [-3.35, 4.611], [-5.421, 1.761], [-5.421, -1.761], [-3.35, -4.611]],
+       "h": 21
+      }
+     },
+     {"xy": [[-0.6, -5.1], [0.6, -5.1], [0.8, 1.6], [-0.8, 1.6]], "h": 0.3, "at": [0, 0, 18.2], "colour": "#f4f4f2"},
+     {"pts": [[-6.5, 2.9], [-5.95, 6.0], [-5.6, 11.0], [-5.45, 16.0], [-5.1, 17.8], [-4.5, 18.5], [-4.0, 18.5], [-4.0, 2.9]], "d": 1.3, "turn": 90, "colour": "#f4f4f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer ring faceted", "cap_color": "#1f1f21", "body_color": "#1f1f21", "skirt_dia": 14.2},
+   "material": "plastic",
+   "colour": "#1f1f21",
+   "finish": "satin, white pointer line over the top and down one side",
+   "detail": ["Black body on a white collar."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "open ring and full disc printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "MINI",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Minifader_Vestax_VCI_40030.jpg",
+     "shows": "several close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "MASTER from behind",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "POT",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/11/09151956/vestax-vci-400-review-knobs.jpg",
+     "shows": "one taken off",
+     "found_on": "https://www.digitaldjtips.com/review-video-vestax-vci-400-dj-midi-audio-controller/"
+    }
+   ],
+   "build": ["White collar.", "Body that flares toward its foot, ten flat faces that fade out toward the top.", "White pointer line, a trace raised."],
+   "unknown": ["shaft length"],
+   "used_for": [
+    "deck_left.fx_knob_1",
+    "deck_left.fx_knob_2",
+    "deck_left.fx_knob_3",
+    "deck_right.fx_knob_1",
+    "deck_right.fx_knob_2",
+    "deck_right.fx_knob_3",
+    "mixer.hi_c",
+    "mixer.mid_c",
+    "mixer.low_c",
+    "mixer.hi_a",
+    "mixer.mid_a",
+    "mixer.low_a",
+    "mixer.hi_b",
+    "mixer.mid_b",
+    "mixer.low_b",
+    "mixer.hi_d",
+    "mixer.mid_d",
+    "mixer.low_d",
+    "mixer.master"
+   ]
+  },
+  {
+   "id": "knob_trim",
+   "name": "TRIM knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.2, "how": "white collar"},
+    "h": {"v": 18.7, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.5, "how": "flat top above the faceplate"},
+    "top_dia": {"v": 10.3, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "flat top with its rounded edge"}
+   },
+   "dims": {
+    "ring_dia": {"v": 14.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.2, "how": "white collar"},
+    "ring_h": {"v": 2.4, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "white collar"},
+    "body_dia_low": {"v": 11.5, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "body 6.5 mm above the faceplate"},
+    "body_dia_mid": {"v": 10.9, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "body at 11 mm"},
+    "facet_count": {"v": 10.0, "c": "photo", "src": "MINI", "tol": 0, "how": "flat faces round the body, as on the VCI-380 knob"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.2, "how": "white line on the top and down one side"},
+    "pointer_len_top": {"v": 6.8, "c": "photo", "src": "TOPLIT", "tol": 0.5, "how": "on the top face"},
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "usual pot shaft with a flat, seen with the knob taken off"},
+    "opening_dia": {"v": 15.5, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.2, "how": "round hole in the faceplate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [7.1, 0], [7.1, 1.9], [6.9, 2.4], [0, 2.4]], "colour": "#eceeec"},
+     {
+      "rz": [[0, 2.4], [6.55, 2.4], [6.3, 3.8], [5.75, 6.9], [5.45, 11.4], [5.3, 16.4], [5.15, 17.8], [4.6, 18.6], [0, 18.7]],
+      "within": {
+       "xy": [[0.0, -6.75], [3.968, -5.461], [6.42, -2.086], [6.42, 2.086], [3.968, 5.461], [0.0, 6.75], [-3.968, 5.461], [-6.42, 2.086], [-6.42, -2.086], [-3.968, -5.461]],
+       "h": 6.2
+      }
+     },
+     {
+      "rz": [[0, 2.4], [6.55, 2.4], [6.3, 3.8], [5.75, 6.9], [5.45, 11.4], [5.3, 16.4], [5.15, 17.8], [4.6, 18.6], [0, 18.7]],
+      "within": {
+       "xy": [[0.0, -5.7], [3.35, -4.611], [5.421, -1.761], [5.421, 1.761], [3.35, 4.611], [0.0, 5.7], [-3.35, 4.611], [-5.421, 1.761], [-5.421, -1.761], [-3.35, -4.611]],
+       "h": 21
+      }
+     },
+     {"xy": [[-0.6, -5.1], [0.6, -5.1], [0.8, 1.6], [-0.8, 1.6]], "h": 0.3, "at": [0, 0, 18.6], "colour": "#f4f4f2"},
+     {"pts": [[-6.5, 2.9], [-5.95, 6.0], [-5.6, 11.0], [-5.45, 16.0], [-5.1, 17.8], [-4.5, 18.9], [-4.0, 18.9], [-4.0, 2.9]], "d": 1.3, "turn": 90, "colour": "#f4f4f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer ring faceted", "cap_color": "#bcbcb8", "body_color": "#bcbcb8", "skirt_dia": 14.2},
+   "material": "plastic",
+   "colour": "#bcbcb8",
+   "finish": "satin, white pointer line over the top and down one side",
+   "detail": ["The same shape as the black knobs, in light grey."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "open ring and full disc printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "four from behind",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["White collar.", "Body that flares toward its foot, ten flat faces that fade out toward the top.", "White pointer line, a trace raised."],
+   "unknown": ["shaft length"],
+   "used_for": ["mixer.trim_c", "mixer.trim_a", "mixer.trim_b", "mixer.trim_d"]
+  },
+  {
+   "id": "knob_encoder",
+   "name": "Encoder knob, fine knurl",
+   "kind": "encoder",
+   "count": 7,
+   "size": {
+    "dia": {"v": 15.7, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "foot"},
+    "h": {"v": 14.7, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "edge of the top above the faceplate"},
+    "top_dia": {"v": 12.6, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "dished top inside a bevel"}
+   },
+   "dims": {
+    "flute_count": {"v": 60.0, "c": "est", "src": null, "tol": 8, "how": "counted on a part of the edge on the rear picture"},
+    "flute_depth": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "fine knurl"},
+    "top_bevel": {"v": 1.3, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "smooth bevel round the top"},
+    "dish_depth": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "shallow dish"},
+    "opening_dia": {"v": 17.2, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.2, "how": "round hole in the faceplate"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0], [7.85, 0], [7.4, 13.0], [6.95, 14.1], [6.3, 14.7], [5.9, 14.5], [0, 14.2]],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "encoder", "style": "encoder_large fluted", "cap_color": "#1d1d1f", "body_color": "#141416", "ribs": 60},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "matt black, fine straight knurl on the side, smooth bevel",
+   "detail": ["No pointer line; turns without end and can be pressed."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel"}},
+   "references": [
+    {
+     "source": "FILTER",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterpoti_Vestax_VCI_40015.jpg",
+     "shows": "browser knob close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "two from behind",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all seven",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "outline",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the fine knurl up to the bevel.", "Dish the top."],
+   "unknown": ["detents per turn"],
+   "used_for": ["deck_left.fx_encoder", "deck_left.encoder_1", "deck_left.encoder_2", "deck_right.fx_encoder", "deck_right.encoder_1", "deck_right.encoder_2", "mixer.browser"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "FILTER knob, red aluminium",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "lower half"},
+    "h": {"v": 18.8, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "top above the faceplate"},
+    "top_dia": {"v": 18.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "flat top inside its bright bevel"}
+   },
+   "dims": {
+    "upper_dia": {"v": 19.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "upper half"},
+    "step_z": {"v": 9.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "bright chamfered step round the middle"},
+    "notch_w": {"v": 1.6, "c": "photo", "src": "TOP+FILTER", "tol": 0.4, "how": "pointer groove at the edge of the top"},
+    "notch_len": {"v": 6.0, "c": "photo", "src": "TOP+FILTER", "tol": 0.8, "how": "pointer groove on the top, it runs out toward the middle"},
+    "opening_dia": {"v": 21.8, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "round hole in the faceplate"},
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "usual shaft, seen with the knob taken off"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [10.1, 0], [10.0, 9.2], [9.5, 10.0], [9.5, 18.1], [9.1, 18.8], [0, 18.8]]},
+     {"pts": [[-10.6, 0.8], [-9.0, 0.8], [-9.0, 17.2], [-3.4, 18.9], [-10.6, 19.4]], "d": 1.6, "turn": 90, "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer smooth step", "cap_color": "#d01a30", "body_color": "#b5152a"},
+   "material": "aluminium (bonedo)",
+   "colour": "#c0172a",
+   "finish": "red anodised, satin side, bright chamfers",
+   "detail": ["A groove runs up the whole side and over the edge of the top as pointer.", "Several narrow bright facets show on the side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "usual pot with a middle detent"}},
+   "references": [
+    {
+     "source": "FILTER",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterpoti_Vestax_VCI_40015.jpg",
+     "shows": "two close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "groove down the side",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "SHAFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterstift_Vestax_VCI_40023.jpg",
+     "shows": "knob taken off",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Turned knob with a step in the middle.", "Mill the pointer groove."],
+   "unknown": ["whether it has a middle detent"],
+   "used_for": ["mixer.filter_c", "mixer.filter_a", "mixer.filter_b", "mixer.filter_d"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap (channel faders and crossfader)",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 19.7, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "long side at its foot"},
+     "d": {"v": 9.5, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "short side at its foot"},
+     "h": {"v": 13.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.5, "how": "top above the faceplate: 13.5 and 12.6 on two caps"},
+     "color": "#a7aaac",
+     "finish": "metal",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.5, "how": "gap under the cap"},
+    "top_w": {"v": 19.4, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "long side at the top"},
+    "top_d": {"v": 8.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "short side at the top"},
+    "groove_w": {"v": 0.9, "c": "photo", "src": "CAPS+TOP", "tol": 0.3, "how": "groove across the top and down both ends"},
+    "groove_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "dark line"},
+    "stem_w": {"v": 1.2, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "slim lever under the cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-9.85, 1.0], [9.85, 1.0], [9.75, 12.4], [9.5, 13.2], [-9.5, 13.2], [-9.75, 12.4]],
+    "narrow": [[-4.75, 1.0], [4.75, 1.0], [4.2, 12.4], [3.85, 13.2], [0.45, 13.2], [0.45, 12.4], [-0.45, 12.4], [-0.45, 13.2], [-3.85, 13.2], [-4.2, 12.4]],
+    "c": "photo",
+    "src": "TOP+ANGLE+FRONT+HERO",
+    "tol": 0.4,
+    "base": "top face"
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#a7aaac",
+   "finish": "satin silver, bright bevelled edges",
+   "detail": ["A wedge; one groove splits the top into two bars and runs down both ends.", "The crossfader has the same cap turned by 90 degrees."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "pub", "src": "BONEDO"}},
+   "references": [
+    {
+     "source": "CAPS",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_38.jpg",
+     "shows": "crossfader cap close",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "caps from the front",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "five caps",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "LIT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Colorfader.jpg",
+     "shows": "four caps over lit slots",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Body that both outlines share.", "Bevel the edges.", "Groove across the top."],
+   "used_for": ["mixer.fader_c", "mixer.fader_a", "mixer.fader_b", "mixer.fader_d", "mixer.crossfader"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "width at its foot"},
+     "d": {"v": 17.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "depth at its foot"},
+     "h": {"v": 12.1, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.5, "how": "ridge above the faceplate"},
+     "color": "#aeb1b2",
+     "finish": "metal",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.6, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.5, "how": "gap under the cap"},
+    "ridge_w": {"v": 16.5, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "ridge from end to end"},
+    "ridge_d": {"v": 6.8, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.3, "how": "ridge front to rear"},
+    "groove_w": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark groove along the ridge"},
+    "lip_h": {"v": 1.3, "c": "photo", "src": "FRONT+REAR", "tol": 0.4, "how": "upright front and rear lip"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-8.5, 1.6], [8.5, 1.6], [8.5, 2.9], [7.2, 4.5], [5.6, 7.3], [4.4, 10.2], [3.4, 11.5], [3.4, 12.1], [0.4, 12.1], [0.4, 11.3], [-0.4, 11.3], [-0.4, 12.1], [-3.4, 12.1],
+       [-3.4, 11.5], [-4.4, 10.2], [-5.6, 7.3], [-7.2, 4.5], [-8.5, 2.9]
+      ],
+      "d": 17.0,
+      "turn": 90,
+      "within": {"inset": [[0, 0], [0, 1.6], [0.25, 12.1]], "w": 17.0, "d": 30, "r": 0.3},
+      "round": 0.25
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+ANGLE+FRONT",
+    "tol": 0.5
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#aeb1b2",
+   "finish": "satin silver",
+   "detail": ["Saddle: a ridge with a groove, hollow ramps to the front and the rear."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.0, "c": "pub", "src": "BONEDO"}, "detent": "none (bonedo)"},
+   "references": [
+    {
+     "source": "PITCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Pitchfader_Vestax_VCI_40022.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "left one",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HERO",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/VCI400_Hero_Final.jpg",
+     "shows": "left one at an angle",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "ramp",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Pull the saddle outline across the width.", "Groove.", "Round the edges."],
+   "unknown": ["exact curve of the ramps"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "mini_cap",
+   "name": "Small fader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 9.4, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.3, "how": "width"},
+     "d": {"v": 6.0, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.5, "how": "depth at its foot"},
+     "h": {"v": 9.8, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "white line above the faceplate"},
+     "color": "#141416",
+     "finish": "plastic",
+     "line": true
+    }
+   },
+   "dims": {
+    "line_w": {"v": 0.8, "c": "photo", "src": "TOPLIT", "tol": 0.2, "how": "white line along its ridge"},
+    "ridge_d": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.5, "how": "ridge"},
+    "base_above_panel": {"v": 1.0, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "gap under the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+HERO+ANGLE",
+    "tol": 0.5,
+    "solids": [
+     {
+      "xy": [
+       [1.7, -3.0], [2.85, -2.77], [3.82, -2.12], [4.47, -1.15], [4.7, 0.0], [4.47, 1.15], [3.82, 2.12], [2.85, 2.77], [1.7, 3.0], [-1.7, 3.0], [-2.85, 2.77], [-3.82, 2.12],
+       [-4.47, 1.15], [-4.7, 0.0], [-4.47, -1.15], [-3.82, -2.12], [-2.85, -2.77], [-1.7, -3.0]
+      ],
+      "h": 8.8,
+      "at": [0, 0, 1.0],
+      "within": {"pts": [[-3.0, 1.0], [3.0, 1.0], [2.6, 5.5], [1.3, 9.4], [1.0, 9.7], [-1.0, 9.7], [-1.3, 9.4], [-2.6, 5.5]], "d": 12, "turn": 90}
+     },
+     {"box": [9.0, 0.8, 0.12], "at": [0, 0, 9.68], "colour": "#f2f2ef"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black with a white line",
+   "detail": ["Oval foot that narrows to a ridge."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 15.0, "c": "photo", "src": "TOPLIT", "tol": 0.4, "how": "outer lines of its scale"}},
+   "references": [
+    {
+     "source": "MINI",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Minifader_Vestax_VCI_40030.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "from the front",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Oval body, both long sides slanted.", "White line."],
+   "unknown": ["exact curve"],
+   "used_for": ["mixer.small_fader"]
+  },
+  {
+   "id": "fader_light",
+   "name": "Light strip in a channel fader slot",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 2.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "clear strip beside the lever"},
+    "d": {"v": 57.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "as long as the slot"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "its face lies a little below the faceplate"}
+   },
+   "dims": {"led_count": {"v": 11.0, "c": "photo", "src": "TOPLIT+LIT", "tol": 2, "how": "bright steps on the lit picture"}},
+   "look": {"type": "led", "style": "strip"},
+   "material": "clear plastic",
+   "colour": "#4a4d50",
+   "finish": "clear, dark when off",
+   "light": {"colour": "A and B amber #ff9a1e, C and D red #ff2a2a", "where": "lights up to the level of the channel"},
+   "references": [
+    {
+     "source": "LIT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Colorfader.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "C lit red",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Clear bar inside the slot, 0.8 mm under the top face."],
+   "used_for": ["mixer.fader_light_c", "mixer.fader_light_a", "mixer.fader_light_b", "mixer.fader_light_d"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Meter window with the glowing emblem",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "x 218 to 238.6"},
+    "d": {"v": 112.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "y 153.2 to 265.2"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "level with the faceplate, only a fine edge shows"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "led_w": {"v": 1.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bar"},
+    "led_d": {"v": 4.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bar"},
+    "led_pitch": {"v": 6.02, "c": "photo", "src": "TOP", "tol": 0.05, "how": "ten steps"},
+    "column_gap": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.2, "how": "between the columns"},
+    "opening_w": {"v": 21.0, "c": "est", "src": null, "tol": 0.3, "how": "seat"},
+    "opening_d": {"v": 112.4, "c": "est", "src": null, "tol": 0.3, "how": "seat"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#0e0e10",
+   "finish": "gloss black",
+   "detail": ["Leave the emblem zone blank."],
+   "light": {"colour": "2 red, 1 orange, 8 green in each column; the emblem behind the window glows red", "count": 22},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "LIT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Colorfader.jpg",
+     "shows": "on",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Slab level with the faceplate.", "Two columns of eleven bars behind it."],
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "led_dot",
+   "name": "Round lamp",
+   "kind": "led",
+   "count": 11,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "dome"},
+    "h": {"v": 1.2, "c": "photo", "src": "TOP+FRONT", "tol": 0.5, "how": "dome above the faceplate"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "hole"}},
+   "profile": {"rz": [[0, 0], [1.5, 0], [1.45, 0.5], [1.1, 0.95], [0.6, 1.15], [0, 1.2]], "base": "top face", "c": "photo", "src": "TOP", "tol": 0.4},
+   "look": {"type": "led", "style": "dome"},
+   "material": "tinted clear plastic",
+   "colour": "#8a1620",
+   "finish": "glossy dome",
+   "light": {"colour": "red; PICK UP and USB green"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "eleven lamps",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FILTER",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Filterpoti_Vestax_VCI_40015.jpg",
+     "shows": "beside FILTER",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Small dome."],
+   "used_for": [
+    "deck_left.led_pickup",
+    "deck_left.led_zero",
+    "deck_right.led_pickup",
+    "deck_right.led_zero",
+    "mixer.led_filter_c",
+    "mixer.led_filter_a",
+    "mixer.led_filter_b",
+    "mixer.led_filter_d",
+    "mixer.led_usb",
+    "mixer.led_adaptor",
+    "mixer.led_data"
+   ]
+  },
+  {
+   "id": "toggle_well",
+   "name": "Oval well of the DECK SELECT switch",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.0, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "x 11.5 to 30.5"},
+    "d": {"v": 10.2, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "y 142.5 to 152.7"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "a hollow pressed into the faceplate"}
+   },
+   "dims": {
+    "depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "soft hollow, deepest round the lever"},
+    "hole_w": {"v": 9.0, "c": "photo", "src": "ANGLE", "tol": 1.0, "how": "dark opening round the lever"},
+    "hole_d": {"v": 4.5, "c": "photo", "src": "ANGLE", "tol": 0.8, "how": "dark opening round the lever"},
+    "opening_w": {"v": 19.0, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "well"},
+    "opening_d": {"v": 10.2, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "well"},
+    "opening_corner_r": {"v": 5.05, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "round ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [4.4, -5.1], [6.35, -4.71], [8.01, -3.61], [9.11, -1.95], [9.5, 0.0], [9.11, 1.95], [8.01, 3.61], [6.35, 4.71], [4.4, 5.1], [-4.4, 5.1], [-6.35, 4.71], [-8.01, 3.61],
+       [-9.11, 1.95], [-9.5, 0.0], [-9.11, -1.95], [-8.01, -3.61], [-6.35, -4.71], [-4.4, -5.1]
+      ],
+      "holes": [
+       [
+        [4.3, -3.7], [5.72, -3.42], [6.92, -2.62], [7.72, -1.42], [8.0, 0.0], [7.72, 1.42], [6.92, 2.62], [5.72, 3.42], [4.3, 3.7], [-4.3, 3.7], [-5.72, 3.42], [-6.92, 2.62],
+        [-7.72, 1.42], [-8.0, 0.0], [-7.72, -1.42], [-6.92, -2.62], [-5.72, -3.42], [-4.3, -3.7]
+       ]
+      ],
+      "h": 1.6,
+      "at": [0, 0, -1.5]
+     },
+     {
+      "xy": [
+       [4.4, -5.1], [6.35, -4.71], [8.01, -3.61], [9.11, -1.95], [9.5, 0.0], [9.11, 1.95], [8.01, 3.61], [6.35, 4.71], [4.4, 5.1], [-4.4, 5.1], [-6.35, 4.71], [-8.01, 3.61],
+       [-9.11, 1.95], [-9.5, 0.0], [-9.11, -1.95], [-8.01, -3.61], [-6.35, -4.71], [-4.4, -5.1]
+      ],
+      "holes": [
+       [
+        [2.15, -2.6], [3.14, -2.4], [3.99, -1.84], [4.55, -0.99], [4.75, 0.0], [4.55, 0.99], [3.99, 1.84], [3.14, 2.4], [2.15, 2.6], [-2.15, 2.6], [-3.14, 2.4],
+        [-3.99, 1.84], [-4.55, 0.99], [-4.75, 0.0], [-4.55, -0.99], [-3.99, -1.84], [-3.14, -2.4], [-2.15, -2.6]
+       ]
+      ],
+      "h": 0.6,
+      "at": [0, 0, -2.4]
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+TOPLIT+ANGLE",
+    "tol": 0.6
+   },
+   "look": {"type": "bezel"},
+   "material": "part of the faceplate",
+   "colour": "#1b1b1d",
+   "finish": "black, matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "left one",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "both",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "both with the dark opening",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Oval hollow with soft edges.", "Opening for the lever."],
+   "unknown": ["exact depth"],
+   "used_for": ["deck_left.deck_select_well", "deck_right.deck_select_well"]
+  },
+  {
+   "id": "toggle_lever",
+   "name": "DECK SELECT lever",
+   "kind": "lever",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.3, "c": "photo", "src": "TOP+TOPLIT", "tol": 0.4, "how": "lever at its tip"},
+    "h": {"v": 1.5, "c": "photo", "src": "TOP+TOPLIT+ANGLE+HERO", "tol": 0.6, "how": "middle of the tip above the faceplate"}
+   },
+   "dims": {
+    "tip_shift": {"v": 2.1, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "the tip stands this far to each side of the middle"},
+    "length_seen": {"v": 5.5, "c": "est", "src": null, "tol": 1.5, "how": "lever from the well to the tip"},
+    "lean_deg": {"v": 20.0, "c": "est", "src": null, "tol": 6, "how": "to either side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -4.0], [2.0, -4.0], [2.6, 0.8], [2.4, 1.4], [0, 1.6]], "axis": [-0.34, 0, 0.94]}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+TOPLIT+ANGLE",
+    "tol": 0.7
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#c9cbcc"},
+   "material": "nickel-plated metal",
+   "colour": "#c9cbcc",
+   "finish": "bright, flat bevelled tip",
+   "motion": {"kind": "tilt", "axis": "x", "positions": 2},
+   "references": [
+    {
+     "source": "TOPLIT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-flat/vestax-vci-400-top-down-flat-xl.jpg",
+     "shows": "both from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "both from the front",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "HERO",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/VCI400_Hero_Final.jpg",
+     "shows": "left one",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    }
+   ],
+   "build": ["Short round lever, thicker at its flat tip.", "Lean it to C / A or B / D."],
+   "unknown": ["pivot height"],
+   "used_for": ["deck_left.deck_select", "deck_right.deck_select"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Jog wheel, clear outer ring",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 125.0, "c": "pub", "src": "BONEDO", "how": "jog wheel diameter; the pictures give 126"},
+    "h": {"v": 7.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "upper face above the faceplate"}
+   },
+   "dims": {
+    "clear_width": {"v": 7.0, "c": "pub", "src": "BONEDO", "how": "about 7 mm of clear plexiglass outside the metal plate; the pictures give 6.2"},
+    "underside_z": {"v": 2.5, "c": "photo", "src": "LEFT+FRONT", "tol": 0.6, "how": "lower edge of the ring, a dark gap below it"},
+    "inner_dia": {"v": 107.0, "c": "photo", "src": "HERO", "tol": 4, "how": "it reaches under the silver ring"}
+   },
+   "profile": {
+    "rz": [[50, 2.5], [62.0, 2.5], [62.5, 3.0], [62.5, 6.5], [62.0, 7.0], [50, 7.0], [50, 2.5]],
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+FRONT+REAR+LEFT",
+    "tol": 0.5
+   },
+   "look": {"type": "jog_wheel", "style": "clear_ring", "top_color": "#19191b"},
+   "material": "clear acrylic (bonedo: plexiglass)",
+   "colour": "#8d98ad",
+   "finish": "polished, edge shines blue",
+   "detail": ["Clear: you see the dark faceplate through it.", "Blue light in its edge on several pictures."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Seitenansicht_Vestax_VCI_40021.jpg",
+     "shows": "edge from the side",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HERO",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/VCI400_Hero_Final.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "clear drum without the plate",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Clear ring with small bevels."],
+   "unknown": ["how it is lit"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, silver ring",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 113.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 2.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "own height; its inner upper edge lies 9.0 above the faceplate"}
+   },
+   "dims": {
+    "inner_dia": {"v": 107.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "where the black plate begins"},
+    "outer_top_z": {"v": 8.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "outer upper edge, a little lower"}
+   },
+   "profile": {
+    "rz": [[53.0, 0], [56.6, 0], [56.6, 1.2], [56.2, 1.5], [53.6, 2.2], [53.0, 2.2], [53.0, 0]],
+    "base": "6.8 mm above the top face",
+    "c": "photo",
+    "src": "TOP+HERO+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "ring", "color": "#c6c8c8"},
+   "material": "aluminium, part of the touch plate",
+   "colour": "#c6c8c8",
+   "finish": "bright turned bevel",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Seitenansicht_Vestax_VCI_40021.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "JOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Jogwheel1_Vestax_VCI_40016.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Bevelled ring."],
+   "used_for": ["deck_left.jog_rim", "deck_right.jog_rim"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, black touch plate",
+   "kind": "platter",
+   "count": 2,
+   "size": {
+    "dia": {"v": 107.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "inside the silver ring"},
+    "h": {"v": 2.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "own height; its face lies 9.0 above the faceplate"}
+   },
+   "dims": {
+    "groove_count": {"v": 16.0, "c": "photo", "src": "TOP+HERO", "tol": 1, "how": "counted on five stretches of two wheels, unrolled round the axis"},
+    "groove_r0": {"v": 30.0, "c": "photo", "src": "TOP+HERO", "tol": 0.4, "how": "innermost groove"},
+    "groove_r1": {"v": 51.4, "c": "photo", "src": "TOP+HERO", "tol": 0.4, "how": "outermost groove"},
+    "groove_pitch": {"v": 1.43, "c": "photo", "src": "TOP+HERO", "tol": 0.03, "how": "from groove to groove"},
+    "groove_depth": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "fine turned grooves"},
+    "screw_circle_r": {"v": 22.9, "c": "photo", "src": "TOP+HERO", "tol": 0.6, "how": "mean of twelve screws on two pictures"}
+   },
+   "profile": {
+    "rz": [
+     [18.2, 0], [52.9, 0], [52.9, 2.2], [51.85, 2.2], [51.65, 1.95], [51.35, 1.95], [51.15, 2.2], [50.42, 2.2], [50.22, 1.95], [49.92, 1.95], [49.72, 2.2], [48.99, 2.2],
+     [48.79, 1.95], [48.49, 1.95], [48.29, 2.2], [47.56, 2.2], [47.36, 1.95], [47.06, 1.95], [46.86, 2.2], [46.13, 2.2], [45.93, 1.95], [45.63, 1.95], [45.43, 2.2],
+     [44.7, 2.2], [44.5, 1.95], [44.2, 1.95], [44.0, 2.2], [43.27, 2.2], [43.07, 1.95], [42.77, 1.95], [42.57, 2.2], [41.84, 2.2], [41.64, 1.95], [41.34, 1.95], [41.14, 2.2],
+     [40.41, 2.2], [40.21, 1.95], [39.91, 1.95], [39.71, 2.2], [38.98, 2.2], [38.78, 1.95], [38.48, 1.95], [38.28, 2.2], [37.55, 2.2], [37.35, 1.95], [37.05, 1.95],
+     [36.85, 2.2], [36.12, 2.2], [35.92, 1.95], [35.62, 1.95], [35.42, 2.2], [34.69, 2.2], [34.49, 1.95], [34.19, 1.95], [33.99, 2.2], [33.26, 2.2], [33.06, 1.95],
+     [32.76, 1.95], [32.56, 2.2], [31.83, 2.2], [31.63, 1.95], [31.33, 1.95], [31.13, 2.2], [30.4, 2.2], [30.2, 1.95], [29.9, 1.95], [29.7, 2.2], [18.2, 2.2], [18.2, 0]
+    ],
+    "base": "6.8 mm above the top face",
+    "c": "photo",
+    "src": "HERO+TOP+JOG",
+    "tol": 0.5
+   },
+   "look": {"type": "jog_plate", "color": "#19191b"},
+   "material": "aluminium, black anodised (est)",
+   "colour": "#19191b",
+   "finish": "black, satin, fine round grooves; dark letters round the middle knob, hardly visible",
+   "detail": ["Glossy black letters on the matt plate: LOOSEN and TIGHTEN with arrows near the middle knob; leave the maker's name out."],
+   "references": [
+    {
+     "source": "JOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Jogwheel1_Vestax_VCI_40016.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HERO",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/VCI400_Hero_Final.jpg",
+     "shows": "left one",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    }
+   ],
+   "build": ["Flat disc with 16 fine grooves.", "Three screws, middle knob."],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jog_dial",
+   "name": "Jog wheel, middle knob (torque)",
+   "kind": "dial",
+   "count": 2,
+   "size": {
+    "dia": {"v": 36.2, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "outer edge"},
+    "h": {"v": 3.0, "c": "photo", "src": "TOP+HERO+FRONT+REAR", "tol": 0.4, "how": "own height; its rim lies 9.8 above the faceplate"}
+   },
+   "dims": {
+    "hollow_count": {"v": 3.0, "c": "photo", "src": "JOG", "tol": 0, "how": "bow-shaped hollows for the fingers"},
+    "hollow_depth": {"v": 1.8, "c": "est", "src": null, "tol": 0.8, "how": "flat floor, seen from its shaded side"},
+    "hollow_outer_r": {"v": 15.9, "c": "photo", "src": "TOP+HERO", "tol": 0.4, "how": "outer edge of each hollow runs parallel to the rim"},
+    "hollow_inner_r": {"v": 8.3, "c": "photo", "src": "TOP", "tol": 0.5, "how": "inner edge bows toward the axis, nearest point"},
+    "hollow_span_deg": {"v": 98.0, "c": "photo", "src": "TOP", "tol": 4, "how": "from tip to tip"},
+    "hollow_slope_w": {"v": 2.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "slanted inner wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "6.8 mm above the top face",
+    "c": "photo",
+    "src": "JOG+HERO+TOP",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0], [17.9, 0], [18.1, 2.4], [17.5, 3.0], [0, 3.0]]},
+     {
+      "xy": [
+       [-12.0, -10.43], [-10.4, -12.03], [-8.58, -13.39], [-6.59, -14.47], [-4.47, -15.26], [-2.26, -15.74], [0.0, -15.9], [2.26, -15.74], [4.47, -15.26], [6.59, -14.47],
+       [8.58, -13.39], [10.4, -12.03], [12.0, -10.43], [10.06, -9.78], [8.09, -9.25], [6.09, -8.84], [4.07, -8.54], [2.04, -8.36], [0.0, -8.3], [-2.04, -8.36],
+       [-4.07, -8.54], [-6.09, -8.84], [-8.09, -9.25], [-10.06, -9.78]
+      ],
+      "h": 3,
+      "at": [0, 0, 2.55],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-11.29, -10.91], [-9.74, -12.32], [-8.01, -13.5], [-6.13, -14.45], [-4.15, -15.14], [-2.09, -15.56], [0.0, -15.7], [2.09, -15.56], [4.15, -15.14], [6.13, -14.45],
+       [8.01, -13.5], [9.74, -12.32], [11.29, -10.91], [9.47, -10.33], [7.61, -9.85], [5.73, -9.48], [3.83, -9.21], [1.92, -9.05], [0.0, -9.0], [-1.92, -9.05],
+       [-3.83, -9.21], [-5.73, -9.48], [-7.61, -9.85], [-9.47, -10.33]
+      ],
+      "h": 3,
+      "at": [0, 0, 2.1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.57, -11.34], [-9.07, -12.57], [-7.44, -13.6], [-5.68, -14.42], [-3.84, -15.02], [-1.93, -15.38], [0.0, -15.5], [1.93, -15.38], [3.84, -15.02], [5.68, -14.42],
+       [7.44, -13.6], [9.07, -12.57], [10.57, -11.34], [8.85, -10.84], [7.11, -10.43], [5.35, -10.11], [3.57, -9.88], [1.79, -9.75], [0.0, -9.7], [-1.79, -9.75],
+       [-3.57, -9.88], [-5.35, -10.11], [-7.11, -10.43], [-8.85, -10.84]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.65],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-9.83, -11.72], [-8.41, -12.78], [-6.87, -13.67], [-5.23, -14.38], [-3.53, -14.89], [-1.78, -15.2], [0.0, -15.3], [1.78, -15.2], [3.53, -14.89], [5.23, -14.38],
+       [6.87, -13.67], [8.41, -12.78], [9.83, -11.72], [8.23, -11.32], [6.6, -10.99], [4.96, -10.73], [3.31, -10.55], [1.66, -10.44], [0.0, -10.4], [-1.66, -10.44],
+       [-3.31, -10.55], [-4.96, -10.73], [-6.6, -10.99], [-8.23, -11.32]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.2],
+      "cut": true
+     },
+     {
+      "xy": [
+       [15.03, -5.18], [15.62, -2.99], [15.89, -0.74], [15.83, 1.53], [15.45, 3.76], [14.76, 5.91], [13.77, 7.95], [12.5, 9.83], [10.98, 11.5], [9.24, 12.94], [7.31, 14.13],
+       [5.22, 15.02], [3.03, 15.61], [3.44, 13.6], [3.97, 11.63], [4.61, 9.69], [5.36, 7.79], [6.22, 5.95], [7.19, 4.15], [8.26, 2.41], [9.43, 0.75], [10.7, -0.85],
+       [12.06, -2.38], [13.5, -3.82]
+      ],
+      "h": 3,
+      "at": [0, 0, 2.55],
+      "cut": true
+     },
+     {
+      "xy": [
+       [15.09, -4.32], [15.54, -2.28], [15.7, -0.19], [15.58, 1.92], [15.19, 3.98], [14.52, 5.97], [13.6, 7.85], [12.43, 9.59], [11.04, 11.16], [9.45, 12.53], [7.69, 13.69],
+       [5.8, 14.6], [3.8, 15.23], [4.21, 13.37], [4.73, 11.52], [5.34, 9.7], [6.06, 7.92], [6.88, 6.19], [7.79, 4.5], [8.8, 2.86], [9.89, 1.29], [11.07, -0.22],
+       [12.34, -1.67], [13.68, -3.04]
+      ],
+      "h": 3,
+      "at": [0, 0, 2.1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [15.11, -3.48], [15.42, -1.57], [15.5, 0.36], [15.33, 2.29], [14.93, 4.18], [14.28, 6.02], [13.42, 7.75], [12.35, 9.36], [11.09, 10.84], [9.65, 12.13], [8.06, 13.24],
+       [6.35, 14.14], [4.54, 14.82], [4.96, 13.08], [5.48, 11.37], [6.08, 9.69], [6.77, 8.03], [7.55, 6.43], [8.4, 4.85], [9.34, 3.32], [10.34, 1.85], [11.43, 0.42],
+       [12.59, -0.94], [13.81, -2.24]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.65],
+      "cut": true
+     },
+     {
+      "xy": [
+       [15.06, -2.65], [15.27, -0.89], [15.27, 0.89], [15.07, 2.66], [14.66, 4.39], [14.05, 6.06], [13.25, 7.65], [12.27, 9.14], [11.13, 10.5], [9.84, 11.72], [8.4, 12.78],
+       [6.86, 13.67], [5.23, 14.37], [5.69, 12.79], [6.22, 11.21], [6.81, 9.66], [7.48, 8.14], [8.21, 6.66], [9.01, 5.2], [9.87, 3.78], [10.79, 2.41], [11.77, 1.07],
+       [12.82, -0.22], [13.92, -1.47]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.2],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-3.03, 15.61], [-5.22, 15.02], [-7.31, 14.13], [-9.24, 12.94], [-10.98, 11.5], [-12.5, 9.83], [-13.77, 7.95], [-14.76, 5.91], [-15.45, 3.76], [-15.83, 1.53],
+       [-15.89, -0.74], [-15.62, -2.99], [-15.03, -5.18], [-13.5, -3.82], [-12.06, -2.38], [-10.7, -0.85], [-9.43, 0.75], [-8.26, 2.41], [-7.19, 4.15], [-6.22, 5.95],
+       [-5.36, 7.79], [-4.61, 9.69], [-3.97, 11.63], [-3.44, 13.6]
+      ],
+      "h": 3,
+      "at": [0, 0, 2.55],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-3.8, 15.23], [-5.8, 14.6], [-7.69, 13.69], [-9.45, 12.53], [-11.04, 11.16], [-12.43, 9.59], [-13.6, 7.85], [-14.52, 5.97], [-15.19, 3.98], [-15.58, 1.92],
+       [-15.7, -0.19], [-15.54, -2.28], [-15.09, -4.32], [-13.68, -3.04], [-12.34, -1.67], [-11.07, -0.22], [-9.89, 1.29], [-8.8, 2.86], [-7.79, 4.5], [-6.88, 6.19],
+       [-6.06, 7.92], [-5.34, 9.7], [-4.73, 11.52], [-4.21, 13.37]
+      ],
+      "h": 3,
+      "at": [0, 0, 2.1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-4.54, 14.82], [-6.35, 14.14], [-8.06, 13.24], [-9.65, 12.13], [-11.09, 10.84], [-12.35, 9.36], [-13.42, 7.75], [-14.28, 6.02], [-14.93, 4.18], [-15.33, 2.29],
+       [-15.5, 0.36], [-15.42, -1.57], [-15.11, -3.48], [-13.81, -2.24], [-12.59, -0.94], [-11.43, 0.42], [-10.34, 1.85], [-9.34, 3.32], [-8.4, 4.85], [-7.55, 6.43],
+       [-6.77, 8.03], [-6.08, 9.69], [-5.48, 11.37], [-4.96, 13.08]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.65],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-5.23, 14.37], [-6.86, 13.67], [-8.4, 12.78], [-9.84, 11.72], [-11.13, 10.5], [-12.27, 9.14], [-13.25, 7.65], [-14.05, 6.06], [-14.66, 4.39], [-15.07, 2.66],
+       [-15.27, 0.89], [-15.27, -0.89], [-15.06, -2.65], [-13.92, -1.47], [-12.82, -0.22], [-11.77, 1.07], [-10.79, 2.41], [-9.87, 3.78], [-9.01, 5.2], [-8.21, 6.66],
+       [-7.48, 8.14], [-6.81, 9.66], [-6.22, 11.21], [-5.69, 12.79]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.2],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "dial", "color": "#17171a"},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "matt black",
+   "detail": ["Turn it to LOOSEN or TIGHTEN the wheel.", "Three hollows leave a three-pointed web between them."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "JOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Jogwheel1_Vestax_VCI_40016.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/top-down-angle/vestax-vci-400-top-down-angle-xl.jpg",
+     "shows": "both",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Low disc.", "Three lens-shaped hollows with a steep outer and a slanted inner wall (four steps in the profile stand for the slope)."],
+   "unknown": ["depth of the hollows"],
+   "used_for": ["deck_left.jog_dial", "deck_right.jog_dial"]
+  },
+  {
+   "id": "jog_screw",
+   "name": "Jog wheel screw",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 7.0, "c": "photo", "src": "TOP+HERO", "tol": 0.3, "how": "bright flat head"},
+    "h": {"v": 0.8, "c": "photo", "src": "FRONT+LEFT", "tol": 0.4, "how": "head above the plate"}
+   },
+   "dims": {"cross_w": {"v": 3.4, "c": "photo", "src": "TOP+JOG", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.5, 0], [3.5, 0.28], [3.01, 0.62], [1.93, 0.8], [0, 0.8]]},
+     {"box": [3.4, 0.9, 0.8], "r": 0.2, "at": [0, 0, 0.32], "turn": 45, "cut": true},
+     {"box": [0.9, 3.4, 0.8], "r": 0.2, "at": [0, 0, 0.32], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "TOP+JOG",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#c3bfb6",
+   "finish": "nickel, bright",
+   "detail": ["Phillips, bright."],
+   "references": [
+    {
+     "source": "JOG",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Jogwheel1_Vestax_VCI_40016.jpg",
+     "shows": "three close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "TOP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/teaser_Vestax_VCI_40028.jpg",
+     "shows": "three on each wheel",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Seitenansicht_Vestax_VCI_40021.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Head with a cross recess.", "Turn each one to another angle."],
+   "unknown": ["thread, length"],
+   "used_for": ["deck_left.jog_screw_1", "deck_left.jog_screw_2", "deck_left.jog_screw_3", "deck_right.jog_screw_1", "deck_right.jog_screw_2", "deck_right.jog_screw_3"]
+  },
+  {
+   "id": "jog_base",
+   "name": "Dark gap under the jog wheel",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 118.0, "c": "est", "src": null, "tol": 6, "how": "opening in the faceplate under the wheel, hidden"},
+    "h": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "gap"}
+   },
+   "dims": {"inner_dia": {"v": 60.0, "c": "est", "src": null, "tol": 20, "how": "hidden"}},
+   "look": {"type": "ring", "color": "#0b0b0c"},
+   "material": "shadow and drum below",
+   "colour": "#0b0b0c",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Seitenansicht_Vestax_VCI_40021.jpg",
+     "shows": "dark gap under the ring",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://djworx.com/wp-content/uploads/2014/02/mini-innofader_9.jpg",
+     "shows": "drum with screw lugs under the wheel",
+     "found_on": "https://djworx.com/plugging-playing-mini-innofader/"
+    }
+   ],
+   "build": ["Dark disc, 2.5 mm high, narrower than the clear ring."],
+   "unknown": ["size of the hidden opening"],
+   "used_for": ["deck_left.jog_base", "deck_right.jog_base"]
+  },
+  {
+   "id": "push_knob",
+   "name": "Small push-in knob (TOUCH SENSOR, CF CURVE)",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 7.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "knob inside its round well"},
+    "protrude": {"v": 4.2, "c": "photo", "src": "UNDER", "tol": 1.2, "how": "tip from the front wall when it is popped out; pushed in it lies level"}
+   },
+   "dims": {
+    "well_dia": {"v": 13.2, "c": "photo", "src": "FRONT+USEDFRONT", "tol": 0.3, "how": "round well in the front wall"},
+    "well_step_dia": {"v": 9.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "bright ring inside the well"},
+    "well_depth": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "dark well"},
+    "opening_dia": {"v": 13.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "well"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[4.8, 0.05], [6.6, 0.05], [6.6, 0.3], [4.8, 0.2], [4.8, 0.05]], "colour": "#0b0b0c"}, {"rz": [[0, 0], [3.8, 0], [3.75, 3.6], [3.3, 4.2], [0, 4.2]]}],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+UNDER",
+    "tol": 1.0
+   },
+   "look": {"type": "knob", "style": "pointer smooth", "cap_color": "#161618", "body_color": "#121214"},
+   "material": "plastic",
+   "colour": "#151517",
+   "finish": "satin black",
+   "motion": {"kind": "push to pop out, rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "three, pushed in",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HATCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul1_Vestax_VCI_40024.jpg",
+     "shows": "two popped out",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "USEDFRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ceda2ba4-bee2-4a30-a3d6-9d7bdbbd89f0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "three",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2441785600-vestax-vci-400-dj-controller-nieuw-in-doos"
+    }
+   ],
+   "build": ["Round well with a step.", "Small knob in it."],
+   "unknown": ["depth of the well"],
+   "used_for": ["front.touch_left", "front.touch_right", "front.cf_curve"]
+  },
+  {
+   "id": "phones_knob",
+   "name": "Headphone knob, push-in",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 12.0, "c": "photo", "src": "TOPLIT+FRONT", "tol": 0.4, "how": "knob"},
+    "protrude": {"v": 11.2, "c": "photo", "src": "TOPLIT", "tol": 0.8, "how": "tip from the front wall when popped out"}
+   },
+   "dims": {
+    "well_dia": {"v": 18.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "round well in the front wall"},
+    "pointer_w": {"v": 0.9, "c": "photo", "src": "TOPLIT+RIGHT", "tol": 0.3, "how": "light line down the side and on the tip"},
+    "opening_dia": {"v": 18.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "well"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[6.4, 0.05], [9.1, 0.05], [9.1, 0.3], [6.4, 0.2], [6.4, 0.05]], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [6.1, 0], [6.0, 10.4], [5.4, 11.2], [0, 11.2]]},
+     {"box": [0.9, 4.0, 0.1], "at": [0, -3.4, 11.16], "colour": "#c9cbc8"}
+    ],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+TOPLIT+RIGHT",
+    "tol": 0.8
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "cap_color": "#171719", "body_color": "#121214"},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "matt black, fine knurl",
+   "motion": {"kind": "push to pop out, rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "RIGHT",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_44.jpg",
+     "shows": "both popped out",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HATCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul1_Vestax_VCI_40024.jpg",
+     "shows": "both from below",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Round well.", "Knurled knob with a line."],
+   "unknown": ["depth of the well"],
+   "used_for": ["front.cue_master", "front.phones_level"]
+  },
+  {
+   "id": "mode_switch",
+   "name": "MODE slide switch in its window",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.5, "c": "photo", "src": "FRONT+USEDFRONT", "tol": 0.6, "how": "sunk window with slanted sides"},
+    "d": {"v": 10.0, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "height of the window, z 13.2 to 23.2"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "the slider does not reach the wall face"}
+   },
+   "dims": {
+    "slot_w": {"v": 8.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "dark opening"},
+    "slot_h": {"v": 5.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "dark opening"},
+    "slider_w": {"v": 3.4, "c": "photo", "src": "MODE", "tol": 0.5, "how": "slider"},
+    "window_depth": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "sunk window"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[-10.25, -5], [10.25, -5], [9.0, 5], [-9.0, 5]], "h": 0.1, "colour": "#3a3b3f"},
+     {"box": [8.2, 5.3, 0.16], "at": [0.3, 0.7, 0], "colour": "#0a0a0b"},
+     {"box": [3.4, 4.6, 0.6], "at": [0.3, 0.7, 0], "r": 0.2, "colour": "#1c1c1e"}
+    ],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+MODE",
+    "tol": 0.6
+   },
+   "look": {"type": "switch", "style": "slide", "positions": 3},
+   "material": "black plastic",
+   "colour": "#1c1c1e",
+   "finish": "satin",
+   "detail": ["Three positions; three dots are printed on the faceplate above it."],
+   "motion": {"kind": "slide", "axis": "x", "positions": 3, "travel_mm": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "inside the 8.2 mm opening"}},
+   "references": [
+    {
+     "source": "MODE",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modeselect_VCI_400.jpg",
+     "shows": "left one close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "HATCH",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul1_Vestax_VCI_40024.jpg",
+     "shows": "both from below",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Sunk window with slanted sides.", "Small ribbed slider."],
+   "unknown": ["depth of the window"],
+   "used_for": ["front.mode_left", "front.mode_right"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "6.35 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.3, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "bright ring"},
+    "protrude": {"v": 0.8, "c": "photo", "src": "RIGHT", "tol": 0.5, "how": "ring stands a little out of the wall"}
+   },
+   "dims": {"hole_dia": {"v": 6.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "bore"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[3.3, 0], [4.65, 0], [4.65, 0.5], [4.3, 0.8], [3.3, 0.8], [3.3, 0]]}, {"cyl": [6.6, 0.2], "colour": "#050505"}],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated metal",
+   "colour": "#c4c6c6",
+   "finish": "bright ring",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Front_VCI_400.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_44.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "HATCHIN",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Modul2_Vestax_VCI_40025.jpg",
+     "shows": "from below",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Bright ring with a dark bore."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "level_knob",
+   "name": "LEVEL knob on the rear",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "TOP+TOPFAR+REARSTR", "tol": 0.4, "how": "foot of the body"},
+    "protrude": {"v": 16.6, "c": "photo", "src": "TOP+TOPLIT+TOPFAR", "tol": 1.2, "how": "tip from the rear panel"},
+    "top_dia": {"v": 7.1, "c": "photo", "src": "TOPLIT+TOPFAR", "tol": 0.4, "how": "tip, before its rounded edge"}
+   },
+   "dims": {
+    "rib_w": {"v": 1.0, "c": "photo", "src": "TOPLIT", "tol": 0.3, "how": "raised pointer rib"},
+    "out_of_case": {"v": 13.3, "c": "photo", "src": "TOP+TOPLIT+TOPFAR", "tol": 0.5, "how": "tip beyond the edge of the faceplate"},
+    "body_from_panel": {"v": 4.8, "c": "photo", "src": "TOP", "tol": 0.8, "how": "a gap with the threaded neck shows between nut and knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 4.8], [4.5, 4.8], [4.4, 7.5], [4.1, 12.0], [3.7, 15.3], [3.1, 16.3], [0, 16.6]]},
+     {"cyl": [6.0, 5.0], "colour": "#b9b8b4", "metal": true},
+     {"box": [1.0, 3.4, 0.9], "at": [0, -2.0, 16.2], "r": 0.3},
+     {"box": [1.0, 0.8, 11.0], "at": [0, -3.9, 5.2], "r": 0.2}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "TOPFAR+REARSTR+LINE",
+    "tol": 0.6
+   },
+   "look": {"type": "knob", "style": "pointer smooth", "cap_color": "#1b1b1d", "body_color": "#171719"},
+   "material": "soft plastic",
+   "colour": "#1d1d1f",
+   "finish": "matt black, black rib as pointer",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "MIN and MAX printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "two close",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "two close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "from the tip",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "TOPFAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/09/VCI-400_top_m.jpeg",
+     "shows": "outline beyond the case",
+     "found_on": "https://djtechtools.com/2011/09/30/vestax-vci-400-exclusive-video-and-photos/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Add the rib."],
+   "unknown": ["shaft"],
+   "used_for": ["rear.mic1_level", "rear.mic2_level", "rear.line1_level", "rear.line2_level"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Hexagon nut with washer",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.5, "c": "photo", "src": "REARSTR+REAR", "tol": 0.3, "how": "washer"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 0.7, "how": "washer 0.6 and nut 2.0"}
+   },
+   "dims": {
+    "nut_across_corners": {"v": 12.6, "c": "photo", "src": "REARSTR", "tol": 0.5, "how": "corners of the nut"},
+    "thread_dia": {"v": 8.4, "c": "photo", "src": "LINE", "tol": 0.6, "how": "threaded neck"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.5, 0.6], "bevel": 0.1},
+     {"xy": [[5.46, 3.15], [0.0, 6.3], [-5.46, 3.15], [-5.46, -3.15], [-0.0, -6.3], [5.46, -3.15]], "h": 2.0, "at": [0, 0, 0.6]},
+     {"cyl": [8.4, 3.4], "at": [0, 0, 0]}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARSTR+LINE",
+    "tol": 0.5
+   },
+   "look": {"type": "screw", "style": "hex_nut"},
+   "material": "nickel-plated steel",
+   "colour": "#c9c8c4",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "close",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "four nuts",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Washer, hexagon nut, neck."],
+   "used_for": ["rear.mic1_level_nut", "rear.mic2_level_nut", "rear.line1_level_nut", "rear.line2_level_nut"]
+  },
+  {
+   "id": "combo_jack",
+   "name": "XLR / 6.35 mm combination socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.6, "c": "photo", "src": "REARSTR+REAR", "tol": 0.4, "how": "round collar"},
+    "protrude": {"v": 3.7, "c": "photo", "src": "TOP", "tol": 1.2, "how": "front of the collar"}
+   },
+   "dims": {
+    "insert_dia": {"v": 15.4, "c": "photo", "src": "REARSTR", "tol": 0.5, "how": "round insert"},
+    "jack_hole_dia": {"v": 6.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "middle bore"},
+    "pin_hole_dia": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "three holes round the bore"},
+    "screw_offset": {"v": 10.0, "c": "photo", "src": "REARSTR+REAR", "tol": 0.4, "how": "two screws, this far to the side and up or down of the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+REARSTR",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[8.4, 0], [11.3, 0], [11.3, 3.2], [10.8, 3.7], [9.0, 3.7], [8.4, 3.0], [8.4, 0]]},
+     {"cyl": [17.0, 0.4], "colour": "#0b0b0c"},
+     {"rz": [[3.3, 0], [7.7, 0], [7.7, 1.6], [7.3, 1.9], [3.3, 1.9], [3.3, 0]], "colour": "#26262a"},
+     {"box": [4.2, 2.6, 2.6], "at": [0, -9.6, 0], "colour": "#0a0a0b"},
+     {"cyl": [3.0, 3], "at": [-4.8, 0.2, 0.5], "cut": true},
+     {"cyl": [3.0, 3], "at": [4.8, 0.2, 0.5], "cut": true},
+     {"cyl": [3.0, 3], "at": [0, 4.8, 0.5], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "combo_xlr"},
+   "material": "black plastic",
+   "colour": "#19191c",
+   "finish": "satin black (leave the socket maker's name out)",
+   "references": [
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "both close",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "both straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Collar, insert with a clover-shaped opening, latch at the top."],
+   "unknown": ["depth"],
+   "standard_part": "combo-xlr-jack",
+   "used_for": ["rear.mic1", "rear.mic2"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR socket, male (MASTER OUT BAL.)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.5, "c": "photo", "src": "REARSTR+REAR", "tol": 0.4, "how": "round collar"},
+    "protrude": {"v": 2.7, "c": "est", "src": null, "tol": 0.6, "how": "usual collar of this socket type"}
+   },
+   "dims": {
+    "bore_dia": {"v": 17.3, "c": "photo", "src": "REAR", "tol": 0.6, "how": "open bore"},
+    "pin_dia": {"v": 2.3, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "gold pin"},
+    "pin_spacing": {"v": 7.8, "c": "photo", "src": "REARSTR+REAR", "tol": 0.3, "how": "between the two upper pins"},
+    "third_pin_below": {"v": 4.0, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "lower pin"},
+    "screw_offset": {"v": 10.0, "c": "photo", "src": "REARSTR+REAR", "tol": 0.4, "how": "two screws, this far to the side and up or down of the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR+REARSTR",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[8.63, -12], [11.25, -12], [11.25, 2.1], [10.8, 2.7], [9.1, 2.7], [8.63, 2.2], [8.63, -12]]},
+     {"cyl": [17.3, 0.5], "at": [0, 0, -12], "colour": "#141417"},
+     {"cyl": [2.3, 11.5], "at": [-3.9, 0.0, -12], "bevel": 0.6, "colour": "#d9a94e", "metal": true},
+     {"cyl": [2.3, 11.5], "at": [3.9, 0.0, -12], "bevel": 0.6, "colour": "#d9a94e", "metal": true},
+     {"cyl": [2.3, 11.5], "at": [0, 4.0, -12], "bevel": 0.6, "colour": "#d9a94e", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#19191c",
+   "finish": "satin black, gold pins",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "both straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Collar with a deep bore.", "Three gold pins."],
+   "unknown": ["depth of the bore"],
+   "standard_part": "xlr_male_pcb_neutrik_a",
+   "used_for": ["rear.bal_r", "rear.bal_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right channel)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.7, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "round opening in the panel"},
+    "protrude": {"v": 6.6, "c": "photo", "src": "TOP+TOPFAR", "tol": 1.0, "how": "end of the gold barrel; it stands 3.3 beyond the edge of the faceplate"}
+   },
+   "dims": {
+    "barrel_length": {
+     "v": 15.6,
+     "c": "est",
+     "src": null,
+     "tol": 2,
+     "how": "it stands on the board about 9 mm behind the panel: its foot is seen through the opening from behind and above"
+    },
+    "barrel_dia": {"v": 8.9, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "gold barrel"},
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "hole"},
+    "pitch": {"v": 14.7, "c": "photo", "src": "REARSTR", "tol": 0.2, "how": "to the other socket of the pair"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARSTR+LINE",
+    "tol": 0.7,
+    "solids": [
+     {"rz": [[1.7, -9], [3.3, -9], [3.3, 6.4], [1.7, 6.4], [1.7, -9]], "colour": "#a8242c"},
+     {"rz": [[3.3, -9], [4.45, -9], [4.45, 6.1], [4.1, 6.6], [3.3, 6.6], [3.3, -9]], "colour": "#cda766", "metal": true},
+     {"cyl": [11.6, 0.6], "at": [0, 0, -9.5], "colour": "#0a0a0b"},
+     {"cyl": [3.4, 0.4], "at": [0, 0, -8.8], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#a8242c",
+   "finish": "bright gold barrel",
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "four close",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "four straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Round opening in the panel, 1.4 mm of dark gap round the barrel.", "Gold barrel from the board outward, coloured insert."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.line1_r", "rear.line2_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left channel)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.7, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "round opening in the panel"},
+    "protrude": {"v": 6.6, "c": "photo", "src": "TOP+TOPFAR", "tol": 1.0, "how": "end of the gold barrel; it stands 3.3 beyond the edge of the faceplate"}
+   },
+   "dims": {
+    "barrel_length": {
+     "v": 15.6,
+     "c": "est",
+     "src": null,
+     "tol": 2,
+     "how": "it stands on the board about 9 mm behind the panel: its foot is seen through the opening from behind and above"
+    },
+    "barrel_dia": {"v": 8.9, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "gold barrel"},
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "hole"},
+    "pitch": {"v": 14.7, "c": "photo", "src": "REARSTR", "tol": 0.2, "how": "to the other socket of the pair"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARSTR+LINE",
+    "tol": 0.7,
+    "solids": [
+     {"rz": [[1.7, -9], [3.3, -9], [3.3, 6.4], [1.7, 6.4], [1.7, -9]], "colour": "#dcdcd6"},
+     {"rz": [[3.3, -9], [4.45, -9], [4.45, 6.1], [4.1, 6.6], [3.3, 6.6], [3.3, -9]], "colour": "#cda766", "metal": true},
+     {"cyl": [11.6, 0.6], "at": [0, 0, -9.5], "colour": "#0a0a0b"},
+     {"cyl": [3.4, 0.4], "at": [0, 0, -8.8], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#dcdcd6",
+   "finish": "bright gold barrel",
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "four close",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "four straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Round opening in the panel, 1.4 mm of dark gap round the barrel.", "Gold barrel from the board outward, coloured insert."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.line1_l", "rear.line2_l"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack with nut",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.8, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "washer"},
+    "protrude": {"v": 4.5, "c": "photo", "src": "LINE", "tol": 1.0, "how": "threaded neck"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.6, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "bore"},
+    "neck_dia": {"v": 9.4, "c": "photo", "src": "REARSTR", "tol": 0.5, "how": "threaded neck"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [13.8, 0.6], "bevel": 0.1},
+     {"xy": [[5.54, 3.2], [0.0, 6.4], [-5.54, 3.2], [-5.54, -3.2], [-0.0, -6.4], [5.54, -3.2]], "h": 2.2, "at": [0, 0, 0.6]},
+     {"rz": [[3.3, 0], [4.7, 0], [4.7, 4.1], [4.3, 4.5], [3.3, 4.5], [3.3, 0]]},
+     {"cyl": [6.6, 8], "at": [0, 0, 0.3], "cut": true},
+     {"cyl": [6.5, 0.4], "colour": "#050505"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARSTR+LINE",
+    "tol": 0.7
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated metal",
+   "colour": "#c4c4c0",
+   "finish": "bright, dark bore",
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "both close",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "both straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Washer, nut, threaded neck with a bore."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.master_r", "rear.master_l"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.4, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "face"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "face"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "almost level with the panel"}
+   },
+   "dims": {"hole_dia": {"v": 6.0, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "bore"}, "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "usual pin"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [9.4, 11.0, 0.3], "r": 0.4},
+     {"cyl": [6.0, 0.36], "at": [0, -1.0, 0], "colour": "#050506"},
+     {"cyl": [2.1, 0.5], "at": [0, -1.0, 0], "colour": "#c9cbcd", "metal": true}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARSTR",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#1c1c20",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "socket",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    },
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "socket",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    }
+   ],
+   "build": ["Black block with bore and pin."],
+   "standard_part": "dc_jack_pcb_5_5x2_1",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch (POWER, MIC ROUTING, INPUT ROUTING)",
+   "kind": "switch",
+   "count": 3,
+   "size": {
+    "w": {"v": 8.1, "c": "photo", "src": "REARSTR", "tol": 0.4, "how": "white printed frame"},
+    "d": {"v": 4.8, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "white printed frame"},
+    "protrude": {"v": 1.2, "c": "est", "src": null, "tol": 0.7, "how": "small slider"}
+   },
+   "dims": {"slider_w": {"v": 3.4, "c": "photo", "src": "REARSTR", "tol": 0.5, "how": "slider"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [8.1, 4.8, 0.12], "r": 0.3, "colour": "#b9bbb8"},
+     {"box": [7.2, 3.9, 0.2], "r": 0.2, "colour": "#0a0a0b"},
+     {"box": [3.4, 3.7, 1.2], "at": [1.5, 0, 0], "r": 0.2, "colour": "#1c1c1e"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REARSTR+LINE",
+    "tol": 0.6
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#1c1c1e",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "positions": 2, "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "usual small slide switch"}},
+   "references": [
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "INPUT ROUTING close",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "all three",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Framed opening.", "Small ribbed slider."],
+   "used_for": ["rear.mic_routing", "rear.input_routing", "rear.power"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "photo", "src": "REARSTR+REAR", "tol": 0.3, "how": "metal face"},
+    "hgt": {"v": 10.7, "c": "photo", "src": "REARSTR+REAR", "tol": 0.3, "how": "metal face"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.6, "how": "a trace out of the panel"}
+   },
+   "dims": {
+    "hole_w": {"v": 8.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "opening with two cut corners"},
+    "hole_h": {"v": 7.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [12.0, 10.7, 0.6], "r": 0.4},
+     {"xy": [[-4.2, 3.9], [4.2, 3.9], [4.2, -2.2], [2.5, -3.9], [-2.5, -3.9], [-4.2, -2.2]], "h": 0.65, "colour": "#08080a"},
+     {"box": [5.6, 3.2, 0.7], "at": [0, 0.2, 0], "colour": "#1a1a1c"}
+    ],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#c9c8c4",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "socket",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "socket",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Metal face with the usual opening."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.2, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 7.2, "c": "photo", "src": "REARSTR", "tol": 0.3, "how": "slot"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "an opening"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [3.2, 7.2, 0.1], "r": 0.9}], "base": "rear panel", "c": "photo", "src": "REARSTR", "tol": 0.3},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the panel",
+   "colour": "#050506",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "MIC",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Mike_Vestax_VCI_400.jpg",
+     "shows": "slot under the padlock sign",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "REARSTR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-400/gallery/reverse/vestax-vci-400-reverse-xl.jpg",
+     "shows": "slot",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-400"
+    }
+   ],
+   "build": ["Upright rounded slot."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 36.5, "c": "photo", "src": "REAR", "tol": 0.6, "how": "white sticker"},
+    "hgt": {"v": 6.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "white sticker"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [36.5, 6.8, 0.1], "r": 0.3}], "base": "rear panel", "c": "photo", "src": "REAR", "tol": 0.4},
+   "look": {"type": "label"},
+   "material": "sticker",
+   "colour": "#dcdcdc",
+   "finish": "matt white",
+   "detail": ["Leave it blank or use an invented number."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/02/Back_VCI_400.jpg",
+     "shows": "sticker",
+     "found_on": "https://www.bonedo.de/artikel/vestax-vci-400"
+    },
+    {
+     "source": "LINE",
+     "url": "https://djworx.com/wp-content/uploads/2012/06/vci400_41.jpg",
+     "shows": "sticker",
+     "found_on": "https://djworx.com/review-vestax-vci-400-controller-part-1/"
+    }
+   ],
+   "build": ["Thin white label."],
+   "used_for": ["rear.serial"]
+  }
+ ]
+}

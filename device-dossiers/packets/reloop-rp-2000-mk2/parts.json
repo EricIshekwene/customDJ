@@ -1,0 +1,3510 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-rp-2000-mk2",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case, rim and lower shell",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "pub", "src": "PAGE"},
+    "d": {"v": 352.0, "c": "pub", "src": "PAGE"},
+    "h": {"v": 51.97, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 24.96 to 76.93"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.8},
+    "rim_h": {"v": 10.05, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 66.88 to 76.93"},
+    "wall_w_top": {"v": 448.17, "c": "drw", "src": "M3R", "tol": 0.3},
+    "wall_w_bottom": {"v": 443.6, "c": "drw", "src": "M3R", "tol": 0.6, "how": "where the round lower edge begins, 34.9 above the desk"},
+    "bottom_radius": {"v": 11.0, "c": "drw", "src": "M3R", "tol": 1},
+    "wall_lean_deg": {"v": 4.0, "c": "drw", "src": "M3R", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "inset": [[14.15, 0.0], [12.24, 0.17], [10.39, 0.66], [8.65, 1.47], [7.08, 2.57], [5.72, 3.93], [4.62, 5.5], [3.81, 7.24], [3.35, 8.9], [3.18, 10.23], [0.92, 41.92]],
+      "w": 450,
+      "d": 352,
+      "r": 5
+     },
+     {"inset": [[0.3, 41.9], [0, 42.1], [0.3, 51.5], [0.45, 51.97]], "w": 450, "d": 352, "r": 3},
+     {"box": [47.51, 12, 25.95], "at": [-139.74, -172.8, 15.97], "cut": true},
+     {"box": [47.51, 12, 25.95], "at": [139.74, -172.8, 15.97], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1c1c1d",
+   "finish": "satin black, very fine grain",
+   "detail": [
+    "Upper rim 10 mm high, upright; a fine step at 66.9 above the desk, below it the wall leans in and ends in a large round edge.",
+    "The rear wall has two hinge pockets that open upward to the step, a blank plate between them and the power inlet below.",
+    "The metal top plate lies on the rim like a lid; a dark seam runs round at 76.9."
+   ],
+   "references": [
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "front wall, step and round edge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "pockets",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "pocket close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Lower shell: stepped, leaning box.", "Rim box on top, its sides lean in by .3.", "Cut the two hinge pockets."],
+   "unknown": ["wall thickness and ribs inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 449.3, "c": "drw", "src": "M3R", "tol": 0.3},
+    "d": {"v": 351.3, "c": "est", "src": null, "tol": 0.5, "how": "the same .35 inside the rim as at the sides"},
+    "h": {"v": 5.0, "c": "drw", "src": "M3R", "tol": 0.3, "how": "edge from 76.93 to 81.93"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.5, "how": "corners"},
+    "edge_bevel": {"v": 1.3, "c": "drw", "src": "M3R", "tol": 0.3, "how": "round upper edge; the same light line in the photos"},
+    "well_dia": {"v": 335.42, "c": "drw", "src": "M3", "tol": 0.3, "how": "opening round the platter"},
+    "well_depth": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "the platter runs in a round recess; its floor is seen without the platter in one photo"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet",
+   "colour": "#1f1f20",
+   "finish": "black metallic paint with very fine sparkle",
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "folded edge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/11_Reloop_RP2000MK2_Lieferumfang.jpg",
+     "shows": "round recess without the platter",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Lid 5 mm high with a small round edge.", "Cut one opening for every control from assembly.json.", "Round recess for the platter."],
+   "unknown": ["sheet thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "platter_well",
+   "name": "Floor of the platter recess",
+   "kind": "plate",
+   "count": 1,
+   "size": {"dia": {"v": 335.42, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "sheet"}},
+   "dims": {
+    "opening_dia": {"v": 335.42, "c": "drw", "src": "M3", "tol": 0.3},
+    "bush_hole_dia": {"v": 29.0, "c": "photo", "src": "B08", "tol": 3, "how": "round opening round the bush, against the spindle of 7.2"},
+    "screw_circle_dia": {"v": 98.0, "c": "photo", "src": "B08", "tol": 10, "how": "four motor screws"},
+    "groove_dia": {"v": 105.0, "c": "photo", "src": "B08", "tol": 10, "how": "fine pressed ring"},
+    "screw_count": 4
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[14.5, 0], [167.7, 0], [167.7, 3.0], [166.9, 3.0], [166.9, 1.0], [14.5, 1.0], [14.5, 0]]},
+     {"cyl": [7.0, 2.6], "at": [37.54, 31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [7.0, 2.6], "at": [-37.54, 31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [7.0, 2.6], "at": [-37.54, -31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [7.0, 2.6], "at": [37.54, -31.5, 1.0], "bevel": 0.6, "colour": "#0b0b0c"},
+     {"cyl": [8.0, 8.0], "at": [0, 0, 0], "colour": "#c9b27a", "metal": true},
+     {"cyl": [14.0, 3.0], "at": [0, 0, 0], "colour": "#c9b27a", "metal": true},
+     {"cyl": [29.0, 0.4], "colour": "#a9a9aa", "metal": true}
+    ],
+    "c": "est",
+    "src": "B08+B11",
+    "tol": 3
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet, brass bush",
+   "colour": "#1a1a1b",
+   "finish": "as the top plate",
+   "detail": [
+    "Hidden under the platter: a brass bush with the steel spindle, four black cross-head screws of the motor, a fine pressed ring, some small holes and the voltage selector."
+   ],
+   "references": [
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/08_Reloop_RP2000MK2_Dorn.jpg",
+     "shows": "bush, screws and pressed ring",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/11_Reloop_RP2000MK2_Lieferumfang.jpg",
+     "shows": "whole recess from above",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    }
+   ],
+   "build": ["Flat ring with a low wall.", "Bush and four screw heads."],
+   "unknown": ["depth of the recess", "place of the voltage selector"],
+   "used_for": ["platter_well"]
+  },
+  {
+   "id": "lower_chassis",
+   "name": "Lower chassis",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 428.21, "c": "drw", "src": "M3R", "tol": 0.3, "how": "over the outer sides of the foot blocks"},
+    "d": {"v": 330.2, "c": "est", "src": null, "tol": 3, "how": "the blocks stand as far in at the front as at the sides"},
+    "h": {"v": 12.0, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 12.96 to 24.96"}
+   },
+   "dims": {
+    "block_dia": {"v": 64.88, "c": "drw", "src": "M3R", "tol": 0.3},
+    "block_bottom_z": {"v": 14.18, "c": "drw", "src": "M3R", "tol": 0.3},
+    "tray_bottom_z": {"v": 13.48, "c": "drw", "src": "M3R", "tol": 0.3},
+    "tray_x0": {"v": 54.94, "c": "drw", "src": "M3R", "tol": 0.3},
+    "tray_x1": {"v": 395.06, "c": "drw", "src": "M3R", "tol": 0.3},
+    "pad_w": {"v": 17.97, "c": "drw", "src": "M3R", "tol": 0.3},
+    "pad_h": {"v": 2.99, "c": "drw", "src": "M3R", "tol": 0.3},
+    "pad_x1": {"v": 139.16, "c": "drw", "src": "M3R", "tol": 0.3},
+    "pad_x2": {"v": 225.0, "c": "drw", "src": "M3R", "tol": 0.3},
+    "pad_x3": {"v": 310.84, "c": "drw", "src": "M3R", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "12.48 above the desk",
+    "solids": [
+     {"inset": [[2, 1.0], [0, 2.2], [0, 12.6]], "w": 340.1, "d": 290, "r": 20},
+     {"inset": [[0, 11.0], [0, 14.0]], "w": 404, "d": 306, "r": 20},
+     {"rz": [[0, 1.7], [32.0, 1.7], [32.44, 2.2], [32.44, 13.6], [0, 13.6]], "at": [-181.66, -132.66, 0]},
+     {"rz": [[0, 1.7], [32.0, 1.7], [32.44, 2.2], [32.44, 13.6], [0, 13.6]], "at": [-181.66, 132.66, 0]},
+     {"rz": [[0, 1.7], [32.0, 1.7], [32.44, 2.2], [32.44, 13.6], [0, 13.6]], "at": [181.66, -132.66, 0]},
+     {"rz": [[0, 1.7], [32.0, 1.7], [32.44, 2.2], [32.44, 13.6], [0, 13.6]], "at": [181.66, 132.66, 0]},
+     {"cyl": [17.97, 2.99], "at": [-85.84, -127, 0], "bevel": 0.3},
+     {"cyl": [17.97, 2.99], "at": [0, -127, 0], "bevel": 0.3},
+     {"cyl": [17.97, 2.99], "at": [85.84, -127, 0], "bevel": 0.3},
+     {"box": [60, 70, 13], "at": [-122.8, -135, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.5
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#19191a",
+   "finish": "fine grain, matt",
+   "detail": ["A flat tray under the case, a round block above each foot, three small round pads near the rear edge."],
+   "references": [
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "tray, blocks and pads",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "the same shaded",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    },
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "block above the foot",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Flat tray.", "Four round blocks.", "Three pads."],
+   "unknown": [
+    "plan of the underside: no picture from below was found; tray and pads stand at least 28 in from the rear edge, because the high rear photo does not show them",
+    "screws, vents and rating label"
+   ],
+   "used_for": ["lower"]
+  },
+  {
+   "id": "inlet_box",
+   "name": "Box of the power inlet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 46.91, "c": "drw", "src": "M3R", "tol": 0.3},
+    "d": {"v": 40.0, "c": "est", "src": null, "tol": 15, "how": "depth not visible"},
+    "h": {"v": 16.17, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 8.79 to 24.96"}
+   },
+   "dims": {
+    "recess_w": {"v": 22.46, "c": "drw", "src": "M3R", "tol": 0.3},
+    "recess_h": {"v": 13.18, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 11.78 to 24.96"},
+    "corner_r": {"v": 5.0, "c": "drw", "src": "M3R", "tol": 0.8}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"pts": [[-23.45, 16.17], [23.45, 16.17], [23.45, 5.0], [22.0, 1.5], [18.5, 0], [-18.5, 0], [-22.0, 1.5], [-23.45, 5.0]], "d": 40},
+     {"box": [22.46, 12, 14], "at": [0, -20.0, 2.99], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#19191a",
+   "finish": "coarser grain than the case",
+   "references": [
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "box with its round corners",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Box with round lower corners, a recess for the socket at the rear."],
+   "unknown": ["depth"],
+   "used_for": ["lower.inlet_box"]
+  },
+  {
+   "id": "ac_inlet",
+   "name": "Power inlet, 2 pins (C8)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "REARCU", "tol": 0.6, "how": "socket face against its recess of 22.46"},
+    "hgt": {"v": 10.7, "c": "photo", "src": "REARCU", "tol": 0.8, "how": "socket face"},
+    "recess": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "standard inlet"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.6, "c": "photo", "src": "REARCU", "tol": 0.5, "how": "dark figure-of-eight"},
+    "opening_h": {"v": 8.8, "c": "photo", "src": "REARCU", "tol": 0.5, "how": "dark figure-of-eight"},
+    "pin_pitch": {"v": 8.6, "c": "photo", "src": "REARCU", "tol": 0.3, "how": "taken as the scale of this close-up: the pitch of the standard"},
+    "pin_dia": {"v": 2.4, "c": "est", "src": null, "tol": 0.2, "how": "standard"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [19.7, 10.7, 1.2], "r": 1.0, "colour": "#161617"},
+     {"box": [8.3, 8.6, 3], "at": [-4.1, 0, 0.3], "cut": true},
+     {"cyl": [8.6, 3], "at": [4.0, 0, 0.3], "cut": true},
+     {"box": [8.2, 5.4, 3], "at": [0, 0, 0.3], "cut": true},
+     {"cyl": [2.4, 1.2], "at": [-4.3, 0, 0.2], "colour": "#d8d8da", "metal": true},
+     {"cyl": [2.4, 1.2], "at": [4.3, 0, 0.2], "colour": "#d8d8da", "metal": true}
+    ],
+    "c": "photo",
+    "src": "REARCU",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "iec_c8"},
+   "material": "plastic, bright pins",
+   "colour": "#161617",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "socket close up: the left half is square, the right half round",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "place",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Figure-of-eight opening, left half square; two round pins inside."],
+   "standard_part": "iec-60320-c8",
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "hinge_pocket",
+   "name": "Hinge pocket",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 52.5, "c": "drw", "src": "M3R", "tol": 0.3},
+    "hgt": {"v": 28.45, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 38.43 to 66.88"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a flat raised edge"}
+   },
+   "dims": {
+    "inner_w": {"v": 47.51, "c": "drw", "src": "M3R", "tol": 0.3},
+    "inner_h": {"v": 25.95, "c": "drw", "src": "M3R", "tol": 0.3},
+    "screw_hole_dia": {"v": 2.5, "c": "drw", "src": "M3R", "tol": 0.3},
+    "screw_pitch_w": {"v": 32.94, "c": "drw", "src": "M3R", "tol": 0.3},
+    "screw_pitch_h": {"v": 12.38, "c": "drw", "src": "M3R", "tol": 0.3},
+    "slot_w": {"v": 11.03, "c": "drw", "src": "M3R", "tol": 0.3},
+    "depth": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "shadow in the close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall; the point is the middle of the pocket",
+    "solids": [
+     {"xy": [[-26.25, -14.2], [26.25, -14.2], [26.25, 14.2], [-26.25, 14.2]], "holes": [[[-23.75, -14.0], [23.75, -14.0], [23.75, 11.7], [-23.75, 11.7]]], "h": 0.4},
+     {"box": [47.4, 25.7, 1.0], "at": [0, -1.2, -2.6]},
+     {"box": [26.0, 25.4, 2.2], "at": [0, -1.2, -1.9]},
+     {"box": [8.0, 8.6, 2.25], "at": [-16.9, -9.6, -1.9]},
+     {"box": [8.0, 8.6, 2.25], "at": [-16.9, 2.8, -1.9]},
+     {"box": [8.0, 8.6, 2.25], "at": [16.9, -9.6, -1.9]},
+     {"box": [8.0, 8.6, 2.25], "at": [16.9, 2.8, -1.9]},
+     {"cyl": [2.5, 4], "at": [-16.47, -10.1, -2.0], "cut": true},
+     {"cyl": [2.5, 4], "at": [-16.47, 2.25, -2.0], "cut": true},
+     {"cyl": [2.5, 4], "at": [16.47, -10.1, -2.0], "cut": true},
+     {"cyl": [2.5, 4], "at": [16.47, 2.25, -2.0], "cut": true},
+     {"cyl": [2.5, 0.2], "at": [-16.47, -10.1, -1.9], "colour": "#050505"},
+     {"cyl": [2.5, 0.2], "at": [-16.47, 2.25, -1.9], "colour": "#050505"},
+     {"cyl": [2.5, 0.2], "at": [16.47, -10.1, -1.9], "colour": "#050505"},
+     {"cyl": [2.5, 0.2], "at": [16.47, 2.25, -1.9], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M3R+REARCU",
+    "tol": 0.5
+   },
+   "look": {"type": "hinge"},
+   "material": "as the case",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": [
+    "A shallow pocket, open to the step above it; four bosses with a screw hole each, slots between them.",
+    "Below each pocket two flat grooves 11 mm wide run down over the round edge of the case."
+   ],
+   "references": [
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "left pocket close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "both pockets",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Frame, floor, middle field, four bosses with holes."],
+   "used_for": ["hinge_l", "hinge_r"]
+  },
+  {
+   "id": "wall_groove",
+   "name": "Groove below the hinge pocket",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.03, "c": "drw", "src": "M3R", "tol": 0.3},
+    "hgt": {"v": 13.47, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 24.96 to 38.43"},
+    "protrude": {"v": 0.2, "c": "est", "src": null, "tol": 0.3, "how": "shallow"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [11.03, 7.4, 0.5]}], "c": "drw", "src": "M3R", "tol": 0.5},
+   "look": {"type": "other"},
+   "material": "as the case",
+   "colour": "#121213",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "two grooves below the pocket",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["A flat dark strip on the straight part of the wall; in the real case it is a groove about 1 mm deep that runs on over the round edge."],
+   "unknown": ["depth"],
+   "used_for": ["hinge_l.groove_1", "hinge_l.groove_2", "hinge_r.groove_1", "hinge_r.groove_2"]
+  },
+  {
+   "id": "blank_plate",
+   "name": "Blank plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.91, "c": "drw", "src": "M3R", "tol": 0.3},
+    "d": {"v": 20.96, "c": "drw", "src": "M3R", "tol": 0.3},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "nearly flush"}
+   },
+   "dims": {"corner_r": {"v": 9.0, "c": "drw", "src": "M3R", "tol": 1.5, "how": "both lower corners"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-22.95, -10.48], [22.95, -10.48], [22.95, 1.5], [22.0, 5.8], [19.2, 9.0], [14.0, 10.48], [-14.0, 10.48], [-19.2, 9.0], [-22.0, 5.8], [-22.95, 1.5]],
+      "h": 0.55
+     },
+     {
+      "xy": [[-23.4, -10.48], [23.4, -10.48], [23.4, 1.6], [22.4, 6.0], [19.5, 9.35], [14.1, 10.95], [-14.1, 10.95], [-19.5, 9.35], [-22.4, 6.0], [-23.4, 1.6]],
+      "h": 0.35,
+      "colour": "#040404"
+     }
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.4
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#151516",
+   "finish": "smoother and darker than the case",
+   "detail": ["On the USB version this field holds the PHONO/LINE switch and the USB socket."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "plate from behind, x 113.8 to 159.7 and 48.2 to 67.8 above the desk when read with the solved camera",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "the USB version",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    }
+   ],
+   "build": ["Flat plate with round lower corners."],
+   "used_for": ["rear.blank_plate"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 36.5, "c": "photo", "src": "REAR", "tol": 0.8, "how": "solved camera"},
+    "d": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 1.0, "how": "solved camera"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper"}
+   },
+   "look": {"type": "label"},
+   "material": "white paper label",
+   "colour": "#ececec",
+   "finish": "matt",
+   "detail": ["A number in black letters 4 mm high; leave it neutral."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "white label at the right end from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "the wall it sticks on",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Thin white plate."],
+   "used_for": ["rear.serial_label"]
+  },
+  {
+   "id": "foot_neck",
+   "name": "Foot, neck",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 45.91, "c": "drw", "src": "M3R", "tol": 0.3}, "h": {"v": 2.0, "c": "drw", "src": "M3R", "tol": 0.3, "how": "from 12.18 to 14.18"}},
+   "look": {"type": "foot"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "neck",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "neck between ring and block",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Short cylinder."],
+   "used_for": ["foot_rl.neck", "foot_rr.neck", "foot_fl.neck", "foot_fr.neck"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot ring",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 67.87, "c": "drw", "src": "M3R", "tol": 1.5, "how": "the photos give about 65"}, "h": {"v": 12.18, "c": "drw", "src": "M3R", "tol": 0.3}},
+   "dims": {"edge_dia": {"v": 66.88, "c": "drw", "src": "M3R", "tol": 0.3}, "groove_z": {"v": 10.4, "c": "drw", "src": "M3R", "tol": 0.3, "how": "fine dark line"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0], [31.5, 0], [33.44, 2.0], [33.44, 2.6], [33.93, 2.9], [33.93, 9.8], [33.6, 10.1], [33.44, 10.15], [33.44, 10.6], [33.7, 10.75], [33.2, 11.6], [31.8, 12.18],
+     [0, 12.18]
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.4
+   },
+   "look": {"type": "foot"},
+   "material": "plastic with a rubber sole (est)",
+   "colour": "#1b1b1c",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M3R",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "ring with two bevels",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "REARCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_8.jpg",
+     "shows": "close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "upper bevel and dark groove",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "platter",
+   "name": "Platter",
+   "kind": "platter",
+   "count": 1,
+   "size": {"dia": {"v": 332.0, "c": "pub", "src": "PAGE"}, "h": {"v": 12.5, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "from 82.4 to 94.9"}},
+   "dims": {
+    "cone_angle_deg": {"v": 29.92, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.1, "how": "fitted on 1,900 dots in three photos"},
+    "cone_top_dia": {"v": 301.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "top_dia": {"v": 295.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "lip_in_dia": {"v": 328.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "dot_rows": 4,
+    "dot_rise": {"v": 0.4, "c": "est", "src": null, "tol": 0.15, "how": "shadow beside the dots"},
+    "dot_small_dia_base": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "dot_big_dia_base": {"v": 3.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "dot_small_dia_top": {"v": 2.05, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright area"},
+    "dot_big_dia_top": {"v": 2.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright area"},
+    "outer_row_top_z": {"v": 86.55, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.1, "how": "fitted on the dots"},
+    "round_hole_dia": {"v": 26.5, "c": "photo", "src": "B06", "tol": 1.5, "how": "two holes in the plate"},
+    "square_hole_w": {"v": 43.0, "c": "photo", "src": "B06", "tol": 3, "how": "two openings"},
+    "square_hole_d": {"v": 28.0, "c": "photo", "src": "B06", "tol": 3, "how": "two openings"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "82.4 above the desk",
+    "solids": [
+     {
+      "rz": [
+       [0, 1.5], [150.0, 1.5], [150.0, 0], [165.6, 0], [166.0, 0.3], [166.0, 2.3], [165.4, 2.7], [164.05, 2.7], [150.65, 10.41], [150.65, 10.9], [150.2, 11.2], [147.5, 12.5],
+       [0, 12.5]
+      ]
+     },
+     {"rz": [[150.7, 10.08], [163.95, 2.45], [163.95, 2.77], [150.7, 10.4]], "colour": "#0f0f10"}
+    ],
+    "dots": [
+     {"r": 152.148, "z": 9.545, "count": 180, "first_deg": 0.0, "dia": 2.5, "top_dia": 2.05, "rise": 0.4, "lean_deg": 29.92},
+     {"r": 155.475, "z": 7.63, "count": 133, "first_deg": 0.434, "dia": 3.3, "top_dia": 2.85, "rise": 0.4, "lean_deg": 29.92},
+     {"r": 158.804, "z": 5.714, "count": 216, "first_deg": 0.0, "dia": 2.5, "top_dia": 2.05, "rise": 0.4, "lean_deg": 29.92},
+     {"r": 162.132, "z": 3.799, "count": 160, "first_deg": 0.0, "dia": 3.3, "top_dia": 2.85, "rise": 0.4, "lean_deg": 29.92}
+    ],
+    "c": "drw",
+    "src": "M3+HERO+FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "turntable_platter", "dot_color": "#dcdcde"},
+   "material": "die-cast aluminium",
+   "colour": "#b9b9bb",
+   "finish": "bright turned lip and shoulder; the cone between them satin black with raised bright dots; the top under the mat is black",
+   "detail": [
+    "Four rows of dots from the spindle outward: 180 small, 133 big, 216 small, 160 big. Small dots stand for 33, big ones for 45; the two inner rows are for 50 Hz mains, the two outer ones for 60 Hz.",
+    "In the black plate under the mat are two round holes 77 from the spindle and two openings with bent sides 113 from it (the voltage selector is reached through them).",
+    "Below it is bare cast metal with a hub, an inner ring and radial ribs."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "rpm": [33.333, 45]},
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "689 dots from above",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+     "shows": "every dot found again",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "dots, lip and shoulder close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/06_Reloop_RP2000MK2_Plattenteller.jpg",
+     "shows": "plate without the mat",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/07_Reloop_RP-2000MK2_Plattenteller_unten.jpg",
+     "shows": "from below",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Paint the cone black.", "Add the 689 studs from dots."],
+   "unknown": ["the exact step under the mat"],
+   "used_for": ["deck.platter"]
+  },
+  {
+   "id": "slip_mat",
+   "name": "Slip mat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 295.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "usual felt; its edge in the photos fits"}},
+   "dims": {
+    "ring_out_dia": {"v": 275.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "ring_in_dia": {"v": 271.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "hole_dia": {"v": 7.4, "c": "est", "src": null, "tol": 0.3, "how": "fits the spindle"}
+   },
+   "look": {"type": "platter"},
+   "material": "felt",
+   "colour": "#232324",
+   "finish": "woven felt, black, light grey ring",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_4.jpg",
+     "shows": "mat with its ring",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat felt disc."],
+   "used_for": ["deck.slip_mat"]
+  },
+  {
+   "id": "spindle",
+   "name": "Centre spindle",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.2, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "standard pin of 7.2; the photo agrees"},
+    "h": {"v": 12.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.5, "how": "tip at 108.9 above the desk"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top of the slip mat",
+    "rz": [[0, 0], [3.6, 0], [3.6, 7.0], [3.2, 7.6], [1.1, 11.6], [0.6, 12.2], [0, 12.4]],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.4
+   },
+   "look": {"type": "spindle"},
+   "material": "steel",
+   "colour": "#c8c8ca",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "cone and pin",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B08",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/08_Reloop_RP2000MK2_Dorn.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "from the side",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.spindle"]
+  },
+  {
+   "id": "power_sleeve",
+   "name": "POWER knob, metal sleeve",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 30.9, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 21.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "rim at 103.5 above the desk"}},
+   "dims": {
+    "top_dia": {"v": 29.2, "c": "drw", "src": "M3", "tol": 0.3},
+    "inner_dia": {"v": 25.4, "c": "drw", "src": "M3", "tol": 0.6},
+    "opening_dia": {"v": 31.4, "c": "drw", "src": "M3", "tol": 0.3, "how": "dark gap in the photo"},
+    "notch_x": {"v": 16.45, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.2, "how": "both ends of the cut on the left side"},
+    "notch_z": {"v": 99.9, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "floor of the cut"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[12.75, 0], [15.45, 0], [15.3, 20.9], [14.6, 21.6], [14.1, 21.6], [12.75, 21.2], [12.75, 0]]},
+     {"box": [10, 40, 10], "at": [-14.95, 0, 18.0], "cut": true},
+     {
+      "xy": [
+       [8.371, -14.796], [9.881, -13.834], [11.28, -12.718], [12.555, -11.462], [13.691, -10.078], [14.675, -8.582], [15.496, -6.992], [16.145, -5.324], [16.615, -3.597],
+       [16.901, -1.83], [17.0, -0.042], [16.91, 1.745], [16.633, 3.514], [16.171, 5.243], [15.53, 6.915], [10.049, 4.474], [10.464, 3.393], [10.762, 2.274], [10.942, 1.129],
+       [11.0, -0.027], [10.936, -1.184], [10.751, -2.327], [10.447, -3.445], [10.027, -4.524], [9.495, -5.553], [8.859, -6.521], [8.124, -7.416], [7.299, -8.229],
+       [6.393, -8.951], [5.417, -9.574]
+      ],
+      "h": 16.6,
+      "at": [0, 0, -1.0],
+      "cut": true
+     }
+    ],
+    "c": "drw",
+    "src": "M3+FRONT+HERO",
+    "tol": 0.4
+   },
+   "look": {"type": "power_switch_knob", "style": "sleeve"},
+   "material": "aluminium",
+   "colour": "#bcbcbe",
+   "finish": "satin turned",
+   "detail": [
+    "Fixed sleeve. On the left a straight cut 3.6 mm deep lets a finger reach the ribbed cap.",
+    "On the side toward the platter an opening from 29.5 to 114 degrees shows the strobe lamp."
+   ],
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "cut on the left",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "lamp opening",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Turned sleeve.", "Cut the flat at the left and the lamp opening."],
+   "used_for": ["deck.power"]
+  },
+  {
+   "id": "power_cap",
+   "name": "POWER knob, cap",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 24.8, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 21.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "face at 103.5"}},
+   "dims": {"face_dia": {"v": 23.6, "c": "drw", "src": "M3", "tol": 0.3}, "ribs": {"v": 90.0, "c": "est", "src": null, "tol": 15, "how": "fine ribs, not counted all round"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [12.4, 0], [12.4, 20.9], [11.8, 21.6], [0, 21.6]], "c": "drw", "src": "M3", "tol": 0.4},
+   "look": {"type": "power_switch_knob", "style": "flat_cap"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black, ribbed edge, light printing",
+   "printed": ["OFF", "ON", "POWER", "arc with two arrow heads"],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {
+     "v": 57.0,
+     "c": "photo",
+     "src": "CORNER+FRONT+HERO",
+     "tol": 8,
+     "how": "the printing stands as drawn in the close-up (off) and about 57 degrees further clockwise in two other photos and in the lit maker picture (on)"
+    },
+    "positions": ["OFF", "ON"]
+   },
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "face and ribs",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "printing",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Cylinder with fine ribs and a small bevel."],
+   "used_for": ["deck.power.cap"]
+  },
+  {
+   "id": "strobe_window",
+   "name": "Strobe light",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.0, "c": "drw", "src": "M3", "tol": 1},
+    "d": {"v": 20.0, "c": "drw", "src": "M3", "tol": 2},
+    "h": {"v": 15.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "top edge of the opening at 97.5"}
+   },
+   "dims": {"cover_r": {"v": 14.6, "c": "est", "src": null, "tol": 0.5, "how": "just inside the sleeve"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [7.3, -12.644], [8.574, -11.817], [9.756, -10.862], [10.832, -9.79], [11.79, -8.611], [12.621, -7.339], [13.315, -5.988], [13.866, -4.572], [14.266, -3.107],
+       [14.511, -1.608], [14.6, -0.091], [14.53, 1.427], [14.303, 2.929], [13.922, 4.399], [13.389, 5.822], [11.693, 5.084], [12.157, 3.842], [12.491, 2.558],
+       [12.689, 1.246], [12.75, -0.079], [12.672, -1.404], [12.458, -2.713], [12.109, -3.993], [11.628, -5.229], [11.022, -6.409], [10.296, -7.52], [9.459, -8.549],
+       [8.52, -9.486], [7.488, -10.32], [6.375, -11.042]
+      ],
+      "h": 15.5,
+      "colour": "#ff3b30",
+      "glow": 1.0
+     }
+    ],
+    "c": "photo",
+    "src": "REAR+FRONT",
+    "tol": 0.8
+   },
+   "look": {"type": "lamp", "style": "strobe"},
+   "material": "clear cover",
+   "colour": "#e8e8e8",
+   "finish": "clear; white when it is off, red when it is on",
+   "detail": ["Lit red in the maker picture from above and in a user photo; white when it is off."],
+   "light": {"colour": "#ff3b30", "where": "lights the dots when the unit is on"},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "white window toward the platter",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "white field beside the sleeve",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Bent window in the opening of the sleeve."],
+   "used_for": ["deck.strobe_light"]
+  },
+  {
+   "id": "start_frame",
+   "name": "Frame of the START/STOP key",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 43.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 33.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "depth of the seat"}
+   },
+   "dims": {
+    "opening_w": {"v": 43.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "opening_d": {"v": 33.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "step_w": {"v": 41.78, "c": "drw", "src": "M3", "tol": 0.3},
+    "step_d": {"v": 31.78, "c": "drw", "src": "M3", "tol": 0.3},
+    "key_hole_w": {"v": 39.53, "c": "drw", "src": "M3", "tol": 0.3},
+    "key_hole_d": {"v": 29.49, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "2.6 below the top face",
+    "solids": [
+     {"xy": [[-21.4, -16.4], [21.4, -16.4], [21.4, 16.4], [-21.4, 16.4]], "holes": [[[-20.0, -14.95], [20.0, -14.95], [20.0, 14.95], [-20.0, 14.95]]], "h": 1.9},
+     {"xy": [[-20.89, -15.89], [20.89, -15.89], [20.89, 15.89], [-20.89, 15.89]], "holes": [[[-20.0, -14.95], [20.0, -14.95], [20.0, 14.95], [-20.0, 14.95]]], "h": 2.6},
+     {"box": [41, 31, 0.3], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.4
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black",
+   "detail": ["A black frame with a step lies in the opening; its top is level with the top plate."],
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "frame and gap",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "three outlines",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "B04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/04_Reloop_RP2000MK2_Start_Stopp.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    }
+   ],
+   "build": ["Frame with a step round the key."],
+   "unknown": ["depth"],
+   "used_for": ["deck.start_frame"]
+  },
+  {
+   "id": "start_cap",
+   "name": "START/STOP key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 39.5, "c": "drw", "src": "M3", "tol": 0.4, "how": "the photos give 39.0"},
+    "d": {"v": 29.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "the photos give 29.2"},
+    "h": {"v": 2.9, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.2, "how": "three corners at 84.65 to 84.96 above the desk"}
+   },
+   "dims": {"side_below_face": {"v": 1.8, "c": "est", "src": null, "tol": 0.7, "how": "the side goes down into the frame"}},
+   "profile": {"kind": "solids", "solids": [{"inset": [[0, -1.8], [0, 2.6], [0.3, 2.9]], "w": 39.4, "d": 29.4, "r": 0.5}], "c": "photo", "src": "FRONT+HERO", "tol": 0.3},
+   "look": {"type": "button", "style": "flat"},
+   "material": "metal",
+   "colour": "#c9c9cb",
+   "finish": "fine satin silver, sharp edges, dark printing",
+   "printed": ["START/STOP"],
+   "motion": {"kind": "press", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "short key travel"}},
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "key close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "height",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat block, edges broken .3 mm."],
+   "used_for": ["deck.start_stop"]
+  },
+  {
+   "id": "key_frame",
+   "name": "Frame of the speed keys",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 49.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 9.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.8, "how": "depth of the seat"}
+   },
+   "dims": {
+    "opening_w": {"v": 49.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "opening_d": {"v": 9.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "step_w": {"v": 47.69, "c": "drw", "src": "M3", "tol": 0.3},
+    "step_d": {"v": 8.19, "c": "drw", "src": "M3", "tol": 0.3},
+    "key_pitch": {"v": 24.0, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "2.0 below the top face",
+    "solids": [
+     {
+      "xy": [[-24.4, -4.65], [24.4, -4.65], [24.4, 4.65], [-24.4, 4.65]],
+      "holes": [[[-23.3, -3.5], [-0.7, -3.5], [-0.7, 3.5], [-23.3, 3.5]], [[0.7, -3.5], [23.3, -3.5], [23.3, 3.5], [0.7, 3.5]]],
+      "h": 1.4
+     },
+     {
+      "xy": [[-23.84, -4.09], [23.84, -4.09], [23.84, 4.09], [-23.84, 4.09]],
+      "holes": [[[-23.3, -3.5], [-0.7, -3.5], [-0.7, 3.5], [-23.3, 3.5]], [[0.7, -3.5], [23.3, -3.5], [23.3, 3.5], [0.7, 3.5]]],
+      "h": 2.0
+     },
+     {"box": [47.6, 8, 0.3], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.4
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "frame",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outlines",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Frame with a bar between both keys."],
+   "unknown": ["depth"],
+   "used_for": ["deck.key_frame"]
+  },
+  {
+   "id": "speed_key",
+   "name": "Speed key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 22.18, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 6.68, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 1.3, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.2, "how": "four corners at 83.15 to 83.42 above the desk"}
+   },
+   "dims": {
+    "top_w": {"v": 21.6, "c": "drw", "src": "M3", "tol": 0.4, "how": "corners in two photos"},
+    "top_d": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.5},
+    "window_w": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "window_d": {"v": 1.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "window_x": {"v": 7.25, "c": "drw", "src": "M3", "tol": 0.3, "how": "middle of the window from the middle of the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -1.4], [0, 0.95], [0.3, 1.3]], "w": 22.0, "d": 6.55, "r": 0.3}, {"box": [4.0, 1.5, 0.06], "at": [7.25, 0, 1.28], "colour": "#5a5a5c"}],
+    "c": "drw",
+    "src": "M3+HERO+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "flat", "window": "bar"},
+   "material": "metal",
+   "colour": "#c9c9cb",
+   "finish": "fine satin silver, dark printing",
+   "light": {"colour": "#ff2a2a", "where": "bar window at the right end lights for the chosen speed"},
+   "motion": {"kind": "press", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "short key travel"}},
+   "references": [
+    {
+     "source": "CORNER",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_5.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outlines and windows",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat block with a small window, numbers printed."],
+   "unknown": ["colour of the light: every sharp picture shows the unit switched off"],
+   "used_for": ["deck.speed_33", "deck.speed_45"]
+  },
+  {
+   "id": "light_pod",
+   "name": "Plate of the target light",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 28.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 14.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "usual inlay"}
+   },
+   "dims": {
+    "opening_w": {"v": 28.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "opening_d": {"v": 14.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "opening_corner_r": {"v": 7.15, "c": "drw", "src": "M3", "tol": 0.3},
+    "seat_dia": {"v": 9.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "lamp_hole_dia": {"v": 11.4, "c": "drw", "src": "M3", "tol": 0.4, "how": "dark gap round the lamp"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "2.0 below the top face",
+    "solids": [
+     {
+      "xy": [
+       [7.0, -6.85], [8.773, -6.617], [10.425, -5.932], [11.844, -4.844], [12.932, -3.425], [13.617, -1.773], [13.85, 0.0], [13.617, 1.773], [12.932, 3.425], [11.844, 4.844],
+       [10.425, 5.932], [8.773, 6.617], [7.0, 6.85], [-7.0, 6.85], [-8.773, 6.617], [-10.425, 5.932], [-11.844, 4.844], [-12.932, 3.425], [-13.617, 1.773], [-13.85, -0.0],
+       [-13.617, -1.773], [-12.932, -3.425], [-11.844, -4.844], [-10.425, -5.932], [-8.773, -6.617], [-7.0, -6.85]
+      ],
+      "holes": [
+       [
+        [-1.25, 0.0], [-1.337, 0.998], [-1.597, 1.967], [-2.02, 2.875], [-2.595, 3.696], [-3.304, 4.405], [-4.125, 4.98], [-5.033, 5.403], [-6.002, 5.663], [-7.0, 5.75],
+        [-7.998, 5.663], [-8.967, 5.403], [-9.875, 4.98], [-10.696, 4.405], [-11.405, 3.696], [-11.98, 2.875], [-12.403, 1.967], [-12.663, 0.998], [-12.75, 0.0],
+        [-12.663, -0.998], [-12.403, -1.967], [-11.98, -2.875], [-11.405, -3.696], [-10.696, -4.405], [-9.875, -4.98], [-8.967, -5.403], [-7.998, -5.663], [-7.0, -5.75],
+        [-6.002, -5.663], [-5.033, -5.403], [-4.125, -4.98], [-3.304, -4.405], [-2.595, -3.696], [-2.02, -2.875], [-1.597, -1.967], [-1.337, -0.998]
+       ],
+       [
+        [11.75, 0.0], [11.678, 0.825], [11.464, 1.625], [11.114, 2.375], [10.639, 3.053], [10.053, 3.639], [9.375, 4.114], [8.625, 4.464], [7.825, 4.678], [7.0, 4.75],
+        [6.175, 4.678], [5.375, 4.464], [4.625, 4.114], [3.947, 3.639], [3.361, 3.053], [2.886, 2.375], [2.536, 1.625], [2.322, 0.825], [2.25, 0.0], [2.322, -0.825],
+        [2.536, -1.625], [2.886, -2.375], [3.361, -3.053], [3.947, -3.639], [4.625, -4.114], [5.375, -4.464], [6.175, -4.678], [7.0, -4.75], [7.825, -4.678], [8.625, -4.464],
+        [9.375, -4.114], [10.053, -3.639], [10.639, -3.053], [11.114, -2.375], [11.464, -1.625], [11.678, -0.825]
+       ]
+      ],
+      "h": 2.0
+     },
+     {
+      "xy": [
+       [7.0, -6.8], [8.76, -6.568], [10.4, -5.889], [11.808, -4.808], [12.889, -3.4], [13.568, -1.76], [13.8, 0.0], [13.568, 1.76], [12.889, 3.4], [11.808, 4.808],
+       [10.4, 5.889], [8.76, 6.568], [7.0, 6.8], [-7.0, 6.8], [-8.76, 6.568], [-10.4, 5.889], [-11.808, 4.808], [-12.889, 3.4], [-13.568, 1.76], [-13.8, -0.0],
+       [-13.568, -1.76], [-12.889, -3.4], [-11.808, -4.808], [-10.4, -5.889], [-8.76, -6.568], [-7.0, -6.8]
+      ],
+      "h": 0.3,
+      "colour": "#0a0a0b"
+     }
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#1d1d1e",
+   "finish": "satin black, level with the top plate, fine dark gap round it",
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline and circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "pill with its gap",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Pill-shaped plate with two round holes."],
+   "unknown": ["depth"],
+   "used_for": ["deck.light_pod"]
+  },
+  {
+   "id": "stylus_light",
+   "name": "Target light, pop-up",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "M3", "tol": 0.4, "how": "the photos give 10.4 at the top"},
+    "h": {"v": 14.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "top at 96.3 above the desk, as it stands in every studio photo"}
+   },
+   "dims": {"flutes": {"v": 12.0, "c": "photo", "src": "ARMCU", "tol": 3, "how": "bright and dark sectors on the turned top"}},
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "solids": [
+     {"rz": [[0, -1.5], [5.4, -1.5], [5.4, 13.7], [5.05, 14.3], [0, 14.4]]},
+     {"box": [3.0, 2.0, 5.0], "at": [0, -5.0, 7.6], "cut": true},
+     {"box": [2.6, 0.4, 4.4], "at": [0, -3.9, 7.9], "colour": "#ffd9a0", "glow": 0.8}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.5
+   },
+   "look": {"type": "target_light"},
+   "material": "aluminium",
+   "colour": "#cfcfd1",
+   "finish": "polished, turned top",
+   "light": {"colour": "#ffb75a", "where": "shines toward the record when it is raised: warm amber spot on the dots in the maker picture"},
+   "motion": {"kind": "lift", "axis": "z", "travel_mm": {"v": 14.0, "c": "est", "src": null, "tol": 6, "how": "it springs up when the small button beside it is pressed"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "raised lamp",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "the same",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "lamp opening toward the platter, from behind",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "top",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Polished cylinder with an opening for the light on the side toward the platter."],
+   "unknown": ["size of the light opening", "height when pushed down"],
+   "used_for": ["deck.stylus_light"]
+  },
+  {
+   "id": "light_switch",
+   "name": "Button of the target light",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 5.55, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 4.2, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "top at 86.1 above the desk"}},
+   "dims": {"top_dia": {"v": 4.65, "c": "drw", "src": "M3", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "base": "top face; it goes down to the floor of its seat",
+    "solids": [{"rz": [[0, -1.7], [2.775, -1.7], [2.775, 3.7], [2.325, 4.2], [0, 4.2]]}, {"rz": [[0, 4.1], [2.3, 4.22], [0, 4.25]], "colour": "#e4e4e6", "metal": true}],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "metal",
+   "colour": "#bdbdbf",
+   "finish": "polished top",
+   "motion": {"kind": "press", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "push button"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "button in its round seat",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Small cylinder with a bright top."],
+   "used_for": ["deck.stylus_light_switch"]
+  },
+  {
+   "id": "tempo_slot",
+   "name": "Tempo slot",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.2, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 110.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "dark lining below the slit"}
+   },
+   "dims": {
+    "opening_w": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "opening_d": {"v": 110.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_w": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_len": {"v": 110.0, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [3.2, 110.6, 0.4]}], "c": "drw", "src": "M3", "tol": 0.3},
+   "look": {"type": "plate"},
+   "material": "dust lips (est)",
+   "colour": "#040404",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "slit",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "TEMPOCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_6.jpg",
+     "shows": "slit close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Black strip 1.5 mm below the slit."],
+   "unknown": ["what closes the slit from below"],
+   "used_for": ["pitch.slot"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 16.5, "c": "drw", "src": "M3", "tol": 0.3},
+     "d": {"v": 20.0, "c": "drw", "src": "M3", "tol": 0.3},
+     "h": {"v": 9.95, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.2, "how": "four corners of the ridge at 91.7 to 92.0 above the desk"},
+     "color": "#c4c4c6",
+     "finish": "chrome",
+     "line": true,
+     "line_color": "#1a1a1b"
+    }
+   },
+   "dims": {
+    "ridge_d": {"v": 7.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "the photos give 7.1"},
+    "foot_top": {"v": 2.3, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "front edge at 84.2 above the desk"},
+    "line_d": {"v": 1.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "foot_gap": {"v": 0.9, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "dark gap below the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-10.0, 0.9], [-10.0, 2.3], [-8.6, 2.45], [-7.2, 2.9], [-5.9, 3.7], [-4.8, 4.9], [-4.05, 6.4], [-3.65, 8.0], [-3.55, 9.6], [-3.3, 9.9], [-0.55, 9.95], [-0.5, 9.4],
+       [0.5, 9.4], [0.55, 9.95], [3.3, 9.9], [3.55, 9.6], [3.65, 8.0], [4.05, 6.4], [4.8, 4.9], [5.9, 3.7], [7.2, 2.9], [8.6, 2.45], [10.0, 2.3], [10.0, 0.9]
+      ],
+      "d": 16.5,
+      "turn": 90
+     },
+     {"box": [16.3, 1.0, 0.1], "at": [0, 0, 9.38], "colour": "#1a1a1b"},
+     {"box": [1.8, 6, 3], "at": [2.75, 0, -1.5], "colour": "#0b0b0b"}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plated plastic",
+   "colour": "#c4c4c6",
+   "finish": "satin chrome, a black line in a groove along the ridge",
+   "references": [
+    {
+     "source": "TEMPOCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_6.jpg",
+     "shows": "cap close up",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "flanks, ridge and line",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Side outline with hollow flanks pulled 16.5 mm wide.", "Black line 1.0 mm in the middle of the ridge."],
+   "used_for": ["pitch.fader"]
+  },
+  {
+   "id": "zero_light",
+   "name": "Zero mark light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush lens"}
+   },
+   "look": {"type": "led", "style": "bar"},
+   "material": "plastic",
+   "colour": "#aec47b",
+   "finish": "green, flush",
+   "light": {"colour": "#9fd84a", "where": "lights at zero"},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "green bar",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "TEMPOCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_6.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Flush bar left of the middle of the scale."],
+   "used_for": ["pitch.zero_light"]
+  },
+  {
+   "id": "scale_plate",
+   "name": "Arm base plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "dia": {"v": 115.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 2.2, "c": "photo", "src": "UREAR", "tol": 0.6, "how": "low cone below the ring, seen from behind"}
+   },
+   "dims": {
+    "inner_dia": {"v": 88.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "cut_radius": {"v": 167.7, "c": "drw", "src": "M3", "tol": 0.3, "how": "cut off along the opening of the platter"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -0.5], [57.5, -0.5], [57.4, 0.2], [56.8, 0.4], [50.0, 1.2], [44.5, 2.0], [0, 2.0]]},
+     {"rz": [[57.4, -0.3], [57.9, -0.3], [57.9, 0.06], [57.4, 0.06], [57.4, -0.3]], "colour": "#050505"},
+     {"cyl": [336.0, 9], "at": [-198.92, 80.0, -3], "cut": true}
+    ],
+    "c": "photo",
+    "src": "M3+UREAR+FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["It falls away toward its edge; a fine dark gap runs round it.", "Beside the platter it is cut off along the round opening.", "No height scale is printed on it."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "plate from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circle and cut",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "UREAR",
+     "url": "https://thedjhookup.com/cdn/shop/files/239856_reloop_ba.jpg?v=1792516034",
+     "shows": "low cone from behind",
+     "found_on": "https://thedjhookup.com/collections/dj-equipment/products/reloop-rp-2000-mk2-usb"
+    }
+   ],
+   "build": ["Revolve the profile, cut it round the spindle."],
+   "used_for": ["tonearm.scale_plate"]
+  },
+  {
+   "id": "height_ring",
+   "name": "Arm height ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {
+    "dia": {"v": 88.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 10.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 83.9 to 93.9 above the desk"}
+   },
+   "dims": {
+    "rib_count": {"v": 120.0, "c": "photo", "src": "REAR", "tol": 2, "how": "pitch over the rear half gives 119.2 +-1; 3 degrees each"},
+    "chamfer_in_dia": {"v": 84.9, "c": "drw", "src": "M3", "tol": 0.3},
+    "rib_root_dia": {"v": 86.0, "c": "photo", "src": "ARMCU", "tol": 0.5, "how": "bottom of the grooves"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.077, -44.05], [1.23, -44.033], [1.313, -42.98], [2.213, -42.943], [2.382, -43.986], [3.533, -43.908], [3.561, -42.852], [4.457, -42.768], [4.681, -43.801],
+       [5.826, -43.663], [5.799, -42.607], [6.69, -42.476], [6.967, -43.496], [8.103, -43.298], [8.021, -42.245], [8.903, -42.068], [9.234, -43.071], [10.358, -42.815],
+       [10.22, -41.768], [11.093, -41.545], [11.475, -42.529], [12.585, -42.214], [12.392, -41.176], [13.252, -40.907], [13.685, -41.87], [14.777, -41.498], [14.53, -40.471],
+       [15.375, -40.157], [15.858, -41.097], [16.928, -40.667], [16.629, -39.655], [17.455, -39.298], [17.987, -40.21], [19.033, -39.726], [18.681, -38.73], [19.488, -38.33],
+       [20.067, -39.214], [21.086, -38.675], [20.683, -37.699], [21.467, -37.258], [22.092, -38.11], [23.082, -37.519], [22.627, -36.565], [23.388, -36.083],
+       [24.056, -36.902], [25.014, -36.259], [24.51, -35.331], [25.244, -34.81], [25.954, -35.592], [26.877, -34.9], [26.325, -34.0], [27.032, -33.441], [27.781, -34.185],
+       [28.667, -33.446], [28.069, -32.575], [28.745, -31.98], [29.532, -32.684], [30.378, -31.9], [29.735, -31.062], [30.379, -30.432], [31.202, -31.094], [32.006, -30.266],
+       [31.32, -29.463], [31.93, -28.8], [32.787, -29.418], [33.546, -28.55], [32.819, -27.783], [33.394, -27.09], [34.282, -27.662], [34.994, -26.755], [34.228, -26.028],
+       [34.766, -25.305], [35.682, -25.83], [36.346, -24.887], [35.543, -24.201], [36.042, -23.451], [36.985, -23.927], [37.599, -22.95], [36.761, -22.307], [37.22, -21.532],
+       [38.187, -21.958], [38.749, -20.951], [37.878, -20.353], [38.296, -19.555], [39.284, -19.93], [39.792, -18.895], [38.892, -18.342], [39.267, -17.524],
+       [40.273, -17.846], [40.726, -16.786], [39.798, -16.282], [40.13, -15.445], [41.152, -15.714], [41.549, -14.632], [40.596, -14.177], [40.884, -13.323],
+       [41.918, -13.539], [42.258, -12.437], [41.282, -12.033], [41.525, -11.165], [42.569, -11.327], [42.851, -10.208], [41.855, -9.856], [42.053, -8.977], [43.103, -9.083],
+       [43.326, -7.952], [42.314, -7.652], [42.465, -6.764], [43.52, -6.815], [43.683, -5.673], [42.656, -5.427], [42.761, -4.532], [43.817, -4.528], [43.92, -3.379],
+       [42.882, -3.187], [42.939, -2.288], [43.994, -2.229], [44.037, -1.076], [42.99, -0.938], [43.0, -0.038], [44.05, 0.077], [44.033, 1.23], [42.98, 1.313],
+       [42.943, 2.213], [43.986, 2.382], [43.908, 3.533], [42.852, 3.561], [42.768, 4.457], [43.801, 4.681], [43.663, 5.826], [42.607, 5.799], [42.476, 6.69],
+       [43.496, 6.967], [43.298, 8.103], [42.245, 8.021], [42.068, 8.903], [43.071, 9.234], [42.815, 10.358], [41.768, 10.22], [41.545, 11.093], [42.529, 11.475],
+       [42.214, 12.585], [41.176, 12.392], [40.907, 13.252], [41.87, 13.685], [41.498, 14.777], [40.471, 14.53], [40.157, 15.375], [41.097, 15.858], [40.667, 16.928],
+       [39.655, 16.629], [39.298, 17.455], [40.21, 17.987], [39.726, 19.033], [38.73, 18.681], [38.33, 19.488], [39.214, 20.067], [38.675, 21.086], [37.699, 20.683],
+       [37.258, 21.467], [38.11, 22.092], [37.519, 23.082], [36.565, 22.627], [36.083, 23.388], [36.902, 24.056], [36.259, 25.014], [35.331, 24.51], [34.81, 25.244],
+       [35.592, 25.954], [34.9, 26.877], [34.0, 26.325], [33.441, 27.032], [34.185, 27.781], [33.446, 28.667], [32.575, 28.069], [31.98, 28.745], [32.684, 29.532],
+       [31.9, 30.378], [31.062, 29.735], [30.432, 30.379], [31.094, 31.202], [30.266, 32.006], [29.463, 31.32], [28.8, 31.93], [29.418, 32.787], [28.55, 33.546],
+       [27.783, 32.819], [27.09, 33.394], [27.662, 34.282], [26.755, 34.994], [26.028, 34.228], [25.305, 34.766], [25.83, 35.682], [24.887, 36.346], [24.201, 35.543],
+       [23.451, 36.042], [23.927, 36.985], [22.95, 37.599], [22.307, 36.761], [21.532, 37.22], [21.958, 38.187], [20.951, 38.749], [20.353, 37.878], [19.555, 38.296],
+       [19.93, 39.284], [18.895, 39.792], [18.342, 38.892], [17.524, 39.267], [17.846, 40.273], [16.786, 40.726], [16.282, 39.798], [15.445, 40.13], [15.714, 41.152],
+       [14.632, 41.549], [14.177, 40.596], [13.323, 40.884], [13.539, 41.918], [12.437, 42.258], [12.033, 41.282], [11.165, 41.525], [11.327, 42.569], [10.208, 42.851],
+       [9.856, 41.855], [8.977, 42.053], [9.083, 43.103], [7.952, 43.326], [7.652, 42.314], [6.764, 42.465], [6.815, 43.52], [5.673, 43.683], [5.427, 42.656],
+       [4.532, 42.761], [4.528, 43.817], [3.379, 43.92], [3.187, 42.882], [2.288, 42.939], [2.229, 43.994], [1.076, 44.037], [0.938, 42.99], [0.038, 43.0], [-0.077, 44.05],
+       [-1.23, 44.033], [-1.313, 42.98], [-2.213, 42.943], [-2.382, 43.986], [-3.533, 43.908], [-3.561, 42.852], [-4.457, 42.768], [-4.681, 43.801], [-5.826, 43.663],
+       [-5.799, 42.607], [-6.69, 42.476], [-6.967, 43.496], [-8.103, 43.298], [-8.021, 42.245], [-8.903, 42.068], [-9.234, 43.071], [-10.358, 42.815], [-10.22, 41.768],
+       [-11.093, 41.545], [-11.475, 42.529], [-12.585, 42.214], [-12.392, 41.176], [-13.252, 40.907], [-13.685, 41.87], [-14.777, 41.498], [-14.53, 40.471],
+       [-15.375, 40.157], [-15.858, 41.097], [-16.928, 40.667], [-16.629, 39.655], [-17.455, 39.298], [-17.987, 40.21], [-19.033, 39.726], [-18.681, 38.73], [-19.488, 38.33],
+       [-20.067, 39.214], [-21.086, 38.675], [-20.683, 37.699], [-21.467, 37.258], [-22.092, 38.11], [-23.082, 37.519], [-22.627, 36.565], [-23.388, 36.083],
+       [-24.056, 36.902], [-25.014, 36.259], [-24.51, 35.331], [-25.244, 34.81], [-25.954, 35.592], [-26.877, 34.9], [-26.325, 34.0], [-27.032, 33.441], [-27.781, 34.185],
+       [-28.667, 33.446], [-28.069, 32.575], [-28.745, 31.98], [-29.532, 32.684], [-30.378, 31.9], [-29.735, 31.062], [-30.379, 30.432], [-31.202, 31.094], [-32.006, 30.266],
+       [-31.32, 29.463], [-31.93, 28.8], [-32.787, 29.418], [-33.546, 28.55], [-32.819, 27.783], [-33.394, 27.09], [-34.282, 27.662], [-34.994, 26.755], [-34.228, 26.028],
+       [-34.766, 25.305], [-35.682, 25.83], [-36.346, 24.887], [-35.543, 24.201], [-36.042, 23.451], [-36.985, 23.927], [-37.599, 22.95], [-36.761, 22.307], [-37.22, 21.532],
+       [-38.187, 21.958], [-38.749, 20.951], [-37.878, 20.353], [-38.296, 19.555], [-39.284, 19.93], [-39.792, 18.895], [-38.892, 18.342], [-39.267, 17.524],
+       [-40.273, 17.846], [-40.726, 16.786], [-39.798, 16.282], [-40.13, 15.445], [-41.152, 15.714], [-41.549, 14.632], [-40.596, 14.177], [-40.884, 13.323],
+       [-41.918, 13.539], [-42.258, 12.437], [-41.282, 12.033], [-41.525, 11.165], [-42.569, 11.327], [-42.851, 10.208], [-41.855, 9.856], [-42.053, 8.977], [-43.103, 9.083],
+       [-43.326, 7.952], [-42.314, 7.652], [-42.465, 6.764], [-43.52, 6.815], [-43.683, 5.673], [-42.656, 5.427], [-42.761, 4.532], [-43.817, 4.528], [-43.92, 3.379],
+       [-42.882, 3.187], [-42.939, 2.288], [-43.994, 2.229], [-44.037, 1.076], [-42.99, 0.938], [-43.0, 0.038], [-44.05, -0.077], [-44.033, -1.23], [-42.98, -1.313],
+       [-42.943, -2.213], [-43.986, -2.382], [-43.908, -3.533], [-42.852, -3.561], [-42.768, -4.457], [-43.801, -4.681], [-43.663, -5.826], [-42.607, -5.799],
+       [-42.476, -6.69], [-43.496, -6.967], [-43.298, -8.103], [-42.245, -8.021], [-42.068, -8.903], [-43.071, -9.234], [-42.815, -10.358], [-41.768, -10.22],
+       [-41.545, -11.093], [-42.529, -11.475], [-42.214, -12.585], [-41.176, -12.392], [-40.907, -13.252], [-41.87, -13.685], [-41.498, -14.777], [-40.471, -14.53],
+       [-40.157, -15.375], [-41.097, -15.858], [-40.667, -16.928], [-39.655, -16.629], [-39.298, -17.455], [-40.21, -17.987], [-39.726, -19.033], [-38.73, -18.681],
+       [-38.33, -19.488], [-39.214, -20.067], [-38.675, -21.086], [-37.699, -20.683], [-37.258, -21.467], [-38.11, -22.092], [-37.519, -23.082], [-36.565, -22.627],
+       [-36.083, -23.388], [-36.902, -24.056], [-36.259, -25.014], [-35.331, -24.51], [-34.81, -25.244], [-35.592, -25.954], [-34.9, -26.877], [-34.0, -26.325],
+       [-33.441, -27.032], [-34.185, -27.781], [-33.446, -28.667], [-32.575, -28.069], [-31.98, -28.745], [-32.684, -29.532], [-31.9, -30.378], [-31.062, -29.735],
+       [-30.432, -30.379], [-31.094, -31.202], [-30.266, -32.006], [-29.463, -31.32], [-28.8, -31.93], [-29.418, -32.787], [-28.55, -33.546], [-27.783, -32.819],
+       [-27.09, -33.394], [-27.662, -34.282], [-26.755, -34.994], [-26.028, -34.228], [-25.305, -34.766], [-25.83, -35.682], [-24.887, -36.346], [-24.201, -35.543],
+       [-23.451, -36.042], [-23.927, -36.985], [-22.95, -37.599], [-22.307, -36.761], [-21.532, -37.22], [-21.958, -38.187], [-20.951, -38.749], [-20.353, -37.878],
+       [-19.555, -38.296], [-19.93, -39.284], [-18.895, -39.792], [-18.342, -38.892], [-17.524, -39.267], [-17.846, -40.273], [-16.786, -40.726], [-16.282, -39.798],
+       [-15.445, -40.13], [-15.714, -41.152], [-14.632, -41.549], [-14.177, -40.596], [-13.323, -40.884], [-13.539, -41.918], [-12.437, -42.258], [-12.033, -41.282],
+       [-11.165, -41.525], [-11.327, -42.569], [-10.208, -42.851], [-9.856, -41.855], [-8.977, -42.053], [-9.083, -43.103], [-7.952, -43.326], [-7.652, -42.314],
+       [-6.764, -42.465], [-6.815, -43.52], [-5.673, -43.683], [-5.427, -42.656], [-4.532, -42.761], [-4.528, -43.817], [-3.379, -43.92], [-3.187, -42.882],
+       [-2.288, -42.939], [-2.229, -43.994], [-1.076, -44.037], [-0.938, -42.99], [-0.038, -43.0]
+      ],
+      "h": 9.6
+     },
+     {"rz": [[0, 9.6], [43.5, 9.6], [42.45, 10.0], [0, 10.0]]}
+    ],
+    "c": "drw",
+    "src": "M3+FRONT+HERO",
+    "tol": 0.5
+   },
+   "look": {"type": "arm_height_ring", "style": "ribbed"},
+   "material": "plastic",
+   "colour": "#151516",
+   "finish": "satin black",
+   "detail": ["Upright ribs all round, open at the top edge.", "It carries the whole tonearm and turns to set the height."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 180.0, "c": "est", "src": null, "tol": 90, "how": "as on sister units; the manual gives no number"},
+    "lifts_arm_mm": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "as on sister units"}
+   },
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "ribs from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "ribs from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles of 88.1, 87.0 and 84.9",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Ribbed outline pulled up, small chamfer on top."],
+   "used_for": ["tonearm.height_ring.ring"]
+  },
+  {
+   "id": "arm_base",
+   "name": "Arm base disc",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 80.6, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 1.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.8, "how": "top at 95.5 above the desk"}},
+   "dims": {
+    "slot_x0": {"v": 394.42, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_x1": {"v": 397.42, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_y0": {"v": 113.16, "c": "drw", "src": "M3", "tol": 0.3},
+    "slot_y1": {"v": 127.0, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [40.3, 0], [40.3, 1.1], [39.8, 1.6], [0, 1.6]]}, {"box": [3.0, 13.84, 6], "at": [18.0, 25.08, -1], "cut": true}],
+    "c": "drw",
+    "src": "M3+HERO",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "disc from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circle and lever slot",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat disc with a slot for the lever."],
+   "used_for": ["tonearm.base"]
+  },
+  {
+   "id": "turret",
+   "name": "Arm bearing seat",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 35.7, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 9.0, "c": "est", "src": null, "tol": 1.5, "how": "its ring lies as high as the dial housing in the front photo"}
+   },
+   "dims": {"step_dia": {"v": 30.0, "c": "drw", "src": "M3", "tol": 0.3}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [17.85, 0], [17.85, 8.4], [17.3, 9.0], [15.4, 9.0], [15.0, 7.6], [0, 8.2]], "c": "drw", "src": "M3+FRONT", "tol": 1},
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["A bright edge runs round it; the field inside is a little lower."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "two rings round the pivot",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "round seat under the arm",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["tonearm.turret"]
+  },
+  {
+   "id": "antiskate_housing",
+   "name": "Anti-skating housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 20.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 8.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.5, "how": "top at 103.9 above the desk"}
+   },
+   "dims": {
+    "end_radius": {"v": 10.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "mark_x": {"v": 405.67, "c": "drw", "src": "M3", "tol": 0.3},
+    "mark_w": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "mark_d": {"v": 2.02, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-35.0, -10], [0, -10], [1.736, -9.848], [3.42, -9.397], [5.0, -8.66], [6.428, -7.66], [7.66, -6.428], [8.66, -5.0], [9.397, -3.42], [9.848, -1.736], [10.0, -0.0],
+       [9.848, 1.736], [9.397, 3.42], [8.66, 5.0], [7.66, 6.428], [6.428, 7.66], [5.0, 8.66], [3.42, 9.397], [1.736, 9.848], [0, 10], [-35.0, 10]
+      ],
+      "h": 8.4
+     },
+     {"xy": [[-13.5, -1.01], [-11.0, 0], [-13.5, 1.01]], "h": 0.35, "at": [0, 0, 8.4]},
+     {
+      "xy": [
+       [0, -10], [1.736, -9.848], [3.42, -9.397], [5.0, -8.66], [6.428, -7.66], [7.66, -6.428], [8.66, -5.0], [9.397, -3.42], [9.848, -1.736], [10.0, -0.0], [9.848, 1.736],
+       [9.397, 3.42], [8.66, 5.0], [7.66, 6.428], [6.428, 7.66], [5.0, 8.66], [3.42, 9.397], [1.736, 9.848], [0, 10], [-4, 10], [-4, -10]
+      ],
+      "h": 2.0,
+      "at": [0, 0, -1.9]
+     }
+    ],
+    "c": "drw",
+    "src": "M3+FRONT",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["A raised open triangle points at the dial."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "bar and triangle",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "round end from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Bar with a round end from the bearing seat to the dial."],
+   "used_for": ["tonearm.anti_skating.housing"]
+  },
+  {
+   "id": "antiskate_dial",
+   "name": "ANTI-SKATING dial",
+   "kind": "dial",
+   "count": 1,
+   "size": {
+    "dia": {"v": 19.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 4.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "printed face at 108.3 above the desk"}
+   },
+   "dims": {"top_dia": {"v": 16.6, "c": "drw", "src": "M3", "tol": 0.3}, "bevel_dia": {"v": 18.4, "c": "drw", "src": "M3", "tol": 0.3}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [9.5, 0], [9.4, 3.6], [9.2, 3.9], [8.3, 4.4], [0, 4.4]], "c": "drw", "src": "M3+FRONT+HERO", "tol": 0.4},
+   "look": {"type": "tonearm_dial"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "grained black, light printing",
+   "printed": ["ANTI-SKATING", "0 1 2 3 4 5 6 7", "three short marks between two numbers"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 180.0, "c": "drw", "src": "M3", "tol": 5, "how": "from 0 to 7 on its scale"}},
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "scale",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles and marks",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "height",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Printing lies on it."],
+   "used_for": ["tonearm.anti_skating.dial"]
+  },
+  {
+   "id": "arm_bracket",
+   "name": "Arm bracket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "leg to the end over the pivot"},
+    "d": {"v": 11.8, "c": "drw", "src": "M3", "tol": 0.3, "how": "width of the bar"},
+    "h": {"v": 41.5, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 95.5 to 137.0 above the desk"}
+   },
+   "dims": {
+    "top_bar_h": {
+     "v": 4.9,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "end_radius": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "leg_d_top": {"v": 11.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "leg_inner_x": {"v": -26.9, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "inner side of the leg from the pivot"},
+    "lean_of_leg": {
+     "v": 3.4,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.5,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "corner_radius": {"v": 4.2, "c": "photo", "src": "REAR+ARMCU", "tol": 0.8, "how": "outer upper corner"},
+    "turned_deg": {"v": 25.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "the bar runs to the left and to the rear"},
+    "edge_radius": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "bright lines along the edges"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-36.0, 0], [-32.584, 37.666], [-32.445, 38.431], [-32.167, 39.158], [-31.76, 39.82], [-31.237, 40.397], [-30.618, 40.867], [-29.922, 41.214], [-29.174, 41.428],
+       [-28.4, 41.5], [6.0, 41.5], [6.0, 36.6], [-23.9, 36.6], [-24.676, 36.498], [-25.4, 36.198], [-26.021, 35.721], [-26.498, 35.1], [-26.798, 34.376], [-26.9, 33.6],
+       [-26.9, 11.5], [-26.9, 11.5], [-26.802, 10.882], [-26.518, 10.324], [-26.076, 9.882], [-25.518, 9.598], [-24.9, 9.5], [6.0, 9.5], [6.0, 0]
+      ],
+      "d": 16,
+      "within": {
+       "xy": [
+        [-40.0, -5.9], [0, -5.9], [1.025, -5.81], [2.018, -5.544], [2.95, -5.11], [3.792, -4.52], [4.52, -3.792], [5.11, -2.95], [5.544, -2.018], [5.81, -1.025], [5.9, 0.0],
+        [5.81, 1.025], [5.544, 2.018], [5.11, 2.95], [4.52, 3.792], [3.792, 4.52], [2.95, 5.11], [2.018, 5.544], [1.025, 5.81], [0, 5.9], [-40.0, 5.9]
+       ],
+       "h": 60,
+       "at": [0, 0, -5]
+      },
+      "round": 0.6
+     }
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+M3",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#1b1b1c",
+   "finish": "grained satin black, light catches its edges",
+   "detail": [
+    "A C-shaped yoke: a broad leaning leg at the left, a bar over the top that ends in a half circle right over the pivot.",
+    "It is fixed to the base and does not turn with the arm."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "almost from the front",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "grain, from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Pull the outline 11.8 mm deep.", "Round the edges, round the end over the pivot."],
+   "used_for": ["tonearm.bracket"]
+  },
+  {
+   "id": "gimbal",
+   "name": "Gimbal frame",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from 22.5 left to 18.0 right of the pivot"},
+    "d": {"v": 9.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 24.5, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 106.2 to 130.7 above the desk"}
+   },
+   "dims": {
+    "bar_top": {
+     "v": 4.2,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "bar_right": {
+     "v": 5.2,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.5,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "bar_left": {
+     "v": 4.0,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.6,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "corner_r": {
+     "v": 4.5,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.8,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "cross_tube_dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_dia": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "side_screw_z": {"v": 118.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.8, "how": "both side screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [18.0, 20.0], [17.78, 21.391], [17.141, 22.645], [16.145, 23.641], [14.891, 24.28], [13.5, 24.5], [-18.0, 24.5], [-19.391, 24.28], [-20.645, 23.641],
+       [-21.641, 22.645], [-22.28, 21.391], [-22.5, 20.0], [-22.5, 4.5], [-22.28, 3.109], [-21.641, 1.855], [-20.645, 0.859], [-19.391, 0.22], [-18.0, 0.0], [13.5, 0.0],
+       [14.891, 0.22], [16.145, 0.859], [17.141, 1.855], [17.78, 3.109], [18.0, 4.5]
+      ],
+      "d": 9.6,
+      "round": 0.7
+     },
+     {
+      "pts": [
+       [12.6, 18.5], [12.512, 19.056], [12.256, 19.558], [11.858, 19.956], [11.356, 20.212], [10.8, 20.3], [-16.6, 20.3], [-17.156, 20.212], [-17.658, 19.956],
+       [-18.056, 19.558], [-18.312, 19.056], [-18.4, 18.5], [-18.4, 6.0], [-18.312, 5.444], [-18.056, 4.942], [-17.658, 4.544], [-17.156, 4.288], [-16.6, 4.2], [10.8, 4.2],
+       [11.356, 4.288], [11.858, 4.544], [12.256, 4.942], [12.512, 5.444], [12.6, 6.0]
+      ],
+      "d": 30,
+      "cut": true
+     },
+     {"cyl": [9.0, 30.0], "at": [-17.6, 0, 12.3], "axis": [1, 0, 0], "colour": "#c2c2c4", "metal": true, "bevel": 0.5},
+     {"cyl": [6.0, 32.4], "at": [-18.8, 0, 12.3], "axis": [1, 0, 0], "colour": "#2a2a2c"}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+M3",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#19191a",
+   "finish": "grained satin black, bright tube across",
+   "detail": ["A rounded frame that hangs in the bracket on the pivot screw and turns with the arm.", "The arm body tilts on a bright cross tube between two side screws."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 65.0, "c": "est", "src": null, "tol": 10, "how": "from the rest to the end of a record"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "frame, tube and right screw",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "left screw",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Rounded frame with 4 to 5 mm bars.", "Cross tube through it."],
+   "used_for": ["tonearm.gimbal"]
+  },
+  {
+   "id": "pivot_screw",
+   "name": "Pivot screw",
+   "kind": "screw",
+   "count": 3,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "low nut"}},
+   "dims": {"inner_dia": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.3}, "slot_w": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [6.0, 0.5], "bevel": 0.15}, {"cyl": [4.0, 0.7], "bevel": 0.1}, {"box": [8, 0.6, 1], "at": [0, 0, 0.3], "cut": true}],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "slotted screw in a bright nut with notches",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "circles",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Bright ring with a slotted screw in it."],
+   "used_for": ["tonearm.pivot_screw_top", "tonearm.pivot_screw_side", "tonearm.pivot_screw_side_l"]
+  },
+  {
+   "id": "arm_body",
+   "name": "Arm body",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 51.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "length along the arm"}},
+   "dims": {
+    "front_dia": {"v": 11.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "rear_dia": {"v": 8.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "taper_from": {"v": 40.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from the rear end"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end; runs along the arm",
+    "rz": [[0, 0], [4.4, 0], [5.3, 1.4], [6.4, 2.0], [7.0, 2.6], [7.0, 40.5], [5.8, 50.5], [5.25, 51.0], [4.6, 51.0], [0, 51.0]],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "metal",
+   "colour": "#a9a9ad",
+   "finish": "satin silver metallic",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "taper toward the tube",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.body"]
+  },
+  {
+   "id": "arm_tube",
+   "name": "Arm tube",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3}},
+   "dims": {
+    "bend_1_radius": {"v": 57.3, "c": "drw", "src": "M3", "tol": 3},
+    "bend_1_deg": {"v": 15.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "bend_2_radius": {"v": 49.9, "c": "drw", "src": "M3", "tol": 1},
+    "bend_2_deg": {"v": 42.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "length": 146.8
+   },
+   "profile": {
+    "kind": "path",
+    "dia": 9.0,
+    "path": [
+     [-2.065, 28.928, -0.545], [-2.577, 36.109, -0.68], [-2.68, 37.982, -0.715], [-2.722, 39.856, -0.75], [-2.702, 41.731, -0.785], [-2.621, 43.605, -0.821],
+     [-2.479, 45.475, -0.856], [-2.275, 47.339, -0.891], [-2.011, 49.195, -0.926], [-1.686, 51.042, -0.961], [10.793, 117.772, -2.236], [11.221, 120.355, -2.285],
+     [11.514, 122.958, -2.335], [11.669, 125.572, -2.384], [11.687, 128.191, -2.433], [11.567, 130.807, -2.482], [11.311, 133.413, -2.531], [10.918, 136.002, -2.581],
+     [10.39, 138.567, -2.63], [9.728, 141.101, -2.679], [8.934, 143.596, -2.728], [8.01, 146.046, -2.777], [6.959, 148.445, -2.826], [5.783, 150.785, -2.876],
+     [4.486, 153.06, -2.925], [-5.83, 170.173, -3.3]
+    ],
+    "base": "the pivot at the height of the tube axis",
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "tonearm"},
+   "material": "metal tube",
+   "colour": "#d4d4d6",
+   "finish": "polished chrome",
+   "detail": [
+    "The S: straight 7 mm, bend to the right (radius 57, 15 degrees), straight 68 mm, bend to the left (radius 50, 42 degrees), straight 20 mm.",
+    "On its rest it falls from 118.2 above the desk at the pivot to 114.9 at the lock nut, about 1 degree."
+   ],
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "both edges of the tube; the drawing shows the arm on the record, the photos show it 22.1 degrees further out on its rest",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "reflections",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Sweep a 9.0 mm circle along the path."],
+   "used_for": ["tonearm.tube"]
+  },
+  {
+   "id": "locking_nut",
+   "name": "Headshell lock nut",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 15.9, "c": "photo", "src": "ARMCU", "tol": 0.8, "how": "length along the arm, up to the shell; the drawing shows 14.5"}
+   },
+   "dims": {
+    "black_ring_at": {"v": 14.7, "c": "photo", "src": "ARMCU", "tol": 0.6, "how": "fine black ring near the shell"},
+    "body_dia": {"v": 13.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "knurl_from": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "knurl_to": {"v": 6.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "end_ring_dia": {"v": 12.0, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "end of the tube; runs toward the shell",
+    "solids": [
+     {"rz": [[0, 0], [6.2, 0], [6.45, 0.3], [6.45, 14.4], [6.25, 14.6], [0, 14.6]]},
+     {"rz": [[0, 14.55], [6.1, 14.55], [6.1, 15.1], [0, 15.1]], "colour": "#0b0b0c"},
+     {"rz": [[0, 15.05], [6.0, 15.05], [6.0, 15.9], [0, 15.9]]},
+     {
+      "xy": [
+       [0.055, -7.0], [0.549, -6.978], [0.612, -6.471], [0.966, -6.428], [1.149, -6.905], [1.634, -6.807], [1.616, -6.296], [1.96, -6.197], [2.215, -6.64], [2.679, -6.467],
+       [2.581, -5.965], [2.905, -5.815], [3.227, -6.212], [3.657, -5.968], [3.483, -5.488], [3.779, -5.288], [4.159, -5.631], [4.546, -5.323], [4.299, -4.876],
+       [4.56, -4.632], [4.988, -4.911], [5.323, -4.546], [5.008, -4.143], [5.228, -3.862], [5.695, -4.07], [5.968, -3.657], [5.595, -3.309], [5.768, -2.996], [6.262, -3.129],
+       [6.467, -2.679], [6.044, -2.393], [6.166, -2.057], [6.674, -2.111], [6.807, -1.634], [6.343, -1.418], [6.412, -1.067], [6.922, -1.041], [6.978, -0.549],
+       [6.487, -0.408], [6.5, -0.051], [7.0, 0.055], [6.978, 0.549], [6.471, 0.612], [6.428, 0.966], [6.905, 1.149], [6.807, 1.634], [6.296, 1.616], [6.197, 1.96],
+       [6.64, 2.215], [6.467, 2.679], [5.965, 2.581], [5.815, 2.905], [6.212, 3.227], [5.968, 3.657], [5.488, 3.483], [5.288, 3.779], [5.631, 4.159], [5.323, 4.546],
+       [4.876, 4.299], [4.632, 4.56], [4.911, 4.988], [4.546, 5.323], [4.143, 5.008], [3.862, 5.228], [4.07, 5.695], [3.657, 5.968], [3.309, 5.595], [2.996, 5.768],
+       [3.129, 6.262], [2.679, 6.467], [2.393, 6.044], [2.057, 6.166], [2.111, 6.674], [1.634, 6.807], [1.418, 6.343], [1.067, 6.412], [1.041, 6.922], [0.549, 6.978],
+       [0.408, 6.487], [0.051, 6.5], [-0.055, 7.0], [-0.549, 6.978], [-0.612, 6.471], [-0.966, 6.428], [-1.149, 6.905], [-1.634, 6.807], [-1.616, 6.296], [-1.96, 6.197],
+       [-2.215, 6.64], [-2.679, 6.467], [-2.581, 5.965], [-2.905, 5.815], [-3.227, 6.212], [-3.657, 5.968], [-3.483, 5.488], [-3.779, 5.288], [-4.159, 5.631],
+       [-4.546, 5.323], [-4.299, 4.876], [-4.56, 4.632], [-4.988, 4.911], [-5.323, 4.546], [-5.008, 4.143], [-5.228, 3.862], [-5.695, 4.07], [-5.968, 3.657], [-5.595, 3.309],
+       [-5.768, 2.996], [-6.262, 3.129], [-6.467, 2.679], [-6.044, 2.393], [-6.166, 2.057], [-6.674, 2.111], [-6.807, 1.634], [-6.343, 1.418], [-6.412, 1.067],
+       [-6.922, 1.041], [-6.978, 0.549], [-6.487, 0.408], [-6.5, 0.051], [-7.0, -0.055], [-6.978, -0.549], [-6.471, -0.612], [-6.428, -0.966], [-6.905, -1.149],
+       [-6.807, -1.634], [-6.296, -1.616], [-6.197, -1.96], [-6.64, -2.215], [-6.467, -2.679], [-5.965, -2.581], [-5.815, -2.905], [-6.212, -3.227], [-5.968, -3.657],
+       [-5.488, -3.483], [-5.288, -3.779], [-5.631, -4.159], [-5.323, -4.546], [-4.876, -4.299], [-4.632, -4.56], [-4.911, -4.988], [-4.546, -5.323], [-4.143, -5.008],
+       [-3.862, -5.228], [-4.07, -5.695], [-3.657, -5.968], [-3.309, -5.595], [-2.996, -5.768], [-3.129, -6.262], [-2.679, -6.467], [-2.393, -6.044], [-2.057, -6.166],
+       [-2.111, -6.674], [-1.634, -6.807], [-1.418, -6.343], [-1.067, -6.412], [-1.041, -6.922], [-0.549, -6.978], [-0.408, -6.487], [-0.051, -6.5]
+      ],
+      "h": 1.05,
+      "at": [0, 0, 2.6],
+      "round": 0.12
+     },
+     {
+      "xy": [
+       [0.604, -6.974], [1.095, -6.914], [1.118, -6.403], [1.468, -6.332], [1.688, -6.794], [2.163, -6.657], [2.105, -6.15], [2.44, -6.025], [2.729, -6.446], [3.178, -6.237],
+       [3.042, -5.744], [3.353, -5.569], [3.704, -5.94], [4.114, -5.663], [3.903, -5.198], [4.182, -4.976], [4.588, -5.287], [4.95, -4.95], [4.668, -4.523], [4.909, -4.26],
+       [5.358, -4.504], [5.663, -4.114], [5.318, -3.738], [5.515, -3.44], [5.997, -3.611], [6.237, -3.178], [5.837, -2.86], [5.985, -2.535], [6.488, -2.628], [6.657, -2.163],
+       [6.213, -1.911], [6.308, -1.567], [6.819, -1.581], [6.914, -1.095], [6.435, -0.916], [6.476, -0.561], [6.983, -0.494], [7.0, -0.0], [6.499, 0.102], [6.484, 0.459],
+       [6.974, 0.604], [6.914, 1.095], [6.403, 1.118], [6.332, 1.468], [6.794, 1.688], [6.657, 2.163], [6.15, 2.105], [6.025, 2.44], [6.446, 2.729], [6.237, 3.178],
+       [5.744, 3.042], [5.569, 3.353], [5.94, 3.704], [5.663, 4.114], [5.198, 3.903], [4.976, 4.182], [5.287, 4.588], [4.95, 4.95], [4.523, 4.668], [4.26, 4.909],
+       [4.504, 5.358], [4.114, 5.663], [3.738, 5.318], [3.44, 5.515], [3.611, 5.997], [3.178, 6.237], [2.86, 5.837], [2.535, 5.985], [2.628, 6.488], [2.163, 6.657],
+       [1.911, 6.213], [1.567, 6.308], [1.581, 6.819], [1.095, 6.914], [0.916, 6.435], [0.561, 6.476], [0.494, 6.983], [0.0, 7.0], [-0.102, 6.499], [-0.459, 6.484],
+       [-0.604, 6.974], [-1.095, 6.914], [-1.118, 6.403], [-1.468, 6.332], [-1.688, 6.794], [-2.163, 6.657], [-2.105, 6.15], [-2.44, 6.025], [-2.729, 6.446], [-3.178, 6.237],
+       [-3.042, 5.744], [-3.353, 5.569], [-3.704, 5.94], [-4.114, 5.663], [-3.903, 5.198], [-4.182, 4.976], [-4.588, 5.287], [-4.95, 4.95], [-4.668, 4.523], [-4.909, 4.26],
+       [-5.358, 4.504], [-5.663, 4.114], [-5.318, 3.738], [-5.515, 3.44], [-5.997, 3.611], [-6.237, 3.178], [-5.837, 2.86], [-5.985, 2.535], [-6.488, 2.628], [-6.657, 2.163],
+       [-6.213, 1.911], [-6.308, 1.567], [-6.819, 1.581], [-6.914, 1.095], [-6.435, 0.916], [-6.476, 0.561], [-6.983, 0.494], [-7.0, 0.0], [-6.499, -0.102], [-6.484, -0.459],
+       [-6.974, -0.604], [-6.914, -1.095], [-6.403, -1.118], [-6.332, -1.468], [-6.794, -1.688], [-6.657, -2.163], [-6.15, -2.105], [-6.025, -2.44], [-6.446, -2.729],
+       [-6.237, -3.178], [-5.744, -3.042], [-5.569, -3.353], [-5.94, -3.704], [-5.663, -4.114], [-5.198, -3.903], [-4.976, -4.182], [-5.287, -4.588], [-4.95, -4.95],
+       [-4.523, -4.668], [-4.26, -4.909], [-4.504, -5.358], [-4.114, -5.663], [-3.738, -5.318], [-3.44, -5.515], [-3.611, -5.997], [-3.178, -6.237], [-2.86, -5.837],
+       [-2.535, -5.985], [-2.628, -6.488], [-2.163, -6.657], [-1.911, -6.213], [-1.567, -6.308], [-1.581, -6.819], [-1.095, -6.914], [-0.916, -6.435], [-0.561, -6.476],
+       [-0.494, -6.983], [-0.0, -7.0], [0.102, -6.499], [0.459, -6.484]
+      ],
+      "h": 1.05,
+      "at": [0, 0, 3.9],
+      "round": 0.12
+     },
+     {
+      "xy": [
+       [1.149, -6.905], [1.634, -6.807], [1.616, -6.296], [1.96, -6.197], [2.215, -6.64], [2.679, -6.467], [2.581, -5.965], [2.905, -5.815], [3.227, -6.212], [3.657, -5.968],
+       [3.483, -5.488], [3.779, -5.288], [4.159, -5.631], [4.546, -5.323], [4.299, -4.876], [4.56, -4.632], [4.988, -4.911], [5.323, -4.546], [5.008, -4.143],
+       [5.228, -3.862], [5.695, -4.07], [5.968, -3.657], [5.595, -3.309], [5.768, -2.996], [6.262, -3.129], [6.467, -2.679], [6.044, -2.393], [6.166, -2.057],
+       [6.674, -2.111], [6.807, -1.634], [6.343, -1.418], [6.412, -1.067], [6.922, -1.041], [6.978, -0.549], [6.487, -0.408], [6.5, -0.051], [7.0, 0.055], [6.978, 0.549],
+       [6.471, 0.612], [6.428, 0.966], [6.905, 1.149], [6.807, 1.634], [6.296, 1.616], [6.197, 1.96], [6.64, 2.215], [6.467, 2.679], [5.965, 2.581], [5.815, 2.905],
+       [6.212, 3.227], [5.968, 3.657], [5.488, 3.483], [5.288, 3.779], [5.631, 4.159], [5.323, 4.546], [4.876, 4.299], [4.632, 4.56], [4.911, 4.988], [4.546, 5.323],
+       [4.143, 5.008], [3.862, 5.228], [4.07, 5.695], [3.657, 5.968], [3.309, 5.595], [2.996, 5.768], [3.129, 6.262], [2.679, 6.467], [2.393, 6.044], [2.057, 6.166],
+       [2.111, 6.674], [1.634, 6.807], [1.418, 6.343], [1.067, 6.412], [1.041, 6.922], [0.549, 6.978], [0.408, 6.487], [0.051, 6.5], [-0.055, 7.0], [-0.549, 6.978],
+       [-0.612, 6.471], [-0.966, 6.428], [-1.149, 6.905], [-1.634, 6.807], [-1.616, 6.296], [-1.96, 6.197], [-2.215, 6.64], [-2.679, 6.467], [-2.581, 5.965], [-2.905, 5.815],
+       [-3.227, 6.212], [-3.657, 5.968], [-3.483, 5.488], [-3.779, 5.288], [-4.159, 5.631], [-4.546, 5.323], [-4.299, 4.876], [-4.56, 4.632], [-4.988, 4.911],
+       [-5.323, 4.546], [-5.008, 4.143], [-5.228, 3.862], [-5.695, 4.07], [-5.968, 3.657], [-5.595, 3.309], [-5.768, 2.996], [-6.262, 3.129], [-6.467, 2.679],
+       [-6.044, 2.393], [-6.166, 2.057], [-6.674, 2.111], [-6.807, 1.634], [-6.343, 1.418], [-6.412, 1.067], [-6.922, 1.041], [-6.978, 0.549], [-6.487, 0.408], [-6.5, 0.051],
+       [-7.0, -0.055], [-6.978, -0.549], [-6.471, -0.612], [-6.428, -0.966], [-6.905, -1.149], [-6.807, -1.634], [-6.296, -1.616], [-6.197, -1.96], [-6.64, -2.215],
+       [-6.467, -2.679], [-5.965, -2.581], [-5.815, -2.905], [-6.212, -3.227], [-5.968, -3.657], [-5.488, -3.483], [-5.288, -3.779], [-5.631, -4.159], [-5.323, -4.546],
+       [-4.876, -4.299], [-4.632, -4.56], [-4.911, -4.988], [-4.546, -5.323], [-4.143, -5.008], [-3.862, -5.228], [-4.07, -5.695], [-3.657, -5.968], [-3.309, -5.595],
+       [-2.996, -5.768], [-3.129, -6.262], [-2.679, -6.467], [-2.393, -6.044], [-2.057, -6.166], [-2.111, -6.674], [-1.634, -6.807], [-1.418, -6.343], [-1.067, -6.412],
+       [-1.041, -6.922], [-0.549, -6.978], [-0.408, -6.487], [-0.051, -6.5], [0.055, -7.0], [0.549, -6.978], [0.612, -6.471], [0.966, -6.428]
+      ],
+      "h": 1.05,
+      "at": [0, 0, 5.2],
+      "round": 0.12
+     }
+    ],
+    "c": "drw",
+    "src": "M3+ARMCU",
+    "tol": 0.5
+   },
+   "look": {"type": "locking_nut"},
+   "material": "metal",
+   "colour": "#cfcfd1",
+   "finish": "polished, one band of three rows of diamond knurling",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": {"v": 30.0, "c": "est", "src": null, "tol": 15, "how": "bayonet lock"}},
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "knurled band and polished sleeve",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Revolve the sleeve, a black ring and a bright end ring.", "Three rows of 40 small teeth as knurl (the count is an estimate)."],
+   "used_for": ["tonearm.locking_nut.nut"]
+  },
+  {
+   "id": "headshell",
+   "name": "Headshell",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 51.3, "c": "drw", "src": "M3", "tol": 0.3, "how": "from the nut to the front edge"},
+    "h": {"v": 13.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "from the lower end of the side walls at 107.8 to the top at 120.8"}
+   },
+   "dims": {
+    "rear_w": {"v": 14.5, "c": "drw", "src": "M3", "tol": 0.3},
+    "top_z": {"v": 120.8, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.2, "how": "four holes and both rear corners in three photos"},
+    "front_top_z": {"v": 118.15, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "both front corners"},
+    "front_edge_h": {
+     "v": 1.65,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.3,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "fold_from": {"v": 50.0, "c": "photo", "src": "HERO", "tol": 1.5, "how": "fine crease between the small hole and the screws"},
+    "hole_1_dia": {"v": 7.41, "c": "drw", "src": "M3", "tol": 0.3},
+    "hole_2_dia": {"v": 6.91, "c": "drw", "src": "M3", "tol": 0.3},
+    "hole_3_dia": {"v": 6.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "hole_4_dia": {"v": 3.2, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_slot_w": {"v": 4.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_slot_through_w": {"v": 2.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_slot_len": {"v": 12.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_pitch": {"v": 12.7, "c": "drw", "src": "M3", "tol": 0.3},
+    "lift_reach": {"v": 28.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.3, "how": "from the middle of the shell"},
+    "lift_top_z": {
+     "v": 125.9,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "lift_tip_z": {
+     "v": 122.6,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.4,
+     "how": "cameras of three 3000 px photos solved on the strobe dots; same point read in two or three of them"
+    },
+    "lift_w_root": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.6},
+    "lift_w_tip": {"v": 1.3, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "narrow top face of the lift"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lower end of the side walls, 107.8 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {
+      "xy": [
+       [-7.2, 15.0], [-6.6, 14.45], [6.6, 14.45], [7.2, 15.0], [7.3, 43.2], [7.9, 44.3], [8.7, 44.9], [9.9, 45.2], [10.3, 45.9], [10.3, 50.05], [-10.15, 50.05],
+       [-10.2, 45.9], [-9.7, 45.2], [-8.6, 44.9], [-7.8, 44.3], [-7.2, 43.2]
+      ],
+      "holes": [
+       [
+        [3.705, 21.25], [3.659, 21.83], [3.524, 22.395], [3.301, 22.932], [2.997, 23.428], [2.62, 23.87], [2.178, 24.247], [1.682, 24.551], [1.145, 24.774], [0.58, 24.909],
+        [0.0, 24.955], [-0.58, 24.909], [-1.145, 24.774], [-1.682, 24.551], [-2.178, 24.247], [-2.62, 23.87], [-2.997, 23.428], [-3.301, 22.932], [-3.524, 22.395],
+        [-3.659, 21.83], [-3.705, 21.25], [-3.659, 20.67], [-3.524, 20.105], [-3.301, 19.568], [-2.997, 19.072], [-2.62, 18.63], [-2.178, 18.253], [-1.682, 17.949],
+        [-1.145, 17.726], [-0.58, 17.591], [-0.0, 17.545], [0.58, 17.591], [1.145, 17.726], [1.682, 17.949], [2.178, 18.253], [2.62, 18.63], [2.997, 19.072], [3.301, 19.568],
+        [3.524, 20.105], [3.659, 20.67]
+       ],
+       [
+        [3.455, 30.75], [3.412, 31.29], [3.286, 31.818], [3.078, 32.319], [2.795, 32.781], [2.443, 33.193], [2.031, 33.545], [1.569, 33.828], [1.068, 34.036], [0.54, 34.162],
+        [0.0, 34.205], [-0.54, 34.162], [-1.068, 34.036], [-1.569, 33.828], [-2.031, 33.545], [-2.443, 33.193], [-2.795, 32.781], [-3.078, 32.319], [-3.286, 31.818],
+        [-3.412, 31.29], [-3.455, 30.75], [-3.412, 30.21], [-3.286, 29.682], [-3.078, 29.181], [-2.795, 28.719], [-2.443, 28.307], [-2.031, 27.955], [-1.569, 27.672],
+        [-1.068, 27.464], [-0.54, 27.338], [-0.0, 27.295], [0.54, 27.338], [1.068, 27.464], [1.569, 27.672], [2.031, 27.955], [2.443, 28.307], [2.795, 28.719],
+        [3.078, 29.181], [3.286, 29.682], [3.412, 30.21]
+       ],
+       [
+        [3.2, 39.55], [3.161, 40.051], [3.043, 40.539], [2.851, 41.003], [2.589, 41.431], [2.263, 41.813], [1.881, 42.139], [1.453, 42.401], [0.989, 42.593], [0.501, 42.711],
+        [0.0, 42.75], [-0.501, 42.711], [-0.989, 42.593], [-1.453, 42.401], [-1.881, 42.139], [-2.263, 41.813], [-2.589, 41.431], [-2.851, 41.003], [-3.043, 40.539],
+        [-3.161, 40.051], [-3.2, 39.55], [-3.161, 39.049], [-3.043, 38.561], [-2.851, 38.097], [-2.589, 37.669], [-2.263, 37.287], [-1.881, 36.961], [-1.453, 36.699],
+        [-0.989, 36.507], [-0.501, 36.389], [-0.0, 36.35], [0.501, 36.389], [0.989, 36.507], [1.453, 36.699], [1.881, 36.961], [2.263, 37.287], [2.589, 37.669],
+        [2.851, 38.097], [3.043, 38.561], [3.161, 39.049]
+       ],
+       [
+        [1.6, 46.3], [1.545, 46.714], [1.386, 47.1], [1.131, 47.431], [0.8, 47.686], [0.414, 47.845], [0.0, 47.9], [-0.414, 47.845], [-0.8, 47.686], [-1.131, 47.431],
+        [-1.386, 47.1], [-1.545, 46.714], [-1.6, 46.3], [-1.545, 45.886], [-1.386, 45.5], [-1.131, 45.169], [-0.8, 44.914], [-0.414, 44.755], [-0.0, 44.7], [0.414, 44.755],
+        [0.8, 44.914], [1.131, 45.169], [1.386, 45.5], [1.545, 45.886]
+       ]
+      ],
+      "h": 1.8,
+      "at": [0, 0, 11.2]
+     },
+     {
+      "pts": [[49.9, 11.367], [66.0, 8.649], [66.0, 10.299], [49.9, 13.017]],
+      "d": 21,
+      "turn": 90,
+      "within": {"xy": [[-10.15, 50.0], [10.3, 50.0], [10.25, 64.2], [9.6, 64.9], [5.0, 65.5], [0, 65.75], [-5.0, 65.5], [-9.5, 64.9], [-10.1, 64.2]], "h": 20, "at": [0, 0, 0]}
+     },
+     {
+      "xy": [
+       [-3.8, 58.2], [-4.122, 59.4], [-5.0, 60.278], [-6.2, 60.6], [-7.4, 60.278], [-8.278, 59.4], [-8.6, 58.2], [-8.6, 50.7], [-8.278, 49.5], [-7.4, 48.622], [-6.2, 48.3],
+       [-5.0, 48.622], [-4.122, 49.5], [-3.8, 50.7]
+      ],
+      "h": 12,
+      "at": [0, 0, 6.0],
+      "cut": true
+     },
+     {
+      "xy": [
+       [8.9, 58.2], [8.578, 59.4], [7.7, 60.278], [6.5, 60.6], [5.3, 60.278], [4.422, 59.4], [4.1, 58.2], [4.1, 50.7], [4.422, 49.5], [5.3, 48.622], [6.5, 48.3],
+       [7.7, 48.622], [8.578, 49.5], [8.9, 50.7]
+      ],
+      "h": 12,
+      "at": [0, 0, 6.0],
+      "cut": true
+     },
+     {
+      "pts": [[14.45, 0], [19.3, 0], [20.6, 1.2], [22.7, 3.8], [24.3, 5.2], [26.0, 6.4], [28.0, 7.4], [30.0, 8.0], [36.0, 8.6], [43.5, 9.0], [43.5, 11.35], [14.45, 11.35]],
+      "d": 1.4,
+      "turn": 90,
+      "at": [-6.5, 0, 0]
+     },
+     {
+      "pts": [[14.45, 0], [19.3, 0], [20.6, 1.2], [22.7, 3.8], [24.3, 5.2], [26.0, 6.4], [28.0, 7.4], [30.0, 8.0], [36.0, 8.6], [43.5, 9.0], [43.5, 11.35], [14.45, 11.35]],
+      "d": 1.4,
+      "turn": 90,
+      "at": [6.5, 0, 0]
+     },
+     {"box": [13.2, 1.4, 11.3], "at": [0, 15.15, 0]},
+     {"cyl": [8.4, 4.5], "at": [0, 15.6, 6.6], "axis": [0, 1, 0], "colour": "#c9c9cb", "metal": true},
+     {
+      "pts": [
+       [6.6, 9.8], [9.0, 10.9], [10.7, 12.1], [13.7, 14.1], [16.7, 15.3], [19.7, 16.0], [23.0, 16.5], [25.9, 16.6], [26.8, 15.1], [27.3, 14.8], [28.3, 15.2], [28.6, 15.9],
+       [28.2, 17.2], [27.2, 18.1], [25.0, 18.2], [23.0, 18.1], [18.5, 17.6], [14.0, 16.3], [10.5, 14.4], [8.2, 13.0], [6.6, 12.7]
+      ],
+      "d": 6,
+      "at": [0, 39.5, 0],
+      "within": {
+       "xy": [
+        [6.6, 42.2], [7.4, 41.3], [9.0, 40.7], [12.0, 40.35], [15.0, 40.15], [28.8, 40.05], [28.8, 38.85], [15.0, 38.75], [12.0, 38.6], [9.0, 38.35], [7.4, 37.9],
+        [6.6, 37.0]
+       ],
+       "h": 30,
+       "at": [0, 0, 0]
+      }
+     }
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+REAR+M3",
+    "tol": 0.4
+   },
+   "look": {"type": "headshell"},
+   "material": "die-cast metal",
+   "colour": "#1b1b1c",
+   "finish": "satin black, fine light lines along its edges",
+   "detail": [
+    "A flat plate with two side walls behind; the walls go down 13 mm at the nut and run up in a soft curve toward the front.",
+    "Three round holes in a row, a small one before the screws, two slots with a stepped seat for the screw heads.",
+    "From the fine crease on, the front part bends down by about 9 degrees.",
+    "The finger lift is a thin flat band on edge: it grows out of the right side, rises 5 mm and turns down at its tip.",
+    "The front edge carries a maker logo: leave it blank."
+   ],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "every shape, right side and lift",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "left wall and nut side",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "crease and front edge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline, holes and slots",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": [
+    "Plate and walls from their outlines, hollow below.",
+    "Holes and slots are open to below; a thin floor with a 2.6 slot carries the screw heads (drawn by the maker, dark in the photos, not in the shape).",
+    "Bend the front part down.",
+    "Band of the lift from its front outline and its plan."
+   ],
+   "unknown": ["walls inside"],
+   "used_for": ["tonearm.headshell.shell"]
+  },
+  {
+   "id": "shell_screw",
+   "name": "Cartridge screw",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 4.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 10.8, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from the end at 109.2 to the head at 120.0"}
+   },
+   "dims": {
+    "head_h": {"v": 1.8, "c": "est", "src": null, "tol": 0.4, "how": "usual cylinder head"},
+    "slot_w": {"v": 0.5, "c": "photo", "src": "ARMCU", "tol": 0.2, "how": "slot"},
+    "end_dia": {"v": 2.9, "c": "photo", "src": "HERO", "tol": 0.4, "how": "bright end below the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lower end",
+    "solids": [
+     {"cyl": [2.5, 9.4], "bevel": 0.2},
+     {"cyl": [4.1, 1.8], "at": [0, 0, 9.0], "bevel": 0.3},
+     {"box": [6, 0.5, 1], "at": [0, 0, 10.1], "cut": true},
+     {"cyl": [3.6, 2.2], "at": [0, 0, 0], "bevel": 0.2}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.5
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#d2d2d4",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "slotted head",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "both ends below the plate",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "head in its slot",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Cylinder head with a slot, thread below."],
+   "used_for": ["tonearm.shell_screw_l", "tonearm.shell_screw_r"]
+  },
+  {
+   "id": "cartridge",
+   "name": "Cartridge",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.6, "c": "photo", "src": "M3", "tol": 1.5, "how": "over the two screw ears, half inch pitch"},
+    "d": {"v": 26.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "from the rear face to the tip of the guard"},
+    "h": {"v": 18.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.6, "how": "from 99.3 to 117.3 above the desk"}
+   },
+   "dims": {
+    "nose_w": {"v": 6.3, "c": "photo", "src": "HERO", "tol": 0.5, "how": "width of the front"},
+    "body_w": {"v": 6.4, "c": "photo", "src": "HERO", "tol": 0.6, "how": "width below the front edge of the shell"},
+    "pin_count": 4
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "99.3 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {
+      "pts": [
+       [39.5, 11.7], [39.7, 5.2], [41.5, 2.6], [43.5, 1.9], [57.5, 0.4], [62.6, 0.2], [62.0, 1.6], [58.4, 4.8], [53.0, 9.4], [52.5, 10.4], [52.5, 18.0], [46.0, 18.0],
+       [46.0, 11.7]
+      ],
+      "d": 6.4,
+      "turn": 90,
+      "round": 0.3
+     },
+     {"pts": [[46.0, 17.9], [46.0, 15.5], [57.4, 14.4], [57.4, 16.4], [51.0, 17.6]], "d": 16.5, "turn": 90},
+     {"pts": [[59.5, 0.3], [65.6, 0], [65.5, 0.7], [62.0, 1.9], [60.5, 3.5]], "d": 1.6, "at": [-2.0, 0, 0], "turn": 90},
+     {"pts": [[59.5, 0.3], [65.6, 0], [65.5, 0.7], [62.0, 1.9], [60.5, 3.5]], "d": 1.6, "at": [2.0, 0, 0], "turn": 90},
+     {"path": [[0, 58.0, 2.4], [0, 64.4, 0.3]], "dia": 0.5, "colour": "#bcbcbe", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [-2.2, 39.6, 7.6], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [-2.2, 39.6, 10.4], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [2.2, 39.6, 7.6], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [2.2, 39.6, 10.4], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+REAR",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "detail": [
+    "The supplied cartridge (Ortofon OM design made for the maker): narrow black body, a wedge-shaped stylus unit in front that ends in a fork over the needle.",
+    "The slope of the stylus unit carries a maker mark: leave it blank."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "wedge and fork",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "left side and pins",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Black body from its side outline, 6.4 mm wide.", "Two prongs of the fork, a fine needle holder between them.", "Ears for the two screws, four pins at the rear."],
+   "unknown": ["body under the shell"],
+   "used_for": ["tonearm.cartridge"]
+  },
+  {
+   "id": "lead_wires",
+   "name": "Four lead wires with clips",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "red wire"}, "h": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "inside the shell"}},
+   "dims": {"clip_dia": {"v": 2.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "bright clips"}},
+   "profile": {
+    "kind": "solids",
+    "base": "99.3 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {"path": [[-2.2, 39.0, 10.4], [-2.2, 35.6, 10.4]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[-2.2, 36.0, 10.4], [-2.31, 34.0, 11.6], [-1.98, 31.0, 14.4], [-1.76, 26.0, 12.4], [-1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#e8e8e8"},
+     {"path": [[2.2, 39.0, 10.4], [2.2, 35.6, 10.4]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[2.2, 36.0, 10.4], [2.31, 34.0, 11.6], [1.98, 31.0, 14.4], [1.76, 26.0, 12.4], [1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#2356a8"},
+     {"path": [[-2.2, 39.0, 7.6], [-2.2, 35.6, 7.6]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[-2.2, 36.0, 7.6], [-2.31, 34.0, 8.8], [-1.98, 31.0, 11.6], [-1.76, 26.0, 9.6], [-1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#2b8a3e"},
+     {"path": [[2.2, 39.0, 7.6], [2.2, 35.6, 7.6]], "dia": 2.0, "colour": "#c9c9cb", "metal": true},
+     {"path": [[2.2, 36.0, 7.6], [2.31, 34.0, 8.8], [1.98, 31.0, 11.6], [1.76, 26.0, 9.6], [1.1, 21.0, 9.6]], "dia": 1.2, "colour": "#c0252b"}
+    ],
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 1.5
+   },
+   "look": {"type": "cable"},
+   "material": "wire, bright clips",
+   "colour": "#c0252b",
+   "finish": "red, white, green and blue",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "red loop at the right side, blue and white in the holes",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "clips behind the cartridge",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "clips in the second hole",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Four clips on the pins, four thin wires to the plug."],
+   "unknown": ["exact run of each wire"],
+   "used_for": ["tonearm.lead_wires"]
+  },
+  {
+   "id": "rear_shaft",
+   "name": "Weight shaft",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 8.8, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 42.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "length behind the arm body"}},
+   "dims": {
+    "line_w": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.3, "how": "dark line along the top"},
+    "hole_dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "hole in the end, against the weight of 29.7"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear end of the arm body; runs to the rear",
+    "solids": [
+     {"rz": [[0, 0], [4.4, 0], [4.4, 41.4], [3.9, 42.0], [0, 42.0]]},
+     {"cyl": [5.0, 6.0], "at": [0, 0, 37.0], "cut": true},
+     {"cyl": [5.0, 0.2], "at": [0, 0, 37.0], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M3+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "polished, dark line along the top",
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "shaft before and behind the weight",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "hollow end",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Revolve the profile, a hole in the rear end."],
+   "used_for": ["tonearm.rear_shaft"]
+  },
+  {
+   "id": "pressure_ring",
+   "name": "Stylus pressure ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 30.4, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 8.1, "c": "drw", "src": "M3", "tol": 0.3, "how": "length along the arm"}},
+   "dims": {
+    "face_dia_front": {"v": 14.0, "c": "drw", "src": "M3", "tol": 2, "how": "front of the cone, partly hidden"},
+    "knurl_from": {"v": 4.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "knurl_to": {"v": 8.1, "c": "drw", "src": "M3", "tol": 0.3},
+    "teeth": {"v": 90.0, "c": "photo", "src": "ARMCU", "tol": 12, "how": "fine upright teeth, counted on a part"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front end; runs to the rear",
+    "solids": [
+     {"rz": [[0, 0], [5.0, 0], [6.5, 0.3], [14.8, 4.0], [14.8, 8.1], [0, 8.1]]},
+     {
+      "xy": [
+       [0.053, -15.2], [0.53, -15.191], [0.616, -14.687], [0.974, -14.668], [1.113, -15.159], [1.589, -15.117], [1.639, -14.608], [1.995, -14.564], [2.168, -15.045],
+       [2.639, -14.969], [2.654, -14.459], [3.006, -14.389], [3.212, -14.857], [3.677, -14.748], [3.656, -14.238], [4.003, -14.145], [4.241, -14.596], [4.697, -14.456],
+       [4.64, -13.948], [4.979, -13.831], [5.249, -14.265], [5.694, -14.093], [5.602, -13.591], [5.932, -13.45], [6.231, -13.864], [6.663, -13.662], [6.536, -13.167],
+       [6.856, -13.003], [7.183, -13.396], [7.6, -13.164], [7.439, -12.679], [7.746, -12.493], [8.1, -12.862], [8.5, -12.601], [8.305, -12.129], [8.599, -11.923],
+       [8.977, -12.266], [9.358, -11.978], [9.131, -11.52], [9.41, -11.294], [9.811, -11.61], [10.171, -11.296], [9.912, -10.855], [10.175, -10.61], [10.597, -10.897],
+       [10.934, -10.559], [10.645, -10.137], [10.89, -9.874], [11.331, -10.131], [11.644, -9.77], [11.327, -9.37], [11.552, -9.091], [12.01, -9.316], [12.297, -8.934],
+       [11.953, -8.557], [12.158, -8.263], [12.631, -8.456], [12.89, -8.055], [12.52, -7.703], [12.705, -7.394], [13.19, -7.554], [13.421, -7.136], [13.027, -6.81],
+       [13.19, -6.49], [13.685, -6.616], [13.886, -6.182], [13.471, -5.885], [13.61, -5.554], [14.113, -5.645], [14.283, -5.199], [13.848, -4.931], [13.965, -4.591],
+       [14.472, -4.647], [14.611, -4.19], [14.158, -3.953], [14.251, -3.606], [14.761, -3.626], [14.868, -3.16], [14.4, -2.956], [14.468, -2.603], [14.978, -2.587],
+       [15.052, -2.115], [14.571, -1.944], [14.614, -1.588], [15.122, -1.536], [15.163, -1.06], [14.671, -0.923], [14.689, -0.564], [15.192, -0.477], [15.2, -0.0],
+       [14.7, 0.103], [14.693, 0.462], [15.189, 0.583], [15.163, 1.06], [14.657, 1.128], [14.625, 1.486], [15.111, 1.642], [15.052, 2.115], [14.542, 2.147], [14.485, 2.502],
+       [14.96, 2.692], [14.868, 3.16], [14.357, 3.157], [14.276, 3.506], [14.736, 3.729], [14.611, 4.19], [14.102, 4.15], [13.996, 4.494], [14.44, 4.747], [14.283, 5.199],
+       [13.778, 5.124], [13.649, 5.459], [14.073, 5.743], [13.886, 6.182], [13.387, 6.073], [13.235, 6.398], [13.638, 6.711], [13.421, 7.136], [12.931, 6.992],
+       [12.756, 7.306], [13.137, 7.646], [12.89, 8.055], [12.412, 7.877], [12.215, 8.178], [12.572, 8.544], [12.297, 8.934], [11.832, 8.723], [11.615, 9.01], [11.945, 9.4],
+       [11.644, 9.77], [11.195, 9.527], [10.958, 9.798], [11.26, 10.21], [10.934, 10.559], [10.503, 10.285], [10.248, 10.539], [10.521, 10.971], [10.171, 11.296],
+       [9.76, 10.993], [9.488, 11.228], [9.73, 11.678], [9.358, 11.978], [8.969, 11.647], [8.682, 11.862], [8.891, 12.328], [8.5, 12.601], [8.135, 12.244], [7.833, 12.439],
+       [8.01, 12.918], [7.6, 13.164], [7.261, 12.782], [6.946, 12.955], [7.089, 13.446], [6.663, 13.662], [6.352, 13.257], [6.026, 13.408], [6.134, 13.907], [5.694, 14.093],
+       [5.411, 13.668], [5.076, 13.796], [5.149, 14.301], [4.697, 14.456], [4.445, 14.012], [4.101, 14.116], [4.139, 14.626], [3.677, 14.748], [3.457, 14.288],
+       [3.106, 14.368], [3.108, 14.879], [2.639, 14.969], [2.452, 14.494], [2.097, 14.55], [2.063, 15.059], [1.589, 15.117], [1.434, 14.63], [1.077, 14.661], [1.007, 15.167],
+       [0.53, 15.191], [0.41, 14.694], [0.051, 14.7], [-0.053, 15.2], [-0.53, 15.191], [-0.616, 14.687], [-0.974, 14.668], [-1.113, 15.159], [-1.589, 15.117],
+       [-1.639, 14.608], [-1.995, 14.564], [-2.168, 15.045], [-2.639, 14.969], [-2.654, 14.459], [-3.006, 14.389], [-3.212, 14.857], [-3.677, 14.748], [-3.656, 14.238],
+       [-4.003, 14.145], [-4.241, 14.596], [-4.697, 14.456], [-4.64, 13.948], [-4.979, 13.831], [-5.249, 14.265], [-5.694, 14.093], [-5.602, 13.591], [-5.932, 13.45],
+       [-6.231, 13.864], [-6.663, 13.662], [-6.536, 13.167], [-6.856, 13.003], [-7.183, 13.396], [-7.6, 13.164], [-7.439, 12.679], [-7.746, 12.493], [-8.1, 12.862],
+       [-8.5, 12.601], [-8.305, 12.129], [-8.599, 11.923], [-8.977, 12.266], [-9.358, 11.978], [-9.131, 11.52], [-9.41, 11.294], [-9.811, 11.61], [-10.171, 11.296],
+       [-9.912, 10.855], [-10.175, 10.61], [-10.597, 10.897], [-10.934, 10.559], [-10.645, 10.137], [-10.89, 9.874], [-11.331, 10.131], [-11.644, 9.77], [-11.327, 9.37],
+       [-11.552, 9.091], [-12.01, 9.316], [-12.297, 8.934], [-11.953, 8.557], [-12.158, 8.263], [-12.631, 8.456], [-12.89, 8.055], [-12.52, 7.703], [-12.705, 7.394],
+       [-13.19, 7.554], [-13.421, 7.136], [-13.027, 6.81], [-13.19, 6.49], [-13.685, 6.616], [-13.886, 6.182], [-13.471, 5.885], [-13.61, 5.554], [-14.113, 5.645],
+       [-14.283, 5.199], [-13.848, 4.931], [-13.965, 4.591], [-14.472, 4.647], [-14.611, 4.19], [-14.158, 3.953], [-14.251, 3.606], [-14.761, 3.626], [-14.868, 3.16],
+       [-14.4, 2.956], [-14.468, 2.603], [-14.978, 2.587], [-15.052, 2.115], [-14.571, 1.944], [-14.614, 1.588], [-15.122, 1.536], [-15.163, 1.06], [-14.671, 0.923],
+       [-14.689, 0.564], [-15.192, 0.477], [-15.2, 0.0], [-14.7, -0.103], [-14.693, -0.462], [-15.189, -0.583], [-15.163, -1.06], [-14.657, -1.128], [-14.625, -1.486],
+       [-15.111, -1.642], [-15.052, -2.115], [-14.542, -2.147], [-14.485, -2.502], [-14.96, -2.692], [-14.868, -3.16], [-14.357, -3.157], [-14.276, -3.506],
+       [-14.736, -3.729], [-14.611, -4.19], [-14.102, -4.15], [-13.996, -4.494], [-14.44, -4.747], [-14.283, -5.199], [-13.778, -5.124], [-13.649, -5.459], [-14.073, -5.743],
+       [-13.886, -6.182], [-13.387, -6.073], [-13.235, -6.398], [-13.638, -6.711], [-13.421, -7.136], [-12.931, -6.992], [-12.756, -7.306], [-13.137, -7.646],
+       [-12.89, -8.055], [-12.412, -7.877], [-12.215, -8.178], [-12.572, -8.544], [-12.297, -8.934], [-11.832, -8.723], [-11.615, -9.01], [-11.945, -9.4], [-11.644, -9.77],
+       [-11.195, -9.527], [-10.958, -9.798], [-11.26, -10.21], [-10.934, -10.559], [-10.503, -10.285], [-10.248, -10.539], [-10.521, -10.971], [-10.171, -11.296],
+       [-9.76, -10.993], [-9.488, -11.228], [-9.73, -11.678], [-9.358, -11.978], [-8.969, -11.647], [-8.682, -11.862], [-8.891, -12.328], [-8.5, -12.601], [-8.135, -12.244],
+       [-7.833, -12.439], [-8.01, -12.918], [-7.6, -13.164], [-7.261, -12.782], [-6.946, -12.955], [-7.089, -13.446], [-6.663, -13.662], [-6.352, -13.257], [-6.026, -13.408],
+       [-6.134, -13.907], [-5.694, -14.093], [-5.411, -13.668], [-5.076, -13.796], [-5.149, -14.301], [-4.697, -14.456], [-4.445, -14.012], [-4.101, -14.116],
+       [-4.139, -14.626], [-3.677, -14.748], [-3.457, -14.288], [-3.106, -14.368], [-3.108, -14.879], [-2.639, -14.969], [-2.452, -14.494], [-2.097, -14.55],
+       [-2.063, -15.059], [-1.589, -15.117], [-1.434, -14.63], [-1.077, -14.661], [-1.007, -15.167], [-0.53, -15.191], [-0.41, -14.694], [-0.051, -14.7]
+      ],
+      "h": 3.9,
+      "at": [0, 0, 4.0]
+     },
+     {"path": [[0.0, 8.0, 0.949], [0.0, 11.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[1.345, 8.494, 1.216], [1.627, 10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[2.658, 8.179, 1.216], [3.214, 9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[3.904, 7.663, 1.216], [4.722, 9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[5.055, 6.958, 1.216], [6.113, 8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[5.657, 5.657, 0.949], [7.778, 7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[6.958, 5.055, 1.216], [8.414, 6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[7.663, 3.904, 1.216], [9.266, 4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.179, 2.658, 1.216], [9.891, 3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.494, 1.345, 1.216], [10.272, 1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.0, 0.0, 0.949], [11.0, 0.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[8.494, -1.345, 1.216], [10.272, -1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[8.179, -2.658, 1.216], [9.891, -3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[7.663, -3.904, 1.216], [9.266, -4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[6.958, -5.055, 1.216], [8.414, -6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[5.657, -5.657, 0.949], [7.778, -7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[5.055, -6.958, 1.216], [6.113, -8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[3.904, -7.663, 1.216], [4.722, -9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[2.658, -8.179, 1.216], [3.214, -9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[1.345, -8.494, 1.216], [1.627, -10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[0.0, -8.0, 0.949], [0.0, -11.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-1.345, -8.494, 1.216], [-1.627, -10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-2.658, -8.179, 1.216], [-3.214, -9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-3.904, -7.663, 1.216], [-4.722, -9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-5.055, -6.958, 1.216], [-6.113, -8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-5.657, -5.657, 0.949], [-7.778, -7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-6.958, -5.055, 1.216], [-8.414, -6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-7.663, -3.904, 1.216], [-9.266, -4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.179, -2.658, 1.216], [-9.891, -3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.494, -1.345, 1.216], [-10.272, -1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.0, -0.0, 0.949], [-11.0, -0.0, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-8.494, 1.345, 1.216], [-10.272, 1.627, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-8.179, 2.658, 1.216], [-9.891, 3.214, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-7.663, 3.904, 1.216], [-9.266, 4.722, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-6.958, 5.055, 1.216], [-8.414, 6.113, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-5.657, 5.657, 0.949], [-7.778, 7.778, 2.286]], "dia": 0.32, "colour": "#c9c9ca"},
+     {"path": [[-5.055, 6.958, 1.216], [-6.113, 8.414, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-3.904, 7.663, 1.216], [-4.722, 9.266, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-2.658, 8.179, 1.216], [-3.214, 9.891, 2.019]], "dia": 0.24, "colour": "#c9c9ca"},
+     {"path": [[-1.345, 8.494, 1.216], [-1.627, 10.272, 2.019]], "dia": 0.24, "colour": "#c9c9ca"}
+    ],
+    "c": "drw",
+    "src": "M3+HERO+FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "stylus_pressure_ring"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, light printing on the cone, toothed edge",
+   "printed": ["0", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "a mark every 0.1, a long one at each number"],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_2.jpg",
+     "shows": "scale 1 to 2.5",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "scale and teeth",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "0 and 0.5",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Revolve the profile, fine teeth on the edge.", "Print the scale on the cone: 1.5 on top in the photos, numbers every 45 degrees."],
+   "used_for": ["tonearm.pressure_ring"]
+  },
+  {
+   "id": "counterweight",
+   "name": "Balance weight",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 29.7, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 19.6, "c": "drw", "src": "M3", "tol": 0.3, "how": "length along the arm"}},
+   "dims": {
+    "end_ring_dia": {"v": 27.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "dish_dia": {"v": 23.6, "c": "photo", "src": "REAR", "tol": 0.8, "how": "flat field inside the rim, against 29.7"},
+    "rim_ring_dia": {"v": 26.2, "c": "photo", "src": "REAR", "tol": 0.6, "how": "bright ring on the rear face, against 29.7"},
+    "rim_lugs": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 1, "how": "small lugs that join the ring to the edge, 90 degrees apart, two seen clearly"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front end; runs to the rear",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [14.0, 0], [14.0, 0.8], [14.85, 1.0], [14.85, 18.3], [14.6, 18.5], [13.1, 18.5], [13.1, 19.4], [12.9, 19.6], [11.8, 19.6], [11.6, 18.3], [6.3, 18.3],
+       [6.0, 17.5], [0, 17.5]
+      ]
+     },
+     {"box": [3.4, 2.0, 1.1], "at": [0.0, 13.4, 18.4], "turn": 0},
+     {"box": [3.4, 2.0, 1.1], "at": [13.4, 0.0, 18.4], "turn": -90},
+     {"box": [3.4, 2.0, 1.1], "at": [0.0, -13.4, 18.4], "turn": -180},
+     {"box": [3.4, 2.0, 1.1], "at": [-13.4, -0.0, 18.4], "turn": -270}
+    ],
+    "c": "drw",
+    "src": "M3+REAR",
+    "tol": 0.6
+   },
+   "look": {"type": "counterweight"},
+   "material": "metal",
+   "colour": "#c6c6c8",
+   "finish": "polished chrome, rear face satin",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null, "travel_mm": {"v": 10.0, "c": "est", "src": null, "tol": 4, "how": "moves on its thread"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "rear face with its rim",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "plain chrome body",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Revolve the profile; no knurl on the body."],
+   "used_for": ["tonearm.counterweight"]
+  },
+  {
+   "id": "rest_housing",
+   "name": "Arm rest housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 39.6, "c": "photo", "src": "ARMCU", "tol": 1, "how": "nose from y 111.0 to 150.6"},
+    "h": {"v": 8.4, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "from 93.6 to 102.0; round nose in two photos"}
+   },
+   "dims": {
+    "boss_dia": {"v": 6.5, "c": "photo", "src": "HERO", "tol": 1, "how": "round boss under the rest"},
+    "boss_h": {"v": 2.6, "c": "photo", "src": "HERO", "tol": 0.8, "how": "round boss under the rest"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "93.6 above the desk; the point is x 377.92, y 111.0",
+    "solids": [
+     {
+      "xy": [
+       [10.3, 0], [9.8, 22.0], [8.2, 30.2], [8.12, 31.427], [7.88, 32.633], [7.484, 33.797], [6.941, 34.9], [6.258, 35.922], [5.447, 36.847], [4.522, 37.658], [3.5, 38.341],
+       [2.397, 38.884], [1.233, 39.28], [0.027, 39.52], [-1.2, 39.6], [-2.427, 39.52], [-3.633, 39.28], [-4.797, 38.884], [-5.9, 38.341], [-6.922, 37.658], [-7.847, 36.847],
+       [-8.658, 35.922], [-9.341, 34.9], [-9.884, 33.797], [-10.28, 32.633], [-10.52, 31.427], [-10.6, 30.2], [-10.6, 24.0], [-10.6, 0]
+      ],
+      "h": 8.4
+     },
+     {"rz": [[0, 8.3], [5.0, 8.3], [4.8, 9.2], [0, 9.3]], "at": [-1.7, 33.6, 0]},
+     {"cyl": [6.6, 0.8], "at": [-1.7, 33.6, 9.2], "bevel": 0.2, "colour": "#c4c4c6", "metal": true},
+     {"cyl": [4.4, 1.0], "at": [-1.7, 33.6, 9.9], "bevel": 0.4, "colour": "#c4c4c6", "metal": true},
+     {"cyl": [2.4, 2.2], "at": [-1.7, 33.6, 10.6], "colour": "#19191a"}
+    ],
+    "c": "photo",
+    "src": "ARMCU+HERO+FRONT",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "nose with the round boss",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "its upper part",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Rounded nose that sticks out over the height ring and carries rest, clamp and lifter."],
+   "used_for": ["tonearm.rest_housing"]
+  },
+  {
+   "id": "arm_rest",
+   "name": "Arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.7, "c": "photo", "src": "ARMCU", "tol": 1, "how": "from the tip of the left arm to the outside of the prong"},
+    "d": {"v": 6.6, "c": "photo", "src": "ARMCU", "tol": 0.6, "how": "left arm, along the tube"},
+    "h": {"v": 23.3, "c": "est", "src": null, "tol": 1.5, "how": "the prong ends a little above the tube; read in one photo"}
+   },
+   "dims": {
+    "left_arm_top_z": {"v": 115.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "corner in two photos"},
+    "saddle_dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "the tube lies in it"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "105.2 above the desk; pull the front outline 6.6 deep",
+    "solids": [
+     {
+      "pts": [
+       [-11.4, 7.4], [-11.1, 8.2], [-10.4, 8.6], [-5.6, 8.6], [-4.4, 8.0], [-1.6, 7.6], [0.3, 8.0], [1.6, 8.8], [2.7, 10.2], [3.3, 12.0], [3.5, 13.4], [3.5, 22.0],
+       [3.75, 22.8], [4.5, 23.3], [5.4, 23.2], [6.1, 22.6], [6.3, 21.8], [6.3, 8.2], [5.95, 6.8], [4.85, 4.0], [3.7, 1.4], [3.2, 0], [-3.1, 0], [-3.75, 2.4], [-4.4, 4.4],
+       [-5.7, 5.2], [-8.4, 5.8], [-10.75, 6.2], [-11.1, 6.6]
+      ],
+      "d": 6.6,
+      "round": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "ARMCU+HERO+REAR",
+    "tol": 1.2
+   },
+   "look": {"type": "arm_rest"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["One piece: a short flat arm on the left, a saddle for the tube, a prong on the right with a rounded top."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "left arm and saddle",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "left arm from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Pull the front outline 6.6 mm deep."],
+   "used_for": ["tonearm.arm_rest.rest"]
+  },
+  {
+   "id": "arm_clamp",
+   "name": "Arm clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.7, "c": "photo", "src": "ARMCU", "tol": 0.6, "how": "plate over the tube"},
+    "d": {"v": 1.8, "c": "photo", "src": "ARMCU", "tol": 0.4, "how": "thickness along the tube"},
+    "h": {"v": 12.5, "c": "est", "src": null, "tol": 1.5, "how": "hook over the tube with its hub at the right"}
+   },
+   "dims": {"tab_tip_z": {"v": 124.3, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.5, "how": "left tip in two photos"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the middle of the tube in the rest",
+    "solids": [
+     {
+      "pts": [
+       [-9.3, 5.6], [-8.8, 6.3], [-8.0, 6.1], [-5.8, 5.9], [-4.0, 6.7], [-1.8, 6.95], [0.2, 6.98], [2.6, 6.45], [4.6, 5.55], [6.7, 4.3], [8.2, 2.4], [8.95, 0], [8.7, -1.7],
+       [7.2, -4.3], [5.8, -5.5], [4.6, -5.4], [4.7, -1.3], [4.65, 0.0], [4.492, 1.204], [4.027, 2.325], [3.288, 3.288], [2.325, 4.027], [1.204, 4.492], [0.0, 4.65],
+       [-1.204, 4.492], [-2.325, 4.027], [-3.288, 3.288], [-4.027, 2.325], [-4.492, 1.204], [-5.4, 2.6], [-7.6, 4.2]
+      ],
+      "d": 1.8,
+      "round": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "ARMCU+REAR+HERO",
+    "tol": 1
+   },
+   "look": {"type": "arm_clamp"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "motion": {"kind": "swing", "axis": "along the arm", "range_deg": {"v": 100.0, "c": "est", "src": null, "tol": 30, "how": "swings off the tube to the right"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "hook over the tube with its tab",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "thin plate across the tube",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    }
+   ],
+   "build": ["Flat hook 1.8 mm thick behind the rest: over the tube, a tab at the left, a round hub at the right."],
+   "unknown": ["the hinge"],
+   "used_for": ["tonearm.arm_clamp.strap"]
+  },
+  {
+   "id": "lifter_bar",
+   "name": "Arm lifter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from x 341.2 to 386.7"},
+    "d": {"v": 26.8, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {
+     "v": 7.6,
+     "c": "photo",
+     "src": "FRONT+HERO+REAR",
+     "tol": 0.8,
+     "how": "from 101.0 to 108.6 at its outer edge; the bright screw behind it is just seen over it in one photo"
+    }
+   },
+   "dims": {
+    "radius": {"v": 37.4, "c": "drw", "src": "M3", "tol": 0.3},
+    "band_w": {"v": 5.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "ridge_w": {"v": 2.2, "c": "drw", "src": "M3", "tol": 0.3},
+    "rib_top_z": {"v": 109.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "bright line in two photos"},
+    "end_right_deg": {"v": 169.0, "c": "drw", "src": "M3", "tol": 1, "how": "degrees from the rear edge, clockwise"},
+    "end_left_deg": {"v": 248.4, "c": "drw", "src": "M3", "tol": 1},
+    "post_dia": {"v": 5.3, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "101.0 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [
+       [5.898, 39.462], [3.37, 39.757], [0.829, 39.891], [-1.716, 39.863], [-4.254, 39.673], [-6.774, 39.321], [-9.267, 38.809], [-11.722, 38.139], [-14.13, 37.314],
+       [-16.48, 36.338], [-18.763, 35.213], [-20.969, 33.946], [-23.091, 32.54], [-25.118, 31.002], [-27.043, 29.337], [-28.858, 27.554], [-30.556, 25.658], [-32.13, 23.658],
+       [-33.573, 21.561], [-34.879, 19.377], [-36.043, 17.115], [-36.282, 16.169], [-36.14, 15.204], [-35.64, 14.366], [-34.857, 13.784], [-33.911, 13.545],
+       [-32.946, 13.687], [-32.109, 14.187], [-31.526, 14.97], [-30.508, 16.949], [-29.365, 18.86], [-28.103, 20.693], [-26.727, 22.443], [-25.242, 24.101],
+       [-23.654, 25.661], [-21.97, 27.117], [-20.197, 28.462], [-18.342, 29.692], [-16.411, 30.801], [-14.415, 31.784], [-12.359, 32.638], [-10.253, 33.36], [-8.106, 33.946],
+       [-5.925, 34.393], [-3.721, 34.701], [-1.501, 34.868], [0.725, 34.892], [2.948, 34.775], [5.159, 34.517], [6.133, 34.563], [7.015, 34.98], [7.671, 35.702],
+       [8.001, 36.62], [7.954, 37.594], [7.538, 38.476], [6.816, 39.132]
+      ],
+      "h": 7.0
+     },
+     {
+      "xy": [
+       [5.898, 39.462], [3.37, 39.757], [0.829, 39.891], [-1.716, 39.863], [-4.254, 39.673], [-6.774, 39.321], [-9.267, 38.809], [-11.722, 38.139], [-14.13, 37.314],
+       [-16.48, 36.338], [-18.763, 35.213], [-20.969, 33.946], [-23.091, 32.54], [-25.118, 31.002], [-27.043, 29.337], [-28.858, 27.554], [-30.556, 25.658], [-32.13, 23.658],
+       [-33.573, 21.561], [-34.879, 19.377], [-36.043, 17.115], [-36.282, 16.169], [-36.14, 15.204], [-35.64, 14.366], [-34.857, 13.784], [-33.911, 13.545],
+       [-32.946, 13.687], [-32.109, 14.187], [-31.526, 14.97], [-30.508, 16.949], [-29.365, 18.86], [-28.103, 20.693], [-26.727, 22.443], [-25.242, 24.101],
+       [-23.654, 25.661], [-21.97, 27.117], [-20.197, 28.462], [-18.342, 29.692], [-16.411, 30.801], [-14.415, 31.784], [-12.359, 32.638], [-10.253, 33.36], [-8.106, 33.946],
+       [-5.925, 34.393], [-3.721, 34.701], [-1.501, 34.868], [0.725, 34.892], [2.948, 34.775], [5.159, 34.517], [6.133, 34.563], [7.015, 34.98], [7.671, 35.702],
+       [8.001, 36.62], [7.954, 37.594], [7.538, 38.476], [6.816, 39.132]
+      ],
+      "h": 0.6,
+      "at": [0, 0, 7.0]
+     },
+     {
+      "xy": [
+       [0.0, 38.5], [-2.169, 38.439], [-4.332, 38.256], [-6.48, 37.951], [-8.608, 37.525], [-10.709, 36.981], [-12.776, 36.319], [-14.802, 35.541], [-16.781, 34.651],
+       [-18.706, 33.65], [-20.573, 32.543], [-22.373, 31.332], [-24.103, 30.021], [-25.757, 28.616], [-27.328, 27.119], [-28.813, 25.536], [-30.206, 23.872],
+       [-31.503, 22.132], [-32.7, 20.322], [-33.793, 18.447], [-34.778, 16.514], [-34.883, 16.098], [-34.821, 15.673], [-34.601, 15.305], [-34.257, 15.049], [-33.84, 14.944],
+       [-33.416, 15.006], [-33.047, 15.226], [-32.791, 15.57], [-31.862, 17.393], [-30.831, 19.161], [-29.702, 20.868], [-28.48, 22.508], [-27.166, 24.077],
+       [-25.766, 25.569], [-24.285, 26.98], [-22.726, 28.306], [-21.095, 29.541], [-19.397, 30.683], [-17.637, 31.727], [-15.822, 32.671], [-13.956, 33.51],
+       [-12.045, 34.243], [-10.097, 34.867], [-8.116, 35.381], [-6.11, 35.782], [-4.084, 36.07], [-2.045, 36.242], [0.0, 36.3], [0.421, 36.384], [0.778, 36.622],
+       [1.016, 36.979], [1.1, 37.4], [1.016, 37.821], [0.778, 38.178], [0.421, 38.416]
+      ],
+      "h": 8.6,
+      "colour": "#2b2b2c"
+     },
+     {"cyl": [5.3, 9.0], "at": [-23.4, 23.8, -5.4]},
+     {
+      "xy": [
+       [5.528, 36.989], [3.159, 37.266], [0.777, 37.392], [-1.609, 37.365], [-3.987, 37.187], [-6.35, 36.857], [-8.686, 36.377], [-10.988, 35.75], [-13.244, 34.976],
+       [-15.447, 34.061], [-17.587, 33.007], [-19.655, 31.819], [-21.644, 30.501], [-23.544, 29.059], [-25.349, 27.499], [-27.05, 25.827], [-28.642, 24.05],
+       [-30.117, 22.175], [-31.469, 20.21], [-32.693, 18.163], [-33.785, 16.042], [-33.995, 15.21], [-33.87, 14.361], [-33.43, 13.624], [-32.741, 13.111], [-31.909, 12.901],
+       [-31.059, 13.026], [-30.322, 13.466], [-29.81, 14.155], [-28.847, 16.026], [-27.767, 17.833], [-26.573, 19.567], [-25.272, 21.221], [-23.868, 22.789],
+       [-22.367, 24.264], [-20.774, 25.64], [-19.097, 26.913], [-17.343, 28.075], [-15.518, 29.124], [-13.63, 30.054], [-11.686, 30.862], [-9.695, 31.544], [-7.664, 32.098],
+       [-5.603, 32.521], [-3.518, 32.812], [-1.419, 32.969], [0.685, 32.993], [2.787, 32.882], [4.878, 32.638], [5.735, 32.679], [6.512, 33.045], [7.089, 33.68],
+       [7.379, 34.488], [7.338, 35.346], [6.971, 36.122], [6.336, 36.699]
+      ],
+      "h": 5.7,
+      "at": [0, 0, -5.6],
+      "colour": "#1a1a1b"
+     }
+    ],
+    "c": "drw",
+    "src": "M3+HERO+FRONT",
+    "tol": 0.8
+   },
+   "look": {"type": "arm_lift"},
+   "material": "glossy plastic with a soft ridge",
+   "colour": "#0c0c0d",
+   "finish": "glossy outside: it mirrors the strobe dots",
+   "detail": ["A curved bar round the pivot with round ends; it runs on under the tube to the right of the rest.", "The tube lies on the soft ridge when the arm is lifted."],
+   "motion": {"kind": "lift", "axis": "z", "travel_mm": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "arm up and down"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "glossy bar under the arm",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "curved bar and its post",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Curved band with a narrow ridge on top, one post below, a matt body between the bar and the base disc."],
+   "used_for": ["tonearm.arm_lifter.bar"]
+  },
+  {
+   "id": "lifter_block",
+   "name": "Block with the lifter screw",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 10.05, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 3.2, "c": "est", "src": null, "tol": 1, "how": "from the housing up to the screw"}
+   },
+   "dims": {
+    "screw_dia": {"v": 3.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_seat_dia": {"v": 5.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "screw_top_z": {"v": 106.0, "c": "photo", "src": "HERO", "tol": 0.8, "how": "at its drawn place"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "102.0 above the desk; the point is the middle of the screw",
+    "solids": [
+     {"box": [9.0, 10.05, 3.2], "r": 1.0, "at": [0, 0.52, 0]},
+     {"cyl": [5.0, 3], "at": [0, 0, 2.4], "cut": true},
+     {"cyl": [3.6, 1.6], "at": [0, 0, 2.4], "bevel": 0.3, "colour": "#c4c4c6", "metal": true},
+     {"box": [2.4, 0.5, 0.1], "at": [0, 0, 3.98], "colour": "#303032"},
+     {"box": [0.5, 2.4, 0.1], "at": [0, 0, 3.98], "colour": "#303032"}
+    ],
+    "c": "drw",
+    "src": "M3+HERO",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic, bright screw",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "bright cross-head screw beside the clamp",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline and screw",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Small block with a sunk screw."],
+   "used_for": ["tonearm.arm_lifter.block"]
+  },
+  {
+   "id": "lifter_lever",
+   "name": "Arm lifter lever",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "thick end of the handle"},
+    "h": {"v": 27.0, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 1, "how": "from 94.0 to 121.0"}
+   },
+   "dims": {
+    "tip_dia": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.3},
+    "tip_z": {"v": 120.6, "c": "photo", "src": "FRONT+HERO+REAR", "tol": 0.4, "how": "round tip in four photos"},
+    "rod_dia": {"v": 2.4, "c": "drw", "src": "M3", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "95.5 above the desk; the point is x 395.92, y 125.0",
+    "solids": [
+     {"path": [[0, 0.5, -1.5], [0.1, 3.0, 6.0], [1.0, 5.0, 10.0], [4.6, 7.2, 13.6]], "dia": 2.4, "colour": "#a9a9ab", "metal": true},
+     {"rz": [[0, 0], [2.2, 0], [2.75, 3.0], [1.6, 15.6], [1.45, 16.6], [0.9, 17.3], [0, 17.5]], "at": [4.0, 6.9, 13.0], "axis": [12.5, 6.9, 12.1]}
+    ],
+    "c": "photo",
+    "src": "HERO+FRONT+REAR+ARMCU",
+    "tol": 0.8
+   },
+   "look": {"type": "cue_lever"},
+   "material": "glossy plastic handle on a bent bright metal rod",
+   "colour": "#141415",
+   "finish": "glossy black",
+   "motion": {"kind": "swing", "axis": "x", "range_deg": {"v": 50.0, "c": "est", "src": null, "tol": 15, "how": "from arm down to arm up"}, "positions": ["up", "down"]},
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "rod and handle from above",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "HERO",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_1.jpg",
+     "shows": "from the left",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "plan, lever turned further to the player",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Bent rod out of the slot, a handle that is thickest near the rod and runs out to a round tip."],
+   "used_for": ["tonearm.lifter_lever.lever"]
+  },
+  {
+   "id": "base_cover",
+   "name": "Cover plate beside the lever",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "d": {"v": 22.3, "c": "drw", "src": "M3", "tol": 0.3},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.6, "how": "low step in two photos"}
+   },
+   "dims": {"outer_dia": {"v": 81.0, "c": "drw", "src": "M3", "tol": 0.3}, "slot_w": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "base": "95.5 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [[10.0, 16.15], [36.3, 16.15], [33.43, 21.4], [31.7, 23.9], [27.85, 28.3], [23.4, 32.1], [18.3, 35.2], [12.9, 37.55], [10.0, 38.4]],
+      "holes": [[[16.5, 18.16], [19.5, 18.16], [19.5, 32.0], [16.5, 32.0]]],
+      "h": 1.4
+     },
+     {"xy": [[21.0, 19.3], [23.4, 19.3], [22.2, 22.3]], "h": 0.35, "at": [0, 0, 1.4]},
+     {"xy": [[21.1, 23.3], [23.3, 23.3], [23.3, 23.9], [21.1, 23.9]], "h": 0.35, "at": [0, 0, 1.4]},
+     {"xy": [[21.0, 26.5], [23.4, 26.5], [22.2, 29.4]], "h": 0.35, "at": [0, 0, 1.4]},
+     {"xy": [[21.1, 29.2], [23.3, 29.2], [23.3, 29.8], [21.1, 29.8]], "h": 0.35, "at": [0, 0, 1.4]}
+    ],
+    "c": "drw",
+    "src": "M3+ARMCU",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["Two raised marks right of the slot: an arrow head with a gap to its bar means arm up, one that touches its bar means arm down."],
+   "references": [
+    {
+     "source": "ARMCU",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_7.jpg",
+     "shows": "plate with the lever slot and two raised marks",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/9/239855_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rp-2000-mk2",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Segment of a disc with the lever slot, the two raised marks beside it."],
+   "used_for": ["tonearm.base_cover"]
+  },
+  {
+   "id": "audio_cable",
+   "name": "Fixed audio cable with two RCA plugs and ground wire",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.6, "c": "photo", "src": "CABLE", "tol": 0.5, "how": "one core against the pin of 3.2"},
+    "length": {"v": 1000.0, "c": "est", "src": null, "tol": 300, "how": "usual length; the maker does not give it"}
+   },
+   "dims": {
+    "plug_len": {"v": 32.0, "c": "photo", "src": "CABLE", "tol": 2, "how": "grip"},
+    "plug_dia": {"v": 13.0, "c": "photo", "src": "CABLE", "tol": 1, "how": "widest part of the grip"},
+    "barrel_dia": {"v": 9.4, "c": "photo", "src": "CABLE", "tol": 0.8, "how": "gilt barrel"},
+    "pin_len": {"v": 9.0, "c": "photo", "src": "CABLE", "tol": 1, "how": "gold pin"},
+    "pin_dia": {"v": 3.2, "c": "est", "src": null, "tol": 0.1, "how": "standard, used as the scale of this close-up"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "desk; the point is where the cable leaves the tray",
+    "solids": [
+     {"path": [[0, 0, 13], [0, -3, 9], [-3, -14, 5], [-12, -34, 2.6], [-40, -78, 2.4], [-150, -84, 2.4]], "dia": 4.6},
+     {"path": [[0, 0, 13], [0, 3, 9], [-1, -10, 5], [-8, -30, 2.6], [-38, -66, 2.4], [-150, -66, 2.4]], "dia": 4.6},
+     {"path": [[0, 1, 13], [1, 0, 9], [-2, -12, 7], [-10, -32, 5.5], [-39, -72, 5.0], [-170, -75, 2.0]], "dia": 2.4},
+     {"rz": [[0, 0], [2.9, 0], [3.3, 11], [6.5, 16], [6.5, 26], [5.6, 32], [0, 32]], "at": [-148, -84.0, 6.5], "axis": [-1, 0, 0], "colour": "#c8344f"},
+     {"cyl": [9.4, 6.0], "at": [-180, -84.0, 6.5], "axis": [-1, 0, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [3.2, 9.0], "at": [-186, -84.0, 6.5], "axis": [-1, 0, 0], "bevel": 0.8, "colour": "#c9a24a", "metal": true},
+     {"rz": [[0, 0], [2.9, 0], [3.3, 11], [6.5, 16], [6.5, 26], [5.6, 32], [0, 32]], "at": [-148, -66.0, 6.5], "axis": [-1, 0, 0], "colour": "#e6e6e6"},
+     {"cyl": [9.4, 6.0], "at": [-180, -66.0, 6.5], "axis": [-1, 0, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [3.2, 9.0], "at": [-186, -66.0, 6.5], "axis": [-1, 0, 0], "bevel": 0.8, "colour": "#c9a24a", "metal": true}
+    ],
+    "c": "photo",
+    "src": "CABLE+REAR",
+    "tol": 2
+   },
+   "look": {"type": "cable"},
+   "material": "black cable, red and white grips, gilt plugs",
+   "colour": "#141415",
+   "finish": "satin",
+   "detail": ["It is fixed to the unit and comes out below the rear wall.", "Red and white grips with ribs, gilt barrels and pins; the thin ground wire ends in a bare tip."],
+   "references": [
+    {
+     "source": "CABLE",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_10.jpg",
+     "shows": "coil, both plugs and the bare wire",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.sonovente.com/img/library/zoom/67/optim/67209_3.jpg",
+     "shows": "where it comes out",
+     "found_on": "https://www.sonovente.com/en-gb/reloop-rp-2000-mk2-p67209.html"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/07/11_Reloop_RP2000MK2_Lieferumfang.jpg",
+     "shows": "the same on another unit, with a fork at the end of the ground wire",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-2000-mk2-test/"
+    }
+   ],
+   "build": ["Three round cores; lay them out or coil them."],
+   "used_for": ["audio_cable"]
+  }
+ ]
+}

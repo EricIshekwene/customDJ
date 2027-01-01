@@ -1,0 +1,3109 @@
+{
+ "schema": "parts/2.0",
+ "id": "pioneer-dj-xdj-1000",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "control_panel",
+   "name": "Control panel: end strips, end walls and rear edge",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 305.0, "c": "pub", "src": "Q9"},
+    "d": {"v": 361.17, "c": "drw", "src": "M11", "tol": 0.15, "how": "rear edge of the deck body to the front edge"},
+    "h": {"v": 37.75, "c": "drw", "src": "M13+HERO", "tol": 0.5, "how": "lower edge of the end walls to the deck"}
+   },
+   "dims": {
+    "front_corner_cut": {"v": 7.9, "c": "drw", "src": "M11", "tol": 0.15, "how": "45 degrees"},
+    "front_slope_run": {"v": 7.85, "c": "drw", "src": "M11", "tol": 0.15, "how": "y 351.97 to 359.82"},
+    "front_slope_drop": {"v": 9.7, "c": "photo", "src": "HERO+HERO4", "tol": 0.6, "how": "end strips, corner points in the solved picture"},
+    "front_lower_edge_z": {"v": 52.75, "c": "drw", "src": "M13", "tol": 0.5, "how": "at the front corners"},
+    "end_lower_edge_z": {"v": 50.0, "c": "photo", "src": "HERO+HERO4", "tol": 0.8, "how": "middle of the end walls"},
+    "rear_lower_edge_z": {"v": 71.4, "c": "drw", "src": "M13", "tol": 0.5, "how": "at the rear corners"},
+    "strip_w": {"v": 44.6, "c": "drw", "src": "M11", "tol": 0.15, "how": "end strip beside the grained field"},
+    "ramp_run": {"v": 6.99, "c": "drw", "src": "M11", "tol": 0.15, "how": "in front of the screen housing"},
+    "ramp_rise": {"v": 1.65, "c": "photo", "src": "HERO+HERO4", "tol": 0.4},
+    "wall": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-152.5, -180.59], [-152.5, 169.81], [-143.1, 179.28], [-141.2, 180.5], [141.2, 180.5], [143.1, 179.28], [152.5, 169.81], [152.5, -180.59]],
+      "h": 60,
+      "at": [0, 0, 40],
+      "within": [
+       {
+        "pts": [[-180.59, 40], [-180.59, 87.35], [-180.19, 87.75], [169.25, 87.75], [170.61, 87.45], [171.39, 86.8], [179.23, 77.6], [179.61, 76.5], [180.5, 54.0], [180.61, 40]],
+        "d": 700,
+        "turn": 90
+       },
+       {"pts": [[-152.5, 40], [-152.5, 86.9], [-152.25, 87.5], [-151.6, 87.75], [151.6, 87.75], [152.25, 87.5], [152.5, 86.9], [152.5, 40]], "d": 700}
+      ]
+     },
+     {"box": [299.8, 342.4, 55.75], "r": 0, "at": [0.0, -6.78, 30], "cut": true},
+     {"box": [215.68, 276, 80], "r": 0, "at": [0.24, 61.41, 20], "cut": true},
+     {"box": [263.8, 109.42, 80], "r": 0, "at": [0.0, -130.88, 20], "cut": true},
+     {"box": [42.3, 245.08, 15], "r": 0, "at": [-128.75, 46.67, 80], "cut": true},
+     {"box": [41.82, 245.08, 15], "r": 0, "at": [128.99, 46.67, 80], "cut": true},
+     {
+      "pts": [[-182.59, 30], [-182.59, 71.4], [-176.19, 71.4], [-165.59, 68.6], [-150.39, 63.1], [-116.49, 50.0], [154.41, 50.0], [171.11, 52.75], [185.41, 54.0], [185.41, 30]],
+      "d": 405,
+      "turn": 90,
+      "at": [0.0, 0, 0],
+      "cut": true
+     },
+     {"pts": [[-82.99, 84.3], [-82.99, 86.1], [-75.87, 87.75], [-75.87, 84.3]], "d": 263.8, "turn": 90, "at": [0.0, 0, 0]}
+    ],
+    "c": "drw",
+    "src": "M11+M13+HERO",
+    "tol": 0.4,
+    "base": "desk"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "smooth satin black; end walls the same",
+   "detail": [
+    "Both front corners are cut at 45 degrees; the front of each end strip slopes down by about 50 degrees and then falls nearly upright.",
+    "The lower edge of the end walls runs level at z 50 and climbs in three steps to z 71.4 at the rear corner.",
+    "The upper edge along the end walls has a small bright radius of about 0.8 mm.",
+    "A 7 mm ramp leads from the front edge of the screen housing up to the deck."
+   ],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "plan", "pdf_page": 11},
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "rear outline", "pdf_page": 13},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "right end wall, front corner",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "left end wall",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "D_REARL",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2014/11/09143644/XDJ-10002.jpg",
+     "shows": "rear left corner",
+     "found_on": "https://www.digitaldjtips.com/pioneer-ditches-cds-xdj-1000-usb-player/"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "the bare moulding", "pdf_page": 3}
+   ],
+   "build": [
+    "Pull the plan outline up and share it with the side and front outlines.",
+    "Hollow it and open the places of the three deck fields, the grained field and the screen housing.",
+    "Cut the stepped lower edge of the end walls.",
+    "Add the ramp in front of the housing."
+   ],
+   "unknown": ["wall thickness", "posts on the inside"],
+   "maker_part_no": "DNK6376",
+   "used_for": ["body"]
+  },
+  {
+   "id": "deck_cover_left",
+   "name": "Deck field on the left: CUE, PLAY, search and loop keys",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.24, "c": "drw", "src": "M11", "tol": 0.15, "how": "edge lines"},
+    "d": {"v": 245.04, "c": "drw", "src": "M11", "tol": 0.15, "how": "edge lines"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet"},
+    "corner_r": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "no real edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#1b1b1d",
+   "finish": "smooth satin black",
+   "detail": ["Not a piece of its own: a field of the control panel, given as a sheet so that openings and print can be cut into it."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "edges and openings",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "finish",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Flat sheet flush with the end strips, every opening cut at the place of its key, knob or slot."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.left"]
+  },
+  {
+   "id": "deck_cover_right",
+   "name": "Deck field on the right: tempo slider",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 41.76, "c": "drw", "src": "M11", "tol": 0.15, "how": "edge lines"},
+    "d": {"v": 245.04, "c": "drw", "src": "M11", "tol": 0.15, "how": "edge lines"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet"},
+    "corner_r": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "no real edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#1b1b1d",
+   "finish": "smooth satin black",
+   "detail": ["Not a piece of its own: a field of the control panel, given as a sheet so that openings and print can be cut into it."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "edges and openings",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "finish",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Flat sheet flush with the end strips, every opening cut at the place of its key, knob or slot."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.right"]
+  },
+  {
+   "id": "deck_cover_middle",
+   "name": "Deck field behind the jog wheel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 215.68, "c": "drw", "src": "M11", "tol": 0.15, "how": "edge lines"},
+    "d": {"v": 147.46, "c": "drw", "src": "M11", "tol": 0.15, "how": "edge lines"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "thickness of the modelled sheet"},
+    "corner_r": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "no real edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#1b1b1d",
+   "finish": "smooth satin black",
+   "detail": ["Not a piece of its own: a field of the control panel, given as a sheet so that openings and print can be cut into it."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "edges and openings",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "finish",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Flat sheet flush with the end strips, every opening cut at the place of its key, knob or slot."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.middle"]
+  },
+  {
+   "id": "grain_panel",
+   "name": "Grained field in front of the jog wheel with the front wall",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 215.6, "c": "drw", "src": "M11", "tol": 0.15, "how": "x 44.9 to 260.5"},
+    "d": {"v": 107.36, "c": "drw", "src": "M11", "tol": 0.15, "how": "y 252.24 to 359.6"},
+    "h": {"v": 43.45, "c": "drw", "src": "M13+HERO", "tol": 0.8, "how": "front lower edge z 44.3 to the deck"}
+   },
+   "dims": {
+    "lean_deg": {"v": 0.72, "c": "photo", "src": "HERO+HERO4", "tol": 0.15},
+    "front_slope_run": {"v": 6.6, "c": "drw", "src": "M11", "tol": 0.15, "how": "y 351.3 to 357.9"},
+    "front_slope_drop": {"v": 6.7, "c": "photo", "src": "HERO+HERO4", "tol": 0.8},
+    "front_lower_edge_z": {"v": 44.3, "c": "photo", "src": "HERO+HERO4", "tol": 0.8, "how": "corner in the solved picture"},
+    "grain_pitch": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "looks 0.4 to 0.8 mm coarse on the render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [71.66, 87.75], [168.66, 86.53], [170.02, 86.2], [170.74, 85.4], [177.31, 78.7], [177.91, 77.6], [178.86, 60], [179.02, 44.3], [176.61, 44.3], [176.41, 60],
+       [175.52, 77.0], [168.81, 83.9], [71.66, 85.6]
+      ],
+      "d": 215.6,
+      "turn": 90,
+      "at": [0.24, 0, 0]
+     },
+     {"cyl": [215.97, 60], "at": [0.07, 46.03, 60], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.4,
+    "base": "desk"
+   },
+   "look": {"type": "plate"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#29292a",
+   "finish": "leather-like grain, matt, a little lighter than the end strips",
+   "detail": [
+    "Starts 26 mm in front of the middle of the wheel; at its front edge it lies 1.2 mm lower than the end strips.",
+    "Its front slope and front wall stand about 1.6 mm behind those of the end strips and reach 8 mm lower."
+   ],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "edges", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "grain, lean and front wall",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "front wall",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    }
+   ],
+   "build": ["Pull the end outline from one end strip to the other.", "Cut the round opening of the wheel.", "Fine leather grain as a bump map; the end strips stay smooth."],
+   "unknown": ["size of the grain"],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.grain"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Lower case with the rear socket wall",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 299.2, "c": "drw", "src": "M13", "tol": 0.15, "how": "widest, x 2.9 to 302.1"},
+    "d": {"v": 354.5, "c": "drw", "src": "M11+HERO", "tol": 2, "how": "rear wall to the top of the sloping front"},
+    "h": {"v": 64.75, "c": "drw", "src": "M13", "tol": 0.5, "how": "underside to the vent cover"}
+   },
+   "dims": {
+    "end_wall_foot_z": {"v": 26.45, "c": "drw", "src": "M13", "tol": 0.15, "how": "the end walls lean in from x 2.9 at z 52.75 to x 10.2 here"},
+    "rear_panel_y": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 1.5, "how": "from the perspective of the straight rear render"},
+    "rear_outer_wall_y": {"v": 2.5, "c": "photo", "src": "REAR", "tol": 1.5, "how": "from the perspective of the straight rear render"},
+    "rear_panel_w": {"v": 191.0, "c": "drw", "src": "M13", "tol": 0.15, "how": "x 57 to 248"},
+    "rear_panel_lower_w": {"v": 179.6, "c": "drw", "src": "M13", "tol": 0.15, "how": "x 62.7 to 242.3 at z 16.6"},
+    "front_slope_foot_y": {"v": 345.8, "c": "photo", "src": "HERO+HERO4", "tol": 1.5, "how": "lower edge of the front slope at z 26.45"},
+    "floor_w": {"v": 250.0, "c": "est", "src": null, "tol": 8, "how": "scaled from the underside of the XDJ-1000MK2, whose rear and feet look the same"},
+    "floor_front_y": {"v": 322.0, "c": "est", "src": null, "tol": 8, "how": "scaled from the underside of the XDJ-1000MK2"},
+    "foot_clearance_dia": {"v": 64.0, "c": "est", "src": null, "tol": 3, "how": "arc beside the feet on the underside of the XDJ-1000MK2"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-149.6, 69.5], [-149.6, 52.75], [-142.3, 26.45], [-125.0, 4.75], [125.0, 4.75], [142.3, 26.45], [149.6, 52.75], [149.6, 69.5]],
+      "d": 700,
+      "within": [
+       {"pts": [[-178.09, 4.75], [-178.09, 69.3], [-140.59, 69.3], [-140.59, 60], [171.41, 60], [176.41, 50], [165.22, 26.45], [141.41, 4.75]], "d": 700, "turn": 90},
+       {"xy": [[-149.6, -180.59], [-149.6, 168.31], [-141.5, 176.41], [141.5, 176.41], [149.6, 168.31], [149.6, -180.59]], "h": 80}
+      ]
+     },
+     {"pts": [[-157.5, -1], [-157.5, 26.45], [-93.7, 26.45], [-89.8, 16.6], [-89.1, -1]], "d": 36.0, "at": [0, -162.59, 0], "cut": true},
+     {"pts": [[157.5, -1], [157.5, 26.45], [93.7, 26.45], [89.8, 16.6], [89.1, -1]], "d": 36.0, "at": [0, -162.59, 0], "cut": true},
+     {"box": [41.4, 50.6, 27.45], "r": 0, "at": [-136.8, 164.11, -1], "cut": true},
+     {"box": [41.4, 50.6, 27.45], "r": 0, "at": [136.8, 164.11, -1], "cut": true},
+     {"box": [60, 80, 20], "at": [-145.5, 165.72, 40], "axis": [-0.662, 0.662, -0.351], "cut": true},
+     {"box": [60, 80, 20], "at": [145.5, 165.72, 40], "axis": [0.662, 0.662, -0.351], "cut": true},
+     {"cyl": [64, 26.45], "at": [-116.1, -144.59, 0], "cut": true},
+     {"cyl": [64, 26.45], "at": [116.1, -144.59, 0], "cut": true},
+     {"cyl": [64, 26.45], "at": [-116.1, 138.81, 0], "cut": true},
+     {"cyl": [64, 26.45], "at": [116.1, 138.81, 0], "cut": true},
+     {"pts": [[-95.5, 70], [-95.5, 31], [-89.8, 16.6], [89.8, 16.6], [95.5, 31], [95.5, 70]], "d": 9.5, "at": [0, -179.84, 0], "cut": true},
+     {"cyl": [13.4, 9.2], "at": [54.3, -173.89, 49.15], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [13.4, 9.2], "at": [40.3, -173.89, 49.15], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [9.2, 16], "at": [68.3, -167.09, 49.15], "axis": [0, -1, 0], "cut": true},
+     {"box": [21.6, 20.0, 13.6], "r": 0, "at": [62.1, -173.09, 19.65], "cut": true},
+     {"box": [21.57, 9.2, 18.23], "r": 0, "at": [0.8, -178.49, 35.085], "cut": true},
+     {"box": [13.6, 22.0, 12.0], "r": 0, "at": [0.16, -172.09, 36.81], "cut": true},
+     {"box": [12.68, 18.0, 11.68], "r": 0, "at": [-72.39, -174.09, 36.1], "cut": true},
+     {"box": [8.0, 8.8, 8.8], "r": 0, "at": [-72.39, -178.69, 45.1], "cut": true},
+     {"box": [7.47, 17.0, 3.47], "r": 0, "at": [-29.39, -174.59, 25.015], "cut": true},
+     {"box": [18.8, 14.0, 15.5], "r": 0, "at": [112.9, -179.09, 42.4], "cut": true},
+     {"cyl": [6.8, 9.2], "at": [90.1, -173.89, 62.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.8, 9.2], "at": [-9.5, -173.89, 62.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.8, 9.2], "at": [-77.8, -173.89, 62.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.8, 9.2], "at": [-89.1, -173.89, 58.0], "axis": [0, -1, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M13+HERO+MK2_BOTTOM",
+    "tol": 0.8,
+    "base": "desk"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS plastic (est)",
+   "colour": "#161617",
+   "finish": "fine matt grain",
+   "detail": [
+    "One tray that carries the sockets: a sunk rear wall between x 57 and 248, about 3 mm deeper than the outer rear wall.",
+    "End walls and front slope inward toward the floor; the two front corners are cut at 45 degrees and slope inward too; the four corners below z 26.45 are open so that the feet stand free.",
+    "On the MK2 each end slope has five long finger ribs between the feet; the drawings of this unit do not show that side, so they are left out here."
+   ],
+   "references": [
+    {
+     "source": "M13",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "rear wall with all openings",
+     "pdf_page": 13
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "rear wall",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "front slope and right side under the end wall",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {"source": "SV1", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "the bare case", "pdf_page": 1},
+    {
+     "source": "MK2_BOTTOM",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101050/IMG_1796096286896.jpg",
+     "shows": "SISTER UNIT: floor, arcs beside the feet, ribs at the ends",
+     "found_on": "https://netmall.hardoff.co.jp/product/6755730/"
+    }
+   ],
+   "build": ["Share the front and the end outline.", "Cut the arcs of the four feet up to z 26.45.", "Sink the rear wall and cut its openings."],
+   "unknown": ["floor of this very unit: only the sister unit was photographed from below", "screws and labels of the underside", "inside"],
+   "maker_part_no": "DNK6378",
+   "used_for": ["body.lower"]
+  },
+  {
+   "id": "vent_cover",
+   "name": "Vent cover under the overhang of the housing",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 264.2, "c": "drw", "src": "M13", "tol": 1.5, "how": "from wing to wing on the rear render"},
+    "d": {"v": 22.9, "c": "drw", "src": "M11+M13", "tol": 1.5, "how": "rear edge of the housing to the rear wall"},
+    "h": {"v": 7.95, "c": "drw", "src": "M13", "tol": 0.8, "how": "z 69.05 to 77.0"}
+   },
+   "dims": {
+    "slot_rows": {"v": 3.0, "c": "drw", "src": "M13", "tol": 0, "how": "z 70.9, 72.4 and 73.9"},
+    "slot_w": [{"v": 26.4, "c": "drw", "src": "M13", "tol": 0.15}, {"v": 34.0, "c": "drw", "src": "M13", "tol": 0.15}],
+    "slot_h": {"v": 0.67, "c": "drw", "src": "M13", "tol": 0.15, "how": "as seen from the rear"},
+    "oval_w": {"v": 7.8, "c": "drw", "src": "M13", "tol": 0.15, "how": "sign or lug at x 152.6"},
+    "oval_h": {"v": 1.7, "c": "drw", "src": "M13", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"pts": [[-198.99, 75.05], [-176.09, 69.05], [-176.09, 71.0], [-198.99, 77.0]], "d": 264.2, "turn": 90, "at": [0.0, 0, 0]},
+     {"box": [26.4, 2.56, 30], "r": 0, "at": [-71.1, -183.15, 60], "cut": true},
+     {"box": [34.0, 2.56, 30], "r": 0, "at": [-24.9, -183.15, 60], "cut": true},
+     {"box": [34.0, 2.56, 30], "r": 0, "at": [25.1, -183.15, 60], "cut": true},
+     {"box": [26.4, 2.56, 30], "r": 0, "at": [71.3, -183.15, 60], "cut": true},
+     {"box": [26.4, 2.56, 30], "r": 0, "at": [-71.1, -188.87, 60], "cut": true},
+     {"box": [34.0, 2.56, 30], "r": 0, "at": [-24.9, -188.87, 60], "cut": true},
+     {"box": [34.0, 2.56, 30], "r": 0, "at": [25.1, -188.87, 60], "cut": true},
+     {"box": [26.4, 2.56, 30], "r": 0, "at": [71.3, -188.87, 60], "cut": true},
+     {"box": [26.4, 2.56, 30], "r": 0, "at": [-71.1, -194.6, 60], "cut": true},
+     {"box": [34.0, 2.56, 30], "r": 0, "at": [-24.9, -194.6, 60], "cut": true},
+     {"box": [34.0, 2.56, 30], "r": 0, "at": [25.1, -194.6, 60], "cut": true},
+     {"box": [26.4, 2.56, 30], "r": 0, "at": [71.3, -194.6, 60], "cut": true},
+     {"inset": [[0, 0], [0.4, 0.5]], "w": 7.8, "d": 6.5, "r": 3, "at": [0.1, -188.69, 72.2], "axis": [0, -0.25, -0.97]}
+    ],
+    "c": "drw",
+    "src": "M13+D_REARL",
+    "tol": 0.8,
+    "base": "desk"
+   },
+   "look": {"type": "grille"},
+   "material": "ABS plastic (est)",
+   "colour": "#121213",
+   "finish": "fine matt grain",
+   "detail": ["A sloping strip as wide as the housing that closes the housing from below; twelve long slots in three rows, one oval lug in the middle."],
+   "references": [
+    {
+     "source": "M13",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "rows of slots",
+     "pdf_page": 13
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "slots",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "D_REARL",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2014/11/09143644/XDJ-10002.jpg",
+     "shows": "slope under the overhang",
+     "found_on": "https://www.digitaldjtips.com/pioneer-ditches-cds-xdj-1000-usb-player/"
+    },
+    {"source": "SV1", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "Cover/R", "pdf_page": 1}
+   ],
+   "build": ["Sloping plate, twelve slots cut through."],
+   "unknown": ["how far it runs toward the ends"],
+   "maker_part_no": "DNK6395",
+   "used_for": ["body.vent_cover"]
+  },
+  {
+   "id": "screen_housing",
+   "name": "Screen housing",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 264.6, "c": "drw", "src": "M11", "tol": 0.15, "how": "x 20.2 to 284.8"},
+    "d": {"v": 119.04, "c": "drw", "src": "M11", "tol": 0.15, "how": "y -21.54 to 97.5"},
+    "h": {"v": 34.9, "c": "drw", "src": "M13", "tol": 0.15, "how": "z 75.07 to 110.0"}
+   },
+   "dims": {
+    "tilt_deg": {"v": 13.0, "c": "photo", "src": "HERO+HERO4", "tol": 0.3},
+    "top_edge_x": [{"v": 33.1, "c": "drw", "src": "M13", "tol": 0.15}, {"v": 272.0, "c": "drw", "src": "M13", "tol": 0.15}],
+    "side_lean_deg": {"v": 30.1, "c": "drw", "src": "M13", "tol": 0.5, "how": "sides run from x 20.2 at the deck to 33.1 at z 110"},
+    "rear_wall_h": {"v": 12.7, "c": "drw", "src": "M13", "tol": 0.15, "how": "z 75.07 to 87.75"},
+    "rear_slope_run": {"v": 11.6, "c": "drw", "src": "M11", "tol": 0.15, "how": "y -18.18 to -6.59"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-132.3, 75.07], [-132.3, 87.75], [-119.3, 110.3], [119.3, 110.3], [132.3, 87.75], [132.3, 75.07]],
+      "d": 700,
+      "within": {
+       "pts": [[-202.12, 75.07], [-201.89, 86.6], [-198.77, 87.75], [-188.49, 109.3], [-187.28, 109.75], [-83.09, 85.6], [-83.09, 78], [-176.59, 78], [-178.19, 75.07]],
+       "d": 700,
+       "turn": 90
+      }
+     },
+     {"box": [161.0, 95.0, 15], "r": 0, "at": [0.07, -132.07, 91.245], "axis": [0, 0.225, 0.974], "cut": true},
+     {"box": [20.9, 19.3, 23], "r": 0.8, "at": [-102.92, -164.57, 90.538], "axis": [0, 0.225, 0.974], "cut": true},
+     {"cyl": [12.4, 15], "at": [-102.92, -129.32, 90.61], "axis": [0, 0.225, 0.974], "cut": true},
+     {"box": [13.4, 8.4, 14], "r": 3.6, "at": [94.96, -158.25, 98.314], "axis": [0, 0.225, 0.974], "cut": true},
+     {"cyl": [8.0, 14], "at": [113.45, -158.33, 98.333], "axis": [0, 0.225, 0.974], "cut": true},
+     {"cyl": [35.0, 10.2], "at": [103.55, -128.24, 95.287], "axis": [0, 0.225, 0.974], "cut": true},
+     {"cyl": [2.6, 12], "at": [109.6, -175.4, 104.326], "axis": [0, 0.225, 0.974], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+M13",
+    "tol": 0.3,
+    "base": "desk"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS plastic (est)",
+   "colour": "#151516",
+   "finish": "satin black walls; the top is covered by the gloss sheet",
+   "detail": [
+    "A wedge that lies on the deck and hangs 21.5 mm over the rear wall.",
+    "Left and right sides are flat faces that lean in by 30 degrees; the rear has a low upright wall and a slope above it.",
+    "The maker name on the rear slope stays blank."
+   ],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "plan", "pdf_page": 11},
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "rear outline", "pdf_page": 13},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "right side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "D_REARL",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2014/11/09143644/XDJ-10002.jpg",
+     "shows": "left side and rear",
+     "found_on": "https://www.digitaldjtips.com/pioneer-ditches-cds-xdj-1000-usb-player/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "rear wall and rear slope",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_SCREEN",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/43893468365b44ddaee6827cc3e6a651/141C0FD9-22F8-4387-B634-3BECFB2BA048.jpg",
+     "shows": "gloss top",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Share the front trapezium with the end outline.", "Sink the screen and the openings of keys, USB slot and browse dish."],
+   "unknown": ["thin rim round the gloss sheet: read as 0.5 mm deep and about 1 mm wide"],
+   "maker_part_no": "DNK6377",
+   "used_for": ["screen.housing"]
+  },
+  {
+   "id": "gloss_sheet",
+   "name": "Gloss sheet on the screen housing",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 261.2, "c": "drw", "src": "M11", "tol": 0.15, "how": "at the front edge, 1.2 mm inside the housing"},
+    "d": {"v": 104.7, "c": "drw", "src": "M11", "tol": 0.3, "how": "along the face"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "read as flush; thickness hidden"}
+   },
+   "dims": {
+    "opening_w": {"v": 160.68, "c": "drw", "src": "M11", "tol": 0.15, "how": "frame of the display"},
+    "opening_d": {"v": 95.63, "c": "drw", "src": "M11", "tol": 0.3, "how": "along the face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[-117.97, -54.93], [118.03, -54.93], [130.63, 49.76], [-130.57, 49.76]], "h": 0.5, "at": [0, 0, -0.5]},
+     {"box": [160.7, 95.63, 9], "r": 0, "at": [0.0, 1.93, -4], "cut": true},
+     {"box": [20.7, 19.1, 9], "r": 0.8, "at": [-102.99, -29.58, -4], "cut": true},
+     {"cyl": [12.4, 9], "at": [-102.99, 4.75, -4], "cut": true},
+     {"box": [13.0, 8.0, 9], "r": 3.6, "at": [94.89, -25.16, -4], "cut": true},
+     {"cyl": [8.0, 9], "at": [113.38, -25.25, -4], "cut": true},
+     {"cyl": [36.4, 9], "at": [103.48, 4.75, -4], "cut": true},
+     {"cyl": [2.6, 9], "at": [109.53, -43.23, -4], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11",
+    "tol": 0.4,
+    "base": "face of the housing"
+   },
+   "look": {"type": "plate"},
+   "material": "clear plastic sheet, black print on the back (est)",
+   "colour": "#070708",
+   "finish": "high gloss black, mirrors the room",
+   "detail": ["U-shaped sheet round three sides of the display; all words of the housing are printed on it.", "Very glossy on real units, full of fingerprints and dust."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "openings", "pdf_page": 11},
+    {
+     "source": "C_SCREEN",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/43893468365b44ddaee6827cc3e6a651/141C0FD9-22F8-4387-B634-3BECFB2BA048.jpg",
+     "shows": "gloss",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_NAME",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2014/12/XDJ-1000.jpg",
+     "shows": "gloss with the name print",
+     "found_on": "https://djtechtools.com/2014/12/18/review-pioneer-xdj-1000/"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "Panel/LCD and Panel/TCP", "pdf_page": 3}
+   ],
+   "build": ["Flat sheet with the same corners as the housing, 1.2 mm inside its edge.", "Openings for display, USB slot, three keys, dish and lamp."],
+   "maker_part_no": "DAH3005, DAH3006",
+   "used_for": ["screen.sheet"]
+  },
+  {
+   "id": "screen_frame",
+   "name": "Sunk frame round the display",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 160.6, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 95.5, "c": "drw", "src": "M11", "tol": 0.3, "how": "along the face"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "depth hidden"}
+   },
+   "dims": {
+    "opening_w": {"v": 152.68, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_d": {"v": 84.49, "c": "drw", "src": "M11", "tol": 0.3, "how": "along the face"},
+    "glass_below_face": {"v": 2.2, "c": "photo", "src": "HERO+HERO4", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [160.6, 95.5, 4.1], "at": [0, 1.93, -4.1]},
+     {"box": [152.68, 84.49, 9], "at": [0, 0, -2.6], "cut": true},
+     {"inset": [[3.4, -2.2], [0, 0.2]], "w": 160.2, "d": 95.1, "r": 0.4, "at": [0, 1.93, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.5,
+    "base": "face of the housing"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin black, the lower slope catches light",
+   "detail": ["The four sides slope down to the glass; the slope at the lower edge is about twice as wide as the others."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "both lines", "pdf_page": 11},
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "bright lower slope",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_SCREEN",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/43893468365b44ddaee6827cc3e6a651/141C0FD9-22F8-4387-B634-3BECFB2BA048.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Frame with sloping inner sides, 2.2 mm down to the glass."],
+   "unknown": ["exact slope of each side"],
+   "maker_part_no": "DNK6377",
+   "used_for": ["screen.frame"]
+  },
+  {
+   "id": "lcd",
+   "name": "Touch display",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.6, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 84.4, "c": "drw", "src": "M11", "tol": 0.3, "how": "along the face"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "only its surface is seen"}
+   },
+   "dims": {"diagonal_mm": {"v": 177.8, "c": "pub", "src": "Q9", "how": "7-inch"}, "below_face": {"v": 2.2, "c": "photo", "src": "HERO+HERO4", "tol": 0.4}},
+   "profile": {"kind": "solids", "solids": [{"box": [152.6, 84.4, 0.4]}], "c": "drw", "src": "M11", "tol": 0.3, "base": "surface 2.2 below the face"},
+   "look": {"type": "display", "style": "touch lcd"},
+   "material": "glass and film, touch panel on the LCD",
+   "colour": "#050507",
+   "finish": "glossy; picture in blue, white and red on black",
+   "detail": ["Picture of the normal play screen: source keys on the left, waveform in the middle, time and tempo below."],
+   "light": {"colour": "#6db7ff", "where": "whole screen"},
+   "references": [
+    {
+     "source": "M14",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "fields of the screen",
+     "pdf_page": 14
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "switched on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "switched on, real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "display and touch panel", "pdf_page": 3},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/373110/114358/touch-screen-2__22735.1556868665.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DSX1128: touch panel with its cable"
+    }
+   ],
+   "build": ["Flat emissive plane 2.2 mm below the face.", "Draw an own picture in this layout; do not copy the maker's screens."],
+   "maker_part_no": "CWX4352, DSX1128",
+   "used_for": ["screen.display"]
+  },
+  {
+   "id": "usb_lens",
+   "name": "Lit frame of the USB slot",
+   "kind": "light",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.7, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 19.1, "c": "drw", "src": "M11", "tol": 0.3, "how": "18.6 in plan"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "hidden"}
+   },
+   "dims": {
+    "inner_w": {"v": 18.8, "c": "drw", "src": "M11", "tol": 0.15},
+    "inner_d": {"v": 17.0, "c": "drw", "src": "M11", "tol": 0.3, "how": "16.6 in plan"},
+    "raised": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "looks flush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [20.6, 19.0, 5.3], "r": 0.8, "at": [0, 0, -5]}, {"box": [18.8, 17.0, 9], "r": 0.5, "at": [0, 0, -4.4], "cut": true}],
+    "c": "drw",
+    "src": "M11",
+    "tol": 0.3,
+    "base": "face of the housing"
+   },
+   "look": {"type": "light", "color": "#f2f2ff"},
+   "material": "milky clear plastic",
+   "colour": "#e9e9ee",
+   "finish": "milky, lit white (violet and other colours can be set)",
+   "detail": ["A narrow lit band round the door."],
+   "light": {"colour": "#ffffff", "where": "whole frame"},
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "both outlines",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_STICK",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4855a912376d4e56a9e686a1d4d8b4f3/A87A5C31-CD4F-4FDE-91AB-87AE8F1004AC.jpg",
+     "shows": "lit violet",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "lit white",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit on a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "Lens/USB", "pdf_page": 3}
+   ],
+   "build": ["Frame, 0.95 mm wide, glowing."],
+   "maker_part_no": "DNK6381",
+   "used_for": ["screen.usb_frame"]
+  },
+  {
+   "id": "usb_door",
+   "name": "Door over the USB type A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.63, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 12.6, "c": "drw", "src": "M11", "tol": 0.3, "how": "12.27 in plan"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.8, "how": "only the front is seen"}
+   },
+   "dims": {
+    "below_face": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "lies a little inside the frame"},
+    "finger_cut_d": {"v": 3.4, "c": "drw", "src": "M11", "tol": 0.5, "how": "dark gap in front of the door"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [18.6, 16.8, 0.6], "at": [0, 0.6, -3.2], "colour": "#050505"},
+     {"box": [17.63, 12.6, 1.6], "r": 0.5, "at": [0, -1.2, -2.6]},
+     {"box": [8, 0.5, 0.4], "at": [0, 4.2, -1.1]}
+    ],
+    "c": "drw",
+    "src": "M11+C_SCREEN",
+    "tol": 0.6,
+    "base": "face of the housing"
+   },
+   "look": {"type": "socket", "style": "usb_a door"},
+   "material": "ABS plastic (est)",
+   "colour": "#1a1a1c",
+   "finish": "satin black",
+   "detail": ["Spring door that gives way when a stick is pushed in; the socket stands upright below it."],
+   "motion": {"kind": "hinge", "axis": "x", "range_deg": {"v": 90.0, "c": "est", "src": null, "tol": 20, "how": "swings down into the slot"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 11},
+    {
+     "source": "C_SCREEN",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/43893468365b44ddaee6827cc3e6a651/141C0FD9-22F8-4387-B634-3BECFB2BA048.jpg",
+     "shows": "closed",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_STICK",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4855a912376d4e56a9e686a1d4d8b4f3/A87A5C31-CD4F-4FDE-91AB-87AE8F1004AC.jpg",
+     "shows": "with a stick in it",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "Door/USB, Holder/DOR", "pdf_page": 3}
+   ],
+   "build": ["Small plate inside the lit frame, gap for the finger in front."],
+   "standard_part": "usb-a-receptacle",
+   "maker_part_no": "DNK6379",
+   "used_for": ["screen.usb"]
+  },
+  {
+   "id": "key_usb_stop",
+   "name": "USB STOP key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 7.94, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "visible part"}},
+   "dims": {"well_dia": {"v": 12.4, "c": "drw", "src": "M11", "tol": 0.15}, "top_below_face": {"v": 1.1, "c": "photo", "src": "HERO+HERO4", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -5], [6.1, -5], [6.1, 0], [5.6, 0], [4.3, -2.6], [4.3, -4.6], [0, -4.6]], "colour": "#111113"},
+     {"rz": [[0, -4.6], [3.97, -4.6], [3.97, -1.4], [3.7, -1.1], [0, -1.1]], "colour": "#77777b", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.4,
+    "base": "face of the housing"
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "ABS plastic, metal look",
+   "colour": "#77777b",
+   "finish": "satin dark metal in a black cone",
+   "detail": ["Sits below the face so that it is not pressed by chance."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "both circles", "pdf_page": 11},
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "shine in the cone",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_LOOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/481f679944614f6c908f2035ee4567e8/A49FC41A-311C-44BE-B6CB-2F01898504F2.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Conical well, flat round key 1.1 mm below the face."],
+   "maker_part_no": "DAC3016",
+   "used_for": ["screen.usb_stop"]
+  },
+  {
+   "id": "key_back",
+   "name": "BACK key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 7.6, "c": "drw", "src": "M11", "tol": 0.3, "how": "7.4 in plan"},
+    "h": {"v": 0.9, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {"opening_w": {"v": 13.0, "c": "drw", "src": "M11", "tol": 0.15}, "opening_d": {"v": 8.0, "c": "drw", "src": "M11", "tol": 0.3, "how": "7.8 in plan"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -4], [0, 0.5], [0.4, 0.9]], "w": 12.0, "d": 7.6, "r": 3.7}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "face of the housing"
+   },
+   "look": {"type": "button", "style": "oval"},
+   "material": "ABS plastic (est)",
+   "colour": "#2a2a2c",
+   "finish": "satin dark grey",
+   "detail": ["Oval key inside a printed white ring."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_BROWSE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/f9251574147f417688067047d67c4eaf/46BDDD70-9CE6-486A-A16F-0CBC91996319.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Oval with a 0.4 mm bevel."],
+   "maker_part_no": "DAC3017",
+   "used_for": ["screen.back"]
+  },
+  {
+   "id": "key_tag",
+   "name": "TAG TRACK / REMOVE key",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 6.4, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 0.8, "c": "photo", "src": "HERO+HERO4", "tol": 0.4}},
+   "dims": {"opening_dia": {"v": 8.0, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -4], [3.5, -4], [3.4, 0.3], [3.1, 0.7], [0, 0.8]]}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "face of the housing"
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "ABS plastic, metal look",
+   "colour": "#6b6b6f",
+   "finish": "satin dark metal",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_BROWSE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/f9251574147f417688067047d67c4eaf/46BDDD70-9CE6-486A-A16F-0CBC91996319.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Round key with a soft edge."],
+   "used_for": ["screen.tag_track"]
+  },
+  {
+   "id": "browse_dish",
+   "name": "Dish round the browse knob",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 36.4, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "shallow"}},
+   "dims": {"inner_edge_dia": {"v": 35.0, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[10, -1.1], [17.4, -1.1], [17.4, -0.5], [18.2, -0.5], [18.2, 0.1], [17.6, 0.1], [17.3, -0.1], [10, -0.9], [10, -1.1]], "metal": true}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.4,
+    "base": "face of the housing"
+   },
+   "look": {"type": "label"},
+   "material": "ABS plastic, metal look (est)",
+   "colour": "#2b2b2e",
+   "finish": "spun black metal look, thin bright rim",
+   "detail": ["A flat dish with circular hairlines; the rim is a thin silver line."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "both circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "spun shine and bright rim",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_BROWSE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/f9251574147f417688067047d67c4eaf/46BDDD70-9CE6-486A-A16F-0CBC91996319.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Ring falling 0.8 mm toward the knob."],
+   "unknown": ["its depth"],
+   "used_for": ["screen.browse_dish"]
+  },
+  {
+   "id": "knob_browse",
+   "name": "Browse knob (rotary selector)",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 21.2, "c": "drw", "src": "M11", "tol": 0.3, "how": "outer circle"},
+    "h": {"v": 11.47, "c": "photo", "src": "HERO+HERO4", "tol": 0.3},
+    "top_dia": {"v": 15.05, "c": "drw", "src": "M11", "tol": 0.15, "how": "flat top"}
+   },
+   "dims": {"ribs": {"v": 20.0, "c": "est", "src": null, "tol": 2, "how": "counted on the close-up as 18 to 22"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -0.8], [10.6, -0.8], [10.6, 2.0], [9.9, 9.9], [9.2, 10.9], [7.9, 11.4], [7.5, 11.47], [7.2, 11.2], [0, 11.0]]},
+     {"cyl": [1.5, 11], "at": [0.0, -10.75, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [3.32, -10.22, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [6.32, -8.7, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [8.7, -6.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [10.22, -3.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [10.75, -0.0, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [10.22, 3.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [8.7, 6.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [6.32, 8.7, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [3.32, 10.22, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [0.0, 10.75, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-3.32, 10.22, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-6.32, 8.7, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-8.7, 6.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-10.22, 3.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-10.75, 0.0, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-10.22, -3.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-8.7, -6.32, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-6.32, -8.7, 0.9], "cut": true},
+     {"cyl": [1.5, 11], "at": [-3.32, -10.22, 0.9], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.4,
+    "base": "face of the housing"
+   },
+   "look": {"type": "encoder", "style": "ribbed", "cap_color": "#121213"},
+   "material": "ABS plastic (est)",
+   "colour": "#121213",
+   "finish": "satin black, spun top",
+   "detail": ["Turns without end and can be pressed.", "Upright ribs all round, a round shoulder and a slightly sunk top."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "press": true},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "ribs",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_BROWSE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/f9251574147f417688067047d67c4eaf/46BDDD70-9CE6-486A-A16F-0CBC91996319.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Turn the outline, cut the grooves."],
+   "unknown": ["exact number of ribs"],
+   "maker_part_no": "DAA1342",
+   "used_for": ["screen.browse"]
+  },
+  {
+   "id": "lamp_standby",
+   "name": "STANDBY lamp",
+   "kind": "led",
+   "count": 1,
+   "size": {"dia": {"v": 2.4, "c": "drw", "src": "M11", "tol": 0.2, "how": "dot"}, "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush"}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [2.4, 1.1], "at": [0, 0, -1.0]}], "c": "drw", "src": "M11", "tol": 0.2, "base": "face of the housing"},
+   "look": {"type": "led", "color": "#ff2a22"},
+   "material": "clear plastic",
+   "colour": "#ff2a22",
+   "finish": "lit red in standby",
+   "light": {"colour": "#ff2a22", "where": "whole lamp"},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "dot", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "lit",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Flush disc."],
+   "used_for": ["screen.standby"]
+  },
+  {
+   "id": "well_transport",
+   "name": "Conical well of CUE and PLAY",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 33.09, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "hidden"}},
+   "dims": {"opening_dia": {"v": 33.09, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[13.9, -3], [16.5, -3], [16.5, 0], [16.2, -0.1], [14.4, -1.8], [13.9, -2.0], [13.9, -3]]}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.35,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#131314",
+   "finish": "satin black, the slope catches a thin line of light",
+   "detail": ["Slope from 33.1 mm at the deck to 28.7 mm about 1.8 mm lower."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "slope",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Ring with a sloping inner face."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.cue_well", "deck.play_well"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 27.4, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {
+    "top_dia": {"v": 26.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "edge_h": {"v": 0.75, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [13.7, -3], [13.7, 0.75], [13.0, 1.5], [12.3, 1.42], [0, 1.2]], "metal": true}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.25,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#ff8a1c"},
+   "material": "metal-coated plastic or aluminium cap",
+   "colour": "#c9c9ca",
+   "finish": "spun metal: circular hairlines with rays of light, bevelled bright edge",
+   "detail": ["The sign is cut through the metal and lit from below; unlit it is dark grey."],
+   "light": {"colour": "#ff8a1c", "where": "the sign on the cap"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "S_KEYS",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371585/114010/play-pause-cue-button-set-pioneer-xdj-1000-2__90636.1556868518.jpg",
+     "shows": "both keys on their own",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "rays on the metal",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "part number", "pdf_page": 3},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371585/114010/play-pause-cue-button-set-pioneer-xdj-1000-2__90636.1556868518.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DAC3004: CUE and PLAY/PAUSE keys"
+    }
+   ],
+   "build": ["Turn the outline.", "Anisotropic metal, hairlines round the middle.", "Sign as an emissive inlay."],
+   "maker_part_no": "DAC3004",
+   "used_for": ["deck.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 27.4, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {
+    "top_dia": {"v": 26.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "edge_h": {"v": 0.75, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [13.7, -3], [13.7, 0.75], [13.0, 1.5], [12.3, 1.42], [0, 1.2]], "metal": true}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.25,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#8be81e"},
+   "material": "metal-coated plastic or aluminium cap",
+   "colour": "#c9c9ca",
+   "finish": "spun metal: circular hairlines with rays of light, bevelled bright edge",
+   "detail": ["The sign is cut through the metal and lit from below; unlit it is dark grey."],
+   "light": {"colour": "#8be81e", "where": "the sign on the cap"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "S_KEYS",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371585/114010/play-pause-cue-button-set-pioneer-xdj-1000-2__90636.1556868518.jpg",
+     "shows": "both keys on their own",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "rays on the metal",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "part number", "pdf_page": 3},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371585/114010/play-pause-cue-button-set-pioneer-xdj-1000-2__90636.1556868518.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DAC3004: CUE and PLAY/PAUSE keys"
+    }
+   ],
+   "build": ["Turn the outline.", "Anisotropic metal, hairlines round the middle.", "Sign as an emissive inlay."],
+   "maker_part_no": "DAC3004",
+   "used_for": ["deck.play"]
+  },
+  {
+   "id": "well_loop",
+   "name": "Well of the IN and OUT keys",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 17.6, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "hidden"}},
+   "dims": {"opening_dia": {"v": 17.6, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[6.6, -3], [8.75, -3], [8.75, 0], [8.5, -0.1], [7.0, -1.3], [6.6, -1.4], [6.6, -3]]}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.35,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#131314",
+   "finish": "satin black, the slope catches a thin line of light",
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "slope",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Ring with a sloping inner face."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.loop_in_well", "deck.loop_out_well"]
+  },
+  {
+   "id": "key_loop",
+   "name": "Loop IN / OUT key",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 13.0, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 1.95, "c": "drw", "src": "M13", "tol": 0.15, "how": "z 89.7 on the rear drawing"}},
+   "dims": {
+    "top_edge_dia": {"v": 12.1, "c": "drw", "src": "M11", "tol": 0.15},
+    "top_edge_h": {"v": 1.0, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [6.5, -3], [6.5, 0.5], [6.05, 1.0], [4.5, 1.5], [2.5, 1.85], [0, 1.95]]}],
+    "c": "drw",
+    "src": "M11+M13",
+    "tol": 0.25,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "dome", "light": "#ffb14a"},
+   "material": "milky clear plastic",
+   "colour": "#ffb14a lit, light grey off",
+   "finish": "satin milky dome",
+   "detail": ["Round low dome that glows as a whole."],
+   "light": {"colour": "#ffb14a", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "M13",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "dome above the deck",
+     "pdf_page": 13
+    },
+    {
+     "source": "C_LOOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/481f679944614f6c908f2035ee4567e8/A49FC41A-311C-44BE-B6CB-2F01898504F2.jpg",
+     "shows": "lit, close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit yellow on a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "grey when off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Turn the outline."],
+   "maker_part_no": "DAC2470",
+   "used_for": ["deck.loop_in", "deck.loop_out"]
+  },
+  {
+   "id": "well_reloop",
+   "name": "Well of the RELOOP key",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 17.6, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "hidden"}},
+   "dims": {"opening_dia": {"v": 17.6, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[4.3, -3], [8.75, -3], [8.75, 0], [8.5, -0.1], [6.9, -1.35], [4.62, -1.45], [4.3, -1.7], [4.3, -3]]}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.35,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#131314",
+   "finish": "satin black, the slope catches a thin line of light",
+   "detail": ["Same outer circle as the loop wells, with a flat floor round the smaller key."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "slope",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Ring with a sloping inner face."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.reloop_well"]
+  },
+  {
+   "id": "key_reloop",
+   "name": "RELOOP/EXIT key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.2, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {"top_edge_dia": {"v": 7.58, "c": "drw", "src": "M11", "tol": 0.15}, "lens_dia": {"v": 3.1, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -3], [4.1, -3], [4.1, 0.1], [3.79, 0.35], [1.55, 0.6], [0, 0.6]], "colour": "#3a3a3d", "metal": true},
+     {"rz": [[0, 0], [1.55, 0], [1.5, 0.75], [0, 0.85]], "colour": "#ff9a2a", "glow": 1.0}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "round with a lamp", "light": "#ff9a2a"},
+   "material": "ABS plastic, metal look, clear lens",
+   "colour": "#3a3a3d",
+   "finish": "satin dark metal, orange lamp in the middle",
+   "light": {"colour": "#ff9a2a", "where": "lens in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_LOOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/481f679944614f6c908f2035ee4567e8/A49FC41A-311C-44BE-B6CB-2F01898504F2.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Turn key and lens."],
+   "used_for": ["deck.reloop"]
+  },
+  {
+   "id": "well_search",
+   "name": "Shared recess of two search keys",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "w": {"v": 33.6, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 16.6, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 1, "how": "hidden"}
+   },
+   "dims": {
+    "opening_w": {"v": 33.6, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_d": {"v": 16.6, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_corner_r": {"v": 8.3, "c": "drw", "src": "M11", "tol": 0.15},
+    "floor_h": {"v": -0.6, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "hole_dia": {"v": 13.7, "c": "drw", "src": "M11", "tol": 0.15},
+    "pitch": {"v": 17.0, "c": "drw", "src": "M11", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [33.56, 16.56, 2.6], "r": 8.27, "at": [0, 0, -2.6]},
+     {"inset": [[0.5, -0.6], [0, 0.1]], "w": 33.0, "d": 16.0, "r": 8.0, "cut": true},
+     {"cyl": [13.7, 9], "at": [-8.5, 0, -5], "cut": true},
+     {"cyl": [13.7, 9], "at": [8.5, 0, -5], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#121213",
+   "finish": "satin black",
+   "detail": ["Long oval, 0.6 mm deep, slanted the way the keys stand: level in plan."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "outline and holes",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "recess",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Long oval pocket with two holes."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.track_search_well", "deck.search_well"]
+  },
+  {
+   "id": "key_search",
+   "name": "TRACK SEARCH / SEARCH key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 13.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {
+    "shoulder_dia": {"v": 12.43, "c": "drw", "src": "M11", "tol": 0.15},
+    "shoulder_h": {"v": 0.7, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "top_dia": {"v": 10.66, "c": "drw", "src": "M11", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [6.5, -3], [6.5, 0.1], [6.215, 0.7], [5.33, 1.5], [4.9, 1.45], [0, 1.25]], "metal": true}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.25,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "round spun"},
+   "material": "metal-coated plastic (est)",
+   "colour": "#232325",
+   "finish": "spun black metal look with rays of light, white sign",
+   "detail": ["Not lit.", "Wide bevel, slightly sunk top."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "circles and signs",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "spun shine",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Turn the outline.", "White sign printed on the top."],
+   "maker_part_no": "DAC3079",
+   "used_for": ["deck.track_search_back", "deck.track_search_forward", "deck.search_back", "deck.search_forward"]
+  },
+  {
+   "id": "well_framed",
+   "name": "Sunk frame of the REV and VINYL keys",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "w": {"v": 26.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 17.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 3.5, "c": "est", "src": null, "tol": 1, "how": "hidden"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_d": {"v": 17.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "M11", "tol": 0.4},
+    "floor_w": {"v": 22.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "floor_d": {"v": 13.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "floor_h": {"v": -1.23, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "hole_w": {"v": 14.8, "c": "drw", "src": "M11", "tol": 0.15},
+    "hole_d": {"v": 8.8, "c": "drw", "src": "M11", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [25.96, 16.96, 3.5], "r": 1.0, "at": [0, 0, -3.5]},
+     {"inset": [[2.0, -1.23], [0, 0.1]], "w": 26.0, "d": 17.0, "r": 0.8, "cut": true},
+     {"box": [14.8, 8.8, 9], "r": 0.6, "at": [0, 0, -5], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#131314",
+   "finish": "satin black, sloping sides catch the light",
+   "detail": ["Four sloping sides lead down to a flat floor 1.2 mm deep."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "three outlines",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "sloping frame",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_BROWSE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/f9251574147f417688067047d67c4eaf/46BDDD70-9CE6-486A-A16F-0CBC91996319.jpg",
+     "shows": "round the VINYL key",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Pocket with sloping sides, then the hole of the key."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.rev_well", "deck.vinyl_well"]
+  },
+  {
+   "id": "key_rev",
+   "name": "DIRECTION REV key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 8.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 0.6, "c": "photo", "src": "HERO+HERO4", "tol": 0.4, "how": "top edge about 0.55, floor of the frame is 1.23 lower"}
+   },
+   "dims": {"top_w": {"v": 12.6, "c": "drw", "src": "M11", "tol": 0.3}, "top_d": {"v": 6.6, "c": "drw", "src": "M11", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -3], [0, -0.1], [0.5, 0.4], [0.8, 0.6]], "w": 14.0, "d": 8.0, "r": 0.5}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.35,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff3b52"},
+   "material": "milky clear plastic",
+   "colour": "#ff3b52 lit, light grey off",
+   "finish": "satin, dark letters",
+   "detail": ["The whole key glows; the letters stay dark."],
+   "light": {"colour": "#ff3b52", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "outline and letters",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "lit",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "part number", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a bevel.", "Dark letters on the top."],
+   "maker_part_no": "DAC2938",
+   "used_for": ["deck.rev"]
+  },
+  {
+   "id": "key_vinyl",
+   "name": "VINYL jog mode key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 8.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 0.6, "c": "photo", "src": "HERO+HERO4", "tol": 0.4, "how": "top edge about 0.55, floor of the frame is 1.23 lower"}
+   },
+   "dims": {"top_w": {"v": 12.6, "c": "drw", "src": "M11", "tol": 0.3}, "top_d": {"v": 6.6, "c": "drw", "src": "M11", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -3], [0, -0.1], [0.5, 0.4], [0.8, 0.6]], "w": 14.0, "d": 8.0, "r": 0.5}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.35,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2f6bff"},
+   "material": "milky clear plastic",
+   "colour": "#2f6bff lit, light grey off",
+   "finish": "satin, dark letters",
+   "detail": ["The whole key glows; the letters stay dark."],
+   "light": {"colour": "#2f6bff", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "outline and letters",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "lit",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    },
+    {"source": "SV3", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "part number", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a bevel.", "Dark letters on the top."],
+   "maker_part_no": "DAC2939",
+   "used_for": ["deck.vinyl"]
+  },
+  {
+   "id": "well_small",
+   "name": "Edge of the small round keys",
+   "kind": "ring",
+   "count": 2,
+   "size": {"dia": {"v": 10.3, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "hidden"}},
+   "dims": {"opening_dia": {"v": 10.3, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[4.5, -3], [5.12, -3], [5.12, 0], [4.9, 0], [4.5, -0.4], [4.5, -3]]}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.35,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic, part of the control panel",
+   "colour": "#131314",
+   "finish": "satin black, the slope catches a thin line of light",
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "edge round the keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Ring with a sloping inner face."],
+   "maker_part_no": "DNK6376",
+   "used_for": ["deck.tempo_range_well", "deck.master_tempo_well"]
+  },
+  {
+   "id": "key_tempo_range",
+   "name": "TEMPO range key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.4, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 1.47, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {
+    "top_dia": {"v": 6.9, "c": "drw", "src": "M11", "tol": 0.15},
+    "edge_h": {"v": 0.77, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -3], [4.2, -3], [4.2, 0.77], [3.45, 1.47], [0, 1.47]], "colour": "#5d5d61", "metal": true}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.25,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "ABS plastic, metal look",
+   "colour": "#5d5d61",
+   "finish": "satin dark metal",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {"source": "SV4", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "part number", "pdf_page": 4}
+   ],
+   "build": ["Turn the outline."],
+   "maker_part_no": "DXB2163",
+   "used_for": ["deck.tempo_range"]
+  },
+  {
+   "id": "key_master_tempo",
+   "name": "MASTER TEMPO key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.4, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 1.47, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"}
+   },
+   "dims": {
+    "top_dia": {"v": 6.9, "c": "drw", "src": "M11", "tol": 0.15},
+    "edge_h": {"v": 0.77, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "lens_dia": {"v": 3.0, "c": "drw", "src": "M11", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -3], [4.2, -3], [4.2, 0.77], [3.45, 1.47], [0, 1.47]], "colour": "#5d5d61", "metal": true},
+     {"rz": [[0, 1], [1.5, 1], [1.45, 1.6], [0, 1.7]], "colour": "#ff2b2b", "glow": 1.0}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.25,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "button", "style": "round with a lamp", "light": "#ff2b2b"},
+   "material": "ABS plastic, metal look",
+   "colour": "#5d5d61",
+   "finish": "satin dark metal",
+   "light": {"colour": "#ff2b2b", "where": "lens in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {"source": "SV4", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "part number", "pdf_page": 4}
+   ],
+   "build": ["Turn the outline, add the red lens."],
+   "maker_part_no": "DXB2162",
+   "used_for": ["deck.master_tempo"]
+  },
+  {
+   "id": "knob_vinyl",
+   "name": "VINYL SPEED ADJUST knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 14.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 15.0, "c": "drw", "src": "M13", "tol": 0.15, "how": "z 102.74"},
+    "top_dia": {"v": 11.0, "c": "drw", "src": "M11", "tol": 0.15}
+   },
+   "dims": {
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M11", "tol": 0.3},
+    "ribs": {"v": 18.0, "c": "est", "src": null, "tol": 3, "how": "narrow ribs seen on the spare part"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 1, "how": "hidden under the knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0.5], [6.6, 0.5], [7.0, 1.0], [7.0, 2.6], [6.75, 3.0], [6.2, 13.6], [5.5, 14.8], [0, 15.0]]},
+     {"cyl": [0.9, 10.4], "at": [1.17, -6.65, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [3.37, -5.85, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [5.17, -4.34, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [6.34, -2.31, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [6.75, -0.0, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [6.34, 2.31, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [5.17, 4.34, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [3.37, 5.85, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [1.17, 6.65, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-1.17, 6.65, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-3.38, 5.85, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-5.17, 4.34, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-6.34, 2.31, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-6.75, 0.0, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-6.34, -2.31, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-5.17, -4.34, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-3.38, -5.85, 3.2], "cut": true},
+     {"cyl": [0.9, 10.4], "at": [-1.17, -6.65, 3.2], "cut": true},
+     {"box": [1.0, 5.6, 0.15], "at": [0, -2.9, 14.92], "colour": "#f2f2f2"},
+     {"box": [1.0, 0.5, 11], "at": [0, -6.35, 3.4], "colour": "#f2f2f2"},
+     {"cyl": [6, 4], "at": [0, 0, -3], "colour": "#777779", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M11+M13+S_KNOB",
+    "tol": 0.4,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "knob", "style": "ribbed pointer", "cap_color": "#161617"},
+   "material": "ABS plastic",
+   "colour": "#161617",
+   "finish": "satin black, white line",
+   "detail": ["Slim knob with fine upright ribs, wider at the foot; the white line runs over the top and down the side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual potentiometer"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "height", "pdf_page": 13},
+    {
+     "source": "S_KNOB",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371150/113891/knob-18__57829.1556868473.jpg",
+     "shows": "the knob on its own",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371150/113891/knob-18__57829.1556868473.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DAA1303: ribbed knob with a white line"
+    }
+   ],
+   "build": ["Turn the outline, cut the ribs, add the line."],
+   "unknown": ["number of ribs"],
+   "maker_part_no": "DAA1303",
+   "used_for": ["deck.vinyl_speed"]
+  },
+  {
+   "id": "jog_bowl",
+   "name": "Sunk ring round the jog wheel",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 216.5, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 6.0, "c": "est", "src": null, "tol": 3, "how": "depth hidden"}},
+   "dims": {
+    "opening_dia": {"v": 215.97, "c": "drw", "src": "M11", "tol": 0.15, "how": "half a millimetre below the deck; the edge itself is 216.57 wide"},
+    "edge_dia": {"v": 216.57, "c": "drw", "src": "M11", "tol": 0.15},
+    "bowl_dia": {"v": 207.97, "c": "drw", "src": "M11", "tol": 0.15},
+    "bowl_h": {"v": -2.5, "c": "photo", "src": "HERO+HERO4", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[103.4, -6], [107.95, -6], [107.95, -0.5], [106.6, -1.5], [103.98, -2.5], [103.4, -6]]}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.4,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS plastic",
+   "colour": "#101011",
+   "finish": "satin black; its slope shows a bright line of light",
+   "detail": ["Slope from the deck down to the gap of the wheel, 4.3 mm wide."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/93a613a9b77844328d82905df72a2d0d/55342FB9-DCAB-474B-9760-2ACF6C41BD3E.jpg",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Ring with a sloping upper face."],
+   "unknown": ["floor of the gap"],
+   "maker_part_no": "DNK6376",
+   "used_for": ["jog.bowl"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Jog wheel: outer ring with finger hollows",
+   "kind": "jog",
+   "count": 1,
+   "size": {"dia": {"v": 205.77, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 16.6, "c": "photo", "src": "HERO+HERO4", "tol": 0.3}},
+   "dims": {
+    "opening_dia": {"v": 215.97, "c": "drw", "src": "M11", "tol": 0.15},
+    "lower_edge_h": {"v": -0.4, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "upper_edge_dia": {"v": 174.27, "c": "drw", "src": "M11", "tol": 0.15},
+    "upper_edge_h": {"v": 15.0, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "groove_dia": {"v": 172.74, "c": "drw", "src": "M11", "tol": 0.15},
+    "groove_h": {"v": 14.6, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+    "hollow_count": {"v": 24.0, "c": "drw", "src": "M11", "tol": 0, "how": "counted"},
+    "hollow_pitch_deg": {"v": 15.0, "c": "drw", "src": "M11", "tol": 0, "how": "first one at the rear"},
+    "hollow_w": {"v": 17.1, "c": "drw", "src": "M11", "tol": 0.3, "how": "round the wheel"},
+    "hollow_len_plan": {"v": 12.8, "c": "drw", "src": "M11", "tol": 0.3, "how": "toward the middle, in plan"},
+    "hollow_r": {"v": 94.9, "c": "drw", "src": "M11", "tol": 0.15},
+    "hollow_depth": {"v": 1.7, "c": "est", "src": null, "tol": 0.6, "how": "from the shading; a ball that cuts 17.1 wide"},
+    "bump_count": {"v": 72.0, "c": "drw", "src": "M11", "tol": 0, "how": "three between two hollows"},
+    "bump_dia": {"v": 3.5, "c": "drw", "src": "M11", "tol": 0.3, "how": "measured on the slope"},
+    "bump_r": [{"v": 100.0, "c": "drw", "src": "M11", "tol": 0.15}, {"v": 94.8, "c": "drw", "src": "M11", "tol": 0.15}, {"v": 89.7, "c": "drw", "src": "M11", "tol": 0.15}],
+    "bump_deg": [
+     {"v": 9.2, "c": "drw", "src": "M11", "tol": 0.3, "how": "after each hollow"},
+     {"v": 7.5, "c": "drw", "src": "M11", "tol": 0.3},
+     {"v": 5.9, "c": "drw", "src": "M11", "tol": 0.3}
+    ],
+    "bump_rise": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "thin shine on the render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "height 0 = level deck",
+    "solids": [
+     {
+      "rz": [
+       [0, -4], [102.0, -4], [102.0, -1.6], [102.475, -0.95], [102.885, -0.4], [101.17, 1.63], [99.29, 3.81], [97.35, 5.92], [95.49, 7.8], [93.57, 9.62], [91.41, 11.51],
+       [89.2, 13.34], [87.135, 15.0], [86.5, 14.9], [86.37, 14.6], [86.0, 14.6], [85.23, 16.0], [84.6, 16.6], [84.2, 16.6], [84.2, 16.3], [0, 16.3]
+      ]
+     },
+     {"ball": 43.0, "at": [0.0, -109.253, 0.597], "cut": true},
+     {"ball": 43.0, "at": [28.277, -105.531, 0.597], "cut": true},
+     {"ball": 43.0, "at": [54.627, -94.616, 0.597], "cut": true},
+     {"ball": 43.0, "at": [77.254, -77.254, 0.597], "cut": true},
+     {"ball": 43.0, "at": [94.616, -54.627, 0.597], "cut": true},
+     {"ball": 43.0, "at": [105.531, -28.277, 0.597], "cut": true},
+     {"ball": 43.0, "at": [109.253, -0.0, 0.597], "cut": true},
+     {"ball": 43.0, "at": [105.531, 28.277, 0.597], "cut": true},
+     {"ball": 43.0, "at": [94.616, 54.627, 0.597], "cut": true},
+     {"ball": 43.0, "at": [77.254, 77.254, 0.597], "cut": true},
+     {"ball": 43.0, "at": [54.627, 94.616, 0.597], "cut": true},
+     {"ball": 43.0, "at": [28.277, 105.531, 0.597], "cut": true},
+     {"ball": 43.0, "at": [0.0, 109.253, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-28.277, 105.531, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-54.627, 94.616, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-77.254, 77.254, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-94.616, 54.627, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-105.531, 28.277, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-109.253, 0.0, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-105.531, -28.277, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-94.616, -54.627, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-77.254, -77.254, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-54.627, -94.616, 0.597], "cut": true},
+     {"ball": 43.0, "at": [-28.277, -105.531, 0.597], "cut": true}
+    ],
+    "dots": [
+     {"r": 100.0, "count": 24, "first_deg": 9.2, "dia": 3.5, "top_dia": 2.6, "z": 3.02, "lean_deg": 45.6, "rise": 0.6},
+     {"r": 94.8, "count": 24, "first_deg": 7.5, "dia": 3.5, "top_dia": 2.6, "z": 8.11, "lean_deg": 45.6, "rise": 0.6},
+     {"r": 89.7, "count": 24, "first_deg": 5.9, "dia": 3.5, "top_dia": 2.6, "z": 13.09, "lean_deg": 45.6, "rise": 0.6}
+    ],
+    "rz": [
+     [0, -4], [102.0, -4], [102.0, -1.6], [102.475, -0.95], [102.885, -0.4], [101.17, 1.63], [99.29, 3.81], [97.35, 5.92], [95.49, 7.8], [93.57, 9.62], [91.41, 11.51],
+     [89.2, 13.34], [87.135, 15.0], [86.5, 14.9], [86.37, 14.6], [86.0, 14.6], [85.23, 16.0], [84.6, 16.6], [84.2, 16.6], [84.2, 16.3], [0, 16.3]
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "dimpled rim", "dot_color": "#1a1a1b", "rim_color": "#1a1a1b", "top_color": "#59595c"},
+   "material": "ABS plastic (est)",
+   "colour": "#1a1a1b",
+   "finish": "satin black, like hard rubber",
+   "detail": [
+    "The rim is a slope of 45 degrees, 15.7 mm wide in plan and 15.4 mm high, slightly rounded.",
+    "24 round finger hollows, 15 degrees apart, the first at the rear.",
+    "Between two hollows three small round bumps stand on a slanting line: 72 in all.",
+    "A fine groove parts the rim from the ring that holds the plate."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "the top plate senses the hand"},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/93a613a9b77844328d82905df72a2d0d/55342FB9-DCAB-474B-9760-2ACF6C41BD3E.jpg",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    },
+    {
+     "source": "S_RING",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372692/114228/jog-wheel-outer-ring-pioneer-2__78803.1556868616.jpg",
+     "shows": "the ring on its own",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {"source": "SV5", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "Jog Dial A, Jog B", "pdf_page": 5},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372692/114228/jog-wheel-outer-ring-pioneer-2__78803.1556868616.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DNK4068: outer ring of the wheel with its hollows"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 24 hollows with a ball of 43 mm.", "Add three rows of 24 bumps."],
+   "unknown": ["depth of the hollows", "underside"],
+   "maker_part_no": "DNK5357, DNK4068",
+   "used_for": ["jog.wheel"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Top plate of the jog wheel",
+   "kind": "plate",
+   "count": 1,
+   "size": {"dia": {"v": 168.27, "c": "drw", "src": "M11", "tol": 0.15}, "h": {"v": 1.16, "c": "photo", "src": "HERO+HERO4", "tol": 0.3, "how": "rises from 16.3 to 17.46"}},
+   "dims": {"window_dia": {"v": 79.39, "c": "drw", "src": "M11", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[39.7, 0], [84.13, 0], [84.13, 0.9], [83.8, 1.16], [39.7, 1.16], [39.7, 0]], "metal": true}],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.3,
+    "base": "16.3 above the deck"
+   },
+   "look": {"type": "plate", "style": "satin"},
+   "material": "printed clear sheet on a sensor plate",
+   "colour": "#59595c",
+   "finish": "satin grey metal look; a used unit shines like brushed metal with fine circular scratches",
+   "detail": ["Flat ring; the clear window lies in its middle."],
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/93a613a9b77844328d82905df72a2d0d/55342FB9-DCAB-474B-9760-2ACF6C41BD3E.jpg",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    }
+   ],
+   "build": ["Flat ring with a tiny edge radius."],
+   "maker_part_no": "DAH2839",
+   "used_for": ["jog.plate"]
+  },
+  {
+   "id": "jog_window",
+   "name": "Window and display in the middle of the wheel",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "dia": {"v": 79.39, "c": "drw", "src": "M11", "tol": 0.15},
+    "h": {"v": 1.38, "c": "photo", "src": "HERO+HERO4", "tol": 0.3, "how": "its face stands 17.68 above the deck"}
+   },
+   "dims": {"display_dia": {"v": 50.67, "c": "drw", "src": "M11", "tol": 0.15, "how": "lit field"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [79.36, 1.38]},
+     {"cyl": [12.0, 0.04], "at": [0, 0, 1.36], "colour": "#6fa3bf", "glow": 0.8},
+     {"xy": [[0.44, -7.79], [2.18, -7.49], [3.81, -6.81], [3.17, -5.67], [1.81, -6.24], [0.36, -6.49]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[3.99, -6.7], [5.52, -5.52], [6.7, -3.99], [5.58, -3.33], [4.6, -4.6], [3.33, -5.58]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[6.81, -3.81], [7.49, -2.18], [7.79, -0.44], [6.49, -0.36], [6.24, -1.81], [5.67, -3.17]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[7.79, 0.44], [7.49, 2.18], [6.81, 3.81], [5.67, 3.17], [6.24, 1.81], [6.49, 0.36]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[6.7, 3.99], [5.52, 5.52], [3.99, 6.7], [3.33, 5.58], [4.6, 4.6], [5.58, 3.33]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[3.81, 6.81], [2.18, 7.49], [0.44, 7.79], [0.36, 6.49], [1.81, 6.24], [3.17, 5.67]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[-0.44, 7.79], [-2.18, 7.49], [-3.81, 6.81], [-3.17, 5.67], [-1.81, 6.24], [-0.36, 6.49]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[-3.99, 6.7], [-5.52, 5.52], [-6.7, 3.99], [-5.58, 3.33], [-4.6, 4.6], [-3.33, 5.58]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[-6.81, 3.81], [-7.49, 2.18], [-7.79, 0.44], [-6.49, 0.36], [-6.24, 1.81], [-5.67, 3.17]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {
+      "xy": [[-7.79, -0.44], [-7.49, -2.18], [-6.81, -3.81], [-5.67, -3.17], [-6.24, -1.81], [-6.49, -0.36]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#f2f6f8",
+      "glow": 1.0
+     },
+     {"xy": [[-6.7, -3.99], [-5.52, -5.52], [-3.99, -6.7], [-3.33, -5.58], [-4.6, -4.6], [-5.58, -3.33]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {
+      "xy": [[-3.81, -6.81], [-2.18, -7.49], [-0.44, -7.79], [-0.36, -6.49], [-1.81, -6.24], [-3.17, -5.67]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#f2f6f8",
+      "glow": 1.0
+     },
+     {"xy": [[0.56, -9.98], [2.79, -9.6], [4.88, -8.73], [4.49, -8.03], [2.57, -8.83], [0.51, -9.19]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[5.12, -8.59], [7.07, -7.07], [8.59, -5.12], [7.9, -4.71], [6.51, -6.51], [4.71, -7.9]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[8.73, -4.88], [9.6, -2.79], [9.98, -0.56], [9.19, -0.51], [8.83, -2.57], [8.03, -4.49]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[9.98, 0.56], [9.6, 2.79], [8.73, 4.88], [8.03, 4.49], [8.83, 2.57], [9.19, 0.51]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[8.59, 5.12], [7.07, 7.07], [5.12, 8.59], [4.71, 7.9], [6.51, 6.51], [7.9, 4.71]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[4.88, 8.73], [2.79, 9.6], [0.56, 9.98], [0.51, 9.19], [2.57, 8.83], [4.49, 8.03]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[-0.56, 9.98], [-2.79, 9.6], [-4.88, 8.73], [-4.49, 8.03], [-2.57, 8.83], [-0.51, 9.19]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[-5.12, 8.59], [-7.07, 7.07], [-8.59, 5.12], [-7.9, 4.71], [-6.51, 6.51], [-4.71, 7.9]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {"xy": [[-8.73, 4.88], [-9.6, 2.79], [-9.98, 0.56], [-9.19, 0.51], [-8.83, 2.57], [-8.03, 4.49]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#f2f6f8", "glow": 1.0},
+     {
+      "xy": [[-9.98, -0.56], [-9.6, -2.79], [-8.73, -4.88], [-8.03, -4.49], [-8.83, -2.57], [-9.19, -0.51]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#f2f6f8",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-8.59, -5.12], [-7.07, -7.07], [-5.12, -8.59], [-4.71, -7.9], [-6.51, -6.51], [-7.9, -4.71]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#f2f6f8",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-4.88, -8.73], [-2.79, -9.6], [-0.56, -9.98], [-0.51, -9.19], [-2.57, -8.83], [-4.49, -8.03]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#f2f6f8",
+      "glow": 1.0
+     },
+     {
+      "xy": [[18.58, -16.73], [19.62, -15.49], [20.58, -14.2], [12.59, -8.69], [12.01, -9.48], [11.37, -10.24]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[20.73, -13.98], [21.58, -12.61], [22.35, -11.19], [13.68, -6.85], [13.21, -7.72], [12.68, -8.56]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[22.47, -10.96], [23.13, -9.49], [23.69, -7.97], [14.5, -4.88], [14.16, -5.81], [13.75, -6.71]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[23.78, -7.73], [24.23, -6.17], [24.57, -4.6], [15.04, -2.81], [14.83, -3.78], [14.55, -4.73]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[24.62, -4.34], [24.85, -2.74], [24.97, -1.13], [15.28, -0.69], [15.21, -1.68], [15.07, -2.66]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {"xy": [[24.98, -0.87], [24.99, 0.74], [24.89, 2.35], [15.23, 1.44], [15.29, 0.45], [15.29, -0.53]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[24.86, 2.61], [24.64, 4.21], [24.32, 5.79], [14.88, 3.55], [15.08, 2.58], [15.22, 1.6]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[24.26, 6.05], [23.82, 7.6], [23.28, 9.12], [14.25, 5.58], [14.58, 4.65], [14.85, 3.7]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[23.18, 9.37], [22.53, 10.84], [21.78, 12.27], [13.33, 7.51], [13.79, 6.63], [14.19, 5.73]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[21.65, 12.5], [20.8, 13.87], [19.86, 15.18], [12.15, 9.29], [12.73, 8.49], [13.25, 7.65]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {
+      "xy": [[19.7, 15.39], [18.67, 16.63], [17.55, 17.8], [10.74, 10.89], [11.42, 10.18], [12.06, 9.42]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[17.37, 17.98], [16.17, 19.07], [14.91, 20.07], [9.12, 12.28], [9.9, 11.67], [10.63, 11.01]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[14.69, 20.23], [13.36, 21.13], [11.97, 21.95], [7.32, 13.43], [8.18, 12.93], [8.99, 12.38]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {"xy": [[11.74, 22.07], [10.29, 22.79], [8.8, 23.4], [5.38, 14.32], [6.3, 13.94], [7.18, 13.51]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[8.55, 23.49], [7.02, 24.0], [5.45, 24.4], [3.34, 14.93], [4.29, 14.69], [5.23, 14.38]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[5.2, 24.45], [3.61, 24.74], [2.0, 24.92], [1.23, 15.25], [2.21, 15.14], [3.18, 14.97]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {"xy": [[1.74, 24.94], [0.13, 25.0], [-1.48, 24.96], [-0.91, 15.27], [0.08, 15.3], [1.07, 15.26]], "h": 0.04, "at": [0, 0, 1.36], "colour": "#c9d0d3", "glow": 0.6},
+     {
+      "xy": [[-1.74, 24.94], [-3.35, 24.77], [-4.94, 24.51], [-3.02, 15.0], [-2.05, 15.16], [-1.07, 15.26]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-5.2, 24.45], [-6.77, 24.07], [-8.3, 23.58], [-5.08, 14.43], [-4.14, 14.73], [-3.18, 14.97]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-8.55, 23.49], [-10.05, 22.89], [-11.5, 22.2], [-7.04, 13.58], [-6.15, 14.01], [-5.23, 14.38]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-11.74, 22.07], [-13.14, 21.27], [-14.48, 20.38], [-8.86, 12.47], [-8.04, 13.02], [-7.18, 13.51]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-14.69, 20.23], [-15.97, 19.23], [-17.18, 18.16], [-10.51, 11.12], [-9.77, 11.77], [-8.99, 12.38]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-17.37, 17.98], [-18.49, 16.83], [-19.54, 15.6], [-11.96, 9.55], [-11.32, 10.3], [-10.63, 11.01]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-19.7, 15.39], [-20.65, 14.09], [-21.52, 12.73], [-13.17, 7.79], [-12.64, 8.62], [-12.06, 9.42]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-21.65, 12.5], [-22.41, 11.08], [-23.08, 9.61], [-14.13, 5.88], [-13.72, 6.78], [-13.25, 7.65]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-23.18, 9.37], [-23.74, 7.85], [-24.19, 6.3], [-14.81, 3.86], [-14.53, 4.8], [-14.19, 5.73]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-24.26, 6.05], [-24.6, 4.47], [-24.83, 2.87], [-15.2, 1.76], [-15.05, 2.74], [-14.85, 3.7]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-24.86, 2.61], [-24.98, 1.0], [-24.99, -0.61], [-15.3, -0.37], [-15.29, 0.61], [-15.22, 1.6]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-24.98, -0.87], [-24.88, -2.48], [-24.66, -4.08], [-15.09, -2.5], [-15.22, -1.52], [-15.29, -0.53]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-24.62, -4.34], [-24.29, -5.92], [-23.86, -7.48], [-14.6, -4.58], [-14.86, -3.62], [-15.07, -2.66]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-23.78, -7.73], [-23.23, -9.24], [-22.58, -10.72], [-13.82, -6.56], [-14.22, -5.66], [-14.55, -4.73]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-22.47, -10.96], [-21.72, -12.39], [-20.87, -13.76], [-12.77, -8.42], [-13.29, -7.58], [-13.75, -6.71]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-20.73, -13.98], [-19.78, -15.29], [-18.75, -16.53], [-11.48, -10.12], [-12.11, -9.36], [-12.68, -8.56]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-18.58, -16.73], [-17.46, -17.89], [-16.27, -18.98], [-9.96, -11.62], [-10.69, -10.95], [-11.37, -10.24]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-16.07, -19.15], [-14.8, -20.15], [-13.47, -21.06], [-8.24, -12.89], [-9.06, -12.33], [-9.83, -11.72]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-13.25, -21.2], [-11.85, -22.01], [-10.41, -22.73], [-6.37, -13.91], [-7.25, -13.47], [-8.11, -12.98]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-10.17, -22.84], [-8.67, -23.45], [-7.14, -23.96], [-4.37, -14.66], [-5.31, -14.35], [-6.22, -13.98]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-6.89, -24.03], [-5.33, -24.43], [-3.74, -24.72], [-2.29, -15.13], [-3.26, -14.95], [-4.22, -14.71]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-3.48, -24.76], [-1.87, -24.93], [-0.26, -25.0], [-0.16, -15.3], [-1.15, -15.26], [-2.13, -15.15]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[-0.0, -25.0], [1.61, -24.95], [3.22, -24.79], [1.97, -15.17], [0.99, -15.27], [-0.0, -15.3]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[3.48, -24.76], [5.07, -24.48], [6.64, -24.1], [4.06, -14.75], [3.1, -14.98], [2.13, -15.15]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[6.89, -24.03], [8.43, -23.54], [9.93, -22.94], [6.08, -14.04], [5.16, -14.4], [4.22, -14.71]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[10.17, -22.84], [11.62, -22.13], [13.03, -21.34], [7.97, -13.06], [7.11, -13.55], [6.22, -13.98]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#c9d0d3",
+      "glow": 0.6
+     },
+     {
+      "xy": [[9.28, -12.54], [9.56, -12.33], [9.84, -12.11], [8.07, -9.93], [7.85, -10.11], [7.61, -10.29]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#ff2a1e",
+      "glow": 1.0
+     },
+     {
+      "xy": [[10.05, -11.93], [10.32, -11.7], [10.58, -11.46], [8.68, -9.41], [8.46, -9.6], [8.24, -9.79]],
+      "h": 0.04,
+      "at": [0, 0, 1.36],
+      "colour": "#ff2a1e",
+      "glow": 1.0
+     }
+    ],
+    "c": "drw",
+    "src": "M11+HERO4",
+    "tol": 0.3,
+    "base": "16.3 above the deck"
+   },
+   "look": {"type": "display", "style": "round jog display"},
+   "material": "clear plastic, smoked",
+   "colour": "#050506",
+   "finish": "high gloss black; red-brown shine in daylight",
+   "detail": [
+    "Lit: a grid ring from radius 15.3 to 25.0 (12 rows, 2.67 degrees pitch = 135 places round, a gap of nine places that turns with the music), a thin ring of twelve bars at 9.2 to 10.0, a thick one at 6.5 to 7.8, a blue round field of 12 mm with a word, two short red bars at 12.8 to 15.6.",
+    "In the test build every three rows of marks are one bar.",
+    "Not lit: plain black mirror."
+   ],
+   "light": {"colour": "#dff0ff", "where": "grid ring, two rings of twelve bars, blue round field in the middle"},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "circles", "pdf_page": 11},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "HERO4",
+     "url": "https://www.pioneerdj.com/product-images/1004/b96f03ed-a528-41d6-9479-6286fbe7d27b/xdj-1000_4.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "C_JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/93a613a9b77844328d82905df72a2d0d/55342FB9-DCAB-474B-9760-2ACF6C41BD3E.jpg",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_DAY",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ec7c212d-e22f-42d7-9d5d-fedd20747162?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478013144-pioneer-xdj-1000-mediaspeler-dj-speler"
+    },
+    {
+     "source": "S_RING",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372692/114228/jog-wheel-outer-ring-pioneer-2__78803.1556868616.jpg",
+     "shows": "opening of the ring",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {"source": "SV5", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "Jog Panel, JFLB display", "pdf_page": 5},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371779/114048/jog-panel-3__79491.1556868534.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DAH2609: clear jog panel"
+    }
+   ],
+   "build": ["Clear disc over a black one.", "Emissive rings under it."],
+   "unknown": ["what the display shows in other modes"],
+   "maker_part_no": "DAH2609, DWX3610",
+   "used_for": ["jog.window"]
+  },
+  {
+   "id": "tempo_sheet",
+   "name": "Sunk field of the tempo slider with its printed sheet",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.7, "c": "drw", "src": "M11", "tol": 0.15},
+    "d": {"v": 125.7, "c": "drw", "src": "M11", "tol": 0.15, "how": "y 212.76 to 338.46"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 1, "how": "hidden"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.7, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_d": {"v": 125.7, "c": "drw", "src": "M11", "tol": 0.15},
+    "opening_corner_r": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "nearly sharp"},
+    "sheet_w": {"v": 18.5, "c": "drw", "src": "M11", "tol": 0.15, "how": "x 273.3 to 291.8"},
+    "sheet_below_deck": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "a thin sloping edge is seen on the render"},
+    "slot_w": {"v": 2.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "slot_len": {"v": 106.35, "c": "drw", "src": "M11", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [21.66, 125.66, 2.6], "r": 0.5, "at": [0, 0, -2.6]},
+     {"inset": [[1.5, -0.8], [0, 0.1]], "w": 21.5, "d": 125.5, "r": 0.4, "cut": true},
+     {"box": [2.0, 106.35, 9], "at": [0, 0, -6], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.4,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "plate"},
+   "material": "printed plastic sheet in a pocket of the control panel",
+   "colour": "#3b3b3d",
+   "finish": "satin dark grey sheet, white lines",
+   "detail": ["Sheet with 51 lines on each side of the slot, 2 mm apart, every fifth one longer; the word TEMPO stands at its front end."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "outlines, slot and lines",
+     "pdf_page": 11
+    },
+    {
+     "source": "S_SHEET",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371760/114038/slide-sheet-1c-dah2404-2__28456.1556868531.jpg",
+     "shows": "the sheet on its own",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "sunk edge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "U_ON",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fadf9f53-94cc-424d-9b4f-07e957b3096c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2472349986-pioneer-xdj-1000-multi-player-in-uitstekende-staat"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371760/114038/slide-sheet-1c-dah2404-2__28456.1556868531.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DAH2404: printed sheet with its slot"
+    }
+   ],
+   "build": ["Pocket with sloping sides, sheet on its floor, slot through both."],
+   "unknown": ["exact depth of the sheet"],
+   "maker_part_no": "DAH2404",
+   "used_for": ["deck.tempo_sheet"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 16.88, "c": "drw", "src": "M11", "tol": 0.15},
+     "d": {"v": 18.88, "c": "drw", "src": "M11", "tol": 0.15},
+     "h": {"v": 9.0, "c": "photo", "src": "HERO+HERO4", "tol": 0.25, "how": "height at which the drawn outline falls on the edges of both solved pictures"},
+     "color": "#161617",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_w": {"v": 18.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "outer line"},
+    "base_d": {"v": 20.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "outer line"},
+    "ridge_d": {"v": 6.44, "c": "drw", "src": "M11", "tol": 0.15, "how": "y"},
+    "lip_h": {"v": 2.3, "c": "est", "src": null, "tol": 0.5, "how": "thin front and rear lip"},
+    "line_d": {"v": 1.0, "c": "drw", "src": "M11", "tol": 0.15},
+    "line_len": {"v": 16.7, "c": "drw", "src": "M11", "tol": 0.15},
+    "lever_w": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "slot is 2.0 wide"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-9.44, 0.6], [-9.44, 2.1], [-8.51, 2.36], [-7.18, 2.72], [-5.98, 3.39], [-4.97, 4.34], [-4.22, 5.5], [-3.77, 6.81], [-3.65, 7.8], [-3.22, 8.5], [-2.8, 9.0],
+       [2.8, 9.0], [3.22, 8.5], [3.65, 7.8], [3.77, 6.81], [4.22, 5.5], [4.97, 4.34], [5.98, 3.39], [7.18, 2.72], [8.51, 2.36], [9.44, 2.1], [9.44, 0.6]
+      ],
+      "d": 16.88,
+      "turn": 90,
+      "colour": "#161617"
+     },
+     {"box": [16.7, 1.0, 0.12], "at": [0, 0, 8.93], "colour": "#f2f2f2"},
+     {"box": [1.4, 5, 5.5], "at": [0, 0, -4.5], "colour": "#777779", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M11+HERO+S_CAP",
+    "tol": 0.4,
+    "base": "height 0 = level deck"
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "ABS plastic",
+   "colour": "#161617",
+   "finish": "satin black, white line",
+   "detail": [
+    "A flat ridge with a white line stands between two hollow slopes; a thin lip at the front and at the rear.",
+    "Same family as the slider caps of the maker's larger players."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "first to last long line"}},
+   "references": [
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "plan", "pdf_page": 11},
+    {
+     "source": "S_CAP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372961/115059/DNK5981__10393.1567190189.jpg",
+     "shows": "the cap on its own",
+     "found_on": "https://instrumentalparts.com/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "hollow sides and height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372961/115059/DNK5981__10393.1567190189.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part DNK5981: slider cap"
+    }
+   ],
+   "build": ["Pull the side outline to 16.9 mm.", "White line 1 mm wide on the ridge."],
+   "maker_part_no": "DNK5981",
+   "used_for": ["deck.tempo"]
+  },
+  {
+   "id": "foot",
+   "name": "Round foot with a silver ring",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 60.0, "c": "drw", "src": "M13", "tol": 0.15, "how": "silver ring"},
+    "h": {"v": 26.45, "c": "drw", "src": "M13", "tol": 0.15, "how": "desk to the lower case"}
+   },
+   "dims": {
+    "pad_dia": {"v": 21.0, "c": "drw", "src": "M13", "tol": 0.15, "how": "rubber pad on the desk"},
+    "ring_from_z": {"v": 5.75, "c": "drw", "src": "M13", "tol": 0.15},
+    "ring_to_z": {"v": 21.75, "c": "drw", "src": "M13", "tol": 0.15},
+    "upper_dia": {"v": 57.0, "c": "drw", "src": "M13", "tol": 0.15, "how": "z 21.75 to 25.75"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0, 0.25], [10.5, 0.25], [10.5, 1.25], [21.5, 1.25], [23.8, 2.75], [28.5, 2.75], [28.5, 5.75], [28.4, 5.8], [28.4, 21.7], [28.5, 21.75], [28.5, 25.75], [20, 25.75],
+       [20, 26.45], [0, 26.45]
+      ],
+      "colour": "#121213"
+     },
+     {"rz": [[28.4, 5.75], [29.7, 5.75], [30.0, 6.05], [30.0, 21.45], [29.7, 21.75], [28.4, 21.75], [28.4, 5.75]], "colour": "#a9a9ab", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M13",
+    "tol": 0.2,
+    "base": "desk"
+   },
+   "look": {"type": "foot", "style": "round with ring"},
+   "material": "ABS plastic with rubber pad (est), metal-coated ring",
+   "colour": "#121213, ring #a9a9ab",
+   "finish": "satin black, ring like turned aluminium",
+   "detail": ["Two pieces: the body and a softer pad below.", "The silver ring runs all round."],
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "side outline", "pdf_page": 13},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1002/2aebe1c7-ee2f-4439-8314-c547fcb3277a/xdj-1000_2.png",
+     "shows": "silver ring",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "silver ring",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "MK2_BOTTOM",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101050/IMG_1796096286896.jpg",
+     "shows": "SISTER UNIT: underside of the same looking foot",
+     "found_on": "https://netmall.hardoff.co.jp/product/6755730/"
+    }
+   ],
+   "build": ["Turn both outlines."],
+   "unknown": ["underside: on the MK2 two dark holes and eight small ones round a soft pad"],
+   "maker_part_no": "DNK6394, DEC3564",
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "key_power",
+   "name": "Power key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.2, "c": "drw", "src": "M13", "tol": 0.15},
+    "hgt": {"v": 12.0, "c": "drw", "src": "M13", "tol": 0.15},
+    "protrude": {"v": 1.5, "c": "photo", "src": "REAR", "tol": 1, "how": "soft shadow only"}
+   },
+   "dims": {
+    "guard_w": {"v": 18.8, "c": "drw", "src": "M13", "tol": 0.15, "how": "x 256 to 274.8"},
+    "guard_h": {"v": 15.5, "c": "drw", "src": "M13", "tol": 0.15, "how": "z 42.4 to 57.9"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -5], [0, 1.0], [0.5, 1.5]], "w": 16.2, "d": 12.0, "r": 0.8}],
+    "c": "drw",
+    "src": "M13+REAR",
+    "tol": 0.8,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "switch", "style": "push power"},
+   "material": "ABS plastic (est)",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["Large plain key in a frame, no sign on it."],
+   "motion": {"kind": "push_push", "axis": "y", "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "usual power switch"}},
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "MK2_REAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101050/IMG_1796096231108.jpg",
+     "shows": "SISTER UNIT: the same key",
+     "found_on": "https://netmall.hardoff.co.jp/product/6755730/"
+    }
+   ],
+   "build": ["Rounded box in a sunk frame."],
+   "unknown": ["how far it stands out"],
+   "maker_part_no": "DAC2306",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 10.0, "c": "drw", "src": "M13", "tol": 0.15}, "protrude": {"v": 7.6, "c": "est", "src": null, "tol": 0.8, "how": "usual RCA socket"}},
+   "dims": {"shell_dia": {"v": 8.3, "c": "drw", "src": "M13", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -6], [6.5, -6], [6.5, -1], [5.0, -1], [5.0, 0.4], [4.15, 0.8], [4.15, 7.6], [3.35, 7.6], [3.35, 0.2], [0, 0.2]], "colour": "#d9d9da", "metal": true},
+     {"rz": [[1.7, 0], [3.35, 0], [3.35, 7.0], [1.7, 7.0], [1.7, 0]], "colour": "#c8232b"}
+    ],
+    "c": "est",
+    "src": "M13+shared part",
+    "tol": 0.6,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "rca", "color": "#c8232b"},
+   "material": "metal shell, plastic insert",
+   "colour": "#d9d9da shell, #c8232b insert",
+   "finish": "bright metal shell",
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "colour",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Metal shell, coloured insert, centre hole."],
+   "standard_part": "rca-socket",
+   "used_for": ["rear.audio_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 10.0, "c": "drw", "src": "M13", "tol": 0.15}, "protrude": {"v": 7.6, "c": "est", "src": null, "tol": 0.8, "how": "usual RCA socket"}},
+   "dims": {"shell_dia": {"v": 8.3, "c": "drw", "src": "M13", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -6], [6.5, -6], [6.5, -1], [5.0, -1], [5.0, 0.4], [4.15, 0.8], [4.15, 7.6], [3.35, 7.6], [3.35, 0.2], [0, 0.2]], "colour": "#d9d9da", "metal": true},
+     {"rz": [[1.7, 0], [3.35, 0], [3.35, 7.0], [1.7, 7.0], [1.7, 0]], "colour": "#e9e9e6"}
+    ],
+    "c": "est",
+    "src": "M13+shared part",
+    "tol": 0.6,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "rca", "color": "#e9e9e6"},
+   "material": "metal shell, plastic insert",
+   "colour": "#d9d9da shell, #e9e9e6 insert",
+   "finish": "bright metal shell",
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "colour",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Metal shell, coloured insert, centre hole."],
+   "standard_part": "rca-socket",
+   "used_for": ["rear.audio_l"]
+  },
+  {
+   "id": "jack_control",
+   "name": "CONTROL mini jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 8.7, "c": "drw", "src": "M13", "tol": 0.15}, "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "looks flush"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[1.8, -8], [4.35, -8], [4.35, 0.3], [4.0, 0.5], [2.2, 0.5], [1.8, 0.1], [1.8, -8]]}],
+    "c": "drw",
+    "src": "M13",
+    "tol": 0.4,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "mini_jack"},
+   "material": "plastic",
+   "colour": "#0d0d0e",
+   "finish": "satin black",
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Ring with a 3.6 mm hole."],
+   "standard_part": "mini-jack-3.5",
+   "used_for": ["rear.control"]
+  },
+  {
+   "id": "rj45",
+   "name": "LINK network socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.87, "c": "drw", "src": "M13", "tol": 0.15},
+    "hgt": {"v": 11.09, "c": "drw", "src": "M13", "tol": 0.15},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "lies inside its recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [13.4, 11.8, 13], "at": [0, 0, -13.4], "colour": "#b9b9bb", "metal": true},
+     {"box": [11.7, 7.6, 14], "at": [0, -0.9, -12.2], "cut": true},
+     {"box": [5.8, 10.0, 14], "at": [0, 0.2, -12.2], "cut": true},
+     {"box": [11.7, 9.4, 0.4], "at": [0, 0, -12.2], "colour": "#0a0a0a"},
+     {"box": [0.35, 0.4, 7], "at": [-3.57, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [-2.55, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [-1.53, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [-0.51, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [0.51, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [1.53, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [2.55, -4.2, -11.5], "colour": "#d8b04a", "metal": true},
+     {"box": [0.35, 0.4, 7], "at": [3.57, -4.2, -11.5], "colour": "#d8b04a", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M13",
+    "tol": 0.4,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "metal shield, black inside",
+   "colour": "#b9b9bb",
+   "finish": "bright metal",
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "MK2_REAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101050/IMG_1796096231108.jpg",
+     "shows": "SISTER UNIT: the same socket",
+     "found_on": "https://netmall.hardoff.co.jp/product/6755730/"
+    }
+   ],
+   "build": ["Shielded box with the stepped plug opening and eight contacts."],
+   "standard_part": "rj45-jack",
+   "used_for": ["rear.link"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.4, "c": "drw", "src": "M13", "tol": 0.15},
+    "hgt": {"v": 8.8, "c": "drw", "src": "M13", "tol": 0.15},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "lies inside its recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [12.0, 11.0, 10], "at": [0, 0, -10.4], "colour": "#d7d7d9", "metal": true},
+     {"xy": [[-4.3, 4.0], [4.3, 4.0], [4.3, -2.2], [2.6, -3.9], [-2.6, -3.9], [-4.3, -2.2]], "h": 12, "at": [0, 0, -9], "cut": true},
+     {"box": [5.6, 3.0, 8], "at": [0, 0.2, -9], "colour": "#e08a1e"}
+    ],
+    "c": "drw",
+    "src": "M13+C_USBB",
+    "tol": 0.4,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "metal shield, orange plastic inside",
+   "colour": "#d7d7d9",
+   "finish": "bright metal",
+   "detail": ["The tongue inside is orange on the maker close-up."],
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "C_USBB",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5d4a1ceafd1b4f74824de8c11dd84969/8C82D1FC-825C-4092-954C-587D398ABE5D.jpg",
+     "shows": "close up: metal shield, orange inside",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Metal box, six-sided opening, tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "ac_in",
+   "name": "Mains inlet, two-pole",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.97, "c": "drw", "src": "M13", "tol": 0.15},
+    "hgt": {"v": 12.97, "c": "drw", "src": "M13", "tol": 0.15},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "looks flush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [20.97, 12.97, 12], "r": 1.0, "at": [0, 0, -11.9]},
+     {"box": [17.2, 8.6, 14], "r": 4.2, "at": [0, 0, -10.6], "cut": true},
+     {"cyl": [2.4, 8], "at": [-4.3, 0, -10.6], "colour": "#d2d2d4", "metal": true},
+     {"cyl": [2.4, 8], "at": [4.3, 0, -10.6], "colour": "#d2d2d4", "metal": true}
+    ],
+    "c": "est",
+    "src": "M13+shared part",
+    "tol": 0.6,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "iec_c8"},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "satin black",
+   "references": [
+    {"source": "M13", "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf", "shows": "outline", "pdf_page": 13},
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {
+     "source": "MK2_REAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101050/IMG_1796096231108.jpg",
+     "shows": "SISTER UNIT: the same inlet",
+     "found_on": "https://netmall.hardoff.co.jp/product/6755730/"
+    }
+   ],
+   "build": ["Figure-eight pocket with two pins."],
+   "standard_part": "iec-c8-inlet",
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot with its metal plate",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.47, "c": "drw", "src": "M13", "tol": 0.15},
+    "hgt": {"v": 3.47, "c": "drw", "src": "M13", "tol": 0.15},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "an opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [10.5, 6.5, 0.8], "at": [0, 0, -8.6], "colour": "#77777a", "metal": true}, {"box": [7.0, 3.0, 3], "r": 0.4, "at": [0, 0, -9.6], "cut": true}],
+    "c": "drw",
+    "src": "M13",
+    "tol": 0.4,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "socket", "style": "security slot"},
+   "material": "steel plate behind the wall (est)",
+   "colour": "#77777a",
+   "finish": "bright metal in the dark",
+   "references": [
+    {
+     "source": "M13",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "slot and frame",
+     "pdf_page": 13
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    }
+   ],
+   "build": ["Slot through the wall, steel plate behind it."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Black cross-head screw of the rear wall",
+   "kind": "screw",
+   "count": 7,
+   "size": {"dia": {"v": 5.5, "c": "drw", "src": "M13", "tol": 0.15}, "protrude": {"v": 1.9, "c": "est", "src": null, "tol": 0.4, "how": "round head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -3], [1.5, -3], [1.5, 0], [2.75, 0], [2.7, 0.7], [2.1, 1.5], [1.0, 1.85], [0, 1.9]]},
+     {"box": [3.1, 0.75, 3], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.75, 3.1, 3], "at": [0, 0, 0.9], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M13",
+    "tol": 0.3,
+    "base": "height 0 = rear wall"
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black",
+   "colour": "#1c1c1e",
+   "finish": "black zinc, a little shiny",
+   "detail": ["Four sit in shallow round wells of 6.8 mm; three small white triangles point at those that open the unit."],
+   "references": [
+    {
+     "source": "M13",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-players/XDJ-1000/XDJ-1000_DRI1238A_manual.pdf",
+     "shows": "circles and crosses",
+     "pdf_page": 13
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1003/2526d24b-c815-4b71-89b9-da0464dbb794/xdj-1000_3.png",
+     "shows": "straight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/xdj-1000/"
+    },
+    {"source": "SV2", "url": "https://instrumentalparts.com/content/pdf/xdj1000.pdf", "shows": "screw 25", "pdf_page": 2},
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/370997/113837/screw-42__59088.1556868453.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/",
+     "shows": "spare part BBZ30P060FTB: black screw"
+    }
+   ],
+   "build": ["Round head with a cross."],
+   "maker_part_no": "BBZ30P060FTB",
+   "used_for": ["rear.screw_1", "rear.screw_2", "rear.screw_3", "rear.screw_4", "rear.screw_5", "rear.screw_6", "rear.screw_7"]
+  }
+ ]
+}

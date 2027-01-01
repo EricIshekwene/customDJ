@@ -1,0 +1,3559 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-rp-5000-mk4",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 449.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "widest line under the top plate; 0.5 inside the plate on each side"},
+    "d": {"v": 351.0, "c": "photo", "src": "R_RIGHT+R_LEFT+R_FRONT+R_UNDER", "tol": 0.4, "how": "three low photos of front and both ends solved together with the underside"},
+    "h": {"v": 52.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 30.1 to 82.1"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.5, "c": "drw", "src": "M3R", "tol": 1},
+    "lower_edge_run": {"v": 16.1, "c": "drw", "src": "M3R", "tol": 0.15, "how": "the big round lower edge, run"},
+    "lower_edge_rise": {"v": 22.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "the big round lower edge, rise"},
+    "recess_x0": {"v": 131.8, "c": "drw", "src": "M3R", "tol": 0.15},
+    "recess_x1": {"v": 318.2, "c": "drw", "src": "M3R", "tol": 0.15},
+    "recess_top_z": {"v": 67.1, "c": "drw", "src": "M3R", "tol": 0.15},
+    "recess_depth": {"v": 52.5, "c": "photo", "src": "R_UNDER", "tol": 1.5, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"},
+    "screw_hole_dia": {"v": 11.0, "c": "photo", "src": "R_UNDER", "tol": 0.8, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "inset": [
+       [22.0, 0], [15.6, 1.4], [13.6, 2.4], [11.8, 3.6], [10.1, 4.9], [8.4, 6.6], [7.0, 8.4], [5.6, 10.4], [4.3, 12.6], [3.3, 15.0], [2.4, 17.4], [1.6, 20.0], [0.9, 25.3],
+       [0.0, 52.0]
+      ],
+      "w": 449.0,
+      "d": 351.0,
+      "r": 2.5
+     },
+     {"inset": [[27.0, 3.5], [21.0, 5.4], [16.0, 8.6], [12.0, 13.0], [9.0, 19.0], [7.5, 27.0], [6.5, 60.0]], "w": 449.0, "d": 351.0, "r": 2.5, "cut": true},
+     {"cyl": [312, 20], "at": [-46, 0, 1.0], "cut": true},
+     {"pts": [[-97.4, -6], [-93.2, 35.0], [-91.2, 37.0], [91.2, 37.0], [93.2, 35.0], [97.4, -6]], "d": 57.0, "at": [0, -151.5, 0], "cut": true},
+     {"cyl": [11.0, 6], "at": [140.4, -159.4, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [-140.0, -159.6, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [207.2, -73.0, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [-207.3, -73.0, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [207.4, 67.1, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [-207.2, 67.3, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [145.4, 151.3, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [0.1, 150.7, -1], "cut": true},
+     {"cyl": [11.0, 6], "at": [-115.2, 151.0, -1], "cut": true},
+     {
+      "pts": [
+       [-98.9, -0.1], [-94.7, 35.6], [-92.2, 38.5], [92.2, 38.5], [94.7, 35.6], [98.9, -0.1], [97.4, -0.1], [93.2, 35.0], [91.2, 37.0], [-91.2, 37.0], [-93.2, 35.0],
+       [-97.4, -0.1]
+      ],
+      "d": 50.0,
+      "at": [0, -148.5, 0]
+     }
+    ],
+    "c": "drw",
+    "src": "M3R+R_RIGHT+R_UNDER",
+    "tol": 0.6
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#1b1b1c",
+   "finish": "fine grain, matt",
+   "detail": [
+    "Four walls that lean in a little and run into a big round lower edge; front, rear and both ends have the same outline.",
+    "At the rear a deep recess, open below, holds the socket panel; two screws sit in its ceiling.",
+    "Nine round screw holes in the bottom, 11 mm wide.",
+    "In each end a maker sign is cut in as a fine groove: leave that zone blank.",
+    "Hollow; walls of about 6.5 mm are an estimate, the well for the platter goes down to about 80 above the desk."
+   ],
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline with the round lower edge", "pdf_page": 3},
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "front and rear outline seen from the end",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_Reloop-RP-5000-MK4.png",
+     "shows": "the other end",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "recess, screw holes, tray",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "both ends from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Rounded box from the inset profile.", "Hollow it, cut the recess for the sockets from the rear and from below.", "Nine holes in the bottom."],
+   "unknown": ["wall thickness and ribs inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "pub", "src": "M5"},
+    "d": {"v": 352.0, "c": "drw", "src": "M3", "tol": 0.15, "how": "outline of the top plate; 353.5 with the two cover mounts"},
+    "h": {"v": 5.1, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 82.6 to 87.7"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.51, "c": "drw", "src": "M3", "tol": 0.15},
+    "edge_round": {"v": 1.11, "c": "drw", "src": "M3", "tol": 0.15, "how": "bright line round the top"},
+    "gap_below": {"v": 0.5, "c": "drw", "src": "M3R", "tol": 0.15, "how": "dark gap between plate and case, 82.1 to 82.6"},
+    "well_dia": {"v": 336.5, "c": "photo", "src": "R_BOX", "tol": 1.5, "how": "opening for the platter, four edges give 336 +- 1.5"}
+   },
+   "profile": {"kind": "inset", "inset": [[0.1, 0], [0, 0.2], [0, 4.0], [0.15, 4.5], [0.5, 4.9], [1.11, 5.1]], "r": 2.51, "c": "drw", "src": "M3+M3R", "tol": 0.15},
+   "look": {"type": "plate"},
+   "material": "metal or painted board (est)",
+   "colour": "#1c1c1d",
+   "finish": "satin black, very fine grain; the round edge catches a bright line",
+   "detail": ["It lies on the case like a lid; a dark gap of 0.5 mm runs round below it."],
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline and every opening", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "thickness and gap", "pdf_page": 3},
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "thick plate with its round edge",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "surface and printing close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Plate with a rounded top edge.", "Round opening for the platter well, one opening for every control from assembly.json."],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "gap_strip",
+   "name": "Dark gap under the top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 446.6, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 1.7 to 448.3"},
+    "d": {"v": 348.6, "c": "est", "src": null, "tol": 0.5, "how": "as far inside as at the ends"},
+    "h": {"v": 0.5, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[-223.3, -174.3], [223.3, -174.3], [223.3, 174.3], [-223.3, 174.3]], "holes": [[[-217, -168], [217, -168], [217, 168], [-217, 168]]], "h": 0.5}],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "plate"},
+   "material": "shadow gap",
+   "colour": "#050505",
+   "finish": "black",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "dark line", "pdf_page": 3},
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "the same",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Thin frame set back 1.7 mm."],
+   "used_for": ["body.gap"]
+  },
+  {
+   "id": "platter_well",
+   "name": "Well under the platter",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "dia": {"v": 336.5, "c": "photo", "src": "R_BOX", "tol": 1.5, "how": "upper edge"},
+    "h": {"v": 7.7, "c": "photo", "src": "R_BOX", "tol": 2.0, "how": "floor at about 80 above the desk, judged by the round shape of its edge"}
+   },
+   "dims": {
+    "opening_dia": {"v": 336.5, "c": "photo", "src": "R_BOX", "tol": 1.5},
+    "floor_dia": {"v": 306.0, "c": "photo", "src": "R_BOX", "tol": 3, "how": "round edge of the floor"},
+    "motor_disc_dia": {"v": 130.0, "c": "photo", "src": "R_BOX", "tol": 3, "how": "slightly raised disc"},
+    "hub_hole_dia": {"v": 36.0, "c": "photo", "src": "R_BOX", "tol": 3},
+    "floor_screw_circle_dia": {"v": 286.5, "c": "photo", "src": "R_BOX", "tol": 1.5, "how": "six screws, 142.3 to 143.7 from the middle"},
+    "motor_screw_circle_dia": {"v": 139.5, "c": "photo", "src": "R_BOX", "tol": 2, "how": "four screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "floor, about 80 above the desk",
+    "solids": [
+     {"rz": [[153.0, 0.4], [153.6, 0.1], [168.3, 7.5], [168.3, 7.0], [153.0, -1.2], [18.0, -1.2], [18.0, 0.6], [64.0, 0.6], [65.5, 0], [153.0, 0], [153.0, 0.4]]},
+     {"box": [9.5, 5.5, 0.2], "at": [54.9, 97.9, 0], "turn": -10, "colour": "#030303"},
+     {"rz": [[0, 0], [2.6, 0], [2.6, 0.9], [2.1, 1.3], [0, 1.3]], "at": [-71.6, -124.01, 0], "colour": "#0c0c0c"},
+     {"rz": [[0, 0], [2.6, 0], [2.6, 0.9], [2.1, 1.3], [0, 1.3]], "at": [71.6, -124.01, 0], "colour": "#0c0c0c"},
+     {"rz": [[0, 0], [2.6, 0], [2.6, 0.9], [2.1, 1.3], [0, 1.3]], "at": [143.19, 1.25, 0], "colour": "#0c0c0c"},
+     {"rz": [[0, 0], [2.6, 0], [2.6, 0.9], [2.1, 1.3], [0, 1.3]], "at": [-143.19, 1.25, 0], "colour": "#0c0c0c"},
+     {"rz": [[0, 0], [2.6, 0], [2.6, 0.9], [2.1, 1.3], [0, 1.3]], "at": [101.96, 100.55, 0], "colour": "#0c0c0c"},
+     {"rz": [[0, 0], [2.6, 0], [2.6, 0.9], [2.1, 1.3], [0, 1.3]], "at": [-101.96, 100.55, 0], "colour": "#0c0c0c"},
+     {"rz": [[0, 0], [3.4, 0], [3.4, 2.2], [2.6, 3.0], [0, 3.0]], "at": [-49.36, -49.36, 0], "colour": "#080808"},
+     {"rz": [[0, 0], [3.4, 0], [3.4, 2.2], [2.6, 3.0], [0, 3.0]], "at": [49.36, -49.36, 0], "colour": "#080808"},
+     {"rz": [[0, 0], [3.4, 0], [3.4, 2.2], [2.6, 3.0], [0, 3.0]], "at": [49.36, 49.36, 0], "colour": "#080808"},
+     {"rz": [[0, 0], [3.4, 0], [3.4, 2.2], [2.6, 3.0], [0, 3.0]], "at": [-49.36, 49.36, 0], "colour": "#080808"}
+    ],
+    "c": "photo",
+    "src": "R_BOX",
+    "tol": 2
+   },
+   "look": {"type": "plate"},
+   "material": "painted, as the top plate",
+   "colour": "#18181a",
+   "finish": "satin black",
+   "detail": [
+    "Hidden while the platter is on. The wall slopes down to a flat floor; six small screws near its edge, four black screws round a slightly raised disc over the motor, a square slot front right.",
+    "The sixth floor screw (front right) lies behind the stylus light in the picture: placed by symmetry."
+   ],
+   "references": [
+    {
+     "source": "R_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/05_Reloop-RP-5000-MK4.png",
+     "shows": "platter taken off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile, add the screws."],
+   "unknown": ["true depth of the floor (+-2)"],
+   "used_for": ["cover.well"]
+  },
+  {
+   "id": "motor_hub",
+   "name": "Motor hub",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 30.0, "c": "photo", "src": "R_BOX", "tol": 3, "how": "flange in the opening"},
+    "h": {"v": 17.0, "c": "est", "src": null, "tol": 4, "how": "it goes up into the hub of the platter"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "motor, about 79 above the desk",
+    "rz": [[0, 0], [15.0, 0], [15.0, 0.6], [8.6, 0.8], [8.6, 2.6], [8.0, 2.8], [8.0, 14], [6.4, 17], [0, 17]],
+    "c": "photo",
+    "src": "R_BOX",
+    "tol": 2
+   },
+   "look": {"type": "other"},
+   "material": "steel and brass",
+   "colour": "#c9c5b4",
+   "finish": "bright turned",
+   "references": [
+    {
+     "source": "R_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/05_Reloop-RP-5000-MK4.png",
+     "shows": "bright hub in the round opening",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_PLAT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/17_Reloop-RP-5000-MK4.png",
+     "shows": "the bore of the platter that sits on it",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile. Hidden by the platter."],
+   "unknown": ["exact steps"],
+   "used_for": ["motor_hub"]
+  },
+  {
+   "id": "tray",
+   "name": "Raised bottom tray",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 322.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 64 to 386"},
+    "d": {"v": 206.0, "c": "photo", "src": "R_UNDER", "tol": 2, "how": "inner edges at y 79.3 and 270.0 and the same 7.4 run as at the ends"},
+    "h": {"v": 12.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 18.1 to 30.1"}
+   },
+   "dims": {
+    "flat_w": {"v": 307.2, "c": "drw", "src": "M3R", "tol": 0.15},
+    "flat_d": {"v": 190.7, "c": "photo", "src": "R_UNDER", "tol": 1.2, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"},
+    "corner_r": {"v": 14.0, "c": "photo", "src": "R_UNDER", "tol": 3, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"},
+    "centre_cap_dia": {"v": 14.5, "c": "photo", "src": "R_UNDER", "tol": 1.5, "how": "round cap in the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[8.2, 0], [7.4, 0.6], [0.6, 11.4], [0, 12.2]], "w": 322, "d": 206, "r": 14}, {"cyl": [14.5, 0.4], "at": [0, 1.4, -0.35]}],
+    "c": "drw",
+    "src": "M3R+R_UNDER",
+    "tol": 0.8
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#1b1b1c",
+   "finish": "fine grain, matt",
+   "detail": [
+    "A flat field with sloping sides that stands 12 mm below the bottom of the case, between the feet.",
+    "A flat round cap in the middle, two labels at the rear left (seen from above)."
+   ],
+   "references": [
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "whole underside",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height, slopes at both ends", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with sloping sides."],
+   "used_for": ["tray"]
+  },
+  {
+   "id": "sill",
+   "name": "Sill under the socket panel",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 210.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 120 to 330"},
+    "d": {"v": 27.0, "c": "photo", "src": "R_UNDER", "tol": 1, "how": "from y 50.2 to the slope of the tray"},
+    "h": {"v": 10.2, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 19.9 to 30.1"}
+   },
+   "dims": {
+    "middle_set_back": {"v": 2.7, "c": "photo", "src": "R_UNDER", "tol": 0.7, "how": "the middle part ends 2.7 further in"},
+    "groove_z": {"v": 23.4, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[-105, -13.5], [-97, -13.5], [-97, -10.8], [97, -10.8], [97, -13.5], [105, -13.5], [105, 13.5], [-105, 13.5]], "h": 10.2},
+     {"box": [195.0, 2, 8], "at": [0, -11.0, 4.5], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R+R_UNDER",
+    "tol": 0.6
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#1a1a1b",
+   "finish": "fine grain, matt",
+   "references": [
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "flat bar in front of the sockets",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "two ends and the bar between them", "pdf_page": 3},
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "edge below the labels",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Bar with two short tongues at its ends."],
+   "used_for": ["rear.sill"]
+  },
+  {
+   "id": "foot_socket",
+   "name": "Round socket over a foot",
+   "kind": "chassis",
+   "count": 4,
+   "size": {
+    "dia": {"v": 55.4, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 9.1 to 64.5"},
+    "h": {"v": 7.4, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 26.1 to 33.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [27.5, 0], [27.7, 7.4], [0, 7.4]]}, {"cyl": [46.0, 2.5], "at": [0, 0, -0.5], "cut": true}],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#1b1b1c",
+   "finish": "fine grain, matt",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "shape over each foot", "pdf_page": 3},
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "collar that runs into the round edge",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "bright edge round each foot",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Short cylinder that runs into the round lower edge of the case."],
+   "unknown": ["depth of the hollow above the foot"],
+   "used_for": ["foot_rl.socket", "foot_rr.socket", "foot_fl.socket", "foot_fr.socket"]
+  },
+  {
+   "id": "foot_neck",
+   "name": "Foot, neck",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 36.2, "c": "drw", "src": "M3R", "tol": 0.15, "how": "at the foot"},
+    "h": {"v": 6.6, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 21.1 up into the socket"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [18.1, 0], [15.2, 1.5], [12.3, 3.5], [11.0, 5.0], [11.0, 6.6], [0, 6.6]], "c": "drw", "src": "M3R", "tol": 0.3},
+   "look": {"type": "foot"},
+   "material": "metal",
+   "colour": "#8b8b8d",
+   "finish": "bright",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3},
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "bright metal in the gap",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "the same",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "unknown": ["thread and travel"],
+   "used_for": ["foot_rl.neck", "foot_rr.neck", "foot_fl.neck", "foot_fr.neck"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 55.0, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 20.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 1.1 to 21.1"}},
+   "dims": {
+    "top_dia": {"v": 47.6, "c": "drw", "src": "M3R", "tol": 0.15},
+    "bevel_h": {"v": 3.7, "c": "drw", "src": "M3R", "tol": 0.15},
+    "edge_dia": {"v": 53.2, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [26.6, 0], [27.1, 0.5], [27.5, 16.3], [23.8, 20.0], [0, 20.0]], "c": "drw", "src": "M3R", "tol": 0.2},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#1d1d1e",
+   "finish": "satin black",
+   "detail": ["The upper edge is bevelled 45 degrees."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3},
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "both right feet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "both front feet",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "foot_pad",
+   "name": "Foot pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 50.0, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 1.1, "c": "drw", "src": "M3R", "tol": 0.15}},
+   "dims": {
+    "hole_dia": {"v": 10.5, "c": "photo", "src": "R_UNDER", "tol": 1, "how": "round hole in the middle, screw inside"},
+    "groove": {"v": 0.8, "c": "photo", "src": "R_UNDER", "tol": 0.4, "how": "dark ring round the pad"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[5.25, 0], [25.0, 0], [25.0, 1.1], [5.25, 1.1], [5.25, 0]]}, {"cyl": [10.5, 0.3], "at": [0, 0, 0.8], "colour": "#050505"}],
+    "c": "drw",
+    "src": "M3R+R_UNDER",
+    "tol": 0.3
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#3a3a3b",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "four pads with a hole",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "thickness", "pdf_page": 3}
+   ],
+   "build": ["Flat ring."],
+   "used_for": ["foot_rl.pad", "foot_rr.pad", "foot_fl.pad", "foot_fr.pad"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 72.4, "c": "photo", "src": "R_UNDER", "tol": 0.8, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"},
+    "d": {"v": 41.5, "c": "photo", "src": "R_UNDER", "tol": 0.8, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "foil"}
+   },
+   "dims": {
+    "second_label_w": {"v": 66.2, "c": "photo", "src": "R_UNDER", "tol": 0.8, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"},
+    "second_label_d": {"v": 13.8, "c": "photo", "src": "R_UNDER", "tol": 0.8, "how": "underside photo, camera solved on feet, hinge mounts and front edge (1.7 px)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[-36.2, -20.75], [36.2, -20.75], [36.2, 20.75], [-36.2, 20.75]], "h": 0.1, "colour": "#c9cac9"},
+     {"xy": [[-34.0, -36.8], [32.2, -36.8], [32.2, -23.0], [-34.0, -23.0]], "h": 0.1, "colour": "#0b0b0b"}
+    ],
+    "c": "photo",
+    "src": "R_UNDER",
+    "tol": 0.8
+   },
+   "look": {"type": "plate"},
+   "material": "foil",
+   "colour": "#c9cac9",
+   "finish": "silver print",
+   "detail": [
+    "Silver label: address, model, AC IN 100-240 V 50/60 Hz 2 W, serial number, approval signs, maker logo (leave blank).",
+    "Next to it, on the side of the player, a black label with a French safety line in white. The piece hangs under the tray: in its own outline y runs to the rear."
+   ],
+   "references": [
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "both labels",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Two thin foils on the tray."],
+   "used_for": ["rating_label"]
+  },
+  {
+   "id": "hinge_mount",
+   "name": "Dust cover mount",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 56.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "at the top; 54.2 near the bottom"},
+    "hgt": {"v": 38.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 44.1 to 82.1"},
+    "protrude": {"v": 3.3, "c": "drw", "src": "M3", "tol": 0.15, "how": "stands 1.5 behind the top plate; the wall leans in below it"}
+   },
+   "dims": {
+    "field_w": {"v": 47.6, "c": "drw", "src": "M3R", "tol": 0.15},
+    "field_z0": {"v": 47.3, "c": "drw", "src": "M3R", "tol": 0.15},
+    "hole_dia": {"v": 3.45, "c": "drw", "src": "M3R", "tol": 0.15},
+    "hole_pitch_x": {"v": 33.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "hole_pitch_z": {"v": 12.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "field_sunk": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.15, "how": "the field lies 0.5 to 0.9 inside"},
+    "slots": {"v": 8.0, "c": "photo", "src": "R_UNDER", "tol": 0, "how": "four slots at each side of the lower edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall; the point is x and z 63.1",
+    "solids": [
+     {"xy": [[-28.0, -19.0], [28.0, -19.0], [27.1, 17.1], [26.3, 18.6], [25.1, 19.0], [-25.1, 19.0], [-26.3, 18.6], [-27.1, 17.1]], "h": 2.3},
+     {
+      "xy": [
+       [-28.0, -19.0], [-23.8, -19.0], [-23.8, 15.8], [23.8, 15.8], [23.8, -19.0], [28.0, -19.0], [27.1, 17.1], [26.3, 18.6], [25.1, 19.0], [-25.1, 19.0], [-26.3, 18.6],
+       [-27.1, 17.1]
+      ],
+      "h": 1.0,
+      "at": [0, 0, 2.3]
+     },
+     {
+      "xy": [[-22.8, -7.5], [-20.3, -7.5], [-20.3, -1.6], [-11.5, -1.6], [-11.5, 2.8], [-20.3, 2.8], [-20.3, 10.3], [-11.5, 10.3], [-11.5, 15.8], [-22.8, 15.8]],
+      "h": 0.35,
+      "at": [0, 0, 2.3],
+      "colour": "#262627"
+     },
+     {
+      "xy": [[22.8, -7.5], [20.3, -7.5], [20.3, -1.6], [11.5, -1.6], [11.5, 2.8], [20.3, 2.8], [20.3, 10.3], [11.5, 10.3], [11.5, 15.8], [22.8, 15.8]],
+      "h": 0.35,
+      "at": [0, 0, 2.3],
+      "colour": "#262627"
+     },
+     {"cyl": [3.45, 4], "at": [-16.5, -5.6, 0.4], "cut": true},
+     {"cyl": [3.45, 4], "at": [-16.5, 6.8, 0.4], "cut": true},
+     {"cyl": [3.45, 4], "at": [16.5, -5.6, 0.4], "cut": true},
+     {"cyl": [3.45, 4], "at": [16.5, 6.8, 0.4], "cut": true},
+     {"xy": [[-16.7, 17.0], [-15.3, 17.0], [-15.3, 20], [-16.7, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[-20.1, 17.0], [-18.7, 17.0], [-18.7, 20], [-20.1, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[-23.4, 17.0], [-22.0, 17.0], [-22.0, 20], [-23.4, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[-26.7, 17.0], [-25.3, 17.0], [-25.3, 20], [-26.7, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[15.3, 17.0], [16.7, 17.0], [16.7, 20], [15.3, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[18.7, 17.0], [20.1, 17.0], [20.1, 20], [18.7, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[22.0, 17.0], [23.4, 17.0], [23.4, 20], [22.0, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true},
+     {"xy": [[25.3, 17.0], [26.7, 17.0], [26.7, 20], [25.3, 20]], "h": 2.2, "at": [0, 0, 0.6], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R+M3+R_UNDER",
+    "tol": 0.4
+   },
+   "look": {"type": "hinge"},
+   "material": "moulded resin (est)",
+   "colour": "#1b1b1c",
+   "finish": "as the case",
+   "detail": [
+    "A raised frame, open at the top, round a sunk field with four holes; the hinges of the optional dust cover are screwed here.",
+    "Raised bars left and right between the holes.",
+    "Four short slots at each side of the lower edge."
+   ],
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "both mounts",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "every line", "pdf_page": 3},
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "how far they stand out", "pdf_page": 3},
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "slots of the lower edge",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Plate with a raised frame, bars and four holes."],
+   "unknown": ["depth of the holes"],
+   "used_for": ["hinge_l", "hinge_r"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Socket panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 194.8, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 127.6 to 322.4 at the bottom"},
+    "d": {"v": 44.2, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 22.9 to 67.1"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "usual sheet"}
+   },
+   "dims": {
+    "top_w": {"v": 186.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "sunk": {"v": 52.5, "c": "photo", "src": "R_UNDER", "tol": 1.5, "how": "behind the rear edge of the top plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[-97.4, 22.1], [-93.4, -20.1], [-91.2, -22.1], [91.2, -22.1], [93.4, -20.1], [97.4, 22.1]], "h": 1.6}],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet or resin (est)",
+   "colour": "#19191a",
+   "finish": "satin black, printing light grey",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline and everything on it", "pdf_page": 3},
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "real panel close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "maker photo",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Flat panel at the back of the recess."],
+   "used_for": ["rear.panel"]
+  },
+  {
+   "id": "rca_out",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.7, "c": "drw", "src": "M3R", "tol": 0.15, "how": "gilt collar"},
+    "protrude": {"v": 9.8, "c": "photo", "src": "R_UNDER", "tol": 1.5, "how": "end at y 42.7"}
+   },
+   "dims": {
+    "seat_dia": {"v": 14.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "ring_dia": {"v": 8.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "insulator_dia": {"v": 7.2, "c": "drw", "src": "M3R", "tol": 0.15},
+    "hole_dia": {"v": 3.4, "c": "photo", "src": "R_REAR", "tol": 0.4, "how": "hole for the pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.4, 1.0], "bevel": 0.3, "colour": "#0e0e0e"},
+     {"rz": [[4.2, 0], [6.35, 0], [6.35, 1.6], [4.2, 1.6], [4.2, 0]], "colour": "#caa04a", "metal": true},
+     {"rz": [[3.65, 1], [4.2, 1], [4.2, 9.4], [4.0, 9.8], [3.65, 9.8], [3.65, 1]], "colour": "#d3ac58", "metal": true},
+     {"rz": [[1.7, 1], [3.65, 1], [3.65, 9.2], [1.7, 9.2], [1.7, 1]], "colour": "#e8e6e0"}
+    ],
+    "c": "drw",
+    "src": "M3R+R_UNDER",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "gilt metal, coloured insulator",
+   "colour": "#caa04a",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "both sockets close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles", "pdf_page": 3},
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "length",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Use the shared RCA socket; right red, left white."],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.phono_l"]
+  },
+  {
+   "id": "rca_out_red",
+   "name": "RCA socket, red",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.7, "c": "drw", "src": "M3R", "tol": 0.15, "how": "gilt collar"},
+    "protrude": {"v": 9.8, "c": "photo", "src": "R_UNDER", "tol": 1.5, "how": "end at y 42.7"}
+   },
+   "dims": {
+    "seat_dia": {"v": 14.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "ring_dia": {"v": 8.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "insulator_dia": {"v": 7.2, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.4, 1.0], "bevel": 0.3, "colour": "#0e0e0e"},
+     {"rz": [[4.2, 0], [6.35, 0], [6.35, 1.6], [4.2, 1.6], [4.2, 0]], "colour": "#caa04a", "metal": true},
+     {"rz": [[3.65, 1], [4.2, 1], [4.2, 9.4], [4.0, 9.8], [3.65, 9.8], [3.65, 1]], "colour": "#d3ac58", "metal": true},
+     {"rz": [[1.7, 1], [3.65, 1], [3.65, 9.2], [1.7, 9.2], [1.7, 1]], "colour": "#b01f28"}
+    ],
+    "c": "drw",
+    "src": "M3R+R_UNDER",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "gilt metal, red insulator",
+   "colour": "#caa04a",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "red one left as you look at it",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles", "pdf_page": 3}
+   ],
+   "build": ["The same with a red insulator."],
+   "standard_part": "rca-jack",
+   "used_for": ["rear.phono_r"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Screw of the socket panel",
+   "kind": "screw",
+   "count": 3,
+   "size": {"dia": {"v": 6.2, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 2.9, "c": "drw", "src": "M3R", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.1, 0], [2.9, 1.0], [1.8, 1.8], [0, 1.9]]},
+     {"box": [2.9, 0.75, 2], "at": [0, 0, 1.1], "cut": true},
+     {"box": [0.75, 2.9, 2], "at": [0, 0, 1.1], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141414",
+   "finish": "black",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "three heads", "pdf_page": 3},
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "cross recess",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread length"],
+   "used_for": ["rear.panel_screw_1", "rear.panel_screw_2", "rear.panel_screw_3"]
+  },
+  {
+   "id": "gnd_post",
+   "name": "GND terminal",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.9, "c": "drw", "src": "M3R", "tol": 0.15, "how": "gilt thumb nut"},
+    "protrude": {"v": 14.0, "c": "photo", "src": "R_UNDER", "tol": 1.5, "how": "end at y 38.3"}
+   },
+   "dims": {
+    "slot_w": {"v": 2.2, "c": "drw", "src": "M3R", "tol": 0.15, "how": "slot across the end"},
+    "nut_h": {"v": 7.5, "c": "photo", "src": "R_REAR", "tol": 1.5, "how": "knurled part"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [4.0, 8], "colour": "#b98f45", "metal": true},
+     {"cyl": [9.0, 1.0], "colour": "#c79f58", "metal": true},
+     {
+      "xy": [
+       [4.6, 0.0], [4.935, 0.388], [4.543, 0.72], [4.813, 1.156], [4.375, 1.421], [4.573, 1.894], [4.099, 2.088], [4.221, 2.586], [3.721, 2.704], [3.764, 3.215],
+       [3.253, 3.253], [3.215, 3.764], [2.704, 3.721], [2.586, 4.221], [2.088, 4.099], [1.894, 4.573], [1.421, 4.375], [1.156, 4.813], [0.72, 4.543], [0.388, 4.935],
+       [0.0, 4.6], [-0.388, 4.935], [-0.72, 4.543], [-1.156, 4.813], [-1.421, 4.375], [-1.894, 4.573], [-2.088, 4.099], [-2.586, 4.221], [-2.704, 3.721], [-3.215, 3.764],
+       [-3.253, 3.253], [-3.764, 3.215], [-3.721, 2.704], [-4.221, 2.586], [-4.099, 2.088], [-4.573, 1.894], [-4.375, 1.421], [-4.813, 1.156], [-4.543, 0.72],
+       [-4.935, 0.388], [-4.6, 0.0], [-4.935, -0.388], [-4.543, -0.72], [-4.813, -1.156], [-4.375, -1.421], [-4.573, -1.894], [-4.099, -2.088], [-4.221, -2.586],
+       [-3.721, -2.704], [-3.764, -3.215], [-3.253, -3.253], [-3.215, -3.764], [-2.704, -3.721], [-2.586, -4.221], [-2.088, -4.099], [-1.894, -4.573], [-1.421, -4.375],
+       [-1.156, -4.813], [-0.72, -4.543], [-0.388, -4.935], [-0.0, -4.6], [0.388, -4.935], [0.72, -4.543], [1.156, -4.813], [1.421, -4.375], [1.894, -4.573], [2.088, -4.099],
+       [2.586, -4.221], [2.704, -3.721], [3.215, -3.764], [3.253, -3.253], [3.764, -3.215], [3.721, -2.704], [4.221, -2.586], [4.099, -2.088], [4.573, -1.894],
+       [4.375, -1.421], [4.813, -1.156], [4.543, -0.72], [4.935, -0.388]
+      ],
+      "h": 7.0,
+      "at": [0, 0, 6.3],
+      "colour": "#d2a65c",
+      "metal": true
+     },
+     {"rz": [[0, 13.2], [4.7, 13.2], [4.3, 14.0], [0, 14.0]], "colour": "#d9b272", "metal": true},
+     {"box": [2.2, 12, 1.2], "at": [0, 0, 12.9], "turn": 30, "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3R+R_UNDER+R_REAR",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "ground_post"},
+   "material": "gilt metal",
+   "colour": "#d2a65c",
+   "finish": "polished, knurled edge, one slot",
+   "references": [
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "knurled nut with a slot",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circle and slot", "pdf_page": 3},
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "length",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Threaded post with a knurled nut."],
+   "used_for": ["rear.gnd"]
+  },
+  {
+   "id": "ac_inlet",
+   "name": "Power inlet, IEC C14",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 50.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "with both ears"},
+    "hgt": {"v": 22.3, "c": "drw", "src": "M3R", "tol": 0.15},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "collar over the flange, seen in R_REAR and R_UNDER"}
+   },
+   "dims": {
+    "body_w": {"v": 30.6, "c": "drw", "src": "M3R", "tol": 0.15},
+    "body_h": {"v": 22.3, "c": "drw", "src": "M3R", "tol": 0.15},
+    "opening_w": {"v": 24.2, "c": "drw", "src": "M3R", "tol": 0.15},
+    "opening_h": {"v": 16.1, "c": "drw", "src": "M3R", "tol": 0.15},
+    "pin_w": {"v": 2.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "pin_h": {"v": 4.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "pin_pitch": {"v": 14.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "screw_pitch": {"v": 40.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "pin_length": {"v": 16.0, "c": "est", "src": null, "tol": 2, "how": "standard inlet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-25.0, 0], [-24.6, -2.0], [-23.9, -3.2], [-22.6, -4.3], [-14.9, -9.9], [-13.8, -10.9], [-10.3, -11.1], [10.3, -11.1], [13.8, -10.9], [14.9, -9.9], [22.6, -4.3],
+       [23.9, -3.2], [24.6, -2.0], [25.0, 0], [24.6, 2.0], [23.9, 3.2], [22.6, 4.3], [14.9, 9.9], [13.8, 10.9], [10.3, 11.1], [-10.3, 11.1], [-13.8, 10.9], [-14.9, 9.9],
+       [-22.6, 4.3], [-23.9, 3.2], [-24.6, 2.0]
+      ],
+      "h": 2.0
+     },
+     {"box": [30.6, 22.3, 3.0], "r": 5.0, "bevel": 0.4},
+     {"xy": [[-12.1, -5.0], [-9.1, -8.1], [9.1, -8.1], [12.1, -5.0], [12.1, 3.1], [7.1, 8.0], [-7.1, 8.0], [-12.1, 3.1]], "h": 16, "at": [0, 0, -12.5], "cut": true},
+     {
+      "xy": [[-12.1, -5.0], [-9.1, -8.1], [9.1, -8.1], [12.1, -5.0], [12.1, 3.1], [7.1, 8.0], [-7.1, 8.0], [-12.1, 3.1]],
+      "h": 0.5,
+      "at": [0, 0, -12.8],
+      "colour": "#0a0a0a"
+     },
+     {"box": [2.0, 4.0, 14.0], "bevel": 0.5, "at": [-7.0, -2.0, -12.5], "colour": "#d4d4d6", "metal": true},
+     {"box": [2.0, 4.0, 14.0], "bevel": 0.5, "at": [7.0, -2.0, -12.5], "colour": "#d4d4d6", "metal": true},
+     {"box": [2.0, 4.0, 14.0], "bevel": 0.5, "at": [0, 2.4, -12.5], "colour": "#d4d4d6", "metal": true},
+     {"rz": [[0, 1.6], [2.9, 1.6], [2.7, 2.5], [1.8, 3.0], [0, 3.1]], "at": [-20.0, 0, 0], "colour": "#161616"},
+     {"rz": [[0, 1.6], [2.9, 1.6], [2.7, 2.5], [1.8, 3.0], [0, 3.1]], "at": [20.0, 0, 0], "colour": "#161616"}
+    ],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "iec_c14"},
+   "material": "black plastic, metal pins",
+   "colour": "#121213",
+   "finish": "satin",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "every line of it", "pdf_page": 3},
+    {
+     "source": "R_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/10_Reloop-RP-5000-MK4.png",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Use the shared IEC C14 inlet with a two-eared flange and two cross-head screws."],
+   "standard_part": "iec-c14-inlet",
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "recess_screw",
+   "name": "Screw in the ceiling of the recess",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.0, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "usual pan head"}},
+   "dims": {"seat_dia": {"v": 9.5, "c": "photo", "src": "R_UNDER", "tol": 1, "how": "dark ring round it"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2b",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "R_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/09_Reloop-RP-5000-MK4.png",
+     "shows": "two screws",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "edge of both heads", "pdf_page": 3}
+   ],
+   "build": ["Pan head, points down."],
+   "unknown": ["thread length"],
+   "used_for": ["rear.recess_screw_1", "rear.recess_screw_2"]
+  },
+  {
+   "id": "platter",
+   "name": "Platter",
+   "kind": "platter",
+   "count": 1,
+   "size": {
+    "dia": {"v": 332.0, "c": "pub", "src": "M5"},
+    "h": {"v": 12.5, "c": "drw", "src": "M3R", "tol": 0.7, "how": "top at 99.5; the lower edge goes about 0.7 into its well"}
+   },
+   "dims": {
+    "lip_top_z": {"v": 89.6, "c": "drw", "src": "M3R", "tol": 0.15},
+    "lip_edge_z": {"v": 88.8, "c": "drw", "src": "M3R", "tol": 0.15},
+    "cone_angle_deg": {"v": 30.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "cone_top_dia": {"v": 300.65, "c": "drw", "src": "M3R", "tol": 0.15},
+    "top_dia": {"v": 295.9, "c": "drw", "src": "M3R", "tol": 0.15},
+    "dot_rows": 4,
+    "dot_rise": {"v": 0.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "dot_small_dia_base": {"v": 2.56, "c": "drw", "src": "M3", "tol": 0.15},
+    "dot_small_dia_top": {"v": 2.1, "c": "drw", "src": "M3", "tol": 0.15},
+    "dot_big_dia_base": {"v": 3.36, "c": "drw", "src": "M3", "tol": 0.15},
+    "dot_big_dia_top": {"v": 2.9, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "87.0 above the desk",
+    "solids": [
+     {"rz": [[0, 0], [166.0, 0], [166.0, 1.8], [164.53, 2.6], [163.73, 2.6], [150.32, 10.4], [150.32, 10.8], [147.95, 12.5], [0, 12.5]]},
+     {"rz": [[148.0, -1], [160.5, -1], [160.5, 1.2], [147.0, 9.0], [97.5, 9.0], [97.5, -1], [148.0, -1]], "cut": true},
+     {"cyl": [190.0, 10], "at": [0, 0, -1], "cut": true},
+     {"rz": [[8.2, 1.5], [12.0, 1.5], [14.0, 9.2], [8.2, 9.2], [8.2, 1.5]]},
+     {"cyl": [26, 20], "at": [35, -54, -1], "cut": true},
+     {"cyl": [26, 20], "at": [-35, 54, -1], "cut": true},
+     {"box": [27, 36, 20], "at": [-86, -61, -1], "turn": 35, "cut": true},
+     {"box": [27, 36, 20], "at": [86, 61, -1], "turn": 35, "cut": true},
+     {"rz": [[150.4, 10.15], [163.6, 2.43], [163.6, 2.68], [150.4, 10.4]], "colour": "#0e0e0f"}
+    ],
+    "dots": [
+     {"r": 152.14, "z": 9.291, "count": 180, "first_deg": 0.0, "dia": 2.56, "top_dia": 2.1, "rise": 0.4, "lean_deg": 30},
+     {"r": 155.49, "z": 7.357, "count": 133, "first_deg": 1.37, "dia": 3.36, "top_dia": 2.9, "rise": 0.4, "lean_deg": 30},
+     {"r": 158.83, "z": 5.429, "count": 216, "first_deg": 0.0, "dia": 2.56, "top_dia": 2.1, "rise": 0.4, "lean_deg": 30},
+     {"r": 162.17, "z": 3.501, "count": 160, "first_deg": 0.0, "dia": 3.36, "top_dia": 2.9, "rise": 0.4, "lean_deg": 30}
+    ],
+    "c": "drw",
+    "src": "M3R+M3",
+    "tol": 0.2
+   },
+   "look": {"type": "turntable_platter", "dot_color": "#dcdcde"},
+   "material": "die-cast aluminium",
+   "colour": "#bfbfc1",
+   "finish": "bright turned lip and shoulder; the 30 degree cone between them is satin black with raised bright dots",
+   "detail": [
+    "Four rows of dots. Counted from the spindle: 180 small, 133 big, 216 small, 160 big. The drawing in the manual shows 180 in the third row too, but every photo shows about 216: the photo is followed.",
+    "Each dot is a low round stud, 0.4 mm high.",
+    "first_deg counts from the rear edge, clockwise seen from above.",
+    "Below: a deep ring 194 mm wide round the hub with ten ribs, two round holes 26 mm and two square windows 27 x 36 mm to lift it off (from one photo, +-4 mm); the mats cover them."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "rpm": [33.333, 45, 78]},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "every dot from above", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline and raised dots", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "dots, lip and shoulder close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_PLAT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/17_Reloop-RP-5000-MK4.png",
+     "shows": "from below with ribs, holes and windows",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_LIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/15_Reloop-RP-5000-MK4.png",
+     "shows": "dots close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Paint the cone black (from cone_top_dia out to 327.2 mm).", "Add the 689 studs from dots.", "Two round holes and two windows."],
+   "unknown": ["exact depth of the ribs below"],
+   "used_for": ["deck.platter"]
+  },
+  {
+   "id": "slip_sheet",
+   "name": "Slip sheet",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 290.0, "c": "est", "src": null, "tol": 5, "how": "under the mat: short lines at 144.8 from the middle in the rear view"},
+    "h": {"v": 0.7, "c": "drw", "src": "M3R", "tol": 0.15, "how": "the gap between platter and mat, 99.5 to 100.2"}
+   },
+   "dims": {"hole_dia": {"v": 7.5, "c": "est", "src": null, "tol": 0.5, "how": "as the mat"}},
+   "look": {"type": "platter"},
+   "material": "plastic or paper sheet",
+   "colour": "#232324",
+   "finish": "smooth",
+   "references": [
+    {"source": "M5", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "named in the list of parts", "pdf_page": 5},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "gap under the mat", "pdf_page": 3}
+   ],
+   "build": ["Thin flat disc."],
+   "unknown": ["true thickness and colour"],
+   "used_for": ["deck.slip_sheet"]
+  },
+  {
+   "id": "slip_mat",
+   "name": "Slip mat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 295.0, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 2.5, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 100.2 to 102.7"}},
+   "dims": {
+    "ring_dia_outer": {"v": 275.8, "c": "drw", "src": "M3", "tol": 0.15, "how": "grey printed ring"},
+    "ring_dia_inner": {"v": 271.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "hole_dia": {"v": 7.3, "c": "drw", "src": "M3", "tol": 0.4}
+   },
+   "look": {"type": "platter"},
+   "material": "felt",
+   "colour": "#171718",
+   "finish": "woven felt, black, thick",
+   "references": [
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "thick felt with its ring",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "thickness", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "mat with its ring",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Flat disc.", "One printed ring; the maker logo stays blank."],
+   "used_for": ["deck.slip_mat"]
+  },
+  {
+   "id": "spindle",
+   "name": "Centre spindle",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 7.15, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 11.6, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 102.7 to 114.3"}},
+   "profile": {
+    "kind": "revolve",
+    "base": "top of the slip mat",
+    "rz": [[0, 0], [3.576, 0], [3.576, 7.1], [1.3, 10.9], [0.8, 11.35], [0, 11.6]],
+    "c": "drw",
+    "src": "M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "spindle"},
+   "material": "steel",
+   "colour": "#c8c8ca",
+   "finish": "polished",
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3},
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circle", "pdf_page": 3},
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "cone and side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.spindle"]
+  },
+  {
+   "id": "power_ring",
+   "name": "Ring round the POWER knob",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 32.3, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "dark groove"}},
+   "dims": {"opening_dia": {"v": 32.3, "c": "drw", "src": "M3", "tol": 0.15}, "inner_dia": {"v": 30.9, "c": "drw", "src": "M3", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "base": "1.6 below the top face",
+    "solids": [{"cyl": [32.3, 0.4]}, {"rz": [[15.45, 0], [16.15, 0], [16.15, 1.2], [15.45, 1.2], [15.45, 0]]}],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#0a0a0a",
+   "finish": "black groove",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "two circles", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "dark line round the foot of the knob",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Shallow ring groove."],
+   "unknown": ["depth"],
+   "used_for": ["deck.power.ring"]
+  },
+  {
+   "id": "power_sleeve",
+   "name": "POWER knob, metal sleeve",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 30.3, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 21.6, "c": "drw", "src": "M3R", "tol": 0.15, "how": "top at 109.3"}},
+   "dims": {
+    "top_dia": {"v": 29.0, "c": "drw", "src": "M3R", "tol": 0.15},
+    "wall_top_dia": {"v": 29.9, "c": "drw", "src": "M3R", "tol": 0.15},
+    "inner_dia": {"v": 27.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "notch_z": {"v": 105.3, "c": "drw", "src": "M3R", "tol": 0.15},
+    "notch_x": {"v": 16.0, "c": "drw", "src": "M3R", "tol": 0.4},
+    "window_top_z": {"v": 103.1, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[13.75, 0], [15.15, 0], [14.95, 21.1], [14.45, 21.6], [13.85, 21.6], [13.75, 21.3], [13.75, 0]]},
+     {"box": [8, 40, 10], "at": [-14.4, 0, 17.6], "cut": true},
+     {
+      "xy": [
+       [11.57, -13.789], [12.728, -12.728], [13.789, -11.57], [14.745, -10.324], [15.588, -9.0], [16.314, -7.607], [16.914, -6.156], [17.387, -4.659], [17.727, -3.126],
+       [17.932, -1.569], [18.0, 0.0], [17.932, 1.569], [17.727, 3.126], [17.387, 4.659], [16.914, 6.156], [10.337, 3.762], [10.625, 2.847], [10.833, 1.91], [10.958, 0.959],
+       [11.0, 0.0], [10.958, -0.959], [10.833, -1.91], [10.625, -2.847], [10.337, -3.762], [9.969, -4.649], [9.526, -5.5], [9.011, -6.309], [8.426, -7.071], [7.778, -7.778],
+       [7.071, -8.426]
+      ],
+      "h": 16.4,
+      "at": [0, 0, -1],
+      "cut": true
+     }
+    ],
+    "c": "drw",
+    "src": "M3R+M3",
+    "tol": 0.3
+   },
+   "look": {"type": "power_switch_knob", "style": "metal"},
+   "material": "metal or metallised plastic",
+   "colour": "#b4b4b6",
+   "finish": "satin silver, bright edge",
+   "detail": [
+    "The far left of the sleeve is cut down 4 mm so that the ribbed edge of the black cap can be gripped.",
+    "The side toward the platter is cut out below 103.1: behind it lies the red strobe lamp."
+   ],
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline and cut", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "silver sleeve close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "cut-out toward the platter",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_Reloop-RP-5000-MK4.png",
+     "shows": "notch on the left",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile, cut the notch on the left.", "Cut the lamp opening out of the right side."],
+   "used_for": ["deck.power"]
+  },
+  {
+   "id": "power_cap",
+   "name": "POWER knob, cap",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 27.3, "c": "drw", "src": "M3", "tol": 0.15, "how": "over the ribs"}, "h": {"v": 21.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "top at 108.7"}},
+   "dims": {"face_dia": {"v": 25.0, "c": "drw", "src": "M3", "tol": 0.15}, "ribs": {"v": 90.0, "c": "drw", "src": "M3", "tol": 0, "how": "counted in the drawing"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [25.0, 20.8]},
+     {
+      "xy": [
+       [0.267, -12.747], [0.762, -13.629], [1.156, -12.698], [1.711, -13.542], [2.038, -12.586], [2.651, -13.39], [2.911, -12.413], [3.579, -13.172], [3.77, -12.18],
+       [4.489, -12.891], [4.611, -11.887], [5.377, -12.546], [5.429, -11.537], [6.239, -12.141], [6.22, -11.13], [7.071, -11.676], [6.981, -10.669], [7.868, -11.154],
+       [7.709, -10.156], [8.627, -10.578], [8.398, -9.593], [9.344, -9.95], [9.047, -8.984], [10.015, -9.274], [9.652, -8.331], [10.638, -8.553], [10.209, -7.638],
+       [11.209, -7.79], [10.717, -6.907], [11.725, -6.989], [11.173, -6.142], [12.184, -6.154], [11.574, -5.348], [12.583, -5.29], [11.919, -4.528], [12.922, -4.399],
+       [12.206, -3.685], [13.197, -3.487], [12.433, -2.825], [13.408, -2.558], [12.6, -1.951], [13.554, -1.616], [12.705, -1.067], [13.634, -0.667], [12.749, -0.178],
+       [13.647, 0.286], [12.73, 0.712], [13.594, 1.237], [12.649, 1.598], [13.474, 2.182], [12.507, 2.476], [13.289, 3.117], [12.304, 3.343], [13.04, 4.036], [12.041, 4.193],
+       [12.726, 4.936], [11.719, 5.023], [12.351, 5.812], [11.34, 5.828], [11.915, 6.659], [10.906, 6.605], [11.422, 7.474], [10.419, 7.35], [10.873, 8.253], [9.881, 8.058],
+       [10.27, 8.991], [9.294, 8.728], [9.618, 9.686], [8.663, 9.355], [8.919, 10.333], [7.989, 9.937], [8.177, 10.93], [7.277, 10.47], [7.394, 11.474], [6.529, 10.952],
+       [6.576, 11.962], [5.749, 11.38], [5.726, 12.391], [4.941, 11.754], [4.847, 12.76], [4.109, 12.07], [3.945, 13.067], [3.257, 12.327], [3.024, 13.311], [2.389, 12.524],
+       [2.088, 13.489], [1.51, 12.66], [1.142, 13.602], [0.623, 12.735], [0.191, 13.649], [-0.267, 12.747], [-0.762, 13.629], [-1.156, 12.698], [-1.711, 13.542],
+       [-2.038, 12.586], [-2.651, 13.39], [-2.911, 12.413], [-3.579, 13.172], [-3.77, 12.18], [-4.489, 12.891], [-4.611, 11.887], [-5.377, 12.546], [-5.429, 11.537],
+       [-6.239, 12.141], [-6.22, 11.13], [-7.071, 11.676], [-6.981, 10.669], [-7.868, 11.154], [-7.709, 10.156], [-8.627, 10.578], [-8.398, 9.593], [-9.344, 9.95],
+       [-9.047, 8.984], [-10.015, 9.274], [-9.652, 8.331], [-10.638, 8.553], [-10.209, 7.638], [-11.209, 7.79], [-10.717, 6.907], [-11.725, 6.989], [-11.173, 6.142],
+       [-12.184, 6.154], [-11.574, 5.348], [-12.583, 5.29], [-11.919, 4.528], [-12.922, 4.399], [-12.206, 3.685], [-13.197, 3.487], [-12.433, 2.825], [-13.408, 2.558],
+       [-12.6, 1.951], [-13.554, 1.616], [-12.705, 1.067], [-13.634, 0.667], [-12.749, 0.178], [-13.647, -0.286], [-12.73, -0.712], [-13.594, -1.237], [-12.649, -1.598],
+       [-13.474, -2.182], [-12.507, -2.476], [-13.289, -3.117], [-12.304, -3.343], [-13.04, -4.036], [-12.041, -4.193], [-12.726, -4.936], [-11.719, -5.023],
+       [-12.351, -5.812], [-11.34, -5.828], [-11.915, -6.659], [-10.906, -6.605], [-11.422, -7.474], [-10.419, -7.35], [-10.873, -8.253], [-9.881, -8.058], [-10.27, -8.991],
+       [-9.294, -8.728], [-9.618, -9.686], [-8.663, -9.355], [-8.919, -10.333], [-7.989, -9.937], [-8.177, -10.93], [-7.277, -10.47], [-7.394, -11.474], [-6.529, -10.952],
+       [-6.576, -11.962], [-5.749, -11.38], [-5.726, -12.391], [-4.941, -11.754], [-4.847, -12.76], [-4.109, -12.07], [-3.945, -13.067], [-3.257, -12.327], [-3.024, -13.311],
+       [-2.389, -12.524], [-2.088, -13.489], [-1.51, -12.66], [-1.142, -13.602], [-0.623, -12.735], [-0.191, -13.649]
+      ],
+      "h": 3.0,
+      "at": [0, 0, 17.6]
+     },
+     {"rz": [[0, 20.6], [12.5, 20.6], [12.3, 21.0], [0, 21.0]]}
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "power_switch_knob", "style": "fluted"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, 90 fine ribs round the edge, light printing",
+   "detail": [
+    "Its printing is given as it stands in the manual drawing: turned to ON, lamp lit. In the maker photos the cap is turned back by about 55 degrees (OFF), POWER then faces the player."
+   ],
+   "printed": ["OFF", "ON", "POWER", "arc with two arrow heads from OFF to ON"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 55.0, "c": "photo", "src": "TP", "tol": 10, "how": "OFF in the maker photo against ON in the manual drawing"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "printing and ribs", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "cap in the sleeve",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile, rib the edge.", "Printing lies on the cap: see the prints with level 21.0."],
+   "used_for": ["deck.power.cap"]
+  },
+  {
+   "id": "strobe_window",
+   "name": "Strobe lamp",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.0, "c": "drw", "src": "M3", "tol": 1.0},
+    "d": {"v": 17.0, "c": "drw", "src": "M3", "tol": 1, "how": "from y 269.0 to 285.6"},
+    "h": {"v": 15.4, "c": "drw", "src": "M3R", "tol": 0.15, "how": "upper edge of the opening at 103.1"}
+   },
+   "dims": {
+    "red_r": {"v": 12.7, "c": "est", "src": null, "tol": 1.0, "how": "set back about 1.5 mm behind the sleeve in R_FRONT"},
+    "front_edge_deg": {"v": 20.0, "c": "drw", "src": "M3", "tol": 4, "how": "edge of the light cone in the drawing"},
+    "rear_edge_deg": {"v": -50.0, "c": "drw", "src": "M3", "tol": 4, "how": "edge of the light cone in the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "solids": [
+     {
+      "xy": [
+       [8.498, -9.438], [9.245, -8.708], [9.929, -7.918], [10.546, -7.075], [11.092, -6.185], [11.563, -5.252], [11.956, -4.284], [12.267, -3.287], [12.496, -2.268],
+       [12.64, -1.233], [12.699, -0.19], [12.671, 0.854], [12.558, 1.893], [12.36, 2.919], [12.078, 3.925], [10.462, 3.399], [10.706, 2.528], [10.877, 1.639], [10.975, 0.74],
+       [10.999, -0.165], [10.948, -1.068], [10.823, -1.964], [10.625, -2.847], [10.355, -3.711], [10.015, -4.549], [9.607, -5.357], [9.135, -6.128], [8.6, -6.858],
+       [8.007, -7.542], [7.36, -8.175]
+      ],
+      "h": 13.0,
+      "at": [0, 0, 1.4],
+      "colour": "#ff2a3a",
+      "glow": 1.0
+     },
+     {
+      "xy": [
+       [8.742, -10.418], [9.617, -9.617], [10.418, -8.742], [11.14, -7.801], [11.778, -6.8], [12.326, -5.748], [12.78, -4.651], [13.137, -3.52], [13.393, -2.362],
+       [13.548, -1.185], [13.6, 0.0], [13.548, 1.185], [13.393, 2.362], [13.137, 3.52], [12.78, 4.651], [11.981, 4.361], [12.316, 3.3], [12.556, 2.214], [12.701, 1.111],
+       [12.75, 0.0], [12.701, -1.111], [12.556, -2.214], [12.316, -3.3], [11.981, -4.361], [11.555, -5.388], [11.042, -6.375], [10.444, -7.313], [9.767, -8.196],
+       [9.016, -9.016], [8.196, -9.767]
+      ],
+      "h": 15.3,
+      "colour": "#f2b8b0",
+      "alpha": 0.3
+     }
+    ],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 1
+   },
+   "look": {"type": "strobe_light"},
+   "material": "clear plastic over a red lamp",
+   "colour": "#e8281f",
+   "finish": "gloss",
+   "light": {"colour": "#ff2440", "where": "the red face behind a clear cover lights the dots beside it"},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "light cone from above", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "upper edge", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "red light on lip and dots",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "opening from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Red face behind a clear cover, set back in the opening of the sleeve.", "Red light on the dots next to it."],
+   "used_for": ["deck.strobe_light"]
+  },
+  {
+   "id": "start_frame",
+   "name": "Frame of the START/STOP button",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.6, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 32.6, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 3.0, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "its upper edge stands 1.5 above the top face, 1.3 to 1.6 in R_FRONT and R_LEFT"}
+   },
+   "dims": {
+    "opening_w": {"v": 43.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "opening_d": {"v": 33.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "key_hole_w": {"v": 39.7, "c": "drw", "src": "M3", "tol": 0.15},
+    "key_hole_d": {"v": 29.7, "c": "drw", "src": "M3", "tol": 0.15},
+    "above_face": {"v": 1.5, "c": "photo", "src": "R_RIGHT+R_LEFT+R_FRONT+R_UNDER", "tol": 0.3, "how": "three low photos of front and both ends solved together with the underside"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "1.5 below the top face",
+    "solids": [
+     {"inset": [[0, 0], [0, 2.6], [0.5, 3.0]], "w": 42.6, "d": 32.6, "r": 0.5},
+     {"box": [39.7, 29.7, 6], "at": [0, 0, 0.6], "cut": true},
+     {"box": [39.7, 4, 6], "at": [0, 16.8, 1.7], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3+R_FRONT+AB1",
+    "tol": 0.4
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss black, bevelled edge",
+   "detail": ["The two side bars stand higher and run past the front of the button; between them the front bar is a low ledge about level with the top face."],
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "frame", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "raised black frame",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_Reloop-RP-5000-MK4.png",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Raised frame round the button."],
+   "unknown": ["how deep it goes below the plate"],
+   "used_for": ["deck.start_frame"]
+  },
+  {
+   "id": "start_cap",
+   "name": "START/STOP button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 39.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 29.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 3.0, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "its top lies at 90.7 above the desk"}
+   },
+   "dims": {
+    "bevel": {"v": 0.75, "c": "drw", "src": "M3", "tol": 0.15},
+    "side_below_face": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "the side goes down into the frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face; the side goes on 0.8 below it",
+    "solids": [{"inset": [[0, -0.8], [0, 2.4], [0.75, 3.0]], "w": 39.3, "d": 29.3, "r": 0.4}],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "metal_top"},
+   "material": "painted plastic or metal cap",
+   "colour": "#c6c7c8",
+   "finish": "satin silver, fine sparkle, black lettering",
+   "printed": ["START/STOP"],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual push button"}},
+   "references": [
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "silver cap close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan and bevel", "pdf_page": 3},
+    {
+     "source": "R_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_Reloop-RP-5000-MK4.png",
+     "shows": "height from the left",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Rounded block with a narrow bevel.", "Black lettering 2.3 mm high."],
+   "used_for": ["deck.start_stop"]
+  },
+  {
+   "id": "key_frame",
+   "name": "Frame of two keys",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 48.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 9.1, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 2.7, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "its upper edge stands 1.2 above the top face"}
+   },
+   "dims": {
+    "opening_w": {"v": 48.7, "c": "drw", "src": "M3", "tol": 0.15},
+    "opening_d": {"v": 9.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "key_hole_w": {"v": 21.99, "c": "drw", "src": "M3", "tol": 0.15},
+    "key_hole_d": {"v": 6.49, "c": "drw", "src": "M3", "tol": 0.15},
+    "key_pitch": {"v": 23.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "above_face": {"v": 1.2, "c": "photo", "src": "R_RIGHT+R_LEFT+R_FRONT+R_UNDER", "tol": 0.4, "how": "three low photos of front and both ends solved together with the underside"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "1.5 below the top face",
+    "solids": [
+     {"inset": [[0, 0], [0, 2.3], [0.55, 2.7]], "w": 48.4, "d": 9.1, "r": 0.3},
+     {"box": [21.99, 6.49, 6], "at": [-11.9, 0, 0.5], "cut": true},
+     {"box": [21.99, 6.49, 6], "at": [11.9, 0, 0.5], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "gloss black, bevelled edge",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "frame and two openings", "pdf_page": 3},
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "left frame",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "right frame",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Raised bar with a bevelled edge and two key openings."],
+   "unknown": ["how deep it goes below the plate"],
+   "used_for": ["deck.key_frame", "deck.key_frame_right"]
+  },
+  {
+   "id": "speed_key",
+   "name": "Speed key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 6.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 2.0, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "its top lies at 89.7 above the desk"}
+   },
+   "dims": {
+    "bevel": {"v": 0.55, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_w": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_d": {"v": 1.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_x": {"v": 7.25, "c": "drw", "src": "M3", "tol": 0.15, "how": "middle of the window from the middle of the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -0.9], [0, 1.5], [0.55, 2.0]], "w": 21.8, "d": 6.3, "r": 0.2}, {"box": [4.0, 1.5, 0.12], "at": [7.25, 0, 1.93], "colour": "#ff1a55", "glow": 1.0}],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "slim"},
+   "material": "plastic",
+   "colour": "#c6c7c8",
+   "finish": "satin silver, black figures",
+   "light": {"colour": "#ff1a55", "where": "small window at the right end; the key itself stays dark. Press both for 78: then both windows light"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "R_START",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/12_Reloop-RP-5000-MK4.png",
+     "shows": "33 lit, 45 dark",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan with the window", "pdf_page": 3}
+   ],
+   "build": ["Bevelled bar with a window 4.0 x 1.5 mm."],
+   "used_for": ["deck.speed_33", "deck.speed_45"]
+  },
+  {
+   "id": "reverse_key",
+   "name": "REVERSE key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 6.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 2.0, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "its top lies at 89.7 above the desk"}
+   },
+   "dims": {
+    "bevel": {"v": 0.55, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_w": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_d": {"v": 1.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_x": {"v": 7.25, "c": "drw", "src": "M3", "tol": 0.15, "how": "middle of the window from the middle of the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -0.9], [0, 1.5], [0.55, 2.0]], "w": 21.8, "d": 6.3, "r": 0.2}, {"box": [4.0, 1.5, 0.12], "at": [7.25, 0, 1.93], "colour": "#ff1a55", "glow": 1.0}],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "slim"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black, light lettering",
+   "light": {"colour": "#ff1a55", "where": "small window at the right end; the key itself stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "lit red",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan with the window", "pdf_page": 3}
+   ],
+   "build": ["Bevelled bar with a window 4.0 x 1.5 mm."],
+   "used_for": ["deck.reverse"]
+  },
+  {
+   "id": "range_key",
+   "name": "PITCH RANGE key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 6.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 2.0, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "its top lies at 89.7 above the desk"}
+   },
+   "dims": {
+    "bevel": {"v": 0.55, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_w": {"v": 4.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_d": {"v": 1.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_x": {"v": 7.25, "c": "drw", "src": "M3", "tol": 0.15, "how": "middle of the window from the middle of the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -0.9], [0, 1.5], [0.55, 2.0]], "w": 21.8, "d": 6.3, "r": 0.2}, {"box": [4.0, 1.5, 0.12], "at": [7.25, 0, 1.93], "colour": "#4be04f", "glow": 1.0}],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "slim"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black, light lettering",
+   "light": {"colour": "#4be04f", "where": "small window at the right end; the key itself stays dark. Off: 8 %, on: 16 %, flashing: 50 %"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "lit green",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan with the window", "pdf_page": 3}
+   ],
+   "build": ["Bevelled bar with a window 4.0 x 1.5 mm."],
+   "used_for": ["pitch.range"]
+  },
+  {
+   "id": "light_pod",
+   "name": "Plate of the stylus light",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 28.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "as deep as the seat of the switch"}
+   },
+   "dims": {
+    "opening_w": {"v": 28.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "opening_d": {"v": 14.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "opening_corner_r": {"v": 7.15, "c": "drw", "src": "M3", "tol": 0.15},
+    "seat_dia_top": {"v": 10.03, "c": "drw", "src": "M3", "tol": 0.15},
+    "seat_floor": {"v": -1.5, "c": "est", "src": null, "tol": 0.6, "how": "dished seat in R_LIGHT"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "2.0 below the top face",
+    "solids": [
+     {
+      "xy": [
+       [7.0, -7.15], [8.851, -6.906], [10.575, -6.192], [12.056, -5.056], [13.192, -3.575], [13.906, -1.851], [14.15, 0.0], [13.906, 1.851], [13.192, 3.575], [12.056, 5.056],
+       [10.575, 6.192], [8.851, 6.906], [7.0, 7.15], [-7.0, 7.15], [-8.851, 6.906], [-10.575, 6.192], [-12.056, 5.056], [-13.192, 3.575], [-13.906, 1.851], [-14.15, -0.0],
+       [-13.906, -1.851], [-13.192, -3.575], [-12.056, -5.056], [-10.575, -6.192], [-8.851, -6.906], [-7.0, -7.15]
+      ],
+      "h": 1.4
+     },
+     {
+      "xy": [
+       [7.0, -7.0], [8.812, -6.761], [10.5, -6.062], [11.95, -4.95], [13.062, -3.5], [13.761, -1.812], [14.0, 0.0], [13.761, 1.812], [13.062, 3.5], [11.95, 4.95],
+       [10.5, 6.062], [8.812, 6.761], [7.0, 7.0], [-7.0, 7.0], [-8.812, 6.761], [-10.5, 6.062], [-11.95, 4.95], [-13.062, 3.5], [-13.761, 1.812], [-14.0, -0.0],
+       [-13.761, -1.812], [-13.062, -3.5], [-11.95, -4.95], [-10.5, -6.062], [-8.812, -6.761], [-7.0, -7.0]
+      ],
+      "h": 2.1
+     },
+     {"rz": [[0, 0.4], [4.0, 0.4], [5.0, 2.3], [0, 2.3]], "at": [7.0, 0, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#18181a",
+   "finish": "as the top plate",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "two outlines, seat of the switch", "pdf_page": 3},
+    {
+     "source": "R_LIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/15_Reloop-RP-5000-MK4.png",
+     "shows": "plate with its groove and the dished seat",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Pill-shaped plate with a groove round it.", "Dished seat for the switch."],
+   "used_for": ["deck.light_pod"]
+  },
+  {
+   "id": "stylus_light",
+   "name": "Stylus light",
+   "kind": "lamp",
+   "count": 1,
+   "size": {"dia": {"v": 10.4, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 29.7, "c": "drw", "src": "M3R", "tol": 0.15, "how": "raised; top at 117.4"}},
+   "dims": {
+    "top_bevel": {"v": 0.3, "c": "drw", "src": "M3R", "tol": 0.15},
+    "collar_dia": {"v": 11.25, "c": "drw", "src": "M3", "tol": 0.15},
+    "window_w": {"v": 4.4, "c": "drw", "src": "M3R", "tol": 0.15, "how": "opening in its side"},
+    "window_z0": {"v": 103.6, "c": "drw", "src": "M3R", "tol": 0.15},
+    "window_z1": {"v": 115.2, "c": "drw", "src": "M3R", "tol": 0.15},
+    "window_dir_deg": {"v": -24.0, "c": "drw", "src": "M3R", "tol": 5, "how": "the opening faces the rear left, toward the needle; its middle is 2.1 left of the axis"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "solids": [
+     {"rz": [[0, -1], [5.6, -1], [5.6, 0.1], [5.2, 0.1], [5.2, 29.4], [4.9, 29.7], [0, 29.7]]},
+     {"path": [[-1.4, -3.2, 18.1], [-1.4, -3.2, 25.3]], "dia": 4.6, "cut": true, "at": [-0.65, -1.4, 0]},
+     {"cyl": [4.6, 6], "at": [-0.4, -0.9, 21.7], "axis": [-0.407, -0.914, 0], "cut": true},
+     {"cyl": [3.4, 0.6], "at": [-0.9, -2.0, 21.7], "axis": [-0.407, -0.914, 0], "colour": "#f4f6ff", "glow": 0.8}
+    ],
+    "c": "drw",
+    "src": "M3R+M3+R_LIGHT",
+    "tol": 0.4
+   },
+   "look": {"type": "target_light"},
+   "material": "turned aluminium",
+   "colour": "#c9c9cb",
+   "finish": "bright, very fine turned grooves, spun top",
+   "light": {"colour": "#f0f4ff", "where": "white light from an oval opening in the side of the raised post toward the needle"},
+   "motion": {"kind": "pop up", "axis": "z", "travel_mm": {"v": 28.5, "c": "est", "src": null, "tol": 2, "how": "sinks until its top is level with the plate"}},
+   "references": [
+    {
+     "source": "R_LIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/15_Reloop-RP-5000-MK4.png",
+     "shows": "bright post with fine grooves and the opening",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height and oval opening", "pdf_page": 3},
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles", "pdf_page": 3},
+    {
+     "source": "R_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/08_Reloop-RP-5000-MK4.png",
+     "shows": "opening",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Plain bright post.", "Oval opening 4.4 x 11.6 mm in its side toward the platter.", "Shown raised, as in every maker picture."],
+   "used_for": ["deck.stylus_light"]
+  },
+  {
+   "id": "light_switch",
+   "name": "Switch of the stylus light",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 5.55, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 5.0, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "top at 92.9 in PP and 92.5 in FR"}},
+   "dims": {"top_dia": {"v": 4.5, "c": "drw", "src": "M3", "tol": 0.15}},
+   "profile": {
+    "kind": "revolve",
+    "base": "top face; it goes down to the floor of its seat",
+    "rz": [[0, -1.6], [2.775, -1.6], [2.775, 4.5], [2.25, 5.0], [0, 5.0]],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "button", "style": "metal round"},
+   "material": "turned aluminium",
+   "colour": "#c9c9cb",
+   "finish": "bright",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "usual push button"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles", "pdf_page": 3},
+    {
+     "source": "R_LIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/15_Reloop-RP-5000-MK4.png",
+     "shows": "in its seat",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.stylus_light_switch"]
+  },
+  {
+   "id": "headshell_stand",
+   "name": "Headshell stand",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 15.2, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "flat rim"}},
+   "dims": {
+    "opening_dia": {"v": 15.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "step_dia": {"v": 12.49, "c": "drw", "src": "M3", "tol": 0.15},
+    "hole_dia": {"v": 9.46, "c": "drw", "src": "M3", "tol": 0.15},
+    "notch_w": {"v": 1.4, "c": "drw", "src": "M3", "tol": 0.15, "how": "groove at the front and the rear of the hole"},
+    "depth": {"v": 16.0, "c": "est", "src": null, "tol": 6, "how": "a headshell plug goes in"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "16 below the top face",
+    "solids": [
+     {"rz": [[4.73, 0], [7.6, 0], [7.6, 16.0], [7.2, 16.1], [6.6, 15.8], [6.3, 13.8], [5.0, 13.4], [4.73, 13.0], [4.73, 0]]},
+     {"cyl": [9.6, 0.5], "colour": "#030303"},
+     {"box": [1.4, 12.5, 20], "at": [0, 0, 0.6], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.5
+   },
+   "look": {"type": "headshell_stand"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, bevelled edge",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "four circles and the two notches", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "the same in the photo",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Hole with a rounded rim, a step and a groove front and rear for the pin of the shell."],
+   "unknown": ["depth"],
+   "used_for": ["deck.headshell_stand"]
+  },
+  {
+   "id": "storage_well",
+   "name": "Storage well for the counterweight or a 45 rpm adapter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 43.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 17.0, "c": "est", "src": null, "tol": 3, "how": "front floor: 4 below the measured rear shelf, judged from the slope between them"}
+   },
+   "dims": {
+    "opening_dia": {"v": 43.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "wall_dia": {"v": 39.6, "c": "drw", "src": "M3", "tol": 0.15},
+    "inner_dia": {"v": 38.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "shelf_front_edge": {"v": 30.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "slope_y0": {"v": 31.3, "c": "drw", "src": "M3", "tol": 0.15},
+    "slope_y1": {"v": 34.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "floor_y": {"v": 35.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "shelf_depth": {"v": 12.7, "c": "photo", "src": "PP+FR", "tol": 1.0, "how": "edge line round the wall and front edge of the shelf in PP, FR and AB1: 74 to 76.5 above the desk"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "17 below the top face",
+    "solids": [
+     {"rz": [[19.0, 0], [21.4, 0], [21.5, 17.0], [21.1, 17.2], [19.9, 16.6], [19.6, 15.5], [19.4, 4.4], [19.0, 4.2], [19.0, 0]]},
+     {"cyl": [38.2, 0.6]},
+     {"pts": [[-18.8, 0], [2.0, 0], [2.4, 0.4], [5.7, 4.0], [6.2, 4.3], [18.8, 4.3], [18.8, 0]], "d": 38.0, "turn": -90, "within": {"cyl": [37.9, 8]}}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "detail": ["A round well with a dished rim; its floor has two levels with a short slope between them, the rear one is higher."],
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles, slope and both floors", "pdf_page": 3},
+    {
+     "source": "R_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/05_Reloop-RP-5000-MK4.png",
+     "shows": "well at an angle",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Dished well with a two-level floor."],
+   "unknown": ["both depths"],
+   "used_for": ["deck.storage_well"]
+  },
+  {
+   "id": "reset_button",
+   "name": "RESET button",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 8.45, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "about level with the top face in R_RESET"}},
+   "dims": {
+    "opening_dia": {"v": 17.7, "c": "drw", "src": "M3", "tol": 0.15},
+    "ring_dia": {"v": 17.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "dish_dia": {"v": 15.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "dish_floor_dia": {"v": 13.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "hole_dia": {"v": 9.5, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "3.0 below the top face",
+    "solids": [
+     {"rz": [[4.75, 0.6], [8.7, 0.6], [8.7, 3.0], [8.5, 3.15], [7.6, 3.1], [6.5, 1.6], [4.75, 1.4], [4.75, 0.6]]},
+     {"cyl": [17.4, 0.6], "colour": "#050505"},
+     {"rz": [[0, 0.2], [4.225, 0.2], [4.225, 3.0], [3.9, 3.3], [0, 3.35]], "colour": "#1c1c1d"}
+    ],
+    "c": "drw",
+    "src": "M3+R_RESET",
+    "tol": 0.4
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "gloss black ring, satin black button",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "button in its dished ring close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "six circles", "pdf_page": 3}
+   ],
+   "build": ["Dished ring with a round button in it."],
+   "used_for": ["pitch.reset"]
+  },
+  {
+   "id": "tempo_plate",
+   "name": "Tempo slider, sunk plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 124.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 4.2, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "field 3.2 below the top face, and the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "opening_d": {"v": 124.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "field_w": {"v": 18.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "field_d": {"v": 121.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "floor_below_face": {"v": 3.2, "c": "photo", "src": "PP+FR", "tol": 0.4, "how": "both ends of the slot and the rear edge of the field: 84.1 to 85.0 above the desk"},
+    "slot_w": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "slot_len": {"v": 111.0, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "4.2 below the top face",
+    "solids": [
+     {
+      "xy": [[-10.6, -62.1], [10.6, -62.1], [10.6, 62.1], [-10.6, 62.1]],
+      "holes": [[[-1.5, -54.7], [-1.0, -55.3], [0, -55.5], [1.0, -55.3], [1.5, -54.7], [1.5, 54.7], [1.0, 55.3], [0, 55.5], [-1.0, 55.3], [-1.5, 54.7]]],
+      "h": 1.0
+     },
+     {
+      "xy": [[-10.6, -62.1], [10.6, -62.1], [10.6, 62.1], [-10.6, 62.1]],
+      "holes": [[[-9.25, -60.75], [9.25, -60.75], [9.25, 60.75], [-9.25, 60.75]]],
+      "h": 3.25,
+      "at": [0, 0, 1.0]
+     }
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.4
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black, rim with a fine bright line",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plate, field and slot", "pdf_page": 3},
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "sunk field close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "depth",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Sunk tray with a slot."],
+   "used_for": ["pitch.plate"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 16.5, "c": "drw", "src": "M3", "tol": 0.15},
+     "d": {"v": 20.0, "c": "drw", "src": "M3", "tol": 0.15},
+     "h": {"v": 7.0, "c": "photo", "src": "PP+FR", "tol": 0.5, "how": "white line on the ridge: 94.2 in PP, 94.9 in FR"},
+     "color": "#131314",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "ridge_d": {"v": 7.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "line_w": {"v": 16.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "line_d": {"v": 1.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "base_below_face": {"v": 3.0, "c": "photo", "src": "PP+FR", "tol": 0.5, "how": "its foot stands just over the sunk field"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-8.25, -3.1], [8.25, -3.1], [8.25, 7.1], [-8.25, 7.1]],
+    "narrow": [
+     [-10, -3.1], [-10, -1.0], [-9.5, -0.8], [-8.33, -0.69], [-7.37, -0.41], [-6.47, 0.02], [-5.65, 0.59], [-4.94, 1.29], [-4.23, 2.32], [-3.91, 3.0], [-3.58, 4.21],
+     [-3.5, 5.2], [-3.4, 6.8], [-2.9, 7.1], [2.9, 7.1], [3.4, 6.8], [3.5, 5.2], [3.58, 4.21], [3.91, 3.0], [4.23, 2.32], [4.94, 1.29], [5.65, 0.59], [6.47, 0.02],
+     [7.37, -0.41], [8.33, -0.69], [9.5, -0.8], [10, -1.0], [10, -3.1]
+    ],
+    "c": "drw",
+    "src": "M3+FAM",
+    "tol": 0.6
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black; silver line across the ridge",
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "drw", "src": "M3", "tol": 0.15, "how": "printed scale from -8 to +8"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "hollow flanks and ridge close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "outline from the side",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Side outline pulled 16.5 mm wide.", "Silver line 1.0 mm wide over the ridge."],
+   "used_for": ["pitch.fader"]
+  },
+  {
+   "id": "zero_light",
+   "name": "Zero mark light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 4.9, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 1.9, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush lens"}
+   },
+   "look": {"type": "led", "style": "bar"},
+   "material": "plastic",
+   "colour": "#c8ff3a",
+   "finish": "yellow-green when lit, light grey when dark",
+   "light": {"colour": "#c8ff3a", "where": "lights at zero"},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "lit beside the slider",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "dark",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Flush bar left of the middle of the scale."],
+   "used_for": ["pitch.zero_light"]
+  },
+  {
+   "id": "scale_plate",
+   "name": "Plate under the tonearm",
+   "kind": "plate",
+   "count": 1,
+   "size": {"dia": {"v": 115.0, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 2.1, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 87.7 at the edge to 89.8"}},
+   "dims": {
+    "opening_dia": {"v": 115.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "inner_dia": {"v": 88.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "cut_radius": {"v": 167.9, "c": "drw", "src": "M3", "tol": 0.15, "how": "cut off along the platter"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "87.5 above the desk",
+    "solids": [
+     {"rz": [[0, -1.5], [57.4, -1.5], [57.3, 0.3], [54.0, 1.0], [50.0, 1.75], [47.0, 2.15], [44.0, 2.3], [0, 2.3]]},
+     {"cyl": [335.8, 9], "at": [-199.41, 80.19, -5], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#0d0d0e",
+   "finish": "gloss to satin black, no printing",
+   "detail": ["It falls away toward the edge.", "Beside the platter it is cut off along an arc round the spindle."],
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline with the cut along the platter", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "round outline", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "dark plate",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "edge line in the top plate",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile, cut it round the spindle."],
+   "used_for": ["tonearm.scale_plate"]
+  },
+  {
+   "id": "height_ring",
+   "name": "Ribbed ring under the arm base",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 88.16, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 9.4, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 89.8 to 99.2"}},
+   "dims": {
+    "rib_count": {"v": 120.0, "c": "drw", "src": "M3", "tol": 0, "how": "counted in the drawing on two stretches"},
+    "rib_root_dia": {"v": 85.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "chamfer": {"v": 1.0, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-0.577, -44.076], [0.577, -44.076], [0.632, -42.595], [1.598, -42.57], [1.731, -44.046], [2.883, -43.986], [2.86, -42.504], [3.824, -42.428], [4.033, -43.895],
+       [5.181, -43.774], [5.081, -42.296], [6.039, -42.17], [6.325, -43.624], [7.465, -43.443], [7.288, -41.972], [8.238, -41.796], [8.6, -43.233], [9.728, -42.993],
+       [9.474, -41.533], [10.414, -41.307], [10.85, -42.724], [11.965, -42.425], [11.635, -40.98], [12.562, -40.706], [13.072, -42.097], [14.169, -41.741], [13.764, -40.315],
+       [14.675, -39.993], [15.257, -41.355], [16.334, -40.942], [15.855, -39.54], [16.748, -39.17], [17.4, -40.5], [18.455, -40.031], [17.902, -38.656], [18.775, -38.24],
+       [19.496, -39.534], [20.524, -39.01], [19.901, -37.666], [20.75, -37.205], [21.538, -38.46], [22.538, -37.883], [21.845, -36.573], [22.669, -36.068], [23.522, -37.28],
+       [24.49, -36.651], [23.729, -35.379], [24.526, -34.832], [25.441, -35.998], [26.374, -35.319], [25.548, -34.089], [26.315, -33.5], [27.29, -34.617], [28.186, -33.891],
+       [27.297, -32.705], [28.032, -32.077], [29.064, -33.141], [29.922, -32.369], [28.971, -31.232], [29.673, -30.566], [30.759, -31.575], [31.575, -30.759],
+       [30.566, -29.673], [31.232, -28.971], [32.369, -29.922], [33.141, -29.064], [32.077, -28.032], [32.705, -27.297], [33.891, -28.186], [34.617, -27.29], [33.5, -26.315],
+       [34.089, -25.548], [35.319, -26.374], [35.998, -25.441], [34.832, -24.526], [35.379, -23.729], [36.651, -24.49], [37.28, -23.522], [36.068, -22.669],
+       [36.573, -21.845], [37.883, -22.538], [38.46, -21.538], [37.205, -20.75], [37.666, -19.901], [39.01, -20.524], [39.534, -19.496], [38.24, -18.775], [38.656, -17.902],
+       [40.031, -18.455], [40.5, -17.4], [39.17, -16.748], [39.54, -15.855], [40.942, -16.334], [41.355, -15.257], [39.993, -14.675], [40.315, -13.764], [41.741, -14.169],
+       [42.097, -13.072], [40.706, -12.562], [40.98, -11.635], [42.425, -11.965], [42.724, -10.85], [41.307, -10.414], [41.533, -9.474], [42.993, -9.728], [43.233, -8.6],
+       [41.796, -8.238], [41.972, -7.288], [43.443, -7.465], [43.624, -6.325], [42.17, -6.039], [42.296, -5.081], [43.774, -5.181], [43.895, -4.033], [42.428, -3.824],
+       [42.504, -2.86], [43.986, -2.883], [44.046, -1.731], [42.57, -1.598], [42.595, -0.632], [44.076, -0.577], [44.076, 0.577], [42.595, 0.632], [42.57, 1.598],
+       [44.046, 1.731], [43.986, 2.883], [42.504, 2.86], [42.428, 3.824], [43.895, 4.033], [43.774, 5.181], [42.296, 5.081], [42.17, 6.039], [43.624, 6.325], [43.443, 7.465],
+       [41.972, 7.288], [41.796, 8.238], [43.233, 8.6], [42.993, 9.728], [41.533, 9.474], [41.307, 10.414], [42.724, 10.85], [42.425, 11.965], [40.98, 11.635],
+       [40.706, 12.562], [42.097, 13.072], [41.741, 14.169], [40.315, 13.764], [39.993, 14.675], [41.355, 15.257], [40.942, 16.334], [39.54, 15.855], [39.17, 16.748],
+       [40.5, 17.4], [40.031, 18.455], [38.656, 17.902], [38.24, 18.775], [39.534, 19.496], [39.01, 20.524], [37.666, 19.901], [37.205, 20.75], [38.46, 21.538],
+       [37.883, 22.538], [36.573, 21.845], [36.068, 22.669], [37.28, 23.522], [36.651, 24.49], [35.379, 23.729], [34.832, 24.526], [35.998, 25.441], [35.319, 26.374],
+       [34.089, 25.548], [33.5, 26.315], [34.617, 27.29], [33.891, 28.186], [32.705, 27.297], [32.077, 28.032], [33.141, 29.064], [32.369, 29.922], [31.232, 28.971],
+       [30.566, 29.673], [31.575, 30.759], [30.759, 31.575], [29.673, 30.566], [28.971, 31.232], [29.922, 32.369], [29.064, 33.141], [28.032, 32.077], [27.297, 32.705],
+       [28.186, 33.891], [27.29, 34.617], [26.315, 33.5], [25.548, 34.089], [26.374, 35.319], [25.441, 35.998], [24.526, 34.832], [23.729, 35.379], [24.49, 36.651],
+       [23.522, 37.28], [22.669, 36.068], [21.845, 36.573], [22.538, 37.883], [21.538, 38.46], [20.75, 37.205], [19.901, 37.666], [20.524, 39.01], [19.496, 39.534],
+       [18.775, 38.24], [17.902, 38.656], [18.455, 40.031], [17.4, 40.5], [16.748, 39.17], [15.855, 39.54], [16.334, 40.942], [15.257, 41.355], [14.675, 39.993],
+       [13.764, 40.315], [14.169, 41.741], [13.072, 42.097], [12.562, 40.706], [11.635, 40.98], [11.965, 42.425], [10.85, 42.724], [10.414, 41.307], [9.474, 41.533],
+       [9.728, 42.993], [8.6, 43.233], [8.238, 41.796], [7.288, 41.972], [7.465, 43.443], [6.325, 43.624], [6.039, 42.17], [5.081, 42.296], [5.181, 43.774], [4.033, 43.895],
+       [3.824, 42.428], [2.86, 42.504], [2.883, 43.986], [1.731, 44.046], [1.598, 42.57], [0.632, 42.595], [0.577, 44.076], [-0.577, 44.076], [-0.632, 42.595],
+       [-1.598, 42.57], [-1.731, 44.046], [-2.883, 43.986], [-2.86, 42.504], [-3.824, 42.428], [-4.033, 43.895], [-5.181, 43.774], [-5.081, 42.296], [-6.039, 42.17],
+       [-6.325, 43.624], [-7.465, 43.443], [-7.288, 41.972], [-8.238, 41.796], [-8.6, 43.233], [-9.728, 42.993], [-9.474, 41.533], [-10.414, 41.307], [-10.85, 42.724],
+       [-11.965, 42.425], [-11.635, 40.98], [-12.562, 40.706], [-13.072, 42.097], [-14.169, 41.741], [-13.764, 40.315], [-14.675, 39.993], [-15.257, 41.355],
+       [-16.334, 40.942], [-15.855, 39.54], [-16.748, 39.17], [-17.4, 40.5], [-18.455, 40.031], [-17.902, 38.656], [-18.775, 38.24], [-19.496, 39.534], [-20.524, 39.01],
+       [-19.901, 37.666], [-20.75, 37.205], [-21.538, 38.46], [-22.538, 37.883], [-21.845, 36.573], [-22.669, 36.068], [-23.522, 37.28], [-24.49, 36.651], [-23.729, 35.379],
+       [-24.526, 34.832], [-25.441, 35.998], [-26.374, 35.319], [-25.548, 34.089], [-26.315, 33.5], [-27.29, 34.617], [-28.186, 33.891], [-27.297, 32.705], [-28.032, 32.077],
+       [-29.064, 33.141], [-29.922, 32.369], [-28.971, 31.232], [-29.673, 30.566], [-30.759, 31.575], [-31.575, 30.759], [-30.566, 29.673], [-31.232, 28.971],
+       [-32.369, 29.922], [-33.141, 29.064], [-32.077, 28.032], [-32.705, 27.297], [-33.891, 28.186], [-34.617, 27.29], [-33.5, 26.315], [-34.089, 25.548], [-35.319, 26.374],
+       [-35.998, 25.441], [-34.832, 24.526], [-35.379, 23.729], [-36.651, 24.49], [-37.28, 23.522], [-36.068, 22.669], [-36.573, 21.845], [-37.883, 22.538], [-38.46, 21.538],
+       [-37.205, 20.75], [-37.666, 19.901], [-39.01, 20.524], [-39.534, 19.496], [-38.24, 18.775], [-38.656, 17.902], [-40.031, 18.455], [-40.5, 17.4], [-39.17, 16.748],
+       [-39.54, 15.855], [-40.942, 16.334], [-41.355, 15.257], [-39.993, 14.675], [-40.315, 13.764], [-41.741, 14.169], [-42.097, 13.072], [-40.706, 12.562],
+       [-40.98, 11.635], [-42.425, 11.965], [-42.724, 10.85], [-41.307, 10.414], [-41.533, 9.474], [-42.993, 9.728], [-43.233, 8.6], [-41.796, 8.238], [-41.972, 7.288],
+       [-43.443, 7.465], [-43.624, 6.325], [-42.17, 6.039], [-42.296, 5.081], [-43.774, 5.181], [-43.895, 4.033], [-42.428, 3.824], [-42.504, 2.86], [-43.986, 2.883],
+       [-44.046, 1.731], [-42.57, 1.598], [-42.595, 0.632], [-44.076, 0.577], [-44.076, -0.577], [-42.595, -0.632], [-42.57, -1.598], [-44.046, -1.731], [-43.986, -2.883],
+       [-42.504, -2.86], [-42.428, -3.824], [-43.895, -4.033], [-43.774, -5.181], [-42.296, -5.081], [-42.17, -6.039], [-43.624, -6.325], [-43.443, -7.465],
+       [-41.972, -7.288], [-41.796, -8.238], [-43.233, -8.6], [-42.993, -9.728], [-41.533, -9.474], [-41.307, -10.414], [-42.724, -10.85], [-42.425, -11.965],
+       [-40.98, -11.635], [-40.706, -12.562], [-42.097, -13.072], [-41.741, -14.169], [-40.315, -13.764], [-39.993, -14.675], [-41.355, -15.257], [-40.942, -16.334],
+       [-39.54, -15.855], [-39.17, -16.748], [-40.5, -17.4], [-40.031, -18.455], [-38.656, -17.902], [-38.24, -18.775], [-39.534, -19.496], [-39.01, -20.524],
+       [-37.666, -19.901], [-37.205, -20.75], [-38.46, -21.538], [-37.883, -22.538], [-36.573, -21.845], [-36.068, -22.669], [-37.28, -23.522], [-36.651, -24.49],
+       [-35.379, -23.729], [-34.832, -24.526], [-35.998, -25.441], [-35.319, -26.374], [-34.089, -25.548], [-33.5, -26.315], [-34.617, -27.29], [-33.891, -28.186],
+       [-32.705, -27.297], [-32.077, -28.032], [-33.141, -29.064], [-32.369, -29.922], [-31.232, -28.971], [-30.566, -29.673], [-31.575, -30.759], [-30.759, -31.575],
+       [-29.673, -30.566], [-28.971, -31.232], [-29.922, -32.369], [-29.064, -33.141], [-28.032, -32.077], [-27.297, -32.705], [-28.186, -33.891], [-27.29, -34.617],
+       [-26.315, -33.5], [-25.548, -34.089], [-26.374, -35.319], [-25.441, -35.998], [-24.526, -34.832], [-23.729, -35.379], [-24.49, -36.651], [-23.522, -37.28],
+       [-22.669, -36.068], [-21.845, -36.573], [-22.538, -37.883], [-21.538, -38.46], [-20.75, -37.205], [-19.901, -37.666], [-20.524, -39.01], [-19.496, -39.534],
+       [-18.775, -38.24], [-17.902, -38.656], [-18.455, -40.031], [-17.4, -40.5], [-16.748, -39.17], [-15.855, -39.54], [-16.334, -40.942], [-15.257, -41.355],
+       [-14.675, -39.993], [-13.764, -40.315], [-14.169, -41.741], [-13.072, -42.097], [-12.562, -40.706], [-11.635, -40.98], [-11.965, -42.425], [-10.85, -42.724],
+       [-10.414, -41.307], [-9.474, -41.533], [-9.728, -42.993], [-8.6, -43.233], [-8.238, -41.796], [-7.288, -41.972], [-7.465, -43.443], [-6.325, -43.624],
+       [-6.039, -42.17], [-5.081, -42.296], [-5.181, -43.774], [-4.033, -43.895], [-3.824, -42.428], [-2.86, -42.504], [-2.883, -43.986], [-1.731, -44.046], [-1.598, -42.57],
+       [-0.632, -42.595]
+      ],
+      "h": 8.4
+     },
+     {"rz": [[0, 8.4], [43.6, 8.4], [42.6, 9.4], [0, 9.4]]}
+    ],
+    "c": "drw",
+    "src": "M3R+M3",
+    "tol": 0.3
+   },
+   "look": {"type": "arm_height_ring", "style": "ribbed"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black",
+   "detail": ["120 upright ribs, 3 degrees apart.", "No scale and no mark on it; the manual names no height adjustment."],
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height and outline", "pdf_page": 3},
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "ribs from above", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "ribs from the rear",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "ribs from the right",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Ribbed outline pulled up, small chamfer on top."],
+   "unknown": ["whether it turns: the manual does not mention it"],
+   "used_for": ["tonearm.height_ring.ring"]
+  },
+  {
+   "id": "arm_base",
+   "name": "Arm base disc",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 79.3, "c": "drw", "src": "M3R", "tol": 0.15}, "h": {"v": 1.5, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 99.2 to 100.7"}},
+   "dims": {
+    "groove_dia": {"v": 80.7, "c": "drw", "src": "M3", "tol": 0.15, "how": "dark line round it"},
+    "slot_x0": {"v": 394.9, "c": "drw", "src": "M3", "tol": 0.15},
+    "slot_x1": {"v": 397.9, "c": "drw", "src": "M3", "tol": 0.15},
+    "slot_y0": {"v": 114.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "slot_y1": {"v": 127.8, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [39.65, 0], [39.65, 0.8], [38.95, 1.5], [0, 1.5]]},
+     {"box": [3.0, 13.8, 6], "at": [17.99, 25.09, -1], "cut": true},
+     {"xy": [[21.1, 21.6], [23.1, 21.6], [22.1, 19.1]], "h": 0.3, "at": [0, 0, 1.5]},
+     {"xy": [[21.0, 22.7], [23.1, 22.7], [23.1, 23.2], [21.0, 23.2]], "h": 0.3, "at": [0, 0, 1.5]},
+     {"xy": [[21.1, 26.0], [23.1, 26.0], [22.1, 28.5]], "h": 0.3, "at": [0, 0, 1.5]},
+     {"xy": [[21.0, 28.7], [23.1, 28.7], [23.1, 29.2], [21.0, 29.2]], "h": 0.3, "at": [0, 0, 1.5]}
+    ],
+    "c": "drw",
+    "src": "M3R+M3",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M3",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf",
+     "shows": "circle, lever slot and the two raised marks",
+     "pdf_page": 3
+    },
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Flat disc with a slot for the lever.", "Two small raised marks beside the slot: arm up, arm down."],
+   "used_for": ["tonearm.base"]
+  },
+  {
+   "id": "turret",
+   "name": "Arm bearing seat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 35.7, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 9.1, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 100.7 to 109.8"}},
+   "dims": {
+    "dish_dia": {"v": 30.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "dish_floor_dia": {"v": 28.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "hole_dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "edge_run": {"v": 2.0, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [17.85, 0], [17.85, 8.6], [17.3, 8.85], [15.85, 9.1], [15.0, 9.1], [14.0, 8.3], [7.0, 8.3], [6.0, 7.3], [0, 7.3]]}],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles about the pivot", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "drum behind the bracket",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "round seat under the gimbal",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "unknown": ["depth of the dish"],
+   "used_for": ["tonearm.turret"]
+  },
+  {
+   "id": "antiskate_housing",
+   "name": "Anti-skating housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 43.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 20.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 9.6, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 99.2 at its end to 108.8"}
+   },
+   "dims": {
+    "end_radius": {"v": 10.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "mark_x": {"v": 405.6, "c": "drw", "src": "M3", "tol": 0.15},
+    "mark_size": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.15, "how": "raised triangle that points at the dial"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-33.0, -9.6], [0, -9.6], [1.736, -9.848], [3.42, -9.397], [5.0, -8.66], [6.428, -7.66], [7.66, -6.428], [8.66, -5.0], [9.397, -3.42], [9.848, -1.736], [10.0, -0.0],
+       [9.848, 1.736], [9.397, 3.42], [8.66, 5.0], [7.66, 6.428], [6.428, 7.66], [5.0, 8.66], [3.42, 9.397], [1.736, 9.848], [0, 10], [-33.0, 10]
+      ],
+      "h": 8.1,
+      "round": 0.35
+     },
+     {"xy": [[-14.3, -1.1], [-11.6, 0], [-14.3, 1.1]], "h": 0.5, "at": [0, 0, 8.1]},
+     {
+      "xy": [
+       [-0.2, -9.9], [1.736, -9.848], [3.42, -9.397], [5.0, -8.66], [6.428, -7.66], [7.66, -6.428], [8.66, -5.0], [9.397, -3.42], [9.848, -1.736], [10.0, -0.0],
+       [9.848, 1.736], [9.397, 3.42], [8.66, 5.0], [7.66, 6.428], [6.428, 7.66], [5.0, 8.66], [3.42, 9.397], [1.736, 9.848], [-0.2, 9.9], [-3, 9.9], [-3, -9.9]
+      ],
+      "h": 1.6,
+      "at": [0, 0, -1.5]
+     }
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline with the round end", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "arm with the dial on it",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "triangle mark",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Bar with a round end that runs from the bearing seat to the dial."],
+   "used_for": ["tonearm.anti_skating.housing"]
+  },
+  {
+   "id": "antiskate_dial",
+   "name": "ANTI-SKATING dial",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 19.0, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 5.2, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 108.8 to 114.0"}},
+   "dims": {"top_dia": {"v": 16.9, "c": "drw", "src": "M3R", "tol": 0.15}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [9.5, 0], [9.25, 4.7], [8.45, 5.2], [0, 5.2]], "c": "drw", "src": "M3R+M3", "tol": 0.2},
+   "look": {"type": "tonearm_dial"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "grained black, light printing",
+   "printed": ["ANTI-SKATING", "0 1 2 3 4 5 6 7", "dot at 0, long marks at 1 to 7 and three short marks between; none between 0 and 1"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 180.0, "c": "drw", "src": "M3", "tol": 5, "how": "from 0 to 7 on its scale"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "circles and scale", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "scale",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Revolve the profile.", "Printing lies on it: see the prints with level 26.3."],
+   "used_for": ["tonearm.anti_skating.dial"]
+  },
+  {
+   "id": "arm_bracket",
+   "name": "Arm bracket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 41.6, "c": "drw", "src": "M3", "tol": 0.15, "how": "left end to the end over the pivot"},
+    "d": {"v": 11.7, "c": "drw", "src": "M3", "tol": 0.15, "how": "width of the bar"},
+    "h": {"v": 41.5, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 100.7 to 142.2"}
+   },
+   "dims": {
+    "gap_h": {"v": 27.0, "c": "est", "src": null, "tol": 1.5, "how": "same arm family: PLX-500 number, looks the same in PP, AB1 and R_FRONT"},
+    "top_bar_h": {"v": 5.0, "c": "photo", "src": "R_FRONT", "tol": 0.6, "how": "bar from the front"},
+    "lean_of_leg": {"v": 3.4, "c": "drw", "src": "M3R", "tol": 0.15, "how": "leg leans in this much on its way up"},
+    "leg_w": {"v": 10.0, "c": "photo", "src": "R_FRONT", "tol": 1.0, "how": "leg from the front"},
+    "end_radius": {"v": 5.9, "c": "drw", "src": "M3", "tol": 0.15},
+    "edge_radius": {"v": 1.0, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-35.7, 0], [-32.1, 36.7], [-31.5, 39.2], [-30.0, 40.9], [-27.6, 41.5], [0, 41.5], [0, 36.5], [-22.6, 36.5], [-24.4, 35.4], [-25.1, 32.5], [-25.1, 11.5], [-23.4, 9.1],
+       [8.0, 9.1], [8.0, 0]
+      ],
+      "d": 11.7,
+      "round": 0.9
+     },
+     {"cyl": [11.8, 5.0], "at": [0, 0, 36.5], "round": 0.9}
+    ],
+    "c": "drw",
+    "src": "M3+M3R+R_FRONT",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#151516",
+   "finish": "satin black",
+   "detail": [
+    "A C-shaped yoke seen from the front: a broad leaning leg on the left, a bar over the top that ends round right over the pivot.",
+    "All edges are rounded about 1 mm. The leg is open toward the gimbal: white shows between them in R_FRONT."
+   ],
+   "references": [
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "the yoke from the front with the open gap",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "from the rear",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan, turned 25 degrees", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3},
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_AB1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Pull the outline 11.7 mm deep.", "Round the edges, round the end over the pivot."],
+   "unknown": ["the foot hidden in the bearing seat"],
+   "used_for": ["tonearm.bracket"]
+  },
+  {
+   "id": "gimbal",
+   "name": "Gimbal frame",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.2, "c": "drw", "src": "M3", "tol": 0.15, "how": "from 22.3 left to 17.9 right of the pivot"},
+    "d": {"v": 9.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 27.2, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 110.0 to 137.2"}
+   },
+   "dims": {
+    "bar_left": {"v": 4.4, "c": "drw", "src": "M3R", "tol": 0.5},
+    "bar_right": {"v": 4.5, "c": "est", "src": null, "tol": 0.8, "how": "same arm family: PLX-500 number, looks the same in PP, AB1 and R_FRONT"},
+    "bar_top": {"v": 5.0, "c": "drw", "src": "M3R", "tol": 0.8},
+    "corner_r": {"v": 4.8, "c": "drw", "src": "M3R", "tol": 0.15},
+    "window_z0": {"v": 114.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "window_z1": {"v": 131.3, "c": "drw", "src": "M3R", "tol": 0.15},
+    "rear_top_z": {"v": 135.6, "c": "drw", "src": "M3R", "tol": 0.15, "how": "the rear half is 1.6 lower"},
+    "cross_tube_dia": {"v": 12.1, "c": "drw", "src": "M3R", "tol": 0.15},
+    "edge_radius": {"v": 1.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "side_hole_dia": {"v": 5.9, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [17.9, 22.4], [17.665, 23.883], [16.983, 25.221], [15.921, 26.283], [14.583, 26.965], [13.1, 27.2], [-17.5, 27.2], [-18.983, 26.965], [-20.321, 26.283],
+       [-21.383, 25.221], [-22.065, 23.883], [-22.3, 22.4], [-22.3, 6.4], [-22.065, 4.917], [-21.383, 3.579], [-20.321, 2.517], [-18.983, 1.835], [-17.5, 1.6], [-10.0, 0],
+       [6.0, 0], [13.1, 1.6], [14.583, 1.835], [15.921, 2.517], [16.983, 3.579], [17.665, 4.917], [17.9, 6.4]
+      ],
+      "d": 5.2,
+      "at": [0, 1.85, 0],
+      "round": 0.9
+     },
+     {
+      "pts": [
+       [17.9, 20.8], [17.665, 22.283], [16.983, 23.621], [15.921, 24.683], [14.583, 25.365], [13.1, 25.6], [-17.5, 25.6], [-18.983, 25.365], [-20.321, 24.683],
+       [-21.383, 23.621], [-22.065, 22.283], [-22.3, 20.8], [-22.3, 6.4], [-22.065, 4.917], [-21.383, 3.579], [-20.321, 2.517], [-18.983, 1.835], [-17.5, 1.6], [-10.0, 0],
+       [6.0, 0], [13.1, 1.6], [14.583, 1.835], [15.921, 2.517], [16.983, 3.579], [17.665, 4.917], [17.9, 6.4]
+      ],
+      "d": 5.6,
+      "at": [0, -2.55, 0],
+      "round": 0.9
+     },
+     {
+      "pts": [
+       [13.4, 19.1], [13.292, 19.78], [12.98, 20.393], [12.493, 20.88], [11.88, 21.192], [11.2, 21.3], [-15.7, 21.3], [-16.38, 21.192], [-16.993, 20.88], [-17.48, 20.393],
+       [-17.792, 19.78], [-17.9, 19.1], [-17.9, 6.6], [-17.792, 5.92], [-17.48, 5.307], [-16.993, 4.82], [-16.38, 4.508], [-15.7, 4.4], [11.2, 4.4], [11.88, 4.508],
+       [12.493, 4.82], [12.98, 5.307], [13.292, 5.92], [13.4, 6.6]
+      ],
+      "d": 30,
+      "cut": true
+     },
+     {"cyl": [12.1, 31.4], "at": [-17.95, 0, 12.9], "axis": [1, 0, 0], "colour": "#1d1d1f"},
+     {"cyl": [5.9, 1.0], "at": [-22.5, 0, 12.9], "axis": [1, 0, 0], "colour": "#8b8b8d", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#151516",
+   "finish": "satin black, black tube across",
+   "detail": [
+    "A rounded frame that hangs in the bracket on the pivot screw and turns with the arm; its lower bar is thicker in the middle.",
+    "The arm body tilts on a cross tube held by two side screws."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 65.0, "c": "est", "src": null, "tol": 10, "how": "from the rest to the end of a record"}},
+   "references": [
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline, window and tube", "pdf_page": 3},
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "frame and cross tube",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "right side with its screw",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_AB1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Rounded frame with 4.5 to 5 mm bars.", "Cross tube through it."],
+   "unknown": ["inner edge of the right bar"],
+   "used_for": ["tonearm.gimbal"]
+  },
+  {
+   "id": "pivot_screw",
+   "name": "Pivot screw",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 0.5, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 142.2 to 142.7"}},
+   "dims": {
+    "inner_dia": {"v": 4.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "core_dia": {"v": 3.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "slot_w": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.2},
+    "slot_deg": {"v": -20.0, "c": "drw", "src": "M3", "tol": 10}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [6.0, 0.5], "bevel": 0.2},
+     {"rz": [[2.25, 0.3], [2.3, 0.3], [2.3, 0.6], [2.25, 0.6], [2.25, 0.3]], "cut": true},
+     {"box": [3.4, 0.6, 1], "at": [0, 0, 0.2], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "bright",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "three circles and the slot", "pdf_page": 3},
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "bright screw with notches",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "side screw",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Bright ring nut with a slotted screw in it."],
+   "used_for": ["tonearm.pivot_screw_top", "tonearm.pivot_screw_side"]
+  },
+  {
+   "id": "arm_body",
+   "name": "Arm body",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 48.4, "c": "drw", "src": "M3", "tol": 0.15, "how": "length along the arm"}},
+   "dims": {"front_dia": {"v": 12.1, "c": "drw", "src": "M3", "tol": 0.15}, "cone_from": {"v": 39.2, "c": "drw", "src": "M3", "tol": 0.15}},
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end; runs along the arm",
+    "rz": [[0, 0], [6.7, 0], [7.0, 0.3], [7.0, 39.2], [6.05, 48.1], [5.8, 48.4], [0, 48.4]],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "metal",
+   "colour": "#19191b",
+   "finish": "satin to gloss black",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline from above", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "black body with its front cone",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "from the right",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.body"]
+  },
+  {
+   "id": "arm_tube",
+   "name": "Arm tube",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 9.5, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 9.5, "c": "drw", "src": "M3", "tol": 0.15}},
+   "dims": {
+    "bend_1_radius": {"v": 65.4, "c": "drw", "src": "M3", "tol": 1},
+    "bend_1_deg": {"v": 15.0, "c": "drw", "src": "M3", "tol": 0.4},
+    "bend_2_radius": {"v": 50.0, "c": "drw", "src": "M3", "tol": 0.5},
+    "bend_2_deg": {"v": 43.1, "c": "drw", "src": "M3", "tol": 0.4},
+    "length": 148.0
+   },
+   "profile": {
+    "kind": "path",
+    "dia": 9.5,
+    "path": [
+     [-2.495, 28.391, 0], [-2.908, 33.474, 0], [-3.034, 35.373, 0], [-3.105, 37.275, 0], [-3.121, 39.179, 0], [-3.081, 41.082, 0], [-2.986, 42.983, 0], [-2.835, 44.881, 0],
+     [-2.63, 46.774, 0], [-2.369, 48.659, 0], [-2.054, 50.537, 0], [10.04, 118.64, 0], [10.453, 121.296, 0], [10.722, 123.97, 0], [10.847, 126.654, 0], [10.828, 129.342, 0],
+     [10.664, 132.024, 0], [10.357, 134.694, 0], [9.906, 137.343, 0], [9.314, 139.965, 0], [8.582, 142.551, 0], [7.712, 145.093, 0], [6.706, 147.586, 0], [5.568, 150.02, 0],
+     [4.301, 152.39, 0], [2.909, 154.689, 0], [-7.36, 170.69, 0]
+    ],
+    "base": "the pivot at the height of the tube axis",
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "tonearm"},
+   "material": "steel or aluminium tube",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": [
+    "The S: straight 5 mm, bend to the right (radius 65.4, 15 degrees), straight 69 mm, bend to the left (radius 50, 43 degrees), straight 19 mm.",
+    "It lies level at 122.9 above the desk."
+   ],
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "both edges of the tube", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "black tube from above",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "level tube from the right",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Sweep a 9.5 mm circle along the path."],
+   "used_for": ["tonearm.tube"]
+  },
+  {
+   "id": "locking_nut",
+   "name": "Headshell lock nut",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 13.5, "c": "drw", "src": "M3", "tol": 0.15, "how": "length along the arm"}},
+   "dims": {
+    "body_dia": {"v": 13.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "knurl_from": {"v": 2.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "knurl_to": {"v": 6.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "bore_dia": {"v": 9.2, "c": "photo", "src": "R_FRONT", "tol": 0.6, "how": "dark opening against the bright face"},
+    "pin_pitch": {"v": 2.8, "c": "photo", "src": "R_FRONT", "tol": 0.4, "how": "four gilt pins"},
+    "slot_w": {"v": 1.6, "c": "photo", "src": "R_RESET", "tol": 0.3, "how": "notches above and below in the face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "end of the tube; runs toward the shell",
+    "solids": [
+     {"rz": [[0, 0], [6.2, 0], [6.5, 0.3], [6.5, 2.4], [7.0, 2.7], [7.0, 6.2], [6.5, 6.5], [6.5, 13.1], [6.1, 13.4], [0, 13.4]]},
+     {"cyl": [9.2, 9], "at": [0, 0, 6.5], "cut": true},
+     {"box": [1.6, 13, 3], "at": [0, 0, 11.5], "cut": true, "within": {"cyl": [11.4, 30]}},
+     {"rz": [[4.65, 13.2], [6.05, 13.2], [6.05, 13.5], [4.65, 13.5], [4.65, 13.2]], "colour": "#b9a68e", "metal": true},
+     {"cyl": [9.1, 0.4], "at": [0, 0, 6.6], "colour": "#050505"},
+     {"cyl": [1.3, 3.2], "at": [-1.4, -1.4, 6.9], "colour": "#d2a65c", "metal": true},
+     {"cyl": [1.3, 3.2], "at": [-1.4, 1.4, 6.9], "colour": "#d2a65c", "metal": true},
+     {"cyl": [1.3, 3.2], "at": [1.4, -1.4, 6.9], "colour": "#d2a65c", "metal": true},
+     {"cyl": [1.3, 3.2], "at": [1.4, 1.4, 6.9], "colour": "#d2a65c", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M3+R_FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "locking_nut"},
+   "material": "metal",
+   "colour": "#19191a",
+   "finish": "black, one band of diamond knurling, bright face, four gilt pins inside",
+   "detail": ["The unit comes without a headshell: the open end shows its bright face with two notches and four gilt pins."],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": {"v": 30.0, "c": "est", "src": null, "tol": 15, "how": "bayonet lock"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline with the knurled band", "pdf_page": 3},
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "open end with four pins",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_RESET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/14_Reloop-RP-5000-MK4.png",
+     "shows": "open end close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Revolve the profile, diamond knurl on the 3.9 mm band.", "Bore with a bright ring round it and four pins."],
+   "used_for": ["tonearm.locking_nut.nut"]
+  },
+  {
+   "id": "rear_shaft",
+   "name": "Weight shaft",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 13.95, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 48.9, "c": "drw", "src": "M3", "tol": 0.15, "how": "from the arm body to its rear end"}},
+   "dims": {
+    "line_w": {"v": 0.6, "c": "drw", "src": "M3", "tol": 0.15, "how": "white line along the top, 10.9 long"},
+    "bore_dia": {"v": 10.9, "c": "drw", "src": "M3R", "tol": 0.15},
+    "bore_flat_z": {"v": 120.4, "c": "drw", "src": "M3R", "tol": 0.15},
+    "groove": {"v": 1.3, "c": "drw", "src": "M3", "tol": 0.15, "how": "narrow groove where it meets the arm body"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear end of the arm body; runs to the rear",
+    "solids": [
+     {"rz": [[0, 0], [6.5, 0], [6.5, 1.3], [6.95, 1.6], [6.95, 47.4], [5.45, 48.9], [0, 48.9]]},
+     {"cyl": [9.5, 12], "at": [0, 0, 39], "cut": true},
+     {"cyl": [9.4, 0.4], "at": [0, 0, 39.1], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "metal tube",
+   "colour": "#19191b",
+   "finish": "satin black, short white line on top as the pointer of the scale",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline, groove and white line", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "open rear end", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "open rear end",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "thick shaft",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm; open at the rear."],
+   "used_for": ["tonearm.rear_shaft"]
+  },
+  {
+   "id": "pressure_ring",
+   "name": "Stylus pressure ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 30.5, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 8.2, "c": "drw", "src": "M3", "tol": 0.15, "how": "length along the arm"}},
+   "dims": {
+    "cone_dia_front": {"v": 15.6, "c": "drw", "src": "M3", "tol": 0.15},
+    "cone_dia_rear": {"v": 29.4, "c": "drw", "src": "M3", "tol": 0.15},
+    "knurl_len": {"v": 3.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "ribs": {"v": 96.0, "c": "drw", "src": "M3", "tol": 2, "how": "rib pitch 1.0 mm at the middle of the drawing"},
+    "scale_step_deg": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "long_mark": {"v": 2.6, "c": "drw", "src": "M3", "tol": 0.3},
+    "short_mark": {"v": 1.2, "c": "drw", "src": "M3", "tol": 0.3},
+    "figure_h": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.3, "how": "along the cone"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front end; runs to the rear",
+    "solids": [
+     {"rz": [[7.0, 0], [7.8, 0], [14.7, 3.85], [14.7, 4.35], [15.0, 4.4], [15.0, 8.1], [7.0, 8.1], [7.0, 0]]},
+     {
+      "xy": [
+       [14.9, 0.0], [15.242, 0.506], [14.868, 0.975], [15.176, 1.501], [14.773, 1.945], [15.045, 2.491], [14.614, 2.907], [14.85, 3.469], [14.392, 3.856], [14.591, 4.433],
+       [14.109, 4.789], [14.27, 5.378], [13.766, 5.702], [13.888, 6.3], [13.363, 6.59], [13.446, 7.195], [12.904, 7.45], [12.947, 8.059], [12.389, 8.278], [12.392, 8.888],
+       [11.821, 9.071], [11.784, 9.68], [11.202, 9.824], [11.126, 10.43], [10.536, 10.536], [10.42, 11.135], [9.824, 11.202], [9.669, 11.793], [9.071, 11.821], [8.877, 12.4],
+       [8.278, 12.389], [8.047, 12.954], [7.45, 12.904], [7.183, 13.452], [6.59, 13.363], [6.288, 13.893], [5.702, 13.766], [5.366, 14.275], [4.789, 14.109], [4.42, 14.595],
+       [3.856, 14.392], [3.456, 14.853], [2.907, 14.614], [2.478, 15.047], [1.945, 14.773], [1.488, 15.177], [0.975, 14.868], [0.492, 15.242], [0.0, 14.9], [-0.506, 15.242],
+       [-0.975, 14.868], [-1.501, 15.176], [-1.945, 14.773], [-2.491, 15.045], [-2.907, 14.614], [-3.469, 14.85], [-3.856, 14.392], [-4.433, 14.591], [-4.789, 14.109],
+       [-5.378, 14.27], [-5.702, 13.766], [-6.3, 13.888], [-6.59, 13.363], [-7.195, 13.446], [-7.45, 12.904], [-8.059, 12.947], [-8.278, 12.389], [-8.888, 12.392],
+       [-9.071, 11.821], [-9.68, 11.784], [-9.824, 11.202], [-10.43, 11.126], [-10.536, 10.536], [-11.135, 10.42], [-11.202, 9.824], [-11.793, 9.669], [-11.821, 9.071],
+       [-12.4, 8.877], [-12.389, 8.278], [-12.954, 8.047], [-12.904, 7.45], [-13.452, 7.183], [-13.363, 6.59], [-13.893, 6.288], [-13.766, 5.702], [-14.275, 5.366],
+       [-14.109, 4.789], [-14.595, 4.42], [-14.392, 3.856], [-14.853, 3.456], [-14.614, 2.907], [-15.047, 2.478], [-14.773, 1.945], [-15.177, 1.488], [-14.868, 0.975],
+       [-15.242, 0.492], [-14.9, 0.0], [-15.242, -0.506], [-14.868, -0.975], [-15.176, -1.501], [-14.773, -1.945], [-15.045, -2.491], [-14.614, -2.907], [-14.85, -3.469],
+       [-14.392, -3.856], [-14.591, -4.433], [-14.109, -4.789], [-14.27, -5.378], [-13.766, -5.702], [-13.888, -6.3], [-13.363, -6.59], [-13.446, -7.195], [-12.904, -7.45],
+       [-12.947, -8.059], [-12.389, -8.278], [-12.392, -8.888], [-11.821, -9.071], [-11.784, -9.68], [-11.202, -9.824], [-11.126, -10.43], [-10.536, -10.536],
+       [-10.42, -11.135], [-9.824, -11.202], [-9.669, -11.793], [-9.071, -11.821], [-8.877, -12.4], [-8.278, -12.389], [-8.047, -12.954], [-7.45, -12.904], [-7.183, -13.452],
+       [-6.59, -13.363], [-6.288, -13.893], [-5.702, -13.766], [-5.366, -14.275], [-4.789, -14.109], [-4.42, -14.595], [-3.856, -14.392], [-3.456, -14.853],
+       [-2.907, -14.614], [-2.478, -15.047], [-1.945, -14.773], [-1.488, -15.177], [-0.975, -14.868], [-0.492, -15.242], [-0.0, -14.9], [0.506, -15.242], [0.975, -14.868],
+       [1.501, -15.176], [1.945, -14.773], [2.491, -15.045], [2.907, -14.614], [3.469, -14.85], [3.856, -14.392], [4.433, -14.591], [4.789, -14.109], [5.378, -14.27],
+       [5.702, -13.766], [6.3, -13.888], [6.59, -13.363], [7.195, -13.446], [7.45, -12.904], [8.059, -12.947], [8.278, -12.389], [8.888, -12.392], [9.071, -11.821],
+       [9.68, -11.784], [9.824, -11.202], [10.43, -11.126], [10.536, -10.536], [11.135, -10.42], [11.202, -9.824], [11.793, -9.669], [11.821, -9.071], [12.4, -8.877],
+       [12.389, -8.278], [12.954, -8.047], [12.904, -7.45], [13.452, -7.183], [13.363, -6.59], [13.893, -6.288], [13.766, -5.702], [14.275, -5.366], [14.109, -4.789],
+       [14.595, -4.42], [14.392, -3.856], [14.853, -3.456], [14.614, -2.907], [15.047, -2.478], [14.773, -1.945], [15.177, -1.488], [14.868, -0.975], [15.242, -0.492]
+      ],
+      "holes": [
+       [
+        [7.0, 0.0], [6.894, 1.216], [6.578, 2.394], [6.062, 3.5], [5.362, 4.5], [4.5, 5.362], [3.5, 6.062], [2.394, 6.578], [1.216, 6.894], [0.0, 7.0], [-1.216, 6.894],
+        [-2.394, 6.578], [-3.5, 6.062], [-4.5, 5.362], [-5.362, 4.5], [-6.062, 3.5], [-6.578, 2.394], [-6.894, 1.216], [-7.0, 0.0], [-6.894, -1.216], [-6.578, -2.394],
+        [-6.062, -3.5], [-5.362, -4.5], [-4.5, -5.362], [-3.5, -6.062], [-2.394, -6.578], [-1.216, -6.894], [-0.0, -7.0], [1.216, -6.894], [2.394, -6.578], [3.5, -6.062],
+        [4.5, -5.362], [5.362, -4.5], [6.062, -3.5], [6.578, -2.394], [6.894, -1.216]
+       ]
+      ],
+      "h": 3.7,
+      "at": [0, 0, 4.35]
+     },
+     {"path": [[-0.0, -8.05, 0.1], [-0.0, -10.35, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [-0.0, -10.95, 1.718], [0.368, -11.119, 1.815], [0.529, -11.637, 2.108], [0.571, -12.553, 2.619], [0.433, -13.083, 2.912], [-0.0, -13.264, 3.009],
+       [-0.433, -13.083, 2.912], [-0.571, -12.553, 2.619], [-0.529, -11.637, 2.108], [-0.368, -11.119, 1.815], [-0.0, -10.95, 1.718]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[-1.259, -7.951, 0.1], [-1.424, -8.988, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-2.488, -7.656, 0.1], [-2.812, -8.655, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-3.655, -7.173, 0.1], [-4.131, -8.108, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-4.732, -6.513, 0.1], [-5.349, -7.362, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-5.692, -5.692, 0.1], [-7.319, -7.319, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [-7.011, -8.411, 1.718], [-6.837, -8.776, 1.815], [-7.045, -9.277, 2.108], [-7.599, -10.008, 2.619], [-8.045, -10.326, 2.912], [-8.493, -10.189, 3.009],
+       [-8.709, -9.772, 2.912], [-8.476, -9.276, 2.619], [-7.858, -8.599, 2.108], [-7.402, -8.305, 1.815], [-7.011, -8.411, 1.718]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[-7.727, -7.759, 1.718], [-7.825, -7.858, 1.796]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [-10.497, -8.109, 3.009], [-9.939, -8.784, 3.009], [-8.988, -8.145, 2.376], [-9.485, -7.973, 2.522], [-9.603, -7.481, 2.4], [-9.312, -7.071, 2.132],
+       [-8.747, -6.873, 1.815], [-8.353, -7.081, 1.718], [-8.211, -7.441, 1.791], [-8.406, -7.745, 1.986]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[-6.513, -4.732, 0.1], [-7.362, -5.349, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.173, -3.655, 0.1], [-8.108, -4.131, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.656, -2.488, 0.1], [-8.655, -2.812, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.951, -1.259, 0.1], [-8.988, -1.424, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-8.05, -0.0, 0.1], [-10.35, -0.0, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-12.693, -0.289, 2.692], [-13.263, 0.192, 3.009], [-10.949, 0.158, 1.718]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.951, 1.259, 0.1], [-8.988, 1.424, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.656, 2.488, 0.1], [-8.655, 2.812, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.173, 3.655, 0.1], [-8.108, 4.131, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-6.513, 4.732, 0.1], [-7.362, 5.349, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-5.692, 5.692, 0.1], [-7.319, 7.319, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-9.935, 7.906, 2.692], [-10.065, 8.64, 3.009], [-8.309, 7.132, 1.718]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-7.932, 7.548, 1.718], [-8.034, 7.645, 1.796]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [-8.345, 10.31, 3.009], [-9.008, 9.737, 3.009], [-8.347, 8.8, 2.376], [-8.187, 9.301, 2.522], [-7.697, 9.43, 2.4], [-7.281, 9.149, 2.132], [-7.07, 8.589, 1.815],
+       [-7.269, 8.19, 1.718], [-7.626, 8.04, 1.791], [-7.934, 8.228, 1.986]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[-4.732, 6.513, 0.1], [-5.349, 7.362, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-3.655, 7.173, 0.1], [-4.131, 8.108, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-2.488, 7.656, 0.1], [-2.812, 8.655, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-1.259, 7.951, 0.1], [-1.424, 8.988, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[-0.0, 8.05, 0.1], [-0.0, 10.35, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [-0.601, 12.639, 2.668], [-0.46, 13.082, 2.912], [-0.027, 13.264, 3.009], [0.46, 13.082, 2.912], [0.549, 12.641, 2.668], [0.327, 12.168, 2.4], [-0.356, 11.469, 2.01],
+       [-0.52, 10.938, 1.718], [0.52, 10.938, 1.718]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[1.259, 7.951, 0.1], [1.424, 8.988, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[2.488, 7.656, 0.1], [2.812, 8.655, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[3.655, 7.173, 0.1], [4.131, 8.108, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[4.732, 6.513, 0.1], [5.349, 7.362, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[5.692, 5.692, 0.1], [7.319, 7.319, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [7.631, 10.093, 2.668], [8.023, 10.343, 2.912], [8.472, 10.206, 3.009], [8.729, 9.754, 2.912], [8.516, 9.358, 2.668], [8.043, 9.137, 2.4], [7.07, 9.037, 2.01],
+       [6.604, 8.734, 1.718], [7.403, 8.068, 1.718]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[7.743, 7.743, 1.718], [7.842, 7.842, 1.796]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [10.514, 8.087, 3.009], [9.957, 8.764, 3.009], [9.005, 8.126, 2.376], [9.501, 7.954, 2.522], [9.618, 7.461, 2.4], [9.327, 7.052, 2.132], [8.762, 6.855, 1.815],
+       [8.367, 7.063, 1.718], [8.226, 7.424, 1.791], [8.422, 7.728, 1.986]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[6.513, 4.732, 0.1], [7.362, 5.349, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[7.173, 3.655, 0.1], [8.108, 4.131, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[7.656, 2.488, 0.1], [8.655, 2.812, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[7.951, 1.259, 0.1], [8.988, 1.424, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[8.05, 0.0, 0.1], [10.35, 0.0, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [12.77, 0.607, 2.741], [13.127, 0.407, 2.936], [13.264, -0.027, 3.009], [13.038, -0.458, 2.887], [12.6, -0.495, 2.644], [12.256, -0.329, 2.449], [12.172, 0.126, 2.4],
+       [12.08, -0.374, 2.351], [11.636, -0.553, 2.108], [11.118, -0.391, 1.815], [10.95, 0.023, 1.718], [11.074, 0.389, 1.791], [11.461, 0.545, 2.01]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[7.951, -1.259, 0.1], [8.988, -1.424, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[7.656, -2.488, 0.1], [8.655, -2.812, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[7.173, -3.655, 0.1], [8.108, -4.131, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[6.513, -4.732, 0.1], [7.362, -5.349, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[5.692, -5.692, 0.1], [7.319, -7.319, 1.383]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [10.197, -7.71, 2.741], [10.344, -8.093, 2.936], [10.171, -8.514, 3.009], [9.721, -8.7, 2.887], [9.361, -8.448, 2.644], [9.203, -8.1, 2.449], [9.43, -7.697, 2.4],
+       [9.039, -8.022, 2.351], [8.583, -7.875, 2.108], [8.29, -7.419, 1.815], [8.425, -6.994, 1.718], [8.755, -6.792, 1.791], [9.152, -6.92, 2.01]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[7.743, -7.743, 1.718], [7.842, -7.842, 1.796]], "dia": 0.24, "colour": "#c9c9c9"},
+     {
+      "path": [
+       [8.087, -10.514, 3.009], [8.764, -9.957, 3.009], [8.126, -9.005, 2.376], [7.954, -9.501, 2.522], [7.461, -9.618, 2.4], [7.052, -9.327, 2.132], [6.855, -8.762, 1.815],
+       [7.063, -8.367, 1.718], [7.424, -8.226, 1.791], [7.728, -8.422, 1.986]
+      ],
+      "dia": 0.24,
+      "colour": "#c9c9c9"
+     },
+     {"path": [[4.732, -6.513, 0.1], [5.349, -7.362, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[3.655, -7.173, 0.1], [4.131, -8.108, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[2.488, -7.656, 0.1], [2.812, -8.655, 0.685]], "dia": 0.24, "colour": "#c9c9c9"},
+     {"path": [[1.259, -7.951, 0.1], [1.424, -8.988, 0.685]], "dia": 0.24, "colour": "#c9c9c9"}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "stylus_pressure_ring"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, light printing on the cone, ribbed edge",
+   "printed": ["0", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "a mark every 0.1"],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline and scale", "pdf_page": 3},
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "scale on the cone",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "ribs",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": [
+    "Revolve the profile, fine ribs on the edge.",
+    "The scale on the cone is given as thin strokes that lie on it: 0 on top, 0.5 every 45 degrees clockwise seen from the front, a short mark every 0.1. Replace them by a print of the same size if you like."
+   ],
+   "used_for": ["tonearm.pressure_ring"]
+  },
+  {
+   "id": "counterweight",
+   "name": "Balance weight",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 31.0, "c": "drw", "src": "M3", "tol": 0.15}, "h": {"v": 25.7, "c": "drw", "src": "M3", "tol": 0.15, "how": "length along the arm"}},
+   "dims": {
+    "body_len": {"v": 16.7, "c": "drw", "src": "M3", "tol": 0.15},
+    "band_core_dia": {"v": 27.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "rear_ring_dia": {"v": 30.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "bore_dia": {"v": 15.1, "c": "drw", "src": "M3R", "tol": 0.15},
+    "rear_bevel_dia": {"v": 29.0, "c": "drw", "src": "M3R", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front end; runs to the rear",
+    "solids": [
+     {
+      "rz": [
+       [7.0, 0], [14.4, 0], [15.5, 0.6], [15.5, 16.2], [15.0, 16.7], [13.75, 16.8], [13.75, 23.6], [15.0, 23.7], [15.0, 25.2], [14.5, 25.7], [7.55, 25.4], [7.0, 24.6],
+       [7.0, 0]
+      ]
+     }
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.2
+   },
+   "look": {"type": "counterweight"},
+   "material": "metal",
+   "colour": "#1b1b1d",
+   "finish": "satin black",
+   "detail": [
+    "Plain body, a toothed band near the rear end, a flat rear face with a round bore in which the open shaft shows.",
+    "In the test photos R_RIGHT and R_LEFT the weight sits on the shaft back to front; the maker pictures and the manual show it as given here."
+   ],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null, "travel_mm": {"v": 10.0, "c": "est", "src": null, "tol": 4, "how": "moves on its thread"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline and band", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "rear face", "pdf_page": 3},
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_BA.jpg",
+     "shows": "rear face",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["tonearm.counterweight"]
+  },
+  {
+   "id": "weight_band",
+   "name": "Toothed band of the weight",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 30.9, "c": "drw", "src": "M3", "tol": 0.3}, "h": {"v": 7.0, "c": "drw", "src": "M3", "tol": 0.15, "how": "both rows"}},
+   "dims": {"teeth": {"v": 59.0, "c": "drw", "src": "M3", "tol": 1, "how": "tooth pitch 6.1 degrees in the drawing"}},
+   "profile": {
+    "kind": "solids",
+    "base": "front edge of the first row; runs to the rear",
+    "solids": [
+     {
+      "xy": [
+       [14.985, -0.68], [15.445, -0.404], [15.445, 0.404], [14.985, 0.68], [14.972, 0.916], [15.4, 1.24], [15.314, 2.044], [14.827, 2.269], [14.79, 2.502], [15.181, 2.869],
+       [15.01, 3.66], [14.502, 3.833], [14.44, 4.06], [14.79, 4.467], [14.536, 5.235], [14.013, 5.352], [13.927, 5.572], [14.232, 6.014], [13.897, 6.75], [13.364, 6.811],
+       [13.255, 7.021], [13.512, 7.492], [13.101, 8.189], [12.565, 8.193], [12.434, 8.39], [12.639, 8.886], [12.156, 9.535], [11.622, 9.483], [11.472, 9.664],
+       [11.623, 10.179], [11.074, 10.773], [10.549, 10.664], [10.38, 10.829], [10.475, 11.357], [9.866, 11.89], [9.355, 11.725], [9.17, 11.871], [9.208, 12.406],
+       [8.546, 12.871], [8.056, 12.653], [7.856, 12.778], [7.838, 13.314], [7.13, 13.706], [6.666, 13.438], [6.453, 13.541], [6.378, 14.072], [5.633, 14.387], [5.199, 14.07],
+       [4.977, 14.15], [4.846, 14.67], [4.072, 14.904], [3.674, 14.543], [3.445, 14.599], [3.259, 15.102], [2.464, 15.252], [2.108, 14.851], [1.874, 14.882], [1.635, 15.363],
+       [0.829, 15.428], [0.517, 14.991], [0.281, 14.997], [-0.007, 15.45], [-0.815, 15.428], [-1.079, 14.961], [-1.314, 14.942], [-1.649, 15.362], [-2.451, 15.254],
+       [-2.663, 14.762], [-2.895, 14.718], [-3.273, 15.099], [-4.058, 14.907], [-4.217, 14.395], [-4.443, 14.327], [-4.859, 14.666], [-5.62, 14.392], [-5.723, 13.865],
+       [-5.941, 13.773], [-6.39, 14.066], [-7.118, 13.713], [-7.165, 13.178], [-7.371, 13.064], [-7.849, 13.308], [-8.535, 12.878], [-8.525, 12.342], [-8.718, 12.206],
+       [-9.219, 12.398], [-9.856, 11.898], [-9.789, 11.366], [-9.966, 11.21], [-10.485, 11.348], [-11.064, 10.783], [-10.941, 10.261], [-11.101, 10.088], [-11.632, 10.169],
+       [-12.148, 9.546], [-11.97, 9.04], [-12.111, 8.85], [-12.647, 8.875], [-13.094, 8.201], [-12.863, 7.716], [-12.983, 7.513], [-13.518, 7.48], [-13.891, 6.763],
+       [-13.61, 6.305], [-13.708, 6.091], [-14.237, 6.001], [-14.531, 5.248], [-14.203, 4.823], [-14.278, 4.599], [-14.794, 4.454], [-15.007, 3.673], [-14.636, 3.286],
+       [-14.686, 3.055], [-15.184, 2.856], [-15.312, 2.057], [-14.902, 1.712], [-14.927, 1.477], [-15.401, 1.226], [-15.444, 0.418], [-15.0, 0.118], [-15.0, -0.118],
+       [-15.444, -0.418], [-15.401, -1.226], [-14.927, -1.477], [-14.902, -1.712], [-15.312, -2.057], [-15.184, -2.856], [-14.686, -3.055], [-14.636, -3.286],
+       [-15.007, -3.673], [-14.794, -4.454], [-14.278, -4.599], [-14.203, -4.823], [-14.531, -5.248], [-14.237, -6.001], [-13.708, -6.091], [-13.61, -6.305],
+       [-13.891, -6.763], [-13.518, -7.48], [-12.983, -7.513], [-12.863, -7.716], [-13.094, -8.201], [-12.647, -8.875], [-12.111, -8.85], [-11.97, -9.04], [-12.148, -9.546],
+       [-11.632, -10.169], [-11.101, -10.088], [-10.941, -10.261], [-11.064, -10.783], [-10.485, -11.348], [-9.966, -11.21], [-9.789, -11.366], [-9.856, -11.898],
+       [-9.219, -12.398], [-8.718, -12.206], [-8.525, -12.342], [-8.535, -12.878], [-7.849, -13.308], [-7.371, -13.064], [-7.165, -13.178], [-7.118, -13.713],
+       [-6.39, -14.066], [-5.941, -13.773], [-5.723, -13.865], [-5.62, -14.392], [-4.859, -14.666], [-4.443, -14.327], [-4.217, -14.395], [-4.058, -14.907],
+       [-3.273, -15.099], [-2.895, -14.718], [-2.663, -14.762], [-2.451, -15.254], [-1.649, -15.362], [-1.314, -14.942], [-1.079, -14.961], [-0.815, -15.428],
+       [-0.007, -15.45], [0.281, -14.997], [0.517, -14.991], [0.829, -15.428], [1.635, -15.363], [1.874, -14.882], [2.108, -14.851], [2.464, -15.252], [3.259, -15.102],
+       [3.445, -14.599], [3.674, -14.543], [4.072, -14.904], [4.846, -14.67], [4.977, -14.15], [5.199, -14.07], [5.633, -14.387], [6.378, -14.072], [6.453, -13.541],
+       [6.666, -13.438], [7.13, -13.706], [7.838, -13.314], [7.856, -12.778], [8.056, -12.653], [8.546, -12.871], [9.208, -12.406], [9.17, -11.871], [9.355, -11.725],
+       [9.866, -11.89], [10.475, -11.357], [10.38, -10.829], [10.549, -10.664], [11.074, -10.773], [11.623, -10.179], [11.472, -9.664], [11.622, -9.483], [12.156, -9.535],
+       [12.639, -8.886], [12.434, -8.39], [12.565, -8.193], [13.101, -8.189], [13.512, -7.492], [13.255, -7.021], [13.364, -6.811], [13.897, -6.75], [14.232, -6.014],
+       [13.927, -5.572], [14.013, -5.352], [14.536, -5.235], [14.79, -4.467], [14.44, -4.06], [14.502, -3.833], [15.01, -3.66], [15.181, -2.869], [14.79, -2.502],
+       [14.827, -2.269], [15.314, -2.044], [15.4, -1.24], [14.972, -0.916]
+      ],
+      "h": 3.1,
+      "at": [0, 0, 0.15]
+     },
+     {
+      "xy": [
+       [14.985, -0.68], [15.445, -0.404], [15.445, 0.404], [14.985, 0.68], [14.972, 0.916], [15.4, 1.24], [15.314, 2.044], [14.827, 2.269], [14.79, 2.502], [15.181, 2.869],
+       [15.01, 3.66], [14.502, 3.833], [14.44, 4.06], [14.79, 4.467], [14.536, 5.235], [14.013, 5.352], [13.927, 5.572], [14.232, 6.014], [13.897, 6.75], [13.364, 6.811],
+       [13.255, 7.021], [13.512, 7.492], [13.101, 8.189], [12.565, 8.193], [12.434, 8.39], [12.639, 8.886], [12.156, 9.535], [11.622, 9.483], [11.472, 9.664],
+       [11.623, 10.179], [11.074, 10.773], [10.549, 10.664], [10.38, 10.829], [10.475, 11.357], [9.866, 11.89], [9.355, 11.725], [9.17, 11.871], [9.208, 12.406],
+       [8.546, 12.871], [8.056, 12.653], [7.856, 12.778], [7.838, 13.314], [7.13, 13.706], [6.666, 13.438], [6.453, 13.541], [6.378, 14.072], [5.633, 14.387], [5.199, 14.07],
+       [4.977, 14.15], [4.846, 14.67], [4.072, 14.904], [3.674, 14.543], [3.445, 14.599], [3.259, 15.102], [2.464, 15.252], [2.108, 14.851], [1.874, 14.882], [1.635, 15.363],
+       [0.829, 15.428], [0.517, 14.991], [0.281, 14.997], [-0.007, 15.45], [-0.815, 15.428], [-1.079, 14.961], [-1.314, 14.942], [-1.649, 15.362], [-2.451, 15.254],
+       [-2.663, 14.762], [-2.895, 14.718], [-3.273, 15.099], [-4.058, 14.907], [-4.217, 14.395], [-4.443, 14.327], [-4.859, 14.666], [-5.62, 14.392], [-5.723, 13.865],
+       [-5.941, 13.773], [-6.39, 14.066], [-7.118, 13.713], [-7.165, 13.178], [-7.371, 13.064], [-7.849, 13.308], [-8.535, 12.878], [-8.525, 12.342], [-8.718, 12.206],
+       [-9.219, 12.398], [-9.856, 11.898], [-9.789, 11.366], [-9.966, 11.21], [-10.485, 11.348], [-11.064, 10.783], [-10.941, 10.261], [-11.101, 10.088], [-11.632, 10.169],
+       [-12.148, 9.546], [-11.97, 9.04], [-12.111, 8.85], [-12.647, 8.875], [-13.094, 8.201], [-12.863, 7.716], [-12.983, 7.513], [-13.518, 7.48], [-13.891, 6.763],
+       [-13.61, 6.305], [-13.708, 6.091], [-14.237, 6.001], [-14.531, 5.248], [-14.203, 4.823], [-14.278, 4.599], [-14.794, 4.454], [-15.007, 3.673], [-14.636, 3.286],
+       [-14.686, 3.055], [-15.184, 2.856], [-15.312, 2.057], [-14.902, 1.712], [-14.927, 1.477], [-15.401, 1.226], [-15.444, 0.418], [-15.0, 0.118], [-15.0, -0.118],
+       [-15.444, -0.418], [-15.401, -1.226], [-14.927, -1.477], [-14.902, -1.712], [-15.312, -2.057], [-15.184, -2.856], [-14.686, -3.055], [-14.636, -3.286],
+       [-15.007, -3.673], [-14.794, -4.454], [-14.278, -4.599], [-14.203, -4.823], [-14.531, -5.248], [-14.237, -6.001], [-13.708, -6.091], [-13.61, -6.305],
+       [-13.891, -6.763], [-13.518, -7.48], [-12.983, -7.513], [-12.863, -7.716], [-13.094, -8.201], [-12.647, -8.875], [-12.111, -8.85], [-11.97, -9.04], [-12.148, -9.546],
+       [-11.632, -10.169], [-11.101, -10.088], [-10.941, -10.261], [-11.064, -10.783], [-10.485, -11.348], [-9.966, -11.21], [-9.789, -11.366], [-9.856, -11.898],
+       [-9.219, -12.398], [-8.718, -12.206], [-8.525, -12.342], [-8.535, -12.878], [-7.849, -13.308], [-7.371, -13.064], [-7.165, -13.178], [-7.118, -13.713],
+       [-6.39, -14.066], [-5.941, -13.773], [-5.723, -13.865], [-5.62, -14.392], [-4.859, -14.666], [-4.443, -14.327], [-4.217, -14.395], [-4.058, -14.907],
+       [-3.273, -15.099], [-2.895, -14.718], [-2.663, -14.762], [-2.451, -15.254], [-1.649, -15.362], [-1.314, -14.942], [-1.079, -14.961], [-0.815, -15.428],
+       [-0.007, -15.45], [0.281, -14.997], [0.517, -14.991], [0.829, -15.428], [1.635, -15.363], [1.874, -14.882], [2.108, -14.851], [2.464, -15.252], [3.259, -15.102],
+       [3.445, -14.599], [3.674, -14.543], [4.072, -14.904], [4.846, -14.67], [4.977, -14.15], [5.199, -14.07], [5.633, -14.387], [6.378, -14.072], [6.453, -13.541],
+       [6.666, -13.438], [7.13, -13.706], [7.838, -13.314], [7.856, -12.778], [8.056, -12.653], [8.546, -12.871], [9.208, -12.406], [9.17, -11.871], [9.355, -11.725],
+       [9.866, -11.89], [10.475, -11.357], [10.38, -10.829], [10.549, -10.664], [11.074, -10.773], [11.623, -10.179], [11.472, -9.664], [11.622, -9.483], [12.156, -9.535],
+       [12.639, -8.886], [12.434, -8.39], [12.565, -8.193], [13.101, -8.189], [13.512, -7.492], [13.255, -7.021], [13.364, -6.811], [13.897, -6.75], [14.232, -6.014],
+       [13.927, -5.572], [14.013, -5.352], [14.536, -5.235], [14.79, -4.467], [14.44, -4.06], [14.502, -3.833], [15.01, -3.66], [15.181, -2.869], [14.79, -2.502],
+       [14.827, -2.269], [15.314, -2.044], [15.4, -1.24], [14.972, -0.916]
+      ],
+      "h": 3.1,
+      "at": [0, 0, 3.75]
+     },
+     {"cyl": [29.4, 7.0]}
+    ],
+    "c": "drw",
+    "src": "M3",
+    "tol": 0.3
+   },
+   "look": {"type": "ring"},
+   "material": "metal",
+   "colour": "#141415",
+   "finish": "satin black",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "two rows of teeth with a groove between", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Two toothed rows side by side."],
+   "used_for": ["tonearm.weight_band"]
+  },
+  {
+   "id": "rest_housing",
+   "name": "Arm rest housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 45.8, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 8.6, "c": "drw", "src": "M3R", "tol": 0.4, "how": "from 100.7 to 109.3"}
+   },
+   "dims": {
+    "boss_dia": {"v": 9.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "boss_h": {"v": 1.2, "c": "photo", "src": "R_RIGHT+R_LEFT+R_FRONT+R_UNDER", "tol": 0.5, "how": "three low photos of front and both ends solved together with the underside"},
+    "end_y": {"v": 153.6, "c": "drw", "src": "M3", "tol": 0.15},
+    "hangs_below": {"v": 1.2, "c": "photo", "src": "R_RIGHT+R_LEFT+R_FRONT+R_UNDER", "tol": 0.5, "how": "its front end hangs down beside the ribbed ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "100.7 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [[-11.0, 12.0], [-10.0, 40.6], [-7.4, 52.9], [-5.8, 55.1], [-3.5, 57.0], [-0.9, 57.8], [1.8, 57.6], [4.2, 56.6], [6.1, 54.8], [7.4, 52.5], [10.0, 14.0]],
+      "h": 8.6,
+      "round": 0.5
+     },
+     {
+      "xy": [[-8.9, 46.0], [-7.4, 52.9], [-5.8, 55.1], [-3.5, 57.0], [-0.9, 57.8], [1.8, 57.6], [4.2, 56.6], [6.1, 54.8], [7.4, 52.5], [7.7, 46.0]],
+      "h": 2.0,
+      "at": [0, 0, -1.2]
+     },
+     {"cyl": [9.0, 1.2], "at": [0, 50.0, 8.6], "bevel": 0.3},
+     {"cyl": [8.5, 0.3], "at": [0, 29.9, 8.6], "bevel": 0.1},
+     {"cyl": [3.6, 0.7], "at": [0, 29.9, 8.6], "colour": "#77777a", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M3+R_RIGHT",
+    "tol": 0.4
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "outline", "pdf_page": 3},
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "bar with the boss of the rest",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "round end from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "flat nose",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Long flat nose that carries rest and clamp."],
+   "used_for": ["tonearm.rest_housing"]
+  },
+  {
+   "id": "arm_rest",
+   "name": "Arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "d": {"v": 7.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "h": {"v": 25.2, "c": "photo", "src": "PP+FR", "tol": 1.0, "how": "from 110.5 to 135.7; R_RIGHT gives 135.0"}
+   },
+   "dims": {
+    "prong_w": {"v": 2.8, "c": "est", "src": null, "tol": 0.8, "how": "same arm family: PLX-500 number, looks the same in PP, AB1 and R_FRONT"},
+    "prong_top_z": {"v": 135.7, "c": "photo", "src": "PP+FR", "tol": 1.0, "how": "both angled maker photos, cameras solved on the strobe dots"},
+    "saddle_dia": {"v": 9.5, "c": "drw", "src": "M3", "tol": 0.15, "how": "the tube lies in it"},
+    "turned_deg": {"v": 10.0, "c": "drw", "src": "M3", "tol": 0.15, "how": "counterclockwise seen from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "110.5 above the desk; the point is the boss, x 378.4, y 145.8; pull the front outline 7.0 deep",
+    "solids": [
+     {
+      "pts": [
+       [-11.9, 7.0], [-11.6, 7.8], [-10.9, 8.2], [-4.5, 8.2], [-3.3, 7.5], [-1.5, 7.2], [0.3, 7.5], [1.5, 8.2], [2.6, 9.6], [3.3, 11.4], [3.5, 12.8], [3.5, 23.9],
+       [3.75, 24.6], [4.3, 25.1], [4.9, 25.2], [5.5, 25.05], [6.05, 24.5], [6.3, 23.8], [6.3, 7.4], [5.95, 6.2], [4.85, 3.6], [3.7, 1.3], [3.2, 0], [-3.1, 0], [-3.75, 2.3],
+       [-4.4, 4.2], [-5.7, 5.0], [-8.4, 5.5], [-10.75, 5.9], [-11.6, 6.2]
+      ],
+      "d": 7.0,
+      "round": 0.3
+     }
+    ],
+    "c": "drw",
+    "src": "M3+R_RIGHT+FAM",
+    "tol": 0.8
+   },
+   "look": {"type": "arm_rest"},
+   "material": "plastic",
+   "colour": "#151516",
+   "finish": "satin black",
+   "detail": [
+    "One piece: a short flat arm on the left, a shallow saddle for the tube, a tall thin prong on the right with a rounded top.",
+    "Below the saddle it narrows to a stem on the round boss."
+   ],
+   "references": [
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_AB1.jpg",
+     "shows": "free of the arm: prong, saddle and left arm",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "prong from the right",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Pull the front outline 7 mm deep, round the edges .3 mm."],
+   "used_for": ["tonearm.arm_rest.rest"]
+  },
+  {
+   "id": "arm_clamp",
+   "name": "Arm clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.0, "c": "est", "src": null, "tol": 0.8, "how": "same arm family: PLX-500 number, looks the same in PP, AB1 and R_FRONT"},
+    "d": {"v": 2.0, "c": "drw", "src": "M3", "tol": 0.15, "how": "thickness along the tube"},
+    "h": {"v": 14.5, "c": "est", "src": null, "tol": 0.8, "how": "same arm family: PLX-500 number, looks the same in PP, AB1 and R_FRONT"}
+   },
+   "dims": {
+    "over_tube": {"v": 2.3, "c": "est", "src": null, "tol": 0.8, "how": "same arm family: PLX-500 number, looks the same in PP, AB1 and R_FRONT"},
+    "behind_rest": {"v": 2.0, "c": "drw", "src": "M3", "tol": 0.4, "how": "distance to the rest"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the middle of the tube in the rest",
+    "solids": [
+     {
+      "pts": [
+       [-8.95, 8.4], [-8.45, 8.95], [-7.6, 8.75], [-5.5, 7.25], [-4.0, 6.9], [-1.8, 6.95], [0.2, 6.98], [2.6, 6.45], [4.6, 5.55], [6.7, 4.3], [8.2, 2.4], [8.95, 0],
+       [8.7, -1.7], [7.2, -4.3], [5.8, -5.5], [4.6, -5.4], [4.8, -1.3], [4.9, 0.0], [4.733, 1.268], [4.244, 2.45], [3.465, 3.465], [2.45, 4.244], [1.268, 4.733], [0.0, 4.9],
+       [-1.268, 4.733], [-2.45, 4.244], [-3.465, 3.465], [-4.244, 2.45], [-4.733, 1.268], [-4.9, 0.0], [-4.6, -1.7], [-4.9, -1.2], [-6.0, 1.8], [-7.05, 3.4]
+      ],
+      "d": 2.0,
+      "round": 0.3
+     }
+    ],
+    "c": "est",
+    "src": "FAM+TP+AB1",
+    "tol": 0.8
+   },
+   "look": {"type": "arm_clamp"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": ["The drawing in the manual shows it swung open to the right; TP and R_TOP show it closed over the tube."],
+   "motion": {"kind": "swing", "axis": "along the arm", "range_deg": {"v": 100.0, "c": "est", "src": null, "tol": 30, "how": "swings off the tube to the right"}},
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "closed over the tube",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "swung open: 12.4 wide, 2.0 thick", "pdf_page": 3},
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_AB1.jpg",
+     "shows": "hook beside the prong",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Flat hook 2 mm thick behind the rest: over the tube, a tab that points up on the left, a round hub behind the prong."],
+   "unknown": ["its exact front outline: taken from the PLX-500"],
+   "used_for": ["tonearm.arm_clamp.strap"]
+  },
+  {
+   "id": "lifter_bar",
+   "name": "Arm lifter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "from x 341.7 to 387.2"},
+    "d": {"v": 26.8, "c": "drw", "src": "M3", "tol": 0.4},
+    "h": {"v": 7.0, "c": "est", "src": null, "tol": 0.8, "how": "its ridge is measured at 113.8 (FR) and 114.4 (PP); the thickness is that of the PLX-500"}
+   },
+   "dims": {
+    "radius": {"v": 37.7, "c": "drw", "src": "M3", "tol": 0.15},
+    "band_w": {"v": 4.5, "c": "drw", "src": "M3", "tol": 0.15},
+    "ridge_w": {"v": 2.2, "c": "drw", "src": "M3", "tol": 0.15},
+    "end_right_deg": {"v": 169.9, "c": "drw", "src": "M3", "tol": 1, "how": "degrees from the rear edge, clockwise"},
+    "end_left_deg": {"v": 246.1, "c": "drw", "src": "M3", "tol": 1},
+    "ridge_right_deg": {"v": 180.0, "c": "drw", "src": "M3", "tol": 1},
+    "post_dia": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "post_seat_dia": {"v": 4.1, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "106.9 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [
+       [7.006, 39.331], [4.377, 39.71], [1.729, 39.913], [-0.927, 39.939], [-3.579, 39.789], [-6.215, 39.464], [-8.824, 38.963], [-11.393, 38.291], [-13.912, 37.449],
+       [-16.37, 36.442], [-18.755, 35.274], [-21.058, 33.95], [-23.267, 32.475], [-25.374, 30.857], [-27.368, 29.103], [-29.241, 27.22], [-30.985, 25.217], [-32.593, 23.102],
+       [-34.056, 20.886], [-35.368, 18.577], [-36.524, 16.185], [-36.717, 15.329], [-36.567, 14.464], [-36.097, 13.722], [-35.379, 13.217], [-34.522, 13.025],
+       [-33.657, 13.175], [-32.916, 13.644], [-32.41, 14.362], [-31.384, 16.484], [-30.22, 18.533], [-28.921, 20.5], [-27.495, 22.377], [-25.948, 24.154], [-24.285, 25.825],
+       [-22.516, 27.382], [-20.646, 28.817], [-18.686, 30.125], [-16.643, 31.3], [-14.526, 32.337], [-12.345, 33.231], [-10.11, 33.978], [-7.83, 34.575], [-5.515, 35.018],
+       [-3.176, 35.307], [-0.823, 35.44], [1.534, 35.417], [3.884, 35.237], [6.217, 34.901], [7.094, 34.918], [7.899, 35.27], [8.507, 35.904], [8.826, 36.721],
+       [8.809, 37.599], [8.457, 38.403], [7.824, 39.011]
+      ],
+      "h": 5.3,
+      "round": 0.4
+     },
+     {
+      "xy": [
+       [0.0, 38.8], [-2.237, 38.735], [-4.466, 38.542], [-6.681, 38.22], [-8.873, 37.772], [-11.036, 37.197], [-13.162, 36.499], [-15.244, 35.68], [-17.276, 34.742],
+       [-19.25, 33.688], [-21.16, 32.522], [-23.0, 31.248], [-24.763, 29.87], [-26.444, 28.393], [-28.037, 26.821], [-29.537, 25.16], [-30.938, 23.415], [-32.237, 21.593],
+       [-33.428, 19.698], [-34.508, 17.738], [-35.473, 15.719], [-35.567, 15.301], [-35.494, 14.878], [-35.264, 14.515], [-34.913, 14.268], [-34.494, 14.174],
+       [-34.071, 14.248], [-33.709, 14.477], [-33.462, 14.828], [-32.551, 16.733], [-31.532, 18.581], [-30.409, 20.368], [-29.184, 22.088], [-27.862, 23.733],
+       [-26.447, 25.3], [-24.945, 26.783], [-23.359, 28.176], [-21.696, 29.476], [-19.961, 30.678], [-18.159, 31.778], [-16.297, 32.772], [-14.38, 33.657], [-12.416, 34.43],
+       [-10.41, 35.088], [-8.37, 35.63], [-6.302, 36.053], [-4.213, 36.357], [-2.11, 36.539], [0.0, 36.6], [0.421, 36.684], [0.778, 36.922], [1.016, 37.279], [1.1, 37.7],
+       [1.016, 38.121], [0.778, 38.478], [0.421, 38.716]
+      ],
+      "h": 7.0,
+      "colour": "#2a2a2c",
+      "round": 0.4
+     },
+     {"cyl": [3.0, 6.4], "at": [-23.82, 23.98, -6.0], "colour": "#8d8d90", "metal": true},
+     {"cyl": [8.2, 3.0], "at": [-23.82, 23.98, -0.4]},
+     {"xy": [[-27.0, 23.5], [-22.0, 20.5], [-9.0, 31.0], [-9.0, 36.5], [-14.0, 35.5]], "h": 2.6, "at": [0, 0, -0.2]}
+    ],
+    "c": "drw",
+    "src": "M3+FAM",
+    "tol": 0.8
+   },
+   "look": {"type": "arm_lift"},
+   "material": "plastic with a soft ridge",
+   "colour": "#121213",
+   "finish": "satin black",
+   "detail": ["A curved bar round the pivot with round ends; it runs on under the tube to the right of the rest.", "The tube lies on the soft ridge when the arm is lifted."],
+   "motion": {"kind": "lift", "axis": "z", "travel_mm": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "arm up and down"}},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "curved bar with its ridge and post", "pdf_page": 3},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_TP.jpg",
+     "shows": "the same",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "bar from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/8/248057_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rp-5000-mk4"
+    }
+   ],
+   "build": ["Curved band with a narrow ridge on top, one post below."],
+   "unknown": ["its thickness: taken from the PLX-500"],
+   "used_for": ["tonearm.arm_lifter.bar"]
+  },
+  {
+   "id": "lifter_lever",
+   "name": "Arm lifter lever",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.5, "c": "drw", "src": "M3", "tol": 0.3, "how": "thick end of the handle"},
+    "h": {"v": 29.0, "c": "drw", "src": "M3R", "tol": 0.15, "how": "from 100.0 to 129.0"}
+   },
+   "dims": {
+    "handle_len": {"v": 17.7, "c": "drw", "src": "M3", "tol": 1, "how": "in space, from plan and rear view"},
+    "tip_dia": {"v": 3.0, "c": "drw", "src": "M3", "tol": 0.15},
+    "tip_z": {"v": 127.5, "c": "drw", "src": "M3R", "tol": 0.15, "how": "middle of the round tip"},
+    "rod_dia": {"v": 2.4, "c": "drw", "src": "M3", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "100.7 above the desk; the point is the middle of the slot",
+    "solids": [
+     {"path": [[0.0, -1.4, -1.2], [0.2, -0.4, 3.3], [0.6, 2.6, 9.3], [1.1, 5.6, 13.8]], "dia": 2.4},
+     {"rz": [[0, 0], [2.3, 0], [2.75, 3.2], [1.5, 16.3], [1.25, 17.2], [0.7, 17.8], [0, 18.0]], "at": [1.1, 5.4, 13.5], "axis": [1.9, 11.9, 13.0]}
+    ],
+    "c": "drw",
+    "src": "M3+M3R",
+    "tol": 0.6
+   },
+   "look": {"type": "cue_lever"},
+   "material": "plastic handle on a bent rod",
+   "colour": "#141415",
+   "finish": "satin black handle, dark metal rod",
+   "detail": ["As drawn in the manual and in the test photos: it points up to the player. In TP and PP the handle is turned to the right on its rod."],
+   "motion": {"kind": "swing", "axis": "x", "range_deg": {"v": 50.0, "c": "est", "src": null, "tol": 15, "how": "from arm down to arm up"}, "positions": ["up", "down"]},
+   "references": [
+    {"source": "M3", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "plan", "pdf_page": 3},
+    {"source": "M3R", "url": "https://www.reloop.com/media/custom/upload/Reloop-248057_Reloop_IM.pdf", "shows": "height", "pdf_page": 3},
+    {
+     "source": "R_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/07_Reloop-RP-5000-MK4.png",
+     "shows": "outline from the right",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    },
+    {
+     "source": "R_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/04/06_Reloop-RP-5000-MK4.png",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/reloop-rp-5000-mk4-dj-plattenspieler-im-test/"
+    }
+   ],
+   "build": ["Bent rod out of the slot, on it a handle that is thickest near the rod and runs out to a small round tip."],
+   "used_for": ["tonearm.lifter_lever.lever"]
+  }
+ ]
+}

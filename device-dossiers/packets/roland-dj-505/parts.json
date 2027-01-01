@@ -1,0 +1,4282 @@
+{
+ "schema": "parts/2.0",
+ "id": "roland-dj-505",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "slab",
+   "name": "Upper case: flat slab with the front, rear and end walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 530.0,
+     "c": "photo",
+     "src": "TOP+FRONT",
+     "tol": 0.4,
+     "how": "top face; the lower rim of the slab is 1.1 mm wider on each side and gives the published 530 + 2.2"
+    },
+    "d": {"v": 386.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "top face; the circles of the panel are round at this depth"},
+    "h": {
+     "v": 25.0,
+     "c": "photo",
+     "src": "FRONT+REAR",
+     "tol": 0.5,
+     "how": "top face above the desk, both straight pictures and five solved pictures - joint between the upper slab and the lower case, desk = 0"
+    }
+   },
+   "dims": {
+    "top_width": {"v": 527.8, "c": "photo", "src": "TOP+FRONT", "tol": 0.4, "how": "top face; the lower rim of the slab is 1.1 mm wider on each side and gives the published 530"},
+    "bottom_width": {"v": 530.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "end_wall_lean_out": {"v": 1.1, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "straight front render"},
+    "pocket_w": 523.2,
+    "pocket_d": 381.8,
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a let-in panel"},
+    "rim_w": {"v": 2.29, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "outline",
+    "pts": [[-1.1, 27.0], [528.9, 27.0], [527.8, 52.0], [0, 52.0]],
+    "base": "the desk; the slab starts at the joint",
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#19191b",
+   "finish": "fine matt texture, sharp edges",
+   "detail": [
+    "One flat slab over the whole plan, 25 mm high; both ends lean out 1.1 mm toward the bottom.",
+    "The deck and mixer panels are let in: a rim 2.3 mm wide stays on both ends and at the front. Behind the panels the TR-S band is part of the same surface up to the edges.",
+    "White maker and partner names stand on all four walls: blank zones."
+   ],
+   "references": [
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "front right corner with rim, joint and lower case",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_L",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_c9c46772-71ee-4d58-b832-7acdc7e1a4e8.webp",
+     "shows": "left end on a used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Extrude the outline over the depth.", "Pocket for the panels.", "0.5 mm chamfer on the upright edges."],
+   "unknown": ["wall thickness", "lean of the front and rear wall (drawn upright)"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Lower case with slanted ends",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 491.6, "c": "photo", "src": "FRONT+PART1", "tol": 0.6, "how": "at the joint"},
+    "d": {"v": 383.4, "c": "photo", "src": "PART1+TOP", "tol": 1.5, "how": "top face depth less the rear wall"},
+    "h": {
+     "v": 24.7,
+     "c": "photo",
+     "src": "FRONT+REAR+PART1",
+     "tol": 0.5,
+     "how": "joint between the upper slab and the lower case, desk = 0 - feet below the case, read on the front, the rear and the low close-up"
+    }
+   },
+   "dims": {
+    "width_at_joint": {"v": 491.6, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "straight front render"},
+    "width_at_bottom": {"v": 450.4, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "straight front render"},
+    "end_slope_from_upright_deg": {"v": 39.8, "c": "photo", "src": "FRONT", "tol": 1.5, "how": "straight front render"},
+    "joint_groove_h": {"v": 0.4, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "straight front render"},
+    "step_under_slab": {"v": 19.2, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "straight front render"}
+   },
+   "profile": {
+    "kind": "outline",
+    "pts": [[-245.8, 24.7], [-224.8, 0.3], [-224.3, 0], [224.3, 0], [224.8, 0.3], [245.8, 24.7]],
+    "base": "underside of the case, 2.3 mm above the desk",
+    "c": "photo",
+    "src": "FRONT+PART1",
+    "tol": 0.7
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#19191b",
+   "finish": "fine matt texture",
+   "detail": [
+    "The front is flush with the slab; a fine dark joint runs along it at 27 mm.",
+    "Both ends lean in: 20.6 mm over 24.7 mm of height. The low close-up shows the same section at least over the first 39 mm from the front; it is drawn so up to the rear wall.",
+    "The slab hangs over the end of this case by 19 mm."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "front outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right end at the front, along the end wall",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://clynemedia.com/Roland/DJ_202_505/Roland_DJ-505_DR.jpg",
+     "shows": "front right",
+     "found_on": "https://clynemedia.com/Roland/DJ_202_505/Roland_DJ-505_DJ-202.html"
+    },
+    {
+     "source": "SHOP_L",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_c9c46772-71ee-4d58-b832-7acdc7e1a4e8.webp",
+     "shows": "left end",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Pull the outline along the depth, 0.5 mm soft edge at the bottom front."],
+   "unknown": ["underside: screws, vents, label (no picture found)", "whether the ends stay the same all the way to the rear"],
+   "used_for": ["lower_case"]
+  },
+  {
+   "id": "rear_wall",
+   "name": "Rear wall panel with cut lower corners",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 530.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "straight rear render"},
+    "d": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "thin bright edge on the used unit, no straight measure"},
+    "h": {
+     "v": 24.7,
+     "c": "photo",
+     "src": "FRONT+REAR+PART1",
+     "tol": 0.5,
+     "how": "joint between the upper slab and the lower case, desk = 0 - feet below the case, read on the front, the rear and the low close-up"
+    }
+   },
+   "dims": {
+    "width_at_bottom": {"v": 489.0, "c": "photo", "src": "REAR", "tol": 0.8, "how": "straight rear render"},
+    "corner_cut_w": {"v": 20.5, "c": "photo", "src": "REAR", "tol": 0.5, "how": "straight rear render"}
+   },
+   "profile": {
+    "kind": "outline",
+    "pts": [[-265.0, 24.7], [-244.5, 0], [244.5, 0], [265.0, 24.7]],
+    "base": "underside of the case, 2.3 mm above the desk",
+    "c": "photo",
+    "src": "REAR+SHOP_R",
+    "tol": 0.7
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#19191b",
+   "finish": "fine matt texture",
+   "detail": [
+    "Seen from the rear the wall is one piece from the top face to the bottom, without a joint line: model it together with the rear face of the slab.",
+    "It is wider than the lower case in front of it, so its slanted corners stand out as thin wings behind the ends."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "wing at the corner",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    },
+    {
+     "source": "REAL_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/6968ae51-0ee5-4522-a8ea-ca16d7e4efad?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from above",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Pull the outline 3 mm deep.", "Join it with the rear face of the slab."],
+   "unknown": ["true thickness"],
+   "used_for": ["rear_wall"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 6,
+   "size": {
+    "w": {"v": 29.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "straight front render"},
+    "d": {
+     "v": 14.6,
+     "c": "est",
+     "src": null,
+     "tol": 8,
+     "how": "the maker's DJ-202 has feet of the same width, a long round pad 30.1 x 14.6 mm on its photo from below; not seen on this unit"
+    },
+    "h": {"v": 2.9, "c": "photo", "src": "FRONT+PART1", "tol": 0.5, "how": "feet below the case, read on the front, the rear and the low close-up + 0.6"},
+    "corner_r": {"v": 7.2, "c": "est", "src": null, "tol": 3, "how": "same"}
+   },
+   "dims": {
+    "collar_w": {"v": 32.0, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "straight front render"},
+    "collar_h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "thin lighter line between case and foot"}
+   },
+   "profile": {"kind": "inset", "inset": [[0.3, 0], [0, 0.3], [0, 2.9]], "r": 7.2, "base": "the desk", "c": "photo", "src": "FRONT+REAR", "tol": 0.4},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0c0d",
+   "finish": "matt",
+   "detail": ["Only the width is seen on this unit, 29 mm on the front and the rear picture."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "three feet in a row",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "three feet in a row",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    }
+   ],
+   "build": ["Long pad with round ends let 0.6 mm into the case."],
+   "unknown": ["shape seen from below", "distance from the front and rear edge"],
+   "used_for": ["foot_rear_left", "foot_front_left", "foot_rear_middle", "foot_front_middle", "foot_rear_right", "foot_front_right"]
+  },
+  {
+   "id": "trs_band",
+   "name": "TR-S band along the rear",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 523.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "d": {"v": 63.18, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a let-in panel"},
+    "corner_r": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic or painted sheet (est)",
+   "colour": "#1a1a1d",
+   "finish": "matt",
+   "detail": [
+    "On the real unit this is the top of the slab itself: no seam at its ends and rear. It is a plate here only so that its openings can be cut.",
+    "The groove toward the panels in front is about 1 mm wide and dark."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "layout",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Flat plate, one opening for each control, then the white print."],
+   "used_for": ["trs_band"]
+  },
+  {
+   "id": "deck_panel_l",
+   "name": "Left deck panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 203.04, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "d": {"v": 318.12, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a let-in panel"},
+    "corner_r": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic or painted sheet (est)",
+   "colour": "#222225",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "layout",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Flat plate, one opening for each control, then the white print."],
+   "used_for": ["deck_panel_l"]
+  },
+  {
+   "id": "mixer_panel",
+   "name": "Mixer panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 115.57, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "d": {"v": 318.12, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a let-in panel"},
+    "corner_r": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic or painted sheet (est)",
+   "colour": "#19191c",
+   "finish": "matt",
+   "detail": ["Darker than the deck panels next to it."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "layout",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Flat plate, one opening for each control, then the white print."],
+   "used_for": ["mixer_panel"]
+  },
+  {
+   "id": "deck_panel_r",
+   "name": "Right deck panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 203.59, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "d": {"v": 318.12, "c": "photo", "src": "TOP", "tol": 0.4, "how": "seams on the top picture"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a let-in panel"},
+    "corner_r": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic or painted sheet (est)",
+   "colour": "#222225",
+   "finish": "matt",
+   "detail": ["Same layout as the left one, moved by 319.8 mm, not mirrored."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "layout",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Flat plate, one opening for each control, then the white print."],
+   "used_for": ["deck_panel_r"]
+  },
+  {
+   "id": "knob_gloss",
+   "name": "Rotary knob, gloss, spun top",
+   "kind": "knob",
+   "count": 11,
+   "size": {
+    "dia": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "body above the skirt"},
+    "skirt_dia": {"v": 14.0, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "skirt"},
+    "h": {"v": 19.4, "c": "photo", "src": "PART2+PART4+PART5", "tol": 0.4, "how": "MASTER knob met from three solved pictures; single pictures 18.8 to 19.4"},
+    "top_dia": {"v": 9.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "flat of the top"}
+   },
+   "dims": {
+    "skirt_h": {"v": 2.3, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "skirt edge"},
+    "body_dia_bottom": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "at 3.3 mm"},
+    "body_dia_top": {"v": 9.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "flat of the top"},
+    "flutes": {"v": 18.0, "c": "photo", "src": "PART4", "tol": 3, "how": "counted on half the body, doubled"},
+    "pointer_w": {"v": 1.15, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"},
+    "pointer_len": {"v": 5.18, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "pointer_rises_above_cap": {"v": 0.35, "c": "est", "src": null, "tol": 0.15, "how": "raised white rib on the top, seen edge on"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[6.4, 0.7], [7.0, 0.7], [7.0, 2.6], [6.7, 3.0], [6.1, 3.3], [5.2, 18.8], [4.95, 19.4], [0, 19.4]],
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR+PART4",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#2a2a2c", "body_color": "#0c0c0d", "ribs": 18},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "gloss black, spun top face, white pointer",
+   "detail": ["The deep flutes flash on the gloss body; the top face is spun like metal."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 298.75, "c": "photo", "src": "TOP", "tol": 3, "how": "straight top render"}},
+   "mount": "push fit on a shaft (not seen)",
+   "references": [
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "TRIM, MASTER, BOOTH and MIXING close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "FX knobs",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    }
+   ],
+   "build": [
+    "Revolve the outline.",
+    "Cut the flutes from the skirt up to the top edge.",
+    "Flat top with a thin bright edge.",
+    "White rib from the middle of the top to the edge; it runs down the front of the body as a thin line."
+   ],
+   "unknown": ["shaft"],
+   "used_for": [
+    "deck_left.fx1",
+    "deck_left.fx2",
+    "deck_left.fx3",
+    "deck_right.fx1",
+    "deck_right.fx2",
+    "deck_right.fx3",
+    "mixer.trim_1",
+    "mixer.trim_2",
+    "mixer.master_level",
+    "mixer.booth_level",
+    "mixer.mixing"
+   ]
+  },
+  {
+   "id": "knob_matt",
+   "name": "Rotary knob, matt",
+   "kind": "knob",
+   "count": 9,
+   "size": {
+    "dia": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "body above the skirt"},
+    "skirt_dia": {"v": 14.0, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "skirt"},
+    "h": {"v": 19.4, "c": "photo", "src": "PART2+PART4+PART5", "tol": 0.4, "how": "MASTER knob met from three solved pictures; single pictures 18.8 to 19.4"},
+    "top_dia": {"v": 9.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "flat of the top"}
+   },
+   "dims": {
+    "skirt_h": {"v": 2.3, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "skirt edge"},
+    "body_dia_bottom": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "at 3.3 mm"},
+    "body_dia_top": {"v": 9.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "flat of the top"},
+    "flutes": {"v": 18.0, "c": "photo", "src": "PART4", "tol": 3, "how": "counted on half the body, doubled"},
+    "pointer_w": {"v": 1.15, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"},
+    "pointer_len": {"v": 5.18, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "pointer_rises_above_cap": {"v": 0.35, "c": "est", "src": null, "tol": 0.15, "how": "raised white rib on the top, seen edge on"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[6.4, 0.7], [7.0, 0.7], [7.0, 2.6], [6.7, 3.0], [6.1, 3.3], [5.2, 18.8], [4.95, 19.4], [0, 19.4]],
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR+PART4",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1a1a1c", "body_color": "#0c0c0d", "ribs": 18},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "matt black rubber-like body, matt top, white pointer",
+   "detail": ["Same shape as the gloss knob, shallower look because of the matt skin."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 298.75, "c": "photo", "src": "TOP", "tol": 3, "how": "straight top render"}},
+   "mount": "push fit on a shaft (not seen)",
+   "references": [
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "HI, MID, LOW, FILTER and TR/SAMPLER LEVEL close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "same knobs",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": [
+    "Revolve the outline.",
+    "Cut the flutes from the skirt up to the top edge.",
+    "Flat top with a thin bright edge.",
+    "White rib from the middle of the top to the edge; it runs down the front of the body as a thin line."
+   ],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.hi_1", "mixer.mid_1", "mixer.low_1", "mixer.filter_1", "mixer.hi_2", "mixer.mid_2", "mixer.low_2", "mixer.filter_2", "mixer.sampler_level"]
+  },
+  {
+   "id": "knob_endless",
+   "name": "Encoder knob, gloss, no pointer",
+   "kind": "encoder",
+   "count": 3,
+   "size": {
+    "dia": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "body above the skirt"},
+    "skirt_dia": {"v": 14.0, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "skirt"},
+    "h": {"v": 19.4, "c": "photo", "src": "PART2+PART4+PART5", "tol": 0.4, "how": "MASTER knob met from three solved pictures; single pictures 18.8 to 19.4"},
+    "top_dia": {"v": 9.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "flat of the top"}
+   },
+   "dims": {
+    "skirt_h": {"v": 2.3, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "skirt edge"},
+    "body_dia_bottom": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "at 3.3 mm"},
+    "body_dia_top": {"v": 9.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "flat of the top"},
+    "flutes": {"v": 18.0, "c": "photo", "src": "PART4", "tol": 3, "how": "counted on half the body, doubled"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[6.4, 0.7], [7.0, 0.7], [7.0, 2.6], [6.7, 3.0], [6.1, 3.3], [5.2, 18.8], [4.95, 19.4], [0, 19.4]],
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR+PART4",
+    "tol": 0.4
+   },
+   "look": {"type": "encoder", "style": "encoder fluted", "cap_color": "#2a2a2c", "body_color": "#0c0c0d", "ribs": 18},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "gloss black, spun top face, no pointer",
+   "detail": ["Browse (press to go into a folder) and BEATS."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null},
+   "mount": "push fit on a shaft (not seen)",
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "browse and BEATS knobs",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "browse knob",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the flutes from the skirt up to the top edge.", "Flat top with a thin bright edge."],
+   "unknown": ["shaft"],
+   "used_for": ["deck_left.beats", "deck_right.beats", "mixer.browse"]
+  },
+  {
+   "id": "knob_value",
+   "name": "VALUE encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "h": {"v": 11.0, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "domed top; edge at 10.2"},
+    "top_dia": {"v": 12.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}
+   },
+   "dims": {"knurl_band_h": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[6.2, 0.5], [6.5, 0.5], [6.4, 8.4], [6.3, 10.0], [5.8, 10.4], [3.5, 10.8], [0, 11.0]],
+    "base": "top face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "encoder", "style": "encoder smooth", "cap_color": "#1c1c1e", "body_color": "#131314"},
+   "material": "rubber coated plastic (est)",
+   "colour": "#141415",
+   "finish": "matt, slightly domed top",
+   "detail": ["Smooth side; only the uppermost 2 mm carry a fine knurl."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Revolve the outline.", "Fine vertical grooves in the top band."],
+   "unknown": ["whether it can be pressed (the manual says turn)"],
+   "used_for": ["trs.value"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob (LEVEL, ATTACK, TUNE, DECAY)",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "h": {"v": 13.7, "c": "photo", "src": "HERO+PART4", "tol": 0.5, "how": "single pictures 13.45 and 14.3"},
+    "top_dia": {"v": 9.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}
+   },
+   "dims": {
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"},
+    "pointer_len": {"v": 2.39, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "pointer_rises_above_cap": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "printed or inlaid mark"},
+    "knurl_band_h": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}
+   },
+   "profile": {"kind": "revolve", "rz": [[5.6, 0.5], [5.9, 0.5], [5.8, 2.0], [4.9, 12.3], [4.6, 13.4], [0, 13.7]], "base": "top face", "c": "photo", "src": "REAR+PART5", "tol": 0.4},
+   "look": {"type": "knob", "style": "knob_pointer", "cap_color": "#1c1c1e", "body_color": "#131314"},
+   "material": "rubber coated plastic (est)",
+   "colour": "#141415",
+   "finish": "matt",
+   "detail": ["Smooth cone, fine knurl round the top edge, short white mark at the edge of the top and down the side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 298.75, "c": "photo", "src": "TOP", "tol": 5, "how": "straight top render"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://clynemedia.com/Roland/DJ_202_505/Roland_DJ-505_DR.jpg",
+     "shows": "four knobs",
+     "found_on": "https://clynemedia.com/Roland/DJ_202_505/Roland_DJ-505_DJ-202.html"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Revolve the outline.", "Fine grooves in the top band.", "White mark."],
+   "unknown": ["shaft"],
+   "used_for": ["trs.level", "trs.attack", "trs.tune", "trs.decay"]
+  },
+  {
+   "id": "key_wide",
+   "name": "Wide key, green (SHIFT, SYNC, KEY LOCK, LOAD, AUTO LOOP)",
+   "kind": "button",
+   "count": 12,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.69, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 20.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 19.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.45, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 21.2, "d": 7.4, "r": 0.8, "colour": "#19e07a", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.546, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.546, 3.1]], "w": 60, "cut": true},
+     {"box": [19.5, 4.45, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#19e07a"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#19e07a", "where": "body glows green, top field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "SHIFT and SYNC close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "LOAD, KEY LOCK, AUTO LOOP",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.0 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "used_for": [
+    "trs.shift",
+    "trs.sync",
+    "deck_left.key_lock",
+    "deck_left.shift",
+    "deck_left.sync",
+    "deck_left.auto_loop",
+    "deck_right.key_lock",
+    "deck_right.shift",
+    "deck_right.sync",
+    "deck_right.auto_loop",
+    "mixer.load_1",
+    "mixer.load_2"
+   ]
+  },
+  {
+   "id": "key_wide_fx",
+   "name": "Wide key, red (FX ON, TAP)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.69, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 20.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 19.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.45, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 21.2, "d": 7.4, "r": 0.8, "colour": "#ff2a22", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.546, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.546, 3.1]], "w": 60, "cut": true},
+     {"box": [19.5, 4.45, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff2a22"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#ff2a22", "where": "body glows red, dim when the effect is off"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "four keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "FX 1 keys",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.0 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "same_as": "key_wide",
+   "used_for": ["deck_left.fx_on1", "deck_left.fx_on2", "deck_left.fx_on3", "deck_left.fx_tap", "deck_right.fx_on1", "deck_right.fx_on2", "deck_right.fx_on3", "deck_right.fx_tap"]
+  },
+  {
+   "id": "key_mode_1",
+   "name": "Wide key, pad mode HOT CUE",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.69, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 20.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 19.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.45, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 21.2, "d": 7.4, "r": 0.8, "colour": "#e8e6ff", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.546, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.546, 3.1]], "w": 60, "cut": true},
+     {"box": [19.5, 4.45, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#e8e6ff"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#e8e6ff", "where": "body glows in the colour of the mode, many colours possible"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "four mode keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.0 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "same_as": "key_wide",
+   "used_for": ["deck_left.mode_hot_cue", "deck_right.mode_hot_cue"]
+  },
+  {
+   "id": "key_mode_2",
+   "name": "Wide key, pad mode ROLL",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.69, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 20.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 19.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.45, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 21.2, "d": 7.4, "r": 0.8, "colour": "#22d2f0", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.546, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.546, 3.1]], "w": 60, "cut": true},
+     {"box": [19.5, 4.45, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#22d2f0"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#22d2f0", "where": "body glows in the colour of the mode, many colours possible"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "four mode keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.0 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "same_as": "key_wide",
+   "used_for": ["deck_left.mode_roll", "deck_right.mode_roll"]
+  },
+  {
+   "id": "key_mode_3",
+   "name": "Wide key, pad mode TR",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.69, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 20.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 19.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.45, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 21.2, "d": 7.4, "r": 0.8, "colour": "#ff3020", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.546, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.546, 3.1]], "w": 60, "cut": true},
+     {"box": [19.5, 4.45, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff3020"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#ff3020", "where": "body glows in the colour of the mode, many colours possible"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "four mode keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.0 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "same_as": "key_wide",
+   "used_for": ["deck_left.mode_tr", "deck_right.mode_tr"]
+  },
+  {
+   "id": "key_mode_4",
+   "name": "Wide key, pad mode SAMPLER",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.69, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 20.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 19.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.45, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 21.2, "d": 7.4, "r": 0.8, "colour": "#8a7bff", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.546, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.546, 3.1]], "w": 60, "cut": true},
+     {"box": [19.5, 4.45, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#8a7bff"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#8a7bff", "where": "body glows in the colour of the mode, many colours possible"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "four mode keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.0 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "same_as": "key_wide",
+   "used_for": ["deck_left.mode_sampler", "deck_right.mode_sampler"]
+  },
+  {
+   "id": "key_small",
+   "name": "Small key, green",
+   "kind": "button",
+   "count": 26,
+   "size": {
+    "w": {"v": 12.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 7.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.57, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 7.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 11.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 5.3, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 10.35, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 4.25, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.35, 1.6]], "w": 12.2, "d": 7.4, "r": 0.8, "colour": "#19e07a", "glow": 0.45},
+     {"side": [[-3.7, 0.3], [-6.7, 0.3], [-6.7, 3.1], [-1.438, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.7, 0.3], [6.7, 0.3], [6.7, 3.1], [1.438, 3.1]], "w": 60, "cut": true},
+     {"box": [10.35, 4.25, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#19e07a"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#19e07a", "where": "body glows green, top field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "TR-S keys and CH ASSIGN keys",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "loop keys",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 1.1 mm, short sides by 0.3 mm.", "Dark field on the top.", "Light from below."],
+   "used_for": [
+    "trs.scale",
+    "trs.tr_rec",
+    "trs.shuffle",
+    "trs.inst",
+    "trs.mute",
+    "trs.pattern",
+    "deck_left.assign_1",
+    "deck_left.assign_2",
+    "deck_left.assign_tr",
+    "deck_left.loop_half",
+    "deck_left.loop_double",
+    "deck_left.loop_in",
+    "deck_left.loop_out",
+    "deck_left.param_minus",
+    "deck_left.param_plus",
+    "deck_right.assign_1",
+    "deck_right.assign_2",
+    "deck_right.assign_tr",
+    "deck_right.loop_half",
+    "deck_right.loop_double",
+    "deck_right.loop_in",
+    "deck_right.loop_out",
+    "deck_right.param_minus",
+    "deck_right.param_plus",
+    "mixer.back",
+    "mixer.prepare"
+   ]
+  },
+  {
+   "id": "key_cue_mix",
+   "name": "Headphone CUE key",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "d": {"v": 6.2, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "foot of the key"},
+    "h": {"v": 1.6, "c": "photo", "src": "HERO+PART4", "tol": 0.25, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 21.11, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 6.47, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_w": {"v": 18.9, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 4.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "dark_top_w": {"v": 18.0, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"},
+    "dark_top_d": {"v": 3.5, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "dark field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "HERO+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.4, 1.6]], "w": 19.7, "d": 6.2, "r": 0.8, "colour": "#19e07a", "glow": 0.45},
+     {"side": [[-3.1, 0.3], [-6.1, 0.3], [-6.1, 3.1], [-1.162, 3.1]], "w": 60, "cut": true},
+     {"side": [[3.1, 0.3], [6.1, 0.3], [6.1, 3.1], [1.162, 3.1]], "w": 60, "cut": true},
+     {"box": [18.0, 3.5, 0.06], "r": 0.5, "at": [0, 0, 1.59], "colour": "#0d0d0f"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#19e07a"},
+   "material": "translucent plastic with a dark printed field",
+   "colour": "#3a3b3e",
+   "finish": "satin body, gloss dark field",
+   "detail": [
+    "The key fills its opening nearly to the long sides; at both short ends a dark gap of about 0.7 mm stays.",
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."
+   ],
+   "light": {"colour": "#19e07a", "where": "body glows green, top field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "three keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "right CUE key",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Rounded box of clear smoke plastic, long sides sloping in by 0.9 mm, short sides by 0.4 mm.", "Dark field on the top.", "Light from below."],
+   "used_for": ["mixer.cue_1", "mixer.cue_2", "mixer.cue_sampler"]
+  },
+  {
+   "id": "key_step_1",
+   "name": "Step key 1 to 4",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 15.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 16.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_w": {"v": 9.05, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 15.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "frame_w": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "clear frame round the lit field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.03, 0.55], [0.25, 0.8]], "w": 9.1, "d": 15.9, "r": 0.5, "colour": "#dfe3e0", "glow": 0.12},
+     {"box": [7.6, 13.0, 0.03], "r": 0.4, "at": [0, 0.4, 0.79], "colour": "#ff3a2a", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#ff3a2a", "cap_color": "#e9e9e2"},
+   "material": "milky translucent plastic",
+   "colour": "#e9e9e2",
+   "finish": "satin",
+   "detail": [
+    "A low, solid block of clear plastic; the lit field shines through its flat top and leaves a clear frame of about 0.8 mm, wider at the rear edge.",
+    "All sixteen are the same moulding; the LED below gives the colour. Unlit they are light cream."
+   ],
+   "light": {"colour": "#ff3a2a", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "sixteen keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit: light cream",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Low rounded box of clear plastic, milky lit field just below the top, light behind it."],
+   "used_for": ["trs.step1", "trs.step2", "trs.step3", "trs.step4"]
+  },
+  {
+   "id": "key_step_2",
+   "name": "Step key 5 to 8",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 15.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 16.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_w": {"v": 9.05, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 15.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "frame_w": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "clear frame round the lit field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.03, 0.55], [0.25, 0.8]], "w": 9.1, "d": 15.9, "r": 0.5, "colour": "#dfe3e0", "glow": 0.12},
+     {"box": [7.6, 13.0, 0.03], "r": 0.4, "at": [0, 0.4, 0.79], "colour": "#ff9a3c", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#ff9a3c", "cap_color": "#e9e9e2"},
+   "material": "milky translucent plastic",
+   "colour": "#e9e9e2",
+   "finish": "satin",
+   "detail": [
+    "A low, solid block of clear plastic; the lit field shines through its flat top and leaves a clear frame of about 0.8 mm, wider at the rear edge.",
+    "All sixteen are the same moulding; the LED below gives the colour. Unlit they are light cream."
+   ],
+   "light": {"colour": "#ff9a3c", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "sixteen keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit: light cream",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Low rounded box of clear plastic, milky lit field just below the top, light behind it."],
+   "same_as": "key_step_1",
+   "used_for": ["trs.step5", "trs.step6", "trs.step7", "trs.step8"]
+  },
+  {
+   "id": "key_step_3",
+   "name": "Step key 9 to 12",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 15.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 16.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_w": {"v": 9.05, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 15.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "frame_w": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "clear frame round the lit field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.03, 0.55], [0.25, 0.8]], "w": 9.1, "d": 15.9, "r": 0.5, "colour": "#dfe3e0", "glow": 0.12},
+     {"box": [7.6, 13.0, 0.03], "r": 0.4, "at": [0, 0.4, 0.79], "colour": "#ffd84a", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#ffd84a", "cap_color": "#e9e9e2"},
+   "material": "milky translucent plastic",
+   "colour": "#e9e9e2",
+   "finish": "satin",
+   "detail": [
+    "A low, solid block of clear plastic; the lit field shines through its flat top and leaves a clear frame of about 0.8 mm, wider at the rear edge.",
+    "All sixteen are the same moulding; the LED below gives the colour. Unlit they are light cream."
+   ],
+   "light": {"colour": "#ffd84a", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "sixteen keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit: light cream",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Low rounded box of clear plastic, milky lit field just below the top, light behind it."],
+   "same_as": "key_step_1",
+   "used_for": ["trs.step9", "trs.step10", "trs.step11", "trs.step12"]
+  },
+  {
+   "id": "key_step_4",
+   "name": "Step key 13 to 16",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 15.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 16.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "top_w": {"v": 9.05, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "top_d": {"v": 15.4, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "top edge"},
+    "frame_w": {"v": 0.8, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "clear frame round the lit field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.3], [0.03, 0.55], [0.25, 0.8]], "w": 9.1, "d": 15.9, "r": 0.5, "colour": "#dfe3e0", "glow": 0.12},
+     {"box": [7.6, 13.0, 0.03], "r": 0.4, "at": [0, 0.4, 0.79], "colour": "#e6e4ff", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#e6e4ff", "cap_color": "#e9e9e2"},
+   "material": "milky translucent plastic",
+   "colour": "#e9e9e2",
+   "finish": "satin",
+   "detail": [
+    "A low, solid block of clear plastic; the lit field shines through its flat top and leaves a clear frame of about 0.8 mm, wider at the rear edge.",
+    "All sixteen are the same moulding; the LED below gives the colour. Unlit they are light cream."
+   ],
+   "light": {"colour": "#e6e4ff", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "sixteen keys close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit: light cream",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Low rounded box of clear plastic, milky lit field just below the top, light behind it."],
+   "same_as": "key_step_1",
+   "used_for": ["trs.step13", "trs.step14", "trs.step15", "trs.step16"]
+  },
+  {
+   "id": "key_start",
+   "name": "START/STOP key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.93, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 9.86, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.9, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.73, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 10.66, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.4], [0.25, 0.9]], "w": 15.93, "d": 9.86, "r": 0.5, "colour": "#dfe3e0", "glow": 0.12},
+     {"box": [14.2, 7.4, 0.03], "r": 0.4, "at": [0, 0.4, 0.89], "colour": "#2ce890", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#2ce890", "cap_color": "#e9e9e2"},
+   "material": "milky translucent plastic",
+   "colour": "#e9e9e2",
+   "finish": "satin",
+   "detail": ["Same build as the step keys: clear frame round the lit field, a wider clear strip along the rear edge."],
+   "light": {"colour": "#2ce890", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit: light cream",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Low rounded box of clear plastic, milky lit field just below the top, light behind it."],
+   "used_for": ["trs.start"]
+  },
+  {
+   "id": "pad_1",
+   "name": "Performance pad 1",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#e8606a", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#e8606a", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#e8606a", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "used_for": ["deck_left.pad1", "deck_right.pad1"]
+  },
+  {
+   "id": "pad_2",
+   "name": "Performance pad 2",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#f08a78", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#f08a78", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#f08a78", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad2", "deck_right.pad2"]
+  },
+  {
+   "id": "pad_3",
+   "name": "Performance pad 3",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#7c86f0", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#7c86f0", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#7c86f0", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad3", "deck_right.pad3"]
+  },
+  {
+   "id": "pad_4",
+   "name": "Performance pad 4",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#e2ea62", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#e2ea62", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#e2ea62", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad4", "deck_right.pad4"]
+  },
+  {
+   "id": "pad_5",
+   "name": "Performance pad 5",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#3fe0a0", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#3fe0a0", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#3fe0a0", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad5", "deck_right.pad5"]
+  },
+  {
+   "id": "pad_6",
+   "name": "Performance pad 6",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#c884f0", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#c884f0", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#c884f0", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad6", "deck_right.pad6"]
+  },
+  {
+   "id": "pad_7",
+   "name": "Performance pad 7",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#6aa8f8", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#6aa8f8", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#6aa8f8", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad7", "deck_right.pad7"]
+  },
+  {
+   "id": "pad_8",
+   "name": "Performance pad 8",
+   "kind": "pad",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 21.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.95, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"},
+    "corner_r": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 23.3, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"},
+    "side_lean": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "sides lean in a little"},
+    "pitch": {"v": 26.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+HERO",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0.1, 1.0], [0.4, 1.7], [1.1, 1.95]], "w": 21.91, "d": 21.91, "r": 2.0, "colour": "#c678ee", "glow": 0.8}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#c678ee", "photo_color": "#e4e2d6"},
+   "material": "milky translucent plastic",
+   "colour": "#e4e2d6",
+   "finish": "satin",
+   "detail": ["Soft milky silicone, flat top, rounded edge. Each pad can take any colour; the picture shows the colours given here.", "Unlit all eight are the same warm cream."],
+   "light": {"colour": "#c678ee", "where": "the whole key glows, brightest in the middle"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left pads close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "right pads, low view",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "unlit: cream",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Rounded box, edge radius about 1 mm."],
+   "same_as": "pad_1",
+   "used_for": ["deck_left.pad8", "deck_right.pad8"]
+  },
+  {
+   "id": "key_clear",
+   "name": "CLEAR key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.55, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 12.25, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_print_dia": {"v": 9.36, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "light edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART2+TOP",
+    "tol": 0.4,
+    "solids": [{"cyl": [11.55, 1.8], "bevel": 0.35, "colour": "#ff2a22", "glow": 0.5}, {"cyl": [9.36, 0.06], "at": [0, 0, 1.79], "colour": "#0d0d0f"}]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#ff2a22", "hole_dia": 12.25},
+   "material": "translucent plastic with a dark printed disc",
+   "colour": "#3a3b3e",
+   "finish": "satin",
+   "detail": ["Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."],
+   "light": {"colour": "#ff2a22", "where": "ring glows, the dark disc on the top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://clynemedia.com/Roland/DJ_202_505/Roland_DJ-505_DR.jpg",
+     "shows": "at an angle",
+     "found_on": "https://clynemedia.com/Roland/DJ_202_505/Roland_DJ-505_DJ-202.html"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Round key of clear plastic, dark disc on the top, light from below."],
+   "used_for": ["trs.clear"]
+  },
+  {
+   "id": "key_slip",
+   "name": "SLIP key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 12.75, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.8, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 13.44, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_print_dia": {"v": 9.26, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "light edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART2+TOP",
+    "tol": 0.4,
+    "solids": [{"cyl": [12.75, 1.8], "bevel": 0.35, "colour": "#19e07a", "glow": 0.5}, {"cyl": [9.26, 0.06], "at": [0, 0, 1.79], "colour": "#0d0d0f"}]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#19e07a", "hole_dia": 13.44},
+   "material": "translucent plastic with a dark printed disc",
+   "colour": "#3a3b3e",
+   "finish": "satin",
+   "detail": ["Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it."],
+   "light": {"colour": "#19e07a", "where": "ring glows, the dark disc on the top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Round key of clear plastic, dark disc on the top, light from below."],
+   "used_for": ["deck_left.slip", "deck_right.slip"]
+  },
+  {
+   "id": "key_deck",
+   "name": "DECK 3 / DECK 4 key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.58, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 2.4, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "height of the edge on the solved pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.98, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_print_dia": {"v": 9.36, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_bevel": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "light edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART2+TOP",
+    "tol": 0.4,
+    "solids": [{"cyl": [11.58, 2.4], "bevel": 0.35, "colour": "#ff2a22", "glow": 0.5}, {"cyl": [9.36, 0.06], "at": [0, 0, 2.39], "colour": "#0d0d0f"}]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#ff2a22", "hole_dia": 15.98},
+   "material": "translucent plastic with a dark printed disc",
+   "colour": "#3a3b3e",
+   "finish": "satin",
+   "detail": [
+    "Off, the key is dark smoke-grey and only its edge shows as a lighter frame; on the real unlit unit the dark top almost merges with it.",
+    "Stands in a round dish 16 mm wide with a glossy rolled edge, 17 mm outside."
+   ],
+   "light": {"colour": "#ff2a22", "where": "ring glows, the dark disc on the top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "close up with its dished ring",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    }
+   ],
+   "build": ["Round key of clear plastic, dark disc on the top, light from below."],
+   "used_for": ["deck_left.deck", "deck_right.deck"]
+  },
+  {
+   "id": "deck_dish",
+   "name": "Dish round the DECK key",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.13, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "0.3 mm rim above the panel, floor below it"}
+   },
+   "dims": {"inner_dia": {"v": 12.35, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}},
+   "profile": {
+    "kind": "solids",
+    "base": "1.9 mm below the top face",
+    "what": "ring with a floor that dips toward the key",
+    "c": "photo",
+    "src": "PART2",
+    "tol": 0.5,
+    "solids": [{"rz": [[6.2, 0], [7.95, 0], [7.95, 1.9], [8.6, 1.9], [8.4, 2.2], [7.8, 2.2], [6.6, 0.6], [6.2, 0.6], [6.2, 0]]}]
+   },
+   "look": {"type": "ring"},
+   "material": "ABS (est)",
+   "colour": "#0f0f10",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["depth of the dish"],
+   "used_for": ["deck_left.deck_dish", "deck_right.deck_dish"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 22.31, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 18.52, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.4, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "read against the built model in the low close-up; the front picture gave more, 1.8 to 2.7"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 24.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 20.12, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.39, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "edge_bevel": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART2+PART3",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0, 0.7], [0.7, 1.4]], "w": 22.31, "d": 18.52, "r": 0.9, "colour": "#101012"}]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#ff8a1a", "cap_color": "#101012"},
+   "material": "black gloss plastic",
+   "colour": "#101012",
+   "finish": "high gloss; the top picture shows spun-metal like reflections",
+   "detail": ["CUE glows orange in cut letters; below it a white field with a dark 'to start' sign."],
+   "light": {"colour": "#ff8a1a", "where": "only the sign glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a switch"}},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Rounded box with a 0.7 mm bevel, gloss black.", "Dark gap about 1 mm all round.", "Glowing sign let into the top."],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 23.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 19.52, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 1.4, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "read against the built model in the low close-up; the front picture gave more, 1.8 to 2.7"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_w": {"v": 24.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 20.91, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_corner_r": {"v": 1.39, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+    "edge_bevel": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "PART2+PART3",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.0], [0, 0.7], [0.7, 1.4]], "w": 23.0, "d": 19.52, "r": 0.9, "colour": "#101012"}]
+   },
+   "look": {"type": "button", "style": "transport", "light": "#1fe082", "cap_color": "#101012"},
+   "material": "black gloss plastic",
+   "colour": "#101012",
+   "finish": "high gloss; the top picture shows spun-metal like reflections",
+   "detail": ["Play sign, slash and pause sign glow green."],
+   "light": {"colour": "#1fe082", "where": "only the sign glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a switch"}},
+   "references": [
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_F",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a0eb2358-fc41-4dc6-9614-67815108f50f?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Rounded box with a 0.7 mm bevel, gloss black.", "Dark gap about 1 mm all round.", "Glowing sign let into the top."],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, rim with 20 finger scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 144.0, "c": "photo", "src": "TOP+PART2", "tol": 1.2, "how": "foot of the leaning wall"},
+    "top_dia": {"v": 128.46, "c": "photo", "src": "TOP", "tol": 0.6, "how": "straight top render"},
+    "h": {"v": 15.8, "c": "photo", "src": "PART1+PART2+PART4", "tol": 0.5, "how": "plate top met from the solved pictures at 15.5 to 16.0"},
+    "hub_dia": {"v": 47.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "recess_dia": {"v": 147.39, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "dims": {
+    "opening_dia": {"v": 156.35, "c": "photo", "src": "TOP", "tol": 0.6, "how": "straight top render"},
+    "scoop_count": {"v": 20.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted on the unrolled rim"},
+    "scoop_pitch_deg": {"v": 18.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "unrolled rim"},
+    "first_scoop_deg": {"v": 10.0, "c": "photo", "src": "PART1+PART2", "tol": 1, "how": "from the front edge, counter-clockwise from above; 6 on the top picture, the wheel turns"},
+    "scoop_w_bottom": {"v": 18.5, "c": "photo", "src": "HERO+PART4", "tol": 0.8, "how": "outer edge at the foot"},
+    "scoop_w_top": {"v": 12.0, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "outer edge at the top"},
+    "scoop_floor_w_bottom": {"v": 14.4, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "floor"},
+    "scoop_floor_w_top": {"v": 8.3, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "floor"},
+    "scoop_top_h": {"v": 13.0, "c": "photo", "src": "HERO+PART4", "tol": 0.7, "how": "upper edge above the top face"},
+    "scoop_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "from the width of the sloping side walls, about 1.7 mm seen"},
+    "plate_seat_dia": {"v": 124.08, "c": "photo", "src": "TOP", "tol": 0.5, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "leaning wall with scoops, flat top ring",
+    "base": "top face",
+    "c": "photo",
+    "src": "FRONT+REAR+TOP",
+    "tol": 0.7,
+    "solids": [
+     {"rz": [[0, -1.5], [72.0, -1.5], [72.0, -0.6], [65.1, 14.9], [64.4, 15.6], [62.3, 15.8], [62.2, 15.2], [0, 15.2]]},
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [12.503, 70.906, -0.6],
+      "axis": [-0.077, -0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [12.503, 70.906, -0.6],
+      "axis": [-0.077, -0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [12.503, 70.906, -0.6],
+      "axis": [-0.077, -0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [12.503, 70.906, -0.6],
+      "axis": [-0.077, -0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [33.802, 63.572, -0.6],
+      "axis": [-0.209, -0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [33.802, 63.572, -0.6],
+      "axis": [-0.209, -0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [33.802, 63.572, -0.6],
+      "axis": [-0.209, -0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [33.802, 63.572, -0.6],
+      "axis": [-0.209, -0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [51.792, 50.015, -0.6],
+      "axis": [-0.32, -0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [51.792, 50.015, -0.6],
+      "axis": [-0.32, -0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [51.792, 50.015, -0.6],
+      "axis": [-0.32, -0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [51.792, 50.015, -0.6],
+      "axis": [-0.32, -0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [64.713, 31.563, -0.6],
+      "axis": [-0.4, -0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [64.713, 31.563, -0.6],
+      "axis": [-0.4, -0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [64.713, 31.563, -0.6],
+      "axis": [-0.4, -0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [64.713, 31.563, -0.6],
+      "axis": [-0.4, -0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [71.299, 10.02, -0.6],
+      "axis": [-0.441, -0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [71.299, 10.02, -0.6],
+      "axis": [-0.441, -0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [71.299, 10.02, -0.6],
+      "axis": [-0.441, -0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [71.299, 10.02, -0.6],
+      "axis": [-0.441, -0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [70.906, -12.503, -0.6],
+      "axis": [-0.438, 0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [70.906, -12.503, -0.6],
+      "axis": [-0.438, 0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [70.906, -12.503, -0.6],
+      "axis": [-0.438, 0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [70.906, -12.503, -0.6],
+      "axis": [-0.438, 0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [63.572, -33.802, -0.6],
+      "axis": [-0.393, 0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [63.572, -33.802, -0.6],
+      "axis": [-0.393, 0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [63.572, -33.802, -0.6],
+      "axis": [-0.393, 0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [63.572, -33.802, -0.6],
+      "axis": [-0.393, 0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [50.015, -51.792, -0.6],
+      "axis": [-0.309, 0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [50.015, -51.792, -0.6],
+      "axis": [-0.309, 0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [50.015, -51.792, -0.6],
+      "axis": [-0.309, 0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [50.015, -51.792, -0.6],
+      "axis": [-0.309, 0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [31.563, -64.713, -0.6],
+      "axis": [-0.195, 0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [31.563, -64.713, -0.6],
+      "axis": [-0.195, 0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [31.563, -64.713, -0.6],
+      "axis": [-0.195, 0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [31.563, -64.713, -0.6],
+      "axis": [-0.195, 0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [10.02, -71.299, -0.6],
+      "axis": [-0.062, 0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [10.02, -71.299, -0.6],
+      "axis": [-0.062, 0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [10.02, -71.299, -0.6],
+      "axis": [-0.062, 0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [10.02, -71.299, -0.6],
+      "axis": [-0.062, 0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-12.503, -70.906, -0.6],
+      "axis": [0.077, 0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-12.503, -70.906, -0.6],
+      "axis": [0.077, 0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-12.503, -70.906, -0.6],
+      "axis": [0.077, 0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-12.503, -70.906, -0.6],
+      "axis": [0.077, 0.438, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-33.802, -63.572, -0.6],
+      "axis": [0.209, 0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-33.802, -63.572, -0.6],
+      "axis": [0.209, 0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-33.802, -63.572, -0.6],
+      "axis": [0.209, 0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-33.802, -63.572, -0.6],
+      "axis": [0.209, 0.393, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-51.792, -50.015, -0.6],
+      "axis": [0.32, 0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-51.792, -50.015, -0.6],
+      "axis": [0.32, 0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-51.792, -50.015, -0.6],
+      "axis": [0.32, 0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-51.792, -50.015, -0.6],
+      "axis": [0.32, 0.309, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-64.713, -31.563, -0.6],
+      "axis": [0.4, 0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-64.713, -31.563, -0.6],
+      "axis": [0.4, 0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-64.713, -31.563, -0.6],
+      "axis": [0.4, 0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-64.713, -31.563, -0.6],
+      "axis": [0.4, 0.195, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-71.299, -10.02, -0.6],
+      "axis": [0.441, 0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-71.299, -10.02, -0.6],
+      "axis": [0.441, 0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-71.299, -10.02, -0.6],
+      "axis": [0.441, 0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-71.299, -10.02, -0.6],
+      "axis": [0.441, 0.062, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-70.906, 12.503, -0.6],
+      "axis": [0.438, -0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-70.906, 12.503, -0.6],
+      "axis": [0.438, -0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-70.906, 12.503, -0.6],
+      "axis": [0.438, -0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-70.906, 12.503, -0.6],
+      "axis": [0.438, -0.077, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-63.572, 33.802, -0.6],
+      "axis": [0.393, -0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-63.572, 33.802, -0.6],
+      "axis": [0.393, -0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-63.572, 33.802, -0.6],
+      "axis": [0.393, -0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-63.572, 33.802, -0.6],
+      "axis": [0.393, -0.209, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-50.015, 51.792, -0.6],
+      "axis": [0.309, -0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-50.015, 51.792, -0.6],
+      "axis": [0.309, -0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-50.015, 51.792, -0.6],
+      "axis": [0.309, -0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-50.015, 51.792, -0.6],
+      "axis": [0.309, -0.32, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-31.563, 64.713, -0.6],
+      "axis": [0.195, -0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-31.563, 64.713, -0.6],
+      "axis": [0.195, -0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-31.563, 64.713, -0.6],
+      "axis": [0.195, -0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-31.563, 64.713, -0.6],
+      "axis": [0.195, -0.4, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.99, -1.5], [8.99, -1.5], [6.16, 13.8], [5.39, 14.58], [-5.39, 14.58], [-6.16, 13.8]],
+      "d": 1.0,
+      "at": [-10.02, 71.299, -0.6],
+      "axis": [0.062, -0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-8.48, -1.5], [8.48, -1.5], [5.69, 13.4], [4.96, 14.12], [-4.96, 14.12], [-5.69, 13.4]],
+      "d": 2.0,
+      "at": [-10.02, 71.299, -0.6],
+      "axis": [0.062, -0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.97, -1.5], [7.97, -1.5], [5.21, 13.0], [4.54, 13.68], [-4.54, 13.68], [-5.21, 13.0]],
+      "d": 3.0,
+      "at": [-10.02, 71.299, -0.6],
+      "axis": [0.062, -0.441, 1],
+      "cut": true
+     },
+     {
+      "pts": [[-7.46, -1.5], [7.46, -1.5], [4.74, 12.6], [4.11, 13.22], [-4.11, 13.22], [-4.74, 12.6]],
+      "d": 4.0,
+      "at": [-10.02, 71.299, -0.6],
+      "axis": [0.062, -0.441, 1],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "scalloped metal", "top_finish": "metal", "top_color": "#2a2728", "rim_color": "#4b4d52", "scallops": 20, "scallop_len_mm": 10},
+   "material": "plastic, metallic paint (est)",
+   "colour": "#4b4d52",
+   "finish": "satin dark silver-grey, fine sparkle",
+   "detail": [
+    "The wall leans in by about 24 degrees; twenty scoops, wide at the foot and narrower at the top, open at the foot, each with a flat floor, sloping side walls 1.7 mm wide and upper corners of about 1.5 mm radius.",
+    "The side is touch-free for scratching only on the plate: the metal plate feels the hand."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "low view of the rim",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "right jog",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_F",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_33349820-ec73-4b9a-8637-6cc606f01d6d.webp?alt=Roland",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut twenty scoops along the leaning wall, edges rounded by 0.5 mm.", "Drop the plate into the top."],
+   "unknown": ["true scoop depth", "gap to the ring below"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, brushed metal plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 123.68, "c": "photo", "src": "TOP", "tol": 0.5, "how": "straight top render"},
+    "h": {"v": 0.7, "c": "est", "src": null, "tol": 0.3, "how": "sheet let into the rim"}
+   },
+   "dims": {
+    "hub_disc_dia": {"v": 7.17, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "hub_print_dia": {"v": 47.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "seat in the rim",
+    "c": "photo",
+    "src": "TOP+PART2",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [61.85, 0], [61.85, 0.6], [61.7, 0.7], [0, 0.7]], "metal": true, "colour": "#2a2627"},
+     {"cyl": [7.2, 0.1], "at": [0, 0, 0.68], "colour": "#c9c9cc", "metal": true}
+    ]
+   },
+   "look": {"type": "plate", "style": "metal", "cap_color": "#2a2728"},
+   "material": "aluminium (est)",
+   "colour": "#2a2627",
+   "finish": "round brushed, dark brown-black, bright flash lines from the middle",
+   "detail": ["Bright bare metal print in the middle: disc, two broken rings, one fine ring with six pairs of legs, 36 bars.", "Capacitive touch surface."],
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Disc, circular brushing.", "Etched pattern in bare metal, see the prints on the plate."],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Light ring round the jog",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 156.0, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "outer foot; the bright edge on top is 154.2"},
+    "h": {"v": 1.0, "c": "photo", "src": "HERO+PART4", "tol": 0.3, "how": "bright edge near the outside"}
+   },
+   "dims": {
+    "inner_dia": {"v": 147.39, "c": "photo", "src": "TOP", "tol": 0.5, "how": "straight top render"},
+    "led_count": {"v": 4.0, "c": "photo", "src": "TOP", "tol": 0, "how": "four glow spots"},
+    "led_deg": {"v": 46.8, "c": "photo", "src": "TOP", "tol": 2, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "what": "slopes up from the wheel to a rounded edge, then down to the panel",
+    "c": "photo",
+    "src": "TOP+PART2",
+    "tol": 0.4,
+    "solids": [{"rz": [[73.7, -1.5], [78.0, -1.5], [78.0, 0], [77.6, 0.5], [77.1, 1.0], [76.7, 0.95], [74.1, -0.1], [73.7, -0.4], [73.7, -1.5]], "colour": "#8c9196"}]
+   },
+   "look": {"type": "ring"},
+   "material": "milky translucent plastic",
+   "colour": "#8c9196",
+   "finish": "satin light grey, a bright line on the edge",
+   "light": {"colour": "#19e07a", "where": "four spots at 47 degrees left and right of the rear and front; the ring carries the glow round"},
+   "references": [
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "ring close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "left ring",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Revolve the outline, light from four spots below."],
+   "used_for": ["deck_left.jog_ring", "deck_right.jog_ring"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 21.31, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+     "d": {"v": 8.96, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+     "h": {"v": 16.3, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "top edge"},
+     "color": "#1a1a1c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eef0f2"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 19.32, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "top_d": {"v": 5.88, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "line_w": {"v": 1.39, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"},
+    "base_above_panel": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "small gap below the cap"}
+   },
+   "profile": {
+    "kind": "outline",
+    "wide": [[-10.65, 0.8], [10.65, 0.8], [9.75, 16.0], [9.6, 16.3], [-9.6, 16.3], [-9.75, 16.0]],
+    "narrow": [[-4.5, 0.8], [4.5, 0.8], [3.0, 16.0], [2.85, 16.3], [-2.85, 16.3], [-3.0, 16.0]],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+PART4",
+    "tol": 0.4
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#1a1a1c",
+   "finish": "satin black",
+   "detail": [
+    "All four faces lean in. A white line 1.4 mm wide runs along the top in the long direction and down both narrow end faces, let into a fine groove.",
+    "Sharp top edges with a bright hairline."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.21, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "both outlines: both caps",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "three caps close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "crossfader",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/original/products/390984/114847/5100055819__15188.1567106780.jpg",
+     "found_on": "https://instrumentalparts.com/roland-dj-505-channel-fader-replacement-5100055819",
+     "shows": "spare part 5100055819: the channel fader with its circuit board (shop photo); fits below this cap"
+    }
+   ],
+   "build": ["Body both outlines share.", "White line along the top and down the two narrow ends."],
+   "unknown": ["fader stem"],
+   "maker_part_no": "5100055819",
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "TEMPO slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.93, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"},
+     "d": {"v": 19.6, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "front lip to rear lip"},
+     "h": {"v": 12.4, "c": "photo", "src": "HERO+PART4", "tol": 0.5, "how": "ridge"},
+     "color": "#1c1c1e",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eef0f2"
+    }
+   },
+   "dims": {
+    "line_w": {"v": 1.29, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"},
+    "ridge_len": {"v": 16.4, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "ridge"},
+    "ridge_depth": {"v": 6.3, "c": "photo", "src": "HERO+PART4", "tol": 0.4, "how": "flat of the ridge"},
+    "end_edge_h": {"v": 3.3, "c": "photo", "src": "HERO+PART4", "tol": 0.6, "how": "front lip"}
+   },
+   "profile": {
+    "kind": "outline",
+    "wide": [[-9.0, 0.8], [9.0, 0.8], [8.2, 12.4], [-8.2, 12.4]],
+    "narrow": [
+     [9.8, 0.8], [9.8, 3.3], [8.0, 3.6], [5.8, 4.6], [4.0, 6.5], [3.1, 9.0], [2.9, 11.3], [3.15, 12.4], [-3.15, 12.4], [-2.9, 11.3], [-3.1, 9.0], [-4.0, 6.5], [-5.8, 4.6],
+     [-8.0, 3.6], [-9.8, 3.3], [-9.8, 0.8]
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "PART5+PART4",
+    "tol": 0.7
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#1c1c1e",
+   "finish": "satin, dark",
+   "detail": ["Saddle shape: a flat ridge 6.3 mm deep across the middle with the white line in it, hollow flanks to the front and the rear, thin lips at both ends."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.05, "c": "photo", "src": "TOP", "tol": 0.4, "how": "straight top render"}},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "left slider close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART2",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_2_gal.jpg",
+     "shows": "right slider",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Prism from the side outline across the width.", "White line on the ridge."],
+   "unknown": ["slider stem"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "tempo_display",
+   "name": "Four-digit red display with its dark window",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 34.36, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 17.13, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "window about level with the band"}
+   },
+   "dims": {
+    "opening_w": {"v": 34.85, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 17.53, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "digit_h": {"v": 9.16, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "digits": {"v": 4.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted"},
+    "dish_margin": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "straight top render"}
+   },
+   "look": {"type": "display", "style": "segment", "accent": "#ff2a20", "screen": {"x": 72.6, "y": 29.4, "w": 28, "d": 11}},
+   "material": "smoked acrylic",
+   "colour": "#0b0a0b",
+   "finish": "gloss",
+   "detail": ["Shows 128.0 on the pictures; unlit segments shimmer dark grey.", "The band dips softly toward the window all round."],
+   "light": {"colour": "#ff2a20", "where": "four seven-segment digits with points"},
+   "references": [
+    {
+     "source": "PART5",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_5_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off: plain black",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Dark gloss plate.", "Seven-segment digits glowing from behind, slanted by about 5 degrees."],
+   "unknown": ["depth of the soft dish round the window"],
+   "used_for": ["trs.display"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Level meter window with 48 cells",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.23, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "d": {"v": 44.02, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "window about level with the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 40.63, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "opening_d": {"v": 44.41, "c": "photo", "src": "TOP", "tol": 0.3, "how": "straight top render"},
+    "cell_w": {"v": 1.99, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"},
+    "cell_d": {"v": 1.89, "c": "photo", "src": "TOP", "tol": 0.2, "how": "straight top render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+PART4",
+    "tol": 0.3,
+    "solids": [
+     {"box": [40.23, 44.02, 0.3], "r": 0.6},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, -16.09, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, -13.8, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, -10.07, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, -7.78, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, -4.06, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, -1.77, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, 1.96, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, 4.25, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, 7.97, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, 10.26, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, 13.99, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-10.46, 16.28, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, -16.09, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, -13.8, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, -10.07, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, -7.78, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, -4.06, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, -1.77, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, 1.96, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, 4.25, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, 7.97, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, 10.26, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, 13.99, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [-3.48, 16.28, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, -16.09, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, -13.8, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, -10.07, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, -7.78, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, -4.06, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, -1.77, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, 1.96, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, 4.25, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, 7.97, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, 10.26, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, 13.99, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [3.59, 16.28, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, -16.09, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, -13.8, 0.29], "colour": "#ff2030", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, -10.07, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, -7.78, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, -4.06, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, -1.77, 0.29], "colour": "#ff9a1c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, 1.96, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, 4.25, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, 7.97, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, 10.26, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, 13.99, 0.29], "colour": "#2cf08c", "glow": 1.0},
+     {"box": [2.0, 1.9, 0.05], "at": [10.46, 16.28, 0.29], "colour": "#2cf08c", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#0a0a0b",
+   "finish": "gloss",
+   "detail": ["Two cells of a pair stand 2.3 mm apart, the pairs 6.0 mm.", "Columns: channel 1, master left, master right, channel 2."],
+   "light": {"colour": "#2cf08c", "where": "four columns, six pairs of cells each: 1 pair red, 2 pairs orange, 3 pairs green"},
+   "references": [
+    {
+     "source": "PART4",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_4_gal.jpg",
+     "shows": "close up",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/products/hardware/roland/roland-dj-505/roland-dj-505-top_4260x2961.jpg",
+     "shows": "plan",
+     "found_on": "https://serato.com/latest/blog/20270/announcing-the-roland-dj-202-dj-505"
+    },
+    {
+     "source": "REAL_M",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/5a6c1a11-732f-4f54-a441-f15b7c49c156?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Dark gloss plate.", "48 glowing cells behind it."],
+   "used_for": ["mixer.meter"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "low ring"}
+   },
+   "dims": {"hole_dia": {"v": 6.5, "c": "est", "src": null, "tol": 0.2, "how": "standard plug 6.35 mm"}},
+   "look": {"type": "socket", "style": "jack_6_35 black"},
+   "material": "black plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss ring",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "MIC IN and BOOTH OUT",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "PHONES",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Ring with a round hole."],
+   "standard_part": "jack-6.35",
+   "used_for": ["front.phones_635", "rear.mic", "rear.booth_r", "rear.booth_l"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "low ring"}
+   },
+   "dims": {"hole_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.1, "how": "standard plug 3.5 mm"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss ring",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "PHONES",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "front panel picture", "pdf_page": 8}
+   ],
+   "build": ["Ring with a round hole."],
+   "standard_part": "jack-3.5",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 8.5, "c": "est", "src": null, "tol": 1.5, "how": "usual length of a phono socket; seen from above on the used unit"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "est", "src": null, "tol": 0.2, "how": "standard phono socket"},
+    "collar_dia": {"v": 10.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"},
+    "pitch": {"v": 14.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "straight rear render"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel plated barrel, coloured insert",
+   "colour": "#c8c8c8",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "all three pairs",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Barrel, coloured insert, centre hole.", "INPUT pairs stand on one light-edged yoke with a screw between them; MASTER OUT 2 has round black collars."],
+   "standard_part": "rca-socket",
+   "used_for": ["rear.in2_r", "rear.in2_l", "rear.in1_r", "rear.in1_l", "rear.master2_r", "rear.master2_l"]
+  },
+  {
+   "id": "rca_yoke",
+   "name": "Yoke plate of an INPUT pair",
+   "kind": "label",
+   "count": 2,
+   "size": {
+    "w": {"v": 26.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"},
+    "hgt": {"v": 16.5, "c": "photo", "src": "REAR", "tol": 0.6, "how": "straight rear render"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "flat bright edge on the picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.5,
+    "solids": [
+     {"cyl": [12.0, 0.5], "at": [-7.05, 2.4, 0], "colour": "#a4a7ab"},
+     {"cyl": [12.0, 0.5], "at": [7.05, 2.4, 0], "colour": "#a4a7ab"},
+     {"cyl": [8.0, 0.5], "at": [0, -4.6, 0], "colour": "#a4a7ab"},
+     {"box": [13, 6.5, 0.5], "at": [0, 0, 0], "colour": "#a4a7ab"}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "plastic (est)",
+   "colour": "#8f9296",
+   "finish": "light edge round a dark field",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "CH 1 and CH 2",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    }
+   ],
+   "build": ["Two rings and a lug round the screw, as one flat plate."],
+   "used_for": ["rear.yoke_2", "rear.yoke_1"]
+  },
+  {
+   "id": "xlr",
+   "name": "XLR male socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "thin round flange"}
+   },
+   "dims": {
+    "cup_dia": {"v": 17.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "straight rear render"},
+    "pins": 3,
+    "pin_dia": {"v": 2.4, "c": "est", "src": null, "tol": 0.1, "how": "XLR standard"},
+    "key_w": {"v": 5.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "straight rear render"}
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "two sockets",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Round flange, deep cup, three gold pins, key at the top."],
+   "standard_part": "xlr-male-round",
+   "used_for": ["rear.master1_r", "rear.master1_l"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "hgt": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "sits just inside the wall"}
+   },
+   "dims": {
+    "frame_w": {"v": 12.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "frame_h": {"v": 11.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "metal shell, black tongue",
+   "colour": "#b8b8ba",
+   "finish": "bright shell",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "socket",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "rear panel picture", "pdf_page": 8}
+   ],
+   "build": ["Opening with the shell just inside."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "din5",
+   "name": "MIDI OUT, 5-pin DIN socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "about level with the wall"}
+   },
+   "dims": {
+    "face_dia": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "ring_dia": {"v": 18.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "straight rear render"},
+    "pins": 5
+   },
+   "look": {"type": "socket", "style": "din"},
+   "material": "black plastic",
+   "colour": "#0d0d0e",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "socket",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "rear panel picture", "pdf_page": 8}
+   ],
+   "build": ["Round face with five holes on a half circle, key notch at the top."],
+   "standard_part": "din-5",
+   "used_for": ["rear.midi_out"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "straight rear render"},
+    "hgt": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "slot",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "rear panel picture", "pdf_page": 8}
+   ],
+   "build": ["Upright slot with round ends."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC IN socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "hgt": {"v": 11.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "about level with the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"},
+    "pin_dia": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"}
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic",
+   "colour": "#131314",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "socket",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "rear panel picture", "pdf_page": 8}
+   ],
+   "build": ["Black block in a square opening, round hole with a metal pin."],
+   "standard_part": "dc-barrel",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "ground",
+   "name": "PHONO GROUND terminal",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "knurled thumb nut, seen from above on the used unit"}
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "nickel plated metal",
+   "colour": "#d6d6d8",
+   "finish": "bright, knurled edge",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "terminal",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Knurled nut on a screw."],
+   "used_for": ["rear.ground"]
+  },
+  {
+   "id": "power_key",
+   "name": "POWER push button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "hgt": {"v": 11.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "push-push switch in its outer place"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "opening_h": {"v": 14.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}
+   },
+   "look": {"type": "switch", "style": "push", "cap_color": "#121213"},
+   "material": "black plastic",
+   "colour": "#121213",
+   "finish": "satin, bright edge",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "button",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "rear panel picture", "pdf_page": 8}
+   ],
+   "build": ["Box with fine bevels in a dark opening."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "sens_knob",
+   "name": "MIC SENS knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "low trimmer knob"}
+   },
+   "dims": {"cap_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"}},
+   "look": {"type": "knob", "style": "smooth", "body_color": "#0e0e0f"},
+   "material": "black plastic",
+   "colour": "#0e0e0f",
+   "finish": "satin",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 270.0, "c": "photo", "src": "REAR", "tol": 20, "how": "straight rear render"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "knob",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "rear panel picture", "pdf_page": 8}
+   ],
+   "build": ["Low cylinder with a pointer notch."],
+   "used_for": ["rear.mic_sens"]
+  },
+  {
+   "id": "front_knob",
+   "name": "VOLUME and MIC LEVEL knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 11.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "protrude": {"v": 8.6, "c": "photo", "src": "TOP+HERO", "tol": 0.5, "how": "stands out past the front edge on the top picture"}
+   },
+   "dims": {
+    "recess_dia": {"v": 14.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "flutes": {"v": 18.0, "c": "photo", "src": "FRONT", "tol": 2, "how": "straight front render"},
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "straight front render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT+TOP",
+    "tol": 0.5,
+    "solids": [
+     {"cyl": [14.0, 0.05], "colour": "#060607"},
+     {"cyl": [11.0, 8.6], "bevel": 0.5},
+     {"cyl": [9.6, 0.05], "at": [0, 0, 8.58], "colour": "#5a5b5f", "metal": true},
+     {"box": [1.0, 4.2, 0.2], "at": [0, -2.9, 8.55], "colour": "#f0f0f2"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#5a5b5f", "body_color": "#17171a"},
+   "material": "plastic",
+   "colour": "#17171a",
+   "finish": "black, spun top, white pointer",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "photo", "src": "FRONT", "tol": 10, "how": "straight front render"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "both knobs",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "VOLUME",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART1",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_1_gal.jpg",
+     "shows": "MIC LEVEL",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_L",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_c9c46772-71ee-4d58-b832-7acdc7e1a4e8.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Fluted cylinder in a round dark recess.", "Spun top, white pointer."],
+   "used_for": ["front.volume", "front.mic_level"]
+  },
+  {
+   "id": "switch3_mid",
+   "name": "Three-way slide switch (CURVE)",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "hgt": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "protrude": {"v": 1.2, "c": "est", "src": null, "tol": 0.8, "how": "lever about level with the frame"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "opening_h": {"v": 6.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "lever_w": {"v": 4.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "lever_h": {"v": 5.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "positions": 3,
+    "frame_line_w": {"v": 0.3, "c": "photo", "src": "FRONT", "tol": 0.1, "how": "straight front render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"box": [20.4, 11.2, 0.15], "r": 0.6, "colour": "#2a2a2d"},
+     {"box": [19.7, 10.5, 0.2], "r": 0.4, "colour": "#19191b"},
+     {"box": [11.0, 6.7, 0.22], "r": 0.3, "colour": "#050505"},
+     {"box": [4.6, 5.4, 1.2], "r": 0.4, "bevel": 0.3, "at": [0.0, 0, 0], "colour": "#3a3b3f"},
+     {"box": [0.7, 3.4, 0.08], "at": [0.0, 0, 1.19], "colour": "#f0f0f2"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 6.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "straight front render"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "switch",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "front left",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "front panel picture", "pdf_page": 8}
+   ],
+   "build": ["Fine raised frame, dark opening, small lever with a white line."],
+   "used_for": ["front.curve"]
+  },
+  {
+   "id": "switch3_left",
+   "name": "Three-way slide switch (channel input)",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "hgt": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "protrude": {"v": 1.2, "c": "est", "src": null, "tol": 0.8, "how": "lever about level with the frame"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.1, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "opening_h": {"v": 6.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "lever_w": {"v": 4.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "lever_h": {"v": 5.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "positions": 3,
+    "frame_line_w": {"v": 0.3, "c": "photo", "src": "FRONT", "tol": 0.1, "how": "straight front render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"box": [20.6, 11.2, 0.15], "r": 0.6, "colour": "#2a2a2d"},
+     {"box": [19.9, 10.5, 0.2], "r": 0.4, "colour": "#19191b"},
+     {"box": [13.1, 6.7, 0.22], "r": 0.3, "colour": "#050505"},
+     {"box": [4.6, 5.4, 1.2], "r": 0.4, "bevel": 0.3, "at": [-2.2, 0, 0], "colour": "#3a3b3f"},
+     {"box": [0.7, 3.4, 0.08], "at": [-2.2, 0, 1.19], "colour": "#f0f0f2"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 6.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "straight front render"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "switch",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "front left",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "front panel picture", "pdf_page": 8}
+   ],
+   "build": ["Fine raised frame, dark opening, small lever with a white line."],
+   "used_for": ["front.input_1", "front.input_2"]
+  },
+  {
+   "id": "switch2",
+   "name": "Two-way slide switch (REVERSE)",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.5, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "hgt": {"v": 11.2, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "protrude": {"v": 1.2, "c": "est", "src": null, "tol": 0.8, "how": "lever about level with the frame"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "opening_h": {"v": 6.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "lever_w": {"v": 4.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "lever_h": {"v": 5.4, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "straight front render"},
+    "positions": 2,
+    "frame_line_w": {"v": 0.3, "c": "photo", "src": "FRONT", "tol": 0.1, "how": "straight front render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"box": [17.5, 11.2, 0.15], "r": 0.6, "colour": "#2a2a2d"},
+     {"box": [16.8, 10.5, 0.2], "r": 0.4, "colour": "#19191b"},
+     {"box": [9.0, 6.7, 0.22], "r": 0.3, "colour": "#050505"},
+     {"box": [4.6, 5.4, 1.2], "r": 0.4, "bevel": 0.3, "at": [-0.7, 0, 0], "colour": "#3a3b3f"},
+     {"box": [0.7, 3.4, 0.08], "at": [-0.7, 0, 1.19], "colour": "#f0f0f2"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 3.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "straight front render"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_f_gal.jpg",
+     "shows": "switch",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "PART3",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_parts_3_gal.jpg",
+     "shows": "front left",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {"source": "MAN8", "url": "https://static.roland.com/assets/media/pdf/DJ-505_ptb02_W.pdf", "shows": "front panel picture", "pdf_page": 8}
+   ],
+   "build": ["Fine raised frame, dark opening, small lever with a white line."],
+   "used_for": ["front.reverse"]
+  },
+  {
+   "id": "screw_black",
+   "name": "Screw of an INPUT pair",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "low round head"}
+   },
+   "dims": {"cross_w": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1c",
+   "finish": "black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "between the RCA sockets",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "REAR2",
+     "url": "https://m.cdn.sera.to/v3/hardware/roland/dj-505/gallery/reverse/roland-dj-505-reverse-xl.jpg",
+     "shows": "angled",
+     "found_on": "https://serato.com/dj/hardware/roland-dj-505"
+    }
+   ],
+   "build": ["Low round head with a cross."],
+   "used_for": ["rear.in2_screw", "rear.in1_screw"]
+  },
+  {
+   "id": "screw_steel",
+   "name": "Screw of the XLR and MASTER OUT 2 sockets",
+   "kind": "screw",
+   "count": 5,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "low round head"}
+   },
+   "dims": {"cross_w": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#6a6a6e",
+   "finish": "dark bright steel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "beside the XLR sockets",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Low round head with a cross."],
+   "used_for": ["rear.screw_1", "rear.screw_2", "rear.screw_3", "rear.screw_4", "rear.screw_5"]
+  },
+  {
+   "id": "cord_hook",
+   "name": "Cord hook",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 24.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "hgt": {"v": 9.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "protrude": {"v": 7.5, "c": "photo", "src": "TOP+SPEC", "tol": 1.0, "how": "402 mm overall less case and front knob"}
+   },
+   "dims": {
+    "screw_dia": {"v": 6.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "straight rear render"},
+    "stud_dia": {"v": 2.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+SHOP_R",
+    "tol": 0.8,
+    "solids": [
+     {"box": [24.2, 9.5, 7.5], "r": 0.6, "bevel": 0.4},
+     {"box": [25.5, 5.6, 4.6], "at": [4.2, 0, -0.05], "cut": true},
+     {"cyl": [6.5, 0.8], "at": [0.3, 0, 7.2], "colour": "#0c0c0d"},
+     {"box": [3.0, 0.7, 0.1], "at": [0.3, 0, 7.98], "colour": "#3a3a3e"},
+     {"box": [0.7, 3.0, 0.1], "at": [0.3, 0, 7.98], "colour": "#3a3a3e"}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#1c1c1f",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    },
+    {
+     "source": "REAL_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/6968ae51-0ee5-4522-a8ea-ca16d7e4efad?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit from above",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2472255365-roland-dj-505-serato-dj-controller"
+    }
+   ],
+   "build": ["Flat bridge held by one screw; the adaptor cord is clamped below it."],
+   "unknown": ["shape of the channel below the bridge"],
+   "used_for": ["rear.cord_hook"]
+  },
+  {
+   "id": "cord_stud",
+   "name": "Small stud above the cord hook",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 2.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "straight rear render"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "short round peg"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#1c1c1f",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://static.roland.com/assets/images/products/gallery/dj-505_r_gal.jpg",
+     "shows": "above the hook",
+     "found_on": "https://www.roland.com/global/products/dj-505/"
+    },
+    {
+     "source": "SHOP_R",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_4_ff79eace75c0f9b50377cb80863d71d9_050ee944-ad0f-496c-9081-a0da869c8298.webp",
+     "shows": "used unit",
+     "found_on": "https://www.long-mcquade.com/GearHunter/979070/Roland-DJ-505.htm"
+    }
+   ],
+   "build": ["Short peg."],
+   "used_for": ["rear.cord_stud"]
+  }
+ ]
+}

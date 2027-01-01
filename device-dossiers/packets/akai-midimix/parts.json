@@ -1,0 +1,1026 @@
+{
+ "schema": "parts/2.0",
+ "id": "akai-midimix",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_case",
+   "name": "Lower half of the case, red",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 239.0, "c": "pub", "src": "G18", "how": "9.4 in; the outline of the drawing"},
+    "d": {"v": 201.0, "c": "pub", "src": "G18", "how": "7.9 in; the drawing gives 200.84"},
+    "h": {
+     "v": 6.6,
+     "c": "photo",
+     "src": "REAR+HERO+FRONT+WOOD_B+G18",
+     "tol": 0.7,
+     "how": "line between black and red, 13.3 mm under the top face; 27 points on four solved pictures: 0.1 mm off on average, single ones up to 1.0 - where the slope of the red half ends, 19.9 mm under the top face (19.6 to 20.2)"
+    }
+   },
+   "dims": {
+    "band_h": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upright red band under the joint"},
+    "band_lean": {"v": 0.5, "c": "photo", "src": "REAR+WOOD_B", "tol": 0.3, "how": "the band leans in by this much toward its lower edge"},
+    "slope_run": {"v": 6.5, "c": "photo", "src": "REAR+WOOD_B", "tol": 0.8, "how": "from the band to the flat underside"},
+    "slope_rise": {"v": 3.0, "c": "photo", "src": "REAR", "tol": 0.5, "how": "from the band to the flat underside"},
+    "corner_r": {"v": 7.03, "c": "drw", "src": "G5", "tol": 0.1, "how": "plan corner"},
+    "usb_notch_w": {"v": 13.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "notch in the upper edge for the socket"},
+    "usb_notch_depth": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "below the joint"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[7.0, 2.1], [0.5, 5.1], [0.12, 8.7]], "w": 239.0, "d": 201.0, "r": 7.03},
+     {"box": [13.3, 12, 8], "at": [-95.4, -100.5, 7.4], "cut": true},
+     {"box": [231.0, 187.0, 0.3], "r": 3, "at": [0, 3, 8.6], "colour": "#08080a"}
+    ],
+    "what": "heights from the desk, x and y from the middle of the unit",
+    "assumed": ["solid inside", "the dark sheet on it stands for the black inside that shows through slits and gaps"]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#d9201f",
+   "finish": "satin, coloured through",
+   "detail": [
+    "A red band 3.6 mm high runs round all four sides under the black half; below it the case turns in by a flat slope to the underside, so from above only the thin red line shows.",
+    "The band has one notch, under the USB socket.",
+    "The underside itself is not shown on any picture that was found."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "band, slope and notch",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "band on the front and the right end",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F056b6ade5c304a8d8d82bcbd6290ccf5",
+     "shows": "band on the front",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "band of a real unit",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "WOOD_B",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d4a5b7ce-ff4a-46b0-b7ee-0272d68ff02c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "band and slope of a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2479474792-akai-professional-midimix-daw-controller"
+    }
+   ],
+   "build": [
+    "Rounded rectangle 239 x 201 mm, corner radius 7, from z 5.1 to 8.7, leaning in by 0.5 mm at its lower edge.",
+    "Slope in by 6.5 mm down to the flat underside at z 2.1.",
+    "Notch 13.3 x 1.3 mm in the upper edge of the rear wall for the USB socket."
+   ],
+   "unknown": ["underside: screws, vents, labels", "wall thickness", "ribs and posts inside"],
+   "used_for": ["case.lower"]
+  },
+  {
+   "id": "upper_walls",
+   "name": "Upper half of the case, black: the four walls and the bevel round the top",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 239.0, "c": "pub", "src": "G18", "how": "9.4 in; the outline of the drawing"},
+    "d": {"v": 201.0, "c": "pub", "src": "G18", "how": "7.9 in; the drawing gives 200.84"},
+    "h": {
+     "v": 13.3,
+     "c": "photo",
+     "src": "G18+HERO+REAR+FRONT+WOOD_B",
+     "tol": 0.6,
+     "how": "published height of 30 mm less 8.0 mm for the bar on the knobs, the highest point - line between black and red, 13.3 mm under the top face; 27 points on four solved pictures: 0.1 mm off on average, single ones up to 1.0"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 7.03, "c": "drw", "src": "G5", "tol": 0.1, "how": "plan corner; 6.55 at the lower edge of the bevel, 4.55 at its upper edge"},
+    "bevel_w": {"v": 2.01, "c": "drw", "src": "G5", "tol": 0.1, "how": "between the second and the third outline"},
+    "bevel_h": {"v": 2.2, "c": "photo", "src": "REAR+FRONT", "tol": 0.3, "how": "top face to the lower edge of the bevel"},
+    "lean": {"v": 0.47, "c": "drw", "src": "G5", "tol": 0.1, "how": "the walls lean in from the joint to the bevel"},
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "usual wall of a moulded case"},
+    "usb_cutout_w": {"v": 12.55, "c": "drw", "src": "G5", "tol": 0.1, "how": "x 17.83 to 30.37"},
+    "usb_cutout_top_z": {"v": 18.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upper edge of the opening"},
+    "lock_slot_w": {"v": 7.03, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening"},
+    "lock_slot_h": {"v": 2.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "opening"},
+    "lock_slot_r": {"v": 1.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0.0, 8.7], [0.47, 19.8], [0.55, 19.92], [2.4, 21.94], [2.48, 22.0]], "w": 239.0, "d": 201.0, "r": 7.03},
+     {"box": [234.04, 196.04, 30], "r": 4.55, "at": [0, 0, 7.7], "cut": true},
+     {"box": [12.55, 12, 10.7], "r": 0.2, "at": [-95.4, -100.5, 7.7], "cut": true},
+     {"box": [7.03, 2.9, 12], "r": 1.1, "at": [-70.19, -94.5, 14.47], "axis": [0, -1, 0], "cut": true}
+    ],
+    "what": "heights from the desk, x and y from the middle of the unit: walls and bevel, hollowed; then the USB opening and the lock slot",
+    "assumed": ["wall thickness 2.48"]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1a1b1d",
+   "finish": "satin black, very fine even grain",
+   "detail": [
+    "In the real unit one moulding with top_cover: the line where both bodies meet, at the upper edge of the bevel, must not show as a gap.",
+    "A flat bevel of about 45 degrees, 2 mm wide, runs all round the top; its edges are slightly round.",
+    "Front and both ends are plain: no print, no screw, no opening.",
+    "The rear wall carries the USB socket, the lock slot, their white signs and two groups of silver-white lettering (leave those blank)."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "rear wall",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "three outlines in plan", "pdf_page": 5},
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "front and right end",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F056b6ade5c304a8d8d82bcbd6290ccf5",
+     "shows": "front wall",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "rear wall and bevel of a real unit",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "END",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/f874e736-0a20-46e4-ae44-3f9a57e6f252?rule=ecg_mp_eps$_87.jpg",
+     "shows": "right end",
+     "found_on": "https://www.marktplaats.nl/v/boeken/informatica-en-computer/m2480471177-akai-midimix-menspuult"
+    }
+   ],
+   "build": [
+    "Rounded rectangle 239 x 201 mm, corner radius 7, from the joint up; lean the walls in by 0.47 mm.",
+    "Bevel 2.0 wide and 2.2 high round the top.",
+    "Open below; hollow.",
+    "Cut the USB opening (open to the joint) and the lock slot in the rear wall."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside"],
+   "used_for": ["case.upper"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top face of the upper case (flat part, one moulding with upper_walls)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 234.04, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat part inside the bevel"},
+    "d": {"v": 196.04, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat part inside the bevel; 195.88 drawn"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"},
+    "corner_r": {"v": 4.55, "c": "drw", "src": "G5", "tol": 0.1, "how": "inner outline"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#1d1e20",
+   "finish": "satin black, very fine even grain; white silk-screen print",
+   "detail": [
+    "One opening for each key and knob and nine large ones for the fader wells.",
+    "White print: 11 scale dots round every knob (the two at the ends of the scale larger), a name over every key, numbers 1 to 8 and MASTER over the faders, and a double line that joins the eight MUTE keys and SOLO.",
+    "No screw, lamp or seam on the whole top."
+   ],
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "outline, openings and print", "pdf_page": 5},
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/119/1194245/1200/preview.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "real unit straight on, 4032 px",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "natural finish",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "at an angle",
+     "found_on": "https://www.akaipro.com/midimix"
+    }
+   ],
+   "build": ["Flat plate, flush in upper_walls and joined with them.", "Cut one opening per control from assembly.json.", "Print the white lettering."],
+   "unknown": ["thickness"],
+   "used_for": ["case.top"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot (estimate)",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "never seen; as on the Akai Fire of the same maker"},
+    "h": {"v": 2.1, "c": "photo", "src": "REAR+G18", "tol": 0.7, "how": "where the slope of the red half ends, 19.9 mm under the top face (19.6 to 20.2)"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": null,
+    "tol": 0.3,
+    "solids": [{"rz": [[0.0, 0.0], [5.5, 0.0], [6.0, 0.5], [6.0, 2.1], [0.0, 2.1]]}],
+    "assumed": ["every number except the height"]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#121213",
+   "finish": "matt black",
+   "detail": [
+    "Nobody shows the underside online. That the unit stands on something is certain: the case is 27.9 mm high from its flat underside to the highest point and the maker says 30 mm.",
+    "Number, shape and place are estimates, taken over from the Akai Fire.",
+    "The maker's straight rear picture shows no feet under the red slope: they were painted out, or the real ones are lower or stand further in than here."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "the dark gap under the red slope",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {"source": "G18", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "height of 30 mm", "pdf_page": 18}
+   ],
+   "build": ["Plain round foot with a small bevel. Replace it when a photo from below turns up."],
+   "unknown": ["number", "shape", "place", "size"],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "fader_well",
+   "name": "Sunk field for one fader, with its slot (part of the top moulding)",
+   "kind": "fader_slot",
+   "count": 9,
+   "size": {
+    "w": {"v": 20.25, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper rim"},
+    "d": {"v": 50.38, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper rim"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 0.8, "how": "depth of 2.5 plus a wall of 1.5"},
+    "corner_r": {"v": 2.59, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper rim"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.25, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper rim"},
+    "opening_d": {"v": 50.38, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper rim"},
+    "opening_corner_r": {"v": 2.59, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper rim"},
+    "floor_w": {"v": 15.71, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat floor"},
+    "floor_d": {"v": 45.84, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat floor"},
+    "floor_corner_r": {"v": 0.32, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat floor"},
+    "depth": {"v": 2.5, "c": "photo", "src": "HERO+USED_L", "tol": 0.5, "how": "floor under the top face"},
+    "slot_w": {"v": 3.06, "c": "drw", "src": "G5", "tol": 0.1, "how": "slit"},
+    "slot_l": {
+     "v": 37.2,
+     "c": "photo",
+     "src": "G5+TOP",
+     "tol": 0.3,
+     "how": "slit, y 153.12 to 190.32; its front end is hidden by the cap in the drawing and was read on the picture"
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [
+     {"box": [20.25, 50.38, 4.0], "r": 2.59},
+     {"inset": [[2.27, 1.5], [0, 4.0], [0, 6.0]], "w": 20.25, "d": 50.38, "r": 2.59, "cut": true},
+     {"box": [3.06, 37.2, 10], "r": 0.1, "at": [0, 0, -3], "cut": true}
+    ],
+    "what": "heights from the lower side of the floor, 4.0 mm under the top face",
+    "assumed": ["1.5 of wall below the floor"]
+   },
+   "look": {"type": "fader_slot"},
+   "material": "part of the upper case",
+   "colour": "#1a1b1c",
+   "finish": "as the top face; the sloping sides catch the light at the left and at the front",
+   "detail": [
+    "The four sides slope in by 2.3 mm over a depth of about 2.5 mm to a flat floor.",
+    "The slit is black inside; used units show dust in it.",
+    "Listed by itself only for the shape: there is no joint to the top face."
+   ],
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "rim, floor and slit", "pdf_page": 5},
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "slopes, floor and slit at an angle",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "real unit straight on",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "RED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9af94cbb-5962-45d8-87e0-188ca9e9944d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "slits of a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2478111297-akai-professional-midimix-zo-goed-als-nieuw"
+    },
+    {
+     "source": "USED_L",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699541.jpeg",
+     "shows": "real unit, close",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    }
+   ],
+   "build": ["Opening 20.25 x 50.38 mm, corner radius 2.6.", "Sides sloping in to a floor of 15.7 x 45.8 mm, 2.5 mm down.", "Slit 3.06 x 37.2 mm in the middle."],
+   "unknown": ["what lies under the slit"],
+   "used_for": ["well.1", "well.2", "well.3", "well.4", "well.5", "well.6", "well.7", "well.8", "well.master"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 9,
+   "size": {
+    "cap": {
+     "w": {"v": 15.06, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot, left to right"},
+     "d": {"v": 15.06, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot, rear to front"},
+     "h": {"v": 4.2, "c": "photo", "src": "HERO+FRONT+REAR", "tol": 0.3, "how": "highest part above the top face: 3.9 to 4.7 from two solved pictures, 4.1 from the rear"},
+     "color": "#17181a",
+     "finish": "satin to glossy",
+     "line": true,
+     "line_color": "#f0f1f2"
+    }
+   },
+   "dims": {
+    "ridge_h": {"v": 1.0, "c": "photo", "src": "HERO+USED_L", "tol": 0.4, "how": "front and rear ledge above the top face"},
+    "ledge_y0": {"v": 4.95, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top of the ledge, from the middle of the cap"},
+    "ledge_y1": {"v": 6.6, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top of the ledge"},
+    "block_top_half_d": {"v": 1.76, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top of the raised block"},
+    "top_w": {"v": 14.06, "c": "drw", "src": "G5", "tol": 0.1, "how": "raised block"},
+    "foot_h": {"v": -1.0, "c": "photo", "src": "HERO", "tol": 0.5, "how": "lower edge: 1.0 under the top face, about 1.5 above the floor of the well"},
+    "corner_chamfer": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "four corners of the foot"},
+    "line_w": {"v": 1.6, "c": "drw", "src": "G5", "tol": 0.1, "how": "white line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [
+     {
+      "box": [15.06, 15.06, 5.4],
+      "r": 0.5,
+      "at": [0, 0, -1.0],
+      "within": [
+       {
+        "side": [
+         [-7.53, -1.0], [-7.35, 0.6], [-6.95, 0.95], [-6.6, 1.0], [-4.95, 1.0], [-4.6, 0.95], [-4.3, 0.75], [-3.6, 1.9], [-2.75, 3.4], [-2.2, 4.0], [-1.76, 4.2], [1.76, 4.2],
+         [2.2, 4.0], [2.75, 3.4], [3.6, 1.9], [4.3, 0.75], [4.6, 0.95], [4.95, 1.0], [6.6, 1.0], [6.95, 0.95], [7.35, 0.6], [7.53, -1.0]
+        ],
+        "w": 20
+       },
+       {"pts": [[-7.53, -1.0], [-7.34, 1.0], [-7.03, 4.3], [7.03, 4.3], [7.34, 1.0], [7.53, -1.0]], "d": 20}
+      ]
+     },
+     {"box": [13.95, 1.6, 0.06], "r": 0.2, "at": [0, 0, 4.17], "colour": "#f0f1f2"},
+     {"box": [1.2, 4.0, 5.0], "at": [0, 0, -5.5], "colour": "#0a0a0b"}
+    ],
+    "what": "height over the top face; y from the middle of the cap toward the player",
+    "side": [
+     [-7.53, -1.0], [-7.35, 0.6], [-6.95, 0.95], [-6.6, 1.0], [-4.95, 1.0], [-4.6, 0.95], [-4.3, 0.75], [-3.6, 1.9], [-2.75, 3.4], [-2.2, 4.0], [-1.76, 4.2], [1.76, 4.2],
+     [2.2, 4.0], [2.75, 3.4], [3.6, 1.9], [4.3, 0.75], [4.6, 0.95], [4.95, 1.0], [6.6, 1.0], [6.95, 0.95], [7.35, 0.6], [7.53, -1.0]
+    ],
+    "assumed": ["the lever below the cap: 1.2 x 4.0 mm"]
+   },
+   "look": {"type": "channel_fader", "style": "block with two ledges"},
+   "material": "ABS (est)",
+   "colour": "#17181a",
+   "finish": "satin to glossy black; the edges shine as fine bright lines",
+   "detail": [
+    "Square in plan. A raised block runs from left to right through the middle; its front and rear walls are slightly hollow and end on a lower ledge at the front and at the rear.",
+    "A white line 1.6 mm wide lies across the top of the block from end to end.",
+    "The nine caps are alike, the master has no other colour."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 30.0, "c": "pub", "src": "G18", "how": "30 mm faders"}},
+   "mount": "push fit on the lever of the slide pot (est)",
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "plan with nine lines", "pdf_page": 5},
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "nine caps at an angle",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "USED_L",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699541.jpeg",
+     "shows": "real caps, close",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "real caps straight on",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "RED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9af94cbb-5962-45d8-87e0-188ca9e9944d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real caps in several places",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2478111297-akai-professional-midimix-zo-goed-als-nieuw"
+    },
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "height",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    }
+   ],
+   "build": [
+    "Pull the side outline (profile.side) across 15.06 mm.",
+    "Lean both ends in from 15.06 at the foot to 14.06 mm at the top.",
+    "White line 1.6 mm wide across the top, 0.02 mm proud.",
+    "Round every edge by 0.15 mm."
+   ],
+   "unknown": ["underside", "lever"],
+   "used_for": ["fader.1", "fader.2", "fader.3", "fader.4", "fader.5", "fader.6", "fader.7", "fader.8", "fader.master"]
+  },
+  {
+   "id": "key_amber",
+   "name": "Key lit amber (MUTE, BANK)",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 10.44, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"},
+    "d": {"v": 5.52, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"},
+    "h": {"v": 2.2, "c": "photo", "src": "HERO+REAR", "tol": 0.3, "how": "flat top above the top face: 1.96 and 2.18 from the rear, 2.0 to 2.5 on HERO"},
+    "corner_r": {"v": 0.85, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.47, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 6.54, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 1.36, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "top_w": {"v": 9.44, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"},
+    "top_d": {"v": 4.52, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"},
+    "edge_w": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "round edge between side and top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -2.0], [0, 1.2], [0.06, 1.55], [0.2, 1.9], [0.35, 2.1], [0.5, 2.2]], "w": 10.44, "d": 5.52, "r": 0.85}],
+    "assumed": ["reaches 2.0 below the top face"]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#c2cccc", "light": "#ffa531", "hole": {"w": 11.47, "d": 6.54}},
+   "material": "translucent plastic or silicone rubber (est)",
+   "colour": "#c2cccc off, #ffa531 lit",
+   "finish": "satin, milky, soft round edges",
+   "detail": [
+    "Small lying tile with a flat top and soft round edges; no print on it.",
+    "Off, every key has the same milky light grey.",
+    "Lit, the picture reads #fcb97e in the middle and stronger orange at the edge."
+   ],
+   "light": {"colour": "#ffa531", "where": "the whole cap glows, a little lighter in the middle", "states": ["amber", "off"], "source": "G18: amber-backlit; HERO"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual small key, not measured"}},
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "plan with three outlines", "pdf_page": 5},
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "off, straight on, 4032 px",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "off, at an angle",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "lit",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "HANDS",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F2f67c702f6794604b293c9fdfaaf0a95",
+     "shows": "lit and off side by side",
+     "found_on": "https://www.akaipro.com/midimix"
+    }
+   ],
+   "build": ["Rounded box 10.44 x 5.52 mm, corner radius 0.85.", "Round the upper edge by 0.5 mm.", "Stands in an opening 0.5 mm larger on every side."],
+   "unknown": ["switch under it", "shape below the top face"],
+   "used_for": ["mute.1", "mute.2", "mute.3", "mute.4", "mute.5", "mute.6", "mute.7", "mute.8", "key.bank_left", "key.bank_right"]
+  },
+  {
+   "id": "key_red",
+   "name": "Key lit red (REC ARM)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 10.44, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"},
+    "d": {"v": 5.52, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"},
+    "h": {"v": 2.2, "c": "photo", "src": "HERO+REAR", "tol": 0.3, "how": "flat top above the top face: 1.96 and 2.18 from the rear, 2.0 to 2.5 on HERO"},
+    "corner_r": {"v": 0.85, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.47, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 6.54, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 1.36, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "top_w": {"v": 9.44, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"},
+    "top_d": {"v": 4.52, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"},
+    "edge_w": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "round edge between side and top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -2.0], [0, 1.2], [0.06, 1.55], [0.2, 1.9], [0.35, 2.1], [0.5, 2.2]], "w": 10.44, "d": 5.52, "r": 0.85}],
+    "assumed": ["reaches 2.0 below the top face"]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#c2cccc", "light": "#ff3f5c", "hole": {"w": 11.47, "d": 6.54}},
+   "material": "translucent plastic or silicone rubber (est)",
+   "colour": "#c2cccc off, #ff3f5c lit",
+   "finish": "satin, milky, soft round edges",
+   "detail": [
+    "Small lying tile with a flat top and soft round edges; no print on it.",
+    "Off, every key has the same milky light grey.",
+    "Lit, the picture reads #f37893 in the middle and red at the edge."
+   ],
+   "light": {"colour": "#ff3f5c", "where": "the whole cap glows, pink in the middle, red at the edge", "states": ["red", "off"], "source": "G18: red-backlit; HERO"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual small key, not measured"}},
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "plan with three outlines", "pdf_page": 5},
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "off, straight on, 4032 px",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "off, at an angle",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "lit",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "HANDS",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F2f67c702f6794604b293c9fdfaaf0a95",
+     "shows": "lit and off side by side",
+     "found_on": "https://www.akaipro.com/midimix"
+    }
+   ],
+   "build": ["Rounded box 10.44 x 5.52 mm, corner radius 0.85.", "Round the upper edge by 0.5 mm.", "Stands in an opening 0.5 mm larger on every side."],
+   "unknown": ["switch under it", "shape below the top face"],
+   "used_for": ["rec_arm.1", "rec_arm.2", "rec_arm.3", "rec_arm.4", "rec_arm.5", "rec_arm.6", "rec_arm.7", "rec_arm.8"]
+  },
+  {
+   "id": "key_plain",
+   "name": "Key without a light (SOLO, SEND ALL)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 10.44, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"},
+    "d": {"v": 5.52, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"},
+    "h": {"v": 2.2, "c": "photo", "src": "HERO+REAR", "tol": 0.3, "how": "flat top above the top face: 1.96 and 2.18 from the rear, 2.0 to 2.5 on HERO"},
+    "corner_r": {"v": 0.85, "c": "drw", "src": "G5", "tol": 0.1, "how": "foot"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.47, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 6.54, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 1.36, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top"},
+    "top_w": {"v": 9.44, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"},
+    "top_d": {"v": 4.52, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"},
+    "edge_w": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "round edge between side and top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [{"inset": [[0, -2.0], [0, 1.2], [0.06, 1.55], [0.2, 1.9], [0.35, 2.1], [0.5, 2.2]], "w": 10.44, "d": 5.52, "r": 0.85}],
+    "assumed": ["reaches 2.0 below the top face"]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#c2cccc", "light": "#ffffff", "hole": {"w": 11.47, "d": 6.54}},
+   "material": "translucent plastic or silicone rubber (est)",
+   "colour": "#c2cccc off",
+   "finish": "satin, milky, soft round edges",
+   "detail": [
+    "Small lying tile with a flat top and soft round edges; no print on it.",
+    "Off, every key has the same milky light grey.",
+    "The guide names no light for it, and it is grey on every picture."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual small key, not measured"}},
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "plan with three outlines", "pdf_page": 5},
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "off, straight on, 4032 px",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "off, at an angle",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "SOLO and SEND ALL grey while the others are lit",
+     "found_on": "https://www.akaipro.com/midimix"
+    }
+   ],
+   "build": ["Rounded box 10.44 x 5.52 mm, corner radius 0.85.", "Round the upper edge by 0.5 mm.", "Stands in an opening 0.5 mm larger on every side."],
+   "unknown": ["switch under it", "shape below the top face"],
+   "used_for": ["key.send_all", "key.solo"]
+  },
+  {
+   "id": "knob",
+   "name": "Knob",
+   "kind": "knob",
+   "count": 24,
+   "size": {
+    "dia": {"v": 15.06, "c": "drw", "src": "G5", "tol": 0.1, "how": "skirt, lower edge"},
+    "h": {"v": 7.6, "c": "photo", "src": "HERO+USED_L", "tol": 0.3, "how": "top face to the flat top of a knob: rings laid over HERO and USED_L fit within one pixel"},
+    "top_dia": {"v": 9.6, "c": "photo", "src": "HERO+USED_L", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 16.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the top round the skirt"},
+    "dia_at_5": {"v": 10.9, "c": "photo", "src": "REAR+HERO", "tol": 0.3, "how": "side outline 5.0 above the top face"},
+    "bar_top_h": {"v": 8.0, "c": "photo", "src": "HERO+USED_L+REAR", "tol": 0.3, "how": "top face to the top of the white bar on a knob, the highest point of the unit"},
+    "bar_w": {"v": 2.04, "c": "drw", "src": "G5", "tol": 0.1, "how": "white bar"},
+    "bar_front_end": {"v": 1.25, "c": "photo", "src": "HERO+TOP+USED_L", "tol": 0.2, "how": "round end this far in front of the axis; the drawing shows 2.0 with square corners"},
+    "bar_rear_reach": {"v": 6.45, "c": "photo", "src": "HERO+USED_L", "tol": 0.3, "how": "shoulder of the bar, 1.4 mm outside the edge of the flat top"},
+    "bar_tip_h": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "pointed lower end of the bar"},
+    "groove_count": {
+     "v": 18.0,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0,
+     "how": "one every 20 degrees counted from the bar: seen at 20, 40 and 60 degrees on both sides of it on two knobs; the bar takes the place of one, so 17 show"
+    },
+    "groove_w": {"v": 0.6, "c": "photo", "src": "REAR", "tol": 0.25, "how": "at the top edge; each runs out in a point"},
+    "groove_depth": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "half its width; the edge of the top looks scalloped by about that much"},
+    "groove_low_end": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.8, "how": "ends of the grooves lie 3.1 to 4.7 above the top face"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "height over the top face",
+    "rz": [[0, 0], [7.53, 0], [7.5, 0.25], [7.07, 0.73], [6.44, 1.87], [5.89, 3.25], [5.45, 5.0], [5.2, 6.7], [5.02, 7.3], [4.8, 7.6], [0, 7.6]],
+    "c": "photo",
+    "src": "REAR+HERO+USED_L",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, 0], [7.53, 0], [7.5, 0.25], [7.07, 0.73], [6.44, 1.87], [5.89, 3.25], [5.45, 5.0], [5.2, 6.7], [5.02, 7.3], [4.8, 7.6], [0, 7.6]]},
+     {
+      "path": [[1.66, -4.56, 7.9], [1.7, -4.68, 7.2], [1.8, -4.93, 6.5], [1.87, -5.15, 5.5], [1.98, -5.43, 4.5], [2.09, -5.75, 3.6], [2.19, -6.02, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[3.12, -3.72, 7.9], [3.2, -3.81, 7.2], [3.37, -4.02, 6.5], [3.52, -4.2, 5.5], [3.72, -4.43, 4.5], [3.93, -4.69, 3.6], [4.12, -4.91, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[4.2, -2.43, 7.9], [4.31, -2.49, 7.2], [4.55, -2.63, 6.5], [4.75, -2.74, 5.5], [5.01, -2.89, 4.5], [5.3, -3.06, 3.6], [5.55, -3.21, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[4.78, -0.84, 7.9], [4.9, -0.86, 7.2], [5.17, -0.91, 6.5], [5.4, -0.95, 5.5], [5.69, -1.0, 4.5], [6.03, -1.06, 3.6], [6.31, -1.11, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[4.78, 0.84, 7.9], [4.9, 0.86, 7.2], [5.17, 0.91, 6.5], [5.4, 0.95, 5.5], [5.69, 1.0, 4.5], [6.03, 1.06, 3.6], [6.31, 1.11, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[4.2, 2.42, 7.9], [4.31, 2.49, 7.2], [4.55, 2.62, 6.5], [4.75, 2.74, 5.5], [5.01, 2.89, 4.5], [5.3, 3.06, 3.6], [5.55, 3.2, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[3.12, 3.72, 7.9], [3.2, 3.81, 7.2], [3.37, 4.02, 6.5], [3.52, 4.2, 5.5], [3.72, 4.43, 4.5], [3.93, 4.69, 3.6], [4.12, 4.91, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[1.66, 4.56, 7.9], [1.7, 4.68, 7.2], [1.8, 4.93, 6.5], [1.87, 5.15, 5.5], [1.98, 5.43, 4.5], [2.09, 5.75, 3.6], [2.19, 6.02, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {"path": [[0.0, 4.85, 7.9], [0.0, 4.98, 7.2], [0.0, 5.25, 6.5], [0.0, 5.48, 5.5], [0.0, 5.78, 4.5], [0.0, 6.12, 3.6], [0.0, 6.41, 3.0]], "dia": 0.66, "cut": true},
+     {
+      "path": [[-1.66, 4.56, 7.9], [-1.7, 4.68, 7.2], [-1.8, 4.93, 6.5], [-1.87, 5.15, 5.5], [-1.98, 5.43, 4.5], [-2.09, 5.75, 3.6], [-2.19, 6.02, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-3.12, 3.72, 7.9], [-3.2, 3.81, 7.2], [-3.37, 4.02, 6.5], [-3.52, 4.2, 5.5], [-3.72, 4.43, 4.5], [-3.93, 4.69, 3.6], [-4.12, 4.91, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-4.2, 2.43, 7.9], [-4.31, 2.49, 7.2], [-4.55, 2.63, 6.5], [-4.75, 2.74, 5.5], [-5.01, 2.89, 4.5], [-5.3, 3.06, 3.6], [-5.55, 3.21, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-4.78, 0.84, 7.9], [-4.9, 0.86, 7.2], [-5.17, 0.91, 6.5], [-5.4, 0.95, 5.5], [-5.69, 1.0, 4.5], [-6.03, 1.06, 3.6], [-6.31, 1.11, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-4.78, -0.84, 7.9], [-4.9, -0.86, 7.2], [-5.17, -0.91, 6.5], [-5.4, -0.95, 5.5], [-5.69, -1.0, 4.5], [-6.03, -1.06, 3.6], [-6.31, -1.11, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-4.2, -2.43, 7.9], [-4.31, -2.49, 7.2], [-4.55, -2.63, 6.5], [-4.75, -2.74, 5.5], [-5.01, -2.89, 4.5], [-5.3, -3.06, 3.6], [-5.55, -3.21, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-3.12, -3.72, 7.9], [-3.2, -3.81, 7.2], [-3.37, -4.02, 6.5], [-3.52, -4.2, 5.5], [-3.72, -4.43, 4.5], [-3.93, -4.69, 3.6], [-4.12, -4.91, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [[-1.66, -4.56, 7.9], [-1.7, -4.68, 7.2], [-1.8, -4.93, 6.5], [-1.87, -5.15, 5.5], [-1.98, -5.43, 4.5], [-2.09, -5.75, 3.6], [-2.19, -6.02, 3.0]],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "side": [[1.25, 6.8], [1.25, 8.0], [-5.9, 8.0], [-6.3, 7.85], [-6.45, 7.4], [-6.4, 5.0], [-6.5, 3.2], [-6.75, 2.1], [-6.95, 1.3], [-4.6, 1.3], [-4.6, 6.8]],
+      "w": 2.04,
+      "within": [
+       {"pts": [[-0.12, 1.25], [-0.55, 2.1], [-0.85, 3.2], [-1.0, 5.0], [-1.02, 8.1], [1.02, 8.1], [1.0, 5.0], [0.85, 3.2], [0.55, 2.1], [0.12, 1.25]], "d": 20},
+       {
+        "xy": [
+         [-1.02, 0.23], [-1.02, -8], [1.02, -8], [1.02, 0.23], [0.99, 0.49], [0.88, 0.74], [0.72, 0.95], [0.51, 1.11], [0.26, 1.22], [0.0, 1.25], [-0.26, 1.22],
+         [-0.51, 1.11], [-0.72, 0.95], [-0.88, 0.74], [-0.99, 0.49]
+        ],
+        "h": 9
+       }
+      ],
+      "colour": "#f0f1f2"
+     },
+     {"cyl": [4.0, 2.2], "at": [0, 0, -2.1], "colour": "#0a0a0b"}
+    ],
+    "grooves": {
+     "middle_line_radius_height": [[4.85, 7.9], [4.98, 7.2], [5.25, 6.5], [5.48, 5.5], [5.78, 4.5], [6.12, 3.6], [6.41, 3.0]],
+     "step_deg": 20,
+     "count": 17,
+     "first_deg": 20,
+     "cutter_dia": 0.66
+    },
+    "bar": {
+     "side": [[1.25, 6.8], [1.25, 8.0], [-5.9, 8.0], [-6.3, 7.85], [-6.45, 7.4], [-6.4, 5.0], [-6.5, 3.2], [-6.75, 2.1], [-6.95, 1.3], [-4.6, 1.3], [-4.6, 6.8]],
+     "back": [[-0.12, 1.25], [-0.55, 2.1], [-0.85, 3.2], [-1.0, 5.0], [-1.02, 8.1], [1.02, 8.1], [1.0, 5.0], [0.85, 3.2], [0.55, 2.1], [0.12, 1.25]],
+     "top": [
+      [-1.02, 0.23], [-1.02, -8], [1.02, -8], [1.02, 0.23], [0.99, 0.49], [0.88, 0.74], [0.72, 0.95], [0.51, 1.11], [0.26, 1.22], [0.0, 1.25], [-0.26, 1.22], [-0.51, 1.11],
+      [-0.72, 0.95], [-0.88, 0.74], [-0.99, 0.49]
+     ],
+     "note": "side: y toward the player and height; back: x and height; top: x and y. The bar points to the rear when the knob stands in the middle"
+    },
+    "assumed": ["collar below the skirt 4.0 mm wide"]
+   },
+   "look": {"type": "knob", "style": "line", "cap_color": "#2a2b2d", "body_color": "#17181a", "indicator_color": "#f0f1f2"},
+   "material": "ABS (est)",
+   "colour": "#17181a sides, #2a2b2d top",
+   "finish": "glossy black flared side, dull flat top, white bar",
+   "detail": [
+    "Short knob with a flared, hollow side like a bell: 15.1 mm at the foot, 10.4 mm near the top, then a small bevel to the flat dull top.",
+    "Short V-shaped grooves cut the upper edge every 20 degrees and run out halfway down the side, so the edge of the top looks slightly toothed.",
+    "A raised white bar starts just past the middle of the top, reaches 1.4 mm out over the edge and runs down the side to a point near the foot; from the rear it looks like a tie.",
+    "The drawing in the guide shows ten fine ribs on the left and right only; no picture shows them, so the grooves of the pictures are followed.",
+    "It stands in a round opening of the cover that shows as a dark ring 0.7 mm wide."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "pub", "src": "G18", "how": "270 degree knobs"}, "detents": null},
+   "mount": "push fit on the shaft of a pot (est)",
+   "references": [
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "plan", "pdf_page": 5},
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "side outline, grooves and bar from behind",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F6f62b99a770c46c394f60f33ffa71c9d",
+     "shows": "side outline and bar",
+     "found_on": "https://www.akaipro.com/midimix"
+    },
+    {
+     "source": "TOP",
+     "url": "https://r2.gear4music.com/media/119/1194245/1200/preview.jpg",
+     "shows": "top, bar and grooves",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {
+     "source": "USED_L",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699541.jpeg",
+     "shows": "real knobs close up: toothed edge and bar",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "real knobs from the rear, close",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "USED_4K",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6714307.jpeg",
+     "shows": "real knobs straight on",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://cdn.builder.io/api/v1/image/assets%2F47c5d023e7b3451a86ac03602c65dce8%2F777b8af42022460cbb5840ccbf849ade",
+     "shows": "low view",
+     "found_on": "https://www.akaipro.com/midimix"
+    }
+   ],
+   "build": [
+    "Revolve the profile.",
+    "Cut 17 grooves along profile.grooves with a round or V cutter 0.66 mm wide.",
+    "White bar: side outline profile.bar.side, narrowed to a point by profile.bar.back, round front end.",
+    "Opening 16.5 mm."
+   ],
+   "unknown": ["shaft", "underside"],
+   "used_for": [
+    "knob.1_1",
+    "knob.1_2",
+    "knob.1_3",
+    "knob.2_1",
+    "knob.2_2",
+    "knob.2_3",
+    "knob.3_1",
+    "knob.3_2",
+    "knob.3_3",
+    "knob.4_1",
+    "knob.4_2",
+    "knob.4_3",
+    "knob.5_1",
+    "knob.5_2",
+    "knob.5_3",
+    "knob.6_1",
+    "knob.6_2",
+    "knob.6_3",
+    "knob.7_1",
+    "knob.7_2",
+    "knob.7_3",
+    "knob.8_1",
+    "knob.8_2",
+    "knob.8_3"
+   ]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.05, "c": "drw", "src": "G5", "tol": 0.1, "how": "metal frame"},
+    "hgt": {"v": 10.76, "c": "photo", "src": "REAR", "tol": 0.3, "how": "metal frame"},
+    "protrude": {"v": 0.2, "c": "drw", "src": "G5", "tol": 0.15, "how": "its face stands this much behind the line of the joint"}
+   },
+   "dims": {
+    "cutout_w": {"v": 12.55, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the case"},
+    "mouth_w": {"v": 9.18, "c": "photo", "src": "REAR", "tol": 0.25, "how": "opening for the plug"},
+    "mouth_h": {"v": 8.17, "c": "photo", "src": "REAR", "tol": 0.25, "how": "opening for the plug"},
+    "mouth_corner": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.25, "how": "both upper corners cut"},
+    "tongue_w": {"v": 5.65, "c": "photo", "src": "REAR", "tol": 0.25, "how": "tongue"},
+    "tongue_h": {"v": 2.84, "c": "photo", "src": "REAR", "tol": 0.25, "how": "tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [
+     {"box": [12.05, 10.76, 0.8], "r": 0.4, "at": [0, 0, -0.6], "colour": "#c9cbcd", "metal": true},
+     {"box": [11.9, 10.6, 9.0], "r": 0.4, "at": [0, 0, -9.6], "colour": "#0f0f10"},
+     {"xy": [[-4.59, 3.8], [-4.59, -2.35], [-2.93, -4.37], [2.93, -4.37], [4.59, -2.35], [4.59, 3.8]], "h": 10.0, "at": [0, 0, -9.0], "cut": true},
+     {"box": [5.65, 2.84, 7.5], "r": 0.2, "at": [0, -0.6, -9.1], "colour": "#2b2c2e"}
+    ],
+    "assumed": ["depth of the mouth 9"]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "metal frame, black plastic inside",
+   "colour": "#c9cbcd frame, #0f0f10 inside",
+   "finish": "bright metal frame, black mouth",
+   "detail": [
+    "The frame reaches 1.1 mm down into the notch of the red half.",
+    "The plug opening has its two upper corners cut at 45 degrees; the tongue stands a little above its middle."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "plan: width and how far it stands out", "pdf_page": 5},
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    },
+    {
+     "source": "WOOD_B",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d4a5b7ce-ff4a-46b0-b7ee-0272d68ff02c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2479474792-akai-professional-midimix-daw-controller"
+    }
+   ],
+   "build": ["Metal frame 12.05 x 10.8 mm, black insert, plug opening 9.2 x 8.2 mm with cut upper corners, tongue 5.7 x 2.8 mm."],
+   "unknown": ["how deep the mouth is"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.03, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening"},
+    "hgt": {"v": 2.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "opening"},
+    "recess": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth behind such a slot"}
+   },
+   "dims": {"corner_r": {"v": 1.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "corners"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "G5+HERO",
+    "tol": 0.3,
+    "solids": [{"box": [7.6, 3.4, 0.2], "r": 1.1, "at": [0, 0, -3.0]}],
+    "assumed": ["a dark sheet 3 mm behind the wall stands for the inside"]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the upper half",
+   "colour": "#050505",
+   "finish": "dark opening",
+   "detail": ["A plain lying slot with well rounded corners."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://r2.gear4music.com/media/13/133374/1200/preview_1.jpg",
+     "shows": "straight on",
+     "found_on": "https://gear4music.com/Keyboards-and-Pianos/Akai-Professional-MIDImix-USB-DAW-Controller/1909"
+    },
+    {"source": "G5", "url": "https://cdn.inmusicbrands.com/akai/MIDImix-UserGuide-v1.0.pdf", "shows": "place in plan", "pdf_page": 5},
+    {
+     "source": "USED_B",
+     "url": "https://medias.audiofanzine.com/images/normal/akai-professional-midimix-6699544.jpeg",
+     "shows": "real unit",
+     "found_on": "https://en.audiofanzine.com/midi-console/akai/midimix/"
+    }
+   ],
+   "build": ["Slot 7.0 x 2.9 mm, corner radius 1.1, cut in the rear wall."],
+   "unknown": ["what lies behind it"],
+   "standard_part": "kensington_slot",
+   "used_for": ["rear.lock"]
+  }
+ ]
+}

@@ -1,0 +1,3189 @@
+{
+ "schema": "parts/2.0",
+ "id": "mixars-sta",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_case",
+   "name": "Lid, side walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "pub", "src": "G3"},
+    "d": {
+     "v": 352.2,
+     "c": "drw",
+     "src": "G1",
+     "tol": 0.15,
+     "how": "case without the hinge holders, scale from the width; the side view gives 352.0, the picture from above 351.9"
+    },
+    "h": {"v": 15.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 72.0 to 87.0"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.0, "c": "drw", "src": "G1", "tol": 0.5},
+    "edge_bevel_run": {"v": 1.05, "c": "drw", "src": "G5", "tol": 0.1},
+    "edge_bevel_rise": {"v": 1.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "wall_lean_mm": {"v": 0.3, "c": "drw", "src": "G5", "tol": 0.1, "how": "the wall is 0.3 narrower on each side at the top"},
+    "wall": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "usual wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "72.0 above the desk",
+    "solids": [
+     {"inset": [[0, 0], [0.3, 14.0], [1.35, 15.0]], "w": 450, "d": 352, "r": 2.0},
+     {"box": [444.0, 346.0, 14.0], "r": 1.0, "at": [0, 0, -1.0], "cut": true},
+     {"box": [447.3, 349.3, 3.0], "r": 0.8, "at": [0, 0, 13.0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1
+   },
+   "look": {"type": "chassis"},
+   "material": "die-cast metal or ABS (est)",
+   "colour": "#161617",
+   "finish": "matt black paint, thin bright bevel round the top",
+   "detail": [
+    "A lid over the whole unit, straight walls 15 mm high; a narrow dark joint runs round below it.",
+    "The top is one flat face; a round field under the platter is let in a little."
+   ],
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "side outline", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "front left corner with bevel and joint",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "front right corner",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Rounded box with the bevel of the profile.", "The top face with its openings is the piece top_cover."],
+   "unknown": ["wall thickness and ribs inside"],
+   "used_for": ["lid"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Lid, top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 447.3, "c": "drw", "src": "G5", "tol": 0.1, "how": "inside the bevel"},
+    "d": {"v": 349.3, "c": "drw", "src": "G5", "tol": 0.1, "how": "inside the bevel"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "usual sheet; in the real lid it is one piece with the walls"}
+   },
+   "dims": {"corner_r": {"v": 1.5, "c": "drw", "src": "G1", "tol": 0.7}},
+   "look": {"type": "plate"},
+   "material": "die-cast metal or ABS (est)",
+   "colour": "#161617",
+   "finish": "matt black paint, white printing",
+   "detail": ["One piece with the side walls in the real unit; it is listed by itself so that every opening and the printing can be laid on it."],
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan with every opening", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "whole top",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "surface close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Join it with the side walls.", "Cut one opening for every control from assembly.json."],
+   "unknown": ["thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Lower case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 449.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "d": {"v": 351.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "h": {"v": 42.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 29.5 to 71.5"}
+   },
+   "dims": {
+    "edge_line_z": {"v": 38.8, "c": "drw", "src": "G5", "tol": 0.1, "how": "line where the round lower edge begins"},
+    "joint_h": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "dark joint under the lid"},
+    "joint_depth": {"v": 3.7, "c": "drw", "src": "G5", "tol": 0.1},
+    "recess_1_x0": {"v": 228.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "recess_1_x1": {"v": 331.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "recess_2_x0": {"v": 117.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "recess_2_x1": {"v": 197.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "recess_top_z": {"v": 64.3, "c": "drw", "src": "G4", "tol": 0.3},
+    "recess_depth": {"v": 33.0, "c": "photo", "src": "L15", "tol": 4, "how": "printing on the panels against the camera of the picture; seven marks give 32 to 36"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "29.5 above the desk",
+    "solids": [
+     {"inset": [[11.75, 0], [9.25, 0.5], [7.05, 1.5], [5.8, 2.5], [4.9, 3.5], [4.2, 4.5], [3.6, 5.5], [3.0, 7.0], [2.7, 9.5], [0.5, 42.0]], "w": 450, "d": 352, "r": 5},
+     {"box": [442.6, 344.6, 0.6], "r": 3, "at": [0, 0, 41.95]},
+     {"pts": [[-1.3, -5], [110.6, -5], [106.9, 31.5], [105.7, 33.7], [102.9, 34.8], [5.7, 34.8], [2.9, 33.7], [1.7, 31.5]], "d": 66, "at": [0, -176, 0], "cut": true},
+     {
+      "pts": [[-111.7, -5], [-24.0, -5], [-27.8, 31.5], [-29.0, 33.7], [-31.8, 34.8], [-103.9, 34.8], [-106.7, 33.7], [-107.9, 31.5]],
+      "d": 66,
+      "at": [0, -176, 0],
+      "cut": true
+     }
+    ],
+    "c": "drw",
+    "src": "G5+G4",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#1b1b1c",
+   "finish": "matt black, very fine grain",
+   "detail": [
+    "The walls lean inward toward the bottom by 2.2 mm and end in a round lower edge of about 9 mm.",
+    "Two deep recesses in the rear wall, open at the bottom, hold the socket panels.",
+    "Where the round foot blocks meet the round edge a soft wave shows from every side."
+   ],
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "side outline", "pdf_page": 5},
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "rear view", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "rear wall with both recesses",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "leaning front wall and joint",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Rounded box with the outline of the profile.", "Cut both recesses from behind."],
+   "unknown": ["wall thickness", "vents and screws below: no picture from below"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "foot_block",
+   "name": "Round block over the foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 67.2, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 16.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 18.7 up into the case"}},
+   "dims": {"dia_bottom": {"v": 65.15, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [32.57, 0], [33.6, 14.7], [33.6, 16.0], [0, 16.0]], "c": "drw", "src": "G5", "tol": 0.1},
+   "look": {"type": "foot"},
+   "material": "moulded resin, one piece with the lower case (est)",
+   "colour": "#1b1b1c",
+   "finish": "matt black",
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "rear feet",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "block above the ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile and join it to the lower case."],
+   "used_for": ["foot_rl.block", "foot_rr.block", "foot_fl.block", "foot_fr.block"]
+  },
+  {
+   "id": "foot_neck",
+   "name": "Foot, neck",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 47.35, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 5.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 13.7 to 18.7"}},
+   "dims": {"top_dia": {"v": 46.65, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [23.68, 0], [23.33, 5.0], [0, 5.0]], "c": "drw", "src": "G5", "tol": 0.1},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#161617",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "neck between ring and block",
+     "pdf_page": 5
+    },
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "neck",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "dark neck over the ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "unknown": ["the damper inside"],
+   "used_for": ["foot_rl.neck", "foot_rr.neck", "foot_fl.neck", "foot_fr.neck"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot ring",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 68.0, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 12.25, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 1.45 to 13.7"}},
+   "dims": {"edge_dia": {"v": 65.3, "c": "drw", "src": "G5", "tol": 0.1}, "step_dia": {"v": 67.0, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0], [32.65, 0], [33.5, 1.55], [33.5, 2.1], [34.0, 2.15], [34.0, 10.1], [33.5, 10.15], [33.5, 10.7], [32.65, 12.25], [0, 12.25]],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1
+   },
+   "look": {"type": "foot"},
+   "material": "plastic (est)",
+   "colour": "#1a1a1b",
+   "finish": "satin black",
+   "detail": ["Bevelled at the top and at the bottom with a small step below each bevel."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "both rear feet",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "front right foot",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "REV", "url": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/", "shows": "68 mm across"},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "unknown": ["thread and travel"],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "foot_pad",
+   "name": "Foot pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 40.0, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 1.45, "c": "drw", "src": "G5", "tol": 0.1}},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0e0e0f",
+   "finish": "matt",
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "pad under the ring", "pdf_page": 5},
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "the same from the rear", "pdf_page": 4},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Flat disc."],
+   "used_for": ["foot_rl.pad", "foot_rr.pad", "foot_fl.pad", "foot_fr.pad"]
+  },
+  {
+   "id": "belly_tray",
+   "name": "Tray under the case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 318.0,
+     "c": "est",
+     "src": null,
+     "tol": 30,
+     "how": "its ends lie behind the feet in every view; the deep end runs past the inner edge of the foot on the rear picture"
+    },
+    "d": {"v": 194.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "at the top, from y 79 to 273"},
+    "h": {"v": 18.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 11.0 to 29.5"}
+   },
+   "dims": {
+    "deep_x0": {"v": 60.5, "c": "est", "src": null, "tol": 20, "how": "hidden behind the foot"},
+    "deep_x1": {"v": 144.3, "c": "drw", "src": "G4", "tol": 0.3},
+    "flat_x0": {"v": 212.7, "c": "drw", "src": "G4", "tol": 0.3},
+    "flat_z": {"v": 23.6, "c": "drw", "src": "G4", "tol": 0.3},
+    "bottom_y0": {"v": 89.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "bottom_y1": {"v": 262.5, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "11.0 above the desk; the point is x 225.5, y 176",
+    "solids": [
+     {
+      "pts": [[-165, 0], [-81.2, 0], [-12.8, 12.6], [153, 12.6], [153, 18.6], [-165, 18.6]],
+      "d": 194,
+      "within": {"side": [[-97, 18.6], [-86.8, 0], [86.8, 0], [97, 18.6]], "w": 350}
+     }
+    ],
+    "c": "drw",
+    "src": "G5+G4",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet or resin (est)",
+   "colour": "#141415",
+   "finish": "matt black",
+   "detail": ["Deep on the side of the power inlet, then a slope up to a shallow part.", "Front and rear sides lean by 30 degrees."],
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "side outline", "pdf_page": 5},
+    {
+     "source": "G4",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "deep and shallow part from the rear",
+     "pdf_page": 4
+    },
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "dark tray below the case",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Pull the front outline and cut it with the side outline."],
+   "unknown": ["both ends in x", "vents, screws and label below"],
+   "used_for": ["belly"]
+  },
+  {
+   "id": "hinge_holder",
+   "name": "Hinge holder",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 53.4, "c": "drw", "src": "G4", "tol": 0.3},
+    "hgt": {"v": 40.5, "c": "drw", "src": "G4", "tol": 0.3, "how": "from 31.0 to 71.5"},
+    "protrude": {"v": 1.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "stands 1.2 behind the case edge"}
+   },
+   "dims": {
+    "field_w": {"v": 47.6, "c": "drw", "src": "G4", "tol": 0.3},
+    "field_z0": {"v": 45.5, "c": "drw", "src": "G4", "tol": 0.3},
+    "foot_w": {"v": 51.2, "c": "drw", "src": "G4", "tol": 0.3},
+    "foot_z0": {"v": 31.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "foot_z1": {"v": 43.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "slot_h": {"v": 4.2, "c": "drw", "src": "G4", "tol": 0.3},
+    "slot_len": {"v": 9.0, "c": "drw", "src": "G4", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall; the point is z 51.25",
+    "solids": [
+     {"xy": [[-26.7, -20.2], [26.7, -20.2], [26.0, 8.2], [25.6, 20.2], [-25.6, 20.2], [-26.0, 8.2]], "h": 1.6},
+     {"box": [47.6, 27.0, 2.0], "at": [0, -7.8, 0.9], "cut": true},
+     {
+      "xy": [
+       [-20.0, -17.4], [-18.0, -17.4], [18.0, -17.4], [20.0, -17.4], [20.0, -12.3], [11.8, -12.3], [11.8, -8.2], [20.0, -8.2], [20.0, 0.6], [11.8, 0.6], [11.8, 5.6],
+       [-11.8, 5.6], [-11.8, 0.6], [-20.0, 0.6], [-20.0, -8.2], [-11.8, -8.2], [-11.8, -12.3], [-20.0, -12.3]
+      ],
+      "h": 1.7
+     },
+     {"box": [51.2, 11.5, 1.2], "at": [0, 14.2, 1.0]}
+    ],
+    "c": "drw",
+    "src": "G4",
+    "tol": 0.4
+   },
+   "look": {"type": "hinge"},
+   "material": "plastic",
+   "colour": "#151516",
+   "finish": "satin black",
+   "detail": ["A frame with a plate on four screws; the brackets of a dust cover (not supplied) slide in between."],
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "both holders from the rear",
+     "pdf_page": 4
+    },
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "close up with four screws each",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "MREAR", "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png", "shows": "the same", "found_on": "https://mixars.com/product/sta/"}
+   ],
+   "build": ["Frame, plate with four lugs and a foot bar."],
+   "unknown": ["depth of the slots"],
+   "used_for": ["hinge_l", "hinge_r"]
+  },
+  {
+   "id": "hinge_screw",
+   "name": "Screw of the hinge holder",
+   "kind": "screw",
+   "count": 8,
+   "size": {"dia": {"v": 5.4, "c": "drw", "src": "G4", "tol": 0.3}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "L15", "tol": 0.3, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2b",
+   "finish": "black, glossy",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "eight heads", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "cross recess",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread length"],
+   "used_for": ["hinge_l.screw_00", "hinge_l.screw_01", "hinge_l.screw_10", "hinge_l.screw_11", "hinge_r.screw_00", "hinge_r.screw_01", "hinge_r.screw_10", "hinge_r.screw_11"]
+  },
+  {
+   "id": "panel_line",
+   "name": "Socket panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 107.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "d": {"v": 29.8, "c": "drw", "src": "G4", "tol": 0.3, "how": "height, 34.5 to 64.3"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet"}
+   },
+   "dims": {"corner_r": {"v": 4.0, "c": "drw", "src": "G4", "tol": 0.3}, "sunk": {"v": 33.0, "c": "photo", "src": "L15", "tol": 4, "how": "depth of the recess"}},
+   "profile": {"kind": "solids", "solids": [{"xy": [[-50.6, -14.9], [50.6, -14.9], [54.0, 14.9], [-54.0, 14.9]], "h": 1.5}], "c": "drw", "src": "G4", "tol": 0.4},
+   "look": {"type": "plate"},
+   "material": "steel sheet (est)",
+   "colour": "#1a1a1b",
+   "finish": "matt black, white printing",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "sockets and printing",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Flat sheet at the bottom of the recess."],
+   "used_for": ["rear.panel_line"]
+  },
+  {
+   "id": "panel_power",
+   "name": "Power panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 83.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "d": {"v": 29.8, "c": "drw", "src": "G4", "tol": 0.3, "how": "height, 34.5 to 64.3"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet"}
+   },
+   "dims": {"corner_r": {"v": 4.0, "c": "drw", "src": "G4", "tol": 0.3}, "sunk": {"v": 33.0, "c": "photo", "src": "L15", "tol": 4, "how": "depth of the recess"}},
+   "profile": {"kind": "solids", "solids": [{"xy": [[-39.0, -14.9], [39.0, -14.9], [42.5, 14.9], [-42.5, 14.9]], "h": 1.5}], "c": "drw", "src": "G4", "tol": 0.4},
+   "look": {"type": "plate"},
+   "material": "steel sheet (est)",
+   "colour": "#1a1a1b",
+   "finish": "matt black, white printing",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "inlet, voltage switch and printing",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Flat sheet at the bottom of the recess."],
+   "used_for": ["rear.panel_power"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, right",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 8.3, "c": "drw", "src": "G4", "tol": 0.3, "how": "metal sleeve"}, "protrude": {"v": 9.0, "c": "est", "src": null, "tol": 1.5, "how": "usual RCA socket"}},
+   "dims": {
+    "base_dia": {"v": 13.0, "c": "drw", "src": "G4", "tol": 0.3, "how": "black base disc"},
+    "hole_dia": {"v": 3.4, "c": "est", "src": null, "tol": 0.2, "how": "RCA standard, pin 3.2"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [13.0, 1.5], "colour": "#0d0d0e"},
+     {"rz": [[3.4, 1.5], [4.15, 1.5], [4.15, 9.0], [3.6, 9.0], [3.4, 8.6], [3.4, 1.5]], "colour": "#d6b15a", "metal": true},
+     {"rz": [[1.7, 1.5], [3.35, 1.5], [3.35, 8.2], [1.7, 8.2], [1.7, 1.5]], "colour": "#b3202c"}
+    ],
+    "c": "drw",
+    "src": "G4",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "gilt sleeve, coloured insulator",
+   "colour": "#b3202c",
+   "finish": "gilt",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "place and base disc", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "gilt sleeves, red and white",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Use the shared RCA socket with a black base disc."],
+   "standard_part": "rca-socket",
+   "used_for": ["rear.line1_r", "rear.line2_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, left",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 8.3, "c": "drw", "src": "G4", "tol": 0.3, "how": "metal sleeve"}, "protrude": {"v": 9.0, "c": "est", "src": null, "tol": 1.5, "how": "usual RCA socket"}},
+   "dims": {
+    "base_dia": {"v": 13.0, "c": "drw", "src": "G4", "tol": 0.3, "how": "black base disc"},
+    "hole_dia": {"v": 3.4, "c": "est", "src": null, "tol": 0.2, "how": "RCA standard, pin 3.2"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [13.0, 1.5], "colour": "#0d0d0e"},
+     {"rz": [[3.4, 1.5], [4.15, 1.5], [4.15, 9.0], [3.6, 9.0], [3.4, 8.6], [3.4, 1.5]], "colour": "#d6b15a", "metal": true},
+     {"rz": [[1.7, 1.5], [3.35, 1.5], [3.35, 8.2], [1.7, 8.2], [1.7, 1.5]], "colour": "#e9e6dc"}
+    ],
+    "c": "drw",
+    "src": "G4",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "gilt sleeve, coloured insulator",
+   "colour": "#e9e6dc",
+   "finish": "gilt",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "place and base disc", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "gilt sleeves, red and white",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Use the shared RCA socket with a black base disc."],
+   "standard_part": "rca-socket",
+   "used_for": ["rear.line1_l", "rear.line2_l"]
+  },
+  {
+   "id": "phono_switch",
+   "name": "PH/LN switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.5, "c": "drw", "src": "G4", "tol": 0.3},
+    "hgt": {"v": 5.5, "c": "drw", "src": "G4", "tol": 0.3},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "knob just outside the sheet"}
+   },
+   "dims": {"knob_w": {"v": 3.0, "c": "drw", "src": "G4", "tol": 0.3}, "travel": {"v": 2.5, "c": "est", "src": null, "tol": 0.5, "how": "usual slide switch"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [6.5, 5.5, 0.5], "colour": "#050505"}, {"box": [3.0, 4.9, 1.6], "at": [-1.6, 0, 0], "colour": "#2a2a2b"}],
+    "c": "drw",
+    "src": "G4",
+    "tol": 0.3
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#232324",
+   "finish": "satin black",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 0.5, "how": "usual slide switch"}, "positions": ["PH", "LN"]},
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "opening and knob", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Dark opening with a small knob."],
+   "used_for": ["rear.phono_line"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Screw of the panels",
+   "kind": "screw",
+   "count": 6,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "G4", "tol": 0.3}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "L15", "tol": 0.4, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2b",
+   "finish": "black",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "six heads", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "cross recess",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread length"],
+   "used_for": ["rear.panel_screw_1", "rear.panel_screw_2", "rear.panel_screw_3", "rear.panel_screw_4", "rear.panel_screw_5", "rear.panel_screw_6"]
+  },
+  {
+   "id": "ac_inlet",
+   "name": "Power inlet, 3 pins",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.4, "c": "drw", "src": "G4", "tol": 0.3},
+    "hgt": {"v": 22.5, "c": "drw", "src": "G4", "tol": 0.3},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "collar outside the sheet"}
+   },
+   "dims": {
+    "opening_w": {"v": 24.6, "c": "drw", "src": "G4", "tol": 0.3},
+    "opening_h": {"v": 16.3, "c": "drw", "src": "G4", "tol": 0.3},
+    "pin_w": {"v": 3.0, "c": "drw", "src": "G4", "tol": 0.3},
+    "pin_h": {"v": 4.6, "c": "drw", "src": "G4", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [31.4, 22.5, 3.0], "r": 5, "colour": "#111112"},
+     {"xy": [[-12.3, -8.15], [12.3, -8.15], [12.3, 2.6], [7.0, 8.15], [-7.0, 8.15], [-12.3, 2.6]], "h": 5, "at": [0, 0, 0.4], "cut": true},
+     {"box": [2.0, 4.6, 2.2], "at": [-7.0, -2.0, 0.3], "colour": "#c9c9cb", "metal": true},
+     {"box": [2.0, 4.6, 2.2], "at": [7.0, -2.0, 0.3], "colour": "#c9c9cb", "metal": true},
+     {"box": [2.0, 4.6, 2.2], "at": [0, 2.4, 0.3], "colour": "#c9c9cb", "metal": true}
+    ],
+    "c": "drw",
+    "src": "G4",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "iec_c14"},
+   "material": "black plastic, metal pins",
+   "colour": "#111112",
+   "finish": "satin",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "collar, opening and pins", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Use the shared IEC C14 inlet; it is mounted with the flat side up."],
+   "standard_part": "iec-c14-inlet",
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "voltage_switch",
+   "name": "Voltage switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.6, "c": "drw", "src": "G4", "tol": 0.3},
+    "hgt": {"v": 7.6, "c": "drw", "src": "G4", "tol": 0.3},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "knob lies inside"}
+   },
+   "dims": {"knob_w": {"v": 4.0, "c": "drw", "src": "G4", "tol": 0.3}, "knob_h": {"v": 5.0, "c": "drw", "src": "G4", "tol": 0.3}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [13.6, 7.6, 0.6], "colour": "#7a1016"}, {"box": [4.6, 5.6, 1.0], "at": [-3.8, 0, 0], "colour": "#a3141c"}],
+    "c": "drw",
+    "src": "G4",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#a3141c",
+   "finish": "red",
+   "motion": {
+    "kind": "slide",
+    "axis": "x",
+    "travel_mm": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "width of the opening less the knob"},
+    "positions": ["230V", "115V"]
+   },
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "opening and knob", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "red switch in the shade",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Red opening with a red knob."],
+   "used_for": ["rear.voltage"]
+  },
+  {
+   "id": "motor_plate",
+   "name": "Round field under the platter",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "dia": {"v": 330.0, "c": "photo", "src": "L07", "tol": 4, "how": "edge of the round field"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "step at its edge"}
+   },
+   "dims": {"hole_dia": {"v": 110.0, "c": "photo", "src": "L07", "tol": 5, "how": "opening round the motor"}},
+   "profile": {"kind": "solids", "solids": [{"rz": [[55, 0], [165, 0], [165, 0.3], [55, 0.3], [55, 0]]}], "c": "photo", "src": "L07", "tol": 1},
+   "look": {"type": "plate"},
+   "material": "painted metal",
+   "colour": "#1a1a1b",
+   "finish": "matt black",
+   "detail": ["Hidden by the platter. Ten screws stand on it."],
+   "references": [
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "platter taken off",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "heads on it below the platter",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Flat ring under the platter."],
+   "used_for": ["deck.motor_plate"]
+  },
+  {
+   "id": "motor",
+   "name": "Motor",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 84.0, "c": "photo", "src": "L07", "tol": 4, "how": "rotor with its green magnet ring"},
+    "h": {"v": 14.0, "c": "est", "src": null, "tol": 4, "how": "top just above the deck"}
+   },
+   "dims": {"magnet_segments": 16},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [84, 9], "colour": "#7f9a3c"},
+     {"rz": [[21, 9], [41, 9], [41, 12], [21, 12], [21, 9]], "colour": "#141415"},
+     {"cyl": [14, 15], "colour": "#b88a35", "metal": true}
+    ],
+    "c": "photo",
+    "src": "L07",
+    "tol": 4
+   },
+   "look": {"type": "other"},
+   "material": "steel and magnets",
+   "colour": "#7f9a3c",
+   "finish": "green magnet ring, black top, brass bush",
+   "detail": ["Hidden by the platter: 16 magnets in a ring round a brass bush."],
+   "references": [
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "motor in the middle of the open deck",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "TECH", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/401377_specs.pdf", "shows": "16 poles, brushless", "pdf_page": 2}
+   ],
+   "build": ["Simple stack; it is not seen when the platter is on."],
+   "unknown": ["everything below the deck"],
+   "used_for": ["deck.motor"]
+  },
+  {
+   "id": "deck_screw",
+   "name": "Screw on the deck",
+   "kind": "screw",
+   "count": 6,
+   "size": {"dia": {"v": 5.3, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 1.6, "c": "drw", "src": "G5", "tol": 0.1, "how": "top at 88.6"}},
+   "dims": {"cross_w": {"v": 2.8, "c": "photo", "src": "L07", "tol": 0.4, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#202021",
+   "finish": "black",
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "low heads below the platter",
+     "pdf_page": 5
+    },
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "six near the edge of the round field",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "used_for": ["deck.screw_1", "deck.screw_2", "deck.screw_3", "deck.screw_4", "deck.screw_5", "deck.screw_6"]
+  },
+  {
+   "id": "motor_screw",
+   "name": "Screw of the motor",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 6.9, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 2.6, "c": "drw", "src": "G5", "tol": 0.1, "how": "top at 89.6"}},
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "L07", "tol": 0.5, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#202021",
+   "finish": "black",
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "high head below the platter",
+     "pdf_page": 5
+    },
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "four round the motor",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["High head with a cross recess."],
+   "used_for": ["deck.motor_screw_1", "deck.motor_screw_2", "deck.motor_screw_3", "deck.motor_screw_4"]
+  },
+  {
+   "id": "platter",
+   "name": "Platter",
+   "kind": "platter",
+   "count": 1,
+   "size": {"dia": {"v": 332.0, "c": "pub", "src": "G3"}, "h": {"v": 16.45, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 90.0 to 106.45"}},
+   "dims": {
+    "cone_angle_deg": {"v": 40.7, "c": "drw", "src": "G5", "tol": 0.5},
+    "cone_bottom_dia": {"v": 327.6, "c": "drw", "src": "G5", "tol": 0.1},
+    "cone_top_dia": {"v": 303.5, "c": "drw", "src": "G5", "tol": 0.1},
+    "shoulder_dia": {"v": 298.8, "c": "drw", "src": "G5", "tol": 0.1},
+    "dot_rows": 4,
+    "dot_small_dia_base": {"v": 3.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "dot_big_dia_base": {"v": 4.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "dot_rise": {"v": 0.8, "c": "photo", "src": "L14", "tol": 0.2, "note": "side wall of the studs in L14 against its camera; the side drawing shows only 0.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "90.0 above the desk",
+    "solids": [
+     {"rz": [[0, 0], [165.5, 0], [166.0, 0.5], [166.0, 2.1], [165.6, 2.8], [164.6, 3.5], [163.8, 3.55], [151.75, 13.9], [151.75, 14.55], [149.4, 16.45], [0, 16.45]]},
+     {"rz": [[151.85, 13.7], [163.6, 3.6], [163.6, 3.85], [151.85, 13.95]], "colour": "#121213"}
+    ],
+    "dots": [
+     {"r": 153.2, "z": 12.755, "count": 168, "first_deg": 1.46, "dia": 3.0, "top_dia": 2.5, "rise": 0.8, "lean_deg": 40.66},
+     {"r": 155.95, "z": 10.393, "count": 174, "first_deg": 1.47, "dia": 3.0, "top_dia": 2.5, "rise": 0.8, "lean_deg": 40.66},
+     {"r": 159.17, "z": 7.627, "count": 180, "first_deg": 0.6, "dia": 4.0, "top_dia": 3.5, "rise": 0.8, "lean_deg": 40.66},
+     {"r": 162.4, "z": 4.852, "count": 186, "first_deg": 1.68, "dia": 3.0, "top_dia": 2.5, "rise": 0.8, "lean_deg": 40.66}
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.1
+   },
+   "look": {"type": "turntable_platter", "dot_color": "#dcdcde"},
+   "material": "die-cast aluminium",
+   "colour": "#bcbcbe",
+   "finish": "bright turned lip and shoulder; the cone between them is satin black with raised bright dots",
+   "detail": [
+    "Four rows of dots, counted from the spindle: 168 small, 174 small, 180 big, 186 small. The big row stands still at 0 %, the others at +7.2, +3.3 and -3.3 % in 100 Hz light.",
+    "Each dot is a low round stud with a flat bright top and a steep wall, about 0.8 mm high.",
+    "first_deg counts from the rear edge, clockwise seen from above."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "rpm": [33.333, 45]},
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "708 dots from above", "pdf_page": 1},
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "outline and dots from the side",
+     "pdf_page": 5
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "dots, lip and shoulder close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "relief of the dots",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Paint the cone black.", "Add the 708 studs from dots."],
+   "unknown": ["underside: L07 shows it with holes and a rubber or plaster mark"],
+   "used_for": ["deck.platter"]
+  },
+  {
+   "id": "slip_mat",
+   "name": "Slip mat",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 295.0, "c": "drw", "src": "G1", "tol": 0.15, "how": "circle on the platter; the mat covers it"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "usual felt mat"}
+   },
+   "dims": {
+    "ring_dia_outer": {"v": 283.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "ring_w": {"v": 4.3, "c": "drw", "src": "G1", "tol": 0.15},
+    "hole_dia": {"v": 7.6, "c": "drw", "src": "G1", "tol": 0.4}
+   },
+   "look": {"type": "platter"},
+   "material": "felt",
+   "colour": "#19191a",
+   "finish": "woven felt, black with a white ring and a white maker logo",
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "mat with its ring", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "real mat",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "mat on its own",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Flat disc.", "White printed ring; the maker logo stays blank."],
+   "used_for": ["deck.slip_mat"]
+  },
+  {
+   "id": "spindle",
+   "name": "Centre spindle",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.15, "c": "drw", "src": "G5", "tol": 0.1},
+    "h": {
+     "v": 14.6,
+     "c": "photo",
+     "src": "S07+S08+MREAR",
+     "tol": 0.8,
+     "how": "from 106.4 to 121.0; 15.0 on the review photos, 13.8 above the mat on the rear picture; the drawing shows 17.0"
+    }
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top of the platter",
+    "rz": [[0, 0], [3.575, 0], [3.575, 11.7], [3.3, 13.0], [2.5, 14.2], [1.3, 14.85], [0, 15.0]],
+    "c": "photo",
+    "src": "S14",
+    "tol": 0.7
+   },
+   "look": {"type": "spindle"},
+   "material": "steel",
+   "colour": "#c8c8ca",
+   "finish": "polished, round top",
+   "references": [
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline from the rear", "pdf_page": 4},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "the whole shaft",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.spindle"]
+  },
+  {
+   "id": "power_sleeve",
+   "name": "POWER knob, sleeve",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 28.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "at the height of its top"},
+    "h": {"v": 25.6, "c": "drw", "src": "G5", "tol": 0.1, "how": "top at 112.6"}
+   },
+   "dims": {
+    "base_dia": {"v": 29.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "inner_dia": {"v": 26.4, "c": "drw", "src": "G1", "tol": 0.15},
+    "opening_dia": {"v": 31.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "notch_depth": {"v": 4.0, "c": "est", "src": null, "tol": 1, "how": "read from the photo"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[12.9, -2], [14.8, -2], [14.8, 0], [14.1, 25.0], [13.5, 25.6], [13.0, 25.5], [12.9, -2]]},
+     {"box": [8, 40, 10], "at": [-13.4, 0, 21.0], "cut": true},
+     {
+      "xy": [
+       [8.242, -14.869], [9.746, -13.929], [11.143, -12.838], [12.42, -11.608], [13.561, -10.251], [14.555, -8.783], [15.391, -7.219], [16.059, -5.577], [16.553, -3.874],
+       [16.866, -2.129], [16.996, -0.36], [16.941, 1.412], [16.702, 3.169], [16.281, 4.891], [15.683, 6.56], [10.148, 4.245], [10.535, 3.165], [10.807, 2.05],
+       [10.962, 0.914], [10.998, -0.233], [10.913, -1.377], [10.711, -2.507], [10.391, -3.608], [9.959, -4.671], [9.418, -5.683], [8.775, -6.633], [8.036, -7.511],
+       [7.21, -8.307], [6.306, -9.013], [5.333, -9.621]
+      ],
+      "h": 13.8,
+      "at": [0, 0, 6.1],
+      "cut": true
+     }
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.4
+   },
+   "look": {"type": "power_switch_knob", "style": "black"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black",
+   "detail": ["The left of the sleeve is cut down so that the ribbed edge of the cap can be gripped.", "The strobe window sits in its side toward the platter."],
+   "references": [
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "sleeve, notch and window close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "top and width behind the platter",
+     "pdf_page": 5
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile, cut the notch on the left and the window."],
+   "used_for": ["deck.power"]
+  },
+  {
+   "id": "power_cap",
+   "name": "POWER knob, cap",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 25.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 25.3, "c": "photo", "src": "L14", "tol": 0.5, "how": "circles of cap and sleeve against the camera of the picture; the sleeve reads 0.5 too low there"}
+   },
+   "dims": {
+    "face_dia": {"v": 21.7, "c": "drw", "src": "G1", "tol": 0.15},
+    "teeth": {"v": 95.0, "c": "photo", "src": "L14", "tol": 2, "how": "pitch of the fine teeth, front third of the edge"},
+    "teeth_h": {"v": 0.7, "c": "photo", "src": "L14", "tol": 0.3, "how": "from the outline"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [12.05, 0.0], [12.743, 0.422], [12.024, 0.796], [12.687, 1.263], [11.945, 1.589], [12.576, 2.099], [11.814, 2.375], [12.41, 2.925], [11.631, 3.151], [12.189, 3.739],
+       [11.397, 3.913], [11.916, 4.536], [11.114, 4.657], [11.59, 5.314], [10.781, 5.382], [11.213, 6.068], [10.402, 6.082], [10.788, 6.796], [9.978, 6.757], [10.315, 7.494],
+       [9.509, 7.401], [9.797, 8.16], [8.999, 8.014], [9.236, 8.789], [8.45, 8.591], [8.635, 9.38], [7.864, 9.13], [7.996, 9.931], [7.243, 9.63], [7.323, 10.437],
+       [6.591, 10.088], [6.617, 10.899], [5.91, 10.501], [5.882, 11.312], [5.203, 10.869], [5.122, 11.676], [4.473, 11.189], [4.339, 11.989], [3.724, 11.46], [3.537, 12.25],
+       [2.958, 11.681], [2.72, 12.457], [2.18, 11.851], [1.89, 12.609], [1.392, 11.969], [1.053, 12.706], [0.597, 12.035], [0.211, 12.748], [-0.199, 12.048],
+       [-0.632, 12.734], [-0.995, 12.009], [-1.472, 12.665], [-1.787, 11.917], [-2.306, 12.54], [-2.57, 11.773], [-3.13, 12.36], [-3.343, 11.577], [-3.94, 12.126],
+       [-4.101, 11.331], [-4.733, 11.839], [-4.84, 11.035], [-5.505, 11.5], [-5.559, 10.691], [-6.253, 11.111], [-6.254, 10.3], [-6.974, 10.674], [-6.921, 9.864],
+       [-7.664, 10.19], [-7.557, 9.385], [-8.32, 9.661], [-8.161, 8.865], [-8.941, 9.09], [-8.729, 8.307], [-9.522, 8.479], [-9.259, 7.712], [-10.062, 7.831],
+       [-9.749, 7.083], [-10.557, 7.149], [-10.195, 6.423], [-11.007, 6.436], [-10.598, 5.735], [-11.408, 5.694], [-10.954, 5.022], [-11.759, 4.928], [-11.262, 4.287],
+       [-12.059, 4.14], [-11.52, 3.534], [-12.306, 3.334], [-11.729, 2.765], [-12.5, 2.513], [-11.886, 1.983], [-12.639, 1.682], [-11.991, 1.193], [-12.722, 0.843],
+       [-12.043, 0.398], [-12.75, 0.0], [-12.043, -0.398], [-12.722, -0.843], [-11.991, -1.193], [-12.639, -1.682], [-11.886, -1.983], [-12.5, -2.513], [-11.729, -2.765],
+       [-12.306, -3.334], [-11.52, -3.534], [-12.059, -4.14], [-11.262, -4.287], [-11.759, -4.928], [-10.954, -5.022], [-11.408, -5.694], [-10.598, -5.735],
+       [-11.007, -6.436], [-10.195, -6.423], [-10.557, -7.149], [-9.749, -7.083], [-10.062, -7.831], [-9.259, -7.712], [-9.522, -8.479], [-8.729, -8.307], [-8.941, -9.09],
+       [-8.161, -8.865], [-8.32, -9.661], [-7.557, -9.385], [-7.664, -10.19], [-6.921, -9.864], [-6.974, -10.674], [-6.254, -10.3], [-6.253, -11.111], [-5.559, -10.691],
+       [-5.505, -11.5], [-4.84, -11.035], [-4.733, -11.839], [-4.101, -11.331], [-3.94, -12.126], [-3.343, -11.577], [-3.13, -12.36], [-2.57, -11.773], [-2.306, -12.54],
+       [-1.787, -11.917], [-1.472, -12.665], [-0.995, -12.009], [-0.632, -12.734], [-0.199, -12.048], [0.211, -12.748], [0.597, -12.035], [1.053, -12.706], [1.392, -11.969],
+       [1.89, -12.609], [2.18, -11.851], [2.72, -12.457], [2.958, -11.681], [3.537, -12.25], [3.724, -11.46], [4.339, -11.989], [4.473, -11.189], [5.122, -11.676],
+       [5.203, -10.869], [5.882, -11.312], [5.91, -10.501], [6.617, -10.899], [6.591, -10.088], [7.323, -10.437], [7.243, -9.63], [7.996, -9.931], [7.864, -9.13],
+       [8.635, -9.38], [8.45, -8.591], [9.236, -8.789], [8.999, -8.014], [9.797, -8.16], [9.509, -7.401], [10.315, -7.494], [9.978, -6.757], [10.788, -6.796],
+       [10.402, -6.082], [11.213, -6.068], [10.781, -5.382], [11.59, -5.314], [11.114, -4.657], [11.916, -4.536], [11.397, -3.913], [12.189, -3.739], [11.631, -3.151],
+       [12.41, -2.925], [11.814, -2.375], [12.576, -2.099], [11.945, -1.589], [12.687, -1.263], [12.024, -0.796], [12.743, -0.422]
+      ],
+      "h": 24.7
+     },
+     {"rz": [[0, 24.7], [11.9, 24.7], [11.5, 25.1], [10.9, 25.3], [0, 25.3]]}
+    ],
+    "c": "photo",
+    "src": "L14",
+    "tol": 0.5
+   },
+   "look": {"type": "power_switch_knob", "style": "fluted"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black, fine ribs round the edge, white printing",
+   "printed": ["OFF", "ON", "POWER", "arc with two arrow heads"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 60.0, "c": "est", "src": null, "tol": 20, "how": "arc on the cap"}},
+   "references": [
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "ribs and printing",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "TOPS",
+     "url": "https://prosoundgear.com/wp-content/uploads/2020/04/1-Mixars-STA-S-Shaped-Arm-High-Torque-Turntable-Odyssey-FR1200E-2-RCA-579.99.png",
+     "shows": "from above",
+     "found_on": "https://www.prosoundgear.com/?p=38835"
+    }
+   ],
+   "build": ["Revolve the profile, rib the edge.", "The printing lies on the cap."],
+   "used_for": ["deck.power.cap"]
+  },
+  {
+   "id": "strobe_window",
+   "name": "Strobe light window",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.9, "c": "photo", "src": "L14", "tol": 1.5, "how": "depth of the arc; its far end is hidden in the photo and comes from the plan"},
+    "d": {"v": 17.9, "c": "photo", "src": "L14", "tol": 1.5, "how": "chord of the arc"},
+    "h": {"v": 13.8, "c": "photo", "src": "L14", "tol": 0.4, "how": "from 6.1 to 19.9 above the deck, 16 points on its edge"}
+   },
+   "dims": {
+    "low_edge_above_deck": {"v": 6.1, "c": "photo", "src": "L14", "tol": 0.4},
+    "near_end_deg": {"v": 22.7, "c": "photo", "src": "L14", "tol": 1, "how": "end toward the player, clockwise from the right"},
+    "corner_r": {"v": 2.5, "c": "photo", "src": "L14", "tol": 0.8, "how": "round corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "solids": [
+     {
+      "xy": [
+       [6.884, -12.42], [8.14, -11.635], [9.308, -10.724], [10.374, -9.696], [11.328, -8.563], [12.158, -7.336], [12.856, -6.03], [13.414, -4.658], [13.826, -3.236],
+       [14.088, -1.778], [14.197, -0.301], [14.151, 1.179], [13.951, 2.647], [13.6, 4.086], [13.1, 5.48], [11.901, 4.978], [12.355, 3.712], [12.674, 2.405], [12.855, 1.071],
+       [12.897, -0.273], [12.798, -1.615], [12.561, -2.939], [12.186, -4.232], [11.679, -5.478], [11.045, -6.665], [10.291, -7.779], [9.425, -8.808], [8.456, -9.742],
+       [7.395, -10.57], [6.254, -11.283]
+      ],
+      "h": 13.8,
+      "at": [0, 0, 6.1],
+      "colour": "#c9d6ee",
+      "glow": 0.6
+     }
+    ],
+    "c": "photo",
+    "src": "L14",
+    "tol": 1
+   },
+   "look": {"type": "strobe_light"},
+   "material": "milky plastic",
+   "colour": "#c5d2ea",
+   "finish": "satin, milky white when off",
+   "light": {"colour": "#2a4bff", "where": "the window glows blue and lights the dots beside it"},
+   "references": [
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "milky window, light off",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "TOPS",
+     "url": "https://prosoundgear.com/wp-content/uploads/2020/04/1-Mixars-STA-S-Shaped-Arm-High-Torque-Turntable-Odyssey-FR1200E-2-RCA-579.99.png",
+     "shows": "blue light on the dots",
+     "found_on": "https://www.prosoundgear.com/?p=38835"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_prospettiva_1280x980.png",
+     "shows": "blue light",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Curved pane flush in the opening of the sleeve."],
+   "used_for": ["deck.strobe_light"]
+  },
+  {
+   "id": "start_ring",
+   "name": "Ring round START/STOP",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 36.2, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "depth of the ring"}},
+   "dims": {"inner_dia": {"v": 31.8, "c": "drw", "src": "G1", "tol": 0.15}, "opening_dia": {"v": 36.2, "c": "drw", "src": "G1", "tol": 0.15}},
+   "profile": {
+    "kind": "revolve",
+    "base": "1.5 below the top face",
+    "rz": [[15.7, 0], [15.9, 0.4], [17.4, 1.2], [17.7, 1.6], [18.1, 1.6], [18.1, 0], [15.7, 0]],
+    "c": "est",
+    "src": "L14",
+    "tol": 0.5
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "dished ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "circles", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Dished ring let into the top."],
+   "unknown": ["depth"],
+   "used_for": ["deck.start_ring"]
+  },
+  {
+   "id": "start_cap",
+   "name": "START/STOP button",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 30.2, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 3.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "dome at 90.0; edge at 88.8"}},
+   "dims": {
+    "edge_h": {"v": 1.8, "c": "drw", "src": "G5", "tol": 0.1},
+    "side_below_face": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "the side goes down into the ring"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top face; the side goes on 1.5 below it",
+    "rz": [[0, -1.5], [15.1, -1.5], [15.1, 1.5], [14.8, 1.9], [12.0, 2.35], [8.0, 2.72], [4.0, 2.93], [0, 3.0]],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black, slightly domed, white lettering",
+   "printed": ["START", "STOP"],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual push button"}},
+   "references": [
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "cap in its ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan and lettering", "pdf_page": 1},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "dome", "pdf_page": 5},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.start_stop"]
+  },
+  {
+   "id": "speed_key",
+   "name": "Speed key",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 14.1, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 2.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "dome at 89.1; edge at 88.2"}},
+   "dims": {
+    "opening_dia": {"v": 17.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "ring_dia": {"v": 18.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "edge_h": {"v": 1.2, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top face; the side goes on 1.0 below it",
+    "rz": [[0, -1], [7.05, -1], [7.05, 0.9], [6.8, 1.2], [5.0, 1.65], [2.5, 1.98], [0, 2.1]],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "plastic or rubber (est)",
+   "colour": "#151516",
+   "finish": "matt black, slightly domed, white sign",
+   "printed": ["33", "45"],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual push button"}},
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "dome above the deck", "pdf_page": 5},
+    {
+     "source": "L14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_14.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile, set it into a dished hole 18 mm wide."],
+   "used_for": ["deck.speed_33", "deck.speed_45"]
+  },
+  {
+   "id": "round_key",
+   "name": "Round key",
+   "kind": "button",
+   "count": 3,
+   "size": {"dia": {"v": 14.1, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 2.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "dome at 89.1; edge at 88.2"}},
+   "dims": {
+    "opening_dia": {"v": 17.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "ring_dia": {"v": 18.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "edge_h": {"v": 1.2, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top face; the side goes on 1.0 below it",
+    "rz": [[0, -1], [7.05, -1], [7.05, 0.9], [6.8, 1.2], [5.0, 1.65], [2.5, 1.98], [0, 2.1]],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "round"},
+   "material": "plastic or rubber (est)",
+   "colour": "#151516",
+   "finish": "matt black, slightly domed, white sign",
+   "printed": ["Q", "REV arrow", "TEMPO RANGE"],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual push button"}},
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "dome above the deck", "pdf_page": 5},
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile, set it into a dished hole 18 mm wide."],
+   "used_for": ["deck.reverse", "pitch.quartz_lock", "pitch.range"]
+  },
+  {
+   "id": "adjust_knob",
+   "name": "START / BRAKE knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.4, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 2.6, "c": "photo", "src": "S07+S08", "tol": 0.6, "how": "middle of the face against the marks round it, both photos the same; on the sister unit 3.5 was read"}
+   },
+   "dims": {"opening_dia": {"v": 10.2, "c": "drw", "src": "G1", "tol": 0.15}, "face_dia": {"v": 7.5, "c": "photo", "src": "S07", "tol": 0.3, "how": "edge of the flat face"}},
+   "profile": {"kind": "revolve", "rz": [[0, -2.0], [4.7, -2.0], [4.65, 0.8], [4.2, 2.1], [3.75, 2.6], [0, 2.6]], "c": "photo", "src": "S07+S08", "tol": 0.5},
+   "look": {"type": "knob", "style": "dot"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black, white dot",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "drw", "src": "G1", "tol": 5, "how": "end marks"}},
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "both knobs",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile, white dot near the edge."],
+   "used_for": ["deck.start_adjust", "deck.brake_adjust"]
+  },
+  {
+   "id": "zero_led",
+   "name": "Light at 0 % beside the slider",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 4.5, "c": "photo", "src": "S07+S08", "tol": 0.3},
+    "d": {"v": 1.1, "c": "photo", "src": "S07+S08", "tol": 0.3},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "flush"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [4.5, 1.1, 0.2], "colour": "#3c3c3e"}]},
+   "look": {"type": "led", "color_on": "#2a5bff"},
+   "material": "clear plastic",
+   "colour": "#3c3c3e",
+   "finish": "grey when off",
+   "light": {"colour": "#2a5bff", "where": "narrow window, lit at 0 %"},
+   "references": [
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "grey when off",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_prospettiva_1280x980.png",
+     "shows": "lit blue",
+     "found_on": "https://mixars.com/product/sta/"
+    },
+    {"source": "REV", "url": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/", "shows": "a light, no click, marks 0 %"}
+   ],
+   "build": ["Small flat bar flush with the top."],
+   "used_for": ["pitch.zero_led"]
+  },
+  {
+   "id": "range_led",
+   "name": "Range light",
+   "kind": "led",
+   "count": 3,
+   "size": {"dia": {"v": 3.2, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "flush or sunk"}},
+   "dims": {"opening_dia": {"v": 3.4, "c": "drw", "src": "G1", "tol": 0.15}},
+   "look": {"type": "led", "color_on": "#2a5bff"},
+   "material": "clear plastic",
+   "colour": "#0a0a0b",
+   "finish": "dark when off",
+   "light": {"colour": "#2a5bff", "where": "lens; blue on the maker picture"},
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "three circles", "pdf_page": 1},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "three dark lenses close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_prospettiva_1280x980.png",
+     "shows": "lit blue",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Small dark lens in its hole."],
+   "used_for": ["pitch.led_8", "pitch.led_16", "pitch.led_50"]
+  },
+  {
+   "id": "ep_seat",
+   "name": "Seat of the 45 adapter",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 41.6, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "depth of the dish"}},
+   "dims": {"opening_dia": {"v": 42.0, "c": "drw", "src": "G1", "tol": 0.15}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [20.8, 0], [20.8, 4.0], [20.5, 4.0], [20.5, 0.6], [0, 0.6]], "c": "est", "src": "G1", "tol": 1.5},
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#0d0d0e",
+   "finish": "matt",
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "two circles", "pdf_page": 1},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "adapter in its dish",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_rear_1280x768.png",
+     "shows": "the same piece on the STA",
+     "found_on": "https://mixars.com/product/sta/"
+    }
+   ],
+   "build": ["Shallow dish."],
+   "unknown": ["depth"],
+   "used_for": ["deck.ep_seat"]
+  },
+  {
+   "id": "ep_adaptor",
+   "name": "45 rpm adapter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 38.8, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 4.5, "c": "est", "src": null, "tol": 2, "how": "as deep as a usual adapter; only the top is seen"}
+   },
+   "dims": {"hole_dia": {"v": 7.4, "c": "drw", "src": "G1", "tol": 0.6}, "rim_bevel": {"v": 1.0, "c": "photo", "src": "L15", "tol": 0.5, "how": "bevel round the top"}},
+   "profile": {"kind": "solids", "solids": [{"rz": [[3.7, 0], [19.4, 0], [19.4, 3.6], [18.5, 4.5], [5.0, 4.0], [3.7, 3.6], [3.7, 0]]}], "c": "photo", "src": "L08", "tol": 1},
+   "look": {"type": "ep_adaptor"},
+   "material": "aluminium",
+   "colour": "#c9c9cb",
+   "finish": "turned, bright",
+   "references": [
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "in its seat",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {"source": "G3", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "supplied part", "pdf_page": 3},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "edge",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.ep_adaptor"]
+  },
+  {
+   "id": "light_socket",
+   "name": "Socket of the target light",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.9, "c": "photo", "src": "L12", "tol": 0.3, "how": "lower collar"},
+    "h": {"v": 8.4, "c": "photo", "src": "L12", "tol": 0.4, "how": "middle of the hole seen in L08 and L12: 8.8; edge circles 8.0 and 8.2"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.6},
+    "sleeve_dia": {"v": 8.1, "c": "photo", "src": "L12", "tol": 0.2, "how": "L12 gives 8.0, L08 8.2"},
+    "collar_h": {"v": 2.8, "c": "photo", "src": "L12", "tol": 0.3, "how": "top edge of the lower collar"},
+    "hole_dia": {"v": 3.25, "c": "photo", "src": "L12", "tol": 0.2, "how": "black hole in the insulator"},
+    "wall": {"v": 0.6, "c": "photo", "src": "L12", "tol": 0.2, "how": "bright edge round the insulator"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [4.95, 0], [4.95, 2.4], [4.5, 2.8], [4.05, 2.8], [4.05, 8.0], [3.8, 8.4], [3.5, 8.4], [3.5, 7.9], [0, 7.9]]},
+     {"cyl": [7.0, 0.15], "at": [0, 0, 7.85], "colour": "#3a3b3b"},
+     {"cyl": [3.25, 0.1], "at": [0, 0, 8.0], "colour": "#050505"}
+    ],
+    "c": "photo",
+    "src": "L12+L08",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "nickel plated",
+   "colour": "#b9b2a6",
+   "finish": "bright nickel, black inside",
+   "references": [
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "whole unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Lower collar, then a sleeve like an RCA socket with a grey insulator and one hole."],
+   "used_for": ["deck.light_socket"]
+  },
+  {
+   "id": "target_light",
+   "name": "Target light",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 13.9, "c": "drw", "src": "G5", "tol": 0.1},
+    "h": {"v": 35.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 87.1 to 122.3"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 9.6, "c": "drw", "src": "G5", "tol": 0.1},
+    "top_dia": {"v": 13.4, "c": "drw", "src": "G5", "tol": 0.1},
+    "waist_dia": {"v": 12.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "lens_dia": {"v": 4.8, "c": "drw", "src": "G5", "tol": 0.1},
+    "lens_z": {"v": 115.9, "c": "drw", "src": "G5", "tol": 0.1},
+    "lens_protrude": {"v": 2.7, "c": "drw", "src": "G5", "tol": 0.1},
+    "ring_z": {"v": 107.3, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "87.1 above the desk",
+    "solids": [
+     {
+      "rz": [
+       [0, 3.4], [4.75, 3.4], [4.75, 8.6], [5.0, 8.6], [5.0, 10.1], [5.4, 10.15], [6.0, 11.2], [6.1, 14.5], [6.35, 20.0], [6.75, 26.0], [6.95, 30.0], [6.8, 34.0],
+       [6.5, 34.4], [4.0, 34.9], [0, 35.2]
+      ]
+     },
+     {"cyl": [8.4, 3.4]},
+     {"ball": 5.0, "at": [-1.5, -6.9, 26.3], "colour": "#dfe6f5", "alpha": 0.6},
+     {"cyl": [7.0, 1.0], "at": [-1.5, -6.0, 28.8], "axis": [0, -1, 0]}
+    ],
+    "c": "drw",
+    "src": "G5+G4",
+    "tol": 0.2
+   },
+   "look": {"type": "target_light"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black",
+   "detail": ["Three short grooves on its front side serve as a grip.", "It is pushed into the socket and lights up at once."],
+   "light": {"colour": "#2a4bff", "where": "LED in the side toward the platter; blue beam over the record in the maker pictures"},
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline from the side", "pdf_page": 5},
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "lens from the rear", "pdf_page": 4},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "fitted, seen over the record",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_prospettiva_1280x980.png",
+     "shows": "fitted",
+     "found_on": "https://mixars.com/product/sta/"
+    },
+    {"source": "G3", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "supplied part", "pdf_page": 3}
+   ],
+   "build": ["Revolve the profile, add the lens on the platter side."],
+   "used_for": ["deck.target_light"]
+  },
+  {
+   "id": "pitch_plate",
+   "name": "Pitch slider bay",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.4, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 126.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "depth of the bay"}
+   },
+   "dims": {
+    "corner_r": {"v": 4.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "inner_w": {"v": 20.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "opening_w": {"v": 22.4, "c": "drw", "src": "G1", "tol": 0.15},
+    "opening_d": {"v": 126.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "sunk": {"v": 3.2, "c": "photo", "src": "S07+S08", "tol": 0.4, "how": "both ends of the slot against their drawn places; the sister unit gives 3.3"},
+    "slot_w": {"v": 3.2, "c": "drw", "src": "G1", "tol": 0.15},
+    "slot_len": {"v": 110.8, "c": "drw", "src": "G1", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"xy": [[-11.2, -63], [11.2, -63], [11.2, 63], [-11.2, 63]], "holes": [[[-1.6, -55.4], [1.6, -55.4], [1.6, 55.4], [-1.6, 55.4]]], "h": 1.0}],
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#131314",
+   "finish": "matt black with a soft raised edge",
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline and slot", "pdf_page": 1},
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "bay with its rounded edge",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Shallow bay with round corners and one slot."],
+   "used_for": ["pitch.plate"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 16.9, "c": "drw", "src": "G1", "tol": 0.15},
+     "d": {"v": 20.2, "c": "drw", "src": "G1", "tol": 0.15},
+     "h": {"v": 8.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "top at 95.1"},
+     "color": "#111112",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {"top_d": {"v": 6.9, "c": "drw", "src": "G5", "tol": 0.1}, "line_w": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [-10.1, -1.2], [-10.1, 0], [-7.6, 0.5], [-5.4, 2.0], [-4.0, 4.4], [-3.6, 6.2], [-3.5, 7.9], [0, 8.1], [3.5, 7.9], [3.6, 6.2], [4.0, 4.4], [5.4, 2.0], [7.6, 0.5],
+       [10.1, 0], [10.1, -1.2]
+      ],
+      "w": 16.9
+     },
+     {"box": [16.95, 0.8, 0.1], "at": [0, 0, 8.05], "colour": "#f2f2f2"}
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.2
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black, one white line",
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.1, "c": "drw", "src": "G1", "tol": 0.15, "how": "length of the printed scale"}, "positions": null},
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "side outline", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "L12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_12.jpg",
+     "shows": "close up with the white line",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "REV", "url": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/", "shows": "105 mm slider"},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Pull the side outline 17 mm wide.", "White line across the top."],
+   "used_for": ["pitch.fader"]
+  },
+  {
+   "id": "height_ring",
+   "name": "Height ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 94.6, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 11.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 87.0 to 98.1"}},
+   "dims": {
+    "top_dia": {"v": 80.8, "c": "drw", "src": "G5", "tol": 0.1},
+    "dimple_count": 18,
+    "dimple_dia": {"v": 9.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "dimple_centre_r": {"v": 43.9, "c": "drw", "src": "G1", "tol": 0.15},
+    "dimple_depth": {"v": 1.8, "c": "est", "src": null, "tol": 0.8, "how": "read from the photo"},
+    "scale_deg_per_mm": {"v": 29.3, "c": "photo", "src": "L13", "tol": 0.5, "how": "places of 0, 2, 3, the dot of 5.5 and 6"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[36.5, 0], [47.3, 0], [47.1, 0.3], [46.6, 1.0], [40.8, 10.9], [40.2, 11.1], [36.5, 11.1], [36.5, 0]]},
+     {"ball": 13.0, "at": [8.335, -47.271, 1.9], "cut": true},
+     {"ball": 13.0, "at": [24.0, -41.569, 1.9], "cut": true},
+     {"ball": 13.0, "at": [36.77, -30.854, 1.9], "cut": true},
+     {"ball": 13.0, "at": [45.105, -16.417, 1.9], "cut": true},
+     {"ball": 13.0, "at": [48.0, -0.0, 1.9], "cut": true},
+     {"ball": 13.0, "at": [45.105, 16.417, 1.9], "cut": true},
+     {"ball": 13.0, "at": [36.77, 30.854, 1.9], "cut": true},
+     {"ball": 13.0, "at": [24.0, 41.569, 1.9], "cut": true},
+     {"ball": 13.0, "at": [8.335, 47.271, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-8.335, 47.271, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-24.0, 41.569, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-36.77, 30.854, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-45.105, 16.417, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-48.0, 0.0, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-45.105, -16.417, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-36.77, -30.854, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-24.0, -41.569, 1.9], "cut": true},
+     {"ball": 13.0, "at": [-8.335, -47.271, 1.9], "cut": true}
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.3
+   },
+   "look": {"type": "tonearm_dial"},
+   "material": "plastic or metal (est)",
+   "colour": "#121213",
+   "finish": "satin black, 18 round dimples",
+   "printed": ["0 to 6 on the inner step"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 176.0, "c": "photo", "src": "L13", "tol": 2, "how": "from 0 to 6 on the scale, 29.3 degrees each"}},
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "cone with dimples", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "18 dimples from above", "pdf_page": 1},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "dimples close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "from the rear",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the cone.", "Cut 18 dimples with a ball."],
+   "used_for": ["tonearm.height_ring.ring"]
+  },
+  {
+   "id": "arm_base",
+   "name": "Tonearm base plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "dia": {"v": 72.2, "c": "drw", "src": "G5", "tol": 0.1},
+    "h": {"v": 9.7, "c": "est", "src": null, "tol": 3, "how": "from 87.0 to 96.7; only its top is seen, down in the ring"}
+   },
+   "dims": {
+    "step_dia": {"v": 67.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "edge_h": {"v": 1.4, "c": "drw", "src": "G5", "tol": 0.1},
+    "top_below_ring": {"v": 1.4, "c": "photo", "src": "S07+S14", "tol": 0.8}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [36.4, 0], [36.4, 9.1], [35.4, 9.7], [0, 9.7]], "c": "drw", "src": "G5+G1", "tol": 0.3},
+   "look": {"type": "plate"},
+   "material": "die-cast metal (est)",
+   "colour": "#141415",
+   "finish": "satin black",
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "edge above the ring", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "circles", "pdf_page": 1},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "round plate with everything on it, sunk in the ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Disc with a small bevel, sunk in the height ring."],
+   "used_for": ["tonearm.base"]
+  },
+  {
+   "id": "turret",
+   "name": "Bearing seat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 31.4, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 11.8, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 99.4 to 111.2"}},
+   "dims": {"upper_dia": {"v": 26.4, "c": "drw", "src": "G5", "tol": 0.1}, "step_z": {"v": 108.6, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {"kind": "solids", "solids": [{"rz": [[0, 0], [15.7, 0], [15.7, 9.1], [13.2, 9.3], [13.2, 11.4], [12.6, 11.8], [0, 11.8]]}], "c": "drw", "src": "G5+G1", "tol": 0.5},
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#121213",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "round seat below the gimbal",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "steps from the side", "pdf_page": 5},
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "from the rear", "pdf_page": 4}
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["tonearm.turret"]
+  },
+  {
+   "id": "arm_bracket",
+   "name": "Arm bracket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 44.9, "c": "drw", "src": "G4", "tol": 0.3, "how": "from the leg to the end over the pivot"},
+    "d": {"v": 12.0, "c": "drw", "src": "G1", "tol": 0.15, "how": "leg"},
+    "h": {"v": 46.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 99.4 to 145.4"}
+   },
+   "dims": {
+    "end_dia": {"v": 10.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "end_z0": {"v": 139.3, "c": "drw", "src": "G5", "tol": 0.1},
+    "bar_h": {"v": 5.3, "c": "drw", "src": "G5", "tol": 0.1},
+    "turned_deg": {"v": 37.5, "c": "drw", "src": "G1", "tol": 1, "how": "counterclockwise from the left, seen from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "99.4 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "pts": [
+       [-39.9, 0.0], [-39.2, 7.6], [-38.1, 15.6], [-36.9, 21.6], [-35.3, 27.6], [-33.4, 33.1], [-31.0, 37.6], [-27.7, 41.1], [-22, 43.2], [-15, 44.4], [-9.5, 45.2],
+       [0, 45.8], [0, 40.2], [-8, 40.0], [-14, 39.0], [-18, 37.9], [-22.5, 36.4], [-25, 34.8], [-26.7, 32.1], [-27.8, 27.6], [-28.4, 15.6], [-29.0, 0.0]
+      ],
+      "d": 11.0,
+      "round": 0.8
+     },
+     {"cyl": [10.0, 6.1], "at": [0, 0, 39.9], "bevel": 0.4}
+    ],
+    "c": "drw",
+    "src": "G5+G4",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#131314",
+   "finish": "satin black",
+   "detail": ["A broad leg on the left rear of the arm goes over in one bend into a bar whose round end sits over the pivot."],
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "leg, bend and round end",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G4", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "from the rear", "pdf_page": 4},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "from the side", "pdf_page": 5},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Pull the outline 11 mm deep, round all edges.", "Round end over the pivot."],
+   "used_for": ["tonearm.bracket"]
+  },
+  {
+   "id": "gimbal",
+   "name": "Gimbal frame",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 46.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 10.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "h": {"v": 27.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 111.3 to 138.3"}
+   },
+   "dims": {
+    "hub_dia": {"v": 9.4, "c": "drw", "src": "G5", "tol": 0.1},
+    "hub_len": {"v": 6.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "turned_deg": {"v": 30.0, "c": "drw", "src": "G1", "tol": 1, "how": "the right end points toward the player"},
+    "top_block_dia": {"v": 10.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "top_block_z0": {"v": 134.0, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "111.3 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "pts": [
+       [20.5, 15.0], [20.125, 17.847], [19.026, 20.5], [17.278, 22.778], [15.0, 24.526], [12.347, 25.625], [9.5, 26.0], [-9.5, 26.0], [-12.347, 25.625], [-15.0, 24.526],
+       [-17.278, 22.778], [-19.026, 20.5], [-20.125, 17.847], [-20.5, 15.0], [-20.5, 11.0], [-20.125, 8.153], [-19.026, 5.5], [-17.278, 3.222], [-15.0, 1.474],
+       [-12.347, 0.375], [-9.5, 0.0], [9.5, 0.0], [12.347, 0.375], [15.0, 1.474], [17.278, 3.222], [19.026, 5.5], [20.125, 8.153], [20.5, 11.0]
+      ],
+      "d": 8.0,
+      "round": 1.5
+     },
+     {
+      "pts": [
+       [16.5, 13.3], [16.21, 15.5], [15.361, 17.55], [14.01, 19.31], [12.25, 20.661], [10.2, 21.51], [8.0, 21.8], [-8.0, 21.8], [-10.2, 21.51], [-12.25, 20.661],
+       [-14.01, 19.31], [-15.361, 17.55], [-16.21, 15.5], [-16.5, 13.3], [-16.5, 12.7], [-16.21, 10.5], [-15.361, 8.45], [-14.01, 6.69], [-12.25, 5.339], [-10.2, 4.49],
+       [-8.0, 4.2], [8.0, 4.2], [10.2, 4.49], [12.25, 5.339], [14.01, 6.69], [15.361, 8.45], [16.21, 10.5], [16.5, 12.7]
+      ],
+      "d": 30,
+      "cut": true
+     },
+     {"cyl": [10.0, 4.3], "at": [0, 0, 22.7], "bevel": 0.3},
+     {"cyl": [9.4, 7.0], "at": [16.4, 0, 12.7], "axis": [1, 0, 0], "round": 0.4},
+     {"cyl": [8.0, 7.0], "at": [-16.4, 0, 12.7], "axis": [-1, 0, 0], "round": 0.4}
+    ],
+    "c": "drw",
+    "src": "G5+G1+L13",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#141415",
+   "finish": "satin black, round bars",
+   "detail": ["A round-cornered frame with a hub at each side; the arm body goes through it and tilts between the two side screws."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 65.0, "c": "est", "src": null, "tol": 10, "how": "from the rest to the end of a record"}},
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "right bar with its hub",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline from the side", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Rounded frame with round bars.", "Hubs left and right."],
+   "used_for": ["tonearm.gimbal"]
+  },
+  {
+   "id": "pivot_screw",
+   "name": "Bearing screw",
+   "kind": "screw",
+   "count": 3,
+   "size": {"dia": {"v": 6.9, "c": "drw", "src": "G1", "tol": 0.15}, "h": {"v": 0.6, "c": "drw", "src": "G5", "tol": 0.1}},
+   "dims": {"inner_dia": {"v": 3.3, "c": "drw", "src": "G5", "tol": 0.1}, "slot_w": {"v": 0.8, "c": "photo", "src": "L13", "tol": 0.2, "how": "slots"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [6.9, 0.3], "bevel": 0.1},
+     {"cyl": [3.3, 0.6], "bevel": 0.1},
+     {"box": [8, 0.8, 0.5], "at": [0, 0, 0.15], "cut": true},
+     {"box": [2.6, 0.6, 0.6], "at": [0, 0, 0.3], "turn": 40, "cut": true}
+    ],
+    "c": "photo",
+    "src": "L13",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "brass, plated",
+   "colour": "#cdbf9a",
+   "finish": "bright, light gold",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "two of them close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "dark disc over the pivot", "pdf_page": 1},
+    {
+     "source": "TOPS",
+     "url": "https://prosoundgear.com/wp-content/uploads/2020/04/1-Mixars-STA-S-Shaped-Arm-High-Torque-Turntable-Odyssey-FR1200E-2-RCA-579.99.png",
+     "shows": "bright from above",
+     "found_on": "https://www.prosoundgear.com/?p=38835"
+    }
+   ],
+   "build": ["Slotted ring nut with a slotted screw in it."],
+   "used_for": ["tonearm.pivot_screw_top", "tonearm.pivot_screw_right", "tonearm.pivot_screw_left"]
+  },
+  {
+   "id": "antiskate_beam",
+   "name": "Anti-skating housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 39.5, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 20.2, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 7.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 99.4 to 106.5"}
+   },
+   "dims": {"disc_dia": {"v": 22.6, "c": "drw", "src": "G5", "tol": 0.1}, "disc_z1": {"v": 104.3, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {
+    "kind": "solids",
+    "base": "99.4 above the desk; the point is the middle of the knob",
+    "solids": [{"cyl": [22.6, 3.1], "at": [0, 0, 1.8]}, {"xy": [[-31.0, -10.1], [-4.0, -10.1], [-4.0, 10.1], [-31.0, 10.1]], "h": 7.1}],
+    "c": "drw",
+    "src": "G5+G4+G1",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black, a raised triangle beside the knob",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "beam from the bearing seat to the knob",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "disc from the side", "pdf_page": 5},
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "from the rear",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Beam with a round disc at its end."],
+   "used_for": ["tonearm.anti_skating.housing"]
+  },
+  {
+   "id": "antiskate_knob",
+   "name": "Anti-skating knob",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 23.0, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 6.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 104.3 to 110.3"}},
+   "dims": {
+    "top_dia": {"v": 18.8, "c": "drw", "src": "G5", "tol": 0.1},
+    "dish_dia": {"v": 6.5, "c": "drw", "src": "G1", "tol": 0.15},
+    "dimple_count": 12,
+    "dimple_dia": {"v": 3.7, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [11.3, 0], [11.5, 0.5], [11.4, 1.0], [9.6, 5.6], [9.2, 6.0], [3.25, 6.0], [2.2, 5.4], [0, 5.1]]},
+     {"ball": 5.0, "at": [0.0, -12.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [6.0, -10.392, 3.8], "cut": true},
+     {"ball": 5.0, "at": [10.392, -6.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [12.0, -0.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [10.392, 6.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [6.0, 10.392, 3.8], "cut": true},
+     {"ball": 5.0, "at": [0.0, 12.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [-6.0, 10.392, 3.8], "cut": true},
+     {"ball": 5.0, "at": [-10.392, 6.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [-12.0, 0.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [-10.392, -6.0, 3.8], "cut": true},
+     {"ball": 5.0, "at": [-6.0, -10.392, 3.8], "cut": true}
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.3
+   },
+   "look": {"type": "tonearm_dial"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "matt black, white printing",
+   "detail": ["Twelve round dimples in the cone, a shallow dish in the middle of the top."],
+   "printed": ["ANTI-SKATING", "0", "1", "2", "3", "26 marks from 0.5 to 3"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "cone with dimples", "pdf_page": 5}
+   ],
+   "build": ["Revolve the cone, cut 12 dimples and the dish on top."],
+   "used_for": ["tonearm.anti_skating.knob"]
+  },
+  {
+   "id": "height_lock",
+   "name": "Height lock lever",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "L13", "tol": 0.6, "how": "round head; the top view gives 9.5"},
+    "d": {"v": 15.5, "c": "photo", "src": "L13", "tol": 1, "how": "from the edge of the head to the tip of the lever"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1, "how": "read from the photo"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [9.5, 4.0], "bevel": 0.6}, {"box": [3.0, 10.5, 2.6], "r": 1.2, "at": [0, -6.0, 0.6], "turn": -24}],
+    "c": "photo",
+    "src": "TOPS+L13",
+    "tol": 1
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#151516",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 60.0, "c": "est", "src": null, "tol": 30, "how": "locks the height ring"}},
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "round head with its lever behind the knob",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "TOPS",
+     "url": "https://prosoundgear.com/wp-content/uploads/2020/04/1-Mixars-STA-S-Shaped-Arm-High-Torque-Turntable-Odyssey-FR1200E-2-RCA-579.99.png",
+     "shows": "from above",
+     "found_on": "https://www.prosoundgear.com/?p=38835"
+    }
+   ],
+   "build": ["Round head with a short lever."],
+   "unknown": ["the user guide does not draw it"],
+   "used_for": ["tonearm.height_lock.lever"]
+  },
+  {
+   "id": "lifter_seat",
+   "name": "Block of the lift lever",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 8.9, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 5.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 99.4 to 104.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [18.0, 8.9, 5.1], "r": 0.8, "bevel": 0.5}, {"cyl": [4.6, 17], "at": [-13, 0, 2.6], "axis": [1, 0, 0]}],
+    "c": "drw",
+    "src": "G1+G5",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "block beside the beam",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1}
+   ],
+   "build": ["Rounded block on the base plate."],
+   "used_for": ["tonearm.lift.seat"]
+  },
+  {
+   "id": "lift_lever",
+   "name": "Lift lever",
+   "kind": "lever",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.5, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 30.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 28.9, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 102.9 to 131.8"}
+   },
+   "dims": {
+    "rod_dia": {"v": 3.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "grip_dia": {"v": 5.6, "c": "drw", "src": "G5", "tol": 0.1},
+    "grip_len": {"v": 10.2, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "102.9 above the desk; the point is x 397.6, y 109.5",
+    "solids": [
+     {"path": [[0, 0, -1.4], [0, 1.5, 0], [0.9, 4.5, 0.9], [9.3, 21.3, 21.0]], "dia": 3.0},
+     {"rz": [[0, 0], [2.3, 0], [2.8, 0.8], [2.8, 3.4], [2.6, 3.6], [2.6, 9.4], [2.1, 10.2], [0, 10.2]], "at": [8.9, 20.4, 19.6], "axis": [0.29, 0.56, 0.78]}
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.5
+   },
+   "look": {"type": "lever"},
+   "material": "metal rod, plastic grip",
+   "colour": "#121213",
+   "finish": "satin black",
+   "motion": {"kind": "swing", "axis": "x", "range_deg": {"v": 75.0, "c": "est", "src": null, "tol": 20, "how": "up and down"}},
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "raised, from the side", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "lowered, close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Bent rod with a round grip."],
+   "used_for": ["tonearm.lift.lever"]
+  },
+  {
+   "id": "lift_bar",
+   "name": "Arm lift bar",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 38.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 14.4, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 99.4 to 113.8"}
+   },
+   "dims": {
+    "radius": {"v": 31.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "bar_w": {"v": 3.4, "c": "drw", "src": "G1", "tol": 0.15},
+    "post_x": {"v": 360.8, "c": "drw", "src": "G1", "tol": 0.15},
+    "post_y": {"v": 112.2, "c": "drw", "src": "G1", "tol": 0.15},
+    "post_dia": {"v": 9.6, "c": "drw", "src": "G1", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "99.4 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [
+       [-14.554, 29.84], [-17.006, 28.514], [-19.338, 26.987], [-21.534, 25.269], [-23.578, 23.373], [-25.456, 21.313], [-27.154, 19.102], [-28.661, 16.757],
+       [-29.966, 14.293], [-31.059, 11.729], [-31.934, 9.082], [-32.583, 6.37], [-33.003, 3.614], [-33.19, 0.833], [-33.142, -1.955], [-32.862, -4.728], [-32.349, -7.468],
+       [-29.036, -6.704], [-29.496, -4.244], [-29.748, -1.754], [-29.791, 0.748], [-29.623, 3.244], [-29.246, 5.718], [-28.663, 8.151], [-27.879, 10.527], [-26.897, 12.829],
+       [-25.726, 15.041], [-24.373, 17.146], [-22.849, 19.13], [-21.164, 20.98], [-19.329, 22.681], [-17.358, 24.223], [-15.264, 25.594], [-13.063, 26.784]
+      ],
+      "h": 3.0,
+      "at": [0, 0, 10.6]
+     },
+     {
+      "xy": [
+       [-14.116, 28.941], [-16.494, 27.655], [-18.756, 26.174], [-20.886, 24.508], [-22.868, 22.669], [-24.689, 20.671], [-26.336, 18.527], [-27.798, 16.252],
+       [-29.063, 13.862], [-30.124, 11.375], [-30.972, 8.808], [-31.602, 6.179], [-32.009, 3.506], [-32.19, 0.808], [-32.144, -1.896], [-31.872, -4.586], [-31.375, -7.243],
+       [-30.205, -6.973], [-30.684, -4.415], [-30.946, -1.825], [-30.99, 0.778], [-30.816, 3.375], [-30.424, 5.948], [-29.818, 8.48], [-29.001, 10.951], [-27.98, 13.346],
+       [-26.762, 15.646], [-25.355, 17.836], [-23.769, 19.9], [-22.016, 21.824], [-20.107, 23.595], [-18.057, 25.198], [-15.879, 26.624], [-13.59, 27.863]
+      ],
+      "h": 0.8,
+      "at": [0, 0, 13.6]
+     },
+     {"box": [17.0, 3.4, 3.0], "r": 1.4, "at": [-8.0, 28.2, 10.6]},
+     {"cyl": [9.6, 10.8], "at": [-16.7, 21.2, 0], "bevel": 0.5},
+     {"cyl": [4.6, 11.6], "at": [-16.7, 21.2, 0], "colour": "#2a2a2b"},
+     {"xy": [[-20, 18], [-14, 25], [-9, 30], [-17, 30.5], [-24, 24]], "h": 2.6, "at": [0, 0, 9.0]}
+    ],
+    "c": "drw",
+    "src": "G1+G5",
+    "tol": 0.6
+   },
+   "look": {"type": "arm_lift"},
+   "material": "plastic with a rubber edge",
+   "colour": "#131314",
+   "finish": "satin black",
+   "motion": {"kind": "lift", "axis": "z", "travel_mm": {"v": 7.5, "c": "pub", "src": "TECH", "how": "height of the cue, 7.5 to 10 mm"}},
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "curved bar and post", "pdf_page": 1},
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "height", "pdf_page": 5},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "post with its screw and curved bar",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "bar left of the arm",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Curved bar round the pivot on one post."],
+   "used_for": ["tonearm.lift.bar"]
+  },
+  {
+   "id": "arm_body",
+   "name": "Arm body",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 15.9, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 48.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "length along the arm, y 72.9 to 121.0"}},
+   "dims": {"front_dia": {"v": 12.2, "c": "drw", "src": "G5", "tol": 0.1}, "rear_dia": {"v": 14.2, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end; runs along the arm",
+    "rz": [[0, 0], [6.9, 0], [7.1, 0.3], [7.6, 8], [7.9, 18], [7.95, 27], [7.7, 34], [7.0, 42], [6.3, 47.4], [6.0, 48.1], [0, 48.1]],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "metal",
+   "colour": "#151516",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "swelling body in the gimbal",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1}
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.body"]
+  },
+  {
+   "id": "arm_tube",
+   "name": "Arm tube, S-shaped",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 32.1, "c": "drw", "src": "G1", "tol": 0.15, "how": "over the bow"},
+    "d": {"v": 138.6, "c": "drw", "src": "G1", "tol": 0.15, "how": "from the arm body to the lock nut, along the arm"},
+    "h": {"v": 9.5, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "dims": {
+    "tube_dia": {"v": 9.5, "c": "drw", "src": "G5", "tol": 0.1},
+    "apex_out": {"v": 22.6, "c": "drw", "src": "G1", "tol": 0.15, "how": "middle of the tube at the bow, right of the line through the pivot"},
+    "apex_from_pivot": {"v": 128.1, "c": "drw", "src": "G1", "tol": 0.15},
+    "first_bend_from_pivot": {"v": 52.0, "c": "drw", "src": "G1", "tol": 2},
+    "first_bend_deg": {"v": 16.0, "c": "drw", "src": "G1", "tol": 0.4},
+    "second_bend_deg": {"v": 43.8, "c": "drw", "src": "G1", "tol": 0.4, "how": "from 16.0 to the right to 27.8 to the left"},
+    "path_length": {"v": 148.0, "c": "drw", "src": "G1", "tol": 1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front end of the arm body; the arm points straight at the player",
+    "solids": [
+     {
+      "path": [
+       [0, 0, 0], [0.02, 4, 0], [0.3, 8, 0], [0.75, 12.2, 0], [1.22, 15.45, 0], [2.83, 21.74, 0], [5.51, 30.84, 0], [7.17, 36.61, 0], [8.82, 42.38, 0], [10.47, 48.15, 0],
+       [12.13, 53.91, 0], [13.78, 59.68, 0], [15.43, 65.45, 0], [17.09, 71.21, 0], [18.8, 76.97, 0], [20.5, 82.71, 0], [21.68, 88.6, 0], [22.42, 94.55, 0],
+       [22.54, 100.55, 0], [22.06, 106.53, 0], [21.02, 112.43, 0], [19.64, 118.27, 0], [17.23, 123.76, 0], [14.48, 129.09, 0], [9.58, 138.6, 0]
+      ],
+      "dia": 9.5
+     }
+    ],
+    "c": "drw",
+    "src": "G1+G5",
+    "tol": 0.2
+   },
+   "look": {"type": "tonearm"},
+   "material": "metal tube",
+   "colour": "#171718",
+   "finish": "satin black",
+   "detail": [
+    "One round tube, bent in one plane: it leaves the arm body straight, bends 16 degrees to the right at once, runs straight for 45 mm, then sweeps round to 28 degrees to the left.",
+    "The outline of the drawing, turned about the pivot, lies on the tube of two photos within 0.5 mm in the middle."
+   ],
+   "references": [
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "both edges of the S", "pdf_page": 1},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "close up over the record",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "in its rest",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "thickness", "pdf_page": 5}
+   ],
+   "build": ["Sweep a 9.5 mm circle along the path of the profile."],
+   "used_for": ["tonearm.tube"]
+  },
+  {
+   "id": "tube_screw",
+   "name": "Screw below the tube",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 3.8, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 1.3, "c": "drw", "src": "G5", "tol": 0.1}},
+   "dims": {"cross_w": {"v": 1.8, "c": "est", "src": null, "tol": 0.4, "how": "usual"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1c",
+   "finish": "black",
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "two heads below the tube", "pdf_page": 5},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "the same piece on the STA",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Small pan head."],
+   "used_for": ["tonearm.tube_screw_1", "tonearm.tube_screw_2"]
+  },
+  {
+   "id": "locking_nut",
+   "name": "Headshell lock nut",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 14.2, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 15.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "y 218.0 to 233.0"}},
+   "dims": {
+    "body_dia": {"v": 13.0, "c": "drw", "src": "G5", "tol": 0.1},
+    "knurl_from": {"v": 2.5, "c": "drw", "src": "G5", "tol": 0.1},
+    "knurl_to": {"v": 6.7, "c": "drw", "src": "G5", "tol": 0.1},
+    "neck_dia": {"v": 11.8, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "end of the tube; runs toward the shell",
+    "rz": [[0, 0], [6.2, 0], [6.5, 0.3], [6.5, 2.4], [7.1, 2.7], [7.1, 6.4], [6.5, 6.7], [6.5, 13.2], [5.9, 13.3], [5.9, 15.0], [0, 15.0]],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1
+   },
+   "look": {"type": "locking_nut"},
+   "material": "metal",
+   "colour": "#151516",
+   "finish": "satin black, one band of diamond knurling",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": {"v": 30.0, "c": "est", "src": null, "tol": 15, "how": "bayonet lock"}},
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "outline with the knurled band",
+     "pdf_page": 5
+    },
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "knurl close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "open socket in it",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile, diamond knurl on the 4 mm band."],
+   "used_for": ["tonearm.locking_nut.nut"]
+  },
+  {
+   "id": "headshell",
+   "name": "Headshell",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.6, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 51.4, "c": "drw", "src": "G5", "tol": 0.1, "how": "y 233.0 to 284.4"},
+    "h": {"v": 13.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 117.45 to 130.55"}
+   },
+   "dims": {
+    "plate_h": {"v": 4.05, "c": "drw", "src": "G5", "tol": 0.1},
+    "rear_w": {"v": 15.0, "c": "drw", "src": "G1", "tol": 0.15},
+    "slope_from": {"v": 36.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "fold line from the nut"},
+    "hole_1_dia": {"v": 8.2, "c": "drw", "src": "G1", "tol": 0.4},
+    "hole_2_dia": {"v": 7.6, "c": "drw", "src": "G1", "tol": 0.4},
+    "hole_3_dia": {"v": 7.0, "c": "drw", "src": "G1", "tol": 0.4},
+    "small_hole_dia": {"v": 3.4, "c": "drw", "src": "G1", "tol": 0.4},
+    "slot_w": {"v": 4.0, "c": "drw", "src": "G1", "tol": 0.5},
+    "slot_len": {"v": 12.8, "c": "drw", "src": "G1", "tol": 0.15},
+    "screw_pitch": {"v": 12.7, "c": "drw", "src": "G1", "tol": 0.15, "how": "the half inch of the standard"},
+    "lift_len": {"v": 21.3, "c": "drw", "src": "G1", "tol": 0.15},
+    "lift_top_z": {"v": 134.4, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the plate, 126.5 above the desk; the point is the front end of the nut",
+    "solids": [
+     {
+      "xy": [
+       [-7.5, 0], [7.5, 0], [7.5, 29.0], [8.0, 30.2], [9.6, 31.0], [10.3, 31.8], [10.3, 50.0], [9.6, 50.9], [0, 51.4], [-9.6, 50.9], [-10.3, 50.0], [-10.3, 31.8],
+       [-9.6, 31.0], [-8.0, 30.2], [-7.5, 29.0]
+      ],
+      "h": 4.05
+     },
+     {"pts": [[0, -9.05], [3.9, -9.05], [6.5, -5.6], [9.5, -3.2], [13.0, -1.4], [16.5, -0.4], [19.5, 0], [0, 0]], "d": 15.0, "turn": 90},
+     {
+      "xy": [
+       [4.1, 7.1], [3.899, 8.367], [3.317, 9.51], [2.41, 10.417], [1.267, 10.999], [0.0, 11.2], [-1.267, 10.999], [-2.41, 10.417], [-3.317, 9.51], [-3.899, 8.367],
+       [-4.1, 7.1], [-3.899, 5.833], [-3.317, 4.69], [-2.41, 3.783], [-1.267, 3.201], [-0.0, 3.0], [1.267, 3.201], [2.41, 3.783], [3.317, 4.69], [3.899, 5.833]
+      ],
+      "h": 9,
+      "at": [0, 0, -3],
+      "cut": true
+     },
+     {
+      "xy": [
+       [3.8, 16.6], [3.614, 17.774], [3.074, 18.834], [2.234, 19.674], [1.174, 20.214], [0.0, 20.4], [-1.174, 20.214], [-2.234, 19.674], [-3.074, 18.834], [-3.614, 17.774],
+       [-3.8, 16.6], [-3.614, 15.426], [-3.074, 14.366], [-2.234, 13.526], [-1.174, 12.986], [-0.0, 12.8], [1.174, 12.986], [2.234, 13.526], [3.074, 14.366], [3.614, 15.426]
+      ],
+      "h": 9,
+      "at": [0, 0, -3],
+      "cut": true
+     },
+     {
+      "xy": [
+       [3.5, 25.3], [3.329, 26.382], [2.832, 27.357], [2.057, 28.132], [1.082, 28.629], [0.0, 28.8], [-1.082, 28.629], [-2.057, 28.132], [-2.832, 27.357], [-3.329, 26.382],
+       [-3.5, 25.3], [-3.329, 24.218], [-2.832, 23.243], [-2.057, 22.468], [-1.082, 21.971], [-0.0, 21.8], [1.082, 21.971], [2.057, 22.468], [2.832, 23.243], [3.329, 24.218]
+      ],
+      "h": 9,
+      "at": [0, 0, -3],
+      "cut": true
+     },
+     {
+      "xy": [
+       [1.7, 32.1], [1.617, 32.625], [1.375, 33.099], [0.999, 33.475], [0.525, 33.717], [0.0, 33.8], [-0.525, 33.717], [-0.999, 33.475], [-1.375, 33.099], [-1.617, 32.625],
+       [-1.7, 32.1], [-1.617, 31.575], [-1.375, 31.101], [-0.999, 30.725], [-0.525, 30.483], [-0.0, 30.4], [0.525, 30.483], [0.999, 30.725], [1.375, 31.101], [1.617, 31.575]
+      ],
+      "h": 9,
+      "at": [0, 0, -3],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-4.35, 44.8], [-4.618, 45.8], [-5.35, 46.532], [-6.35, 46.8], [-7.35, 46.532], [-8.082, 45.8], [-8.35, 44.8], [-8.35, 36.0], [-8.082, 35.0], [-7.35, 34.268],
+       [-6.35, 34.0], [-5.35, 34.268], [-4.618, 35.0], [-4.35, 36.0]
+      ],
+      "h": 9,
+      "at": [0, 0, -3],
+      "cut": true
+     },
+     {
+      "xy": [
+       [8.35, 44.8], [8.082, 45.8], [7.35, 46.532], [6.35, 46.8], [5.35, 46.532], [4.618, 45.8], [4.35, 44.8], [4.35, 36.0], [4.618, 35.0], [5.35, 34.268], [6.35, 34.0],
+       [7.35, 34.268], [8.082, 35.0], [8.35, 36.0]
+      ],
+      "h": 9,
+      "at": [0, 0, -3],
+      "cut": true
+     },
+     {"pts": [[-12, 0], [12, 0], [12, 4], [-12, 4]], "d": 17, "at": [0, 44.2, 2.95], "axis": [0, 0.13, 0.992], "cut": true},
+     {"xy": [[7.0, 23.6], [28.4, 24.9], [28.4, 26.3], [7.0, 27.0]], "h": 1.0, "at": [0, 0, 4.6]},
+     {"xy": [[7.0, 23.6], [9.0, 23.8], [9.0, 26.9], [7.0, 27.0]], "h": 5.0, "at": [0, 0, 0]}
+    ],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.3
+   },
+   "look": {"type": "headshell"},
+   "material": "aluminium",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": [
+    "A flat plate with three big round holes in line, one small hole and two screw slots; the top folds down over the last 15 mm.",
+    "Below the rear half a rounded skirt goes down to the plug.",
+    "A thin finger lift stands out to the right.",
+    "A sign and the maker logo are printed on it in white: leave them blank.",
+    "Set at 27.8 degrees to the line through the pivot; with the stylus 230 mm from the pivot the offset angle is 22.3 degrees."
+   ],
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline from the side", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan with holes and slots", "pdf_page": 1},
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "the shell on its own, with its printing",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://mixars.com/wp-content/uploads/2017/01/STA_prospettiva_1280x980.png",
+     "shows": "at an angle",
+     "found_on": "https://mixars.com/product/sta/"
+    },
+    {"source": "G3", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "supplied part", "pdf_page": 3}
+   ],
+   "build": ["Pull the plate outline, fold its front down.", "Skirt below, holes and slots through.", "Finger lift on the right."],
+   "unknown": ["the hollow side of the skirt"],
+   "used_for": ["tonearm.headshell.shell"]
+  },
+  {
+   "id": "rear_shaft",
+   "name": "Weight shaft",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 41.4, "c": "drw", "src": "G5", "tol": 0.1, "how": "y 72.6 to 31.4"}},
+   "dims": {
+    "line_w": {"v": 0.9, "c": "drw", "src": "G1", "tol": 0.15, "how": "white line along the top"},
+    "bore": {"v": 9.5, "c": "photo", "src": "L15", "tol": 1, "how": "open rear end"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end of the arm body; runs to the rear",
+    "rz": [[0, 0], [6.6, 0], [6.6, 0.8], [7.0, 1.0], [7.0, 40.9], [6.5, 41.4], [4.9, 41.4], [4.9, 34], [0, 34]],
+    "c": "drw",
+    "src": "G5+G1",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "metal",
+   "colour": "#141415",
+   "finish": "satin black, white line along the top",
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "shaft with its white line",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "open rear end",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.rear_shaft"]
+  },
+  {
+   "id": "pressure_ring",
+   "name": "Stylus pressure ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 30.7, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 8.7, "c": "drw", "src": "G5", "tol": 0.1, "how": "y 65.0 to 56.3"}},
+   "dims": {
+    "cone_dia_front": {"v": 15.6, "c": "drw", "src": "G5", "tol": 0.1},
+    "cone_dia_rear": {"v": 29.5, "c": "drw", "src": "G5", "tol": 0.1},
+    "knurl_from": {"v": 4.3, "c": "drw", "src": "G5", "tol": 0.1},
+    "knurl_to": {"v": 8.3, "c": "drw", "src": "G5", "tol": 0.1},
+    "scale_deg_per_half": {"v": 45.0, "c": "photo", "src": "L13", "tol": 4, "how": "chord between 2.5 and 3 against the ring; eight numbers fill the turn"},
+    "marks_per_half": {"v": 5.0, "c": "photo", "src": "L13", "tol": 0, "how": "one mark each 0.1, 9 degrees"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "front end; runs to the rear",
+    "rz": [[7.05, 0], [7.8, 0], [14.75, 3.8], [14.75, 4.2], [15.35, 4.4], [15.35, 8.2], [14.5, 8.7], [7.05, 8.7], [7.05, 0]],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1
+   },
+   "look": {"type": "stylus_pressure_ring"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black, white printing on the cone, knurled edge",
+   "printed": ["0", ".5", "1", "1.5", "2", "2.5", "3", "3.5", "a mark every 0.1"],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null},
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "scale and knurl close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline", "pdf_page": 5},
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "weight on its own",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile, fine knurl on the edge.", "Print the scale on the cone."],
+   "used_for": ["tonearm.pressure_ring"]
+  },
+  {
+   "id": "counterweight",
+   "name": "Balance weight",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 29.7, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 21.8, "c": "drw", "src": "G5", "tol": 0.1, "how": "y 56.3 to 34.5"}},
+   "dims": {
+    "knurl_from": {"v": 12.7, "c": "drw", "src": "G5", "tol": 0.1},
+    "knurl_mid": {"v": 16.2, "c": "drw", "src": "G5", "tol": 0.1},
+    "knurl_to": {"v": 19.7, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "front end; runs to the rear",
+    "rz": [[7.05, 0], [14.5, 0], [14.85, 0.5], [14.85, 20.6], [13.7, 21.8], [7.05, 21.8], [7.05, 0]],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1
+   },
+   "look": {"type": "counterweight"},
+   "material": "metal",
+   "colour": "#1a1a1b",
+   "finish": "satin black, bright ring lines at the rear end",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null, "travel_mm": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "moves on its thread"}},
+   "references": [
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline and both bands", "pdf_page": 5},
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "L15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_LTA_15.jpg",
+     "shows": "rear end",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "weight on its own",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["tonearm.counterweight"]
+  },
+  {
+   "id": "weight_band",
+   "name": "Rubber band of the weight",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 30.8, "c": "drw", "src": "G5", "tol": 0.1}, "h": {"v": 7.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "both bands"}},
+   "dims": {"teeth": {"v": 56.0, "c": "est", "src": null, "tol": 6, "how": "pitch of the ribs in the side view"}},
+   "profile": {
+    "kind": "solids",
+    "base": "front edge of the first band; runs to the rear",
+    "solids": [
+     {
+      "xy": [
+       [14.989, -0.576], [15.397, -0.323], [15.397, 0.323], [14.989, 0.576], [14.959, 1.106], [15.336, 1.403], [15.264, 2.044], [14.83, 2.25], [14.741, 2.774],
+       [15.082, 3.112], [14.939, 3.74], [14.485, 3.897], [14.338, 4.407], [14.639, 4.781], [14.426, 5.39], [13.958, 5.494], [13.754, 5.985], [14.012, 6.39], [13.732, 6.971],
+       [13.255, 7.022], [12.998, 7.487], [13.208, 7.918], [12.865, 8.465], [12.385, 8.462], [12.078, 8.895], [12.239, 9.347], [11.836, 9.852], [11.36, 9.796],
+       [11.006, 10.192], [11.115, 10.659], [10.659, 11.115], [10.192, 11.006], [9.796, 11.36], [9.852, 11.836], [9.347, 12.239], [8.895, 12.078], [8.462, 12.385],
+       [8.465, 12.865], [7.918, 13.208], [7.487, 12.998], [7.022, 13.255], [6.971, 13.732], [6.39, 14.012], [5.985, 13.754], [5.494, 13.958], [5.39, 14.426], [4.781, 14.639],
+       [4.407, 14.338], [3.897, 14.485], [3.74, 14.939], [3.112, 15.082], [2.774, 14.741], [2.25, 14.83], [2.044, 15.264], [1.403, 15.336], [1.106, 14.959], [0.576, 14.989],
+       [0.323, 15.397], [-0.323, 15.397], [-0.576, 14.989], [-1.106, 14.959], [-1.403, 15.336], [-2.044, 15.264], [-2.25, 14.83], [-2.774, 14.741], [-3.112, 15.082],
+       [-3.74, 14.939], [-3.897, 14.485], [-4.407, 14.338], [-4.781, 14.639], [-5.39, 14.426], [-5.494, 13.958], [-5.985, 13.754], [-6.39, 14.012], [-6.971, 13.732],
+       [-7.022, 13.255], [-7.487, 12.998], [-7.918, 13.208], [-8.465, 12.865], [-8.462, 12.385], [-8.895, 12.078], [-9.347, 12.239], [-9.852, 11.836], [-9.796, 11.36],
+       [-10.192, 11.006], [-10.659, 11.115], [-11.115, 10.659], [-11.006, 10.192], [-11.36, 9.796], [-11.836, 9.852], [-12.239, 9.347], [-12.078, 8.895], [-12.385, 8.462],
+       [-12.865, 8.465], [-13.208, 7.918], [-12.998, 7.487], [-13.255, 7.022], [-13.732, 6.971], [-14.012, 6.39], [-13.754, 5.985], [-13.958, 5.494], [-14.426, 5.39],
+       [-14.639, 4.781], [-14.338, 4.407], [-14.485, 3.897], [-14.939, 3.74], [-15.082, 3.112], [-14.741, 2.774], [-14.83, 2.25], [-15.264, 2.044], [-15.336, 1.403],
+       [-14.959, 1.106], [-14.989, 0.576], [-15.397, 0.323], [-15.397, -0.323], [-14.989, -0.576], [-14.959, -1.106], [-15.336, -1.403], [-15.264, -2.044], [-14.83, -2.25],
+       [-14.741, -2.774], [-15.082, -3.112], [-14.939, -3.74], [-14.485, -3.897], [-14.338, -4.407], [-14.639, -4.781], [-14.426, -5.39], [-13.958, -5.494],
+       [-13.754, -5.985], [-14.012, -6.39], [-13.732, -6.971], [-13.255, -7.022], [-12.998, -7.487], [-13.208, -7.918], [-12.865, -8.465], [-12.385, -8.462],
+       [-12.078, -8.895], [-12.239, -9.347], [-11.836, -9.852], [-11.36, -9.796], [-11.006, -10.192], [-11.115, -10.659], [-10.659, -11.115], [-10.192, -11.006],
+       [-9.796, -11.36], [-9.852, -11.836], [-9.347, -12.239], [-8.895, -12.078], [-8.462, -12.385], [-8.465, -12.865], [-7.918, -13.208], [-7.487, -12.998],
+       [-7.022, -13.255], [-6.971, -13.732], [-6.39, -14.012], [-5.985, -13.754], [-5.494, -13.958], [-5.39, -14.426], [-4.781, -14.639], [-4.407, -14.338],
+       [-3.897, -14.485], [-3.74, -14.939], [-3.112, -15.082], [-2.774, -14.741], [-2.25, -14.83], [-2.044, -15.264], [-1.403, -15.336], [-1.106, -14.959], [-0.576, -14.989],
+       [-0.323, -15.397], [0.323, -15.397], [0.576, -14.989], [1.106, -14.959], [1.403, -15.336], [2.044, -15.264], [2.25, -14.83], [2.774, -14.741], [3.112, -15.082],
+       [3.74, -14.939], [3.897, -14.485], [4.407, -14.338], [4.781, -14.639], [5.39, -14.426], [5.494, -13.958], [5.985, -13.754], [6.39, -14.012], [6.971, -13.732],
+       [7.022, -13.255], [7.487, -12.998], [7.918, -13.208], [8.465, -12.865], [8.462, -12.385], [8.895, -12.078], [9.347, -12.239], [9.852, -11.836], [9.796, -11.36],
+       [10.192, -11.006], [10.659, -11.115], [11.115, -10.659], [11.006, -10.192], [11.36, -9.796], [11.836, -9.852], [12.239, -9.347], [12.078, -8.895], [12.385, -8.462],
+       [12.865, -8.465], [13.208, -7.918], [12.998, -7.487], [13.255, -7.022], [13.732, -6.971], [14.012, -6.39], [13.754, -5.985], [13.958, -5.494], [14.426, -5.39],
+       [14.639, -4.781], [14.338, -4.407], [14.485, -3.897], [14.939, -3.74], [15.082, -3.112], [14.741, -2.774], [14.83, -2.25], [15.264, -2.044], [15.336, -1.403],
+       [14.959, -1.106]
+      ],
+      "holes": [
+       [
+        [14.7, 0.0], [14.519, 2.3], [13.981, 4.543], [13.098, 6.674], [11.893, 8.64], [10.394, 10.394], [8.64, 11.893], [6.674, 13.098], [4.543, 13.981], [2.3, 14.519],
+        [0.0, 14.7], [-2.3, 14.519], [-4.543, 13.981], [-6.674, 13.098], [-8.64, 11.893], [-10.394, 10.394], [-11.893, 8.64], [-13.098, 6.674], [-13.981, 4.543],
+        [-14.519, 2.3], [-14.7, 0.0], [-14.519, -2.3], [-13.981, -4.543], [-13.098, -6.674], [-11.893, -8.64], [-10.394, -10.394], [-8.64, -11.893], [-6.674, -13.098],
+        [-4.543, -13.981], [-2.3, -14.519], [-0.0, -14.7], [2.3, -14.519], [4.543, -13.981], [6.674, -13.098], [8.64, -11.893], [10.394, -10.394], [11.893, -8.64],
+        [13.098, -6.674], [13.981, -4.543], [14.519, -2.3]
+       ]
+      ],
+      "h": 3.3,
+      "at": [0, 0, 0.1]
+     },
+     {
+      "xy": [
+       [14.989, -0.576], [15.397, -0.323], [15.397, 0.323], [14.989, 0.576], [14.959, 1.106], [15.336, 1.403], [15.264, 2.044], [14.83, 2.25], [14.741, 2.774],
+       [15.082, 3.112], [14.939, 3.74], [14.485, 3.897], [14.338, 4.407], [14.639, 4.781], [14.426, 5.39], [13.958, 5.494], [13.754, 5.985], [14.012, 6.39], [13.732, 6.971],
+       [13.255, 7.022], [12.998, 7.487], [13.208, 7.918], [12.865, 8.465], [12.385, 8.462], [12.078, 8.895], [12.239, 9.347], [11.836, 9.852], [11.36, 9.796],
+       [11.006, 10.192], [11.115, 10.659], [10.659, 11.115], [10.192, 11.006], [9.796, 11.36], [9.852, 11.836], [9.347, 12.239], [8.895, 12.078], [8.462, 12.385],
+       [8.465, 12.865], [7.918, 13.208], [7.487, 12.998], [7.022, 13.255], [6.971, 13.732], [6.39, 14.012], [5.985, 13.754], [5.494, 13.958], [5.39, 14.426], [4.781, 14.639],
+       [4.407, 14.338], [3.897, 14.485], [3.74, 14.939], [3.112, 15.082], [2.774, 14.741], [2.25, 14.83], [2.044, 15.264], [1.403, 15.336], [1.106, 14.959], [0.576, 14.989],
+       [0.323, 15.397], [-0.323, 15.397], [-0.576, 14.989], [-1.106, 14.959], [-1.403, 15.336], [-2.044, 15.264], [-2.25, 14.83], [-2.774, 14.741], [-3.112, 15.082],
+       [-3.74, 14.939], [-3.897, 14.485], [-4.407, 14.338], [-4.781, 14.639], [-5.39, 14.426], [-5.494, 13.958], [-5.985, 13.754], [-6.39, 14.012], [-6.971, 13.732],
+       [-7.022, 13.255], [-7.487, 12.998], [-7.918, 13.208], [-8.465, 12.865], [-8.462, 12.385], [-8.895, 12.078], [-9.347, 12.239], [-9.852, 11.836], [-9.796, 11.36],
+       [-10.192, 11.006], [-10.659, 11.115], [-11.115, 10.659], [-11.006, 10.192], [-11.36, 9.796], [-11.836, 9.852], [-12.239, 9.347], [-12.078, 8.895], [-12.385, 8.462],
+       [-12.865, 8.465], [-13.208, 7.918], [-12.998, 7.487], [-13.255, 7.022], [-13.732, 6.971], [-14.012, 6.39], [-13.754, 5.985], [-13.958, 5.494], [-14.426, 5.39],
+       [-14.639, 4.781], [-14.338, 4.407], [-14.485, 3.897], [-14.939, 3.74], [-15.082, 3.112], [-14.741, 2.774], [-14.83, 2.25], [-15.264, 2.044], [-15.336, 1.403],
+       [-14.959, 1.106], [-14.989, 0.576], [-15.397, 0.323], [-15.397, -0.323], [-14.989, -0.576], [-14.959, -1.106], [-15.336, -1.403], [-15.264, -2.044], [-14.83, -2.25],
+       [-14.741, -2.774], [-15.082, -3.112], [-14.939, -3.74], [-14.485, -3.897], [-14.338, -4.407], [-14.639, -4.781], [-14.426, -5.39], [-13.958, -5.494],
+       [-13.754, -5.985], [-14.012, -6.39], [-13.732, -6.971], [-13.255, -7.022], [-12.998, -7.487], [-13.208, -7.918], [-12.865, -8.465], [-12.385, -8.462],
+       [-12.078, -8.895], [-12.239, -9.347], [-11.836, -9.852], [-11.36, -9.796], [-11.006, -10.192], [-11.115, -10.659], [-10.659, -11.115], [-10.192, -11.006],
+       [-9.796, -11.36], [-9.852, -11.836], [-9.347, -12.239], [-8.895, -12.078], [-8.462, -12.385], [-8.465, -12.865], [-7.918, -13.208], [-7.487, -12.998],
+       [-7.022, -13.255], [-6.971, -13.732], [-6.39, -14.012], [-5.985, -13.754], [-5.494, -13.958], [-5.39, -14.426], [-4.781, -14.639], [-4.407, -14.338],
+       [-3.897, -14.485], [-3.74, -14.939], [-3.112, -15.082], [-2.774, -14.741], [-2.25, -14.83], [-2.044, -15.264], [-1.403, -15.336], [-1.106, -14.959], [-0.576, -14.989],
+       [-0.323, -15.397], [0.323, -15.397], [0.576, -14.989], [1.106, -14.959], [1.403, -15.336], [2.044, -15.264], [2.25, -14.83], [2.774, -14.741], [3.112, -15.082],
+       [3.74, -14.939], [3.897, -14.485], [4.407, -14.338], [4.781, -14.639], [5.39, -14.426], [5.494, -13.958], [5.985, -13.754], [6.39, -14.012], [6.971, -13.732],
+       [7.022, -13.255], [7.487, -12.998], [7.918, -13.208], [8.465, -12.865], [8.462, -12.385], [8.895, -12.078], [9.347, -12.239], [9.852, -11.836], [9.796, -11.36],
+       [10.192, -11.006], [10.659, -11.115], [11.115, -10.659], [11.006, -10.192], [11.36, -9.796], [11.836, -9.852], [12.239, -9.347], [12.078, -8.895], [12.385, -8.462],
+       [12.865, -8.465], [13.208, -7.918], [12.998, -7.487], [13.255, -7.022], [13.732, -6.971], [14.012, -6.39], [13.754, -5.985], [13.958, -5.494], [14.426, -5.39],
+       [14.639, -4.781], [14.338, -4.407], [14.485, -3.897], [14.939, -3.74], [15.082, -3.112], [14.741, -2.774], [14.83, -2.25], [15.264, -2.044], [15.336, -1.403],
+       [14.959, -1.106]
+      ],
+      "holes": [
+       [
+        [14.7, 0.0], [14.519, 2.3], [13.981, 4.543], [13.098, 6.674], [11.893, 8.64], [10.394, 10.394], [8.64, 11.893], [6.674, 13.098], [4.543, 13.981], [2.3, 14.519],
+        [0.0, 14.7], [-2.3, 14.519], [-4.543, 13.981], [-6.674, 13.098], [-8.64, 11.893], [-10.394, 10.394], [-11.893, 8.64], [-13.098, 6.674], [-13.981, 4.543],
+        [-14.519, 2.3], [-14.7, 0.0], [-14.519, -2.3], [-13.981, -4.543], [-13.098, -6.674], [-11.893, -8.64], [-10.394, -10.394], [-8.64, -11.893], [-6.674, -13.098],
+        [-4.543, -13.981], [-2.3, -14.519], [-0.0, -14.7], [2.3, -14.519], [4.543, -13.981], [6.674, -13.098], [8.64, -11.893], [10.394, -10.394], [11.893, -8.64],
+        [13.098, -6.674], [13.981, -4.543], [14.519, -2.3]
+       ]
+      ],
+      "h": 3.3,
+      "at": [0, 0, 3.6]
+     }
+    ],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.3
+   },
+   "look": {"type": "ring"},
+   "material": "rubber",
+   "colour": "#111112",
+   "finish": "matt black, two rows of blocks",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "two rows of rubber blocks",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "two bands from the side", "pdf_page": 5}
+   ],
+   "build": ["Two toothed bands round the weight."],
+   "used_for": ["tonearm.weight_band"]
+  },
+  {
+   "id": "rest_holder",
+   "name": "Holder of the arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "drw", "src": "G1", "tol": 1},
+    "d": {"v": 31.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "y 119.2 to 150.2"},
+    "h": {"v": 7.8, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 99.7 to 107.5"}
+   },
+   "dims": {"boss_dia": {"v": 9.7, "c": "drw", "src": "G5", "tol": 0.1}, "boss_z0": {"v": 101.0, "c": "drw", "src": "G5", "tol": 0.1}},
+   "profile": {
+    "kind": "solids",
+    "base": "99.7 above the desk; the point is the middle of the rest",
+    "solids": [
+     {"rz": [[0, 1.3], [4.95, 1.3], [4.75, 7.2], [4.2, 7.8], [0, 7.8]]},
+     {"pts": [[-26.2, 0], [-19.0, 0], [-18.4, 1.7], [-4.0, 1.7], [-4.0, 4.9], [-26.2, 4.9]], "d": 10.0, "turn": 90}
+    ],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.4
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "round boss outside the ring",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "G5",
+     "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf",
+     "shows": "arm and boss from the side",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Arm from the base plate out over the height ring, round boss at its end."],
+   "used_for": ["tonearm.rest_holder"]
+  },
+  {
+   "id": "arm_rest",
+   "name": "Arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.2, "c": "drw", "src": "G1", "tol": 0.6},
+    "d": {"v": 6.4, "c": "drw", "src": "G5", "tol": 0.1},
+    "h": {"v": 29.1, "c": "drw", "src": "G5", "tol": 0.1, "how": "from 107.5 to 136.6"}
+   },
+   "dims": {
+    "stem_w": {"v": 6.4, "c": "est", "src": null, "tol": 0.6, "how": "round stem as deep as wide"},
+    "prong_top_z": {"v": 136.6, "c": "drw", "src": "G5", "tol": 0.1},
+    "saddle_z": {"v": 114.5, "c": "drw", "src": "G5", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "107.5 above the desk; the point is the middle of the stem",
+    "solids": [
+     {"cyl": [6.4, 7.0]},
+     {
+      "pts": [
+       [-8.0, 6.0], [-3.2, 5.0], [3.2, 5.0], [8.6, 8.0], [9.0, 28.4], [8.2, 29.1], [6.6, 29.1], [5.6, 28.0], [5.0, 14.0], [4.0, 12.0], [0, 11.2], [-4.0, 12.0], [-5.0, 13.6],
+       [-8.0, 13.6]
+      ],
+      "d": 6.2,
+      "round": 0.4
+     }
+    ],
+    "c": "photo",
+    "src": "L13+G5",
+    "tol": 0.8
+   },
+   "look": {"type": "arm_rest"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "detail": ["A saddle for the tube, a short arm on the left and a tall prong on the right."],
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "saddle and prong, arm lifted off",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G5", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "outline from the side", "pdf_page": 5},
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "plan", "pdf_page": 1},
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "with the arm in it",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    }
+   ],
+   "build": ["Pull the front outline 6.2 mm deep on a round stem."],
+   "used_for": ["tonearm.arm_rest.rest"]
+  },
+  {
+   "id": "arm_clamp",
+   "name": "Arm clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.8, "c": "drw", "src": "G1", "tol": 0.15},
+    "d": {"v": 2.3, "c": "drw", "src": "G1", "tol": 0.15},
+    "h": {"v": 12.0, "c": "est", "src": null, "tol": 2, "how": "half ring over the tube"}
+   },
+   "dims": {"behind": {"v": 145.3, "c": "drw", "src": "G1", "tol": 0.15, "how": "middle of the strap"}},
+   "profile": {
+    "kind": "solids",
+    "base": "middle of the tube in the rest",
+    "solids": [
+     {
+      "pts": [
+       [6.9, 0.0], [6.75, 1.43], [6.3, 2.81], [5.58, 4.06], [4.62, 5.13], [3.45, 5.98], [2.13, 6.56], [0.72, 6.86], [-0.72, 6.86], [-2.13, 6.56], [-3.45, 5.98],
+       [-4.62, 5.13], [-5.58, 4.06], [-6.3, 2.81], [-6.75, 1.43], [-6.9, 0.0], [-6.75, -1.43], [-4.74, -1.01], [-4.85, 0.0], [-4.74, 1.01], [-4.43, 1.97], [-3.92, 2.85],
+       [-3.25, 3.6], [-2.42, 4.2], [-1.5, 4.61], [-0.51, 4.82], [0.51, 4.82], [1.5, 4.61], [2.43, 4.2], [3.25, 3.6], [3.92, 2.85], [4.43, 1.97], [4.74, 1.01], [4.85, 0.0]
+      ],
+      "d": 2.3,
+      "round": 0.3
+     },
+     {"box": [3.4, 2.3, 1.8], "at": [-7.6, 0, -1.2]}
+    ],
+    "c": "photo",
+    "src": "L08+G1",
+    "tol": 1
+   },
+   "look": {"type": "arm_clamp"},
+   "material": "plastic",
+   "colour": "#151516",
+   "finish": "satin black",
+   "motion": {"kind": "swing", "axis": "along the arm", "range_deg": {"v": 120.0, "c": "est", "src": null, "tol": 30, "how": "swings off to the right"}},
+   "references": [
+    {
+     "source": "S14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_14.jpg",
+     "shows": "open, hanging beside the rest",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {
+     "source": "S07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_07.jpg",
+     "shows": "closed over the tube",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G1", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "strap from above", "pdf_page": 1}
+   ],
+   "build": ["Half ring over the tube."],
+   "used_for": ["tonearm.arm_clamp.strap"]
+  },
+  {
+   "id": "power_cable",
+   "name": "Power cable",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.0, "c": "est", "src": null, "tol": 1, "how": "usual cable"},
+    "length": {"v": 1500.0, "c": "est", "src": null, "tol": 400, "how": "the guide does not give it"}
+   },
+   "profile": {"kind": "solids", "solids": [{"path": [[0, 0, 4], [60, -20, 4], [120, 0, 4]], "dia": 7.0}], "c": "est", "src": "L07", "tol": 5},
+   "look": {"type": "cable"},
+   "material": "black cable, moulded plugs",
+   "colour": "#141415",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "coil beside the unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G3", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "supplied part", "pdf_page": 3}
+   ],
+   "build": ["Leave it out unless the stand needs it."],
+   "unknown": ["length"],
+   "used_for": ["power_cable"]
+  },
+  {
+   "id": "rca_cable",
+   "name": "RCA cable",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.0, "c": "est", "src": null, "tol": 1, "how": "usual cable"},
+    "length": {"v": 1000.0, "c": "est", "src": null, "tol": 400, "how": "the guide does not give it"}
+   },
+   "profile": {"kind": "solids", "solids": [{"path": [[0, 0, 2], [60, -20, 2], [120, 0, 2]], "dia": 4.0}], "c": "est", "src": "L07", "tol": 5},
+   "look": {"type": "cable"},
+   "material": "black cable, red and white plugs",
+   "colour": "#141415",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "S06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2016/09/Mixars_STA_06.jpg",
+     "shows": "coil beside the unit",
+     "found_on": "https://www.bonedo.de/artikel/mixars-lta-und-sta-test/"
+    },
+    {"source": "G3", "url": "https://www.mixars.com/wp-content/uploads/2016/09/LTA-STA-User-Guide-EN-FR-D-IT-ES.pdf", "shows": "supplied part", "pdf_page": 3}
+   ],
+   "build": ["Leave it out unless the stand needs it."],
+   "unknown": ["length"],
+   "used_for": ["rca_cable"]
+  }
+ ]
+}

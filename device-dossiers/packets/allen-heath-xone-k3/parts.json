@@ -1,0 +1,1382 @@
+{
+ "schema": "parts/2.0",
+ "id": "allen-heath-xone-k3",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Die-cast case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 134.4, "c": "drw", "src": "DIM", "tol": 0.3, "how": "the published 135 is rounded; 134.3 on the rear photo"},
+    "d": {"v": 357.4, "c": "drw", "src": "DIM", "tol": 0.4, "how": "the published 358 is rounded"},
+    "h": 32.0
+   },
+   "dims": {
+    "pocket_w": {"v": 130.7, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "inner edge of the rim"},
+    "pocket_d": {"v": 353.6, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "inner edge of the rim"},
+    "pocket_corner_r": {"v": 17.7, "c": "photo", "src": "TTOP", "tol": 0.4},
+    "pocket_depth": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "panel 1.5 mm thick, 0.3 of it above the rim"},
+    "rim_w": {"v": 1.9, "c": "photo", "src": "DIM+TTOP", "tol": 0.3, "how": "case outline less the pocket; 2.0 to 2.3 read on the photos"},
+    "lean_mm": {"v": 2.8, "c": "drw", "src": "DIM", "tol": 0.3, "how": "left, right and front wall at 85 degrees over 32 mm"},
+    "bottom_edge_r": {"v": 1.0, "c": "photo", "src": "REAR+LEFT", "tol": 0.4, "how": "round between wall and underside"},
+    "rim_edge_r": {"v": 0.4, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "bright line along the rim"},
+    "recess_top_above_desk": {"v": 19.0, "c": "drw", "src": "DIM", "tol": 0.3, "how": "19.0 to 19.4 on the photo"},
+    "recess_y0": {"v": 28.5, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.3, "how": "at the underside"},
+    "recess_y1": {"v": 328.9, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.3, "how": "at the underside"},
+    "recess_inner_x": {"v": 20.7, "c": "photo", "src": "TBOTTOM", "tol": 0.5, "how": "inner wall of the recess, left; right is its mirror image"},
+    "recess_fillet_r": {"v": 11.0, "c": "photo", "src": "LEFT+TBOTTOM", "tol": 1.5, "how": "round from the inner wall to the ceiling"},
+    "tray_w": {"v": 85.0, "c": "photo", "src": "TBOTTOM", "tol": 0.8, "how": "sunk field of the underside"},
+    "tray_d": {"v": 299.5, "c": "photo", "src": "TBOTTOM", "tol": 0.8},
+    "tray_corner_r": {"v": 17.5, "c": "photo", "src": "TBOTTOM", "tol": 1},
+    "tray_deep": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "shadow of its sloping edge; no picture shows the depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the case, 1.0 mm above the desk",
+    "c": "drw",
+    "src": "DIM+LEFT+REAR+TBOTTOM",
+    "tol": 0.4,
+    "solids": [
+     {
+      "inset": [[3.8, 0], [3.1, 0.3], [2.75, 1.0], [0, 32.0]],
+      "w": 134.4,
+      "d": 360.2,
+      "r": 19.8,
+      "at": [0, -1.4, 0],
+      "within": {"inset": [[0.9, 0], [0.25, 0.3], [0, 1.0], [0, 31.6], [0.12, 31.88], [0.4, 32.0]], "w": 134.4, "d": 357.4, "r": 19.8}
+     },
+     {"box": [130.7, 353.6, 5], "r": 17.7, "at": [0, 0, 30.8], "cut": true},
+     {"box": [125.0, 348.0, 8], "r": 15, "at": [0, 0, 24.0], "cut": true},
+     {
+      "inset": [
+       [0, -2], [0.0, 0.0], [0.035, 0.815], [0.087, 1.963], [0.15, 3.0], [0.247, 3.938], [0.4, 5.0], [0.567, 6.241], [0.772, 7.704], [1.0, 9.0], [1.331, 10.325], [1.8, 11.5],
+       [2.27, 12.43], [2.841, 13.393], [3.5, 14.3], [4.256, 15.139], [5.1, 15.922], [6.0, 16.6], [6.963, 17.161], [7.981, 17.617], [9.0, 17.95], [10.111, 18.124],
+       [11.222, 18.176], [12.0, 18.2]
+      ],
+      "w": 41.4,
+      "d": 300.4,
+      "r": 18.0,
+      "at": [-67.2, -0.3, 0],
+      "cut": true
+     },
+     {
+      "inset": [
+       [0, -2], [0.0, 0.0], [0.035, 0.815], [0.087, 1.963], [0.15, 3.0], [0.247, 3.938], [0.4, 5.0], [0.567, 6.241], [0.772, 7.704], [1.0, 9.0], [1.331, 10.325], [1.8, 11.5],
+       [2.27, 12.43], [2.841, 13.393], [3.5, 14.3], [4.256, 15.139], [5.1, 15.922], [6.0, 16.6], [6.963, 17.161], [7.981, 17.617], [9.0, 17.95], [10.111, 18.124],
+       [11.222, 18.176], [12.0, 18.2]
+      ],
+      "w": 41.4,
+      "d": 300.4,
+      "r": 18.0,
+      "at": [67.2, -0.3, 0],
+      "cut": true
+     },
+     {"inset": [[-1.0, -0.6], [0, 0], [2.4, 1.5]], "w": 85.0, "d": 299.5, "r": 17.5, "at": [0, 0.25, 0], "cut": true},
+     {"box": [17.3, 12.9, 14], "r": 0.3, "at": [9.6, -166.0, 15.75], "axis": [0, -1, 0], "cut": true},
+     {"box": [17.3, 12.9, 14], "r": 0.3, "at": [-10.35, -166.0, 15.75], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.9, 3.9, 14], "r": 1.95, "at": [-34.7, -166.0, 16.2], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [4.8, 14], "at": [-34.67, -166.0, 10.75], "axis": [0, -1, 0], "cut": true},
+     {"box": [124.8, 347.8, 0.2], "r": 14.9, "at": [0, 0, 24.01], "colour": "#08080a"}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "die-cast metal, painted",
+   "colour": "#a9b3b4",
+   "finish": "silver-grey metallic paint with a coarse grain, the same on all walls and on the underside",
+   "detail": [
+    "One shell of cast metal: 134.4 x 357.4 at the rim (the published 135 x 358 is rounded; the piece stands in the middle of that frame); front, left and right wall lean in 5 degrees toward the desk, the rear wall stands upright.",
+    "A flat rim about 2.1 mm wide runs round the steel panel; between them is a dark gap of 0.3 to 0.5 mm.",
+    "Each end wall has a long finger recess, open at the underside: 19 mm high, its ceiling rounds down into an upright inner wall 20.7 mm in from the edge. Left and right are mirror images.",
+    "Underside: sunk field with a sloping edge between the two recesses; four rubber feet stand on the corners outside it.",
+    "The product mark is sunk into the front wall (about 0.3 mm, estimated) in the same colour: leave that zone blank.",
+    "No screw heads are in sight on the walls or on the underside."
+   ],
+   "references": [
+    {
+     "source": "DIM",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39744783050897",
+     "shows": "outline, lean, heights and feet with figures",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39744774067985-Xone-K3-User-Guide"
+    },
+    {"source": "LEFT", "url": "https://www.energyson.fr/219326/xone-k3.jpg", "shows": "left end with the recess", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {"source": "RIGHT", "url": "https://www.energyson.fr/219327/xone-k3.jpg", "shows": "right end", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {"source": "REAR", "url": "https://www.energyson.fr/219325/xone-k3.jpg", "shows": "rear wall with every opening", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {"source": "FRONT", "url": "https://www.energyson.fr/219330/xone-k3.jpg", "shows": "front wall", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TBOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781392.jpg",
+     "shows": "underside straight on",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658250.jpeg",
+     "shows": "underside of a used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    },
+    {
+     "source": "U_END",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658249.jpeg",
+     "shows": "recess of a used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    }
+   ],
+   "build": [
+    "Leaning shell from the solids; the rear wall stays upright.",
+    "Cut the pocket for the steel panel.",
+    "Cut the two finger recesses with their round ceiling.",
+    "Cut the openings of the rear wall.",
+    "Sink the field of the underside.",
+    "Paint: coarse metallic grain, visible at 0.3 mm size."
+   ],
+   "unknown": ["wall thickness and the inside", "depth of the sunk field and of the sunk mark", "where the case is screwed together (most likely under the panel)"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Steel top panel (cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 130.1, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "edge to edge"},
+    "d": {"v": 352.5, "c": "photo", "src": "TTOP", "tol": 0.3, "how": "edge to edge"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet for a steel front panel; 0.3 of it stands above the rim"}
+   },
+   "dims": {
+    "corner_r": {"v": 17.4, "c": "photo", "src": "TTOP", "tol": 0.3},
+    "gap_to_case": {"v": 0.4, "c": "photo", "src": "TTOP", "tol": 0.2},
+    "proud_of_rim": {"v": 0.3, "c": "photo", "src": "REAR+FRONT", "tol": 0.12, "how": "dark edge of the steel panel above the silver rim: .34 at the rear, .12 to .25 at the front"},
+    "edge_r": {"v": 0.3, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "bright line along the edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel",
+   "colour": "#17181b",
+   "finish": "matt black coat with a fine grain, white print",
+   "detail": [
+    "Held by eight black countersunk Torx screws.",
+    "Eight smaller Torx screws at the ends of the four slots hold the faders.",
+    "Inside each slot two soft dark lips (dust seal) meet in the middle; they lie a little below the panel.",
+    "Matt coat with a grain of about 0.3 mm; soft bluish sheen under studio light."
+   ],
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "outline, openings and print at 20 px per mm",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {"source": "TOP", "url": "https://www.energyson.fr/219329/xone-k3.jpg", "shows": "the same on the maker photo", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "REAR",
+     "url": "https://www.energyson.fr/219325/xone-k3.jpg",
+     "shows": "edge of the plate above the rim",
+     "found_on": "https://www.energyson.fr/xone-k3.html"
+    },
+    {
+     "source": "U_TOP",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658246.jpeg",
+     "shows": "used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "grain and print close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": [
+    "Flat plate, 17.4 mm corners, upper edge rounded 0.3 mm.",
+    "Cut one opening for every key, window and fader slot from assembly.json.",
+    "Print from dossier.json in white."
+   ],
+   "unknown": ["true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.3, "c": "photo", "src": "TBOTTOM", "tol": 0.4, "how": "20.2 to 20.5 from below, 19.9 on the rear photo; the drawing has a circle of 20.75"},
+    "h": {"v": 1.0, "c": "drw", "src": "DIM", "tol": 0.3, "how": "foot; 1.3 to 1.4 read on the front and rear photo"}
+   },
+   "dims": {"edge_r": {"v": 0.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "lower edge"}},
+   "profile": {"kind": "revolve", "rz": [[9.8, 0], [10.05, 0.15], [10.15, 0.4], [10.15, 1.0]], "base": "desk", "c": "photo", "src": "TBOTTOM+REAR", "tol": 0.3},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101318",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TBOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781392.jpg",
+     "shows": "four black discs",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658250.jpeg",
+     "shows": "used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    },
+    {"source": "REAR", "url": "https://www.energyson.fr/219325/xone-k3.jpg", "shows": "both rear feet from the side", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "DIM",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39744783050897",
+     "shows": "places",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39744774067985-Xone-K3-User-Guide"
+    }
+   ],
+   "build": ["Flat disc with a soft lower edge."],
+   "unknown": ["how it is fixed (glued, most likely)"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Countersunk panel screw",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 5.24, "c": "photo", "src": "TTOP", "tol": 0.1, "how": "head"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.15, "how": "about flush with the panel"}
+   },
+   "dims": {
+    "countersink_dia": {"v": 6.6, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "dark ring round the head"},
+    "recess": "six-lobe (Torx)",
+    "recess_dia": {"v": 2.6, "c": "photo", "src": "TTOP", "tol": 0.3, "how": "star across its tips"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "TTOP+TFRONT",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.6, 0.04], "at": [0, 0, 0], "colour": "#060607"},
+     {"rz": [[1.5, -1.4], [2.62, -0.3], [2.62, 0.05], [2.4, 0.1]]},
+     {"box": [2.6, 0.78, 2.1], "at": [0, 0, -1.0], "turn": 0, "cut": true},
+     {"box": [2.6, 0.78, 2.1], "at": [0, 0, -1.0], "turn": 60, "cut": true},
+     {"box": [2.6, 0.78, 2.1], "at": [0, 0, -1.0], "turn": 120, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1a1a1c",
+   "finish": "black oxide, satin",
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "eight heads",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "two heads close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_CAPS",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658248.jpeg",
+     "shows": "head on a used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    }
+   ],
+   "build": ["Countersunk head level with the panel in a dark ring, six-lobe recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["panel_screw_1", "panel_screw_2", "panel_screw_3", "panel_screw_4", "panel_screw_5", "panel_screw_6", "panel_screw_7", "panel_screw_8"]
+  },
+  {
+   "id": "fader_screw",
+   "name": "Fader screw",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 3.8, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "head"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.3, "how": "about level with the panel"}
+   },
+   "dims": {"hole_dia": {"v": 4.35, "c": "photo", "src": "TTOP", "tol": 0.15}, "recess": "six-lobe (Torx)"},
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "TTOP",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [4.35, 0.03], "at": [0, 0, 0], "colour": "#060607"},
+     {"cyl": [3.8, 1.0], "at": [0, 0, -0.93], "bevel": 0.12},
+     {"box": [1.9, 0.57, 1.7], "at": [0, 0, -0.63], "turn": 0, "cut": true},
+     {"box": [1.9, 0.57, 1.7], "at": [0, 0, -0.63], "turn": 60, "cut": true},
+     {"box": [1.9, 0.57, 1.7], "at": [0, 0, -0.63], "turn": 120, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1a1a1c",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "eight heads at the slot ends",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TLOW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781398.jpg",
+     "shows": "heads at a low angle",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": ["Small dark head at both ends of every slot."],
+   "unknown": ["thread (M3 is usual for slide faders)"],
+   "used_for": [
+    "fader_screw_1_rear",
+    "fader_screw_1_front",
+    "fader_screw_2_rear",
+    "fader_screw_2_front",
+    "fader_screw_3_rear",
+    "fader_screw_3_front",
+    "fader_screw_4_rear",
+    "fader_screw_4_front"
+   ]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Push encoder knob, flat top",
+   "kind": "encoder",
+   "count": 6,
+   "size": {
+    "dia": {"v": 12.04, "c": "photo", "src": "REAR", "tol": 0.1, "how": "cap at its foot"},
+    "skirt_dia": {"v": 16.07, "c": "photo", "src": "REAR+FRONT", "tol": 0.1, "how": "lower edge"},
+    "h": {"v": 16.2, "c": "photo", "src": "DIM+REAR", "tol": 0.15, "how": "49.50 less the panel face; 49.54 solved on the rear photo"}
+   },
+   "dims": {
+    "underside_above_panel": {"v": 2.05, "c": "photo", "src": "REAR", "tol": 0.15, "how": "lower edge of the skirt"},
+    "cap_top_dia": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "below the round edge"},
+    "flat_top_dia": {"v": 8.6, "c": "photo", "src": "TBACK", "tol": 0.4, "how": "where the edge begins to round"},
+    "skirt_top_above_panel": {"v": 6.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "corner between cap and skirt"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "REAR+TBACK", "tol": 0.25, "how": "six grooves"},
+    "groove_len": {"v": 6.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "round lower end"},
+    "groove_deep": {"v": 0.4, "c": "photo", "src": "TBACK", "tol": 0.2, "how": "shadow in the groove"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline [radius, height above the panel] and six grooves",
+    "rz": [
+     [7.2, 2.05], [8.0, 2.05], [7.98, 2.7], [7.93, 3.5], [7.88, 4.2], [7.8, 4.6], [7.63, 5.0], [7.29, 5.4], [6.88, 5.8], [6.56, 6.2], [6.25, 6.45], [5.99, 6.8], [5.87, 9.2],
+     [5.77, 11.2], [5.69, 13.2], [5.64, 14.4], [5.6, 15.03], [5.55, 15.24], [5.47, 15.44], [5.35, 15.64], [5.15, 15.85], [4.75, 16.06], [4.3, 16.2], [3.4, 16.05], [0, 16.0]
+    ],
+    "base": "panel face; the knob starts 2.05 above it",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "solids": [
+     {
+      "rz": [
+       [7.2, 2.05], [8.0, 2.05], [7.98, 2.7], [7.93, 3.5], [7.88, 4.2], [7.8, 4.6], [7.63, 5.0], [7.29, 5.4], [6.88, 5.8], [6.56, 6.2], [6.25, 6.45], [5.99, 6.8],
+       [5.87, 9.2], [5.77, 11.2], [5.69, 13.2], [5.64, 14.4], [5.6, 15.03], [5.55, 15.24], [5.47, 15.44], [5.35, 15.64], [5.15, 15.85], [4.75, 16.06], [4.3, 16.2],
+       [3.4, 16.05], [0, 16.0]
+      ]
+     },
+     {"cyl": [1.0, 7.9], "at": [2.92, -5.07, 9.3], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 7.9], "at": [5.85, -0.0, 9.3], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 7.9], "at": [2.92, 5.07, 9.3], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 7.9], "at": [-2.93, 5.07, 9.3], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 7.9], "at": [-5.85, 0.0, 9.3], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 7.9], "at": [-2.93, -5.07, 9.3], "bevel": 0.3, "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#1c1e22", "body_color": "#1c1e22", "ribs": 6},
+   "material": "black plastic with a soft satin skin",
+   "colour": "#1c1e22",
+   "finish": "satin; the grooves and the lower edge catch the light",
+   "detail": [
+    "Flat top with a shallow dish, no line: that is how it differs from the pot knob.",
+    "The bright nut can be seen below the skirt from low angles.",
+    "same piece as on the Xone:K2 (packet allen-heath-xone-k2); all sizes were checked on the K3 rear photo."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push switch of an encoder"}},
+   "mount": "pushed onto the shaft of the encoder",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.energyson.fr/219325/xone-k3.jpg",
+     "shows": "four knobs from behind, side outline",
+     "found_on": "https://www.energyson.fr/xone-k3.html"
+    },
+    {"source": "FRONT", "url": "https://www.energyson.fr/219330/xone-k3.jpg", "shows": "two knobs from the front", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TBACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781422.jpg",
+     "shows": "four knobs close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "two lower knobs close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_CAPS",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658248.jpeg",
+     "shows": "used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut six grooves, 60 degrees apart.", "Dish the top 0.2 mm."],
+   "unknown": ["maker part number", "depth of the dish"],
+   "used_for": ["encoder_1", "encoder_2", "encoder_3", "encoder_4", "encoder_5", "encoder_6"]
+  },
+  {
+   "id": "encoder_nut",
+   "name": "Hex nut of the encoder with its dark bush",
+   "kind": "other",
+   "count": 6,
+   "size": {
+    "w": {"v": 11.0, "c": "photo", "src": "REAR+FRONT", "tol": 0.2, "how": "across the flats"},
+    "d": {"v": 11.0, "c": "photo", "src": "REAR+FRONT", "tol": 0.2, "how": "across the flats"},
+    "h": {"v": 1.4, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "top of the nut above the panel"}
+   },
+   "dims": {
+    "bush_dia": {"v": 8.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark neck between nut and knob"},
+    "across_corners": {"v": 12.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "11.0 / cos 30"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "REAR+FRONT",
+    "tol": 0.2,
+    "solids": [
+     {"xy": [[6.35, 0.0], [3.18, 5.5], [-3.18, 5.5], [-6.35, 0.0], [-3.18, -5.5], [3.18, -5.5]], "h": 1.4, "metal": true, "colour": "#c9ccca"},
+     {"cyl": [8.2, 1.0], "at": [0, 0, 1.35], "colour": "#141416"}
+    ]
+   },
+   "look": {"type": "nut"},
+   "material": "steel, bright zinc",
+   "colour": "#c9ccca",
+   "finish": "bright, slightly rounded upper edges",
+   "detail": ["Seen from low angles below the encoder skirts; the skirt covers it from above."],
+   "references": [
+    {"source": "REAR", "url": "https://www.energyson.fr/219325/xone-k3.jpg", "shows": "four nuts from behind", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {"source": "FRONT", "url": "https://www.energyson.fr/219330/xone-k3.jpg", "shows": "two nuts from the front", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {"source": "RIGHT", "url": "https://www.energyson.fr/219327/xone-k3.jpg", "shows": "nut below an encoder", "found_on": "https://www.energyson.fr/xone-k3.html"}
+   ],
+   "build": ["Hexagon 11 mm across flats, 1.4 high, corners chamfered.", "Dark neck 8.2 mm on it."],
+   "unknown": ["thread (M7 or M9 bush is usual)"],
+   "used_for": ["encoder_nut_1", "encoder_nut_2", "encoder_nut_3", "encoder_nut_4", "encoder_nut_5", "encoder_nut_6"]
+  },
+  {
+   "id": "pot_knob",
+   "name": "Rotary knob with white line, domed top",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 12.04, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "cap at its foot"},
+    "skirt_dia": {"v": 16.1, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "lower edge"},
+    "h": {"v": 15.1, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.3, "how": "top of the dome above the panel; 15.35 on the left end"}
+   },
+   "dims": {
+    "underside_above_panel": {"v": 1.1, "c": "photo", "src": "LEFT", "tol": 0.25, "how": "lower edge of the skirt"},
+    "skirt_top_above_panel": {"v": 5.4, "c": "photo", "src": "LEFT", "tol": 0.25, "how": "corner between cap and skirt"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "TBACK+TTOP", "tol": 0.15, "how": "white line"},
+    "line_r0": {"v": 0.4, "c": "photo", "src": "TTOP", "tol": 0.3, "how": "round end near the middle of the dome"},
+    "line_low_end": {"v": 5.9, "c": "photo", "src": "TBACK+LEFT", "tol": 0.4, "how": "round end at the foot of the cap, above the panel"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "TBACK", "tol": 0.25, "how": "six grooves"},
+    "groove_len": {"v": 6.4, "c": "photo", "src": "LEFT", "tol": 0.5, "how": "both ends round"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline [radius, height above the panel], six grooves and the white line",
+    "rz": [
+     [7.2, 1.1], [8.0, 1.1], [7.95, 2.5], [7.8, 3.2], [7.57, 3.8], [6.95, 4.45], [6.2, 5.1], [6.02, 5.6], [5.75, 12.8], [5.72, 13.1], [5.65, 13.4], [5.55, 13.65],
+     [5.45, 13.9], [5.3, 14.15], [5.1, 14.4], [4.3, 14.7], [2.6, 14.95], [0, 15.1]
+    ],
+    "base": "panel face; the knob starts 1.1 above it",
+    "c": "photo",
+    "src": "LEFT+TBACK",
+    "tol": 0.25,
+    "solids": [
+     {
+      "rz": [
+       [7.2, 1.1], [8.0, 1.1], [7.95, 2.5], [7.8, 3.2], [7.57, 3.8], [6.95, 4.45], [6.2, 5.1], [6.02, 5.6], [5.75, 12.8], [5.72, 13.1], [5.65, 13.4], [5.55, 13.65],
+       [5.45, 13.9], [5.3, 14.15], [5.1, 14.4], [4.3, 14.7], [2.6, 14.95], [0, 15.1]
+      ]
+     },
+     {"cyl": [1.0, 6.4], "at": [2.97, -5.15, 7.9], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 6.4], "at": [5.95, -0.0, 7.9], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 6.4], "at": [2.97, 5.15, 7.9], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 6.4], "at": [-2.98, 5.15, 7.9], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 6.4], "at": [-5.95, 0.0, 7.9], "bevel": 0.3, "cut": true},
+     {"cyl": [1.0, 6.4], "at": [-2.98, -5.15, 7.9], "bevel": 0.3, "cut": true},
+     {
+      "box": [1.0, 6.4, 12.0],
+      "r": 0.45,
+      "at": [0, -3.5, 5.9],
+      "within": {
+       "rz": [
+        [7.24, 1.13], [8.04, 1.13], [7.99, 2.53], [7.84, 3.23], [7.61, 3.83], [6.99, 4.48], [6.24, 5.13], [6.06, 5.63], [5.79, 12.83], [5.76, 13.13], [5.69, 13.43],
+        [5.59, 13.68], [5.49, 13.93], [5.34, 14.18], [5.14, 14.43], [4.34, 14.73], [2.64, 14.98], [0.04, 15.13]
+       ]
+      },
+      "colour": "#f2f2f0"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1c1e22", "body_color": "#1c1e22", "ribs": 6},
+   "material": "black plastic with a soft satin skin",
+   "colour": "#1c1e22",
+   "finish": "satin; the grooves and the lower edge catch the light",
+   "detail": [
+    "Low dome instead of the flat top of the encoder knob.",
+    "White line 1.0 mm wide: from the middle of the dome over the edge and down the cap; it ends with a round end at the foot of the cap, not on the skirt.",
+    "Six short grooves; the line lies in the middle between two of them.",
+    "End stops: 225 and 135 degrees (270 degrees of travel).",
+    "Body same piece as on the Xone:K2 (packet allen-heath-xone-k2); there the line runs on over the shoulder of the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "pub", "src": "SPEC"}},
+   "mount": "pushed onto the shaft of the pot",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.energyson.fr/219326/xone-k3.jpg",
+     "shows": "twelve knobs from the end, outline",
+     "found_on": "https://www.energyson.fr/xone-k3.html"
+    },
+    {"source": "RIGHT", "url": "https://www.energyson.fr/219327/xone-k3.jpg", "shows": "the same from the other end", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TBACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781422.jpg",
+     "shows": "knobs and lines close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "twelve knobs from above",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {"source": "ANGLE", "url": "https://www.energyson.fr/219328/xone-k3.jpg", "shows": "lines upright", "found_on": "https://www.energyson.fr/xone-k3.html"}
+   ],
+   "build": ["Turn the outline.", "Cut six grooves at 30, 90, 150 ... degrees from the line.", "Lay the white line on the surface."],
+   "unknown": ["maker part number"],
+   "used_for": ["pot_1_1", "pot_2_1", "pot_3_1", "pot_1_2", "pot_2_2", "pot_3_2", "pot_1_3", "pot_2_3", "pot_3_3", "pot_1_4", "pot_2_4", "pot_3_4"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Black nut of the pot",
+   "kind": "other",
+   "count": 12,
+   "size": {
+    "dia": {"v": 11.5, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.8, "how": "dark ring below the skirt"},
+    "h": {"v": 1.0, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "fills the gap below the skirt"}
+   },
+   "look": {"type": "nut"},
+   "material": "steel or plastic, black",
+   "colour": "#121214",
+   "finish": "satin black",
+   "detail": [
+    "Hardly seen: the skirt of the pot knob covers it, only a dark line shows from the side.",
+    "The maker calls it \"nutted pots\": every pot is held to the steel panel by its nut."
+   ],
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.energyson.fr/219326/xone-k3.jpg",
+     "shows": "dark gap below the pot skirts",
+     "found_on": "https://www.energyson.fr/xone-k3.html"
+    },
+    {"source": "RIGHT", "url": "https://www.energyson.fr/219327/xone-k3.jpg", "shows": "the same from the other end", "found_on": "https://www.energyson.fr/xone-k3.html"}
+   ],
+   "build": ["Black ring below the knob."],
+   "unknown": ["shape: a hexagon is likely, only its shadow can be seen"],
+   "used_for": [
+    "pot_nut_1_1",
+    "pot_nut_2_1",
+    "pot_nut_3_1",
+    "pot_nut_1_2",
+    "pot_nut_2_2",
+    "pot_nut_3_2",
+    "pot_nut_1_3",
+    "pot_nut_2_3",
+    "pot_nut_3_3",
+    "pot_nut_1_4",
+    "pot_nut_2_4",
+    "pot_nut_3_4"
+   ]
+  },
+  {
+   "id": "key_rgb",
+   "name": "RGB key with a bar",
+   "kind": "button",
+   "count": 28,
+   "size": {
+    "w": {"v": 16.1, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "foot of the glowing body; its black rim is in dims"},
+    "d": {"v": 9.14, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "foot of the glowing body"},
+    "h": {
+     "v": 1.75,
+     "c": "photo",
+     "src": "A372+A373+A383+TOFF",
+     "tol": 0.2,
+     "how": "upper edge of the black print above the panel: 1.5 to 1.9 on 28 keys, each from four solved photos"
+    },
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TTOP", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 18.5, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_d": {"v": 11.75, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "TTOP", "tol": 0.2},
+    "rim_above_panel": {"v": 0.3, "c": "photo", "src": "FRONT+TFRONT", "tol": 0.2, "how": "flat black rim"},
+    "rim_w": {"v": 17.65, "c": "photo", "src": "TTOP", "tol": 0.25, "how": "black plastic rim round the glowing body"},
+    "rim_d": {"v": 10.9, "c": "photo", "src": "TTOP", "tol": 0.25},
+    "rim_corner_r": {"v": 1.7, "c": "photo", "src": "TTOP", "tol": 0.3},
+    "top_print_w": {"v": 14.5, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "black print"},
+    "top_print_d": {"v": 7.3, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "black print"},
+    "bar_w": {"v": 9.6, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "clear bar with round ends"},
+    "bar_d": {"v": 1.4, "c": "photo", "src": "TTOP", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "TTOP+A372+A383",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -1.4], [0, 0.15], [0.15, 0.3]], "w": 17.65, "d": 10.9, "r": 1.7, "colour": "#121417"},
+     {
+      "inset": [[0, 0.2], [0.02, 0.55], [0.1, 1.0], [0.25, 1.33], [0.45, 1.55], [0.7, 1.7], [0.8, 1.75]],
+      "w": 16.1,
+      "d": 9.14,
+      "r": 0.95,
+      "colour": "#3ad6ff",
+      "glow": 1.0
+     },
+     {"box": [14.5, 7.3, 0.03], "r": 0.4, "at": [0, 0, 1.745], "colour": "#0a0a0c"},
+     {"box": [9.6, 1.4, 0.03], "r": 0.68, "at": [0, 0, 1.765], "colour": "#3ad6ff", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#3ad6ff", "cap_color": "#0a0a0c"},
+   "material": "milky translucent plastic with a black printed top",
+   "colour": "#8d959c",
+   "finish": "satin body, matt black print",
+   "detail": ["The same piece 28 times: 12 under the pots, 16 in the grid.", "Switched off the body is grey-blue and the bar a dull grey."],
+   "light": {"colour": "#3ad6ff (one of 16 colours, RGB)", "where": "the milky body glows round the black top, and the bar"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch (guide: \"tactile\")"}},
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "opening, rim, glowing body and print",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "sixteen keys close up, lit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TBACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781422.jpg",
+     "shows": "keys between the pots, lit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_CAPS",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658248.jpeg",
+     "shows": "switched off: grey-blue body",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    },
+    {
+     "source": "A372",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781372.jpg",
+     "shows": "height, with three more solved photos",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": [
+    "Black rim 0.3 mm above the panel in a dark gap of about 0.4 mm.",
+    "Milky body on it: sides nearly upright, upper edge rounded about 0.8 mm, as seen from the front.",
+    "Black print on the top; the clear bar is left open in it.",
+    "Even glow of the sides, a little brighter at the foot."
+   ],
+   "unknown": ["how far it sinks when pressed"],
+   "used_for": [
+    "key_1_1",
+    "key_2_1",
+    "key_3_1",
+    "grid_1_1",
+    "grid_2_1",
+    "grid_3_1",
+    "grid_4_1",
+    "key_1_2",
+    "key_2_2",
+    "key_3_2",
+    "grid_1_2",
+    "grid_2_2",
+    "grid_3_2",
+    "grid_4_2",
+    "key_1_3",
+    "key_2_3",
+    "key_3_3",
+    "grid_1_3",
+    "grid_2_3",
+    "grid_3_3",
+    "grid_4_3",
+    "key_1_4",
+    "key_2_4",
+    "key_3_4",
+    "grid_1_4",
+    "grid_2_4",
+    "grid_3_4",
+    "grid_4_4"
+   ]
+  },
+  {
+   "id": "key_layer",
+   "name": "LAYER key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.3, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "foot of the glowing body; its black rim is in dims"},
+    "d": {"v": 16.96, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "foot of the glowing body"},
+    "h": {"v": 1.7, "c": "photo", "src": "A372+A373+A383+TOFF", "tol": 0.2, "how": "LAYER 1.55, SHIFT 1.78, from four solved photos"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TTOP", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 18.8, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_d": {"v": 19.05, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "TTOP", "tol": 0.2},
+    "rim_above_panel": {"v": 0.3, "c": "photo", "src": "FRONT+TFRONT", "tol": 0.2, "how": "flat black rim"},
+    "rim_w": {"v": 17.95, "c": "photo", "src": "TTOP", "tol": 0.25, "how": "black plastic rim round the glowing body"},
+    "rim_d": {"v": 18.2, "c": "photo", "src": "TTOP", "tol": 0.25},
+    "rim_corner_r": {"v": 1.7, "c": "photo", "src": "TTOP", "tol": 0.3},
+    "top_print_w": {"v": 14.55, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "black print"},
+    "top_print_d": {"v": 14.3, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "black print"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "TTOP+A372+A383",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -1.4], [0, 0.15], [0.15, 0.3]], "w": 17.95, "d": 18.2, "r": 1.7, "colour": "#121417"},
+     {
+      "inset": [[0, 0.2], [0.02, 0.55], [0.1, 1.0], [0.25, 1.28], [0.45, 1.5], [0.78, 1.65], [0.88, 1.7]],
+      "w": 16.3,
+      "d": 16.96,
+      "r": 0.95,
+      "colour": "#ff3b4e",
+      "glow": 1.0
+     },
+     {"box": [14.55, 14.3, 0.03], "r": 0.4, "at": [0, 0, 1.695], "colour": "#0a0a0c"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff3b4e", "cap_color": "#0a0a0c"},
+   "material": "milky translucent plastic with a black printed top",
+   "colour": "#8d959c",
+   "finish": "satin body, matt black print",
+   "detail": ["The word LAYER is left clear in the black print and glows with the key."],
+   "light": {"colour": "#ff3b4e (one of 16 colours, RGB)", "where": "the milky body glows round the black top, and the word"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch (guide: \"tactile\")"}},
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "opening, rim, glowing body and print",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "sixteen keys close up, lit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_CAPS",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658248.jpeg",
+     "shows": "SHIFT switched off",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    },
+    {
+     "source": "A372",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781372.jpg",
+     "shows": "height, with three more solved photos",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": [
+    "Black rim 0.3 mm above the panel in a dark gap of about 0.4 mm.",
+    "Milky body on it: sides nearly upright, upper edge rounded about 0.8 mm, as seen from the front.",
+    "Black print on the top; the clear word is left open in it.",
+    "Even glow of the sides, a little brighter at the foot."
+   ],
+   "unknown": ["how far it sinks when pressed"],
+   "used_for": ["layer"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.3, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "foot of the glowing body; its black rim is in dims"},
+    "d": {"v": 16.96, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "foot of the glowing body"},
+    "h": {"v": 1.7, "c": "photo", "src": "A372+A373+A383+TOFF", "tol": 0.2, "how": "LAYER 1.55, SHIFT 1.78, from four solved photos"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TTOP", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 18.8, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_d": {"v": 19.05, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "TTOP", "tol": 0.2},
+    "rim_above_panel": {"v": 0.3, "c": "photo", "src": "FRONT+TFRONT", "tol": 0.2, "how": "flat black rim"},
+    "rim_w": {"v": 17.95, "c": "photo", "src": "TTOP", "tol": 0.25, "how": "black plastic rim round the glowing body"},
+    "rim_d": {"v": 18.2, "c": "photo", "src": "TTOP", "tol": 0.25},
+    "rim_corner_r": {"v": 1.7, "c": "photo", "src": "TTOP", "tol": 0.3},
+    "top_print_w": {"v": 14.55, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "black print"},
+    "top_print_d": {"v": 14.3, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "black print"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "TTOP+A372+A383",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -1.4], [0, 0.15], [0.15, 0.3]], "w": 17.95, "d": 18.2, "r": 1.7, "colour": "#121417"},
+     {
+      "inset": [[0, 0.2], [0.02, 0.55], [0.1, 1.0], [0.25, 1.28], [0.45, 1.5], [0.78, 1.65], [0.88, 1.7]],
+      "w": 16.3,
+      "d": 16.96,
+      "r": 0.95,
+      "colour": "#2fe08a",
+      "glow": 1.0
+     },
+     {"box": [14.55, 14.3, 0.03], "r": 0.4, "at": [0, 0, 1.695], "colour": "#0a0a0c"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2fe08a", "cap_color": "#0a0a0c"},
+   "material": "milky translucent plastic with a black printed top",
+   "colour": "#8d959c",
+   "finish": "satin body, matt black print",
+   "detail": ["Same build as the LAYER key; the word SHIFT is left clear in the black print."],
+   "light": {"colour": "#2fe08a (one of 16 colours, RGB)", "where": "the milky body glows round the black top, and the word"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch (guide: \"tactile\")"}},
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "opening, rim, glowing body and print",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "sixteen keys close up, lit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_CAPS",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658248.jpeg",
+     "shows": "switched off: grey letters",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    },
+    {
+     "source": "A372",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781372.jpg",
+     "shows": "height, with three more solved photos",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": [
+    "Black rim 0.3 mm above the panel in a dark gap of about 0.4 mm.",
+    "Milky body on it: sides nearly upright, upper edge rounded about 0.8 mm, as seen from the front.",
+    "Black print on the top; the clear word is left open in it.",
+    "Even glow of the sides, a little brighter at the foot."
+   ],
+   "unknown": ["how far it sinks when pressed"],
+   "used_for": ["shift"]
+  },
+  {
+   "id": "encoder_window",
+   "name": "RGB window under an encoder",
+   "kind": "light",
+   "count": 4,
+   "size": {
+    "w": {"v": 10.55, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "milky field; its black rim is in dims"},
+    "d": {"v": 4.6, "c": "photo", "src": "TTOP", "tol": 0.15, "how": "milky field"},
+    "h": {"v": 0.5, "c": "photo", "src": "TBACK+REAR", "tol": 0.3, "how": "field a little above the panel"},
+    "corner_r": {"v": 1.4, "c": "photo", "src": "TTOP", "tol": 0.2}
+   },
+   "dims": {
+    "opening_w": {"v": 12.6, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_d": {"v": 7.25, "c": "photo", "src": "TTOP", "tol": 0.15},
+    "opening_corner_r": {"v": 2.2, "c": "photo", "src": "TTOP", "tol": 0.2},
+    "rim_w": {"v": 11.9, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "black rim"},
+    "rim_d": {"v": 6.4, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "black rim"},
+    "rim_corner_r": {"v": 1.9, "c": "photo", "src": "TTOP", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "TTOP",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, -1.3], [0, 0.1], [0.12, 0.2]], "w": 11.9, "d": 6.4, "r": 1.9, "colour": "#121417"},
+     {"inset": [[0, 0.1], [0, 0.35], [0.15, 0.5]], "w": 10.55, "d": 4.6, "r": 1.4, "colour": "#f4f2ff", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "led", "style": "window", "light": "#f4f2ff", "cap_color": "#d9dde0"},
+   "material": "milky translucent plastic in a black rim",
+   "colour": "#d9dde0",
+   "finish": "satin",
+   "detail": ["Can not be pressed: it shows the state of the encoder above it."],
+   "light": {"colour": "#f4f2ff (one of 16 colours, RGB)", "where": "the whole field"},
+   "references": [
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "four windows",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TBACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781422.jpg",
+     "shows": "windows close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {"source": "ANGLE", "url": "https://www.energyson.fr/219328/xone-k3.jpg", "shows": "windows lit yellow", "found_on": "https://www.energyson.fr/xone-k3.html"}
+   ],
+   "build": ["Black rim, milky field with 1.4 mm corners."],
+   "unknown": ["exact height"],
+   "used_for": ["window_1", "window_2", "window_3", "window_4"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 12.1, "c": "photo", "src": "TTOP+FRONT", "tol": 0.3, "how": "foot of both ends; 11.1 in the waist"},
+     "d": {"v": 26.0, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "widest, 2.9 above the panel"},
+     "h": {"v": 11.25, "c": "photo", "src": "LEFT", "tol": 0.25, "how": "top of the two humps above the panel"},
+     "color": "#1c1e22",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f0"
+    }
+   },
+   "dims": {
+    "underside_above_panel": {"v": 0.9, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "lower edge of the ends"},
+    "valley_above_panel": {"v": 8.2, "c": "photo", "src": "LEFT", "tol": 0.25, "how": "finger dip in the middle"},
+    "end_w_top": {"v": 11.1, "c": "photo", "src": "FRONT+TTOP", "tol": 0.25, "how": "upper edge of both ends"},
+    "waist_w_top": {"v": 10.1, "c": "photo", "src": "TTOP", "tol": 0.3, "how": "middle, upper edge"},
+    "waist_w_foot": {"v": 11.1, "c": "photo", "src": "TTOP", "tol": 0.25, "how": "middle, at the foot of the white line"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "LEFT+TTOP", "tol": 0.1, "how": "white line across the dip and down both sides"},
+    "dish_w": {"v": 9.0, "c": "photo", "src": "TTOP", "tol": 0.2, "how": "sunk oval field"},
+    "dish_d": {"v": 19.1, "c": "photo", "src": "TTOP", "tol": 0.3, "how": "sunk oval field"},
+    "dish_corner_r": {"v": 4.0, "c": "photo", "src": "TTOP", "tol": 0.5},
+    "dish_deep": {"v": 0.45, "c": "est", "src": null, "tol": 0.25, "how": "height of the bright edge round the field"},
+    "end_lean_deg": {"v": 15.0, "c": "photo", "src": "LEFT", "tol": 2, "how": "both ends lean"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "side outline [along the travel, height above the panel] pulled across the width, sides drawn in by 0.5 to 0.7 mm each in the middle, sunk oval field, white line",
+    "side_outline": [
+     [-11.0, 0.9], [-12.85, 2.5], [-13.0, 2.9], [-12.0, 7.0], [-10.9, 10.8], [-10.4, 11.1], [-9.88, 11.2], [-9.2, 11.25], [-8.62, 11.14], [-8.0, 10.9], [-7.52, 10.64],
+     [-7.01, 10.32], [-6.5, 10.0], [-5.98, 9.68], [-5.46, 9.36], [-5.0, 9.1], [-4.53, 8.93], [-4.0, 8.8], [-3.55, 8.68], [-3.02, 8.54], [-2.47, 8.4], [-2.0, 8.3],
+     [-1.49, 8.23], [-1.06, 8.21], [-0.7, 8.2], [-0.0, 8.2], [0.7, 8.2], [1.06, 8.21], [1.49, 8.23], [2.0, 8.3], [2.47, 8.4], [3.02, 8.54], [3.55, 8.68], [4.0, 8.8],
+     [4.53, 8.93], [5.0, 9.1], [5.46, 9.36], [5.98, 9.68], [6.5, 10.0], [7.01, 10.32], [7.52, 10.64], [8.0, 10.9], [8.62, 11.14], [9.2, 11.25], [9.88, 11.2], [10.4, 11.1],
+     [10.9, 10.8], [12.0, 7.0], [13.0, 2.9], [12.85, 2.5], [11.0, 0.9]
+    ],
+    "base": "panel face; the cap starts 0.9 above it",
+    "c": "photo",
+    "src": "LEFT+TTOP+FRONT",
+    "tol": 0.25,
+    "solids": [
+     {
+      "pts": [
+       [-11.0, 0.9], [-12.85, 2.5], [-13.0, 2.9], [-12.0, 7.0], [-10.9, 10.8], [-10.4, 11.1], [-9.88, 11.2], [-9.2, 11.25], [-8.62, 11.14], [-8.0, 10.9], [-7.52, 10.64],
+       [-7.01, 10.32], [-6.5, 10.0], [-5.98, 9.68], [-5.46, 9.36], [-5.0, 9.1], [-4.53, 8.93], [-4.0, 8.8], [-3.55, 8.68], [-3.02, 8.54], [-2.47, 8.4], [-2.0, 8.3],
+       [-1.49, 8.23], [-1.06, 8.21], [-0.7, 8.2], [-0.0, 8.2], [0.7, 8.2], [1.06, 8.21], [1.49, 8.23], [2.0, 8.3], [2.47, 8.4], [3.02, 8.54], [3.55, 8.68], [4.0, 8.8],
+       [4.53, 8.93], [5.0, 9.1], [5.46, 9.36], [5.98, 9.68], [6.5, 10.0], [7.01, 10.32], [7.52, 10.64], [8.0, 10.9], [8.62, 11.14], [9.2, 11.25], [9.88, 11.2], [10.4, 11.1],
+       [10.9, 10.8], [12.0, 7.0], [13.0, 2.9], [12.85, 2.5], [11.0, 0.9]
+      ],
+      "d": 12.1,
+      "turn": 90,
+      "within": {
+       "pts": [
+        [-6.12, -1], [-5.56, 10.0], [-5.45, 10.5], [-5.2, 10.75], [-4.5, 11.0], [-3.5, 11.2], [-2.2, 11.3], [2.2, 11.3], [3.5, 11.2], [4.5, 11.0], [5.2, 10.75], [5.45, 10.5],
+        [5.56, 10.0], [6.12, -1]
+       ],
+       "d": 40
+      }
+     },
+     {"box": [9.0, 19.1, 20], "r": 4.0, "at": [0, 0, 0.9], "cut": true},
+     {
+      "pts": [
+       [-9.45, 0.9], [-9.45, 10.8], [-8.62, 10.69], [-8.0, 10.45], [-7.52, 10.19], [-7.01, 9.87], [-6.5, 9.55], [-5.98, 9.23], [-5.46, 8.91], [-5.0, 8.65], [-4.53, 8.48],
+       [-4.0, 8.35], [-3.55, 8.23], [-3.02, 8.09], [-2.47, 7.95], [-2.0, 7.85], [-1.49, 7.78], [-1.06, 7.76], [-0.7, 7.75], [-0.0, 7.75], [0.7, 7.75], [1.06, 7.76],
+       [1.49, 7.78], [2.0, 7.85], [2.47, 7.95], [3.02, 8.09], [3.55, 8.23], [4.0, 8.35], [4.53, 8.48], [5.0, 8.65], [5.46, 8.91], [5.98, 9.23], [6.5, 9.55], [7.01, 9.87],
+       [7.52, 10.19], [8.0, 10.45], [8.62, 10.69], [9.45, 10.8], [9.45, 0.9]
+      ],
+      "d": 20,
+      "turn": 90,
+      "within": {"box": [9.0, 19.1, 20], "r": 4.0, "at": [0, 0, 0.9]}
+     },
+     {
+      "xy": [
+       [-0.93, -15], [-0.7, -13], [-0.5, -11], [-0.34, -9], [-0.2, -7], [-0.1, -5], [-0.04, -3], [-0.0, -1], [-0.0, 1], [-0.04, 3], [-0.1, 5], [-0.2, 7], [-0.34, 9],
+       [-0.5, 11], [-0.7, 13], [-0.93, 15], [-9, 15], [-9, -15]
+      ],
+      "h": 24,
+      "at": [-5.35, 0, -6],
+      "cut": true
+     },
+     {
+      "xy": [
+       [0.93, -15], [0.7, -13], [0.5, -11], [0.34, -9], [0.2, -7], [0.1, -5], [0.04, -3], [0.0, -1], [0.0, 1], [0.04, 3], [0.1, 5], [0.2, 7], [0.34, 9], [0.5, 11], [0.7, 13],
+       [0.93, 15], [9, 15], [9, -15]
+      ],
+      "h": 24,
+      "at": [5.35, 0, -6],
+      "cut": true
+     },
+     {"pts": [[-5.38, 0.92], [5.38, 0.92], [5.38, 8.23], [4.56, 8.23], [4.5, 7.79], [-4.5, 7.79], [-4.56, 8.23], [-5.38, 8.23]], "d": 1.0, "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "black plastic",
+   "colour": "#1c1e22",
+   "finish": "satin, soft highlights in the dip",
+   "detail": [
+    "Saddle shape: a round valley between two humps, both ends lean outward toward the panel and tuck in just above it.",
+    "Seen from above the sides are drawn in: widest at the ends, about 1 mm narrower in the middle.",
+    "The crown of both humps is domed: its outer corners lie about 0.7 mm lower than its middle.",
+    "A sunk oval field with a soft bright edge fills the valley: its floor is also hollow across, the white line bows down in the middle; no hard step.",
+    "White line 1.0 mm wide across the valley and down both long sides.",
+    "A different cap from the one of the Xone:K2, which has pointed ends."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.0, "c": "pub", "src": "SPEC"}},
+   "mount": "pushed onto the steel lever",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.energyson.fr/219326/xone-k3.jpg",
+     "shows": "four caps from the end, outline",
+     "found_on": "https://www.energyson.fr/xone-k3.html"
+    },
+    {"source": "RIGHT", "url": "https://www.energyson.fr/219327/xone-k3.jpg", "shows": "the same from the other end", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781431.jpg",
+     "shows": "waist, oval field and line",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {"source": "FRONT", "url": "https://www.energyson.fr/219330/xone-k3.jpg", "shows": "four caps from the front", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781421.jpg",
+     "shows": "four caps close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_CAPS",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658248.jpeg",
+     "shows": "used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    }
+   ],
+   "build": [
+    "Pull the side outline 12.1 mm across.",
+    "Draw the sides in; they lean in by about 0.5 mm from the foot to the top (the trial shape has them upright in the waist).",
+    "Sink the oval field 0.45 mm.",
+    "Lay the white line over the valley and both sides.",
+    "Round every edge about 0.4 mm."
+   ],
+   "unknown": ["maker part number", "inside of the cap", "true depth of the oval field"],
+   "used_for": ["fader_1", "fader_2", "fader_3", "fader_4"]
+  },
+  {
+   "id": "fader_lever",
+   "name": "Steel lever of the fader",
+   "kind": "lever",
+   "count": 4,
+   "size": {
+    "w": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet, across the travel"},
+    "d": {"v": 5.0, "c": "photo", "src": "LEFT", "tol": 0.4, "how": "bright neck below the cap"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "ends inside the cap"}
+   },
+   "profile": {"kind": "solids", "base": "panel face", "c": "photo", "src": "LEFT", "tol": 0.6, "solids": [{"box": [1.2, 5.0, 7.0], "at": [0, 0, -3.0]}]},
+   "look": {"type": "lever"},
+   "material": "steel",
+   "colour": "#b9bcbc",
+   "finish": "bright, bare",
+   "detail": ["Only a short bright neck shows below the cap from the side.", "Moves with the cap."],
+   "references": [
+    {"source": "LEFT", "url": "https://www.energyson.fr/219326/xone-k3.jpg", "shows": "bright neck below the caps", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {"source": "RIGHT", "url": "https://www.energyson.fr/219327/xone-k3.jpg", "shows": "the same", "found_on": "https://www.energyson.fr/xone-k3.html"}
+   ],
+   "build": ["Flat strip, 1.2 mm thick."],
+   "unknown": ["shape inside the cap", "depth below the panel"],
+   "used_for": ["fader_lever_1", "fader_lever_2", "fader_lever_3", "fader_lever_4"]
+  },
+  {
+   "id": "rj45",
+   "name": "X:LINK socket, RJ45",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 16.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "metal shield"},
+    "hgt": {"v": 12.1, "c": "photo", "src": "REAR", "tol": 0.15, "how": "metal shield"},
+    "protrude": {"v": 0.1, "c": "photo", "src": "REAR+STAGE", "tol": 0.5, "how": "shield about level with the wall"}
+   },
+   "dims": {
+    "opening_mouth_w": {"v": 12.2, "c": "photo", "src": "REAR", "tol": 0.15},
+    "mouth_h": {"v": 7.3, "c": "photo", "src": "REAR", "tol": 0.15},
+    "latch_w": {"v": 6.7, "c": "photo", "src": "REAR", "tol": 0.15},
+    "hole_w": {"v": 17.3, "c": "photo", "src": "REAR", "tol": 0.15, "how": "soft edge"},
+    "hole_h": {"v": 12.9, "c": "photo", "src": "REAR", "tol": 0.15, "how": "soft edge"},
+    "contacts": 8
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "photo",
+    "src": "REAR+TREAR",
+    "tol": 0.25,
+    "solids": [
+     {"box": [16.0, 12.1, 9], "at": [0, 0, -9], "colour": "#a7adaf", "metal": true},
+     {"box": [12.2, 7.3, 9], "at": [0, 0.32, -7], "cut": true},
+     {"box": [6.7, 3.0, 9], "at": [0, -4.55, -7], "cut": true},
+     {"box": [12.4, 10.4, 0.3], "at": [0, -0.9, -7.1], "colour": "#0b0b0c"},
+     {"box": [0.45, 2.2, 0.2], "at": [-3.57, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [-2.55, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [-1.53, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [-0.51, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [0.51, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [1.53, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [2.55, 2.7, -6.8], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 2.2, 0.2], "at": [3.57, 2.7, -6.8], "colour": "#c9a54a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "tinned steel shield, black plastic inside, gold contacts",
+   "colour": "#a7adaf",
+   "finish": "bright shield",
+   "detail": [
+    "Latch side up, eight contacts at the bottom.",
+    "The shield has small spring tabs: two on its lower edge, one at each side.",
+    "The shield fills the wall opening with a gap of about 0.6 mm."
+   ],
+   "references": [
+    {"source": "REAR", "url": "https://www.energyson.fr/219325/xone-k3.jpg", "shows": "both sockets straight on", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781371.jpg",
+     "shows": "both sockets, shop photo",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {"source": "STAGE", "url": "https://www.energyson.fr/219331/xone-k3.jpg", "shows": "lead plugged in", "found_on": "https://www.energyson.fr/xone-k3.html"}
+   ],
+   "build": ["Shared RJ45 socket with metal shield."],
+   "unknown": ["depth"],
+   "standard_part": "rj45-receptacle",
+   "used_for": ["rear.xlink_in", "rear.xlink_out"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB-C socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.85, "c": "photo", "src": "REAR", "tol": 0.12, "how": "steel shell"},
+    "hgt": {"v": 3.05, "c": "photo", "src": "REAR", "tol": 0.12, "how": "steel shell"},
+    "protrude": {"v": -0.3, "c": "photo", "src": "REAR", "tol": 0.5, "how": "shell a little behind the wall"}
+   },
+   "dims": {
+    "hole_w": {"v": 9.9, "c": "photo", "src": "REAR", "tol": 0.15},
+    "hole_h": {"v": 3.9, "c": "photo", "src": "REAR", "tol": 0.15},
+    "shell_corner_r": {"v": 1.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "fully round ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {"box": [8.85, 3.05, 6], "r": 1.5, "at": [0, 0, -6.3], "colour": "#a7adaf", "metal": true},
+     {"box": [8.3, 2.5, 6], "r": 1.24, "at": [0, 0, -5.8], "cut": true},
+     {"box": [8.3, 2.5, 0.2], "r": 1.24, "at": [0, 0, -5.85], "colour": "#08080a"},
+     {"box": [6.7, 0.7, 4.6], "r": 0.2, "at": [0, 0, -5.7], "colour": "#101012"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell, black tongue",
+   "colour": "#a7adaf",
+   "finish": "bright shell",
+   "references": [
+    {"source": "REAR", "url": "https://www.energyson.fr/219325/xone-k3.jpg", "shows": "straight on", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781371.jpg",
+     "shows": "shop photo",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "TOFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781397.jpg",
+     "shows": "with the lead plugged in",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": ["Shared USB-C socket behind an opening with round ends."],
+   "unknown": ["how deep it sits"],
+   "standard_part": "usb-c-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Sunk screw below the USB socket",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "head"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "head sits below the wall face"}
+   },
+   "dims": {"hole_dia": {"v": 4.8, "c": "photo", "src": "REAR", "tol": 0.15}, "recess": "six-lobe (Torx)", "recess_dia": {"v": 2.0, "c": "photo", "src": "REAR", "tol": 0.25}},
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [4.8, 0.1], "at": [0, 0, -1.6], "colour": "#0e0e10"},
+     {"cyl": [3.7, 1.0], "at": [0, 0, -1.55], "bevel": 0.3},
+     {"box": [2.0, 0.6, 1.8], "at": [0, 0, -1.35], "turn": 0, "cut": true},
+     {"box": [2.0, 0.6, 1.8], "at": [0, 0, -1.35], "turn": 60, "cut": true},
+     {"box": [2.0, 0.6, 1.8], "at": [0, 0, -1.35], "turn": 120, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1f2022",
+   "finish": "dark satin",
+   "references": [
+    {"source": "REAR", "url": "https://www.energyson.fr/219325/xone-k3.jpg", "shows": "straight on", "found_on": "https://www.energyson.fr/xone-k3.html"},
+    {
+     "source": "TREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781371.jpg",
+     "shows": "shop photo",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    }
+   ],
+   "build": ["Small head in a 4.8 mm hole."],
+   "unknown": ["how deep it sits", "thread and length"],
+   "used_for": ["rear_screw"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 29.9, "c": "photo", "src": "TBOTTOM", "tol": 0.5},
+    "hgt": {"v": 7.0, "c": "photo", "src": "TBOTTOM", "tol": 0.4},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film"}
+   },
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#e4e4e0",
+   "finish": "satin",
+   "detail": ["White label with a bar code and a number: use neutral lines, never a real number."],
+   "references": [
+    {
+     "source": "TBOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781392.jpg",
+     "shows": "between the front feet",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658250.jpeg",
+     "shows": "used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    }
+   ],
+   "build": ["Thin white rectangle with neutral bars."],
+   "used_for": ["serial_label"]
+  },
+  {
+   "id": "underside_print",
+   "name": "Black printing of the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 62.0, "c": "photo", "src": "TBOTTOM", "tol": 2, "how": "longest line"},
+    "hgt": {"v": 18.0, "c": "photo", "src": "TBOTTOM", "tol": 1, "how": "six lines"},
+    "protrude": {"v": 0.03, "c": "est", "src": null, "tol": 0.02, "how": "ink"}
+   },
+   "dims": {"cap_height": {"v": 1.6, "c": "photo", "src": "TBOTTOM", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "base": "underside",
+    "c": "photo",
+    "src": "TBOTTOM",
+    "tol": 1,
+    "solids": [
+     {"box": [57, 0.5, 0.03], "at": [0, -7.3, 0]},
+     {"box": [60, 0.5, 0.03], "at": [0, -4.6, 0]},
+     {"box": [57, 0.5, 0.03], "at": [0, -1.3, 0]},
+     {"box": [58, 0.5, 0.03], "at": [0, 1.3, 0]},
+     {"box": [60, 0.5, 0.03], "at": [0, 4.0, 0]},
+     {"box": [40, 0.5, 0.03], "at": [0, 7.3, 0]}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "ink",
+   "colour": "#1b1c1e",
+   "finish": "matt",
+   "detail": [
+    "Six lines of approval text behind the rear feet line, letters 1.6 mm high: neutral words are enough; here one thin bar stands for each line.",
+    "Further print, same ink: \"SERIAL NO:\" above the label (y 332.5), a row of approval signs at y 342.5 to 349 between x 39 and 97, one line \"ENGINEERED IN ENGLAND ... MADE IN CHINA\" at y 351.4 from x 38.9 to 97."
+   ],
+   "references": [
+    {
+     "source": "TBOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/20781392.jpg",
+     "shows": "all lines, readable",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_k3.htm"
+    },
+    {
+     "source": "U_BOTTOM",
+     "url": "https://medias.audiofanzine.com/images/normal/allen-heath-xone-k3-6658250.jpeg",
+     "shows": "used unit",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/allen-heath/xone-k3/"
+    }
+   ],
+   "build": ["Print neutral lines of small capitals."],
+   "used_for": ["underside_print"]
+  }
+ ]
+}
